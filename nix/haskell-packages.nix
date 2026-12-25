@@ -7,20 +7,23 @@ with pkgs.haskell.lib.compose;
 
 let
   gitignore = pkgs.nix-gitignore.gitignoreSourcePure ../.gitignore;
-  aggressiveFilter = builtins.filterSource (path: _type:
-    (pkgs.lib.any (x: baseNameOf path == x) [
-      "package.yaml"
-      "changelog.md"
-      "readme.md"
-    ]) || pkgs.lib.any (i: pkgs.lib.hasInfix i path) [
-      "/src"
-      "/src-manual"
-      "/test"
-      "/vk"
-      "/xr"
-      "/khronos-spec"
-      "/vma"
-    ]);
+  aggressiveFilter = root:
+    builtins.filterSource (path: _type:
+      let relative = pkgs.lib.removePrefix (toString root) path;
+      in (pkgs.lib.any (x: baseNameOf path == x) [
+        "package.yaml"
+        "changelog.md"
+        "readme.md"
+      ]) || pkgs.lib.any
+      (dir: relative == dir || pkgs.lib.hasPrefix "${dir}/" relative) [
+        "/src"
+        "/src-manual"
+        "/test"
+        "/vk"
+        "/xr"
+        "/khronos-spec"
+        "/vma"
+      ]) root;
   mod = if buildProfiling then
     drv: doHaddock (enableLibraryProfiling drv)
   else
