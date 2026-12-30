@@ -5,7 +5,7 @@ cabal-version: 2.2
 -- see: https://github.com/sol/hpack
 
 name:           vulkan-utils-spirv
-version:        0.1.0.0
+version:        0.2.0.0
 synopsis:       Generate Haskell types and Vulkan descriptor/pipeline layouts from SPIR-V reflection
 category:       Graphics
 homepage:       https://github.com/haskell-game/vulkan#readme
@@ -16,6 +16,7 @@ license-file:   LICENSE
 build-type:     Simple
 extra-source-files:
     README.md
+    changelog.md
     package.yaml
 
 source-repository head
@@ -74,11 +75,12 @@ library
       base >=4.16 && <5
     , bytestring
     , containers
-    , gl-block
+    , gl-block >=1.2 && <2
+    , half
     , ptrdiff
     , resourcet
     , spirv-enum
-    , spirv-reflect-ffi
+    , spirv-reflect-ffi >=0.4.2
     , spirv-reflect-types
     , template-haskell
     , text
@@ -94,6 +96,7 @@ test-suite spec
   other-modules:
       Fixtures
       LayoutSpec
+      TileMap
       Paths_vulkan_utils_spirv
   autogen-modules:
       Paths_vulkan_utils_spirv
@@ -128,8 +131,9 @@ test-suite spec
       base <5
     , bytestring
     , containers
-    , geomancy
+    , geomancy >=0.4.2
     , gl-block
+    , half
     , spirv-reflect-ffi
     , spirv-reflect-types
     , tasty

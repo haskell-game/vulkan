@@ -41,8 +41,6 @@ code =
         layout(constant_id = 0) const uint SAMPLES = 16u;
         layout(constant_id = 1) const uint MAX_BOUNCES = 8u;
 
-        // All members are vec3, so they share std140 base alignment 16 (the gl-block
-        // layout guardrail wants non-increasing alignments).
         layout(set = 0, binding = 0, std140) uniform Camera {
           vec3 origin;
           vec3 lowerLeft;

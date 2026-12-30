@@ -5,6 +5,10 @@ Types are keyed by their SPIR-V struct name and generated at most once; a name
 that already resolves in scope (e.g. generated from another shader that shares
 an include) is referenced rather than redefined, so shared GLSL types map to a
 single shared Haskell type.
+
+Uniform buffers are expected to follow std140, storage buffers and push constants
+std430. A block that declares other offsets (e.g. @scalar@, or an explicit
+@std430@ uniform) fails the splice.
 -}
 module Vulkan.Utils.SpirV.TH
   ( reflectShaderTypes
@@ -16,10 +20,13 @@ module Vulkan.Utils.SpirV.TH
   ) where
 
 import Data.ByteString (ByteString)
+import Data.Foldable (for_)
 import Data.Map.Strict qualified as Map
+import Data.Maybe (fromMaybe)
 import Data.Vector qualified as V
 import Language.Haskell.TH
 
+import Data.SpirV.Reflect.BlockVariable (BlockVariable)
 import Data.SpirV.Reflect.BlockVariable qualified
 import Data.SpirV.Reflect.DescriptorBinding qualified
 import Data.SpirV.Reflect.Enums.DescriptorType qualified as R
@@ -28,6 +35,7 @@ import Data.SpirV.Reflect.Module qualified
 import Data.SpirV.Reflect.TypeDescription (TypeDescription)
 
 import Vulkan.Utils.SpirV.Block (allMembers16, collectStructs, structRecordDec, structTypeName)
+import Vulkan.Utils.SpirV.Layout (layoutOf, misplacedMember)
 import Vulkan.Utils.SpirV.Reflect (reflectBytes, reflectFileQ)
 import Vulkan.Utils.SpirV.Types (LayoutMode (..), TypeMap, geomancyTypeMap)
 
@@ -74,24 +82,39 @@ reflectModuleTypes = reflectModuleTypesWith geomancyTypeMap
 
 -- | As 'reflectModuleTypes', with a caller-supplied 'TypeMap'.
 reflectModuleTypesWith :: TypeMap -> Module -> Q [Dec]
-reflectModuleTypesWith tymap = genStructs tymap . moduleStructCandidates
+reflectModuleTypesWith tymap m = do
+  mapM_ checkOffsets blocks
+  genStructs tymap [candidate | (layout, td, _) <- blocks, candidate <- collectStructs layout td]
+  where
+    blocks = moduleBlocks m
 
-{- | The @OpTypeStruct@ descriptions worth turning into records, each paired with
-the layout its 'Storable' should follow. Each block is expanded through
-'collectStructs' so nested and array-element structs (e.g. an SSBO's @Sphere[]@
-element) are generated too.
+-- | Fail the splice if a block's declared offsets differ from its computed layout.
+checkOffsets :: (LayoutMode, TypeDescription, Maybe BlockVariable) -> Q ()
+checkOffsets (mode, td, declared) =
+  for_ (misplaced =<< declared) $ \msg ->
+    fail $
+      "vulkan-utils-spirv: refusing to generate records for block '"
+        <> fromMaybe "" (structTypeName td)
+        <> "': "
+        <> msg
+  where
+    misplaced block = either (const Nothing) (`misplacedMember` block) (layoutOf mode td)
+
+{- | The blocks a module declares, each paired with the layout its 'Storable'
+should follow and the offsets the shader declares for it. Each block is later
+expanded through 'collectStructs' so nested and array-element structs (e.g. an
+SSBO's @Sphere[]@ element) are generated too.
 -}
-moduleStructCandidates :: Module -> [(LayoutMode, TypeDescription)]
-moduleStructCandidates m =
-  concatMap (uncurry collectStructs) $
-    [ (layoutForDescriptor b.descriptor_type, td)
-    | b <- V.toList m.descriptor_bindings
-    , Just td <- [b.type_description]
-    ]
-      ++ [ (Std430Layout, td)
-         | pc <- V.toList m.push_constants
-         , Just td <- [pc.type_description]
-         ]
+moduleBlocks :: Module -> [(LayoutMode, TypeDescription, Maybe BlockVariable)]
+moduleBlocks m =
+  [ (layoutForDescriptor b.descriptor_type, td, b.block)
+  | b <- V.toList m.descriptor_bindings
+  , Just td <- [b.type_description]
+  ]
+    ++ [ (Std430Layout, td, Just pc)
+       | pc <- V.toList m.push_constants
+       , Just td <- [pc.type_description]
+       ]
 
 layoutForDescriptor :: R.DescriptorType -> LayoutMode
 layoutForDescriptor = \case

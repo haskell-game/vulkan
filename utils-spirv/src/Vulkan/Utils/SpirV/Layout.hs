@@ -39,6 +39,7 @@ module Vulkan.Utils.SpirV.Layout
   , layoutOf
   , fromFields
   , leafFieldType
+  , misplacedMember
 
     -- * Normalized offset map
   , Slot (..)
@@ -58,13 +59,16 @@ module Vulkan.Utils.SpirV.Layout
 import Data.List (foldl', sortOn)
 import Data.Map.Strict (Map)
 import Data.Map.Strict qualified as Map
-import Data.Maybe (fromMaybe, listToMaybe, mapMaybe)
+import Data.Maybe (catMaybes, fromMaybe, listToMaybe, mapMaybe)
 import Data.Text (Text)
 import Data.Text qualified as Text
 import Data.Vector qualified as V
 import Graphics.Gl.Block (roundUp)
 
+import Data.SpirV.Reflect.BlockVariable (BlockVariable)
+import Data.SpirV.Reflect.BlockVariable qualified
 import Data.SpirV.Reflect.Enums.DescriptorType qualified as R
+import Data.SpirV.Reflect.Traits qualified
 import Data.SpirV.Reflect.TypeDescription (TypeDescription)
 import Data.SpirV.Reflect.TypeDescription qualified
 
@@ -216,13 +220,53 @@ baseFieldType mode mem
   | otherwise =
       case classifyType mem of
         Just numeric -> Right (leafFieldType numeric)
-        Nothing -> Struct <$> layoutOf mode (fromMaybe mem mem.struct_type_description)
+        Nothing
+          | V.null struct.members -> Left "member of an unsupported type"
+          | otherwise -> Struct <$> layoutOf mode struct
+  where
+    struct = fromMaybe mem mem.struct_type_description
 
 leafFieldType :: NumericType -> FieldType
 leafFieldType NumericType{scalar, shape} = case shape of
   ShScalar -> Scalar scalar
   ShVector n -> Vector scalar n
   ShMatrix c r -> Matrix scalar c r
+
+{- | The first member that the shader declares at a different offset or array
+stride than the computed layout, if any.
+-}
+misplacedMember :: Layout -> BlockVariable -> Maybe String
+misplacedMember layout block =
+  listToMaybe . catMaybes $ zipWith misplaced layout.members (V.toList block.members)
+  where
+    misplaced member declared
+      | member.offset /= fromIntegral declared.offset =
+          Just (differs member "offset" (fromIntegral declared.offset) member.offset)
+      | Just stride <- innermostStride member.type'
+      , Just declaredStride <- declared.array.stride
+      , stride /= fromIntegral declaredStride =
+          Just (differs member "array stride" (fromIntegral declaredStride) stride)
+      | Struct inner <- innermostElement member.type' = misplacedMember inner declared
+      | otherwise = Nothing
+
+    differs :: Member -> String -> Int -> Int -> String
+    differs member what declared computed =
+      concat
+        [ "member '" <> Text.unpack member.name <> "' has " <> what <> " " <> show declared
+        , " in the shader, but " <> show computed <> " in " <> showMode layout.mode
+        ]
+
+    showMode Std140Layout = "std140"
+    showMode Std430Layout = "std430"
+
+    innermostStride = \case
+      ArrayOf _ e@(ArrayOf _ _) -> innermostStride e
+      ArrayOf _ e -> Just (arrayStride layout.mode e)
+      _ -> Nothing
+
+    innermostElement = \case
+      ArrayOf _ e -> innermostElement e
+      e -> e
 
 -- Normalization to the scalar offset map. ---------------------------------------------
 
@@ -328,6 +372,9 @@ renderMismatch = \case
     showScalar STUInt = "uint"
     showScalar STInt64 = "int64"
     showScalar STUInt64 = "uint64"
+    showScalar STHalf = "half"
+    showScalar STInt16 = "int16"
+    showScalar STUInt16 = "uint16"
     showScalar STBool = "bool"
     showScalar STAddress = "address"
 

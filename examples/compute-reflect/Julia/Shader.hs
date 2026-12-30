@@ -25,9 +25,6 @@ code =
     layout(constant_id = 0) const uint  maxIterations = 1000u;
     layout(constant_id = 1) const float escapeRadius = 2.0;
 
-    // Fields are ordered by non-increasing alignment (vec2/uvec2 = 8) so gl-block's
-    // Generic std430 layout matches the shader; see the guardrail in
-    // Vulkan.Utils.SpirV.Block.
     layout(push_constant, std430) uniform Params {
       vec2  center;      // c in the Julia iteration
       uvec2 resolution;  // output size in pixels

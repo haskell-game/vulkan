@@ -138,8 +138,8 @@ let
       # dontCheck: hedgehog property gives up on discards
       geomancy = dontCheck (self.callHackageDirect {
         pkg = "geomancy";
-        ver = "0.3.1.0";
-        sha256 = "0l9qkh958xwpv31wzddz4a25i57vbcr1q1b0jgrbwz72gmhqqlyp";
+        ver = "0.4.2.0";
+        sha256 = "1naxpy9hzgbscxf2kyg3al1acq442s744bgpb0xlgk6cq3iaynn6";
       } { });
       fragr = self.callHackageDirect {
         pkg = "fragr";
@@ -148,8 +148,8 @@ let
       } { };
       gl-block = self.callHackageDirect {
         pkg = "gl-block";
-        ver = "1.1";
-        sha256 = "0d6gi2hi96r7yzwg7vmrz936d2wmn88qs09pqhzk1ph7qwjbaqx0";
+        ver = "1.2";
+        sha256 = "0zfh9ss6vmahwxz3sdv59hmyh98cw5dhamp6pkq5jddc1xx92wkg";
       } { };
       spirv-enum = self.callHackageDirect {
         pkg = "spirv-enum";
@@ -158,8 +158,8 @@ let
       } { };
       spirv-reflect-ffi = self.callHackageDirect {
         pkg = "spirv-reflect-ffi";
-        ver = "0.4.1";
-        sha256 = "0f5j6ddrx6z2cq74sq8y0yh743qjy4nip0sm0gy7jm9cd433ik2k";
+        ver = "0.4.2";
+        sha256 = "0gn9r0sqmhmc40h41ml4212cpw15wwbq0npv5kzwdn3zfszac671";
       } { };
       spirv-reflect-types = self.callHackageDirect {
         pkg = "spirv-reflect-types";

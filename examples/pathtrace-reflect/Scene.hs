@@ -33,12 +33,12 @@ length (no defocus blur).
 buildCamera :: Float -> Float -> Vec3 -> Vec3 -> Vec3 -> Camera
 buildCamera aspect vfovDeg lookFrom lookAt vup =
   Camera
-    { origin = lookFrom
-    , lowerLeft = lowerLeft
-    , horizontal = horizontal
-    , vertical = vertical
-    , skyTop = vec3 0.5 0.7 1.0
-    , skyBottom = vec3 1.0 1.0 1.0
+    { origin = V3.Packed lookFrom
+    , lowerLeft = V3.Packed lowerLeft
+    , horizontal = V3.Packed horizontal
+    , vertical = V3.Packed vertical
+    , skyTop = V3.packed 0.5 0.7 1.0
+    , skyBottom = V3.packed 1.0 1.0 1.0
     }
   where
     theta = vfovDeg * pi / 180

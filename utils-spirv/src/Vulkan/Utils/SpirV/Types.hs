@@ -10,12 +10,12 @@ The mapping is pluggable ('TypeMap'). The default is 'geomancyTypeMap', onto
 types are parametric (it is not usable for codegen yet — see its note).
 
 A map names its types by /raw qualified name/ against the library's base module
-(e.g. @Geomancy.Vec3@) rather than a compile-time @''@ quote, so this package
+(e.g. @Geomancy.Vec4@) rather than a compile-time @''@ quote, so this package
 depends on no vector library. The names resolve at the /splice site/, so a module
 that splices these records must @import Geomancy qualified@ — under the base
 module's own name, not an @as@ alias — and have a 'Graphics.Gl.Block.Block'
 instance in scope for each mapped type. A missing import surfaces as a plain
-\"Not in scope: type constructor Geomancy.Vec3\".
+\"Not in scope: type constructor Geomancy.Vec4\".
 
 Build a map for any other vector library the same way with 'mkTypeMap' +
 'qualType' (+ 'scalarLeaf' for the base components): 'geomancyTypeMap' shows the
@@ -43,11 +43,12 @@ module Vulkan.Utils.SpirV.Types
   ) where
 
 import Data.Bits ((.&.))
-import Data.Int (Int32, Int64)
+import Data.Int (Int16, Int32, Int64)
 import Data.Vector.Storable qualified as VS
-import Data.Word (Word32, Word64)
+import Data.Word (Word16, Word32, Word64)
 import Graphics.Gl.Block (roundUp)
 import Language.Haskell.TH (Type (AppT, ConT), mkName)
+import Numeric.Half (Half)
 
 import Data.SpirV.Reflect.Enums.TypeFlags qualified as TypeFlags
 import Data.SpirV.Reflect.Traits qualified as Traits
@@ -58,11 +59,23 @@ import Data.SpirV.Reflect.TypeDescription qualified as TypeDescription
 
 'STInt64' \/ 'STUInt64' are 64-bit integers (@int64_t@ \/ @uint64_t@, the
 @GL_EXT_shader_explicit_arithmetic_types_int64@ scalars): 8-byte slots, like
-'STDouble'. 'STAddress' is a 64-bit buffer device address (@buffer_reference@ /
-@PhysicalStorageBuffer@ pointer): no GLSL scalar spelling, but one 8-byte slot
-like any other scalar. Sub-32-bit scalars (@float16@ \/ @int16@) are out of scope.
+'STDouble'. 'STHalf', 'STInt16' and 'STUInt16' are the 2-byte @float16_t@,
+@int16_t@ and @uint16_t@. 'STAddress' is a 64-bit buffer device address
+(@buffer_reference@ / @PhysicalStorageBuffer@ pointer): no GLSL scalar spelling,
+but one 8-byte slot like any other scalar. 8-bit scalars are out of scope.
 -}
-data ScalarType = STFloat | STDouble | STInt | STUInt | STInt64 | STUInt64 | STBool | STAddress
+data ScalarType
+  = STFloat
+  | STDouble
+  | STHalf
+  | STInt
+  | STUInt
+  | STInt64
+  | STUInt64
+  | STInt16
+  | STUInt16
+  | STBool
+  | STAddress
   deriving (Eq, Ord, Show)
 
 -- | The shape of a block member.
@@ -80,12 +93,15 @@ buffers and push constants use std430.
 data LayoutMode = Std140Layout | Std430Layout
   deriving (Eq, Show)
 
--- | The byte width of a scalar component (64-bit scalars are 8, the rest 4).
+-- | The byte width of a scalar component.
 scalarWidth :: ScalarType -> Int
 scalarWidth STDouble = 8
 scalarWidth STInt64 = 8
 scalarWidth STUInt64 = 8
 scalarWidth STAddress = 8
+scalarWidth STHalf = 2
+scalarWidth STInt16 = 2
+scalarWidth STUInt16 = 2
 scalarWidth _ = 4
 
 {- | The base alignment of an array or matrix column: std140 rounds the
@@ -148,14 +164,20 @@ classifyType
         | cols > 0 = ShMatrix (fromIntegral cols) (fromIntegral rows)
         | vecN > 1 = ShVector (fromIntegral vecN)
         | otherwise = ShScalar
-      wide = width >= 64
       baseScalar
-        | has TypeFlags.TYPE_FLAG_FLOAT = Just $ if wide then STDouble else STFloat
-        | has TypeFlags.TYPE_FLAG_INT = Just $ case (signed, wide) of
-            (True, False) -> STInt
-            (False, False) -> STUInt
-            (True, True) -> STInt64
-            (False, True) -> STUInt64
+        | has TypeFlags.TYPE_FLAG_FLOAT = case width of
+            16 -> Just STHalf
+            32 -> Just STFloat
+            64 -> Just STDouble
+            _ -> Nothing
+        | has TypeFlags.TYPE_FLAG_INT = case (signed, width) of
+            (True, 16) -> Just STInt16
+            (False, 16) -> Just STUInt16
+            (True, 32) -> Just STInt
+            (False, 32) -> Just STUInt
+            (True, 64) -> Just STInt64
+            (False, 64) -> Just STUInt64
+            _ -> Nothing
         | has TypeFlags.TYPE_FLAG_BOOL = Just STBool
         | otherwise = Nothing
     scalar <- baseScalar
@@ -198,6 +220,11 @@ dimsOf a
 the generated record field. The returned type must have a
 'Graphics.Gl.Block.Block' instance. Returning 'Nothing' rejects the member
 (the block record is then not generated).
+
+A fixed-size array member is offered whole first, with its dimensions in 'array',
+which lets a map pick a dedicated type for e.g. @vec4 weights[32][8]@. When that is
+rejected, the element is mapped on its own and wrapped in
+'Vulkan.Utils.SpirV.Array.Array'.
 -}
 type TypeMap = NumericType -> Maybe Type
 
@@ -205,9 +232,8 @@ type TypeMap = NumericType -> Maybe Type
 of 'geomancyTypeMap' / 'linearTypeMap'. Scalars always map to base types (via
 'scalarLeaf'); only the vector/matrix cases differ between libraries.
 
-This maps an /element/ type only: array dimensions are handled one layer up (in
-"Vulkan.Utils.SpirV.Block", which wraps the result in 'Vulkan.Utils.SpirV.Array.Array'),
-so a member that still carries array dims here is rejected.
+This maps an /element/ type only and leaves whole arrays to the
+'Vulkan.Utils.SpirV.Array.Array' fallback.
 -}
 mkTypeMap
   :: (ScalarType -> Int -> Maybe Type)
@@ -231,10 +257,13 @@ scalarLeaf :: ScalarType -> Maybe Type
 scalarLeaf = \case
   STFloat -> Just (ConT ''Float)
   STDouble -> Just (ConT ''Double)
+  STHalf -> Just (ConT ''Half)
   STInt -> Just (ConT ''Int32)
   STUInt -> Just (ConT ''Word32)
   STInt64 -> Just (ConT ''Int64)
   STUInt64 -> Just (ConT ''Word64)
+  STInt16 -> Just (ConT ''Int16)
+  STUInt16 -> Just (ConT ''Word16)
   STBool -> Just (ConT ''Bool)
   STAddress -> Nothing
 
@@ -247,17 +276,26 @@ qualType modName typeName = ConT (mkName (modName <> "." <> typeName))
 
 {- | The default mapping, onto [geomancy](https://hackage.haskell.org/package/geomancy)'s
 vector/matrix types (which carry native std140/std430 'Block' instances). The
-names resolve against geomancy's base module, so the splice site needs only a
-single @import Geomancy qualified@.
+names resolve against geomancy's base module, so the splice site needs
+@import Geomancy qualified@.
+
+3-component vectors map to the @Packed@ types of their own modules, and a splice
+site that has them needs e.g. @import Geomancy.Vec3 qualified@ too. Shaders place a
+scalar that follows a @vec3@ into its fourth lane, which a padded @Vec3@ occupies.
 -}
 geomancyTypeMap :: TypeMap
 geomancyTypeMap = mkTypeMap vector matrix
   where
-    -- geomancy spells the scalar into the type name: Vec3 / IVec3 / UVec3.
-    vector STFloat n = geomancy <$> sized "Vec" n
-    vector STInt n = geomancy <$> sized "IVec" n
-    vector STUInt n = geomancy <$> sized "UVec" n
+    vector STFloat n = sizedOrPacked "Vec" n
+    vector STInt n = sizedOrPacked "IVec" n
+    vector STUInt n = sizedOrPacked "UVec" n
+    vector STHalf n = sizedOrPacked "F16Vec" n
+    vector STInt16 n = sizedOrPacked "I16Vec" n
+    vector STUInt16 n = sizedOrPacked "U16Vec" n
     vector _ _ = Nothing
+    sizedOrPacked prefix = \case
+      3 -> Just (qualType ("Geomancy." <> prefix <> "3") "Packed")
+      n -> geomancy <$> sized prefix n
     matrix STFloat 4 4 = Just (geomancy "Mat4")
     matrix _ _ _ = Nothing
     geomancy = qualType "Geomancy"

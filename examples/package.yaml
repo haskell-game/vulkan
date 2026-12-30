@@ -226,7 +226,6 @@ executables:
     - fragr
     - geomancy
     - gl-block
-    - half
     - optparse-applicative
     - resourcet
     - say

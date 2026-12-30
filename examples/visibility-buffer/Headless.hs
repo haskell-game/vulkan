@@ -29,12 +29,13 @@ import qualified Data.Text.IO as TIO
 import qualified Data.Vector as V
 import Data.Word (Word32)
 import Foreign.Ptr (Ptr, castPtr, plusPtr)
-import Foreign.Storable (peek)
+import Foreign.Storable (peek, peekElemOff)
 import qualified Fragr as FG
 import qualified Fragr.Snapshot.Dot as FSDot
+import qualified Geomancy.F16Vec4 as F16Vec4
+import Geomancy.Vec4 (withVec4)
 import HeadlessBoot (HeadlessConfig (..), HeadlessVk (..), withHeadlessVk)
 import ImageReadback (makeReadbackImage, savePng)
-import Numeric.Half (Half)
 import System.Exit (exitFailure)
 import qualified Vulkan.Core10 as Vk
 import qualified Vulkan.Utils.DynamicRendering as Dynamic
@@ -315,9 +316,9 @@ dumpLumProbe allocator dev qf probe extent@(Vk.Extent2D w h) = do
     let
       wi = fromIntegral w
       hi = fromIntegral h
-      -- rgba16f: four halfs per texel.
-      channel i c = realToFrac <$> (peek (castPtr (ptr `plusPtr` (i * 8 + c * 2))) :: IO Half) :: IO Float
-      rgbAt i = (,,) <$> channel i 0 <*> channel i 1 <*> channel i 2
+      rgbAt i = do
+        texel <- peekElemOff (castPtr ptr) i
+        pure $ withVec4 (F16Vec4.toVec4 texel) \r g b _a -> (r, g, b)
       lumaOf (r, g, b) = 0.2126 * r + 0.7152 * g + 0.0722 * b
       (evLo, evHi) = probeEvRange
     rgbs <- V.generateM (wi * hi) rgbAt

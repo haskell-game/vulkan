@@ -17,14 +17,13 @@ import Data.Foldable (for_)
 import Data.Proxy (Proxy (..))
 import qualified Data.Vector.Storable as VS
 import Data.Word (Word32)
-import Foreign.Marshal.Array (peekArray)
 import Foreign.Ptr (Ptr, castPtr, plusPtr)
-import Foreign.Storable (poke, sizeOf)
+import Foreign.Storable (peekElemOff, poke, sizeOf)
 import Geomancy.UVec2 (uvec2)
 import Geomancy.Vec3 (vec3)
+import Geomancy.Vec4 (withVec4)
 import HeadlessBoot (submitAndWaitFor)
 import ImageReadback (captureImageRGBA8)
-import Vulkan.CStruct.Utils (FixedArray, lowerArrayPtr)
 import qualified Vulkan.Core10 as CommandBufferBeginInfo (CommandBufferBeginInfo (..))
 import qualified Vulkan.Core10 as CommandPoolCreateInfo (CommandPoolCreateInfo (..))
 import qualified Vulkan.Core10 as Vk
@@ -228,13 +227,7 @@ render allocator dev computeQueueFamilyIndex opts = do
         <> show opts.timeout
         <> "s (raise --timeout)"
 
-  let
-    pixelAddr :: Int -> Int -> Ptr (FixedArray 4 Float)
-    pixelAddr x y =
-      plusPtr
-        (VMA.mappedData outInfo)
-        (((y * width) + x) * 4 * sizeOf (0 :: Float))
-  captureImageRGBA8 allocator outAllocation width height $ \x y -> do
-    let ptr = pixelAddr x y
-    [r, g, b, a] <- fmap (\f -> round (min 1 f * 255)) <$> peekArray 4 (lowerArrayPtr ptr)
-    pure $ JP.PixelRGBA8 r g b a
+  let toByte f = round (min 1 f * 255)
+  captureImageRGBA8 allocator outAllocation width height \x y -> do
+    pixel <- peekElemOff (castPtr (VMA.mappedData outInfo)) (y * width + x)
+    pure $ withVec4 pixel \r g b a -> JP.PixelRGBA8 (toByte r) (toByte g) (toByte b) (toByte a)

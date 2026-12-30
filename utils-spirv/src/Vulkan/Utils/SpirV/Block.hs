@@ -9,14 +9,6 @@ scope (the @via@ coercion needs the newtype constructor visible) and enable
 @DataKinds@ and @TypeFamilies@ (each record also gets a
 'Vulkan.Utils.SpirV.Signature.KnownLayout' instance carrying its type-level
 layout signature).
-
-== Guardrail
-gl-block's @Generic@ 'Block' instance lays a struct out correctly only when its
-field alignments are non-increasing. A lower-aligned field that precedes a
-higher-aligned one (e.g. @float@ before @uvec2@) is over-padded and no longer
-matches the shader's std140/std430 offsets. Until that is fixed in gl-block,
-'structRecordDec' refuses (with a compile error) to generate such a record rather
-than emit a silently-wrong layout.
 -}
 module Vulkan.Utils.SpirV.Block
   ( structTypeName
@@ -25,10 +17,11 @@ module Vulkan.Utils.SpirV.Block
   , allMembers16
   ) where
 
-import Control.Monad (filterM)
+import Control.Applicative ((<|>))
+import Control.Monad (filterM, guard)
 import Data.Char (toLower)
-import Data.List (intercalate, mapAccumL)
-import Data.Maybe (fromMaybe)
+import Data.List (mapAccumL)
+import Data.Maybe (fromMaybe, isJust)
 import Data.Text qualified as Text
 import Data.Vector qualified as V
 import Foreign.Storable (Storable)
@@ -85,74 +78,62 @@ structTypeName td = case td.type_name of
   Just t | not (Text.null t) -> Just (Text.unpack t)
   _ -> Nothing
 
-{- | A classified record field: its name, Haskell type, base alignment (bytes)
-under the layout, and whether it is a leaf (scalar/vector/matrix) as opposed to
-a nested struct.
+{- | A classified record field: its name, Haskell type, and whether it is a leaf
+(scalar/vector/matrix) as opposed to an array or a nested struct.
 -}
 data Field = Field
   { name :: Name
   , type' :: Type
-  , align :: Int
   , leaf :: Bool
   }
 
 {- | Generate the record @data@ declaration for an @OpTypeStruct@, deriving its
 'Block' / 'Storable' from gl-block. Returns 'Nothing' if it has no usable name
-or a member cannot be represented as a field (e.g. an array — see the
-arrays-in-records gap), in which case the caller should skip it. Fails the
-splice (guardrail) if the field order would defeat gl-block's std140/std430
-layout. Nested struct members become fields of the corresponding generated
-record type.
+or a member cannot be represented as a field (e.g. a runtime array), in which
+case the caller should skip it. Nested struct members become fields of the
+corresponding generated record type.
 -}
 structRecordDec :: TypeMap -> LayoutMode -> TypeDescription -> Q (Maybe [Dec])
 structRecordDec tymap layout td =
   case (structTypeName td, classifiedFields tymap layout (V.toList td.members)) of
-    (Just nameStr, Just classified) ->
-      case layoutViolation classified of
-        Just msg ->
-          fail $
-            "vulkan-utils-spirv: refusing to generate record '"
-              <> nameStr
-              <> "': "
-              <> msg
-        Nothing -> do
-          let
-            tyName = mkName nameStr
-            recFields =
-              [ (f.name, Bang NoSourceUnpackedness NoSourceStrictness, f.type')
-              | f <- classified
-              ]
-            wrapper = case layout of
-              Std140Layout -> ''Std140
-              Std430Layout -> ''Std430
-          -- Derive @Show@/@Eq@ only when every field type supports them. Some
-          -- mapped types (e.g. geomancy's @Mat4@) lack @Eq@, and a nested struct
-          -- field's instances aren't yet visible mid-splice, so a record with a
-          -- struct field derives neither.
-          stockExtra <-
-            if all (.leaf) classified
-              then filterM (allFieldsAreInstances [f.type' | f <- classified]) [''Show, ''Eq]
-              else pure []
-          let
-            dataDec =
-              DataD
-                []
-                tyName
-                []
-                Nothing
-                [RecC tyName recFields]
-                [ DerivClause (Just StockStrategy) (ConT ''Generic : map ConT stockExtra)
-                , DerivClause (Just AnyclassStrategy) [ConT ''Block]
-                , DerivClause
-                    (Just (ViaStrategy (ConT wrapper `AppT` ConT tyName)))
-                    [ConT ''Storable]
-                ]
-            -- Tie a type-level layout signature to the record, computed from
-            -- the same reflection (the value-level offset map is the oracle). Skipped
-            -- if the offset map can't be computed (shouldn't happen for a record we
-            -- already classified).
-            sigDecs = either (const []) (knownLayoutInstance tyName) (offsetMapOf layout td)
-          pure (Just (dataDec : sigDecs))
+    (Just nameStr, Just classified) -> do
+      let
+        tyName = mkName nameStr
+        recFields =
+          [ (f.name, Bang NoSourceUnpackedness NoSourceStrictness, f.type')
+          | f <- classified
+          ]
+        wrapper = case layout of
+          Std140Layout -> ''Std140
+          Std430Layout -> ''Std430
+      -- Derive @Show@/@Eq@ only when every field type supports them. Some
+      -- mapped types (e.g. geomancy's @Mat4@) lack @Eq@, and a nested struct
+      -- field's instances aren't yet visible mid-splice, so a record with a
+      -- struct field derives neither.
+      stockExtra <-
+        if all (.leaf) classified
+          then filterM (allFieldsAreInstances [f.type' | f <- classified]) [''Show, ''Eq]
+          else pure []
+      let
+        dataDec =
+          DataD
+            []
+            tyName
+            []
+            Nothing
+            [RecC tyName recFields]
+            [ DerivClause (Just StockStrategy) (ConT ''Generic : map ConT stockExtra)
+            , DerivClause (Just AnyclassStrategy) [ConT ''Block]
+            , DerivClause
+                (Just (ViaStrategy (ConT wrapper `AppT` ConT tyName)))
+                [ConT ''Storable]
+            ]
+        -- Tie a type-level layout signature to the record, computed from
+        -- the same reflection (the value-level offset map is the oracle). Skipped
+        -- if the offset map can't be computed (shouldn't happen for a record we
+        -- already classified).
+        sigDecs = either (const []) (knownLayoutInstance tyName) (offsetMapOf layout td)
+      pure (Just (dataDec : sigDecs))
     _ -> pure Nothing
 
 -- | True when every field type is an instance of the given class.
@@ -160,36 +141,40 @@ allFieldsAreInstances :: [Type] -> Name -> Q Bool
 allFieldsAreInstances tys cls = and <$> traverse (\t -> isInstance cls [t]) tys
 
 {- | Classify every member, failing (with 'Nothing') if any cannot be represented
-as a record field (e.g. an array member).
+as a record field (e.g. a runtime array).
 -}
 classifiedFields :: TypeMap -> LayoutMode -> [TypeDescription] -> Maybe [Field]
 classifiedFields tymap layout = traverse $ \mem -> do
   fname <- memberFieldName mem
-  (ty, align, isLeaf) <- fieldOf tymap layout mem
-  pure Field{name = mkName fname, type' = ty, align, leaf = isLeaf}
+  (ty, isLeaf) <- fieldOf tymap layout mem
+  pure Field{name = mkName fname, type' = ty, leaf = isLeaf}
 
-{- | The Haskell type, base alignment and leaf-ness of a single member, or
-'Nothing' if it can't be a field (a runtime\/multi-dimensional array, or an
-unrecognised type). A fixed-size array becomes an @'Array' n@ field.
+{- | The Haskell type and leaf-ness of a single member, or 'Nothing' if it can't
+be a field (a runtime array, or an unrecognised type). A fixed-size array becomes
+the type that the 'TypeMap' has for it, or else an @'Array' n@ field.
 -}
-fieldOf :: TypeMap -> LayoutMode -> TypeDescription -> Maybe (Type, Int, Bool)
+fieldOf :: TypeMap -> LayoutMode -> TypeDescription -> Maybe (Type, Bool)
 fieldOf tymap layout mem =
   case arrayDims mem of
     [] -> elementOf tymap layout mem
     dims
       | all (> 0) dims -> do
-          -- Fixed-size array (any dimensionality). Multi-dimensional arrays nest:
-          -- @a[h][w]@ -> @Array h (Array w a)@ (outermost dimension first).
-          (elemTy, elemAlign, _) <- elementOf tymap layout mem
-          pure (foldr wrapArray elemTy dims, arrayBaseAlign layout elemAlign, False)
+          -- Multi-dimensional arrays nest: @a[h][w]@ -> @Array h (Array w a)@
+          -- (outermost dimension first).
+          ty <- wholeArray <|> (foldArray dims . fst <$> elementOf tymap layout mem)
+          pure (ty, False)
       | otherwise -> Nothing -- contains a runtime (0) dimension
   where
+    wholeArray
+      | isBdaPointer mem = Nothing
+      | otherwise = classifyType mem >>= tymap
+    foldArray dims elemTy = foldr wrapArray elemTy dims
     wrapArray d ty = ConT ''Array `AppT` LitT (NumTyLit (fromIntegral d)) `AppT` ty
 
-{- | The Haskell type, base alignment and leaf-ness of a member's element type
-(i.e. ignoring any array dimensions).
+{- | The Haskell type and leaf-ness of a member's element type (i.e. ignoring any
+array dimensions).
 -}
-elementOf :: TypeMap -> LayoutMode -> TypeDescription -> Maybe (Type, Int, Bool)
+elementOf :: TypeMap -> LayoutMode -> TypeDescription -> Maybe (Type, Bool)
 elementOf tymap layout mem
   -- A buffer_reference pointer: an 8-byte device address, typed by its pointee
   -- record when that is a named struct (else @DeviceAddress ()@). The pointee
@@ -205,39 +190,18 @@ elementOf tymap layout mem
         pointee = mem.struct_type_description >>= structTypeName
         arg = maybe (TupleT 0) (ConT . mkName) pointee
       in
-        Just (ConT ''DeviceAddress `AppT` arg, 8, False)
+        Just (ConT ''DeviceAddress `AppT` arg, False)
   | otherwise =
       case classifyType mem of
         Just numeric -> do
-          let numeric' = numeric{array = []}
-          ty <- tymap numeric'
-          pure (ty, leafAlignment layout numeric'.scalar numeric'.shape, True)
+          ty <- tymap numeric{array = []}
+          pure (ty, True)
         Nothing -> do
           -- A nested struct member: field of the corresponding generated record.
           let s = fromMaybe mem mem.struct_type_description
           nm <- structTypeName s
-          align <- structAlignment layout s
-          pure (ConT (mkName nm), align, False)
-
-{- | Guardrail: gl-block's 'Generic' layout matches std140/std430 only when field
-alignments are non-increasing. Report the first inversion, if any.
--}
-layoutViolation :: [Field] -> Maybe String
-layoutViolation classified = go [(nameBase f.name, f.align) | f <- classified]
-  where
-    go ((n1, a1) : rest@((n2, a2) : _))
-      | a1 < a2 =
-          Just $
-            intercalate
-              " "
-              [ "field '" <> n1 <> "' (alignment " <> show a1 <> ")"
-              , "precedes higher-aligned field '" <> n2 <> "' (alignment " <> show a2 <> ");"
-              , "gl-block's Generic layout would not match std140/std430."
-              , "Reorder the block's fields by non-increasing alignment"
-              , "(temporary gl-block limitation)."
-              ]
-      | otherwise = go rest
-    go _ = Nothing
+          guard (isJust (structAlignment layout s))
+          pure (ConT (mkName nm), False)
 
 {- | The base alignment (bytes) of a struct under the given layout: the largest
 member alignment, rounded up to 16 for std140. 'Nothing' if any member's

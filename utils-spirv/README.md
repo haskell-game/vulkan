@@ -15,9 +15,43 @@ shader declares:
 ```haskell
 import Vulkan.Utils.SpirV.TH (reflectShaderTypes)
 
--- e.g. `Scene { view :: Mat4, lightDir :: Vec3, time :: Float }` (geomancy types),
--- ready to poke straight into a mapped buffer.
+-- e.g. `Scene { view :: Mat4, lightDir :: Vec3.Packed, time :: Float }` (geomancy
+-- types), ready to poke straight into a mapped buffer.
 reflectShaderTypes "shaders/scene.vert.spv"
+```
+
+The splice site has to import the modules of the mapped types. That is
+`import Geomancy qualified`, with `import Geomancy.Vec3 qualified` for blocks that
+have a `vec3`. Use `geomancy-0.4` or newer, because `IVec3.Packed` has a wrong layout
+in older versions. Vectors of 16-bit scalars need `geomancy-0.4.2`. Blocks with an
+`f16vec3`, `i16vec3` or `u16vec3` also have to import `Geomancy.F16Vec3`,
+`Geomancy.I16Vec3` or `Geomancy.U16Vec3` qualified.
+
+Uniform buffers have to follow std140. Storage buffers and push constants have to
+follow std430. A block that declares other offsets fails the splice.
+
+### Tiles
+
+Fixed-size arrays become `Array n a` fields, which are written element by element.
+A `TypeMap` can pick another type for a whole array, like a tile that is copied in
+one go. `Geomancy.Tile` is such a type, and `Dense` from gl-block provides the layout to
+make others.
+
+```haskell
+-- vec4 weights[32][8] -> Tile 32 32 Float
+tileMap :: TypeMap
+tileMap = \case
+  NumericType STFloat (ShVector 4) [height, columns] ->
+    Just (ConT ''Tile `AppT` nat (4 * columns) `AppT` nat height `AppT` ConT ''Float)
+  other -> geomancyTypeMap other
+  where
+    nat = LitT . NumTyLit . fromIntegral
+```
+
+The map has to live in another module than the splice:
+
+```haskell
+reflectShaderTypesWith tileMap "shaders/blur.comp.spv"
 ```
 
 ## Pipeline layout from reflection

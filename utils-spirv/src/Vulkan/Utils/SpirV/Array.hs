@@ -39,7 +39,7 @@ import Foreign.Ptr.Diff (Diff (..))
 import Foreign.Storable (Storable (..))
 import GHC.TypeNats (KnownNat, Nat, natVal)
 import GHC.TypeNats qualified as TN
-import Graphics.Gl.Block (Block (..), roundUp)
+import Graphics.Gl.Block (Block (..), roundUp, std140Stride, std430Stride)
 
 -- | @n@ elements of @a@, laid out as an array block member.
 newtype Array (n :: Nat) a = Array (VS.Vector a)
@@ -71,7 +71,7 @@ instance (KnownNat n, Block a, Storable a) => Block (Array n a) where
 
   isStruct _ = True
 
-  alignment140 _ = lcm 16 (alignment140 (Proxy @a))
+  alignment140 _ = roundUp (alignment140 (Proxy @a)) 16
   alignment430 _ = alignment430 (Proxy @a)
 
   sizeOf140 _ = count (Proxy @n) * std140Stride (Proxy @a)
@@ -100,18 +100,6 @@ instance (KnownNat n, Block a, Storable a) => Block (Array n a) where
 {-# INLINE count #-}
 count :: (KnownNat n) => Proxy n -> Int
 count = fromIntegral . natVal
-
-{- | Per-element stride for an array member: std140 rounds the element size up to
-a multiple of 16.
--}
-std140Stride :: (Block a) => Proxy a -> Int
-std140Stride p = roundUp (sizeOf140 p) (lcm 16 (alignment140 p))
-
-{- | Per-element stride for an array member: std430 packs to the element's own
-base alignment.
--}
-std430Stride :: (Block a) => Proxy a -> Int
-std430Stride p = roundUp (sizeOf430 p) (alignment430 p)
 
 {- $runtime
 A runtime-sized array (the trailing @T[]@ of a storage buffer) has no
