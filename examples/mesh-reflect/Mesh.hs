@@ -28,6 +28,7 @@ module Mesh
 
 import Control.Monad.Trans.Resource (ResourceT)
 import qualified Geomancy
+import qualified Geomancy.Vec3
 import Graphics.Gl.Block (Std140 (..), Std430 (..))
 import qualified Vulkan.Core10 as Vk
 import qualified Vulkan.Utils.DynamicRendering as Dynamic

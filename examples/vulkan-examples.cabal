@@ -1163,7 +1163,6 @@ executable visibility-buffer
     , fragr
     , geomancy
     , gl-block
-    , half
     , optparse-applicative
     , resourcet
     , say

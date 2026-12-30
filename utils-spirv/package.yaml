@@ -1,5 +1,5 @@
 name: vulkan-utils-spirv
-version: "0.1.0.0"
+version: "0.2.0.0"
 synopsis: Generate Haskell types and Vulkan descriptor/pipeline layouts from SPIR-V reflection
 category: Graphics
 maintainer: IC Rainbow <aenor.realm@gmail.com>
@@ -8,6 +8,7 @@ license-file: LICENSE
 github: haskell-game/vulkan
 extra-source-files:
 - README.md
+- changelog.md
 - package.yaml
 
 library:
@@ -16,11 +17,12 @@ library:
   - base >= 4.16 && <5
   - bytestring
   - containers
-  - gl-block
+  - gl-block >= 1.2 && < 2
+  - half
   - ptrdiff
   - resourcet
   - spirv-enum
-  - spirv-reflect-ffi
+  - spirv-reflect-ffi >= 0.4.2
   - spirv-reflect-types
   - template-haskell
   - text
@@ -37,8 +39,9 @@ tests:
     - base <5
     - bytestring
     - containers
-    - geomancy
+    - geomancy >= 0.4.2
     - gl-block
+    - half
     - spirv-reflect-ffi
     - spirv-reflect-types
     - tasty

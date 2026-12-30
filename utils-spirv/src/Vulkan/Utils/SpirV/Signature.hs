@@ -28,7 +28,7 @@ unifier.
 module Vulkan.Utils.SpirV.Signature
   ( -- * Type-level offset map
     SigOffsetMap (..)
-  , SigSlot (..)
+  , SigSlots (..)
   , SigTail (..)
 
     -- * Records carrying a signature
@@ -63,18 +63,27 @@ import Language.Haskell.TH
 import Vulkan.Utils.SpirV.Layout (OffsetMap (..), RuntimeTail (..), Slot (..))
 import Vulkan.Utils.SpirV.Types (ScalarType (..))
 
--- | One occupied scalar component at a byte offset (type-level mirror of 'Slot').
-data SigSlot = SigSlot Nat ScalarType
+{- | The occupied scalar components (type-level mirror of a 'Slot' list).
+
+Evenly spaced repeats of a scalar are one 'SigRun' of offset, step, count and
+type, and runs are combined into a balanced tree. This keeps large arrays within
+GHC's reduction depth. The tree is a function of the slot list, and equal layouts
+get equal types.
+-}
+data SigSlots
+  = SigNone
+  | SigRun Nat Nat Nat ScalarType
+  | SigBoth SigSlots SigSlots
 
 {- | A runtime-array tail (mirror of 'RuntimeTail'): base offset, stride, and the
 element's slots (relative to the element start).
 -}
-data SigTail = SigTail Nat Nat [SigSlot]
+data SigTail = SigTail Nat Nat SigSlots
 
 {- | A normalized layout at the type level (mirror of 'OffsetMap'): concrete slots, the
 total size if statically known, and an optional runtime-array tail.
 -}
-data SigOffsetMap = SigOffsetMap [SigSlot] (Maybe Nat) (Maybe SigTail)
+data SigOffsetMap = SigOffsetMap SigSlots (Maybe Nat) (Maybe SigTail)
 
 {- | A Haskell type with a ground, reflection-derived layout signature. Generated
 records get an instance via 'knownLayoutInstance'.
@@ -93,22 +102,34 @@ class KnownScalar (s :: ScalarType) where
 
 instance KnownScalar 'STFloat where scalarVal _ = STFloat
 instance KnownScalar 'STDouble where scalarVal _ = STDouble
+instance KnownScalar 'STHalf where scalarVal _ = STHalf
 instance KnownScalar 'STInt where scalarVal _ = STInt
 instance KnownScalar 'STUInt where scalarVal _ = STUInt
 instance KnownScalar 'STInt64 where scalarVal _ = STInt64
 instance KnownScalar 'STUInt64 where scalarVal _ = STUInt64
+instance KnownScalar 'STInt16 where scalarVal _ = STInt16
+instance KnownScalar 'STUInt16 where scalarVal _ = STUInt16
 instance KnownScalar 'STBool where scalarVal _ = STBool
 instance KnownScalar 'STAddress where scalarVal _ = STAddress
 
-class KnownSlots (xs :: [SigSlot]) where
-  slotsVal :: Proxy xs -> [Slot]
+class KnownSlots (slots :: SigSlots) where
+  slotsVal :: Proxy slots -> [Slot]
 
-instance KnownSlots '[] where
+instance KnownSlots 'SigNone where
   slotsVal _ = []
 
-instance (KnownNat o, KnownScalar s, KnownSlots rest) => KnownSlots ('SigSlot o s ': rest) where
+instance (KnownNat offset, KnownNat step, KnownNat count, KnownScalar s) => KnownSlots ('SigRun offset step count s) where
   slotsVal _ =
-    Slot (fromIntegral (natVal (Proxy @o))) (scalarVal (Proxy @s)) : slotsVal (Proxy @rest)
+    runSlots
+      Run
+        { offset = fromIntegral (natVal (Proxy @offset))
+        , step = fromIntegral (natVal (Proxy @step))
+        , count = fromIntegral (natVal (Proxy @count))
+        , scalar = scalarVal (Proxy @s)
+        }
+
+instance (KnownSlots before, KnownSlots after) => KnownSlots ('SigBoth before after) where
+  slotsVal _ = slotsVal (Proxy @before) <> slotsVal (Proxy @after)
 
 class KnownMaybeNat (m :: Maybe Nat) where
   maybeNatVal :: Proxy m -> Maybe Int
@@ -217,7 +238,7 @@ for a tightly-packed @T[]@.)
 -}
 type family ArrayOf (r :: SigOffsetMap) :: SigOffsetMap where
   ArrayOf ('SigOffsetMap slots ('Just size) 'Nothing) =
-    'SigOffsetMap '[] 'Nothing ('Just ('SigTail 0 size slots))
+    'SigOffsetMap 'SigNone 'Nothing ('Just ('SigTail 0 size slots))
   ArrayOf r =
     TypeError
       ( 'Text "ArrayOf: the element layout must be statically sized and not itself open:"
@@ -268,11 +289,46 @@ promoteTail (RuntimeTail base stride es) =
   PromotedT 'SigTail `AppT` natT base `AppT` natT stride `AppT` promoteSlots es
 
 promoteSlots :: [Slot] -> Type
-promoteSlots = promoteList promoteSlot
+promoteSlots = balanced . map promoteRun . slotRuns
+  where
+    balanced = \case
+      [] -> PromotedT 'SigNone
+      [run] -> run
+      runs ->
+        let (before, after) = splitAt (length runs `div` 2) runs
+        in PromotedT 'SigBoth `AppT` balanced before `AppT` balanced after
 
-promoteSlot :: Slot -> Type
-promoteSlot (Slot off sc) =
-  PromotedT 'SigSlot `AppT` natT off `AppT` PromotedT (scalarName sc)
+promoteRun :: Run -> Type
+promoteRun run =
+  PromotedT 'SigRun
+    `AppT` natT run.offset
+    `AppT` natT run.step
+    `AppT` natT run.count
+    `AppT` PromotedT (scalarName run.scalar)
+
+data Run = Run
+  { offset :: Int
+  , step :: Int
+  , count :: Int
+  , scalar :: ScalarType
+  }
+
+runSlots :: Run -> [Slot]
+runSlots run = [Slot (run.offset + i * run.step) run.scalar | i <- [0 .. run.count - 1]]
+
+slotRuns :: [Slot] -> [Run]
+slotRuns [] = []
+slotRuns (Slot offset scalar : rest) =
+  Run{offset, step, count = 1 + repeats, scalar} : slotRuns (drop repeats rest)
+  where
+    step = case rest of
+      Slot next nextScalar : _ | nextScalar == scalar -> next - offset
+      _ -> 0
+    repeats
+      | step == 0 = 0
+      | otherwise =
+          length . takeWhile id $
+            zipWith (==) rest [Slot (offset + i * step) scalar | i <- [1 ..]]
 
 -- | Promote a list, element-wise, to a promoted @'[..]@.
 promoteList :: (a -> Type) -> [a] -> Type
@@ -291,9 +347,12 @@ scalarName :: ScalarType -> Name
 scalarName = \case
   STFloat -> 'STFloat
   STDouble -> 'STDouble
+  STHalf -> 'STHalf
   STInt -> 'STInt
   STUInt -> 'STUInt
   STInt64 -> 'STInt64
   STUInt64 -> 'STUInt64
+  STInt16 -> 'STInt16
+  STUInt16 -> 'STUInt16
   STBool -> 'STBool
   STAddress -> 'STAddress

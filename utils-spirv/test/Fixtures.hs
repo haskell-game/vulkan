@@ -16,6 +16,11 @@ module Fixtures
   , array2dComp
   , bdaComp
   , wideComp
+  , laneComp
+  , blurComp
+  , lightsComp
+  , smallComp
+  , looseComp
   , specComp
   , meshVert
   , meshFrag
@@ -27,8 +32,7 @@ import Vulkan.Utils.ShaderQQ.GLSL.Glslang (comp, compileShaderQ, frag, glsl, ver
 
 {- | A Julia-set compute shader whose @Params@ UBO (set 0, binding 0, std140)
 becomes the generated record, next to an @OutputBuffer@ runtime-array SSBO
-(binding 1, not generated). Fields are ordered by non-increasing alignment
-(vec2\/uvec2 = 8, float\/uint = 4).
+(binding 1, not generated).
 -}
 juliaComp :: ByteString
 juliaComp =
@@ -68,8 +72,7 @@ juliaComp =
 
 {- | Push-constant reflection: the @Push@ block becomes a Haskell record with a
 gl-block std430 Storable, and @pushConstantRanges@ derives the
-VkPushConstantRange. Fields are ordered by non-increasing alignment (mat4 =
-16, vec2 = 8, float\/int = 4) to satisfy the gl-block layout guardrail.
+VkPushConstantRange.
 -}
 pushComp :: ByteString
 pushComp =
@@ -100,8 +103,7 @@ pushComp =
 
 {- | SSBO arrays of structs: the @Particle@ element type is generated as a
 std430 record even though the wrapping @Particles@ block is a runtime array
-(not itself representable as a flat record). Fields are ordered by
-non-increasing alignment (vec3 = 16, vec2 = 8, float\/uint = 4).
+(not itself representable as a flat record).
 -}
 ssboStructComp :: ByteString
 ssboStructComp =
@@ -274,8 +276,7 @@ bdaComp =
 {- | 64-bit integer block members. A uint64_t\/int64_t occupies an 8-byte std430
 slot (alignment 8), exactly like a double — the regression fixture for
 scalar-width-faithful classification, so a 64-bit int is never laid out as a
-4-byte int. Fields are ordered by non-increasing alignment (8, 8, 4) to keep
-gl-block's Generic layout valid.
+4-byte int.
 
 int64 needs the Int64 capability, hence the vulkan1.1 target.
 -}
@@ -303,6 +304,169 @@ wideComp =
 
         void main() {
           sink[0] = uint(wide.hi) + uint(wide.lo) + wide.tag;
+        }
+      |]
+   )
+
+laneComp :: ByteString
+laneComp =
+  [comp|
+    #version 450
+
+    layout(local_size_x = 1) in;
+
+    layout(set = 0, binding = 0, std140) uniform Lanes {
+      float first;
+      vec3  sunDir;
+      float time;
+      uvec3 cells;
+      uint  frame;
+      ivec3 origin;
+      int   level;
+      vec2  jitter;
+    } lanes;
+
+    layout(set = 0, binding = 1, std430) writeonly buffer O {
+      vec4 o[];
+    };
+
+    void main() {
+      o[0] = vec4(lanes.sunDir, lanes.time);
+    }
+  |]
+
+blurComp :: ByteString
+blurComp =
+  [comp|
+    #version 450
+
+    layout(local_size_x = 1) in;
+
+    layout(set = 0, binding = 0, std140) uniform Blur {
+      float exposure;
+      vec4  weights[32][8];
+      float gamma;
+    } blur;
+
+    layout(set = 0, binding = 1, std430) writeonly buffer O {
+      vec4 o[];
+    };
+
+    void main() {
+      o[0] = blur.weights[0][0] * blur.exposure;
+    }
+  |]
+
+lightsComp :: ByteString
+lightsComp =
+  [comp|
+    #version 450
+
+    layout(local_size_x = 1) in;
+
+    struct Light {
+      vec3  position;
+      float radius;
+      vec4  tint;
+      int   kind;
+    };
+
+    layout(set = 0, binding = 0, std140) uniform Lights {
+      Light lights[200];
+    } all;
+
+    layout(set = 0, binding = 1, std430) writeonly buffer O {
+      vec4 o[];
+    };
+
+    void main() {
+      o[0] = all.lights[0].tint;
+    }
+  |]
+
+smallComp :: ByteString
+smallComp =
+  $( compileShaderQ
+       (Just "vulkan1.2")
+       "comp"
+       Nothing
+       [glsl|
+        #version 460
+        #extension GL_EXT_shader_explicit_arithmetic_types : require
+        #extension GL_EXT_shader_16bit_storage : require
+
+        layout(local_size_x = 1) in;
+
+        layout(set = 0, binding = 0, std430) buffer HalfBlur {
+          float16_t halfExposure;
+          f16vec4   halfWeights[32][8];
+          int16_t   shift;
+          uint16_t  mask;
+        } blur;
+
+        layout(set = 0, binding = 1, std140) uniform HalfBlur140 {
+          float16_t halfExposure;
+          f16vec4   halfWeights[32][8];
+          int16_t   shift;
+          uint16_t  mask;
+        } blur140;
+
+        layout(set = 0, binding = 3, std430) readonly buffer SmallLanes {
+          float16_t first;
+          f16vec3   sunDir;
+          float16_t time;
+          i16vec3   cells;
+          int16_t   level;
+          u16vec2   pair;
+          u16vec4   masks;
+        } small;
+
+        layout(set = 0, binding = 2, std430) writeonly buffer O {
+          vec4 o[];
+        };
+
+        void main() {
+          o[0] = vec4(blur.halfWeights[0][0]) + vec4(blur140.halfWeights[0][0]) + vec4(small.masks);
+        }
+      |]
+   )
+
+looseComp :: ByteString
+looseComp =
+  $( compileShaderQ
+       (Just "vulkan1.2")
+       "comp"
+       Nothing
+       [glsl|
+        #version 460
+        #extension GL_EXT_scalar_block_layout : require
+
+        layout(local_size_x = 1) in;
+
+        layout(set = 0, binding = 0, std430) uniform Tight {
+          float taps[4];
+        } tight;
+
+        layout(set = 0, binding = 1, std430) writeonly buffer O {
+          vec4 o[];
+        };
+
+        struct Pair {
+          float a;
+          vec3  b;
+        };
+
+        layout(set = 0, binding = 2, scalar) uniform Unaligned {
+          Pair pair;
+        } unaligned;
+
+        layout(set = 0, binding = 3, scalar) uniform Tail {
+          vec3 direction;
+          vec3 color;
+        } unpadded;
+
+        void main() {
+          o[0] = vec4(tight.taps[0] + unaligned.pair.b.x + unpadded.color.x);
         }
       |]
    )

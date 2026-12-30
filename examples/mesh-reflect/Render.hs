@@ -23,7 +23,7 @@ import Data.Word (Word32)
 import Foreign.Ptr (castPtr)
 import Foreign.Storable (peekElemOff, poke, sizeOf)
 import qualified Geomancy.Mat4 as Mat4
-import Geomancy.Vec3 (vec3)
+import Geomancy.Vec3 (packed)
 import Geomancy.Vec4 (vec4)
 import HeadlessBoot (submitAndWait)
 import ImageReadback (copyImageToHost, makeReadbackImage)
@@ -68,9 +68,9 @@ light.
 -}
 meshVertices :: [Vertex]
 meshVertices =
-  [ Vertex{position = vec3 0.0 (-0.7) 0.5, normal = vec3 0.0 (-1.0) 0.6, color = vec3 1 1 1}
-  , Vertex{position = vec3 (-0.7) 0.6 0.5, normal = vec3 0.0 1.0 0.6, color = vec3 1 1 1}
-  , Vertex{position = vec3 0.7 0.6 0.5, normal = vec3 0.0 1.0 0.6, color = vec3 1 1 1}
+  [ Vertex{position = packed 0.0 (-0.7) 0.5, normal = packed 0.0 (-1.0) 0.6, color = packed 1 1 1}
+  , Vertex{position = packed (-0.7) 0.6 0.5, normal = packed 0.0 1.0 0.6, color = packed 1 1 1}
+  , Vertex{position = packed 0.7 0.6 0.5, normal = packed 0.0 1.0 0.6, color = packed 1 1 1}
   ]
 
 vertexCount :: Word32

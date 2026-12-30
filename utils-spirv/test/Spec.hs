@@ -13,49 +13,60 @@ module Main (main) where
 
 import Data.Bits ((.|.))
 import Data.Either (isLeft)
-import Data.Int (Int32, Int64)
+import Data.Int (Int16, Int32, Int64)
 import Data.List (sortOn)
 import Data.Maybe (isJust)
 import Data.Proxy (Proxy (..))
 import Data.Vector qualified as V
 import Data.Vector.Storable qualified as VS
-import Data.Word (Word32, Word64)
+import Data.Word (Word32, Word64, Word8)
 import Foreign.Marshal.Alloc (allocaBytes)
+import Foreign.Marshal.Array (peekArray)
 import Foreign.Marshal.Utils (fillBytes)
-import Foreign.Ptr (castPtr)
+import Foreign.Ptr (Ptr, castPtr)
 import Foreign.Storable (Storable (..))
 import GHC.Generics (Generic)
 import Geomancy qualified
+import Geomancy.F16Vec3 qualified
+import Geomancy.I16Vec3 qualified
+import Geomancy.IVec3 qualified
 import Geomancy.Mat4 (identity)
+import Geomancy.Tile qualified as Tile
 import Geomancy.UVec2 (uvec2)
+import Geomancy.UVec3 qualified
 import Geomancy.Vec2 (Vec2, vec2)
-import Geomancy.Vec3 (vec3)
+import Geomancy.Vec3 qualified
 import Geomancy.Vec4 (Vec4, vec4)
 import Graphics.Gl.Block (Block, Std140 (..), Std430 (..))
-import Language.Haskell.TH (Type (AppT, ConT), mkName)
+import Language.Haskell.TH (Type (AppT, ConT), mkName, recover, stringE)
+import Numeric.Half (Half)
 import Test.Tasty
 import Test.Tasty.HUnit
 
 import Vulkan.Core10 qualified as Vk
 
+import Data.SpirV.Reflect.DescriptorBinding qualified
+import Data.SpirV.Reflect.Enums.DescriptorType qualified as R
 import Data.SpirV.Reflect.FFI (loadBytes)
+import Data.SpirV.Reflect.Module qualified
 import Vulkan.Utils.SpirV.Array qualified as Array
 import Vulkan.Utils.SpirV.Buffer (allocArrayBuffer, newBuffer, readBuffer, readBufferElem, writeBufferElem)
 import Vulkan.Utils.SpirV.Descriptors (descriptorSetLayoutInfos, mergedDescriptorSetLayoutInfos, mergedPushConstantRanges, pushConstantRanges)
 import Vulkan.Utils.SpirV.DeviceAddress (DeviceAddress (..))
-import Vulkan.Utils.SpirV.Layout (ArraySize (..), FieldType (..), fromFields, normalize)
+import Vulkan.Utils.SpirV.Layout (ArraySize (..), FieldType (..), fromFields, layoutOf, misplacedMember, normalize)
 import Vulkan.Utils.SpirV.Layout qualified
-import Vulkan.Utils.SpirV.Signature (ArrayOf, Fits, Sig, knownLayoutInstance, layoutSig)
+import Vulkan.Utils.SpirV.Signature (ArrayOf, Fits, KnownLayout, Sig, knownLayoutInstance, layoutSig)
 import Vulkan.Utils.SpirV.Specialization (specializationConstants, specializationMapEntries)
 import Vulkan.Utils.SpirV.Stage (CompatibleResources, KnownLayoutSig (..), MatchInterface, linkStages, matchInterface, mergeLayout, reflectPipelineLayoutSigBytes, reflectStageSigBytes, stageInfoOf)
 import Vulkan.Utils.SpirV.Stage qualified
 import Vulkan.Utils.SpirV.Stage qualified as StageInfo (StageInfo (..))
-import Vulkan.Utils.SpirV.TH (reflectShaderTypesBytes)
-import Vulkan.Utils.SpirV.Types (LayoutMode (..), MemberShape (..), NumericType (..), ScalarType (..), geomancyTypeMap, linearTypeMap)
+import Vulkan.Utils.SpirV.TH (reflectShaderTypesBytes, reflectShaderTypesBytesWith)
+import Vulkan.Utils.SpirV.Types (LayoutMode (..), MemberShape (..), NumericType (..), ScalarType (..), geomancyTypeMap, linearTypeMap, scalarWidth)
 import Vulkan.Utils.SpirV.VertexInput (vertexInputAttributes, vertexInputBinding, vertexInputState)
 
 import Fixtures qualified
 import LayoutSpec qualified
+import TileMap (tileMap)
 
 -- Generate the @Params@ record from the quasiquoted compute fixture.
 reflectShaderTypesBytes Fixtures.juliaComp
@@ -88,6 +99,14 @@ reflectShaderTypesBytes Fixtures.bdaComp
 -- Generate @Wide@: a std430 push-constant block with 64-bit integer members
 -- (@uint64_t hi@ / @int64_t lo@), which must occupy 8-byte slots like a double.
 reflectShaderTypesBytes Fixtures.wideComp
+
+reflectShaderTypesBytes Fixtures.laneComp
+
+reflectShaderTypesBytesWith tileMap Fixtures.blurComp
+
+reflectShaderTypesBytes Fixtures.lightsComp
+
+reflectShaderTypesBytesWith tileMap Fixtures.smallComp
 
 -- A std430 element whose array stride (32) exceeds its packed size (20): vec4 @0
 -- + float @16 -> size 20, rounded up to its 16-byte alignment for the stride.
@@ -213,8 +232,13 @@ main =
           -- linearTypeMap is a worked example of the parametric case with no Block
           -- instances to splice against yet, so these pure checks pin its spelling.
           [ testCase "geomancy: scalar in name, single qualifier" $ do
-              geomancyTypeMap (NumericType STFloat (ShVector 3) []) @?= Just (ConT (mkName "Geomancy.Vec3"))
+              geomancyTypeMap (NumericType STFloat (ShVector 4) []) @?= Just (ConT (mkName "Geomancy.Vec4"))
+              geomancyTypeMap (NumericType STFloat (ShVector 3) []) @?= Just (ConT (mkName "Geomancy.Vec3.Packed"))
+              geomancyTypeMap (NumericType STUInt (ShVector 3) []) @?= Just (ConT (mkName "Geomancy.UVec3.Packed"))
               geomancyTypeMap (NumericType STUInt (ShVector 2) []) @?= Just (ConT (mkName "Geomancy.UVec2"))
+              geomancyTypeMap (NumericType STHalf (ShVector 4) []) @?= Just (ConT (mkName "Geomancy.F16Vec4"))
+              geomancyTypeMap (NumericType STInt16 (ShVector 3) []) @?= Just (ConT (mkName "Geomancy.I16Vec3.Packed"))
+              geomancyTypeMap (NumericType STUInt16 (ShVector 2) []) @?= Just (ConT (mkName "Geomancy.U16Vec2"))
               geomancyTypeMap (NumericType STFloat (ShMatrix 4 4) []) @?= Just (ConT (mkName "Geomancy.Mat4"))
           , testCase "linear: parametric, scalar applied" $ do
               linearTypeMap (NumericType STFloat (ShVector 3) []) @?= Just (AppT (ConT (mkName "Linear.V3")) (ConT ''Float))
@@ -508,6 +532,67 @@ main =
               null (toL vis.vertexAttributeDescriptions) @? "no attributes"
           ]
       , testGroup
+          "records write exactly the slots the shader declares"
+          [ testCase "Params" $ writesDeclaredSlots params
+          , testCase "Push" $ writesDeclaredSlots pushc
+          , testCase "Particle" $ writesDeclaredSlots particle
+          , testCase "Material" $ writesDeclaredSlots mat
+          , testCase "Scene" $ writesDeclaredSlots scene
+          , testCase "Kernel140" $ writesDeclaredSlots k140
+          , testCase "Kernel430" $ writesDeclaredSlots k430
+          , testCase "Grid140" $ writesDeclaredSlots g140
+          , testCase "Grid430" $ writesDeclaredSlots g430
+          , testCase "Wide" $ writesDeclaredSlots wide
+          , testCase "Lanes" $ writesDeclaredSlots lanes
+          , testCase "Blur" $ writesDeclaredSlots blur
+          , testCase "Lights" $ writesDeclaredSlots lights
+          , testCase "HalfBlur" $ writesDeclaredSlots halfBlur
+          , testCase "HalfBlur140" $ writesDeclaredSlots halfBlur140
+          , testCase "SmallLanes" $ writesDeclaredSlots smallLanes
+          ]
+      , testCase "a scalar fills the fourth lane of a 3-component vector" $ do
+          (time, frame, level) <- allocaBytes (sizeOf lanes) $ \ptr -> do
+            poke (castPtr ptr) lanes
+            (,,)
+              <$> (peekByteOff ptr 28 :: IO Float)
+              <*> (peekByteOff ptr 44 :: IO Word32)
+              <*> (peekByteOff ptr 60 :: IO Int32)
+          (time, frame, level) @?= (42, 43, 44)
+      , testCase "a scalar fills the fourth lane of a 16-bit 3-component vector" $ do
+          (time, level) <- allocaBytes (sizeOf smallLanes) $ \ptr -> do
+            poke (castPtr ptr) smallLanes
+            (,)
+              <$> (peekByteOff ptr 14 :: IO Half)
+              <*> (peekByteOff ptr 22 :: IO Int16)
+          (time, level) @?= (42, 44)
+      , testGroup
+          "tiles from a custom TypeMap"
+          [ testCase "float rows are read back as weights[y][x / 4][x % 4]" $ do
+              written <- allocaBytes (sizeOf blur) $ \ptr -> do
+                poke (castPtr ptr) blur
+                sequence [peekByteOff ptr (16 + 128 * y + 4 * x) :: IO Float | y <- [0 .. 31], x <- [0 .. 31]]
+              written @?= [fromIntegral (100 * y + x) | y <- [0 .. 31 :: Int], x <- [0 .. 31 :: Int]]
+          , testCase "half rows are contiguous in std430" $ do
+              written <- allocaBytes (sizeOf halfBlur) $ \ptr -> do
+                poke (castPtr ptr) halfBlur
+                sequence [peekByteOff ptr (8 + 64 * y + 2 * x) :: IO Half | y <- [0 .. 31], x <- [0 .. 31]]
+              written @?= [fromIntegral (y - x) | y <- [0 .. 31 :: Int], x <- [0 .. 31 :: Int]]
+          ]
+      , testCase "a uniform block with std430 offsets is refused" $
+          $( recover
+               (stringE "refused")
+               (reflectShaderTypesBytes Fixtures.looseComp >> stringE "accepted")
+           )
+            @?= ("refused" :: String)
+      , testCase "the refusal names the member and both positions" $ do
+          m <- loadBytes Fixtures.looseComp
+          let refusals = [msg | (mode, td, Just block) <- uniformBlocks m, Right l <- [layoutOf mode td], Just msg <- [misplacedMember l block]]
+          refusals
+            @?= [ "member 'taps' has array stride 4 in the shader, but 16 in std140"
+                , "member 'b' has offset 4 in the shader, but 16 in std140"
+                , "member 'color' has offset 12 in the shader, but 16 in std140"
+                ]
+      , testGroup
           "type-level signatures"
           [ testCase "a record's Sig reflects back to its value-level offset map (the oracle)" $
               -- Push: mat4 @0, vec2 @64, float @72, int @76, size 80.
@@ -670,7 +755,7 @@ main =
         }
     particle =
       Particle
-        { position = vec3 (-1) 0 0
+        { position = Geomancy.Vec3.packed (-1) 0 0
         , velocity = vec2 3 4
         , mass = 1.5
         , flags = 7
@@ -694,4 +779,70 @@ main =
         :: Array.Array 3 (Array.Array 4 Float)
     g430 = Grid430{head = vec4 9 0 0 0, grid = grid}
     g140 = Grid140{head = vec4 9 0 0 0, grid = grid}
+    lanes =
+      Lanes
+        { first = 41
+        , sunDir = Geomancy.Vec3.packed 1 2 3
+        , time = 42
+        , cells = Geomancy.UVec3.packed 4 5 6
+        , frame = 43
+        , origin = Geomancy.IVec3.packed 7 8 9
+        , level = 44
+        , jitter = vec2 1 2
+        }
+    blur =
+      Blur
+        { exposure = 1
+        , weights = Tile.generate \x y -> fromIntegral (100 * y + x)
+        , gamma = 2
+        }
+    halfTile = Tile.generate \x y -> fromIntegral (y - x)
+    halfBlur = HalfBlur{halfExposure = 1, halfWeights = halfTile, shift = -2, mask = 3}
+    halfBlur140 = HalfBlur140{halfExposure = 1, halfWeights = halfTile, shift = -2, mask = 3}
+    smallLanes =
+      SmallLanes
+        { first = 41
+        , sunDir = Geomancy.F16Vec3.packed 1 2 3
+        , time = 42
+        , cells = Geomancy.I16Vec3.packed 4 5 6
+        , level = 44
+        , pair = Geomancy.u16vec2 7 8
+        , masks = Geomancy.u16vec4 9 10 11 12
+        }
+    lights =
+      Lights
+        { lights =
+            Array.unsafeFromList
+              [ Light
+                  { position = Geomancy.Vec3.packed i i i
+                  , radius = i
+                  , tint = vec4 i i i i
+                  , kind = 1
+                  }
+              | i <- [1 .. 200]
+              ]
+        }
     toL = foldr (:) []
+    uniformBlocks m =
+      [ (Std140Layout, td, b.block)
+      | b <- V.toList m.descriptor_bindings
+      , b.descriptor_type == R.DESCRIPTOR_TYPE_UNIFORM_BUFFER
+      , Just td <- [b.type_description]
+      ]
+
+writesDeclaredSlots :: forall a. (KnownLayout a, Storable a) => a -> Assertion
+writesDeclaredSlots record = do
+  signature.size @?= Just (sizeOf record)
+  overZeros <- writeOver 0x00
+  overOnes <- writeOver 0xFF
+  [i | (i, True) <- zip [0 ..] (zipWith (==) overZeros overOnes)]
+    @?= [slot.offset + byte | slot <- signature.slots, byte <- [0 .. scalarWidth slot.scalar - 1]]
+  where
+    signature = layoutSig @a
+
+    writeOver :: Word8 -> IO [Word8]
+    writeOver fill =
+      allocaBytes (sizeOf record) \ptr -> do
+        fillBytes ptr fill (sizeOf record)
+        poke (castPtr ptr) record
+        peekArray (sizeOf record) (ptr :: Ptr Word8)

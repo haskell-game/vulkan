@@ -35,6 +35,7 @@ module Pathtracer
 import Control.Monad.Trans.Resource (ResourceT)
 import Data.Word (Word32)
 import qualified Geomancy
+import qualified Geomancy.Vec3
 import Graphics.Gl.Block (Std140 (..), Std430 (..))
 import qualified Vulkan.Core10 as Vk
 import Vulkan.Core12.Promoted_From_VK_KHR_buffer_device_address (PhysicalDeviceBufferDeviceAddressFeatures (..))
