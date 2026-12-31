@@ -13,8 +13,6 @@ in runCommand "vulkan-gen" {
     asciidoctor
     gnumake
     nodejs
-    nodePackages.he
-    nodePackages.escape-string-regexp
     git
   ];
 } ''

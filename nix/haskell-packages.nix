@@ -124,13 +124,11 @@ let
         src = pkgs.fetchFromGitHub {
           owner = "mpickering";
           repo = "hs-speedscope";
-          rev = "5a77aeb163e07dc63769d4e0a659e5821cdee527";
-          sha256 = "0q9kdlxhm37f260v4ydmznwmmsaa4w9mq3fh2iivj792y6ybmp5j";
+          rev = "191cf7d472a6644b438e2c9f7b6175ef283f41c4";
+          sha256 = "0y0hzqz1jr79jzzxd7pkra7vzyiwnn79b2bbq1vd7yw9i31qla8b";
         };
       } super.hs-speedscope));
       opentelemetry-extra = markUnbroken (dontCheck super.opentelemetry-extra);
-
-      binary-orphans = addBuildDepend self.OneTuple super.binary-orphans;
 
       #
       # Dependencies for vulkan-utils-spirv, absent or too old in nixpkgs
@@ -141,37 +139,16 @@ let
         ver = "0.4.2.0";
         sha256 = "1naxpy9hzgbscxf2kyg3al1acq442s744bgpb0xlgk6cq3iaynn6";
       } { });
-      fragr = self.callHackageDirect {
-        pkg = "fragr";
-        ver = "0.1.0.0";
-        sha256 = "18fpxbd4ghcnillzdn3xfj6xl3dmvgvww1bzkhaj6wifg6nlzfvs";
-      } { };
       gl-block = self.callHackageDirect {
         pkg = "gl-block";
         ver = "1.2";
         sha256 = "0zfh9ss6vmahwxz3sdv59hmyh98cw5dhamp6pkq5jddc1xx92wkg";
-      } { };
-      spirv-enum = self.callHackageDirect {
-        pkg = "spirv-enum";
-        ver = "1.104.350.0";
-        sha256 = "0pmj7a0sqvx2nlk7fl1yqlljxdrf91l0rzaa42fwjb39qg9hxzcf";
       } { };
       spirv-reflect-ffi = self.callHackageDirect {
         pkg = "spirv-reflect-ffi";
         ver = "0.4.2";
         sha256 = "0gn9r0sqmhmc40h41ml4212cpw15wwbq0npv5kzwdn3zfszac671";
       } { };
-      spirv-reflect-types = self.callHackageDirect {
-        pkg = "spirv-reflect-types";
-        ver = "0.4";
-        sha256 = "1v5bip44jmzmcnlhjf8ckx8zz05f7fsx4d2idlkqs6q09zd7cb6n";
-      } { };
-      # dontCheck: test suite wants base >= 4.18
-      webcolor-labels = dontCheck (self.callHackageDirect {
-        pkg = "webcolor-labels";
-        ver = "0.1.0.0";
-        sha256 = "1cwjz31xiya9wmy0h0srn4f6brd4xh4hi0rh5ry80vkwqz7f3fhm";
-      } { });
 
       #
       # Dependencies for the glitch-post example, absent or too old in nixpkgs
@@ -182,18 +159,6 @@ let
         rev = "df3608625b4cd601f6081799de238b27be89bbff";
         sha256 = "sha256-OhTnvEhT/qu62asg8DnCp/kEbqpJ9pwZO4fUVFVi340=";
       }) { };
-      openal-ffi = self.callHackageDirect {
-        pkg = "openal-ffi";
-        ver = "0.0.2";
-        sha256 = "0la6c1hdxljk4rcj87n1dx7lp4s47va3gx9wjgbn42jl6iwqsr17";
-      } { };
-
-      #
-      # Overrides for generate
-      #
-      pandoc = appendPatch ../generate-new/patches/pandoc-haddock-tables.patch
-        super.pandoc;
-      fourmolu = doJailbreak super.fourmolu;
     } // pkgs.lib.optionalAttrs hoogle {
       ghc = super.ghc // { withPackages = super.ghc.withHoogle; };
       ghcWithPackages = super.ghcWithPackages.override { withHoogle = true; };

@@ -11,6 +11,8 @@ module Haskell
   , typeNameWithModule
   , mkVar
   , (~>)
+  , tupleType
+  , publicName
   , arrowUniqueVars
   , module Haskell.Name
   ) where
@@ -22,7 +24,9 @@ import qualified Data.Text                     as T
 import           Prettyprinter
 import qualified Data.Vector                   as V
 import           Language.Haskell.TH
-import           Polysemy
+import           Language.Haskell.TH.Syntax     ( Name(..), NameFlavour(..), PkgName(..) )
+import qualified Language.Haskell.TH.Syntax    as TH
+import           Polysemy                hiding ( transform )
 import           Polysemy.Input
 import           Prelude                        ( head
                                                 , unwords
@@ -67,8 +71,12 @@ renderType' importer t = do
   RenderParams {..} <- input
   let removeModules = transformBi
         (\n ->
-          if V.elem n alwaysQualifiedNames then n else mkName . nameBase $ n
+          if V.elem n alwaysQualifiedNames then n else mkName . sourceName $ n
         )
+      sourceName n = if n == ''() then "()" else nameBase n
+      bracketInfix = transform $ \case
+        i@InfixT{} -> ParensT i
+        i          -> i
   traverse_
     importer
     [ n | n <- childrenBi t, not (isLower (Prelude.head (nameBase n))) ] -- TODO: do this properly
@@ -78,6 +86,7 @@ renderType' importer t = do
     . unwords
     . words
     . pprint
+    . bracketInfix
     . removeModules
     $ t
 
@@ -113,6 +122,23 @@ infixl 2 :@
 infixr 1 ~>, `arrowUniqueVars`
 (~>) :: Type -> Type -> Type
 a ~> b = ArrowT :@ a :@ b
+
+tupleType :: [Type] -> Type
+tupleType = \case
+  [t] -> ParensT t
+  ts  -> foldl' (:@) (TupleT (length ts)) ts
+
+publicName :: Name -> Name
+publicName = \case
+  Name occ (NameG space _ (TH.ModName m))
+    | Just m' <- T.stripPrefix "GHC.Internal." (T.pack m)
+    -> Name occ . NameG space (PkgName "base") . TH.ModName . T.unpack $ public m'
+  n -> n
+ where
+  public m | T.takeWhile (/= '.') m `elem` baseRoots = m
+           | otherwise = "GHC." <> m
+  baseRoots =
+    ["Control", "Data", "Foreign", "Numeric", "System", "Text", "Type"]
 
 arrowUniqueVars :: Type -> Type -> Type
 arrowUniqueVars l r =

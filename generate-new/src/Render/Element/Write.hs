@@ -12,15 +12,17 @@ import qualified Data.ByteString               as BS
 import qualified Data.Map                      as Map
 import qualified Data.Set                      as Set
 import           Data.Set                       ( unions )
-import           Data.Text                     as T
-import           Data.Text.Encoding            as T
+import qualified Data.Text                     as T
+import qualified Data.Text.Encoding            as T
 import qualified Data.Vector.Extra             as V
 import           Data.Vector.Extra              ( Vector )
+import           Foreign.C.String               ( CString )
 import           Foreign.Ptr
 import           Language.Haskell.TH            ( mkName
                                                 , nameBase
                                                 , nameModule
                                                 )
+import           GHC.TypeLits                   ( ErrorMessage, TypeError )
 import qualified Ormolu
 import qualified Ormolu.Config as Ormolu
 import           Polysemy
@@ -43,6 +45,7 @@ import           Control.Exception.Base         ( catch )
 import           Documentation
 import           Documentation.Haddock
 import           Error
+import           Haskell                        ( publicName )
 import           Haskell.Name
 import qualified Prelude
 import           Render.Element
@@ -187,6 +190,7 @@ renderModule out boot getDoc findModule findLocalModule (Segment modName unsorte
             pure i { importName = n }
           )
       . Relude.toList
+      . Set.map (\i -> i { importName = publicName (importName i) })
       . unions
       $ (reImports <$> V.toList es)
       )
@@ -368,7 +372,7 @@ renderImport' findModule getName getNameSpace (Import n qual children withAll so
       (V.singleton (spec <> baseP <> childrenDoc))
 
 fixOddImport :: Name -> Maybe Name
-fixOddImport n = fromMaybe (Just n) (lookup n fixes)
+fixOddImport n = fromMaybe (Just n) (lookup n (first publicName <$> fixes))
  where
   fixes =
     [ -- Prelude types
@@ -404,6 +408,9 @@ fixOddImport n = fromMaybe (Just n) (lookup n fixes)
     , ('typeRep, Just (mkName "Type.Reflection.typeRep"))
     , (''TypeRep, Just (mkName "Type.Reflection.TypeRep"))
     , ('coerce     , Just (mkName "Data.Coerce.coerce"))
+    , (''CString   , Just (mkName "Foreign.C.String.CString"))
+    , (''TypeError , Just (mkName "GHC.TypeLits.TypeError"))
+    , (''ErrorMessage, Just (mkName "GHC.TypeLits.ErrorMessage"))
     ,
       -- Other
       (''ByteString, Just (mkName "Data.ByteString.ByteString"))

@@ -1,9 +1,8 @@
 let
   nixpkgsSrc = builtins.fetchTarball {
     url =
-      "https://github.com/nixos/nixpkgs/archive/fad51abd42ca17a60fc1d4cb9382e2d79ae31836.tar.gz"; # refs/heads/nixos-unstable
-      # "https://github.com/expipiplus1/nixpkgs/archive/79cb423531c178af07353e2285a17abe3073e306.tar.gz"; # refs/heads/ellie-ghcHEAD
-    sha256 = "0jzy84zgjgblp2ph3kb2kj5z2k05vagn6ms5m80pjr2g27m6hr37";
+      "https://github.com/nixos/nixpkgs/archive/0a961f2ba865a8881a7689536f72d7a37a9b0c9b.tar.gz"; # refs/heads/nixos-unstable
+    sha256 = "06qm95wfpcdspg6xybpgx1fx311cwwaygki4c3a7n1v8vna42lbh";
   };
 
 in import nixpkgsSrc { }

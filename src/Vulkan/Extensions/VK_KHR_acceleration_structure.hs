@@ -1291,12 +1291,10 @@ import Data.ByteString.Unsafe (unsafeUseAsCString)
 import Data.Coerce (coerce)
 import Control.Monad.Trans.Class (lift)
 import Control.Monad.Trans.Cont (evalContT)
-import Control.Monad.Trans.Cont (runContT)
 import Data.Vector (generateM)
 import qualified Data.Vector (imapM_)
 import qualified Data.Vector (length)
 import qualified Data.Vector (null)
-import Foreign.C.Types (CSize(..))
 import Vulkan.CStruct (FromCStruct)
 import Vulkan.CStruct (FromCStruct(..))
 import Vulkan.CStruct (ToCStruct)
@@ -1312,6 +1310,7 @@ import Foreign.C.Types (CFloat)
 import Foreign.C.Types (CFloat(..))
 import Foreign.C.Types (CFloat(CFloat))
 import Foreign.C.Types (CSize)
+import Foreign.C.Types (CSize(..))
 import Foreign.C.Types (CSize(CSize))
 import Foreign.Storable (Storable)
 import Foreign.Storable (Storable(peek))
@@ -1332,6 +1331,7 @@ import Data.ByteString (ByteString)
 import Data.Kind (Type)
 import Control.Monad.Trans.Cont (ContT(..))
 import Data.Vector (Vector)
+import Control.Monad.Trans.Cont (runContT)
 import Vulkan.CStruct.Utils (advancePtrBytes)
 import Vulkan.Core10.FundamentalTypes (bool32ToBool)
 import Vulkan.Core10.FundamentalTypes (boolToBool32)
@@ -3052,8 +3052,8 @@ foreign import ccall
 --
 -- A 'AccelerationStructureBuildRangeInfoKHR' structure is not used when
 -- building an acceleration structure with any of the following geometry
--- types, and /must/ be NULL:
--- __'GEOMETRY_TYPE_DENSE_GEOMETRY_FORMAT_TRIANGLES_AMDX'__
+-- types, and /must/ be NULL: __
+-- 'GEOMETRY_TYPE_DENSE_GEOMETRY_FORMAT_TRIANGLES_AMDX' __
 -- 'GEOMETRY_TYPE_MICROMAP_KHR'
 --
 -- The required alignment of the device addresses passed in to parameters

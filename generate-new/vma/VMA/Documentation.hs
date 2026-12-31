@@ -70,6 +70,18 @@ loadHeaderDocumentation f = do
   txt <- liftIO $ T.readFile f
   fromEither (docBookHeaderToDocumentation isValidDoc txt)
 
+readDoxygenDocBook :: Text -> Either Text Pandoc
+readDoxygenDocBook =
+  fmap (bottomUp boldTitle) . first show . runPure . readDocBook def . listings
+ where
+  listings =
+    T.replace "<literallayout><computeroutput>" "<programlisting>"
+      . T.replace "</computeroutput></literallayout>" "</programlisting>"
+  boldTitle = \case
+    Div formal@(_, ["formalpara"], _) (Div (_, ["title"], _) [Plain title] : body)
+      -> Div formal (Para [Strong title] : body)
+    block -> block
+
 docBookHeaderToDocumentation
   :: (Documentee -> Bool)
   -- ^ Is a valid documentee name
@@ -77,8 +89,7 @@ docBookHeaderToDocumentation
   -- ^ The docbook string
   -> Either Text [Documentation]
 docBookHeaderToDocumentation isValidDoc db = do
-  let readerOptions = def
-  pandoc <- first show $ runPure (readDocBook readerOptions db)
+  pandoc <- readDoxygenDocBook db
   splitHeaderDocumentation isValidDoc pandoc
 
 docBookStructToDocumentation
@@ -88,8 +99,7 @@ docBookStructToDocumentation
   -- ^ The docbook string
   -> Either Text [Documentation]
 docBookStructToDocumentation isValidDoc db = mdo
-  let readerOptions = def
-  pandoc             <- first show $ runPure (readDocBook readerOptions db)
+  pandoc             <- readDoxygenDocBook db
   (removed, subDocs) <- splitStructDocumentation name pandoc
   name               <- guessDocumentee isValidDoc removed
   pure $ Documentation (TopLevel name) removed : subDocs

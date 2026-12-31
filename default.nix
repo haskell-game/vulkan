@@ -6,14 +6,14 @@ let
     import ./nix/haskell-packages.nix { inherit pkgs compiler hoogle; };
 
   tools = with pkgs; [
-    pkgconfig
+    pkg-config
     asciidoctor
     python3
     doxygen
     vulkan-validation-layers
   ];
 
-  generator-ghc-version = "9.2.4";
+  generator-ghc-version = "9.12";
 
   packages = p:
     with p;
@@ -22,7 +22,7 @@ let
       (pkgs.haskell.lib.dontCheck VulkanMemoryAllocator)
     ] else
       [ vulkan vulkan-utils vulkan-utils-spirv vulkan-utils-framegraph vulkan-init-sdl2 vulkan-init-glfw VulkanMemoryAllocator vulkan-examples openxr ]
-      ++ pkgs.lib.optional (p.ghc.version == generator-ghc-version) generate-new;
+      ++ pkgs.lib.optional (pkgs.lib.versions.majorMinor p.ghc.version == generator-ghc-version) generate-new;
 
 in if forShell then
   haskellPackages.shellFor {

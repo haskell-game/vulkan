@@ -156,7 +156,7 @@
 --
 -- == Examples
 --
--- __Printing Tool Information__
+-- Printing Tool Information
 --
 -- > uint32_t num_tools;
 -- > VkPhysicalDeviceToolPropertiesEXT *pToolProperties;

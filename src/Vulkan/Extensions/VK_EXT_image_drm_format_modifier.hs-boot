@@ -427,6 +427,8 @@
 -- However, Vulkan differs from EGL and GBM with regards to image creation
 -- in the following ways:
 --
+-- Differences in Image Creation
+--
 -- -   __Undedicated allocation by default.__ When importing or exporting a
 --     set of dma_bufs as an @EGLImage@ or @gbm_bo@, common practice
 --     mandates that each dma_buf’s memory be dedicated (in the sense of
@@ -455,6 +457,8 @@
 --
 -- The above differences complicate the potential inference of plane size
 -- in Vulkan. Consider the following problematic cases:
+--
+-- Problematic Plane Size Calculations
 --
 -- -   __Padding.__ Some plane of the image may require
 --     implementation-dependent padding.

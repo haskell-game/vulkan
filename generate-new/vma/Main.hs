@@ -616,6 +616,7 @@ cpp incs f = mapException (\e -> e { eceStdout = mempty }) $ readProcessStdout_
   (proc
     "cpp"
     ([ f
+     , "-std=gnu17"
      , "-DVMA_NOT_NULL=_Nonnull"
      , "-DVMA_NULLABLE=_Nullable"
      , "-DVMA_LEN_IF_NOT_NULL(len)=__attribute__((" <> lenAttrName <> "(len)))"

@@ -322,7 +322,7 @@ foreign import ccall
 --     @descriptorUpdateTemplate@ /must/ have been created, allocated, or
 --     retrieved from @device@
 --
--- __API Example__
+-- API Example
 --
 -- > struct AppBufferView {
 -- >     VkBufferView bufferView;

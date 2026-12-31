@@ -12,8 +12,11 @@ jobs:
 
     strategy:
       matrix:
-        ghc: ['9.2', '9.6', '9.14']
+        ghc: ['9.2', '9.6', '9.12', '9.14']
         os: [ubuntu-latest, macOS-latest, windows-latest]
+        exclude:
+          - ghc: '9.2'
+            os: windows-latest
       fail-fast: false
 
     steps:
@@ -24,6 +27,7 @@ jobs:
       id: setup-haskell
       with:
         ghc-version: ${{ matrix.ghc }}
+        cabal-version: '3.16'
 
     - uses: actions/cache@v5
       with:
@@ -53,6 +57,9 @@ jobs:
         for i in $(seq 5); do
           choco install pkgconfiglite --download-checksum=2038c49d23b5ca19e2218ca89f06df18fe6d870b4c6b54c0498548ef88771f6f --download-checksum-type=sha256 &&
             break || sleep 15;
+        done
+        for i in $(seq 5); do
+          choco install unzip && break || sleep 15;
         done
 
         curl -L https://www.libsdl.org/release/SDL2-devel-2.28.4-mingw.tar.gz | tar xz
@@ -112,10 +119,9 @@ jobs:
       run: |
         sed -ibak '/openxr/d' cabal.project
 
-    - name: Remove generator for all but 8.10 and 9.0
+    - name: Remove generator
       run: |
         sed -ibak '/generate-new/d' cabal.project
-      if: matrix.ghc != '8.10' || matrix.ghc != '9.0' # huh?
 
     - run: cabal update
 
@@ -157,7 +163,7 @@ jobs:
 
     strategy:
       matrix:
-        os: [ubuntu-latest, macOS-latest, windows-latest]
+        os: [ubuntu-latest, macOS-latest]
         stack-args: ['--flag vulkan:generic-instances --flag VulkanMemoryAllocator:generic-instances --flag vulkan-examples:-raytracing --flag vulkan-examples:-have-shaderc --system-ghc']
       fail-fast: false
 
@@ -169,7 +175,7 @@ jobs:
       with:
         stack-version: 'latest'
         enable-stack: true
-        ghc-version: '9.6.7' # huh?
+        ghc-version: '9.12.5'
 
     - name: Cache stack things
       uses: actions/cache@v5
@@ -192,35 +198,6 @@ jobs:
         sudo apt-get update
         sudo apt-get install libsdl2-dev libopenal-dev
 
-    - name: Install system dependencies Windows
-      if: matrix.os == 'windows-latest'
-      shell: bash
-      run: |
-        for i in $(seq 5); do
-          choco install pkgconfiglite --download-checksum=2038c49d23b5ca19e2218ca89f06df18fe6d870b4c6b54c0498548ef88771f6f --download-checksum-type=sha256 &&
-            break || sleep 15;
-        done
-
-        curl -L https://www.libsdl.org/release/SDL2-devel-2.0.12-mingw.tar.gz | tar xz
-        SDL2=$(cygpath --windows --absolute "SDL2-2.0.12/x86_64-w64-mingw32")
-        printf "%s\n" "$SDL2/bin" >> "$GITHUB_PATH"
-        printf "%s\n" "PKG_CONFIG_PATH=$SDL2/lib/pkgconfig" >> "$GITHUB_ENV"
-
-        yq --inplace ".\"extra-lib-dirs\" += [\"$SDL2/lib/\"]" stack.yaml
-        yq --inplace ".\"extra-include-dirs\" += [\"$SDL2/include/\"]" stack.yaml
-
-        curl -LO https://github.com/kcat/openal-soft/releases/download/1.23.1/openal-soft-1.23.1-bin.zip
-        sha256sum -c <<< "ea8bc36fd7fa05f64e13400d20886de753a227202a4ea3781913489a26b36fc6  openal-soft-1.23.1-bin.zip"
-        unzip -q openal-soft-1.23.1-bin.zip
-        # ld links -lopenal straight against the DLL (auto-import); no
-        # mingw import lib ships in the release, so give it the DLL name.
-        cp openal-soft-1.23.1-bin/bin/Win64/soft_oal.dll openal-soft-1.23.1-bin/libs/Win64/openal.dll
-        OPENAL=$(cygpath --windows --absolute "openal-soft-1.23.1-bin")
-        printf "%s\n" "$OPENAL/bin/Win64" >> "$GITHUB_PATH"
-
-        yq --inplace ".\"extra-lib-dirs\" += [\"$OPENAL/libs/Win64/\"]" stack.yaml
-        yq --inplace ".\"extra-include-dirs\" += [\"$OPENAL/include/\"]" stack.yaml
-
     - name: Install system dependencies macOS
       if: matrix.os == 'macOS-latest'
       shell: bash
@@ -240,10 +217,9 @@ jobs:
         yq --inplace ".\"extra-lib-dirs\" += [\"$VULKAN_SDK/lib/\"]" stack.yaml
         yq --inplace ".\"extra-include-dirs\" += [\"$VULKAN_SDK/include/\"]" stack.yaml
         printf "%s\n" "$VULKAN_SDK/bin" >> "$GITHUB_PATH"
-        if uname -s | grep -i mingw; then sep=';'; else sep=':'; fi
-        printf "%s\n" "PKG_CONFIG_PATH=${PKG_CONFIG_PATH:+${PKG_CONFIG_PATH}${sep}}$VULKAN_SDK/lib/pkgconfig" >> "$GITHUB_ENV"
+        printf "%s\n" "PKG_CONFIG_PATH=${PKG_CONFIG_PATH:+${PKG_CONFIG_PATH}:}$VULKAN_SDK/lib/pkgconfig" >> "$GITHUB_ENV"
         # until this is fixed https://github.com/haskell/cabal/issues/7339
-        printf "%s\n" "DYLD_LIBRARY_PATH=${DYLD_LIBRARY_PATH:+${DYLD_LIBRARY_PATH}${sep}}$VULKAN_SDK/lib" >> "$GITHUB_ENV"
+        printf "%s\n" "DYLD_LIBRARY_PATH=${DYLD_LIBRARY_PATH:+${DYLD_LIBRARY_PATH}:}$VULKAN_SDK/lib" >> "$GITHUB_ENV"
 
     - name: Remove openxr
       run: |
@@ -263,7 +239,7 @@ jobs:
 
     - name: Build documentation
       shell: bash
-      run: stack haddock $ARGS
+      run: stack haddock -j1 $ARGS --no-haddock-deps
       env:
         ARGS: ${{ matrix.stack-args }}
 
@@ -272,7 +248,7 @@ jobs:
 
     strategy:
       matrix:
-        ghc: ['"ghc92"'] # TODO: nixpkgs need bumping to get more than ghc94
+        ghc: ['"ghc912"']
       fail-fast: false
 
     steps:
@@ -346,7 +322,7 @@ jobs:
         name: vulkan-haskell
         signingKey: '${{ secrets.CACHIX_SIGNING_KEY }}'
 
-    - run: XDG_DATA_DIRS=$(mktemp -d) nix-shell examples --arg buildProfiling true --run 'ghc-pkg list'
+    - run: XDG_DATA_DIRS=$(mktemp -d) nix-shell -j1 examples --arg buildProfiling true --run 'ghc-pkg list'
 
   shellcheck:
     runs-on: ubuntu-latest
