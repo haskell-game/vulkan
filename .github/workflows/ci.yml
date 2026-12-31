@@ -14,6 +14,9 @@ jobs:
       matrix:
         ghc: ['9.2', '9.6', '9.12', '9.14']
         os: [ubuntu-latest, macOS-latest, windows-latest]
+        exclude:
+          - ghc: '9.2'
+            os: windows-latest
       fail-fast: false
 
     steps:
