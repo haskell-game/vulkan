@@ -23,6 +23,10 @@
 -- [__Extension and Version Dependencies__]
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#versions-1.3 Vulkan Version 1.3>
 --     and
+--         
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_KHR_extended_flags VK_KHR_extended_flags>
+--          or
+--         
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_KHR_maintenance5 VK_KHR_maintenance5>
 --     and
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_KHR_deferred_host_operations VK_KHR_deferred_host_operations>
@@ -1351,8 +1355,8 @@ foreign import ccall
 --     'Vulkan.Extensions.VK_ARM_data_graph_optical_flow.DATA_GRAPH_OPTICAL_FLOW_EXECUTE_INPUT_UNCHANGED_BIT_ARM',
 --     'Vulkan.Extensions.VK_ARM_data_graph_optical_flow.DATA_GRAPH_OPTICAL_FLOW_EXECUTE_REFERENCE_UNCHANGED_BIT_ARM',
 --     'Vulkan.Extensions.VK_ARM_data_graph_optical_flow.DATA_GRAPH_OPTICAL_FLOW_EXECUTE_INPUT_IS_PREVIOUS_REFERENCE_BIT_ARM',
---     or ename
---     VK_DATA_GRAPH_OPTICAL_FLOW_EXECUTE_REFERENCE_IS_PREVIOUS_INPUT_BIT_ARM
+--     or
+--     'Vulkan.Extensions.VK_ARM_data_graph_optical_flow.DATA_GRAPH_OPTICAL_FLOW_EXECUTE_REFERENCE_IS_PREVIOUS_INPUT_BIT_ARM'
 --     if @session@ was not created with
 --     'DATA_GRAPH_PIPELINE_SESSION_CREATE_OPTICAL_FLOW_CACHE_BIT_ARM'
 --
@@ -2570,8 +2574,8 @@ instance Zero DataGraphPipelineCompilerControlCreateInfoARM where
 -- -   #VUID-VkDataGraphPipelineCreateInfoARM-sType-unique# The @sType@
 --     value of each structure in the @pNext@ chain /must/ be unique
 --
--- -   #VUID-VkDataGraphPipelineCreateInfoARM-flags-parameter# @flags@
---     /must/ be a valid combination of
+-- -   #VUID-VkDataGraphPipelineCreateInfoARM-flags-parameter# If @flags@
+--     is not @0@, @flags@ /must/ be a valid combination of
 --     'Vulkan.Core14.Enums.PipelineCreateFlags2.PipelineCreateFlagBits2'
 --     values
 --
@@ -2852,7 +2856,7 @@ instance Zero DataGraphPipelineShaderModuleCreateInfoARM where
 -- -   #VUID-VkDataGraphPipelineSessionCreateInfoARM-flags-09853# If
 --     @flags@ contains
 --     'DATA_GRAPH_PIPELINE_SESSION_CREATE_PROTECTED_BIT_ARM' then a
---     'Vulkan.Extensions.VK_ARM_data_graph_neural_accelerator_statistics.DataGraphPipelineNeuralStatisticsCreateInfoARM'
+--     'Vulkan.Extensions.VK_ARM_data_graph_neural_accelerator_statistics.DataGraphPipelineSessionNeuralStatisticsCreateInfoARM'
 --     structure /must/ not be included in the @pNext@ chain
 --
 -- == Valid Usage (Implicit)
@@ -2869,8 +2873,8 @@ instance Zero DataGraphPipelineShaderModuleCreateInfoARM where
 --     @sType@ value of each structure in the @pNext@ chain /must/ be
 --     unique
 --
--- -   #VUID-VkDataGraphPipelineSessionCreateInfoARM-flags-parameter#
---     @flags@ /must/ be a valid combination of
+-- -   #VUID-VkDataGraphPipelineSessionCreateInfoARM-flags-parameter# If
+--     @flags@ is not @0@, @flags@ /must/ be a valid combination of
 --     'DataGraphPipelineSessionCreateFlagBitsARM' values
 --
 -- -   #VUID-VkDataGraphPipelineSessionCreateInfoARM-dataGraphPipeline-parameter#
@@ -3278,7 +3282,7 @@ data BindDataGraphPipelineSessionMemoryInfoARM = BindDataGraphPipelineSessionMem
   , -- | @memory@ is a 'Vulkan.Core10.Handles.DeviceMemory' object describing the
     -- device memory to attach.
     memory :: DeviceMemory
-  , -- | @memoryOffset@ is the start offset of the resion of @memory@ which is to
+  , -- | @memoryOffset@ is the start offset of the region of @memory@ which is to
     -- be bound to the data graph pipeline session.
     memoryOffset :: DeviceSize
   }

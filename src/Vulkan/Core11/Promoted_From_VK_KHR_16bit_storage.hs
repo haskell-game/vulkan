@@ -70,37 +70,37 @@ data PhysicalDevice16BitStorageFeatures = PhysicalDevice16BitStorageFeatures
     -- the @Block@ decoration /can/ have 16-bit integer and 16-bit
     -- floating-point members. If this feature is not enabled, 16-bit integer
     -- or 16-bit floating-point members /must/ not be used in such objects
-    -- unless
+    -- unless the
     -- <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#extension-features-storageBuffer8BitAccess storageBuffer8BitAccess>
     -- or
     -- <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#extension-features-uniformAndStorageBuffer8BitAccess uniformAndStorageBuffer8BitAccess>
-    -- are enabled or they are accessed in 32-bit multiples if
+    -- features are enabled or they are accessed in 32-bit multiples if the
     -- <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#features-shaderUntypedPointers shaderUntypedPointers>
-    -- is enabled. This also specifies whether shader modules /can/ declare the
-    -- @StorageBuffer16BitAccess@ capability.
+    -- feature is enabled. This also specifies whether shader modules /can/
+    -- declare the @StorageBuffer16BitAccess@ capability.
     storageBuffer16BitAccess :: Bool
   , -- | #extension-features-uniformAndStorageBuffer16BitAccess#
     -- @uniformAndStorageBuffer16BitAccess@ specifies whether objects in the
     -- @Uniform@ storage class with the @Block@ decoration /can/ have 16-bit
     -- integer and 16-bit floating-point members. If this feature is not
     -- enabled, 16-bit integer or 16-bit floating-point members /must/ not be
-    -- used in such objects unless
+    -- used in such objects unless the
     -- <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#extension-features-uniformAndStorageBuffer8BitAccess uniformAndStorageBuffer8BitAccess>
-    -- are enabled or they are accessed in 32-bit multiples if
+    -- are enabled or they are accessed in 32-bit multiples if the
     -- <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#features-shaderUntypedPointers shaderUntypedPointers>
-    -- is enabled. This also specifies whether shader modules /can/ declare the
-    -- @UniformAndStorageBuffer16BitAccess@ capability.
+    -- feature is enabled. This also specifies whether shader modules /can/
+    -- declare the @UniformAndStorageBuffer16BitAccess@ capability.
     uniformAndStorageBuffer16BitAccess :: Bool
   , -- | #extension-features-storagePushConstant16# @storagePushConstant16@
     -- specifies whether objects in the @PushConstant@ storage class /can/ have
     -- 16-bit integer and 16-bit floating-point members. If this feature is not
     -- enabled, 16-bit integer or floating-point members /must/ not be used in
-    -- such objects unless
+    -- such objects unless the
     -- <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#extension-features-storagePushConstant8 storagePushConstant8>
-    -- are enabled or they are accessed in 32-bit multiples if
+    -- feature is enabled or they are accessed in 32-bit multiples if the
     -- <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#features-shaderUntypedPointers shaderUntypedPointers>
-    -- is enabled. This also specifies whether shader modules /can/ declare the
-    -- @StoragePushConstant16@ capability.
+    -- feature is enabled. This also specifies whether shader modules /can/
+    -- declare the @StoragePushConstant16@ capability.
     storagePushConstant16 :: Bool
   , -- | #extension-features-storageInputOutput16# @storageInputOutput16@
     -- specifies whether objects in the @Input@ and @Output@ storage classes

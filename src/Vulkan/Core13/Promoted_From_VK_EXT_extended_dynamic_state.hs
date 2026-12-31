@@ -119,8 +119,8 @@ foreign import ccall
 -- -   #VUID-vkCmdSetCullMode-commandBuffer-parameter# @commandBuffer@
 --     /must/ be a valid 'Vulkan.Core10.Handles.CommandBuffer' handle
 --
--- -   #VUID-vkCmdSetCullMode-cullMode-parameter# @cullMode@ /must/ be a
---     valid combination of
+-- -   #VUID-vkCmdSetCullMode-cullMode-parameter# If @cullMode@ is not @0@,
+--     @cullMode@ /must/ be a valid combination of
 --     'Vulkan.Core10.Enums.CullModeFlagBits.CullModeFlagBits' values
 --
 -- -   #VUID-vkCmdSetCullMode-commandBuffer-recording# @commandBuffer@
@@ -1549,9 +1549,6 @@ foreign import ccall
 -- -   #VUID-vkCmdSetStencilOp-faceMask-parameter# @faceMask@ /must/ be a
 --     valid combination of
 --     'Vulkan.Core10.Enums.StencilFaceFlagBits.StencilFaceFlagBits' values
---
--- -   #VUID-vkCmdSetStencilOp-faceMask-requiredbitmask# @faceMask@ /must/
---     not be @0@
 --
 -- -   #VUID-vkCmdSetStencilOp-failOp-parameter# @failOp@ /must/ be a valid
 --     'Vulkan.Core10.Enums.StencilOp.StencilOp' value

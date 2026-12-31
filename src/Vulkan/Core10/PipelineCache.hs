@@ -571,8 +571,8 @@ mergePipelineCaches device dstCache srcCaches = liftIO . evalContT $ do
 -- -   #VUID-VkPipelineCacheCreateInfo-pNext-pNext# @pNext@ /must/ be
 --     @NULL@
 --
--- -   #VUID-VkPipelineCacheCreateInfo-flags-parameter# @flags@ /must/ be a
---     valid combination of
+-- -   #VUID-VkPipelineCacheCreateInfo-flags-parameter# If @flags@ is not
+--     @0@, @flags@ /must/ be a valid combination of
 --     'Vulkan.Core10.Enums.PipelineCacheCreateFlagBits.PipelineCacheCreateFlagBits'
 --     values
 --

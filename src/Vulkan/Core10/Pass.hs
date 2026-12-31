@@ -893,8 +893,8 @@ getRenderAreaGranularity device renderPass = liftIO . evalContT $ do
 --
 -- == Valid Usage (Implicit)
 --
--- -   #VUID-VkAttachmentDescription-flags-parameter# @flags@ /must/ be a
---     valid combination of
+-- -   #VUID-VkAttachmentDescription-flags-parameter# If @flags@ is not
+--     @0@, @flags@ /must/ be a valid combination of
 --     'Vulkan.Core10.Enums.AttachmentDescriptionFlagBits.AttachmentDescriptionFlagBits'
 --     values
 --
@@ -1560,8 +1560,8 @@ instance Zero AttachmentReference where
 --
 -- == Valid Usage (Implicit)
 --
--- -   #VUID-VkSubpassDescription-flags-parameter# @flags@ /must/ be a
---     valid combination of
+-- -   #VUID-VkSubpassDescription-flags-parameter# If @flags@ is not @0@,
+--     @flags@ /must/ be a valid combination of
 --     'Vulkan.Core10.Enums.SubpassDescriptionFlagBits.SubpassDescriptionFlagBits'
 --     values
 --
@@ -1999,26 +1999,29 @@ instance Zero SubpassDescription where
 --
 -- == Valid Usage (Implicit)
 --
--- -   #VUID-VkSubpassDependency-srcStageMask-parameter# @srcStageMask@
---     /must/ be a valid combination of
+-- -   #VUID-VkSubpassDependency-srcStageMask-parameter# If @srcStageMask@
+--     is not @0@, @srcStageMask@ /must/ be a valid combination of
 --     'Vulkan.Core10.Enums.PipelineStageFlagBits.PipelineStageFlagBits'
 --     values
 --
--- -   #VUID-VkSubpassDependency-dstStageMask-parameter# @dstStageMask@
---     /must/ be a valid combination of
+-- -   #VUID-VkSubpassDependency-dstStageMask-parameter# If @dstStageMask@
+--     is not @0@, @dstStageMask@ /must/ be a valid combination of
 --     'Vulkan.Core10.Enums.PipelineStageFlagBits.PipelineStageFlagBits'
 --     values
 --
--- -   #VUID-VkSubpassDependency-srcAccessMask-parameter# @srcAccessMask@
---     /must/ be a valid combination of
---     'Vulkan.Core10.Enums.AccessFlagBits.AccessFlagBits' values
+-- -   #VUID-VkSubpassDependency-srcAccessMask-parameter# If
+--     @srcAccessMask@ is not @0@, @srcAccessMask@ /must/ be a valid
+--     combination of 'Vulkan.Core10.Enums.AccessFlagBits.AccessFlagBits'
+--     values
 --
--- -   #VUID-VkSubpassDependency-dstAccessMask-parameter# @dstAccessMask@
---     /must/ be a valid combination of
---     'Vulkan.Core10.Enums.AccessFlagBits.AccessFlagBits' values
+-- -   #VUID-VkSubpassDependency-dstAccessMask-parameter# If
+--     @dstAccessMask@ is not @0@, @dstAccessMask@ /must/ be a valid
+--     combination of 'Vulkan.Core10.Enums.AccessFlagBits.AccessFlagBits'
+--     values
 --
--- -   #VUID-VkSubpassDependency-dependencyFlags-parameter#
---     @dependencyFlags@ /must/ be a valid combination of
+-- -   #VUID-VkSubpassDependency-dependencyFlags-parameter# If
+--     @dependencyFlags@ is not @0@, @dependencyFlags@ /must/ be a valid
+--     combination of
 --     'Vulkan.Core10.Enums.DependencyFlagBits.DependencyFlagBits' values
 --
 -- = See Also
@@ -2322,8 +2325,8 @@ instance Zero SubpassDependency where
 -- -   #VUID-VkRenderPassCreateInfo-sType-unique# The @sType@ value of each
 --     structure in the @pNext@ chain /must/ be unique
 --
--- -   #VUID-VkRenderPassCreateInfo-flags-parameter# @flags@ /must/ be a
---     valid combination of
+-- -   #VUID-VkRenderPassCreateInfo-flags-parameter# If @flags@ is not @0@,
+--     @flags@ /must/ be a valid combination of
 --     'Vulkan.Core10.Enums.RenderPassCreateFlagBits.RenderPassCreateFlagBits'
 --     values
 --
@@ -2993,8 +2996,8 @@ instance es ~ '[] => Zero (RenderPassCreateInfo es) where
 -- -   #VUID-VkFramebufferCreateInfo-sType-unique# The @sType@ value of
 --     each structure in the @pNext@ chain /must/ be unique
 --
--- -   #VUID-VkFramebufferCreateInfo-flags-parameter# @flags@ /must/ be a
---     valid combination of
+-- -   #VUID-VkFramebufferCreateInfo-flags-parameter# If @flags@ is not
+--     @0@, @flags@ /must/ be a valid combination of
 --     'Vulkan.Core10.Enums.FramebufferCreateFlagBits.FramebufferCreateFlagBits'
 --     values
 --

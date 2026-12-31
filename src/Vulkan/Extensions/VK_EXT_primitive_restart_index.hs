@@ -18,7 +18,7 @@
 --     1
 --
 -- [__Ratification Status__]
---     Not ratified
+--     Ratified
 --
 -- [__Extension and Version Dependencies__]
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_KHR_get_physical_device_properties2 VK_KHR_get_physical_device_properties2>
@@ -220,8 +220,9 @@ cmdSetPrimitiveRestartIndexEXT :: forall io
                                   CommandBuffer
                                -> -- | @primitiveRestartIndex@ controls which special vertex index value is
                                   -- treated as restarting the assembly of primitives. This overrides the
-                                  -- default values specified in
-                                  -- 'Vulkan.Core10.GraphicsPipeline.PipelineInputAssemblyStateCreateInfo'::@primitiveRestartEnable@.
+                                  -- default restart index value as defined as part of the description of the
+                                  -- 'Vulkan.Core10.GraphicsPipeline.PipelineInputAssemblyStateCreateInfo'::@primitiveRestartEnable@
+                                  -- state. Default values are applied when binding an index buffer.
                                   ("primitiveRestartIndex" ::: Word32)
                                -> io ()
 cmdSetPrimitiveRestartIndexEXT commandBuffer primitiveRestartIndex = liftIO $ do

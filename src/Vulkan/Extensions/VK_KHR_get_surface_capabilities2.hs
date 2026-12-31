@@ -203,6 +203,7 @@ import Vulkan.CStruct.Extends (Extends)
 import Vulkan.CStruct.Extends (Extendss)
 import Vulkan.CStruct.Extends (Extensible(..))
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_image_compression_control (ImageCompressionPropertiesEXT)
+import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_extended_flags (ImageUsageFlags2CreateInfoKHR)
 import Vulkan.Dynamic (InstanceCmds(pVkGetPhysicalDeviceSurfaceCapabilities2KHR))
 import Vulkan.Dynamic (InstanceCmds(pVkGetPhysicalDeviceSurfaceFormats2KHR))
 import {-# SOURCE #-} Vulkan.Extensions.VK_NV_low_latency2 (LatencySurfaceCapabilitiesNV)
@@ -217,6 +218,7 @@ import Vulkan.CStruct.Extends (PokeChain(..))
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_present_timing (PresentTimingSurfaceCapabilitiesEXT)
 import Vulkan.Core10.Enums.Result (Result)
 import Vulkan.Core10.Enums.Result (Result(..))
+import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_extended_flags (SharedPresentSurfaceCapabilities2KHR)
 import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_shared_presentable_image (SharedPresentSurfaceCapabilitiesKHR)
 import Vulkan.CStruct.Extends (SomeStruct)
 import Vulkan.Core10.Enums.StructureType (StructureType)
@@ -233,6 +235,7 @@ import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_surface_maintenance1 (SurfacePres
 import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_surface_maintenance1 (SurfacePresentModeKHR)
 import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_surface_maintenance1 (SurfacePresentScalingCapabilitiesKHR)
 import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_surface_protected_capabilities (SurfaceProtectedCapabilitiesKHR)
+import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_multisampled_render_to_swapchain (SwapchainFlagsSurfaceCapabilitiesEXT)
 import Vulkan.Exception (VulkanException(..))
 import Vulkan.Core10.Enums.StructureType (StructureType(STRUCTURE_TYPE_PHYSICAL_DEVICE_SURFACE_INFO_2_KHR))
 import Vulkan.Core10.Enums.StructureType (StructureType(STRUCTURE_TYPE_SURFACE_CAPABILITIES_2_KHR))
@@ -307,6 +310,12 @@ foreign import ccall
 --
 -- -   #VUID-vkGetPhysicalDeviceSurfaceCapabilities2KHR-pNext-07779# If a
 --     'Vulkan.Extensions.VK_KHR_surface_maintenance1.SurfacePresentScalingCapabilitiesKHR'
+--     structure is included in the @pNext@ chain of
+--     @pSurfaceCapabilities@, @pSurfaceInfo->surface@ /must/ be a valid
+--     'Vulkan.Extensions.Handles.SurfaceKHR' handle
+--
+-- -   #VUID-vkGetPhysicalDeviceSurfaceCapabilities2KHR-pNext-12446# If a
+--     'Vulkan.Extensions.VK_EXT_multisampled_render_to_swapchain.SwapchainFlagsSurfaceCapabilitiesEXT'
 --     structure is included in the @pNext@ chain of
 --     @pSurfaceCapabilities@, @pSurfaceInfo->surface@ /must/ be a valid
 --     'Vulkan.Extensions.Handles.SurfaceKHR' handle
@@ -655,6 +664,14 @@ instance es ~ '[] => Zero (PhysicalDeviceSurfaceInfo2KHR es) where
 -- -   @currentTransform@ will be
 --     'Vulkan.Extensions.VK_KHR_surface.SURFACE_TRANSFORM_INHERIT_BIT_KHR'
 --
+-- Only usage flags representable in
+-- 'Vulkan.Core10.Enums.ImageUsageFlagBits.ImageUsageFlagBits' are returned
+-- in @surfaceCapabilities.supportedUsageFlags@. If the @pNext@ chain
+-- includes a
+-- 'Vulkan.Extensions.VK_KHR_extended_flags.ImageUsageFlags2CreateInfoKHR'
+-- structure, all usage flags are returned in
+-- 'Vulkan.Extensions.VK_KHR_extended_flags.ImageUsageFlags2CreateInfoKHR'::@usage@.
+--
 -- == Valid Usage (Implicit)
 --
 -- -   #VUID-VkSurfaceCapabilities2KHR-sType-sType# @sType@ /must/ be
@@ -664,8 +681,10 @@ instance es ~ '[] => Zero (PhysicalDeviceSurfaceInfo2KHR es) where
 --     any structure (including this one) in the @pNext@ chain /must/ be
 --     either @NULL@ or a pointer to a valid instance of
 --     'Vulkan.Extensions.VK_AMD_display_native_hdr.DisplayNativeHdrSurfaceCapabilitiesAMD',
+--     'Vulkan.Extensions.VK_KHR_extended_flags.ImageUsageFlags2CreateInfoKHR',
 --     'Vulkan.Extensions.VK_NV_low_latency2.LatencySurfaceCapabilitiesNV',
 --     'Vulkan.Extensions.VK_EXT_present_timing.PresentTimingSurfaceCapabilitiesEXT',
+--     'Vulkan.Extensions.VK_KHR_extended_flags.SharedPresentSurfaceCapabilities2KHR',
 --     'Vulkan.Extensions.VK_KHR_shared_presentable_image.SharedPresentSurfaceCapabilitiesKHR',
 --     'Vulkan.Extensions.VK_EXT_full_screen_exclusive.SurfaceCapabilitiesFullScreenExclusiveEXT',
 --     'Vulkan.Extensions.VK_NV_present_barrier.SurfaceCapabilitiesPresentBarrierNV',
@@ -673,8 +692,9 @@ instance es ~ '[] => Zero (PhysicalDeviceSurfaceInfo2KHR es) where
 --     'Vulkan.Extensions.VK_KHR_present_wait2.SurfaceCapabilitiesPresentWait2KHR',
 --     'Vulkan.Extensions.VK_KHR_surface_maintenance1.SurfacePresentModeCompatibilityKHR',
 --     'Vulkan.Extensions.VK_KHR_surface_maintenance1.SurfacePresentScalingCapabilitiesKHR',
+--     'Vulkan.Extensions.VK_KHR_surface_protected_capabilities.SurfaceProtectedCapabilitiesKHR',
 --     or
---     'Vulkan.Extensions.VK_KHR_surface_protected_capabilities.SurfaceProtectedCapabilitiesKHR'
+--     'Vulkan.Extensions.VK_EXT_multisampled_render_to_swapchain.SwapchainFlagsSurfaceCapabilitiesEXT'
 --
 -- -   #VUID-VkSurfaceCapabilities2KHR-sType-unique# The @sType@ value of
 --     each structure in the @pNext@ chain /must/ be unique
@@ -713,9 +733,12 @@ instance Extensible SurfaceCapabilities2KHR where
     | Just Refl <- eqT @e @SurfaceCapabilitiesPresentBarrierNV = Just f
     | Just Refl <- eqT @e @SurfaceCapabilitiesFullScreenExclusiveEXT = Just f
     | Just Refl <- eqT @e @SurfaceProtectedCapabilitiesKHR = Just f
+    | Just Refl <- eqT @e @SharedPresentSurfaceCapabilities2KHR = Just f
+    | Just Refl <- eqT @e @SwapchainFlagsSurfaceCapabilitiesEXT = Just f
     | Just Refl <- eqT @e @SharedPresentSurfaceCapabilitiesKHR = Just f
     | Just Refl <- eqT @e @DisplayNativeHdrSurfaceCapabilitiesAMD = Just f
     | Just Refl <- eqT @e @PresentTimingSurfaceCapabilitiesEXT = Just f
+    | Just Refl <- eqT @e @ImageUsageFlags2CreateInfoKHR = Just f
     | otherwise = Nothing
 
 instance ( Extendss SurfaceCapabilities2KHR es

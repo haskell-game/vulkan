@@ -28,6 +28,9 @@ module Vulkan.Core12.Enums.DriverId  (DriverId( DRIVER_ID_AMD_PROPRIETARY
                                               , DRIVER_ID_MESA_HONEYKRISP
                                               , DRIVER_ID_VULKAN_SC_EMULATION_ON_VULKAN
                                               , DRIVER_ID_MESA_KOSMICKRISP
+                                              , DRIVER_ID_MESA_GFXSTREAM
+                                              , DRIVER_ID_APE_SOFT
+                                              , DRIVER_ID_RESERVED_31
                                               , ..
                                               )) where
 
@@ -150,6 +153,15 @@ pattern DRIVER_ID_VULKAN_SC_EMULATION_ON_VULKAN = DriverId 27
 -- No documentation found for Nested "VkDriverId" "VK_DRIVER_ID_MESA_KOSMICKRISP"
 pattern DRIVER_ID_MESA_KOSMICKRISP = DriverId 28
 
+-- No documentation found for Nested "VkDriverId" "VK_DRIVER_ID_MESA_GFXSTREAM"
+pattern DRIVER_ID_MESA_GFXSTREAM = DriverId 29
+
+-- No documentation found for Nested "VkDriverId" "VK_DRIVER_ID_APE_SOFT"
+pattern DRIVER_ID_APE_SOFT = DriverId 30
+
+-- No documentation found for Nested "VkDriverId" "VK_DRIVER_ID_RESERVED_31"
+pattern DRIVER_ID_RESERVED_31 = DriverId 31
+
 {-# COMPLETE
   DRIVER_ID_AMD_PROPRIETARY
   , DRIVER_ID_AMD_OPEN_SOURCE
@@ -178,7 +190,10 @@ pattern DRIVER_ID_MESA_KOSMICKRISP = DriverId 28
   , DRIVER_ID_IMAGINATION_OPEN_SOURCE_MESA
   , DRIVER_ID_MESA_HONEYKRISP
   , DRIVER_ID_VULKAN_SC_EMULATION_ON_VULKAN
-  , DRIVER_ID_MESA_KOSMICKRISP ::
+  , DRIVER_ID_MESA_KOSMICKRISP
+  , DRIVER_ID_MESA_GFXSTREAM
+  , DRIVER_ID_APE_SOFT
+  , DRIVER_ID_RESERVED_31 ::
     DriverId
   #-}
 
@@ -236,6 +251,9 @@ showTableDriverId =
     , "VULKAN_SC_EMULATION_ON_VULKAN"
     )
   , (DRIVER_ID_MESA_KOSMICKRISP, "MESA_KOSMICKRISP")
+  , (DRIVER_ID_MESA_GFXSTREAM, "MESA_GFXSTREAM")
+  , (DRIVER_ID_APE_SOFT, "APE_SOFT")
+  , (DRIVER_ID_RESERVED_31, "RESERVED_31")
   ]
 
 instance Show DriverId where

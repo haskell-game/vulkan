@@ -787,9 +787,9 @@ instance es ~ '[] => Zero (RenderingEndInfoKHR es) where
 --     be
 --     'Vulkan.Core10.Enums.StructureType.STRUCTURE_TYPE_RENDERING_ATTACHMENT_FLAGS_INFO_KHR'
 --
--- -   #VUID-VkRenderingAttachmentFlagsInfoKHR-flags-parameter# @flags@
---     /must/ be a valid combination of 'RenderingAttachmentFlagBitsKHR'
---     values
+-- -   #VUID-VkRenderingAttachmentFlagsInfoKHR-flags-parameter# If @flags@
+--     is not @0@, @flags@ /must/ be a valid combination of
+--     'RenderingAttachmentFlagBitsKHR' values
 --
 -- == Structure Chaining
 --
@@ -868,8 +868,9 @@ instance Zero RenderingAttachmentFlagsInfoKHR where
 -- -   #VUID-VkResolveImageModeInfoKHR-sType-sType# @sType@ /must/ be
 --     'Vulkan.Core10.Enums.StructureType.STRUCTURE_TYPE_RESOLVE_IMAGE_MODE_INFO_KHR'
 --
--- -   #VUID-VkResolveImageModeInfoKHR-flags-parameter# @flags@ /must/ be a
---     valid combination of 'ResolveImageFlagBitsKHR' values
+-- -   #VUID-VkResolveImageModeInfoKHR-flags-parameter# If @flags@ is not
+--     @0@, @flags@ /must/ be a valid combination of
+--     'ResolveImageFlagBitsKHR' values
 --
 -- -   #VUID-VkResolveImageModeInfoKHR-resolveMode-parameter# If
 --     @resolveMode@ is not @0@, @resolveMode@ /must/ be a valid

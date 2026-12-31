@@ -1050,10 +1050,55 @@ foreign import ccall
 -- <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#features-hostImageCopy hostImageCopy>
 -- feature is supported, and:
 --
+-- -   @usage@ includes
+--     'Vulkan.Core10.Enums.ImageUsageFlagBits.IMAGE_USAGE_SAMPLED_BIT',
+--     and
+--
+-- -   @flags@ does not include any of
+--     'Vulkan.Core10.Enums.ImageCreateFlagBits.IMAGE_CREATE_SPARSE_BINDING_BIT',
+--     'Vulkan.Core10.Enums.ImageCreateFlagBits.IMAGE_CREATE_SPARSE_RESIDENCY_BIT',
+--     or
+--     'Vulkan.Core10.Enums.ImageCreateFlagBits.IMAGE_CREATE_SPARSE_ALIASED_BIT'
+--
 -- Then the result of calls to 'getPhysicalDeviceImageFormatProperties'
 -- with identical parameters except for the inclusion of
 -- 'Vulkan.Core10.Enums.ImageUsageFlagBits.IMAGE_USAGE_HOST_TRANSFER_BIT'
 -- in @usage@ /must/ be identical.
+--
+-- == Valid Usage
+--
+-- -   #VUID-vkGetPhysicalDeviceImageFormatProperties-tiling-02248#
+--     @tiling@ /must/ not be
+--     'Vulkan.Core10.Enums.ImageTiling.IMAGE_TILING_DRM_FORMAT_MODIFIER_EXT'
+--
+-- == Valid Usage (Implicit)
+--
+-- -   #VUID-vkGetPhysicalDeviceImageFormatProperties-physicalDevice-parameter#
+--     @physicalDevice@ /must/ be a valid
+--     'Vulkan.Core10.Handles.PhysicalDevice' handle
+--
+-- -   #VUID-vkGetPhysicalDeviceImageFormatProperties-format-parameter#
+--     @format@ /must/ be a valid 'Vulkan.Core10.Enums.Format.Format' value
+--
+-- -   #VUID-vkGetPhysicalDeviceImageFormatProperties-type-parameter#
+--     @type@ /must/ be a valid 'Vulkan.Core10.Enums.ImageType.ImageType'
+--     value
+--
+-- -   #VUID-vkGetPhysicalDeviceImageFormatProperties-tiling-parameter#
+--     @tiling@ /must/ be a valid
+--     'Vulkan.Core10.Enums.ImageTiling.ImageTiling' value
+--
+-- -   #VUID-vkGetPhysicalDeviceImageFormatProperties-usage-parameter#
+--     @usage@ /must/ be a valid combination of
+--     'Vulkan.Core10.Enums.ImageUsageFlagBits.ImageUsageFlagBits' values
+--
+-- -   #VUID-vkGetPhysicalDeviceImageFormatProperties-flags-parameter# If
+--     @flags@ is not @0@, @flags@ /must/ be a valid combination of
+--     'Vulkan.Core10.Enums.ImageCreateFlagBits.ImageCreateFlagBits' values
+--
+-- -   #VUID-vkGetPhysicalDeviceImageFormatProperties-pImageFormatProperties-parameter#
+--     @pImageFormatProperties@ /must/ be a valid pointer to a
+--     'ImageFormatProperties' structure
 --
 -- == Return Codes
 --
@@ -1086,69 +1131,28 @@ getPhysicalDeviceImageFormatProperties :: forall io
                                         . (MonadIO io)
                                        => -- | @physicalDevice@ is the physical device from which to query the image
                                           -- capabilities.
-                                          --
-                                          -- #VUID-vkGetPhysicalDeviceImageFormatProperties-physicalDevice-parameter#
-                                          -- @physicalDevice@ /must/ be a valid
-                                          -- 'Vulkan.Core10.Handles.PhysicalDevice' handle
                                           PhysicalDevice
                                        -> -- | @format@ is a 'Vulkan.Core10.Enums.Format.Format' value specifying the
                                           -- image format, corresponding to
                                           -- 'Vulkan.Core10.Image.ImageCreateInfo'::@format@.
-                                          --
-                                          -- #VUID-vkGetPhysicalDeviceImageFormatProperties-format-parameter#
-                                          -- @format@ /must/ be a valid 'Vulkan.Core10.Enums.Format.Format' value
                                           Format
                                        -> -- | @type@ is a 'Vulkan.Core10.Enums.ImageType.ImageType' value specifying
                                           -- the image type, corresponding to
                                           -- 'Vulkan.Core10.Image.ImageCreateInfo'::@imageType@.
-                                          --
-                                          -- #VUID-vkGetPhysicalDeviceImageFormatProperties-type-parameter# @type@
-                                          -- /must/ be a valid 'Vulkan.Core10.Enums.ImageType.ImageType' value
                                           ImageType
                                        -> -- | @tiling@ is a 'Vulkan.Core10.Enums.ImageTiling.ImageTiling' value
                                           -- specifying the image tiling, corresponding to
                                           -- 'Vulkan.Core10.Image.ImageCreateInfo'::@tiling@.
-                                          --
-                                          -- #VUID-vkGetPhysicalDeviceImageFormatProperties-tiling-02248# @tiling@
-                                          -- /must/ not be
-                                          -- 'Vulkan.Core10.Enums.ImageTiling.IMAGE_TILING_DRM_FORMAT_MODIFIER_EXT'.
-                                          -- (Use
-                                          -- 'Vulkan.Core11.Promoted_From_VK_KHR_get_physical_device_properties2.getPhysicalDeviceImageFormatProperties2'
-                                          -- instead)
-                                          --
-                                          -- #VUID-vkGetPhysicalDeviceImageFormatProperties-tiling-parameter#
-                                          -- @tiling@ /must/ be a valid 'Vulkan.Core10.Enums.ImageTiling.ImageTiling'
-                                          -- value
                                           ImageTiling
                                        -> -- | @usage@ is a bitmask of
                                           -- 'Vulkan.Core10.Enums.ImageUsageFlagBits.ImageUsageFlagBits' specifying
                                           -- the intended usage of the image, corresponding to
                                           -- 'Vulkan.Core10.Image.ImageCreateInfo'::@usage@.
-                                          --
-                                          -- @usage@ includes
-                                          -- 'Vulkan.Core10.Enums.ImageUsageFlagBits.IMAGE_USAGE_SAMPLED_BIT', and
-                                          --
-                                          -- #VUID-vkGetPhysicalDeviceImageFormatProperties-usage-parameter# @usage@
-                                          -- /must/ be a valid combination of
-                                          -- 'Vulkan.Core10.Enums.ImageUsageFlagBits.ImageUsageFlagBits' values
-                                          --
-                                          -- #VUID-vkGetPhysicalDeviceImageFormatProperties-usage-requiredbitmask#
-                                          -- @usage@ /must/ not be @0@
                                           ImageUsageFlags
                                        -> -- | @flags@ is a bitmask of
                                           -- 'Vulkan.Core10.Enums.ImageCreateFlagBits.ImageCreateFlagBits' specifying
                                           -- additional parameters of the image, corresponding to
                                           -- 'Vulkan.Core10.Image.ImageCreateInfo'::@flags@.
-                                          --
-                                          -- @flags@ does not include any of
-                                          -- 'Vulkan.Core10.Enums.ImageCreateFlagBits.IMAGE_CREATE_SPARSE_BINDING_BIT',
-                                          -- 'Vulkan.Core10.Enums.ImageCreateFlagBits.IMAGE_CREATE_SPARSE_RESIDENCY_BIT',
-                                          -- or
-                                          -- 'Vulkan.Core10.Enums.ImageCreateFlagBits.IMAGE_CREATE_SPARSE_ALIASED_BIT'
-                                          --
-                                          -- #VUID-vkGetPhysicalDeviceImageFormatProperties-flags-parameter# @flags@
-                                          -- /must/ be a valid combination of
-                                          -- 'Vulkan.Core10.Enums.ImageCreateFlagBits.ImageCreateFlagBits' values
                                           ImageCreateFlags
                                        -> io (ImageFormatProperties)
 getPhysicalDeviceImageFormatProperties physicalDevice
@@ -1628,8 +1632,8 @@ instance Zero ApplicationInfo where
 --     or
 --     'Vulkan.Extensions.VK_EXT_layer_settings.LayerSettingsCreateInfoEXT'
 --
--- -   #VUID-VkInstanceCreateInfo-flags-parameter# @flags@ /must/ be a
---     valid combination of
+-- -   #VUID-VkInstanceCreateInfo-flags-parameter# If @flags@ is not @0@,
+--     @flags@ /must/ be a valid combination of
 --     'Vulkan.Core10.Enums.InstanceCreateFlagBits.InstanceCreateFlagBits'
 --     values
 --

@@ -381,8 +381,8 @@ importFenceFdKHR device importFenceFdInfo = liftIO . evalContT $ do
 -- -   #VUID-VkImportFenceFdInfoKHR-fence-parameter# @fence@ /must/ be a
 --     valid 'Vulkan.Core10.Handles.Fence' handle
 --
--- -   #VUID-VkImportFenceFdInfoKHR-flags-parameter# @flags@ /must/ be a
---     valid combination of
+-- -   #VUID-VkImportFenceFdInfoKHR-flags-parameter# If @flags@ is not @0@,
+--     @flags@ /must/ be a valid combination of
 --     'Vulkan.Core11.Enums.FenceImportFlagBits.FenceImportFlagBits' values
 --
 -- -   #VUID-VkImportFenceFdInfoKHR-handleType-parameter# @handleType@

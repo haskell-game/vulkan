@@ -96,9 +96,8 @@
 --     feature is enabled, every index fetched results in a value of zero.
 --
 -- -   A new property @maxCombinedImageSamplerDescriptorCount@ to indicate
---     the maximum number of descriptors needed for any of the
---     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#formats-requiring-sampler-ycbcr-conversion formats that require a sampler Y′CBCR conversion>
---     supported by the implementation.
+--     the maximum number of descriptors needed for sampled images with
+--     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#samplers-YCbCr-conversion Y′CBCR conversion>.
 --
 -- -   A new property @blockTexelViewCompatibleMultipleLayers@ indicating
 --     whether
@@ -706,9 +705,6 @@ cmdPushDescriptorSetWithTemplate2KHR = cmdPushDescriptorSetWithTemplate2
 --     @stageFlags@ /must/ be a valid combination of
 --     'Vulkan.Core10.Enums.ShaderStageFlagBits.ShaderStageFlagBits' values
 --
--- -   #VUID-VkSetDescriptorBufferOffsetsInfoEXT-stageFlags-requiredbitmask#
---     @stageFlags@ /must/ not be @0@
---
 -- -   #VUID-VkSetDescriptorBufferOffsetsInfoEXT-layout-parameter# If
 --     @layout@ is not 'Vulkan.Core10.APIConstants.NULL_HANDLE', @layout@
 --     /must/ be a valid 'Vulkan.Core10.Handles.PipelineLayout' handle
@@ -890,9 +886,6 @@ instance es ~ '[] => Zero (SetDescriptorBufferOffsetsInfoEXT es) where
 -- -   #VUID-VkBindDescriptorBufferEmbeddedSamplersInfoEXT-stageFlags-parameter#
 --     @stageFlags@ /must/ be a valid combination of
 --     'Vulkan.Core10.Enums.ShaderStageFlagBits.ShaderStageFlagBits' values
---
--- -   #VUID-VkBindDescriptorBufferEmbeddedSamplersInfoEXT-stageFlags-requiredbitmask#
---     @stageFlags@ /must/ not be @0@
 --
 -- -   #VUID-VkBindDescriptorBufferEmbeddedSamplersInfoEXT-layout-parameter#
 --     If @layout@ is not 'Vulkan.Core10.APIConstants.NULL_HANDLE',

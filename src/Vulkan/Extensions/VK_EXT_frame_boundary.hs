@@ -227,8 +227,9 @@ import Vulkan.Core10.Enums.StructureType (StructureType(STRUCTURE_TYPE_PHYSICAL_
 -- -   #VUID-VkFrameBoundaryEXT-sType-sType# @sType@ /must/ be
 --     'Vulkan.Core10.Enums.StructureType.STRUCTURE_TYPE_FRAME_BOUNDARY_EXT'
 --
--- -   #VUID-VkFrameBoundaryEXT-flags-parameter# @flags@ /must/ be a valid
---     combination of 'FrameBoundaryFlagBitsEXT' values
+-- -   #VUID-VkFrameBoundaryEXT-flags-parameter# If @flags@ is not @0@,
+--     @flags@ /must/ be a valid combination of 'FrameBoundaryFlagBitsEXT'
+--     values
 --
 -- -   #VUID-VkFrameBoundaryEXT-pImages-parameter# If @imageCount@ is not
 --     @0@, and @pImages@ is not @NULL@, @pImages@ /must/ be a valid

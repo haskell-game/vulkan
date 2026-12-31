@@ -263,14 +263,17 @@ data PhysicalDeviceMaintenance8FeaturesKHR = PhysicalDeviceMaintenance8FeaturesK
     -- -   Support @Offset@ (as an alternative to @ConstOffset@) image operand
     --     in texture sampling and fetch operations
     --
-    -- -   Use the SPIR-V definition of OpSRem and OpSMod, making these
+    -- -   Use the SPIR-V definition of @OpSRem@ and @OpSMod@, making these
     --     operations produce well-defined results for negative operands
     --
     -- -   Loosen layer restrictions when blitting from 3D images to other
     --     image types
     --
     -- -   Add space for an additional 64 access flags for use with
-    --     VkMemoryBarrier2, VkBufferMemoryBarrier2, and VkImageMemoryBarrier2
+    --     'Vulkan.Core13.Promoted_From_VK_KHR_synchronization2.MemoryBarrier2',
+    --     'Vulkan.Core13.Promoted_From_VK_KHR_synchronization2.BufferMemoryBarrier2',
+    --     and
+    --     'Vulkan.Core13.Promoted_From_VK_KHR_synchronization2.ImageMemoryBarrier2'
     maintenance8 :: Bool }
   deriving (Typeable, Eq)
 #if defined(GENERIC_INSTANCES)
@@ -313,6 +316,19 @@ instance Zero PhysicalDeviceMaintenance8FeaturesKHR where
 -- | VkMemoryBarrierAccessFlags3KHR - Structure specifying additional access
 -- flags
 --
+-- == Valid Usage (Implicit)
+--
+-- -   #VUID-VkMemoryBarrierAccessFlags3KHR-sType-sType# @sType@ /must/ be
+--     'Vulkan.Core10.Enums.StructureType.STRUCTURE_TYPE_MEMORY_BARRIER_ACCESS_FLAGS_3_KHR'
+--
+-- -   #VUID-VkMemoryBarrierAccessFlags3KHR-srcAccessMask3-parameter# If
+--     @srcAccessMask3@ is not @0@, @srcAccessMask3@ /must/ be a valid
+--     combination of 'AccessFlagBits3KHR' values
+--
+-- -   #VUID-VkMemoryBarrierAccessFlags3KHR-dstAccessMask3-parameter# If
+--     @dstAccessMask3@ is not @0@, @dstAccessMask3@ /must/ be a valid
+--     combination of 'AccessFlagBits3KHR' values
+--
 -- == Structure Chaining
 --
 -- [<https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#fundamentals-validusage-pNext Extends the structures>]
@@ -333,18 +349,10 @@ data MemoryBarrierAccessFlags3KHR = MemoryBarrierAccessFlags3KHR
   { -- | @srcAccessMask3@ is a 'AccessFlags3KHR' mask of access flags to be
     -- included in the
     -- <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#synchronization-dependencies-access-scopes first access scope>.
-    --
-    -- #VUID-VkMemoryBarrierAccessFlags3KHR-srcAccessMask3-parameter#
-    -- @srcAccessMask3@ /must/ be a valid combination of 'AccessFlagBits3KHR'
-    -- values
     srcAccessMask3 :: AccessFlags3KHR
   , -- | @dstAccessMask3@ is a 'AccessFlags3KHR' mask of access flags to be
     -- included in the
     -- <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#synchronization-dependencies-access-scopes second access scope>.
-    --
-    -- #VUID-VkMemoryBarrierAccessFlags3KHR-dstAccessMask3-parameter#
-    -- @dstAccessMask3@ /must/ be a valid combination of 'AccessFlagBits3KHR'
-    -- values
     dstAccessMask3 :: AccessFlags3KHR
   }
   deriving (Typeable, Eq)

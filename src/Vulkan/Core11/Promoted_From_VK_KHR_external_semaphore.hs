@@ -42,8 +42,9 @@ import Vulkan.Core10.Enums.StructureType (StructureType(..))
 -- -   #VUID-VkExportSemaphoreCreateInfo-sType-sType# @sType@ /must/ be
 --     'Vulkan.Core10.Enums.StructureType.STRUCTURE_TYPE_EXPORT_SEMAPHORE_CREATE_INFO'
 --
--- -   #VUID-VkExportSemaphoreCreateInfo-handleTypes-parameter#
---     @handleTypes@ /must/ be a valid combination of
+-- -   #VUID-VkExportSemaphoreCreateInfo-handleTypes-parameter# If
+--     @handleTypes@ is not @0@, @handleTypes@ /must/ be a valid
+--     combination of
 --     'Vulkan.Core11.Enums.ExternalSemaphoreHandleTypeFlagBits.ExternalSemaphoreHandleTypeFlagBits'
 --     values
 --

@@ -42,6 +42,7 @@ module Vulkan.Extensions  ( module Vulkan.Extensions.Dependencies
                           , module Vulkan.Extensions.VK_ARM_shader_core_builtins
                           , module Vulkan.Extensions.VK_ARM_shader_core_properties
                           , module Vulkan.Extensions.VK_ARM_shader_instrumentation
+                          , module Vulkan.Extensions.VK_ARM_tensor_controls
                           , module Vulkan.Extensions.VK_ARM_tensors
                           , module Vulkan.Extensions.VK_EXT_4444_formats
                           , module Vulkan.Extensions.VK_EXT_acquire_drm_display
@@ -56,6 +57,7 @@ module Vulkan.Extensions  ( module Vulkan.Extensions.Dependencies
                           , module Vulkan.Extensions.VK_EXT_color_write_enable
                           , module Vulkan.Extensions.VK_EXT_conditional_rendering
                           , module Vulkan.Extensions.VK_EXT_conservative_rasterization
+                          , module Vulkan.Extensions.VK_EXT_cooperative_matrix_maintenance1
                           , module Vulkan.Extensions.VK_EXT_custom_border_color
                           , module Vulkan.Extensions.VK_EXT_custom_resolve
                           , module Vulkan.Extensions.VK_EXT_debug_marker
@@ -107,6 +109,7 @@ module Vulkan.Extensions  ( module Vulkan.Extensions.Dependencies
                           , module Vulkan.Extensions.VK_EXT_image_drm_format_modifier
                           , module Vulkan.Extensions.VK_EXT_image_robustness
                           , module Vulkan.Extensions.VK_EXT_image_sliced_view_of_3d
+                          , module Vulkan.Extensions.VK_EXT_image_tiling_control
                           , module Vulkan.Extensions.VK_EXT_image_view_min_lod
                           , module Vulkan.Extensions.VK_EXT_index_type_uint8
                           , module Vulkan.Extensions.VK_EXT_inline_uniform_block
@@ -124,6 +127,7 @@ module Vulkan.Extensions  ( module Vulkan.Extensions.Dependencies
                           , module Vulkan.Extensions.VK_EXT_metal_surface
                           , module Vulkan.Extensions.VK_EXT_multi_draw
                           , module Vulkan.Extensions.VK_EXT_multisampled_render_to_single_sampled
+                          , module Vulkan.Extensions.VK_EXT_multisampled_render_to_swapchain
                           , module Vulkan.Extensions.VK_EXT_mutable_descriptor_type
                           , module Vulkan.Extensions.VK_EXT_nested_command_buffer
                           , module Vulkan.Extensions.VK_EXT_non_seamless_cube_map
@@ -163,6 +167,7 @@ module Vulkan.Extensions  ( module Vulkan.Extensions.Dependencies
                           , module Vulkan.Extensions.VK_EXT_shader_long_vector
                           , module Vulkan.Extensions.VK_EXT_shader_module_identifier
                           , module Vulkan.Extensions.VK_EXT_shader_object
+                          , module Vulkan.Extensions.VK_EXT_shader_ocp_microscaling_types
                           , module Vulkan.Extensions.VK_EXT_shader_replicated_composites
                           , module Vulkan.Extensions.VK_EXT_shader_split_barrier
                           , module Vulkan.Extensions.VK_EXT_shader_stencil_export
@@ -207,8 +212,10 @@ module Vulkan.Extensions  ( module Vulkan.Extensions.Dependencies
                           , module Vulkan.Extensions.VK_HUAWEI_invocation_mask
                           , module Vulkan.Extensions.VK_HUAWEI_subpass_shading
                           , module Vulkan.Extensions.VK_IMG_filter_cubic
+                          , module Vulkan.Extensions.VK_IMG_filter_linear_2d
                           , module Vulkan.Extensions.VK_IMG_format_pvrtc
                           , module Vulkan.Extensions.VK_IMG_relaxed_line_rasterization
+                          , module Vulkan.Extensions.VK_INTEL_device_info
                           , module Vulkan.Extensions.VK_INTEL_performance_query
                           , module Vulkan.Extensions.VK_INTEL_shader_integer_functions2
                           , module Vulkan.Extensions.VK_KHR_16bit_storage
@@ -238,6 +245,7 @@ module Vulkan.Extensions  ( module Vulkan.Extensions.Dependencies
                           , module Vulkan.Extensions.VK_KHR_driver_properties
                           , module Vulkan.Extensions.VK_KHR_dynamic_rendering
                           , module Vulkan.Extensions.VK_KHR_dynamic_rendering_local_read
+                          , module Vulkan.Extensions.VK_KHR_extended_flags
                           , module Vulkan.Extensions.VK_KHR_external_fence
                           , module Vulkan.Extensions.VK_KHR_external_fence_capabilities
                           , module Vulkan.Extensions.VK_KHR_external_fence_fd
@@ -283,6 +291,7 @@ module Vulkan.Extensions  ( module Vulkan.Extensions.Dependencies
                           , module Vulkan.Extensions.VK_KHR_pipeline_binary
                           , module Vulkan.Extensions.VK_KHR_pipeline_executable_properties
                           , module Vulkan.Extensions.VK_KHR_pipeline_library
+                          , module Vulkan.Extensions.VK_KHR_pipeline_library_group_handles
                           , module Vulkan.Extensions.VK_KHR_portability_enumeration
                           , module Vulkan.Extensions.VK_KHR_portability_subset
                           , module Vulkan.Extensions.VK_KHR_present_id
@@ -360,6 +369,7 @@ module Vulkan.Extensions  ( module Vulkan.Extensions.Dependencies
                           , module Vulkan.Extensions.VK_NV_compute_shader_derivatives
                           , module Vulkan.Extensions.VK_NV_cooperative_matrix
                           , module Vulkan.Extensions.VK_NV_cooperative_matrix2
+                          , module Vulkan.Extensions.VK_NV_cooperative_matrix_decode_vector
                           , module Vulkan.Extensions.VK_NV_cooperative_vector
                           , module Vulkan.Extensions.VK_NV_copy_memory_indirect
                           , module Vulkan.Extensions.VK_NV_corner_sampled_image
@@ -397,6 +407,7 @@ module Vulkan.Extensions  ( module Vulkan.Extensions.Dependencies
                           , module Vulkan.Extensions.VK_NV_per_stage_descriptor_set
                           , module Vulkan.Extensions.VK_NV_present_barrier
                           , module Vulkan.Extensions.VK_NV_present_metering
+                          , module Vulkan.Extensions.VK_NV_private_data_base_handle
                           , module Vulkan.Extensions.VK_NV_push_constant_bank
                           , module Vulkan.Extensions.VK_NV_raw_access_chains
                           , module Vulkan.Extensions.VK_NV_ray_tracing
@@ -441,6 +452,7 @@ module Vulkan.Extensions  ( module Vulkan.Extensions.Dependencies
                           , module Vulkan.Extensions.VK_SEC_amigo_profiling
                           , module Vulkan.Extensions.VK_SEC_pipeline_cache_incremental_mode
                           , module Vulkan.Extensions.VK_SEC_throttle_hint
+                          , module Vulkan.Extensions.VK_VALVE_buffer_device_address_allocation_alignment
                           , module Vulkan.Extensions.VK_VALVE_descriptor_set_host_mapping
                           , module Vulkan.Extensions.VK_VALVE_fragment_density_map_layered
                           , module Vulkan.Extensions.VK_VALVE_mutable_descriptor_type
@@ -488,6 +500,7 @@ import Vulkan.Extensions.VK_ARM_scheduling_controls
 import Vulkan.Extensions.VK_ARM_shader_core_builtins
 import Vulkan.Extensions.VK_ARM_shader_core_properties
 import Vulkan.Extensions.VK_ARM_shader_instrumentation
+import Vulkan.Extensions.VK_ARM_tensor_controls
 import Vulkan.Extensions.VK_ARM_tensors
 import Vulkan.Extensions.VK_EXT_4444_formats
 import Vulkan.Extensions.VK_EXT_acquire_drm_display
@@ -502,6 +515,7 @@ import Vulkan.Extensions.VK_EXT_calibrated_timestamps
 import Vulkan.Extensions.VK_EXT_color_write_enable
 import Vulkan.Extensions.VK_EXT_conditional_rendering
 import Vulkan.Extensions.VK_EXT_conservative_rasterization
+import Vulkan.Extensions.VK_EXT_cooperative_matrix_maintenance1
 import Vulkan.Extensions.VK_EXT_custom_border_color
 import Vulkan.Extensions.VK_EXT_custom_resolve
 import Vulkan.Extensions.VK_EXT_debug_marker
@@ -553,6 +567,7 @@ import Vulkan.Extensions.VK_EXT_image_compression_control_swapchain
 import Vulkan.Extensions.VK_EXT_image_drm_format_modifier
 import Vulkan.Extensions.VK_EXT_image_robustness
 import Vulkan.Extensions.VK_EXT_image_sliced_view_of_3d
+import Vulkan.Extensions.VK_EXT_image_tiling_control
 import Vulkan.Extensions.VK_EXT_image_view_min_lod
 import Vulkan.Extensions.VK_EXT_index_type_uint8
 import Vulkan.Extensions.VK_EXT_inline_uniform_block
@@ -570,6 +585,7 @@ import Vulkan.Extensions.VK_EXT_metal_objects
 import Vulkan.Extensions.VK_EXT_metal_surface
 import Vulkan.Extensions.VK_EXT_multi_draw
 import Vulkan.Extensions.VK_EXT_multisampled_render_to_single_sampled
+import Vulkan.Extensions.VK_EXT_multisampled_render_to_swapchain
 import Vulkan.Extensions.VK_EXT_mutable_descriptor_type
 import Vulkan.Extensions.VK_EXT_nested_command_buffer
 import Vulkan.Extensions.VK_EXT_non_seamless_cube_map
@@ -609,6 +625,7 @@ import Vulkan.Extensions.VK_EXT_shader_image_atomic_int64
 import Vulkan.Extensions.VK_EXT_shader_long_vector
 import Vulkan.Extensions.VK_EXT_shader_module_identifier
 import Vulkan.Extensions.VK_EXT_shader_object
+import Vulkan.Extensions.VK_EXT_shader_ocp_microscaling_types
 import Vulkan.Extensions.VK_EXT_shader_replicated_composites
 import Vulkan.Extensions.VK_EXT_shader_split_barrier
 import Vulkan.Extensions.VK_EXT_shader_stencil_export
@@ -653,8 +670,10 @@ import Vulkan.Extensions.VK_HUAWEI_hdr_vivid
 import Vulkan.Extensions.VK_HUAWEI_invocation_mask
 import Vulkan.Extensions.VK_HUAWEI_subpass_shading
 import Vulkan.Extensions.VK_IMG_filter_cubic
+import Vulkan.Extensions.VK_IMG_filter_linear_2d
 import Vulkan.Extensions.VK_IMG_format_pvrtc
 import Vulkan.Extensions.VK_IMG_relaxed_line_rasterization
+import Vulkan.Extensions.VK_INTEL_device_info
 import Vulkan.Extensions.VK_INTEL_performance_query
 import Vulkan.Extensions.VK_INTEL_shader_integer_functions2
 import Vulkan.Extensions.VK_KHR_16bit_storage
@@ -684,6 +703,7 @@ import Vulkan.Extensions.VK_KHR_draw_indirect_count
 import Vulkan.Extensions.VK_KHR_driver_properties
 import Vulkan.Extensions.VK_KHR_dynamic_rendering
 import Vulkan.Extensions.VK_KHR_dynamic_rendering_local_read
+import Vulkan.Extensions.VK_KHR_extended_flags
 import Vulkan.Extensions.VK_KHR_external_fence
 import Vulkan.Extensions.VK_KHR_external_fence_capabilities
 import Vulkan.Extensions.VK_KHR_external_fence_fd
@@ -729,6 +749,7 @@ import Vulkan.Extensions.VK_KHR_performance_query
 import Vulkan.Extensions.VK_KHR_pipeline_binary
 import Vulkan.Extensions.VK_KHR_pipeline_executable_properties
 import Vulkan.Extensions.VK_KHR_pipeline_library
+import Vulkan.Extensions.VK_KHR_pipeline_library_group_handles
 import Vulkan.Extensions.VK_KHR_portability_enumeration
 import Vulkan.Extensions.VK_KHR_portability_subset
 import Vulkan.Extensions.VK_KHR_present_id
@@ -806,6 +827,7 @@ import Vulkan.Extensions.VK_NV_compute_occupancy_priority
 import Vulkan.Extensions.VK_NV_compute_shader_derivatives
 import Vulkan.Extensions.VK_NV_cooperative_matrix
 import Vulkan.Extensions.VK_NV_cooperative_matrix2
+import Vulkan.Extensions.VK_NV_cooperative_matrix_decode_vector
 import Vulkan.Extensions.VK_NV_cooperative_vector
 import Vulkan.Extensions.VK_NV_copy_memory_indirect
 import Vulkan.Extensions.VK_NV_corner_sampled_image
@@ -843,6 +865,7 @@ import Vulkan.Extensions.VK_NV_optical_flow
 import Vulkan.Extensions.VK_NV_per_stage_descriptor_set
 import Vulkan.Extensions.VK_NV_present_barrier
 import Vulkan.Extensions.VK_NV_present_metering
+import Vulkan.Extensions.VK_NV_private_data_base_handle
 import Vulkan.Extensions.VK_NV_push_constant_bank
 import Vulkan.Extensions.VK_NV_raw_access_chains
 import Vulkan.Extensions.VK_NV_ray_tracing
@@ -887,6 +910,7 @@ import Vulkan.Extensions.VK_QNX_screen_surface
 import Vulkan.Extensions.VK_SEC_amigo_profiling
 import Vulkan.Extensions.VK_SEC_pipeline_cache_incremental_mode
 import Vulkan.Extensions.VK_SEC_throttle_hint
+import Vulkan.Extensions.VK_VALVE_buffer_device_address_allocation_alignment
 import Vulkan.Extensions.VK_VALVE_descriptor_set_host_mapping
 import Vulkan.Extensions.VK_VALVE_fragment_density_map_layered
 import Vulkan.Extensions.VK_VALVE_mutable_descriptor_type

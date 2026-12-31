@@ -558,10 +558,14 @@ getDeviceImageSubresourceLayout device info = liftIO . evalContT $ do
 -- If this structure is included in the @pNext@ chain of a buffer creation
 -- structure, @usage@ is used instead of the corresponding @usage@ value
 -- passed in that creation structure, allowing additional usage flags to be
--- specified. If this structure is included in the @pNext@ chain of a
--- buffer query structure, the usage flags of the buffer are returned in
--- @usage@ of this structure, and the usage flags representable in @usage@
--- of the buffer query structure are also returned in that field.
+-- specified.
+--
+-- If this structure is included in the @pNext@ chain of a query structure
+-- including 'Vulkan.Core10.Enums.BufferUsageFlagBits.BufferUsageFlags',
+-- the usage flags of the buffer are returned in @flags@ of this structure,
+-- allowing additional usage flags to be queried. The flags representable
+-- in 'Vulkan.Core10.Enums.BufferUsageFlagBits.BufferUsageFlags' are still
+-- returned in the query structure in this case.
 --
 -- == Structure Chaining
 --
@@ -577,6 +581,7 @@ getDeviceImageSubresourceLayout device info = liftIO . evalContT $ do
 --
 -- = See Also
 --
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_KHR_extended_flags VK_KHR_extended_flags>,
 -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_KHR_maintenance5 VK_KHR_maintenance5>,
 -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_VERSION_1_4 VK_VERSION_1_4>,
 -- 'Vulkan.Core14.Enums.BufferUsageFlags2.BufferUsageFlags2',
@@ -589,9 +594,6 @@ data BufferUsageFlags2CreateInfo = BufferUsageFlags2CreateInfo
     -- #VUID-VkBufferUsageFlags2CreateInfo-usage-parameter# @usage@ /must/ be a
     -- valid combination of
     -- 'Vulkan.Core14.Enums.BufferUsageFlags2.BufferUsageFlagBits2' values
-    --
-    -- #VUID-VkBufferUsageFlags2CreateInfo-usage-requiredbitmask# @usage@
-    -- /must/ not be @0@
     usage :: BufferUsageFlags2 }
   deriving (Typeable, Eq)
 #if defined(GENERIC_INSTANCES)
@@ -640,6 +642,17 @@ instance Zero BufferUsageFlags2CreateInfo where
 -- value passed in that creation structure, allowing additional creation
 -- flags to be specified.
 --
+-- == Valid Usage (Implicit)
+--
+-- -   #VUID-VkPipelineCreateFlags2CreateInfo-sType-sType# @sType@ /must/
+--     be
+--     'Vulkan.Core10.Enums.StructureType.STRUCTURE_TYPE_PIPELINE_CREATE_FLAGS_2_CREATE_INFO'
+--
+-- -   #VUID-VkPipelineCreateFlags2CreateInfo-flags-parameter# If @flags@
+--     is not @0@, @flags@ /must/ be a valid combination of
+--     'Vulkan.Core14.Enums.PipelineCreateFlags2.PipelineCreateFlagBits2'
+--     values
+--
 -- == Structure Chaining
 --
 -- [<https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#fundamentals-validusage-pNext Extends the structures>]
@@ -654,6 +667,7 @@ instance Zero BufferUsageFlags2CreateInfo where
 --
 -- = See Also
 --
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_KHR_extended_flags VK_KHR_extended_flags>,
 -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_KHR_maintenance5 VK_KHR_maintenance5>,
 -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_VERSION_1_4 VK_VERSION_1_4>,
 -- 'Vulkan.Core14.Enums.PipelineCreateFlags2.PipelineCreateFlags2',
@@ -662,11 +676,6 @@ data PipelineCreateFlags2CreateInfo = PipelineCreateFlags2CreateInfo
   { -- | @flags@ is a bitmask of
     -- 'Vulkan.Core14.Enums.PipelineCreateFlags2.PipelineCreateFlagBits2'
     -- specifying how a pipeline will be generated.
-    --
-    -- #VUID-VkPipelineCreateFlags2CreateInfo-flags-parameter# @flags@ /must/
-    -- be a valid combination of
-    -- 'Vulkan.Core14.Enums.PipelineCreateFlags2.PipelineCreateFlagBits2'
-    -- values
     flags :: PipelineCreateFlags2 }
   deriving (Typeable, Eq)
 #if defined(GENERIC_INSTANCES)

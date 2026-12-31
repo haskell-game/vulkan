@@ -476,12 +476,15 @@ instance Zero DeviceDeviceMemoryReportCreateInfoEXT where
 -- @memoryObjectId@ /must/ be unique in the 'Vulkan.Core10.Handles.Device'.
 --
 -- If an internally-allocated device memory object or a
--- 'Vulkan.Core10.Handles.DeviceMemory' supports being exported,
+-- 'Vulkan.Core10.Handles.DeviceMemory' supports being exported via
+-- 'Vulkan.Core11.Enums.ExternalMemoryHandleTypeFlagBits.EXTERNAL_MEMORY_HANDLE_TYPE_ANDROID_HARDWARE_BUFFER_BIT_ANDROID',
 -- @memoryObjectId@ /must/ be unique system wide.
 --
 -- If an internal device memory object or a
--- 'Vulkan.Core10.Handles.DeviceMemory' is backed by an imported external
--- memory object, @memoryObjectId@ /must/ be unique system wide.
+-- 'Vulkan.Core10.Handles.DeviceMemory' is backed by an external memory
+-- object imported via
+-- 'Vulkan.Core11.Enums.ExternalMemoryHandleTypeFlagBits.EXTERNAL_MEMORY_HANDLE_TYPE_ANDROID_HARDWARE_BUFFER_BIT_ANDROID',
+-- @memoryObjectId@ /must/ be unique system wide.
 --
 -- This structure should only be considered valid during the lifetime of
 -- the triggered callback.

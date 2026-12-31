@@ -411,9 +411,6 @@ data GraphicsPipelineLibraryCreateInfoEXT = GraphicsPipelineLibraryCreateInfoEXT
     -- #VUID-VkGraphicsPipelineLibraryCreateInfoEXT-flags-parameter# @flags@
     -- /must/ be a valid combination of 'GraphicsPipelineLibraryFlagBitsEXT'
     -- values
-    --
-    -- #VUID-VkGraphicsPipelineLibraryCreateInfoEXT-flags-requiredbitmask#
-    -- @flags@ /must/ not be @0@
     flags :: GraphicsPipelineLibraryFlagsEXT }
   deriving (Typeable, Eq)
 #if defined(GENERIC_INSTANCES)

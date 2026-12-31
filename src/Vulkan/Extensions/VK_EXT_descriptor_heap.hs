@@ -21,6 +21,10 @@
 --     Ratified
 --
 -- [__Extension and Version Dependencies__]
+--         
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_KHR_extended_flags VK_KHR_extended_flags>
+--          or
+--         
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_KHR_maintenance5 VK_KHR_maintenance5>
 --     and
 --         
@@ -28,6 +32,8 @@
 --          or
 --         
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#versions-1.2 Vulkan Version 1.2>
+--     or
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#versions-1.4 Vulkan Version 1.4>
 --
 -- [__API Interactions__]
 --
@@ -896,7 +902,11 @@ foreign import ccall
 -- 'Vulkan.Core11.Handles.SamplerYcbcrConversion', multiple descriptors
 -- will be written adjacent to each other for that descriptor, equal to
 -- 'Vulkan.Core11.Promoted_From_VK_KHR_sampler_ycbcr_conversion.SamplerYcbcrConversionImageFormatProperties'::@combinedImageSamplerDescriptorCount@
--- for the image.
+-- for the image or equal to
+-- 'Vulkan.Core14.Promoted_From_VK_KHR_maintenance6.PhysicalDeviceMaintenance6Properties'::@maxCombinedImageSamplerDescriptorCount@
+-- for an image with an
+-- <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#memory-external-android-hardware-buffer-external-formats Android external format>
+-- .
 --
 -- If any image descriptor written by this command is for an image created
 -- with @flags@ containing
@@ -971,9 +981,11 @@ foreign import ccall
 --     of @pResources@ specifies a
 --     'Vulkan.Core10.ImageView.ImageViewCreateInfo' structure with a
 --     'Vulkan.Core11.Promoted_From_VK_KHR_sampler_ycbcr_conversion.SamplerYcbcrConversionInfo'
---     structure in its @pNext@ chain, the corresponding element of
---     @pDescriptors@ /must/ have a @size@ member that is greater than or
---     equal to the product of the value returned by
+--     structure without an
+--     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#memory-external-android-hardware-buffer-external-formats Android external format>
+--     in its @pNext@ chain, the corresponding element of @pDescriptors@
+--     /must/ have a @size@ member that is greater than or equal to the
+--     product of the value returned by
 --     'getPhysicalDeviceDescriptorSizeEXT' with a @descriptorType@ equal
 --     to @type@ and
 --     'Vulkan.Core11.Promoted_From_VK_KHR_sampler_ycbcr_conversion.SamplerYcbcrConversionImageFormatProperties'::@combinedImageSamplerDescriptorCount@,
@@ -981,6 +993,19 @@ foreign import ccall
 --     'Vulkan.Core11.Promoted_From_VK_KHR_get_physical_device_properties2.PhysicalDeviceImageFormatInfo2'
 --     with image format info equivalent to the image view the descriptor
 --     is being created for
+--
+-- -   #VUID-vkWriteResourceDescriptorsEXT-pResources-12522# If any element
+--     of @pResources@ specifies a
+--     'Vulkan.Core10.ImageView.ImageViewCreateInfo' structure with a
+--     'Vulkan.Core11.Promoted_From_VK_KHR_sampler_ycbcr_conversion.SamplerYcbcrConversionInfo'
+--     structure with an
+--     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#memory-external-android-hardware-buffer-external-formats Android external format>
+--     in its @pNext@ chain, the corresponding element of @pDescriptors@
+--     /must/ have a @size@ member that is greater than or equal to the
+--     product of the value returned by
+--     'getPhysicalDeviceDescriptorSizeEXT' with a @descriptorType@ equal
+--     to @type@ and
+--     'Vulkan.Core14.Promoted_From_VK_KHR_maintenance6.PhysicalDeviceMaintenance6Properties'::@maxCombinedImageSamplerDescriptorCount@
 --
 -- -   #VUID-vkWriteResourceDescriptorsEXT-pResources-11209# If any element
 --     of @pResources@ specifies a
@@ -996,6 +1021,21 @@ foreign import ccall
 --     'Vulkan.Core11.Promoted_From_VK_KHR_get_physical_device_properties2.PhysicalDeviceImageFormatInfo2'
 --     with image format info equivalent to the image view the descriptor
 --     is being created for
+--
+-- -   #VUID-vkWriteResourceDescriptorsEXT-pResources-12494# If any element
+--     of @pResources@ specifies a
+--     'Vulkan.Core10.ImageView.ImageViewCreateInfo' structure, @device@
+--     /must/ support at least one queue family with one of the
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkQueueFlagBits VK_QUEUE_VIDEO_ENCODE_BIT_KHR>,
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkQueueFlagBits VK_QUEUE_VIDEO_DECODE_BIT_KHR>,
+--     'Vulkan.Core10.Enums.QueueFlagBits.QUEUE_COMPUTE_BIT', or
+--     'Vulkan.Core10.Enums.QueueFlagBits.QUEUE_GRAPHICS_BIT' capabilities
+--
+-- -   #VUID-vkWriteResourceDescriptorsEXT-pResources-12495# If any element
+--     of @pResources@ specifies a
+--     'Vulkan.Core10.ImageView.ImageViewCreateInfo' structure,
+--     'Vulkan.Core10.ImageView.ImageViewCreateInfo'::@image@ /must/ have
+--     been created from @device@
 --
 -- == Valid Usage (Implicit)
 --
@@ -1393,12 +1433,13 @@ foreign import ccall
 -- @PushConstant@ @Storage@ @Class@.
 --
 -- Device addresses in push data are intended as the fast path for
--- shader-constant data that does not fit into push data directly. In order
--- to maximize performance of constant data inputs, addresses should be
--- aligned to
--- <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#limits-minUniformBufferOffsetAlignment minUniformBufferOffsetAlignment>,
--- and decorated with @Alignment@ and @NonWritable@ in the shader when
--- using physical pointers.
+-- shader-constant data that does not fit into push data directly. These
+-- addresses can also be mapped to an existing buffer declaration in the
+-- shader using
+-- <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#descriptorheaps-bindings set and binding decorations>,
+-- which will be the preferred path for some implementations initially,
+-- though such implementations are expected to lean less on this mechanism
+-- over time.
 --
 -- == Valid Usage (Implicit)
 --
@@ -1748,8 +1789,7 @@ foreign import ccall
 -- 'PhysicalDeviceDescriptorHeapTensorPropertiesARM' or
 -- 'PhysicalDeviceDescriptorHeapPropertiesEXT'.
 --
--- Values returned by this function have other requirements, so for example
--- may not be power-of-two values.
+-- Values returned by this function may be non power-of-two.
 --
 -- This command is not intended for general use, and is for tools that
 -- already take advantage of tighter packing with other similar features
@@ -2333,6 +2373,19 @@ instance Zero ImageDescriptorInfoEXT where
 --
 --         @data->pAddressRange->address@ /must/ be a multiple of 256
 --
+-- -   #VUID-VkResourceDescriptorInfoEXT-type-12496# If @type@ is
+--     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_UNIFORM_BUFFER',
+--     @data->pAddressRange->size@ /must/ be less than or equal to
+--     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#limits-maxUniformBufferRange maxUniformBufferRange>
+--
+-- -   #VUID-VkResourceDescriptorInfoEXT-type-12497# If @type@ is
+--     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_STORAGE_BUFFER',
+--     and the
+--     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#features-shader64BitIndexing shader64BitIndexing>
+--     feature is not enabled, @data->pAddressRange->size@ /must/ be less
+--     than or equal to
+--     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#limits-maxStorageBufferRange maxStorageBufferRange>
+--
 -- -   #VUID-VkResourceDescriptorInfoEXT-pNext-11401# If there is a
 --     'Vulkan.Extensions.VK_EXT_debug_utils.DebugUtilsObjectNameInfoEXT'
 --     structure in the @pNext@ chain, its @objectType@ /must/ be
@@ -2372,24 +2425,46 @@ instance Zero ImageDescriptorInfoEXT where
 --
 -- -   #VUID-VkResourceDescriptorInfoEXT-type-11458# If @type@ is
 --     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_SAMPLED_IMAGE'
---     and @data.pImage@ is not @NULL@, @data.pImage->pView->image@ /must/
---     have been created with the
---     'Vulkan.Core10.Enums.ImageUsageFlagBits.IMAGE_USAGE_SAMPLED_BIT'
---     usage flag set
+--     and @data.pImage@ is not @NULL@, the
+--     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#resources-image-inherited-usage effective usage>
+--     of the 'Vulkan.Core10.ImageView.ImageViewCreateInfo' /must/ include
+--     the 'Vulkan.Core10.Enums.ImageUsageFlagBits.IMAGE_USAGE_SAMPLED_BIT'
+--     usage flag
 --
 -- -   #VUID-VkResourceDescriptorInfoEXT-type-11459# If @type@ is
 --     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_STORAGE_IMAGE'
---     and @data.pImage@ is not @NULL@, @data.pImage->pView->image@ /must/
---     have been created with the
---     'Vulkan.Core10.Enums.ImageUsageFlagBits.IMAGE_USAGE_STORAGE_BIT'
---     usage flag set
+--     and @data.pImage@ is not @NULL@, the
+--     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#resources-image-inherited-usage effective usage>
+--     of the 'Vulkan.Core10.ImageView.ImageViewCreateInfo' /must/ include
+--     the 'Vulkan.Core10.Enums.ImageUsageFlagBits.IMAGE_USAGE_STORAGE_BIT'
+--     usage flag
 --
 -- -   #VUID-VkResourceDescriptorInfoEXT-type-11460# If @type@ is
 --     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_INPUT_ATTACHMENT'
---     and @data.pImage@ is not @NULL@, @data.pImage->pView->image@ /must/
---     have been created with the
+--     and @data.pImage@ is not @NULL@, the
+--     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#resources-image-inherited-usage effective usage>
+--     of the 'Vulkan.Core10.ImageView.ImageViewCreateInfo' /must/ include
+--     the
 --     'Vulkan.Core10.Enums.ImageUsageFlagBits.IMAGE_USAGE_INPUT_ATTACHMENT_BIT'
---     usage flag set
+--     usage flag
+--
+-- -   #VUID-VkResourceDescriptorInfoEXT-type-12498# If @type@ is
+--     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_SAMPLE_WEIGHT_IMAGE_QCOM'
+--     and @data.pImage@ is not @NULL@, the
+--     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#resources-image-inherited-usage effective usage>
+--     of the 'Vulkan.Core10.ImageView.ImageViewCreateInfo' /must/ include
+--     the
+--     'Vulkan.Core10.Enums.ImageUsageFlagBits.IMAGE_USAGE_SAMPLE_WEIGHT_BIT_QCOM'
+--     usage flag
+--
+-- -   #VUID-VkResourceDescriptorInfoEXT-type-12499# If @type@ is
+--     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_BLOCK_MATCH_IMAGE_QCOM'
+--     and @data.pImage@ is not @NULL@, the
+--     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#resources-image-inherited-usage effective usage>
+--     of the 'Vulkan.Core10.ImageView.ImageViewCreateInfo' /must/ include
+--     the
+--     'Vulkan.Core10.Enums.ImageUsageFlagBits.IMAGE_USAGE_SAMPLE_BLOCK_MATCH_BIT_QCOM'
+--     usage flag
 --
 -- -   #VUID-VkResourceDescriptorInfoEXT-type-11461# If @type@ is
 --     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_UNIFORM_BUFFER'
@@ -2766,6 +2841,13 @@ instance es ~ '[] => Zero (PushDataInfoEXT es) where
 --     structure in its @pNext@ chain, its @objectType@ /must/ be
 --     'Vulkan.Core10.Enums.ObjectType.OBJECT_TYPE_UNKNOWN'
 --
+-- -   #VUID-VkDescriptorMappingSourceConstantOffsetEXT-pEmbeddedSampler-12432#
+--     If @pEmbeddedSampler@ is a valid pointer to a
+--     'Vulkan.Core10.Sampler.SamplerCreateInfo', the
+--     'Vulkan.Core10.Sampler.SamplerCreateInfo'::@pNext@ chain /must/ not
+--     contain
+--     'Vulkan.Extensions.VK_EXT_descriptor_buffer.OpaqueCaptureDescriptorDataCreateInfoEXT'
+--
 -- == Valid Usage (Implicit)
 --
 -- -   #VUID-VkDescriptorMappingSourceConstantOffsetEXT-pEmbeddedSampler-parameter#
@@ -2896,19 +2978,26 @@ instance Zero DescriptorMappingSourceConstantOffsetEXT where
 -- -   #VUID-VkDescriptorMappingSourcePushIndexEXT-pushOffset-11259#
 --     @pushOffset@ /must/ be less than or equal to @maxPushDataSize@ - 4
 --
--- -   #VUID-VkDescriptorMappingSourcePushIndexEXT-pEmbeddedSampler-11446#
+-- -   #VUID-VkDescriptorMappingSourcePushIndexEXT-pEmbeddedSampler-11445#
 --     If @pEmbeddedSampler@ is a valid pointer to a
 --     'Vulkan.Core10.Sampler.SamplerCreateInfo', its @borderColor@ /must/
 --     not be
 --     'Vulkan.Core10.Enums.BorderColor.BORDER_COLOR_FLOAT_CUSTOM_EXT' or
 --     'Vulkan.Core10.Enums.BorderColor.BORDER_COLOR_INT_CUSTOM_EXT'
 --
--- -   #VUID-VkDescriptorMappingSourcePushIndexEXT-pEmbeddedSampler-11402#
+-- -   #VUID-VkDescriptorMappingSourcePushIndexEXT-pEmbeddedSampler-11415#
 --     If @pEmbeddedSampler@ is a valid pointer to a
 --     'Vulkan.Core10.Sampler.SamplerCreateInfo', and there is a
 --     'Vulkan.Extensions.VK_EXT_debug_utils.DebugUtilsObjectNameInfoEXT'
 --     structure in its @pNext@ chain, its @objectType@ /must/ be
 --     'Vulkan.Core10.Enums.ObjectType.OBJECT_TYPE_UNKNOWN'
+--
+-- -   #VUID-VkDescriptorMappingSourcePushIndexEXT-pEmbeddedSampler-12432#
+--     If @pEmbeddedSampler@ is a valid pointer to a
+--     'Vulkan.Core10.Sampler.SamplerCreateInfo', the
+--     'Vulkan.Core10.Sampler.SamplerCreateInfo'::@pNext@ chain /must/ not
+--     contain
+--     'Vulkan.Extensions.VK_EXT_descriptor_buffer.OpaqueCaptureDescriptorDataCreateInfoEXT'
 --
 -- == Valid Usage (Implicit)
 --
@@ -3098,19 +3187,26 @@ instance Zero DescriptorMappingSourcePushIndexEXT where
 -- -   #VUID-VkDescriptorMappingSourceIndirectIndexEXT-addressOffset-11262#
 --     @addressOffset@ /must/ be a multiple of 4
 --
--- -   #VUID-VkDescriptorMappingSourceIndirectIndexEXT-pEmbeddedSampler-11447#
+-- -   #VUID-VkDescriptorMappingSourceIndirectIndexEXT-pEmbeddedSampler-11445#
 --     If @pEmbeddedSampler@ is a valid pointer to a
 --     'Vulkan.Core10.Sampler.SamplerCreateInfo', its @borderColor@ /must/
 --     not be
 --     'Vulkan.Core10.Enums.BorderColor.BORDER_COLOR_FLOAT_CUSTOM_EXT' or
 --     'Vulkan.Core10.Enums.BorderColor.BORDER_COLOR_INT_CUSTOM_EXT'
 --
--- -   #VUID-VkDescriptorMappingSourceIndirectIndexEXT-pEmbeddedSampler-11403#
+-- -   #VUID-VkDescriptorMappingSourceIndirectIndexEXT-pEmbeddedSampler-11415#
 --     If @pEmbeddedSampler@ is a valid pointer to a
 --     'Vulkan.Core10.Sampler.SamplerCreateInfo', and there is a
 --     'Vulkan.Extensions.VK_EXT_debug_utils.DebugUtilsObjectNameInfoEXT'
 --     structure in its @pNext@ chain, its @objectType@ /must/ be
 --     'Vulkan.Core10.Enums.ObjectType.OBJECT_TYPE_UNKNOWN'
+--
+-- -   #VUID-VkDescriptorMappingSourceIndirectIndexEXT-pEmbeddedSampler-12432#
+--     If @pEmbeddedSampler@ is a valid pointer to a
+--     'Vulkan.Core10.Sampler.SamplerCreateInfo', the
+--     'Vulkan.Core10.Sampler.SamplerCreateInfo'::@pNext@ chain /must/ not
+--     contain
+--     'Vulkan.Extensions.VK_EXT_descriptor_buffer.OpaqueCaptureDescriptorDataCreateInfoEXT'
 --
 -- == Valid Usage (Implicit)
 --
@@ -3316,19 +3412,26 @@ instance Zero DescriptorMappingSourceIndirectIndexEXT where
 -- -   #VUID-VkDescriptorMappingSourceIndirectIndexArrayEXT-addressOffset-11361#
 --     @addressOffset@ /must/ be a multiple of 4
 --
--- -   #VUID-VkDescriptorMappingSourceIndirectIndexArrayEXT-pEmbeddedSampler-11448#
+-- -   #VUID-VkDescriptorMappingSourceIndirectIndexArrayEXT-pEmbeddedSampler-11445#
 --     If @pEmbeddedSampler@ is a valid pointer to a
 --     'Vulkan.Core10.Sampler.SamplerCreateInfo', its @borderColor@ /must/
 --     not be
 --     'Vulkan.Core10.Enums.BorderColor.BORDER_COLOR_FLOAT_CUSTOM_EXT' or
 --     'Vulkan.Core10.Enums.BorderColor.BORDER_COLOR_INT_CUSTOM_EXT'
 --
--- -   #VUID-VkDescriptorMappingSourceIndirectIndexArrayEXT-pEmbeddedSampler-11404#
+-- -   #VUID-VkDescriptorMappingSourceIndirectIndexArrayEXT-pEmbeddedSampler-11415#
 --     If @pEmbeddedSampler@ is a valid pointer to a
 --     'Vulkan.Core10.Sampler.SamplerCreateInfo', and there is a
 --     'Vulkan.Extensions.VK_EXT_debug_utils.DebugUtilsObjectNameInfoEXT'
 --     structure in its @pNext@ chain, its @objectType@ /must/ be
 --     'Vulkan.Core10.Enums.ObjectType.OBJECT_TYPE_UNKNOWN'
+--
+-- -   #VUID-VkDescriptorMappingSourceIndirectIndexArrayEXT-pEmbeddedSampler-12432#
+--     If @pEmbeddedSampler@ is a valid pointer to a
+--     'Vulkan.Core10.Sampler.SamplerCreateInfo', the
+--     'Vulkan.Core10.Sampler.SamplerCreateInfo'::@pNext@ chain /must/ not
+--     contain
+--     'Vulkan.Extensions.VK_EXT_descriptor_buffer.OpaqueCaptureDescriptorDataCreateInfoEXT'
 --
 -- == Valid Usage (Implicit)
 --
@@ -3587,19 +3690,26 @@ instance Zero DescriptorMappingSourceHeapDataEXT where
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#limits-maxShaderGroupStride maxShaderGroupStride>
 --     - 4
 --
--- -   #VUID-VkDescriptorMappingSourceShaderRecordIndexEXT-pEmbeddedSampler-11449#
+-- -   #VUID-VkDescriptorMappingSourceShaderRecordIndexEXT-pEmbeddedSampler-11445#
 --     If @pEmbeddedSampler@ is a valid pointer to a
 --     'Vulkan.Core10.Sampler.SamplerCreateInfo', its @borderColor@ /must/
 --     not be
 --     'Vulkan.Core10.Enums.BorderColor.BORDER_COLOR_FLOAT_CUSTOM_EXT' or
 --     'Vulkan.Core10.Enums.BorderColor.BORDER_COLOR_INT_CUSTOM_EXT'
 --
--- -   #VUID-VkDescriptorMappingSourceShaderRecordIndexEXT-pEmbeddedSampler-11405#
+-- -   #VUID-VkDescriptorMappingSourceShaderRecordIndexEXT-pEmbeddedSampler-11415#
 --     If @pEmbeddedSampler@ is a valid pointer to a
 --     'Vulkan.Core10.Sampler.SamplerCreateInfo', and there is a
 --     'Vulkan.Extensions.VK_EXT_debug_utils.DebugUtilsObjectNameInfoEXT'
 --     structure in its @pNext@ chain, its @objectType@ /must/ be
 --     'Vulkan.Core10.Enums.ObjectType.OBJECT_TYPE_UNKNOWN'
+--
+-- -   #VUID-VkDescriptorMappingSourceShaderRecordIndexEXT-pEmbeddedSampler-12432#
+--     If @pEmbeddedSampler@ is a valid pointer to a
+--     'Vulkan.Core10.Sampler.SamplerCreateInfo', the
+--     'Vulkan.Core10.Sampler.SamplerCreateInfo'::@pNext@ chain /must/ not
+--     contain
+--     'Vulkan.Extensions.VK_EXT_descriptor_buffer.OpaqueCaptureDescriptorDataCreateInfoEXT'
 --
 -- == Valid Usage (Implicit)
 --
@@ -3930,9 +4040,19 @@ instance Zero DescriptorMappingSourceIndirectAddressEXT where
 --     is 'DESCRIPTOR_MAPPING_SOURCE_PUSH_DATA_EXT',
 --     @sourceData.pushDataOffset@ /must/ be a multiple of 4
 --
+-- -   #VUID-VkDescriptorSetAndBindingMappingEXT-source-12452# If @source@
+--     is 'DESCRIPTOR_MAPPING_SOURCE_PUSH_DATA_EXT',
+--     @sourceData.pushDataOffset@ /must/ be less than or equal to
+--     @maxPushDataSize@ - 4
+--
 -- -   #VUID-VkDescriptorSetAndBindingMappingEXT-source-11247# If @source@
 --     is 'DESCRIPTOR_MAPPING_SOURCE_PUSH_ADDRESS_EXT',
 --     @sourceData.pushAddressOffset@ /must/ be a multiple of 8
+--
+-- -   #VUID-VkDescriptorSetAndBindingMappingEXT-source-12453# If @source@
+--     is 'DESCRIPTOR_MAPPING_SOURCE_PUSH_ADDRESS_EXT',
+--     @sourceData.pushAddressOffset@ /must/ be less than or equal to
+--     @maxPushDataSize@ - 8
 --
 -- -   #VUID-VkDescriptorSetAndBindingMappingEXT-source-11248# If @source@
 --     is 'DESCRIPTOR_MAPPING_SOURCE_SHADER_RECORD_DATA_EXT' or
@@ -3990,9 +4110,10 @@ instance Zero DescriptorMappingSourceIndirectAddressEXT where
 --     'DESCRIPTOR_MAPPING_SOURCE_HEAP_WITH_INDIRECT_INDEX_ARRAY_EXT', or
 --     'DESCRIPTOR_MAPPING_SOURCE_HEAP_WITH_SHADER_RECORD_INDEX_EXT', and
 --     @descriptorSet@, @firstBinding@, and @bindingCount@ identify any
---     @OpTypeSampledImage@ variables, any @samplerHeapOffset@ and
---     @samplerHeapArrayStride@ members of the corresponding member of
---     @sourceData@ /must/ be 0 or a multiple of
+--     @OpTypeSampledImage@ variables, and @pEmbeddedSampler@ is @NULL@,
+--     then any @samplerHeapOffset@ and @samplerHeapArrayStride@ members of
+--     the corresponding member of @sourceData@ /must/ be 0 or a multiple
+--     of
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#limits-samplerDescriptorAlignment samplerDescriptorAlignment>
 --
 -- -   #VUID-VkDescriptorSetAndBindingMappingEXT-source-12406# If @source@
@@ -4006,6 +4127,41 @@ instance Zero DescriptorMappingSourceIndirectAddressEXT where
 --     @heapArrayStride@ members of the corresponding member of
 --     @sourceData@ /must/ be 0 or a multiple of
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#limits-imageDescriptorAlignment imageDescriptorAlignment>
+--
+-- -   #VUID-VkDescriptorSetAndBindingMappingEXT-source-12456# If @source@
+--     is 'DESCRIPTOR_MAPPING_SOURCE_HEAP_WITH_PUSH_INDEX_EXT', and
+--     @descriptorSet@, @firstBinding@, and @bindingCount@ identify any
+--     @OpTypeSampledImage@ variables, and @pEmbeddedSampler@ is @NULL@,
+--     @samplerPushOffset@ /must/ be a multiple of 4
+--
+-- -   #VUID-VkDescriptorSetAndBindingMappingEXT-source-12457# If @source@
+--     is 'DESCRIPTOR_MAPPING_SOURCE_HEAP_WITH_PUSH_INDEX_EXT', and
+--     @descriptorSet@, @firstBinding@, and @bindingCount@ identify any
+--     @OpTypeSampledImage@ variables, and @pEmbeddedSampler@ is @NULL@,
+--     @samplerPushOffset@ /must/ be less than or equal to
+--     @maxPushDataSize@ - 4
+--
+-- -   #VUID-VkDescriptorSetAndBindingMappingEXT-source-12458# If @source@
+--     is 'DESCRIPTOR_MAPPING_SOURCE_HEAP_WITH_INDIRECT_INDEX_EXT' or
+--     'DESCRIPTOR_MAPPING_SOURCE_HEAP_WITH_INDIRECT_INDEX_ARRAY_EXT', and
+--     @descriptorSet@, @firstBinding@, and @bindingCount@ identify any
+--     @OpTypeSampledImage@ variables, and @pEmbeddedSampler@ is @NULL@,
+--     @samplerPushOffset@ /must/ be a multiple of 8
+--
+-- -   #VUID-VkDescriptorSetAndBindingMappingEXT-source-12459# If @source@
+--     is 'DESCRIPTOR_MAPPING_SOURCE_HEAP_WITH_INDIRECT_INDEX_EXT' or
+--     'DESCRIPTOR_MAPPING_SOURCE_HEAP_WITH_INDIRECT_INDEX_ARRAY_EXT', and
+--     @descriptorSet@, @firstBinding@, and @bindingCount@ identify any
+--     @OpTypeSampledImage@ variables, and @pEmbeddedSampler@ is @NULL@,
+--     @samplerPushOffset@ /must/ be less than or equal to
+--     @maxPushDataSize@ - 8
+--
+-- -   #VUID-VkDescriptorSetAndBindingMappingEXT-source-12460# If @source@
+--     is 'DESCRIPTOR_MAPPING_SOURCE_HEAP_WITH_INDIRECT_INDEX_EXT' or
+--     'DESCRIPTOR_MAPPING_SOURCE_HEAP_WITH_INDIRECT_INDEX_ARRAY_EXT', and
+--     @descriptorSet@, @firstBinding@, and @bindingCount@ identify any
+--     @OpTypeSampledImage@ variables, and @pEmbeddedSampler@ is @NULL@,
+--     @samplerAddressOffset@ /must/ be a multiple of 4
 --
 -- -   #VUID-VkDescriptorSetAndBindingMappingEXT-source-11356# If @source@
 --     is 'DESCRIPTOR_MAPPING_SOURCE_RESOURCE_HEAP_DATA_EXT',
@@ -4071,9 +4227,6 @@ instance Zero DescriptorMappingSourceIndirectAddressEXT where
 -- -   #VUID-VkDescriptorSetAndBindingMappingEXT-resourceMask-parameter#
 --     @resourceMask@ /must/ be a valid combination of
 --     'SpirvResourceTypeFlagBitsEXT' values
---
--- -   #VUID-VkDescriptorSetAndBindingMappingEXT-resourceMask-requiredbitmask#
---     @resourceMask@ /must/ not be @0@
 --
 -- -   #VUID-VkDescriptorSetAndBindingMappingEXT-source-parameter# @source@
 --     /must/ be a valid 'DescriptorMappingSourceEXT' value
@@ -4766,12 +4919,13 @@ data PhysicalDeviceDescriptorHeapPropertiesEXT = PhysicalDeviceDescriptorHeapPro
     -- @imageDescriptorSize@.
     imageDescriptorAlignment :: DeviceSize
   , -- | #limits-bufferDescriptorAlignment# @bufferDescriptorAlignment@ specifies
-    -- the required alignment of buffer descriptors within a resource heap. It
-    -- must be a power-of-two value, and less than or equal to
-    -- @bufferDescriptorSize@.
+    -- the required alignment of unformatted buffer descriptors or acceleration
+    -- structures within a resource heap. It must be a power-of-two value, and
+    -- less than or equal to @bufferDescriptorSize@.
     bufferDescriptorAlignment :: DeviceSize
   , -- | #limits-maxPushDataSize# @maxPushDataSize@ specifies the maximum total
-    -- size of all push data.
+    -- size of all push data. It must be greater than or equal to
+    -- <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#limits-maxPushConstantsSize maxPushConstantsSize>
     maxPushDataSize :: DeviceSize
   , -- | #limits-imageCaptureReplayOpaqueDataSize#
     -- @imageCaptureReplayOpaqueDataSize@ specifies the size of the opaque

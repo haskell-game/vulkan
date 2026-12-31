@@ -774,8 +774,8 @@ instance Zero TimelineSemaphoreSubmitInfo where
 --
 -- -   #VUID-VkSemaphoreWaitInfo-pNext-pNext# @pNext@ /must/ be @NULL@
 --
--- -   #VUID-VkSemaphoreWaitInfo-flags-parameter# @flags@ /must/ be a valid
---     combination of
+-- -   #VUID-VkSemaphoreWaitInfo-flags-parameter# If @flags@ is not @0@,
+--     @flags@ /must/ be a valid combination of
 --     'Vulkan.Core12.Enums.SemaphoreWaitFlagBits.SemaphoreWaitFlagBits'
 --     values
 --

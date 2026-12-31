@@ -1368,9 +1368,9 @@ instance Zero PresentStageTimeEXT where
 -- -   #VUID-VkPastPresentationTimingInfoEXT-pNext-pNext# @pNext@ /must/ be
 --     @NULL@
 --
--- -   #VUID-VkPastPresentationTimingInfoEXT-flags-parameter# @flags@
---     /must/ be a valid combination of 'PastPresentationTimingFlagBitsEXT'
---     values
+-- -   #VUID-VkPastPresentationTimingInfoEXT-flags-parameter# If @flags@ is
+--     not @0@, @flags@ /must/ be a valid combination of
+--     'PastPresentationTimingFlagBitsEXT' values
 --
 -- -   #VUID-VkPastPresentationTimingInfoEXT-swapchain-parameter#
 --     @swapchain@ /must/ be a valid
@@ -1801,8 +1801,9 @@ instance Zero PresentTimingsInfoEXT where
 --
 -- If @presentStageQueries@ is not zero, a slot in the swapchain’s internal
 -- results queue is reserved to hold the requested present timing data
--- until the application retrieves them. If no slots are available,
--- presentation fails and returns
+-- until the application retrieves them. If no slots are available, or if
+-- 'setSwapchainPresentTimingQueueSizeEXT' was never called, presentation
+-- fails and returns
 -- 'Vulkan.Core10.Enums.Result.ERROR_PRESENT_TIMING_QUEUE_FULL_EXT'.
 --
 -- Some platforms, due to hardware or system limitations, /may/ not be able
@@ -1872,14 +1873,16 @@ instance Zero PresentTimingsInfoEXT where
 --
 -- -   #VUID-VkPresentTimingInfoEXT-pNext-pNext# @pNext@ /must/ be @NULL@
 --
--- -   #VUID-VkPresentTimingInfoEXT-flags-parameter# @flags@ /must/ be a
---     valid combination of 'PresentTimingInfoFlagBitsEXT' values
+-- -   #VUID-VkPresentTimingInfoEXT-flags-parameter# If @flags@ is not @0@,
+--     @flags@ /must/ be a valid combination of
+--     'PresentTimingInfoFlagBitsEXT' values
 --
--- -   #VUID-VkPresentTimingInfoEXT-presentStageQueries-parameter#
---     @presentStageQueries@ /must/ be a valid combination of
---     'PresentStageFlagBitsEXT' values
+-- -   #VUID-VkPresentTimingInfoEXT-presentStageQueries-parameter# If
+--     @presentStageQueries@ is not @0@, @presentStageQueries@ /must/ be a
+--     valid combination of 'PresentStageFlagBitsEXT' values
 --
 -- -   #VUID-VkPresentTimingInfoEXT-targetTimeDomainPresentStage-parameter#
+--     If @targetTimeDomainPresentStage@ is not @0@,
 --     @targetTimeDomainPresentStage@ /must/ be a valid combination of
 --     'PresentStageFlagBitsEXT' values
 --
@@ -1994,8 +1997,8 @@ instance Zero PresentTimingInfoEXT where
 --     'Vulkan.Extensions.Handles.SwapchainKHR' handle
 --
 -- -   #VUID-VkSwapchainCalibratedTimestampInfoEXT-presentStage-parameter#
---     @presentStage@ /must/ be a valid combination of
---     'PresentStageFlagBitsEXT' values
+--     If @presentStage@ is not @0@, @presentStage@ /must/ be a valid
+--     combination of 'PresentStageFlagBitsEXT' values
 --
 -- == Structure Chaining
 --

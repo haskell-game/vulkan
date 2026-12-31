@@ -57,6 +57,7 @@ import Data.Vector (Vector)
 import Vulkan.CStruct.Extends (forgetExtensions)
 import Vulkan.NamedType ((:::))
 import Vulkan.Core10.AllocationCallbacks (AllocationCallbacks)
+import {-# SOURCE #-} Vulkan.Extensions.VK_VALVE_buffer_device_address_allocation_alignment (BufferDeviceAddressAlignmentAllocateInfoVALVE)
 import Vulkan.CStruct.Extends (Chain)
 import {-# SOURCE #-} Vulkan.Extensions.VK_NV_dedicated_allocation (DedicatedAllocationMemoryAllocateInfoNV)
 import Vulkan.Core10.Handles (Device)
@@ -129,7 +130,23 @@ foreign import ccall
 -- alignment for buffers, the device memory returned through this mechanism
 -- would be 128-byte aligned. This ensures that applications /can/
 -- correctly suballocate objects of different types (with potentially
--- different alignment requirements) in the same memory object.
+-- different alignment requirements) in the same memory object. If
+-- 'Vulkan.Extensions.VK_VALVE_buffer_device_address_allocation_alignment.BufferDeviceAddressAlignmentAllocateInfoVALVE'
+-- is included in the @pNext@ chain of @pAllocateInfo@, the allocation
+-- requirements /can/ be further increased to meet alignment requirements
+-- which are beyond the requirements imposed by the implementation. This
+-- increased alignment /can/ only be observed through addresses returned by
+-- 'Vulkan.Core12.Promoted_From_VK_KHR_buffer_device_address.getBufferDeviceAddress'.
+-- Acceleration structure alignment is outside the scope of this alignment.
+-- Such alignment /can/ be enforced by
+-- 'Vulkan.Extensions.VK_KHR_device_address_commands.createAccelerationStructure2KHR'
+-- which inherits the device address verbatim. If the parameters define an
+-- <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#memory-import-operation import>
+-- operation, and the same memory object is imported into multiple
+-- 'Vulkan.Core10.Handles.DeviceMemory' handles,
+-- 'Vulkan.Extensions.VK_VALVE_buffer_device_address_allocation_alignment.BufferDeviceAddressAlignmentAllocateInfoVALVE'::@alignment@
+-- /may/ be ignored, and the implementation /may/ use the alignment of an
+-- existing import of the same handle.
 --
 -- When memory is allocated, its contents are undefined with the following
 -- constraint:
@@ -530,8 +547,8 @@ foreign import ccall
 -- -   #VUID-vkMapMemory-memory-parameter# @memory@ /must/ be a valid
 --     'Vulkan.Core10.Handles.DeviceMemory' handle
 --
--- -   #VUID-vkMapMemory-flags-parameter# @flags@ /must/ be a valid
---     combination of
+-- -   #VUID-vkMapMemory-flags-parameter# If @flags@ is not @0@, @flags@
+--     /must/ be a valid combination of
 --     'Vulkan.Core10.Enums.MemoryMapFlagBits.MemoryMapFlagBits' values
 --
 -- -   #VUID-vkMapMemory-ppData-parameter# @ppData@ /must/ be a valid
@@ -1260,6 +1277,11 @@ getDeviceMemoryCommitment device memory = liftIO . evalContT $ do
 --     @memoryTypeIndex@ /must/ be one of those returned by
 --     'Vulkan.Extensions.VK_KHR_external_memory_fd.getMemoryFdPropertiesKHR'
 --
+-- -   #VUID-VkMemoryAllocateInfo-None-12523# If the parameters define an
+--     import operation and the external handle type is
+--     'Vulkan.Core11.Enums.ExternalMemoryHandleTypeFlagBits.EXTERNAL_MEMORY_HANDLE_TYPE_DMA_BUF_BIT_EXT',
+--     the number of instances allocated /must/ be @1@
+--
 -- -   #VUID-VkMemoryAllocateInfo-memoryTypeIndex-01872# If the
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#features-protectedMemory protectedMemory>
 --     feature is not enabled, the 'MemoryAllocateInfo'::@memoryTypeIndex@
@@ -1551,6 +1573,19 @@ getDeviceMemoryCommitment device memory = liftIO . evalContT $ do
 --     structure, its @exportObjectType@ member /must/ be
 --     'Vulkan.Extensions.VK_EXT_metal_objects.EXPORT_METAL_OBJECT_TYPE_METAL_BUFFER_BIT_EXT'
 --
+-- -   #VUID-VkMemoryAllocateInfo-flags-12510# If
+--     'Vulkan.Core11.Promoted_From_VK_KHR_device_group.MemoryAllocateFlagsInfo'::@flags@
+--     does not include
+--     'Vulkan.Core11.Enums.MemoryAllocateFlagBits.MEMORY_ALLOCATE_DEVICE_ADDRESS_BIT',
+--     'Vulkan.Extensions.VK_VALVE_buffer_device_address_allocation_alignment.BufferDeviceAddressAlignmentAllocateInfoVALVE'::@alignment@
+--     /must/ be 0
+--
+-- -   #VUID-VkMemoryAllocateInfo-alignment-12511# If
+--     'Vulkan.Extensions.VK_VALVE_buffer_device_address_allocation_alignment.BufferDeviceAddressAlignmentAllocateInfoVALVE'::@alignment@
+--     is not 0,
+--     'Vulkan.Core12.Promoted_From_VK_KHR_buffer_device_address.MemoryOpaqueCaptureAddressAllocateInfo'::@opaqueCaptureAddress@
+--     /must/ be 0
+--
 -- == Valid Usage (Implicit)
 --
 -- -   #VUID-VkMemoryAllocateInfo-sType-sType# @sType@ /must/ be
@@ -1559,6 +1594,7 @@ getDeviceMemoryCommitment device memory = liftIO . evalContT $ do
 -- -   #VUID-VkMemoryAllocateInfo-pNext-pNext# Each @pNext@ member of any
 --     structure (including this one) in the @pNext@ chain /must/ be either
 --     @NULL@ or a pointer to a valid instance of
+--     'Vulkan.Extensions.VK_VALVE_buffer_device_address_allocation_alignment.BufferDeviceAddressAlignmentAllocateInfoVALVE',
 --     'Vulkan.Extensions.VK_NV_dedicated_allocation.DedicatedAllocationMemoryAllocateInfoNV',
 --     'Vulkan.Core11.Promoted_From_VK_KHR_external_memory.ExportMemoryAllocateInfo',
 --     'Vulkan.Extensions.VK_NV_external_memory.ExportMemoryAllocateInfoNV',
@@ -1616,6 +1652,7 @@ instance Extensible MemoryAllocateInfo where
   getNext MemoryAllocateInfo{..} = next
   extends :: forall e b proxy. Typeable e => proxy e -> (Extends MemoryAllocateInfo e => b) -> Maybe b
   extends _ f
+    | Just Refl <- eqT @e @BufferDeviceAddressAlignmentAllocateInfoVALVE = Just f
     | Just Refl <- eqT @e @MemoryDedicatedAllocateInfoTensorARM = Just f
     | Just Refl <- eqT @e @ImportScreenBufferInfoQNX = Just f
     | Just Refl <- eqT @e @ImportMetalBufferInfoEXT = Just f

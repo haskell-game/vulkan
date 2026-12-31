@@ -1101,7 +1101,8 @@ module Vulkan.Extensions.VK_KHR_swapchain  ( createSwapchainKHR
                                                                               , ..
                                                                               )
                                            , SwapchainCreateFlagsKHR
-                                           , SwapchainCreateFlagBitsKHR( SWAPCHAIN_CREATE_DEFERRED_MEMORY_ALLOCATION_BIT_KHR
+                                           , SwapchainCreateFlagBitsKHR( SWAPCHAIN_CREATE_MULTISAMPLED_RENDER_TO_SINGLE_SAMPLED_BIT_EXT
+                                                                       , SWAPCHAIN_CREATE_DEFERRED_MEMORY_ALLOCATION_BIT_KHR
                                                                        , SWAPCHAIN_CREATE_PRESENT_WAIT_2_BIT_KHR
                                                                        , SWAPCHAIN_CREATE_PRESENT_ID_2_BIT_KHR
                                                                        , SWAPCHAIN_CREATE_PRESENT_TIMING_BIT_EXT
@@ -1215,6 +1216,7 @@ import Vulkan.Core10.Handles (Image(..))
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_image_compression_control (ImageCompressionControlEXT)
 import {-# SOURCE #-} Vulkan.Core12.Promoted_From_VK_KHR_image_format_list (ImageFormatListCreateInfo)
 import Vulkan.Core10.Enums.ImageUsageFlagBits (ImageUsageFlags)
+import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_extended_flags (ImageUsageFlags2CreateInfoKHR)
 import Vulkan.Dynamic (InstanceCmds(pVkGetPhysicalDevicePresentRectanglesKHR))
 import Vulkan.Core10.APIConstants (MAX_DEVICE_GROUP_SIZE)
 import Vulkan.CStruct.Extends (PeekChain)
@@ -1299,46 +1301,49 @@ foreign import ccall
 -- presentable image is equivalent to a non-presentable image created with
 -- the following 'Vulkan.Core10.Image.ImageCreateInfo' parameters:
 --
--- +---------------------------------------+----------------------------------------------------------------------------------------+
--- | 'Vulkan.Core10.Image.ImageCreateInfo' | Value                                                                                  |
--- | Field                                 |                                                                                        |
--- +=======================================+========================================================================================+
--- | @flags@                               | 'Vulkan.Core10.Enums.ImageCreateFlagBits.IMAGE_CREATE_SPLIT_INSTANCE_BIND_REGIONS_BIT' |
--- |                                       | is set if 'SWAPCHAIN_CREATE_SPLIT_INSTANCE_BIND_REGIONS_BIT_KHR' is set                |
--- |                                       |                                                                                        |
--- |                                       | 'Vulkan.Core10.Enums.ImageCreateFlagBits.IMAGE_CREATE_PROTECTED_BIT' is set if         |
--- |                                       | 'SWAPCHAIN_CREATE_PROTECTED_BIT_KHR' is set                                            |
--- |                                       |                                                                                        |
--- |                                       | 'Vulkan.Core10.Enums.ImageCreateFlagBits.IMAGE_CREATE_MUTABLE_FORMAT_BIT' and          |
--- |                                       | 'Vulkan.Extensions.VK_KHR_maintenance2.IMAGE_CREATE_EXTENDED_USAGE_BIT_KHR' are both   |
--- |                                       | set if 'SWAPCHAIN_CREATE_MUTABLE_FORMAT_BIT_KHR' is set                                |
--- |                                       |                                                                                        |
--- |                                       | all other bits are unset                                                               |
--- +---------------------------------------+----------------------------------------------------------------------------------------+
--- | @imageType@                           | 'Vulkan.Core10.Enums.ImageType.IMAGE_TYPE_2D'                                          |
--- +---------------------------------------+----------------------------------------------------------------------------------------+
--- | @format@                              | @pCreateInfo->imageFormat@                                                             |
--- +---------------------------------------+----------------------------------------------------------------------------------------+
--- | @extent@                              | {@pCreateInfo->imageExtent.width@, @pCreateInfo->imageExtent.height@, @1@}             |
--- +---------------------------------------+----------------------------------------------------------------------------------------+
--- | @mipLevels@                           | 1                                                                                      |
--- +---------------------------------------+----------------------------------------------------------------------------------------+
--- | @arrayLayers@                         | @pCreateInfo->imageArrayLayers@                                                        |
--- +---------------------------------------+----------------------------------------------------------------------------------------+
--- | @samples@                             | 'Vulkan.Core10.Enums.SampleCountFlagBits.SAMPLE_COUNT_1_BIT'                           |
--- +---------------------------------------+----------------------------------------------------------------------------------------+
--- | @tiling@                              | 'Vulkan.Core10.Enums.ImageTiling.IMAGE_TILING_OPTIMAL'                                 |
--- +---------------------------------------+----------------------------------------------------------------------------------------+
--- | @usage@                               | @pCreateInfo->imageUsage@                                                              |
--- +---------------------------------------+----------------------------------------------------------------------------------------+
--- | @sharingMode@                         | @pCreateInfo->imageSharingMode@                                                        |
--- +---------------------------------------+----------------------------------------------------------------------------------------+
--- | @queueFamilyIndexCount@               | @pCreateInfo->queueFamilyIndexCount@                                                   |
--- +---------------------------------------+----------------------------------------------------------------------------------------+
--- | @pQueueFamilyIndices@                 | @pCreateInfo->pQueueFamilyIndices@                                                     |
--- +---------------------------------------+----------------------------------------------------------------------------------------+
--- | @initialLayout@                       | 'Vulkan.Core10.Enums.ImageLayout.IMAGE_LAYOUT_UNDEFINED'                               |
--- +---------------------------------------+----------------------------------------------------------------------------------------+
+-- +---------------------------------------+------------------------------------------------------------------------------------------------------+
+-- | 'Vulkan.Core10.Image.ImageCreateInfo' | Value                                                                                                |
+-- | Field                                 |                                                                                                      |
+-- +=======================================+======================================================================================================+
+-- | @flags@                               | 'Vulkan.Core10.Enums.ImageCreateFlagBits.IMAGE_CREATE_SPLIT_INSTANCE_BIND_REGIONS_BIT' is set if     |
+-- |                                       | 'SWAPCHAIN_CREATE_SPLIT_INSTANCE_BIND_REGIONS_BIT_KHR' is set                                        |
+-- |                                       |                                                                                                      |
+-- |                                       | 'Vulkan.Core10.Enums.ImageCreateFlagBits.IMAGE_CREATE_PROTECTED_BIT' is set if                       |
+-- |                                       | 'SWAPCHAIN_CREATE_PROTECTED_BIT_KHR' is set                                                          |
+-- |                                       |                                                                                                      |
+-- |                                       | 'Vulkan.Core10.Enums.ImageCreateFlagBits.IMAGE_CREATE_MUTABLE_FORMAT_BIT' and                        |
+-- |                                       | 'Vulkan.Extensions.VK_KHR_maintenance2.IMAGE_CREATE_EXTENDED_USAGE_BIT_KHR' are both set if          |
+-- |                                       | 'SWAPCHAIN_CREATE_MUTABLE_FORMAT_BIT_KHR' is set                                                     |
+-- |                                       |                                                                                                      |
+-- |                                       | 'Vulkan.Core10.Enums.ImageCreateFlagBits.IMAGE_CREATE_MULTISAMPLED_RENDER_TO_SINGLE_SAMPLED_BIT_EXT' |
+-- |                                       | is set if 'SWAPCHAIN_CREATE_MULTISAMPLED_RENDER_TO_SINGLE_SAMPLED_BIT_EXT' is set                    |
+-- |                                       |                                                                                                      |
+-- |                                       | all other bits are unset                                                                             |
+-- +---------------------------------------+------------------------------------------------------------------------------------------------------+
+-- | @imageType@                           | 'Vulkan.Core10.Enums.ImageType.IMAGE_TYPE_2D'                                                        |
+-- +---------------------------------------+------------------------------------------------------------------------------------------------------+
+-- | @format@                              | @pCreateInfo->imageFormat@                                                                           |
+-- +---------------------------------------+------------------------------------------------------------------------------------------------------+
+-- | @extent@                              | {@pCreateInfo->imageExtent.width@, @pCreateInfo->imageExtent.height@, @1@}                           |
+-- +---------------------------------------+------------------------------------------------------------------------------------------------------+
+-- | @mipLevels@                           | 1                                                                                                    |
+-- +---------------------------------------+------------------------------------------------------------------------------------------------------+
+-- | @arrayLayers@                         | @pCreateInfo->imageArrayLayers@                                                                      |
+-- +---------------------------------------+------------------------------------------------------------------------------------------------------+
+-- | @samples@                             | 'Vulkan.Core10.Enums.SampleCountFlagBits.SAMPLE_COUNT_1_BIT'                                         |
+-- +---------------------------------------+------------------------------------------------------------------------------------------------------+
+-- | @tiling@                              | 'Vulkan.Core10.Enums.ImageTiling.IMAGE_TILING_OPTIMAL'                                               |
+-- +---------------------------------------+------------------------------------------------------------------------------------------------------+
+-- | @usage@                               | @pCreateInfo->imageUsage@                                                                            |
+-- +---------------------------------------+------------------------------------------------------------------------------------------------------+
+-- | @sharingMode@                         | @pCreateInfo->imageSharingMode@                                                                      |
+-- +---------------------------------------+------------------------------------------------------------------------------------------------------+
+-- | @queueFamilyIndexCount@               | @pCreateInfo->queueFamilyIndexCount@                                                                 |
+-- +---------------------------------------+------------------------------------------------------------------------------------------------------+
+-- | @pQueueFamilyIndices@                 | @pCreateInfo->pQueueFamilyIndices@                                                                   |
+-- +---------------------------------------+------------------------------------------------------------------------------------------------------+
+-- | @initialLayout@                       | 'Vulkan.Core10.Enums.ImageLayout.IMAGE_LAYOUT_UNDEFINED'                                             |
+-- +---------------------------------------+------------------------------------------------------------------------------------------------------+
 --
 -- The @pCreateInfo->surface@ /must/ not be destroyed until after the
 -- swapchain is destroyed.
@@ -2624,6 +2629,14 @@ getPhysicalDevicePresentRectanglesKHR physicalDevice
 -- the new swapchain, as long as it has not entered a state that causes it
 -- to return 'Vulkan.Core10.Enums.Result.ERROR_OUT_OF_DATE_KHR'.
 --
+-- @imageUsage@ defines the
+-- <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#fundamentals-effective-flags effective usage flags>
+-- for the swapchain image(s). If the @pNext@ chain includes a
+-- 'Vulkan.Extensions.VK_KHR_extended_flags.ImageUsageFlags2CreateInfoKHR'
+-- structure, @imageUsage@ is ignored, and the effective usage flags are
+-- defined by
+-- 'Vulkan.Extensions.VK_KHR_extended_flags.ImageUsageFlags2CreateInfoKHR'::@usage@.
+--
 -- == Valid Usage
 --
 -- -   #VUID-VkSwapchainCreateInfoKHR-surface-01270# @surface@ /must/ be a
@@ -2800,6 +2813,8 @@ getPhysicalDevicePresentRectanglesKHR physicalDevice
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#swapchain-wsi-image-create-info implied image creation parameters>
 --     of the swapchain /must/ be supported as reported by
 --     'Vulkan.Core10.DeviceInitialization.getPhysicalDeviceImageFormatProperties'
+--     or
+--     'Vulkan.Core11.Promoted_From_VK_KHR_get_physical_device_properties2.getPhysicalDeviceImageFormatProperties2'
 --
 -- -   #VUID-VkSwapchainCreateInfoKHR-flags-03168# If @flags@ contains
 --     'SWAPCHAIN_CREATE_MUTABLE_FORMAT_BIT_KHR' then the @pNext@ chain
@@ -2850,6 +2865,18 @@ getPhysicalDevicePresentRectanglesKHR physicalDevice
 --     'Vulkan.Extensions.VK_EXT_image_compression_control.ImageCompressionControlEXT'
 --     structure
 --
+-- -   #VUID-VkSwapchainCreateInfoKHR-multisampledRenderToSwapchain-12447#
+--     If the
+--     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#features-multisampledRenderToSwapchain multisampledRenderToSwapchain>
+--     feature is not enabled, @flags@ /must/ not contain
+--     'SWAPCHAIN_CREATE_MULTISAMPLED_RENDER_TO_SINGLE_SAMPLED_BIT_EXT'
+--
+-- -   #VUID-VkSwapchainCreateInfoKHR-flags-12448# @flags@ /must/ be a
+--     subset of flags returned in
+--     'Vulkan.Extensions.VK_EXT_multisampled_render_to_swapchain.SwapchainFlagsSurfaceCapabilitiesEXT'::@swapchainSupportedFlags@
+--     , given 'SwapchainCreateInfoKHR'::@presentMode@ in
+--     'Vulkan.Extensions.VK_KHR_surface_maintenance1.SurfacePresentModeKHR'
+--
 -- -   #VUID-VkSwapchainCreateInfoKHR-presentTiming-12232# If none of the
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#features-presentTiming presentTiming>,
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#features-presentAtAbsoluteTime presentAtAbsoluteTime>,
@@ -2869,6 +2896,7 @@ getPhysicalDevicePresentRectanglesKHR physicalDevice
 --     'DeviceGroupSwapchainCreateInfoKHR',
 --     'Vulkan.Extensions.VK_EXT_image_compression_control.ImageCompressionControlEXT',
 --     'Vulkan.Core12.Promoted_From_VK_KHR_image_format_list.ImageFormatListCreateInfo',
+--     'Vulkan.Extensions.VK_KHR_extended_flags.ImageUsageFlags2CreateInfoKHR',
 --     'Vulkan.Extensions.VK_EXT_full_screen_exclusive.SurfaceFullScreenExclusiveInfoEXT',
 --     'Vulkan.Extensions.VK_EXT_full_screen_exclusive.SurfaceFullScreenExclusiveWin32InfoEXT',
 --     'Vulkan.Extensions.VK_EXT_display_control.SwapchainCounterCreateInfoEXT',
@@ -2882,8 +2910,9 @@ getPhysicalDevicePresentRectanglesKHR physicalDevice
 -- -   #VUID-VkSwapchainCreateInfoKHR-sType-unique# The @sType@ value of
 --     each structure in the @pNext@ chain /must/ be unique
 --
--- -   #VUID-VkSwapchainCreateInfoKHR-flags-parameter# @flags@ /must/ be a
---     valid combination of 'SwapchainCreateFlagBitsKHR' values
+-- -   #VUID-VkSwapchainCreateInfoKHR-flags-parameter# If @flags@ is not
+--     @0@, @flags@ /must/ be a valid combination of
+--     'SwapchainCreateFlagBitsKHR' values
 --
 -- -   #VUID-VkSwapchainCreateInfoKHR-surface-parameter# @surface@ /must/
 --     be a valid 'Vulkan.Extensions.Handles.SurfaceKHR' handle
@@ -2898,9 +2927,6 @@ getPhysicalDevicePresentRectanglesKHR physicalDevice
 -- -   #VUID-VkSwapchainCreateInfoKHR-imageUsage-parameter# @imageUsage@
 --     /must/ be a valid combination of
 --     'Vulkan.Core10.Enums.ImageUsageFlagBits.ImageUsageFlagBits' values
---
--- -   #VUID-VkSwapchainCreateInfoKHR-imageUsage-requiredbitmask#
---     @imageUsage@ /must/ not be @0@
 --
 -- -   #VUID-VkSwapchainCreateInfoKHR-imageSharingMode-parameter#
 --     @imageSharingMode@ /must/ be a valid
@@ -3071,6 +3097,7 @@ instance Extensible SwapchainCreateInfoKHR where
     | Just Refl <- eqT @e @SwapchainDisplayNativeHdrCreateInfoAMD = Just f
     | Just Refl <- eqT @e @DeviceGroupSwapchainCreateInfoKHR = Just f
     | Just Refl <- eqT @e @SwapchainCounterCreateInfoEXT = Just f
+    | Just Refl <- eqT @e @ImageUsageFlags2CreateInfoKHR = Just f
     | otherwise = Nothing
 
 instance ( Extendss SwapchainCreateInfoKHR es
@@ -4029,9 +4056,6 @@ data DeviceGroupSwapchainCreateInfoKHR = DeviceGroupSwapchainCreateInfoKHR
     -- #VUID-VkDeviceGroupSwapchainCreateInfoKHR-modes-parameter# @modes@
     -- /must/ be a valid combination of 'DeviceGroupPresentModeFlagBitsKHR'
     -- values
-    --
-    -- #VUID-VkDeviceGroupSwapchainCreateInfoKHR-modes-requiredbitmask# @modes@
-    -- /must/ not be @0@
     modes :: DeviceGroupPresentModeFlagsKHR }
   deriving (Typeable, Eq)
 #if defined(GENERIC_INSTANCES)
@@ -4205,6 +4229,10 @@ type SwapchainCreateFlagsKHR = SwapchainCreateFlagBitsKHR
 --     'Vulkan.Extensions.VK_KHR_present_wait2.PresentWait2InfoKHR'::@presentId@
 --     on @swapchain@.
 --
+-- -   'SWAPCHAIN_CREATE_MULTISAMPLED_RENDER_TO_SINGLE_SAMPLED_BIT_EXT'
+--     specifies that an image /can/ be used with
+--     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#multisampled-render-to-single-sampled multisampled rendering as a single-sampled render pass attachment>
+--
 -- -   'SWAPCHAIN_CREATE_PRESENT_TIMING_BIT_EXT' specifies that features
 --     supported by the swapchain device in
 --     'Vulkan.Extensions.VK_EXT_present_timing.PhysicalDevicePresentTimingFeaturesEXT'
@@ -4217,6 +4245,9 @@ type SwapchainCreateFlagsKHR = SwapchainCreateFlagBitsKHR
 -- 'SwapchainCreateFlagsKHR'
 newtype SwapchainCreateFlagBitsKHR = SwapchainCreateFlagBitsKHR Flags
   deriving newtype (Eq, Ord, Storable, Zero, Bits, FiniteBits)
+
+-- No documentation found for Nested "VkSwapchainCreateFlagBitsKHR" "VK_SWAPCHAIN_CREATE_MULTISAMPLED_RENDER_TO_SINGLE_SAMPLED_BIT_EXT"
+pattern SWAPCHAIN_CREATE_MULTISAMPLED_RENDER_TO_SINGLE_SAMPLED_BIT_EXT = SwapchainCreateFlagBitsKHR 0x00000100
 
 -- No documentation found for Nested "VkSwapchainCreateFlagBitsKHR" "VK_SWAPCHAIN_CREATE_DEFERRED_MEMORY_ALLOCATION_BIT_KHR"
 pattern SWAPCHAIN_CREATE_DEFERRED_MEMORY_ALLOCATION_BIT_KHR = SwapchainCreateFlagBitsKHR 0x00000008
@@ -4248,6 +4279,10 @@ enumPrefixSwapchainCreateFlagBitsKHR = "SWAPCHAIN_CREATE_"
 showTableSwapchainCreateFlagBitsKHR :: [(SwapchainCreateFlagBitsKHR, String)]
 showTableSwapchainCreateFlagBitsKHR =
   [
+    ( SWAPCHAIN_CREATE_MULTISAMPLED_RENDER_TO_SINGLE_SAMPLED_BIT_EXT
+    , "MULTISAMPLED_RENDER_TO_SINGLE_SAMPLED_BIT_EXT"
+    )
+  ,
     ( SWAPCHAIN_CREATE_DEFERRED_MEMORY_ALLOCATION_BIT_KHR
     , "DEFERRED_MEMORY_ALLOCATION_BIT_KHR"
     )

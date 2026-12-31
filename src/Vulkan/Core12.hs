@@ -147,37 +147,37 @@ data PhysicalDeviceVulkan11Features = PhysicalDeviceVulkan11Features
     -- @PhysicalStorageBuffer@ storage class with the @Block@ decoration /can/
     -- have 16-bit integer and 16-bit floating-point members. If this feature
     -- is not enabled, 16-bit integer or 16-bit floating-point members /must/
-    -- not be used in such objects unless
+    -- not be used in such objects unless the
     -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#features-storageBuffer8BitAccess storageBuffer8BitAccess>
     -- or
     -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#features-uniformAndStorageBuffer8BitAccess uniformAndStorageBuffer8BitAccess>
-    -- are enabled or they are accessed in 32-bit multiples if
+    -- features are enabled or they are accessed in 32-bit multiples if the
     -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#features-shaderUntypedPointers shaderUntypedPointers>
-    -- is enabled. This also specifies whether shader modules /can/ declare the
-    -- @StorageBuffer16BitAccess@ capability.
+    -- feature is enabled. This also specifies whether shader modules /can/
+    -- declare the @StorageBuffer16BitAccess@ capability.
     storageBuffer16BitAccess :: Bool
   , -- | #features-uniformAndStorageBuffer16BitAccess#
     -- @uniformAndStorageBuffer16BitAccess@ specifies whether objects in the
     -- @Uniform@ storage class with the @Block@ decoration /can/ have 16-bit
     -- integer and 16-bit floating-point members. If this feature is not
     -- enabled, 16-bit integer or 16-bit floating-point members /must/ not be
-    -- used in such objects unless
+    -- used in such objects unless the
     -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#features-uniformAndStorageBuffer8BitAccess uniformAndStorageBuffer8BitAccess>
-    -- are enabled or they are accessed in 32-bit multiples if
+    -- are enabled or they are accessed in 32-bit multiples if the
     -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#features-shaderUntypedPointers shaderUntypedPointers>
-    -- is enabled. This also specifies whether shader modules /can/ declare the
-    -- @UniformAndStorageBuffer16BitAccess@ capability.
+    -- feature is enabled. This also specifies whether shader modules /can/
+    -- declare the @UniformAndStorageBuffer16BitAccess@ capability.
     uniformAndStorageBuffer16BitAccess :: Bool
   , -- | #features-storagePushConstant16# @storagePushConstant16@ specifies
     -- whether objects in the @PushConstant@ storage class /can/ have 16-bit
     -- integer and 16-bit floating-point members. If this feature is not
     -- enabled, 16-bit integer or floating-point members /must/ not be used in
-    -- such objects unless
+    -- such objects unless the
     -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#features-storagePushConstant8 storagePushConstant8>
-    -- are enabled or they are accessed in 32-bit multiples if
+    -- feature is enabled or they are accessed in 32-bit multiples if the
     -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#features-shaderUntypedPointers shaderUntypedPointers>
-    -- is enabled. This also specifies whether shader modules /can/ declare the
-    -- @StoragePushConstant16@ capability.
+    -- feature is enabled. This also specifies whether shader modules /can/
+    -- declare the @StoragePushConstant16@ capability.
     storagePushConstant16 :: Bool
   , -- | #features-storageInputOutput16# @storageInputOutput16@ specifies whether
     -- objects in the @Input@ and @Output@ storage classes /can/ have 16-bit
@@ -611,36 +611,36 @@ instance Zero PhysicalDeviceVulkan11Properties where
 --     @ShaderRecordBufferKHR@, or @PhysicalStorageBuffer@ storage class
 --     with the @Block@ decoration /can/ have 8-bit integer members. If
 --     this feature is not enabled, 8-bit integer members /must/ not be
---     used in such objects unless
+--     used in such objects unless the
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#features-shaderUntypedPointers shaderUntypedPointer>
---     is enabled and they are accessed in 32-bit multiples or 16-bit
---     multiples if
+--     feature is enabled and they are accessed in 32-bit multiples or
+--     16-bit multiples if the
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#features-storageBuffer16BitAccess storageBuffer16BitAccess>
---     is enabled. This also indicates whether shader modules /can/ declare
---     the @StorageBuffer8BitAccess@ capability.
+--     feature is enabled. This also indicates whether shader modules /can/
+--     declare the @StorageBuffer8BitAccess@ capability.
 --
 -- -   #features-uniformAndStorageBuffer8BitAccess#
 --     @uniformAndStorageBuffer8BitAccess@ indicates whether objects in the
 --     @Uniform@ storage class with the @Block@ decoration /can/ have 8-bit
 --     integer members. If this feature is not enabled, 8-bit integer
---     members /must/ not be used in such objects unless
+--     members /must/ not be used in such objects unless the
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#features-shaderUntypedPointers shaderUntypedPointers>
---     is enabled and they are accessed in 32-bit multiples or 16-bit
---     multiples if
+--     feature is enabled and they are accessed in 32-bit multiples or
+--     16-bit multiples if the
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#features-uniformAndStorageBuffer16BitAccess uniformAndStorageBuffer16BitAccess>
---     is enabled. This also indicates whether shader modules /can/ declare
---     the @UniformAndStorageBuffer8BitAccess@ capability.
+--     feature is enabled. This also indicates whether shader modules /can/
+--     declare the @UniformAndStorageBuffer8BitAccess@ capability.
 --
 -- -   #features-storagePushConstant8# @storagePushConstant8@ indicates
 --     whether objects in the @PushConstant@ storage class /can/ have 8-bit
 --     integer members. If this feature is not enabled, 8-bit integer
---     members /must/ not be used in such objects unless
+--     members /must/ not be used in such objects unless the
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#features-shaderUntypedPointers shaderUntypedPointers>
---     is enabled and they are accessed in 32-bit multiples or 16-bit
---     multiples if
+--     feature is enabled and they are accessed in 32-bit multiples or
+--     16-bit multiples if the
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#features-storagePushConstant16 storagePushConstant16>
---     is enabled. This also indicates whether shader modules /can/ declare
---     the @StoragePushConstant8@ capability.
+--     feature is enabled. This also indicates whether shader modules /can/
+--     declare the @StoragePushConstant8@ capability.
 --
 -- -   #features-shaderBufferInt64Atomics# @shaderBufferInt64Atomics@
 --     indicates whether shaders /can/ perform 64-bit unsigned and signed
@@ -1701,11 +1701,15 @@ data PhysicalDeviceVulkan12Properties = PhysicalDeviceVulkan12Properties
     -- descriptor sets created with or without the
     -- 'Vulkan.Core10.Enums.DescriptorSetLayoutCreateFlagBits.DESCRIPTOR_SET_LAYOUT_CREATE_UPDATE_AFTER_BIND_POOL_BIT'
     -- bit set. While an application /can/ allocate dynamic uniform buffer
-    -- descriptors from a pool created with the
+    -- descriptors from a pool created with
+    -- 'Vulkan.Core10.Enums.DescriptorPoolCreateFlagBits.DESCRIPTOR_POOL_CREATE_UPDATE_AFTER_BIND_BIT',
+    -- and /can/ include dynamic uniform buffer descriptors in descriptor set
+    -- layouts created with
     -- 'Vulkan.Core10.Enums.DescriptorSetLayoutCreateFlagBits.DESCRIPTOR_SET_LAYOUT_CREATE_UPDATE_AFTER_BIND_POOL_BIT',
     -- bindings for these descriptors /must/ not be present in any descriptor
     -- set layout that includes bindings created with
     -- 'Vulkan.Core12.Enums.DescriptorBindingFlagBits.DESCRIPTOR_BINDING_UPDATE_AFTER_BIND_BIT'.
+    -- Therefore this limit has no practical effect and /may/ be zero.
     maxDescriptorSetUpdateAfterBindUniformBuffersDynamic :: Word32
   , -- | #limits-maxDescriptorSetUpdateAfterBindStorageBuffers#
     -- @maxDescriptorSetUpdateAfterBindStorageBuffers@ is similar to
@@ -1720,11 +1724,15 @@ data PhysicalDeviceVulkan12Properties = PhysicalDeviceVulkan12Properties
     -- descriptor sets created with or without the
     -- 'Vulkan.Core10.Enums.DescriptorSetLayoutCreateFlagBits.DESCRIPTOR_SET_LAYOUT_CREATE_UPDATE_AFTER_BIND_POOL_BIT'
     -- bit set. While an application /can/ allocate dynamic storage buffer
-    -- descriptors from a pool created with the
+    -- descriptors from a pool created with
+    -- 'Vulkan.Core10.Enums.DescriptorPoolCreateFlagBits.DESCRIPTOR_POOL_CREATE_UPDATE_AFTER_BIND_BIT',
+    -- and /can/ include dynamic storage buffer descriptors in descriptor set
+    -- layouts created with
     -- 'Vulkan.Core10.Enums.DescriptorSetLayoutCreateFlagBits.DESCRIPTOR_SET_LAYOUT_CREATE_UPDATE_AFTER_BIND_POOL_BIT',
     -- bindings for these descriptors /must/ not be present in any descriptor
     -- set layout that includes bindings created with
     -- 'Vulkan.Core12.Enums.DescriptorBindingFlagBits.DESCRIPTOR_BINDING_UPDATE_AFTER_BIND_BIT'.
+    -- Therefore this limit has no practical effect and /may/ be zero.
     maxDescriptorSetUpdateAfterBindStorageBuffersDynamic :: Word32
   , -- | #limits-maxDescriptorSetUpdateAfterBindSampledImages#
     -- @maxDescriptorSetUpdateAfterBindSampledImages@ is similar to
@@ -1745,7 +1753,23 @@ data PhysicalDeviceVulkan12Properties = PhysicalDeviceVulkan12Properties
     -- @maxDescriptorSetInputAttachments@ but counts descriptors from
     -- descriptor sets created with or without the
     -- 'Vulkan.Core10.Enums.DescriptorSetLayoutCreateFlagBits.DESCRIPTOR_SET_LAYOUT_CREATE_UPDATE_AFTER_BIND_POOL_BIT'
-    -- bit set.
+    -- bit set. While an application /can/ allocate input attachment
+    -- descriptors from a pool created with
+    -- 'Vulkan.Core10.Enums.DescriptorPoolCreateFlagBits.DESCRIPTOR_POOL_CREATE_UPDATE_AFTER_BIND_BIT',
+    -- and /can/ include dynamic uniform buffer descriptors in descriptor set
+    -- layouts created with
+    -- 'Vulkan.Core10.Enums.DescriptorSetLayoutCreateFlagBits.DESCRIPTOR_SET_LAYOUT_CREATE_UPDATE_AFTER_BIND_POOL_BIT',
+    -- bindings for these descriptors /must/ not be created with
+    -- 'Vulkan.Core12.Enums.DescriptorBindingFlagBits.DESCRIPTOR_BINDING_UPDATE_AFTER_BIND_BIT'.
+    -- Therefore this limit only exists to allow implementations exposing a
+    -- higher limit for input attachment descriptors in a pipeline layout
+    -- including any descriptor set layouts created with
+    -- 'Vulkan.Core10.Enums.DescriptorSetLayoutCreateFlagBits.DESCRIPTOR_SET_LAYOUT_CREATE_UPDATE_AFTER_BIND_POOL_BIT'
+    -- than in a pipeline layout not including any descriptor set layouts
+    -- created with
+    -- 'Vulkan.Core10.Enums.DescriptorSetLayoutCreateFlagBits.DESCRIPTOR_SET_LAYOUT_CREATE_UPDATE_AFTER_BIND_POOL_BIT'
+    -- and /may/ be zero to indicate that only the
+    -- @maxDescriptorSetInputAttachments@ applies.
     maxDescriptorSetUpdateAfterBindInputAttachments :: Word32
   , -- | #features-depthResolveModes# @supportedDepthResolveModes@ is a bitmask
     -- of 'Vulkan.Core12.Enums.ResolveModeFlagBits.ResolveModeFlagBits'

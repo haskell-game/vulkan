@@ -8,6 +8,7 @@ module Vulkan.Core10.Enums.VendorId  (VendorId( VENDOR_ID_KHRONOS
                                               , VENDOR_ID_MESA
                                               , VENDOR_ID_POCL
                                               , VENDOR_ID_MOBILEYE
+                                              , VENDOR_ID_APE
                                               , ..
                                               )) where
 
@@ -65,6 +66,9 @@ pattern VENDOR_ID_POCL = VendorId 65542
 -- No documentation found for Nested "VkVendorId" "VK_VENDOR_ID_MOBILEYE"
 pattern VENDOR_ID_MOBILEYE = VendorId 65543
 
+-- No documentation found for Nested "VkVendorId" "VK_VENDOR_ID_APE"
+pattern VENDOR_ID_APE = VendorId 65544
+
 {-# COMPLETE
   VENDOR_ID_KHRONOS
   , VENDOR_ID_VIV
@@ -73,7 +77,8 @@ pattern VENDOR_ID_MOBILEYE = VendorId 65543
   , VENDOR_ID_CODEPLAY
   , VENDOR_ID_MESA
   , VENDOR_ID_POCL
-  , VENDOR_ID_MOBILEYE ::
+  , VENDOR_ID_MOBILEYE
+  , VENDOR_ID_APE ::
     VendorId
   #-}
 
@@ -93,6 +98,7 @@ showTableVendorId =
   , (VENDOR_ID_MESA, "MESA")
   , (VENDOR_ID_POCL, "POCL")
   , (VENDOR_ID_MOBILEYE, "MOBILEYE")
+  , (VENDOR_ID_APE, "APE")
   ]
 
 instance Show VendorId where

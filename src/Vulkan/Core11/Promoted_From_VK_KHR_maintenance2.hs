@@ -92,9 +92,6 @@ data InputAttachmentAspectReference = InputAttachmentAspectReference
     -- #VUID-VkInputAttachmentAspectReference-aspectMask-parameter#
     -- @aspectMask@ /must/ be a valid combination of
     -- 'Vulkan.Core10.Enums.ImageAspectFlagBits.ImageAspectFlagBits' values
-    --
-    -- #VUID-VkInputAttachmentAspectReference-aspectMask-requiredbitmask#
-    -- @aspectMask@ /must/ not be @0@
     aspectMask :: ImageAspectFlags
   }
   deriving (Typeable, Eq)
@@ -309,9 +306,6 @@ data ImageViewUsageCreateInfo = ImageViewUsageCreateInfo
     -- #VUID-VkImageViewUsageCreateInfo-usage-parameter# @usage@ /must/ be a
     -- valid combination of
     -- 'Vulkan.Core10.Enums.ImageUsageFlagBits.ImageUsageFlagBits' values
-    --
-    -- #VUID-VkImageViewUsageCreateInfo-usage-requiredbitmask# @usage@ /must/
-    -- not be @0@
     usage :: ImageUsageFlags }
   deriving (Typeable, Eq)
 #if defined(GENERIC_INSTANCES)

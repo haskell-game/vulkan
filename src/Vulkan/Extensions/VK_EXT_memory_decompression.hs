@@ -405,9 +405,6 @@ foreign import ccall
 --     @decompressionMethod@ /must/ be a valid combination of
 --     'MemoryDecompressionMethodFlagBitsEXT' values
 --
--- -   #VUID-vkCmdDecompressMemoryIndirectCountEXT-decompressionMethod-requiredbitmask#
---     @decompressionMethod@ /must/ not be @0@
---
 -- -   #VUID-vkCmdDecompressMemoryIndirectCountEXT-indirectCommandsAddress-parameter#
 --     @indirectCommandsAddress@ /must/ be a valid
 --     'Vulkan.Core10.FundamentalTypes.DeviceAddress' value
@@ -847,9 +844,6 @@ instance Zero DecompressMemoryRegionEXT where
 -- -   #VUID-VkDecompressMemoryInfoEXT-decompressionMethod-parameter#
 --     @decompressionMethod@ /must/ be a valid combination of
 --     'MemoryDecompressionMethodFlagBitsEXT' values
---
--- -   #VUID-VkDecompressMemoryInfoEXT-decompressionMethod-requiredbitmask#
---     @decompressionMethod@ /must/ not be @0@
 --
 -- -   #VUID-VkDecompressMemoryInfoEXT-pRegions-parameter# @pRegions@
 --     /must/ be a valid pointer to an array of @regionCount@

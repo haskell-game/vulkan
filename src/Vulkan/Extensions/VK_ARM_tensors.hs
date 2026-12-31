@@ -487,6 +487,11 @@ module Vulkan.Extensions.VK_ARM_tensors  ( createTensorARM
                                                                  )
                                          , TensorTilingARM( TENSOR_TILING_OPTIMAL_ARM
                                                           , TENSOR_TILING_LINEAR_ARM
+                                                          , TENSOR_TILING_BLOCK_U_INTERLEAVED_64K_ARM
+                                                          , TENSOR_TILING_BLOCK_U_INTERLEAVED_ARM
+                                                          , TENSOR_TILING_BRICK_4_WIDE_ARM
+                                                          , TENSOR_TILING_BRICK_8_WIDE_ARM
+                                                          , TENSOR_TILING_BRICK_16_WIDE_ARM
                                                           , ..
                                                           )
                                          , TensorViewCreateFlagsARM
@@ -622,6 +627,7 @@ import Vulkan.CStruct.Extends (SomeStruct(..))
 import Vulkan.Core10.Enums.StructureType (StructureType)
 import Vulkan.Extensions.Handles (TensorARM)
 import Vulkan.Extensions.Handles (TensorARM(..))
+import {-# SOURCE #-} Vulkan.Extensions.VK_ARM_tensor_controls (TensorRollingBackingCreateInfoARM)
 import Vulkan.Extensions.Handles (TensorViewARM)
 import Vulkan.Extensions.Handles (TensorViewARM(..))
 import Vulkan.Exception (VulkanException(..))
@@ -1588,6 +1594,19 @@ getPhysicalDeviceExternalTensorPropertiesARM physicalDevice
 --     'TENSOR_TILING_LINEAR_ARM' then
 --     'TENSOR_USAGE_IMAGE_ALIASING_BIT_ARM' /must/ not be set in @usage@
 --
+-- -   #VUID-VkTensorDescriptionARM-tiling-09842# If @tiling@ is
+--     'TENSOR_TILING_BLOCK_U_INTERLEAVED_ARM' or
+--     'TENSOR_TILING_BLOCK_U_INTERLEAVED_64K_ARM' then
+--     @pDimensions@[@dimensionCount@-1] /must/ be less than or equal to
+--     @4@
+--
+-- -   #VUID-VkTensorDescriptionARM-tiling-09843# If @tiling@ is
+--     'TENSOR_TILING_BRICK_16_WIDE_ARM', 'TENSOR_TILING_BRICK_8_WIDE_ARM',
+--     'TENSOR_TILING_BRICK_4_WIDE_ARM',
+--     'TENSOR_TILING_BLOCK_U_INTERLEAVED_ARM', or
+--     'TENSOR_TILING_BLOCK_U_INTERLEAVED_64K_ARM', then @pStrides@ /must/
+--     be @NULL@
+--
 -- == Valid Usage (Implicit)
 --
 -- -   #VUID-VkTensorDescriptionARM-sType-sType# @sType@ /must/ be
@@ -1609,9 +1628,6 @@ getPhysicalDeviceExternalTensorPropertiesARM physicalDevice
 --
 -- -   #VUID-VkTensorDescriptionARM-usage-parameter# @usage@ /must/ be a
 --     valid combination of 'TensorUsageFlagBitsARM' values
---
--- -   #VUID-VkTensorDescriptionARM-usage-requiredbitmask# @usage@ /must/
---     not be @0@
 --
 -- -   #VUID-VkTensorDescriptionARM-dimensionCount-arraylength#
 --     @dimensionCount@ /must/ be greater than @0@
@@ -1740,6 +1756,7 @@ instance Extensible TensorCreateInfoARM where
   extends _ f
     | Just Refl <- eqT @e @OpaqueCaptureDataCreateInfoEXT = Just f
     | Just Refl <- eqT @e @ExternalMemoryTensorCreateInfoARM = Just f
+    | Just Refl <- eqT @e @TensorRollingBackingCreateInfoARM = Just f
     | Just Refl <- eqT @e @OpaqueCaptureDescriptorDataCreateInfoEXT = Just f
     | otherwise = Nothing
 
@@ -1869,8 +1886,9 @@ instance es ~ '[] => Zero (TensorCreateInfoARM es) where
 -- -   #VUID-VkTensorViewCreateInfoARM-sType-unique# The @sType@ value of
 --     each structure in the @pNext@ chain /must/ be unique
 --
--- -   #VUID-VkTensorViewCreateInfoARM-flags-parameter# @flags@ /must/ be a
---     valid combination of 'TensorViewCreateFlagBitsARM' values
+-- -   #VUID-VkTensorViewCreateInfoARM-flags-parameter# If @flags@ is not
+--     @0@, @flags@ /must/ be a valid combination of
+--     'TensorViewCreateFlagBitsARM' values
 --
 -- -   #VUID-VkTensorViewCreateInfoARM-tensor-parameter# @tensor@ /must/ be
 --     a valid 'Vulkan.Extensions.Handles.TensorARM' handle
@@ -2632,23 +2650,27 @@ instance Zero PhysicalDeviceTensorPropertiesARM where
 -- -   #VUID-VkTensorMemoryBarrierARM-sType-sType# @sType@ /must/ be
 --     'Vulkan.Core10.Enums.StructureType.STRUCTURE_TYPE_TENSOR_MEMORY_BARRIER_ARM'
 --
--- -   #VUID-VkTensorMemoryBarrierARM-srcStageMask-parameter#
---     @srcStageMask@ /must/ be a valid combination of
+-- -   #VUID-VkTensorMemoryBarrierARM-srcStageMask-parameter# If
+--     @srcStageMask@ is not @0@, @srcStageMask@ /must/ be a valid
+--     combination of
 --     'Vulkan.Core13.Enums.PipelineStageFlags2.PipelineStageFlagBits2'
 --     values
 --
--- -   #VUID-VkTensorMemoryBarrierARM-srcAccessMask-parameter#
---     @srcAccessMask@ /must/ be a valid combination of
---     'Vulkan.Core13.Enums.AccessFlags2.AccessFlagBits2' values
+-- -   #VUID-VkTensorMemoryBarrierARM-srcAccessMask-parameter# If
+--     @srcAccessMask@ is not @0@, @srcAccessMask@ /must/ be a valid
+--     combination of 'Vulkan.Core13.Enums.AccessFlags2.AccessFlagBits2'
+--     values
 --
--- -   #VUID-VkTensorMemoryBarrierARM-dstStageMask-parameter#
---     @dstStageMask@ /must/ be a valid combination of
+-- -   #VUID-VkTensorMemoryBarrierARM-dstStageMask-parameter# If
+--     @dstStageMask@ is not @0@, @dstStageMask@ /must/ be a valid
+--     combination of
 --     'Vulkan.Core13.Enums.PipelineStageFlags2.PipelineStageFlagBits2'
 --     values
 --
--- -   #VUID-VkTensorMemoryBarrierARM-dstAccessMask-parameter#
---     @dstAccessMask@ /must/ be a valid combination of
---     'Vulkan.Core13.Enums.AccessFlags2.AccessFlagBits2' values
+-- -   #VUID-VkTensorMemoryBarrierARM-dstAccessMask-parameter# If
+--     @dstAccessMask@ is not @0@, @dstAccessMask@ /must/ be a valid
+--     combination of 'Vulkan.Core13.Enums.AccessFlags2.AccessFlagBits2'
+--     values
 --
 -- -   #VUID-VkTensorMemoryBarrierARM-tensor-parameter# @tensor@ /must/ be
 --     a valid 'Vulkan.Extensions.Handles.TensorARM' handle
@@ -3820,6 +3842,26 @@ instance Zero FrameBoundaryTensorsARM where
 --
 -- == Valid Usage (Implicit)
 --
+-- -   #VUID-VkPhysicalDeviceExternalTensorInfoARM-sType-sType# @sType@
+--     /must/ be
+--     'Vulkan.Core10.Enums.StructureType.STRUCTURE_TYPE_PHYSICAL_DEVICE_EXTERNAL_TENSOR_INFO_ARM'
+--
+-- -   #VUID-VkPhysicalDeviceExternalTensorInfoARM-pNext-pNext# @pNext@
+--     /must/ be @NULL@
+--
+-- -   #VUID-VkPhysicalDeviceExternalTensorInfoARM-flags-parameter# If
+--     @flags@ is not @0@, @flags@ /must/ be a valid combination of
+--     'TensorCreateFlagBitsARM' values
+--
+-- -   #VUID-VkPhysicalDeviceExternalTensorInfoARM-pDescription-parameter#
+--     @pDescription@ /must/ be a valid pointer to a valid
+--     'TensorDescriptionARM' structure
+--
+-- -   #VUID-VkPhysicalDeviceExternalTensorInfoARM-handleType-parameter#
+--     @handleType@ /must/ be a valid
+--     'Vulkan.Core11.Enums.ExternalMemoryHandleTypeFlagBits.ExternalMemoryHandleTypeFlagBits'
+--     value
+--
 -- = See Also
 --
 -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_ARM_tensors VK_ARM_tensors>,
@@ -3831,26 +3873,14 @@ data PhysicalDeviceExternalTensorInfoARM = PhysicalDeviceExternalTensorInfoARM
   { -- | @flags@ is a bitmask of 'TensorCreateFlagBitsARM' describing additional
     -- parameters of the tensor, corresponding to
     -- 'TensorCreateInfoARM'::@flags@.
-    --
-    -- #VUID-VkPhysicalDeviceExternalTensorInfoARM-flags-parameter# @flags@
-    -- /must/ be a valid combination of 'TensorCreateFlagBitsARM' values
     flags :: TensorCreateFlagsARM
   , -- | @pDescription@ is a 'TensorDescriptionARM' structure describing the
     -- tensor, corresponding to 'TensorCreateInfoARM'::@pDescription@.
-    --
-    -- #VUID-VkPhysicalDeviceExternalTensorInfoARM-pDescription-parameter#
-    -- @pDescription@ /must/ be a valid pointer to a valid
-    -- 'TensorDescriptionARM' structure
     description :: TensorDescriptionARM
   , -- | @handleType@ is a
     -- 'Vulkan.Core11.Enums.ExternalMemoryHandleTypeFlagBits.ExternalMemoryHandleTypeFlagBits'
     -- value specifying the external memory handle type for which capabilities
     -- will be returned.
-    --
-    -- #VUID-VkPhysicalDeviceExternalTensorInfoARM-handleType-parameter#
-    -- @handleType@ /must/ be a valid
-    -- 'Vulkan.Core11.Enums.ExternalMemoryHandleTypeFlagBits.ExternalMemoryHandleTypeFlagBits'
-    -- value
     handleType :: ExternalMemoryHandleTypeFlagBits
   }
   deriving (Typeable)
@@ -3963,6 +3993,30 @@ instance Zero ExternalTensorPropertiesARM where
 -- @handleTypes@ field must be included in the creation parameters for a
 -- tensor that will be bound to memory that is either exported or imported.
 --
+-- = Description
+--
+-- -   @sType@ is a 'Vulkan.Core10.Enums.StructureType.StructureType' value
+--     identifying this structure.
+--
+-- -   @pNext@ is @NULL@ or a pointer to a structure extending this
+--     structure.
+--
+-- -   @handleTypes@ is zero or a bitmask of
+--     'Vulkan.Core11.Enums.ExternalMemoryHandleTypeFlagBits.ExternalMemoryHandleTypeFlagBits'
+--     specifying one or more external memory handle types.
+--
+-- == Valid Usage (Implicit)
+--
+-- -   #VUID-VkExternalMemoryTensorCreateInfoARM-sType-sType# @sType@
+--     /must/ be
+--     'Vulkan.Core10.Enums.StructureType.STRUCTURE_TYPE_EXTERNAL_MEMORY_TENSOR_CREATE_INFO_ARM'
+--
+-- -   #VUID-VkExternalMemoryTensorCreateInfoARM-handleTypes-parameter# If
+--     @handleTypes@ is not @0@, @handleTypes@ /must/ be a valid
+--     combination of
+--     'Vulkan.Core11.Enums.ExternalMemoryHandleTypeFlagBits.ExternalMemoryHandleTypeFlagBits'
+--     values
+--
 -- == Structure Chaining
 --
 -- [<https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#fundamentals-validusage-pNext Extends the structure>]
@@ -3975,14 +4029,7 @@ instance Zero ExternalTensorPropertiesARM where
 -- 'Vulkan.Core11.Enums.ExternalMemoryHandleTypeFlagBits.ExternalMemoryHandleTypeFlags',
 -- 'Vulkan.Core10.Enums.StructureType.StructureType'
 data ExternalMemoryTensorCreateInfoARM = ExternalMemoryTensorCreateInfoARM
-  { -- | @handleTypes@ is zero or a bitmask of
-    -- 'Vulkan.Core11.Enums.ExternalMemoryHandleTypeFlagBits.ExternalMemoryHandleTypeFlagBits'
-    -- specifying one or more external memory handle types.
-    --
-    -- #VUID-VkExternalMemoryTensorCreateInfoARM-handleTypes-parameter#
-    -- @handleTypes@ /must/ be a valid combination of
-    -- 'Vulkan.Core11.Enums.ExternalMemoryHandleTypeFlagBits.ExternalMemoryHandleTypeFlagBits'
-    -- values
+  { -- No documentation found for Nested "VkExternalMemoryTensorCreateInfoARM" "handleTypes"
     handleTypes :: ExternalMemoryHandleTypeFlags }
   deriving (Typeable, Eq)
 #if defined(GENERIC_INSTANCES)
@@ -4219,6 +4266,26 @@ instance Read TensorUsageFlagBitsARM where
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#resources-tensor-description-strides strides>
 --     of the tensor).
 --
+-- -   'TENSOR_TILING_BRICK_16_WIDE_ARM' specifies that the data is laid
+--     out in 64-byte blocks of 16 x N elements where N depends on the size
+--     of the elements in the tensor.
+--
+-- -   'TENSOR_TILING_BRICK_8_WIDE_ARM' specifies that the data is laid out
+--     in 64-byte blocks of 8 x N elements where N depends on the size of
+--     the elements in the tensor.
+--
+-- -   'TENSOR_TILING_BRICK_4_WIDE_ARM' specifies that the data is laid out
+--     in 64-byte blocks of 4 x N elements where N depends on the size of
+--     the elements in the tensor.
+--
+-- -   'TENSOR_TILING_BLOCK_U_INTERLEAVED_ARM' specifies that the data is
+--     laid out using blocks of size 16 x 16 x C where C is the size of the
+--     tensor along the innermost dimension.
+--
+-- -   'TENSOR_TILING_BLOCK_U_INTERLEAVED_64K_ARM' specifies that the data
+--     is laid out using 64kiB groups of blocks of size 16 x 16 x C, where
+--     C is the size of the tensor along the innermost dimension.
+--
 -- = See Also
 --
 -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_ARM_tensors VK_ARM_tensors>,
@@ -4232,9 +4299,29 @@ pattern TENSOR_TILING_OPTIMAL_ARM = TensorTilingARM 0
 -- No documentation found for Nested "VkTensorTilingARM" "VK_TENSOR_TILING_LINEAR_ARM"
 pattern TENSOR_TILING_LINEAR_ARM = TensorTilingARM 1
 
+-- No documentation found for Nested "VkTensorTilingARM" "VK_TENSOR_TILING_BLOCK_U_INTERLEAVED_64K_ARM"
+pattern TENSOR_TILING_BLOCK_U_INTERLEAVED_64K_ARM = TensorTilingARM 1000565004
+
+-- No documentation found for Nested "VkTensorTilingARM" "VK_TENSOR_TILING_BLOCK_U_INTERLEAVED_ARM"
+pattern TENSOR_TILING_BLOCK_U_INTERLEAVED_ARM = TensorTilingARM 1000565003
+
+-- No documentation found for Nested "VkTensorTilingARM" "VK_TENSOR_TILING_BRICK_4_WIDE_ARM"
+pattern TENSOR_TILING_BRICK_4_WIDE_ARM = TensorTilingARM 1000565002
+
+-- No documentation found for Nested "VkTensorTilingARM" "VK_TENSOR_TILING_BRICK_8_WIDE_ARM"
+pattern TENSOR_TILING_BRICK_8_WIDE_ARM = TensorTilingARM 1000565001
+
+-- No documentation found for Nested "VkTensorTilingARM" "VK_TENSOR_TILING_BRICK_16_WIDE_ARM"
+pattern TENSOR_TILING_BRICK_16_WIDE_ARM = TensorTilingARM 1000565000
+
 {-# COMPLETE
   TENSOR_TILING_OPTIMAL_ARM
-  , TENSOR_TILING_LINEAR_ARM ::
+  , TENSOR_TILING_LINEAR_ARM
+  , TENSOR_TILING_BLOCK_U_INTERLEAVED_64K_ARM
+  , TENSOR_TILING_BLOCK_U_INTERLEAVED_ARM
+  , TENSOR_TILING_BRICK_4_WIDE_ARM
+  , TENSOR_TILING_BRICK_8_WIDE_ARM
+  , TENSOR_TILING_BRICK_16_WIDE_ARM ::
     TensorTilingARM
   #-}
 
@@ -4248,6 +4335,26 @@ showTableTensorTilingARM :: [(TensorTilingARM, String)]
 showTableTensorTilingARM =
   [ (TENSOR_TILING_OPTIMAL_ARM, "OPTIMAL_ARM")
   , (TENSOR_TILING_LINEAR_ARM, "LINEAR_ARM")
+  ,
+    ( TENSOR_TILING_BLOCK_U_INTERLEAVED_64K_ARM
+    , "BLOCK_U_INTERLEAVED_64K_ARM"
+    )
+  ,
+    ( TENSOR_TILING_BLOCK_U_INTERLEAVED_ARM
+    , "BLOCK_U_INTERLEAVED_ARM"
+    )
+  ,
+    ( TENSOR_TILING_BRICK_4_WIDE_ARM
+    , "BRICK_4_WIDE_ARM"
+    )
+  ,
+    ( TENSOR_TILING_BRICK_8_WIDE_ARM
+    , "BRICK_8_WIDE_ARM"
+    )
+  ,
+    ( TENSOR_TILING_BRICK_16_WIDE_ARM
+    , "BRICK_16_WIDE_ARM"
+    )
   ]
 
 instance Show TensorTilingARM where

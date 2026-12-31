@@ -203,7 +203,8 @@ foreign import ccall
 --     'Vulkan.Core10.Handles.CommandBuffer' handle
 --
 -- -   #VUID-vkCmdSetAttachmentFeedbackLoopEnableEXT-aspectMask-parameter#
---     @aspectMask@ /must/ be a valid combination of
+--     If @aspectMask@ is not @0@, @aspectMask@ /must/ be a valid
+--     combination of
 --     'Vulkan.Core10.Enums.ImageAspectFlagBits.ImageAspectFlagBits' values
 --
 -- -   #VUID-vkCmdSetAttachmentFeedbackLoopEnableEXT-commandBuffer-recording#

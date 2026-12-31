@@ -381,7 +381,34 @@ instance Zero PhysicalDeviceProtectedMemoryProperties where
 -- information can be found by querying
 -- 'Vulkan.Core12.Promoted_From_VK_KHR_driver_properties.PhysicalDeviceDriverProperties'::@conformanceVersion@.
 --
+-- == Valid Usage
+--
+-- -   #VUID-VkDeviceQueueInfo2-queueFamilyIndex-01842# @queueFamilyIndex@
+--     /must/ be one of the queue family indices specified when @device@
+--     was created, via the 'Vulkan.Core10.Device.DeviceQueueCreateInfo'
+--     structure
+--
+-- -   #VUID-VkDeviceQueueInfo2-flags-06225# @flags@ /must/ be equal to
+--     'Vulkan.Core10.Device.DeviceQueueCreateInfo'::@flags@ for a
+--     'Vulkan.Core10.Device.DeviceQueueCreateInfo' structure for the queue
+--     family indicated by @queueFamilyIndex@ when @device@ was created
+--
+-- -   #VUID-VkDeviceQueueInfo2-queueIndex-01843# @queueIndex@ /must/ be
+--     less than 'Vulkan.Core10.Device.DeviceQueueCreateInfo'::@queueCount@
+--     for the corresponding queue family and flags indicated by
+--     @queueFamilyIndex@ and @flags@ when @device@ was created
+--
 -- == Valid Usage (Implicit)
+--
+-- -   #VUID-VkDeviceQueueInfo2-sType-sType# @sType@ /must/ be
+--     'Vulkan.Core10.Enums.StructureType.STRUCTURE_TYPE_DEVICE_QUEUE_INFO_2'
+--
+-- -   #VUID-VkDeviceQueueInfo2-pNext-pNext# @pNext@ /must/ be @NULL@
+--
+-- -   #VUID-VkDeviceQueueInfo2-flags-parameter# If @flags@ is not @0@,
+--     @flags@ /must/ be a valid combination of
+--     'Vulkan.Core10.Enums.DeviceQueueCreateFlagBits.DeviceQueueCreateFlagBits'
+--     values
 --
 -- = See Also
 --
@@ -392,31 +419,12 @@ data DeviceQueueInfo2 = DeviceQueueInfo2
   { -- | @flags@ is a
     -- 'Vulkan.Core10.Enums.DeviceQueueCreateFlagBits.DeviceQueueCreateFlags'
     -- value indicating the flags used to create the device queue.
-    --
-    -- #VUID-VkDeviceQueueInfo2-flags-06225# @flags@ /must/ be equal to
-    -- 'Vulkan.Core10.Device.DeviceQueueCreateInfo'::@flags@ for a
-    -- 'Vulkan.Core10.Device.DeviceQueueCreateInfo' structure for the queue
-    -- family indicated by @queueFamilyIndex@ when @device@ was created
-    --
-    -- #VUID-VkDeviceQueueInfo2-flags-parameter# @flags@ /must/ be a valid
-    -- combination of
-    -- 'Vulkan.Core10.Enums.DeviceQueueCreateFlagBits.DeviceQueueCreateFlagBits'
-    -- values
     flags :: DeviceQueueCreateFlags
   , -- | @queueFamilyIndex@ is the index of the queue family to which the queue
     -- belongs.
-    --
-    -- #VUID-VkDeviceQueueInfo2-queueFamilyIndex-01842# @queueFamilyIndex@
-    -- /must/ be one of the queue family indices specified when @device@ was
-    -- created, via the 'Vulkan.Core10.Device.DeviceQueueCreateInfo' structure
     queueFamilyIndex :: Word32
   , -- | @queueIndex@ is the index of the queue to retrieve from within the set
     -- of queues that share both the queue family and flags specified.
-    --
-    -- #VUID-VkDeviceQueueInfo2-queueIndex-01843# @queueIndex@ /must/ be less
-    -- than 'Vulkan.Core10.Device.DeviceQueueCreateInfo'::@queueCount@ for the
-    -- corresponding queue family and flags indicated by @queueFamilyIndex@ and
-    -- @flags@ when @device@ was created
     queueIndex :: Word32
   }
   deriving (Typeable, Eq)

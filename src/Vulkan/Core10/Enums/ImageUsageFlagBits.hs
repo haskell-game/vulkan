@@ -136,7 +136,7 @@ type ImageUsageFlags = ImageUsageFlagBits
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#renderpass-feedbackloop feedback loop enabled>.
 --
 -- -   'IMAGE_USAGE_SAMPLE_WEIGHT_BIT_QCOM' specifies that the image /can/
---     be used in
+--     be used as a weight image in
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#textures-weightimage weight image sampling operations>.
 --
 -- -   'IMAGE_USAGE_SAMPLE_BLOCK_MATCH_BIT_QCOM' specifies that the image
@@ -163,10 +163,6 @@ type ImageUsageFlags = ImageUsageFlagBits
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#encode-emphasis-map emphasis map>
 --     in a
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#video-encode-operations video encode operation>.
---
--- -   'Vulkan.Extensions.VK_EXT_host_image_copy.IMAGE_USAGE_HOST_TRANSFER_BIT_EXT'
---     specifies that the image /can/ be used with host copy commands and
---     host layout transitions.
 --
 -- -   'IMAGE_USAGE_TENSOR_ALIASING_BIT_ARM' specifies that the image /can/
 --     be transitioned to the

@@ -29,6 +29,8 @@
 --
 --     -   Interacts with VK_VERSION_1_1
 --
+--     -   Interacts with VK_VERSION_1_4
+--
 --     -   Interacts with VK_EXT_blend_operation_advanced
 --
 --     -   Interacts with VK_EXT_conservative_rasterization
@@ -44,6 +46,8 @@
 --     -   Interacts with VK_EXT_sample_locations
 --
 --     -   Interacts with VK_EXT_transform_feedback
+--
+--     -   Interacts with VK_KHR_line_rasterization
 --
 --     -   Interacts with VK_KHR_maintenance2
 --
@@ -172,14 +176,6 @@
 -- -   'cmdSetDepthClipEnableEXT'
 --
 -- If
--- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_EXT_line_rasterization VK_EXT_line_rasterization>
--- is supported:
---
--- -   'cmdSetLineRasterizationModeEXT'
---
--- -   'cmdSetLineStippleEnableEXT'
---
--- If
 -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_EXT_provoking_vertex VK_EXT_provoking_vertex>
 -- is supported:
 --
@@ -252,6 +248,18 @@
 -- is supported:
 --
 -- -   'cmdSetViewportSwizzleNV'
+--
+-- If
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#versions-1.4 Vulkan Version 1.4>
+-- or
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_KHR_line_rasterization VK_KHR_line_rasterization>
+-- or
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_EXT_line_rasterization VK_EXT_line_rasterization>
+-- is supported:
+--
+-- -   'cmdSetLineRasterizationModeEXT'
+--
+-- -   'cmdSetLineStippleEnableEXT'
 --
 -- == New Structures
 --
@@ -337,16 +345,6 @@
 -- -   Extending 'Vulkan.Core10.Enums.DynamicState.DynamicState':
 --
 --     -   'Vulkan.Core10.Enums.DynamicState.DYNAMIC_STATE_DEPTH_CLIP_ENABLE_EXT'
---
--- If
--- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_EXT_line_rasterization VK_EXT_line_rasterization>
--- is supported:
---
--- -   Extending 'Vulkan.Core10.Enums.DynamicState.DynamicState':
---
---     -   'Vulkan.Core10.Enums.DynamicState.DYNAMIC_STATE_LINE_RASTERIZATION_MODE_EXT'
---
---     -   'Vulkan.Core10.Enums.DynamicState.DYNAMIC_STATE_LINE_STIPPLE_ENABLE_EXT'
 --
 -- If
 -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_EXT_provoking_vertex VK_EXT_provoking_vertex>
@@ -443,6 +441,20 @@
 -- -   Extending 'Vulkan.Core10.Enums.DynamicState.DynamicState':
 --
 --     -   'Vulkan.Core10.Enums.DynamicState.DYNAMIC_STATE_VIEWPORT_SWIZZLE_NV'
+--
+-- If
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#versions-1.4 Vulkan Version 1.4>
+-- or
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_KHR_line_rasterization VK_KHR_line_rasterization>
+-- or
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_EXT_line_rasterization VK_EXT_line_rasterization>
+-- is supported:
+--
+-- -   Extending 'Vulkan.Core10.Enums.DynamicState.DynamicState':
+--
+--     -   'Vulkan.Core10.Enums.DynamicState.DYNAMIC_STATE_LINE_RASTERIZATION_MODE_EXT'
+--
+--     -   'Vulkan.Core10.Enums.DynamicState.DYNAMIC_STATE_LINE_STIPPLE_ENABLE_EXT'
 --
 -- == Issues
 --

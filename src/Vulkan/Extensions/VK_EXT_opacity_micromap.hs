@@ -323,13 +323,43 @@
 -- -   Extending
 --     'Vulkan.Core14.Enums.PipelineCreateFlags2.PipelineCreateFlagBits2':
 --
---     -   'Vulkan.Core14.Enums.PipelineCreateFlags2.PIPELINE_CREATE_2_RAY_TRACING_OPACITY_MICROMAP_BIT_EXT'
+--     -   'Vulkan.Extensions.VK_KHR_extended_flags.PIPELINE_CREATE_2_RAY_TRACING_OPACITY_MICROMAP_BIT_EXT'
 --
 -- == Promotion to VK_KHR_opacity_micromap
 --
 -- Functionality in this extension is included in VK_KHR_opacity_micromap.
 -- The type, enum and command names are still aliases of the KHR
 -- functionality with some exceptions.
+--
+-- While most application-visible functionality is available through both
+-- extensions, two notable differences to be aware of are:
+--
+-- -   The @hostMicromapCommands@ feature and its associated host-side
+--     build, copy, and query commands are only exposed by
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_EXT_opacity_micromap VK_EXT_opacity_micromap>;
+--     those commands are
+--     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#legacy-host-builds legacy>
+--     and are not included in
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_KHR_opacity_micromap VK_KHR_opacity_micromap>.
+--
+-- -   The two extensions differ in how opacity micromap data is consumed
+--     by ray query traversal. With
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_EXT_opacity_micromap VK_EXT_opacity_micromap>
+--     enabled, opacity micromap data present in the acceleration structure
+--     is always consumed. With only
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_KHR_opacity_micromap VK_KHR_opacity_micromap>
+--     enabled and its @micromap@ feature enabled, opacity micromap data is
+--     consumed only when the shader declares the @OpacityMicromapIdKHR@
+--     execution mode with its specialization-constant operand equal to
+--     'Vulkan.Core10.FundamentalTypes.TRUE'. If both extensions are
+--     enabled, the
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_EXT_opacity_micromap VK_EXT_opacity_micromap>
+--     behavior applies and the execution mode is not required. Traversal
+--     initiated by
+--     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#glossary-pipeline-trace-ray pipeline trace ray>
+--     instructions is unaffected by this difference; it requires
+--     'Vulkan.Core10.Enums.PipelineCreateFlagBits.PIPELINE_CREATE_RAY_TRACING_OPACITY_MICROMAP_BIT_KHR'
+--     under either extension.
 --
 -- See the VK_KHR_opacity_micromap proposal for details on the differences.
 --
@@ -694,7 +724,7 @@ import Vulkan.Extensions.Handles (MicromapEXT(..))
 import Vulkan.Extensions.VK_KHR_opacity_micromap (MicromapTriangleKHR(..))
 import Vulkan.Extensions.VK_KHR_opacity_micromap (OpacityMicromapFormatKHR(..))
 import Vulkan.Extensions.VK_KHR_opacity_micromap (OpacityMicromapSpecialIndexKHR(..))
-import Vulkan.Core14.Enums.PipelineCreateFlags2 (pattern PIPELINE_CREATE_2_RAY_TRACING_OPACITY_MICROMAP_BIT_EXT)
+import Vulkan.Extensions.VK_KHR_extended_flags (pattern PIPELINE_CREATE_2_RAY_TRACING_OPACITY_MICROMAP_BIT_EXT)
 foreign import ccall
 #if !defined(SAFE_FOREIGN_CALLS)
   unsafe
@@ -2651,8 +2681,9 @@ pattern OPACITY_MICROMAP_SPECIAL_INDEX_FULLY_UNKNOWN_OPAQUE_EXT = OPACITY_MICROM
 -- -   #VUID-VkMicromapBuildInfoEXT-type-parameter# @type@ /must/ be a
 --     valid 'MicromapTypeEXT' value
 --
--- -   #VUID-VkMicromapBuildInfoEXT-flags-parameter# @flags@ /must/ be a
---     valid combination of 'BuildMicromapFlagBitsEXT' values
+-- -   #VUID-VkMicromapBuildInfoEXT-flags-parameter# If @flags@ is not @0@,
+--     @flags@ /must/ be a valid combination of 'BuildMicromapFlagBitsEXT'
+--     values
 --
 -- -   #VUID-VkMicromapBuildInfoEXT-pUsageCounts-parameter# If
 --     @usageCountsCount@ is not @0@, and @pUsageCounts@ is not @NULL@,
@@ -2840,8 +2871,9 @@ instance Zero MicromapBuildInfoEXT where
 --
 -- -   #VUID-VkMicromapCreateInfoEXT-pNext-pNext# @pNext@ /must/ be @NULL@
 --
--- -   #VUID-VkMicromapCreateInfoEXT-createFlags-parameter# @createFlags@
---     /must/ be a valid combination of 'MicromapCreateFlagBitsEXT' values
+-- -   #VUID-VkMicromapCreateInfoEXT-createFlags-parameter# If
+--     @createFlags@ is not @0@, @createFlags@ /must/ be a valid
+--     combination of 'MicromapCreateFlagBitsEXT' values
 --
 -- -   #VUID-VkMicromapCreateInfoEXT-buffer-parameter# @buffer@ /must/ be a
 --     valid 'Vulkan.Core10.Handles.Buffer' handle

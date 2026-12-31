@@ -168,13 +168,18 @@ type PipelineStageFlags2 = PipelineStageFlagBits2
 -- -   'PIPELINE_STAGE_2_COPY_BIT' specifies the execution of all
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#copies copy commands>,
 --     including
---     'Vulkan.Core10.CommandBufferBuilding.cmdCopyQueryPoolResults'.
+--     'Vulkan.Core10.CommandBufferBuilding.cmdCopyQueryPoolResults', with
+--     the exception of
+--     'Vulkan.Core13.Promoted_From_VK_KHR_copy_commands2.cmdBlitImage2'
+--     and 'Vulkan.Core10.CommandBufferBuilding.cmdBlitImage'.
 --
 -- -   'PIPELINE_STAGE_2_BLIT_BIT' specifies the execution of
---     'Vulkan.Core10.CommandBufferBuilding.cmdBlitImage'.
+--     'Vulkan.Core13.Promoted_From_VK_KHR_copy_commands2.cmdBlitImage2'
+--     and 'Vulkan.Core10.CommandBufferBuilding.cmdBlitImage'.
 --
 -- -   'PIPELINE_STAGE_2_RESOLVE_BIT' specifies the execution of
---     'Vulkan.Core10.CommandBufferBuilding.cmdResolveImage'.
+--     'Vulkan.Core13.Promoted_From_VK_KHR_copy_commands2.cmdResolveImage2'
+--     and 'Vulkan.Core10.CommandBufferBuilding.cmdResolveImage'.
 --
 -- -   'PIPELINE_STAGE_2_CLEAR_BIT' specifies the execution of
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#clears clear commands>,
@@ -211,8 +216,6 @@ type PipelineStageFlags2 = PipelineStageFlagBits2
 --     graphics pipeline stages, and is equivalent to the logical OR of:
 --
 --     -   'PIPELINE_STAGE_2_DRAW_INDIRECT_BIT'
---
---     -   'PIPELINE_STAGE_2_COPY_INDIRECT_BIT_KHR'
 --
 --     -   'PIPELINE_STAGE_2_TASK_SHADER_BIT_EXT'
 --

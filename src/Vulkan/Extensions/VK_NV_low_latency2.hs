@@ -15,7 +15,7 @@
 --     506
 --
 -- [__Revision__]
---     2
+--     3
 --
 -- [__Ratification Status__]
 --     Not ratified
@@ -41,7 +41,7 @@
 -- == Other Extension Metadata
 --
 -- [__Last Modified Date__]
---     2023-09-25
+--     2026-08-12
 --
 -- [__Contributors__]
 --
@@ -54,6 +54,8 @@
 --     -   James Jones, NVIDIA
 --
 --     -   Eric Sullivan, NVIDIA
+--
+--     -   Will Campbell, NVIDIA
 --
 -- == New Commands
 --
@@ -150,6 +152,17 @@
 -- Low Latency 2 does not support device groups.
 --
 -- == Version History
+--
+-- -   Revision 3, 2026-04-20 (Will Campbell)
+--
+--     -   Clarify frame attribution behavior. The details clarified in
+--         this revision describe behavior consistent with implementations
+--         advertising older revisions of this extension, with one
+--         exception: explicit submission attribution via
+--         'LatencySubmissionPresentIdNV' is only respected by
+--         implementations advertising revision 3 or higher. Applications
+--         should verify that the implementation advertises at least
+--         revision 3 before relying on this behavior.
 --
 -- -   Revision 2, 2023-11-15 (Charles Hansen)
 --
@@ -408,8 +421,10 @@ latencySleepNV :: forall io
                   -- #VUID-vkLatencySleepNV-device-parameter# @device@ /must/ be a valid
                   -- 'Vulkan.Core10.Handles.Device' handle
                   Device
-               -> -- | @swapchain@ is the swapchain to delay associated CPU work based on
-                  -- 'LatencySubmissionPresentIdNV' submissions.
+               -> -- | @swapchain@ is the swapchain to delay associated CPU work for, based on
+                  -- the
+                  -- <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#low-latency2-frame-attribution frame attribution>
+                  -- rules.
                   --
                   -- #VUID-vkLatencySleepNV-swapchain-parameter# @swapchain@ /must/ be a
                   -- valid 'Vulkan.Extensions.Handles.SwapchainKHR' handle
@@ -762,12 +777,13 @@ instance Zero LatencySleepInfoNV where
 -- 'LatencyMarkerNV', 'Vulkan.Core10.Enums.StructureType.StructureType',
 -- 'setLatencyMarkerNV'
 data SetLatencyMarkerInfoNV = SetLatencyMarkerInfoNV
-  { -- | @presentID@ is an application provided value that is used to associate
-    -- the timestamp with a
-    -- 'Vulkan.Extensions.VK_KHR_swapchain.queuePresentKHR' command using
+  { -- | @presentID@ is the application-defined identifier of the
+    -- application-rendered frame that this marker belongs to. A single
+    -- application-rendered frame /may/ correspond to multiple
+    -- 'Vulkan.Extensions.VK_KHR_swapchain.queuePresentKHR' calls. It is not
+    -- related to presentIds passed via
     -- 'Vulkan.Extensions.VK_KHR_present_id.PresentIdKHR'::@pPresentIds@ or
-    -- 'Vulkan.Extensions.VK_KHR_present_id2.PresentId2KHR'::@pPresentIds@ for
-    -- a given present.
+    -- 'Vulkan.Extensions.VK_KHR_present_id2.PresentId2KHR'::@pPresentIds@.
     presentID :: Word64
   , -- | @marker@ is the type of timestamp to be recorded.
     --
@@ -907,12 +923,13 @@ instance Zero GetLatencyMarkerInfoNV where
 -- 'GetLatencyMarkerInfoNV',
 -- 'Vulkan.Core10.Enums.StructureType.StructureType'
 data LatencyTimingsFrameReportNV = LatencyTimingsFrameReportNV
-  { -- | @presentID@ is the application provided value that is used to associate
-    -- the timestamp with a
-    -- 'Vulkan.Extensions.VK_KHR_swapchain.queuePresentKHR' command using
+  { -- | @presentID@ is the application-defined identifier of the
+    -- application-rendered frame described by this structure. It is the same
+    -- value that the application passes to 'setLatencyMarkerNV' via
+    -- 'SetLatencyMarkerInfoNV'::@presentID@. It is not related to presentIds
+    -- passed via
     -- 'Vulkan.Extensions.VK_KHR_present_id.PresentIdKHR'::@pPresentIds@ or
-    -- 'Vulkan.Extensions.VK_KHR_present_id2.PresentId2KHR'::@pPresentIds@ for
-    -- a given present.
+    -- 'Vulkan.Extensions.VK_KHR_present_id2.PresentId2KHR'::@pPresentIds@.
     presentID :: Word64
   , -- No documentation found for Nested "VkLatencyTimingsFrameReportNV" "inputSampleTimeUs"
     inputSampleTimeUs :: Word64
@@ -922,7 +939,7 @@ data LatencyTimingsFrameReportNV = LatencyTimingsFrameReportNV
     simStartTimeUs :: Word64
   , -- | @simEndTimeUs@ is the timestamp written when 'setLatencyMarkerNV' is
     -- called with the 'LatencyMarkerNV' enum
-    -- 'LATENCY_MARKER_SIMULATION_END_NV'
+    -- 'LATENCY_MARKER_SIMULATION_END_NV'.
     simEndTimeUs :: Word64
   , -- No documentation found for Nested "VkLatencyTimingsFrameReportNV" "renderSubmitStartTimeUs"
     renderSubmitStartTimeUs :: Word64
@@ -1113,16 +1130,63 @@ instance Zero OutOfBandQueueTypeInfoNV where
            zero
 
 
--- | VkLatencySubmissionPresentIdNV - Structure used to associate a
--- queueSubmit with a presentId
+-- | VkLatencySubmissionPresentIdNV - Structure used to associate a queue
+-- submission with an application-rendered frame
 --
 -- = Description
 --
--- For any submission to be tracked with low latency mode pacing, it needs
--- to be associated with other submissions in a given present. To associate
--- a submission with @presentID@ for low latency mode, the @pNext@ chain of
--- 'Vulkan.Core10.Queue.queueSubmit' /must/ include a
--- 'LatencySubmissionPresentIdNV' structure.
+-- If the implicit submission attribution rules defined in
+-- <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#low-latency2-frame-attribution>
+-- are not sufficient, an application /can/ associate submissions with
+-- application-rendered frames by chaining 'LatencySubmissionPresentIdNV'
+-- to its 'Vulkan.Core10.Queue.queueSubmit' or
+-- 'Vulkan.Core13.Promoted_From_VK_KHR_synchronization2.queueSubmit2'
+-- calls. A non-zero @presentID@ passed via 'LatencySubmissionPresentIdNV'
+-- /must/ be greater than or equal to any non-zero @presentID@ previously
+-- passed via 'LatencySubmissionPresentIdNV' on the same queue.
+--
+-- A logical device enters /explicit submission attribution/ mode when any
+-- queue on that device receives a 'LatencySubmissionPresentIdNV' with a
+-- non-zero @presentID@. While a device is in explicit submission
+-- attribution mode, each 'Vulkan.Core10.Queue.queueSubmit' or
+-- 'Vulkan.Core13.Promoted_From_VK_KHR_synchronization2.queueSubmit2' call
+-- will be associated with the @presentID@ value of the first of these
+-- rules to apply:
+--
+-- -   The @presentID@ in 'LatencySubmissionPresentIdNV' chained to the
+--     submission, if non-zero.
+--
+-- -   The most recent @presentID@ passed via
+--     'LatencySubmissionPresentIdNV' on the same queue, if non-zero.
+--
+-- -   The maximum @presentID@ previously passed via
+--     'LatencySubmissionPresentIdNV' on the device.
+--
+-- A 'Vulkan.Core10.Queue.queueSubmit' or
+-- 'Vulkan.Core13.Promoted_From_VK_KHR_synchronization2.queueSubmit2' call
+-- that chains 'LatencySubmissionPresentIdNV' with a @presentID@ of zero
+-- clears the tracked @presentID@ for that queue. The device will exit
+-- explicit submission attribution mode when all queues\' tracked
+-- @presentID@ values have been cleared. It will then return to using the
+-- implicit attribution rules.
+--
+-- Explicit submission attribution is only respected by implementations
+-- advertising support for @VK_NV_low_latency2@ with a
+-- 'Vulkan.Core10.ExtensionDiscovery.ExtensionProperties'::@specVersion@
+-- greater than or equal to 3. Implementations advertising a lower
+-- @specVersion@ ignore 'LatencySubmissionPresentIdNV', so applications
+-- /should/ verify the advertised @specVersion@ before relying on explicit
+-- submission attribution.
+--
+-- Most applications do not need to pass 'LatencySubmissionPresentIdNV'.
+-- The implicit rules described in
+-- <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#low-latency2-frame-attribution>
+-- are sufficient for the vast majority of applications.
+--
+-- == Valid Usage (Implicit)
+--
+-- -   #VUID-VkLatencySubmissionPresentIdNV-sType-sType# @sType@ /must/ be
+--     'Vulkan.Core10.Enums.StructureType.STRUCTURE_TYPE_LATENCY_SUBMISSION_PRESENT_ID_NV'
 --
 -- == Structure Chaining
 --
@@ -1137,9 +1201,9 @@ instance Zero OutOfBandQueueTypeInfoNV where
 -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_NV_low_latency2 VK_NV_low_latency2>,
 -- 'Vulkan.Core10.Enums.StructureType.StructureType'
 data LatencySubmissionPresentIdNV = LatencySubmissionPresentIdNV
-  { -- | @presentID@ is used to associate the 'Vulkan.Core10.Queue.queueSubmit'
-    -- with the presentId used for a given
-    -- 'Vulkan.Extensions.VK_KHR_swapchain.queuePresentKHR' via
+  { -- | @presentID@ is the application-defined identifier of the
+    -- application-rendered frame that this submission belongs to. It is not
+    -- related to presentIds passed via
     -- 'Vulkan.Extensions.VK_KHR_present_id.PresentIdKHR'::@pPresentIds@ or
     -- 'Vulkan.Extensions.VK_KHR_present_id2.PresentId2KHR'::@pPresentIds@.
     presentID :: Word64 }
@@ -1243,10 +1307,10 @@ instance Zero SwapchainLatencyCreateInfoNV where
 -- = Description
 --
 -- If @pPresentModes@ is @NULL@, then the number of present modes that are
--- optimized for use with low latency mode returned in @presentModeCount@.
--- Otherwise, @presentModeCount@ /must/ be set by the application to the
--- number of elements in the @pPresentModes@ array, and on return is
--- overwritten with the number of values actually written to
+-- optimized for use with low latency mode is returned in
+-- @presentModeCount@. Otherwise, @presentModeCount@ /must/ be set by the
+-- application to the number of elements in the @pPresentModes@ array, and
+-- on return is overwritten with the number of values actually written to
 -- @pPresentModes@. If the value of @presentModeCount@ is less than the
 -- number of optimized present modes, at most @presentModeCount@ values
 -- will be written to @pPresentModes@.
@@ -1276,8 +1340,8 @@ instance Zero SwapchainLatencyCreateInfoNV where
 data LatencySurfaceCapabilitiesNV = LatencySurfaceCapabilitiesNV
   { -- | @presentModeCount@ is the number of presentation modes provided.
     presentModeCount :: Word32
-  , -- | @pPresentModes@ is list of presentation modes optimized for use with low
-    -- latency mode with @presentModeCount@ entries.
+  , -- | @pPresentModes@ is a list of presentation modes optimized for use with
+    -- low latency mode with @presentModeCount@ entries.
     presentModes :: Ptr PresentModeKHR
   }
   deriving (Typeable, Eq)
@@ -1342,11 +1406,15 @@ instance Zero LatencySurfaceCapabilitiesNV where
 -- -   'LATENCY_MARKER_RENDERSUBMIT_END_NV' /should/ be called at the end
 --     of the render submission execution each frame.
 --
--- -   'LATENCY_MARKER_PRESENT_START_NV' /should/ be called just before
---     'Vulkan.Extensions.VK_KHR_swapchain.queuePresentKHR'.
+-- -   'LATENCY_MARKER_PRESENT_START_NV' /should/ be called just before the
+--     'Vulkan.Extensions.VK_KHR_swapchain.queuePresentKHR' call requesting
+--     presentation of an application-rendered frame.
 --
--- -   'LATENCY_MARKER_PRESENT_END_NV' /should/ be called when
---     'Vulkan.Extensions.VK_KHR_swapchain.queuePresentKHR' returns.
+-- -   'LATENCY_MARKER_PRESENT_END_NV' /should/ be called when that
+--     'Vulkan.Extensions.VK_KHR_swapchain.queuePresentKHR' call returns.
+--     This may be used to delimit workload submissions between
+--     application-rendered frames according to the rules defined in
+--     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#low-latency2-frame-attribution>.
 --
 -- -   'LATENCY_MARKER_INPUT_SAMPLE_NV' /should/ be called just before the
 --     application gathers input data.
@@ -1355,6 +1423,22 @@ instance Zero LatencySurfaceCapabilitiesNV where
 --     between 'LATENCY_MARKER_SIMULATION_START_NV' and
 --     'LATENCY_MARKER_SIMULATION_END_NV' whenever a left mouse click
 --     occurs.
+--
+-- The 'LATENCY_MARKER_OUT_OF_BAND_RENDERSUBMIT_START_NV',
+-- 'LATENCY_MARKER_OUT_OF_BAND_RENDERSUBMIT_END_NV',
+-- 'LATENCY_MARKER_OUT_OF_BAND_PRESENT_START_NV', and
+-- 'LATENCY_MARKER_OUT_OF_BAND_PRESENT_END_NV' markers are not intended for
+-- use by typical applications. See
+-- <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#low-latency2-frame-attribution>
+-- for information on how the implementation interprets these markers.
+--
+-- Intermediate layers, such as frame-generation implementations, /may/
+-- defer or replace 'Vulkan.Extensions.VK_KHR_swapchain.queuePresentKHR'
+-- calls. Such layers /should/ leave the original
+-- 'LATENCY_MARKER_PRESENT_START_NV' and 'LATENCY_MARKER_PRESENT_END_NV'
+-- markers in place and emit 'LATENCY_MARKER_OUT_OF_BAND_PRESENT_START_NV'
+-- and 'LATENCY_MARKER_OUT_OF_BAND_PRESENT_END_NV' markers surrounding each
+-- of their 'Vulkan.Extensions.VK_KHR_swapchain.queuePresentKHR' calls.
 --
 -- = See Also
 --
@@ -1551,11 +1635,11 @@ instance Read OutOfBandQueueTypeNV where
       conNameOutOfBandQueueTypeNV
       OutOfBandQueueTypeNV
 
-type NV_LOW_LATENCY_2_SPEC_VERSION = 2
+type NV_LOW_LATENCY_2_SPEC_VERSION = 3
 
 -- No documentation found for TopLevel "VK_NV_LOW_LATENCY_2_SPEC_VERSION"
 pattern NV_LOW_LATENCY_2_SPEC_VERSION :: forall a . Integral a => a
-pattern NV_LOW_LATENCY_2_SPEC_VERSION = 2
+pattern NV_LOW_LATENCY_2_SPEC_VERSION = 3
 
 
 type NV_LOW_LATENCY_2_EXTENSION_NAME = "VK_NV_low_latency2"

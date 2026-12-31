@@ -1823,11 +1823,13 @@ foreign import ccall
 --     'getDeviceAccelerationStructureCompatibilityKHR'
 --
 -- For a top-level or bottom-level acceleration structure, this is followed
--- by: * A 64-bit integer of the total size matching the value queried
--- using
--- 'Vulkan.Core10.Enums.QueryType.QUERY_TYPE_ACCELERATION_STRUCTURE_SERIALIZATION_SIZE_KHR'
--- * A 64-bit integer of the deserialized size to be passed in to
--- 'AccelerationStructureCreateInfoKHR'::@size@
+-- by:
+--
+-- -   A 64-bit integer of the total size matching the value queried using
+--     'Vulkan.Core10.Enums.QueryType.QUERY_TYPE_ACCELERATION_STRUCTURE_SERIALIZATION_SIZE_KHR'
+--
+-- -   A 64-bit integer of the deserialized size to be passed in to
+--     'AccelerationStructureCreateInfoKHR'::@size@
 --
 -- For a top-level acceleration structure, the remainder of the serialized
 -- header consists of:
@@ -1894,9 +1896,9 @@ foreign import ccall
 -- flag set.
 --
 -- Before using the deserialized acceleration structure, the micromaps
--- /must/ be deserialized using the serialized output of the micromap that
--- was originally referenced by the serialized acceleration structure, or,
--- if the acceleration structure was originally built with the
+-- /must/ be deserialized using the exact serialized output of the micromap
+-- that was originally referenced by the serialized acceleration structure,
+-- or, if the acceleration structure was originally built with the
 -- 'BUILD_ACCELERATION_STRUCTURE_ALLOW_OPACITY_MICROMAP_UPDATE_BIT_KHR',
 -- the application /may/ replace the micromap with a newly constructed
 -- micromap, using the normal update rules.
@@ -6735,8 +6737,9 @@ instance Zero AccelerationStructureGeometryInstancesDataKHR where
 --     member of @geometry@ /must/ be a valid
 --     'AccelerationStructureGeometryInstancesDataKHR' structure
 --
--- -   #VUID-VkAccelerationStructureGeometryKHR-flags-parameter# @flags@
---     /must/ be a valid combination of 'GeometryFlagBitsKHR' values
+-- -   #VUID-VkAccelerationStructureGeometryKHR-flags-parameter# If @flags@
+--     is not @0@, @flags@ /must/ be a valid combination of
+--     'GeometryFlagBitsKHR' values
 --
 -- = See Also
 --
@@ -7071,7 +7074,7 @@ instance es ~ '[] => Zero (AccelerationStructureGeometryKHR es) where
 --     @type@ /must/ be a valid 'AccelerationStructureTypeKHR' value
 --
 -- -   #VUID-VkAccelerationStructureBuildGeometryInfoKHR-flags-parameter#
---     @flags@ /must/ be a valid combination of
+--     If @flags@ is not @0@, @flags@ /must/ be a valid combination of
 --     'BuildAccelerationStructureFlagBitsKHR' values
 --
 -- -   #VUID-VkAccelerationStructureBuildGeometryInfoKHR-pGeometries-parameter#
@@ -7442,10 +7445,15 @@ instance Zero AccelerationStructureBuildRangeInfoKHR where
 -- 'ACCELERATION_STRUCTURE_TYPE_GENERIC_KHR' is intended to be used by API
 -- translation layers. This can be used at acceleration structure creation
 -- time in cases where the actual acceleration structure type (top or
--- bottom) is not yet known. The actual acceleration structure type must be
--- specified as 'ACCELERATION_STRUCTURE_TYPE_TOP_LEVEL_KHR', or
--- 'ACCELERATION_STRUCTURE_TYPE_BOTTOM_LEVEL_KHR' when the build is
--- performed.
+-- bottom) is not yet known. The actual acceleration structure type is
+-- determined when the acceleration structure is constructed as
+-- 'ACCELERATION_STRUCTURE_TYPE_TOP_LEVEL_KHR' or
+-- 'ACCELERATION_STRUCTURE_TYPE_BOTTOM_LEVEL_KHR'. For acceleration
+-- structures constructed by build commands, this type is specified by the
+-- build parameters. For acceleration structures constructed by
+-- acceleration structure copy commands, this type is determined by the
+-- source acceleration structure or serialized data, depending on the copy
+-- command.
 --
 -- If the acceleration structure will be the target of a build operation,
 -- the required size for an acceleration structure /can/ be queried with
@@ -7563,9 +7571,9 @@ instance Zero AccelerationStructureBuildRangeInfoKHR where
 -- -   #VUID-VkAccelerationStructureCreateInfoKHR-sType-unique# The @sType@
 --     value of each structure in the @pNext@ chain /must/ be unique
 --
--- -   #VUID-VkAccelerationStructureCreateInfoKHR-createFlags-parameter#
---     @createFlags@ /must/ be a valid combination of
---     'AccelerationStructureCreateFlagBitsKHR' values
+-- -   #VUID-VkAccelerationStructureCreateInfoKHR-createFlags-parameter# If
+--     @createFlags@ is not @0@, @createFlags@ /must/ be a valid
+--     combination of 'AccelerationStructureCreateFlagBitsKHR' values
 --
 -- -   #VUID-VkAccelerationStructureCreateInfoKHR-buffer-parameter#
 --     @buffer@ /must/ be a valid 'Vulkan.Core10.Handles.Buffer' handle
@@ -7925,9 +7933,9 @@ instance Zero TransformMatrixKHR where
 --
 -- == Valid Usage (Implicit)
 --
--- -   #VUID-VkAccelerationStructureInstanceKHR-flags-parameter# @flags@
---     /must/ be a valid combination of 'GeometryInstanceFlagBitsKHR'
---     values
+-- -   #VUID-VkAccelerationStructureInstanceKHR-flags-parameter# If @flags@
+--     is not @0@, @flags@ /must/ be a valid combination of
+--     'GeometryInstanceFlagBitsKHR' values
 --
 -- = See Also
 --
@@ -8375,6 +8383,20 @@ instance Zero CopyAccelerationStructureToMemoryInfoKHR where
 
 -- | VkCopyMemoryToAccelerationStructureInfoKHR - Parameters for
 -- deserializing an acceleration structure
+--
+-- = Description
+--
+-- If the serialized data in @src@ represents a top-level acceleration
+-- structure, @dst@ /must/ have been created with a value of
+-- 'AccelerationStructureCreateInfoKHR'::@type@ equal to either
+-- 'ACCELERATION_STRUCTURE_TYPE_TOP_LEVEL_KHR' or
+-- 'ACCELERATION_STRUCTURE_TYPE_GENERIC_KHR'.
+--
+-- If the serialized data in @src@ represents a bottom-level acceleration
+-- structure, @dst@ /must/ have been created with a value of
+-- 'AccelerationStructureCreateInfoKHR'::@type@ equal to either
+-- 'ACCELERATION_STRUCTURE_TYPE_BOTTOM_LEVEL_KHR' or
+-- 'ACCELERATION_STRUCTURE_TYPE_GENERIC_KHR'.
 --
 -- == Valid Usage
 --
@@ -9122,7 +9144,9 @@ instance Read AccelerationStructureCreateFlagBitsKHR where
 --
 -- -   'COPY_ACCELERATION_STRUCTURE_MODE_DESERIALIZE_KHR' deserializes the
 --     semi-opaque serialization format in the buffer to the acceleration
---     structure.
+--     structure. After deserialization, the destination acceleration
+--     structure is treated as having the same acceleration structure type
+--     as the originally serialized acceleration structure.
 --
 -- = See Also
 --

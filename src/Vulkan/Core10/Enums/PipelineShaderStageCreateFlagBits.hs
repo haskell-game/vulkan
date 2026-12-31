@@ -43,7 +43,7 @@ type PipelineShaderStageCreateFlags = PipelineShaderStageCreateFlagBits
 -- does not equal
 -- <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#limits-maxSubgroupSize maxSubgroupSize>
 -- and no
--- <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#pipelines-required-subgroup-size required subgroup size>
+-- <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#shaders-required-subgroup-size required subgroup size>
 -- is specified, then the only way to guarantee that the \'X\' dimension of
 -- the local workgroup size is a multiple of
 -- <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#interfaces-builtin-variables-sgs SubgroupSize>

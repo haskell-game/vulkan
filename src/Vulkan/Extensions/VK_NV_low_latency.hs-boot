@@ -15,13 +15,19 @@
 --     311
 --
 -- [__Revision__]
---     1
+--     2
 --
 -- [__Ratification Status__]
 --     Not ratified
 --
 -- [__Extension and Version Dependencies__]
 --     None
+--
+-- [__Deprecation State__]
+--
+--     -   /Deprecated/ by
+--         <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_NV_low_latency2 VK_NV_low_latency2>
+--         extension
 --
 -- [__Contact__]
 --
@@ -31,16 +37,43 @@
 -- == Other Extension Metadata
 --
 -- [__Last Modified Date__]
---     2023-02-10
+--     2026-06-26
 --
 -- [__Contributors__]
 --
 --     -   Charles Hansen, NVIDIA
 --
+--     -   Will Campbell, NVIDIA
+--
 -- == Description
 --
 -- This extension adds the 'QueryLowLatencySupportNV' structure, a
 -- structure used to query support for NVIDIA Reflex.
+--
+-- Revision 2 adds entry points exposing the legacy NVIDIA Reflex
+-- implementation. These are only intended for use by compatibility layers,
+-- applications /should/ not call these methods directly.
+--
+-- There is currently no specification language written for this extension.
+-- The links to APIs defined by the extension are to stubs that only
+-- include generated content such as API declarations and implicit valid
+-- usage statements.
+--
+-- == New Commands
+--
+-- -   'getLatencyTimingsLegacyNV'
+--
+-- -   'getSleepStatusLegacyNV'
+--
+-- -   'latencySleepLegacyNV'
+--
+-- -   'queueNotifyOutOfBandLegacyNV'
+--
+-- -   'setLatencyMarkerLegacyNV'
+--
+-- -   'setLatencySleepModeLegacyNV'
+--
+-- -   'shutdownLatencyDeviceLegacyNV'
 --
 -- == New Structures
 --
@@ -58,6 +91,134 @@
 --
 --     -   'Vulkan.Core10.Enums.StructureType.STRUCTURE_TYPE_QUERY_LOW_LATENCY_SUPPORT_NV'
 --
+-- == Stub API References
+--
+-- This is an undocumented legacy function and is superseded by the
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_NV_low_latency2 VK_NV_low_latency2>
+-- extension.
+--
+-- > // Provided by VK_NV_low_latency
+-- > void vkSetLatencySleepModeLegacyNV(
+-- >     VkDevice                                    device,
+-- >     VkBool32                                    lowLatencyMode,
+-- >     VkBool32                                    lowLatencyBoost,
+-- >     uint32_t                                    minimumIntervalUs);
+--
+-- === Valid Usage (Implicit)
+--
+-- -   #VUID-vkSetLatencySleepModeLegacyNV-device-parameter# @device@
+--     /must/ be a valid 'Vulkan.Core10.Handles.Device' handle
+--
+-- This is an undocumented legacy function and is superseded by the
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_NV_low_latency2 VK_NV_low_latency2>
+-- extension.
+--
+-- > // Provided by VK_NV_low_latency
+-- > void vkLatencySleepLegacyNV(
+-- >     VkDevice                                    device,
+-- >     VkSemaphore                                 signalSemaphore,
+-- >     uint64_t                                    value);
+--
+-- === Valid Usage (Implicit)
+--
+-- -   #VUID-vkLatencySleepLegacyNV-device-parameter# @device@ /must/ be a
+--     valid 'Vulkan.Core10.Handles.Device' handle
+--
+-- -   #VUID-vkLatencySleepLegacyNV-signalSemaphore-parameter#
+--     'Vulkan.Core12.Promoted_From_VK_KHR_timeline_semaphore.signalSemaphore'
+--     /must/ be a valid 'Vulkan.Core10.Handles.Semaphore' handle
+--
+-- -   #VUID-vkLatencySleepLegacyNV-signalSemaphore-parent#
+--     'Vulkan.Core12.Promoted_From_VK_KHR_timeline_semaphore.signalSemaphore'
+--     /must/ have been created, allocated, or retrieved from @device@
+--
+-- This is an undocumented legacy function and is superseded by the
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_NV_low_latency2 VK_NV_low_latency2>
+-- extension.
+--
+-- > // Provided by VK_NV_low_latency
+-- > void vkSetLatencyMarkerLegacyNV(
+-- >     VkDevice                                    device,
+-- >     uint64_t                                    frameID,
+-- >     uint32_t                                    marker);
+--
+-- === Valid Usage (Implicit)
+--
+-- -   #VUID-vkSetLatencyMarkerLegacyNV-device-parameter# @device@ /must/
+--     be a valid 'Vulkan.Core10.Handles.Device' handle
+--
+-- This is an undocumented legacy function and is superseded by the
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_NV_low_latency2 VK_NV_low_latency2>
+-- extension.
+--
+-- > // Provided by VK_NV_low_latency
+-- > void vkGetLatencyTimingsLegacyNV(
+-- >     VkDevice                                    device,
+-- >     void*                                       pTimings);
+--
+-- === Valid Usage (Implicit)
+--
+-- -   #VUID-vkGetLatencyTimingsLegacyNV-device-parameter# @device@ /must/
+--     be a valid 'Vulkan.Core10.Handles.Device' handle
+--
+-- -   #VUID-vkGetLatencyTimingsLegacyNV-pTimings-parameter# @pTimings@
+--     /must/ be a pointer value
+--
+-- This is an undocumented legacy function and is superseded by the
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_NV_low_latency2 VK_NV_low_latency2>
+-- extension.
+--
+-- > // Provided by VK_NV_low_latency
+-- > void vkQueueNotifyOutOfBandLegacyNV(
+-- >     VkQueue                                     queue,
+-- >     uint32_t                                    queueType);
+--
+-- === Valid Usage (Implicit)
+--
+-- -   #VUID-vkQueueNotifyOutOfBandLegacyNV-queue-parameter# @queue@ /must/
+--     be a valid 'Vulkan.Core10.Handles.Queue' handle
+--
+-- === Command Properties
+--
+-- \'
+--
+-- +----------------------------------------------------------------------------------------------------------------------------+------------------------------------------------------------------------------------------------------------------------+-----------------------------------------------------------------------------------------------------------------------------+-----------------------------------------------------------------------------------------------------------------------+----------------------------------------------------------------------------------------------------------------------------------------+
+-- | <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkCommandBufferLevel Command Buffer Levels> | <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkCmdBeginRenderPass Render Pass Scope> | <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkCmdBeginVideoCodingKHR Video Coding Scope> | <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkQueueFlagBits Supported Queue Types> | <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#fundamentals-queueoperation-command-types Command Type> |
+-- +============================================================================================================================+========================================================================================================================+=============================================================================================================================+=======================================================================================================================+========================================================================================================================================+
+-- | -                                                                                                                          | -                                                                                                                      | -                                                                                                                           | Any                                                                                                                   | -                                                                                                                                      |
+-- +----------------------------------------------------------------------------------------------------------------------------+------------------------------------------------------------------------------------------------------------------------+-----------------------------------------------------------------------------------------------------------------------------+-----------------------------------------------------------------------------------------------------------------------+----------------------------------------------------------------------------------------------------------------------------------------+
+--
+-- This is an undocumented legacy function and is superseded by the
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_NV_low_latency2 VK_NV_low_latency2>
+-- extension.
+--
+-- > // Provided by VK_NV_low_latency
+-- > void vkGetSleepStatusLegacyNV(
+-- >     VkDevice                                    device,
+-- >     VkBool32*                                   pLowLatencyMode);
+--
+-- === Valid Usage (Implicit)
+--
+-- -   #VUID-vkGetSleepStatusLegacyNV-device-parameter# @device@ /must/ be
+--     a valid 'Vulkan.Core10.Handles.Device' handle
+--
+-- -   #VUID-vkGetSleepStatusLegacyNV-pLowLatencyMode-parameter#
+--     @pLowLatencyMode@ /must/ be a valid pointer to a
+--     'Vulkan.Core10.FundamentalTypes.Bool32' value
+--
+-- This is an undocumented legacy function and is superseded by the
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_NV_low_latency2 VK_NV_low_latency2>
+-- extension.
+--
+-- > // Provided by VK_NV_low_latency
+-- > void vkShutdownLatencyDeviceLegacyNV(
+-- >     VkDevice                                    device);
+--
+-- === Valid Usage (Implicit)
+--
+-- -   #VUID-vkShutdownLatencyDeviceLegacyNV-device-parameter# @device@
+--     /must/ be a valid 'Vulkan.Core10.Handles.Device' handle
+--
 -- == Issues
 --
 -- 1) Why does 'QueryLowLatencySupportNV' have output parameters in an
@@ -72,6 +233,10 @@
 -- -   Revision 1, 2023-02-10 (Charles Hansen)
 --
 --     -   Internal revisions
+--
+-- -   Revision 2, 2026-06-26 (Will Campbell)
+--
+--     -   Added LegacyNV entry points
 --
 -- == See Also
 --

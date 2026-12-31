@@ -50,19 +50,16 @@ import GHC.Show (Show(showsPrec))
 --     place of the current image layout in a layout transition, but doing
 --     so will cause the contents of the image’s memory to be undefined.
 --
--- -   'IMAGE_LAYOUT_PREINITIALIZED' specifies that an image’s memory is in
---     a defined layout and /can/ be populated by data, but that it has not
---     yet been initialized by the driver. Image memory /cannot/ be
+-- -   'IMAGE_LAYOUT_PREINITIALIZED' specifies that a linear image’s memory
+--     is in a defined layout and /can/ be populated by data, but that it
+--     has not yet been initialized by the driver. Image memory /cannot/ be
 --     transitioned into this layout. This layout /can/ be used as the
---     @initialLayout@ member of 'Vulkan.Core10.Image.ImageCreateInfo'.
+--     @initialLayout@ member of 'Vulkan.Core10.Image.ImageCreateInfo' when
+--     @tiling@ is 'Vulkan.Core10.Enums.ImageTiling.IMAGE_TILING_LINEAR'.
 --     This layout is intended to be used as the initial layout for an
 --     image whose contents are written by the host, and hence the data
 --     /can/ be written to memory immediately, without first executing a
---     layout transition. Currently, 'IMAGE_LAYOUT_PREINITIALIZED' is only
---     useful with
---     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#glossary-linear-resource linear>
---     images because there is not a standard layout defined for
---     'Vulkan.Core10.Enums.ImageTiling.IMAGE_TILING_OPTIMAL' images.
+--     layout transition.
 --
 -- -   'IMAGE_LAYOUT_GENERAL' supports all types of device access, unless
 --     specified otherwise.

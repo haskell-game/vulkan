@@ -84,12 +84,15 @@ instance ( Extendss PhysicalDeviceProperties2 es
          , PeekChain es ) => FromCStruct (PhysicalDeviceProperties2 es)
 
 
-data PhysicalDeviceSparseImageFormatInfo2
+type role PhysicalDeviceSparseImageFormatInfo2 nominal
+data PhysicalDeviceSparseImageFormatInfo2 (es :: [Type])
 
-instance ToCStruct PhysicalDeviceSparseImageFormatInfo2
-instance Show PhysicalDeviceSparseImageFormatInfo2
+instance ( Extendss PhysicalDeviceSparseImageFormatInfo2 es
+         , PokeChain es ) => ToCStruct (PhysicalDeviceSparseImageFormatInfo2 es)
+instance Show (Chain es) => Show (PhysicalDeviceSparseImageFormatInfo2 es)
 
-instance FromCStruct PhysicalDeviceSparseImageFormatInfo2
+instance ( Extendss PhysicalDeviceSparseImageFormatInfo2 es
+         , PeekChain es ) => FromCStruct (PhysicalDeviceSparseImageFormatInfo2 es)
 
 
 type role QueueFamilyProperties2 nominal

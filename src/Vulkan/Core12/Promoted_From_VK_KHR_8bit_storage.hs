@@ -69,36 +69,36 @@ data PhysicalDevice8BitStorageFeatures = PhysicalDevice8BitStorageFeatures
     -- @ShaderRecordBufferKHR@, or @PhysicalStorageBuffer@ storage class with
     -- the @Block@ decoration /can/ have 8-bit integer members. If this feature
     -- is not enabled, 8-bit integer members /must/ not be used in such objects
-    -- unless
+    -- unless the
     -- <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#features-shaderUntypedPointers shaderUntypedPointer>
-    -- is enabled and they are accessed in 32-bit multiples or 16-bit multiples
-    -- if
+    -- feature is enabled and they are accessed in 32-bit multiples or 16-bit
+    -- multiples if the
     -- <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#extension-features-storageBuffer16BitAccess storageBuffer16BitAccess>
-    -- is enabled. This also indicates whether shader modules /can/ declare the
-    -- @StorageBuffer8BitAccess@ capability.
+    -- feature is enabled. This also indicates whether shader modules /can/
+    -- declare the @StorageBuffer8BitAccess@ capability.
     storageBuffer8BitAccess :: Bool
   , -- | #extension-features-uniformAndStorageBuffer8BitAccess#
     -- @uniformAndStorageBuffer8BitAccess@ indicates whether objects in the
     -- @Uniform@ storage class with the @Block@ decoration /can/ have 8-bit
     -- integer members. If this feature is not enabled, 8-bit integer members
-    -- /must/ not be used in such objects unless
+    -- /must/ not be used in such objects unless the
     -- <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#features-shaderUntypedPointers shaderUntypedPointers>
-    -- is enabled and they are accessed in 32-bit multiples or 16-bit multiples
-    -- if
+    -- feature is enabled and they are accessed in 32-bit multiples or 16-bit
+    -- multiples if the
     -- <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#extension-features-uniformAndStorageBuffer16BitAccess uniformAndStorageBuffer16BitAccess>
-    -- is enabled. This also indicates whether shader modules /can/ declare the
-    -- @UniformAndStorageBuffer8BitAccess@ capability.
+    -- feature is enabled. This also indicates whether shader modules /can/
+    -- declare the @UniformAndStorageBuffer8BitAccess@ capability.
     uniformAndStorageBuffer8BitAccess :: Bool
   , -- | #extension-features-storagePushConstant8# @storagePushConstant8@
     -- indicates whether objects in the @PushConstant@ storage class /can/ have
     -- 8-bit integer members. If this feature is not enabled, 8-bit integer
-    -- members /must/ not be used in such objects unless
+    -- members /must/ not be used in such objects unless the
     -- <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#features-shaderUntypedPointers shaderUntypedPointers>
-    -- is enabled and they are accessed in 32-bit multiples or 16-bit multiples
-    -- if
+    -- feature is enabled and they are accessed in 32-bit multiples or 16-bit
+    -- multiples if the
     -- <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#extension-features-storagePushConstant16 storagePushConstant16>
-    -- is enabled. This also indicates whether shader modules /can/ declare the
-    -- @StoragePushConstant8@ capability.
+    -- feature is enabled. This also indicates whether shader modules /can/
+    -- declare the @StoragePushConstant8@ capability.
     storagePushConstant8 :: Bool
   }
   deriving (Typeable, Eq)

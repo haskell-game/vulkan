@@ -204,8 +204,7 @@ foreign import ccall
 -- = Description
 --
 -- Each region read from @copyBufferAddress@ is copied from the source
--- region to the specified destination region. The results are undefined if
--- any of the source and destination regions overlap in memory.
+-- region to the specified destination region.
 --
 -- == Valid Usage
 --
@@ -226,10 +225,11 @@ foreign import ccall
 --     specified in
 --     'Vulkan.Extensions.VK_KHR_copy_memory_indirect.PhysicalDeviceCopyMemoryIndirectPropertiesKHR'::@supportedQueues@
 --
--- -   #VUID-vkCmdCopyMemoryIndirectNV-copyBufferAddress-10946# Any of the
---     source or destination memory regions specified in
---     @copyBufferAddress@ /must/ not overlap with any of the specified
---     destination memory regions
+-- -   #VUID-vkCmdCopyMemoryIndirectNV-copyBufferAddress-10946# Each memory
+--     location accessed by this command /must/ not be accessed by both a
+--     source region and a destination region, and /must/ not be accessed
+--     by more than one destination region, as specified in
+--     @copyBufferAddress@
 --
 -- == Valid Usage (Implicit)
 --
@@ -457,11 +457,12 @@ foreign import ccall
 --     features of @dstImage@ /must/ contain
 --     'Vulkan.Core10.Enums.FormatFeatureFlagBits.FORMAT_FEATURE_TRANSFER_DST_BIT'
 --
--- -   #VUID-vkCmdCopyMemoryToImageIndirectNV-copyBufferAddress-10975# Any
---     of the source or destination memory regions specified in
---     @copyBufferAddress@ /must/ not overlap with any of the specified
---     destination memory regions at the time this command is executed on
---     device
+-- -   #VUID-vkCmdCopyMemoryToImageIndirectNV-copyBufferAddress-10975# Each
+--     memory location accessed by this command /must/ not be accessed by
+--     both a source region and a destination region, and /must/ not be
+--     accessed by more than one destination region, as specified in
+--     @copyBufferAddress@ and accessed according to
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#copies-buffers-images-addressing Buffer and Image Addressing>
 --
 -- == Valid Usage (Implicit)
 --

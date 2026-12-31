@@ -150,7 +150,7 @@
 -- still allowed to support only one of the handle types introduced by this
 -- extension by not returning import support for a particular handle type
 -- as returned in
--- 'Vulkan.Extensions.VK_KHR_external_memory_capabilities.ExternalMemoryPropertiesKHR'.
+-- 'Vulkan.Core11.Promoted_From_VK_KHR_external_memory_capabilities.ExternalMemoryProperties'.
 --
 -- == Version History
 --

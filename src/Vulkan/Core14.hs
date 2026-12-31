@@ -169,7 +169,7 @@ data PhysicalDeviceVulkan14Features = PhysicalDeviceVulkan14Features
   , -- | #features-vertexAttributeInstanceRateZeroDivisor#
     -- @vertexAttributeInstanceRateZeroDivisor@ specifies whether a zero value
     -- for
-    -- 'Vulkan.Extensions.VK_EXT_vertex_attribute_divisor.VertexInputBindingDivisorDescriptionEXT'::@divisor@
+    -- 'Vulkan.Core14.Promoted_From_VK_KHR_vertex_attribute_divisor.VertexInputBindingDivisorDescription'::@divisor@
     -- is supported.
     vertexAttributeInstanceRateZeroDivisor :: Bool
   , -- | #features-indexTypeUint8# @indexTypeUint8@ indicates that
@@ -280,10 +280,9 @@ data PhysicalDeviceVulkan14Features = PhysicalDeviceVulkan14Features
     --     @1@.
     --
     -- -   'Vulkan.Core14.Promoted_From_VK_KHR_maintenance6.PhysicalDeviceMaintenance6Properties'::@maxCombinedImageSamplerDescriptorCount@
-    --     property which indicates the maximum descriptor size required for
-    --     any
-    --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#formats-requiring-sampler-ycbcr-conversion format that requires a sampler Y′CBCR conversion>
-    --     supported by the implementation.
+    --     property which indicates the maximum number of descriptors required
+    --     for sampled images with
+    --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#samplers-YCbCr-conversion Y′CBCR conversion>.
     --
     -- -   A
     --     'Vulkan.Core14.Promoted_From_VK_KHR_maintenance6.PhysicalDeviceMaintenance6Properties'::@fragmentShadingRateClampCombinerInputs@
@@ -556,10 +555,8 @@ data PhysicalDeviceVulkan14Properties = PhysicalDeviceVulkan14Properties
     -- where the @layerCount@ member of @subresourceRange@ is greater than @1@.
     blockTexelViewCompatibleMultipleLayers :: Bool
   , -- | @maxCombinedImageSamplerDescriptorCount@ is the maximum number of
-    -- combined image sampler descriptors that the implementation uses to
-    -- access any of the
-    -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#formats-requiring-sampler-ycbcr-conversion formats that require a sampler Y′CBCR conversion>
-    -- supported by the implementation.
+    -- descriptors that the implementation uses for sampled images with
+    -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#samplers-YCbCr-conversion Y′CBCR conversion>.
     maxCombinedImageSamplerDescriptorCount :: Word32
   , -- | @fragmentShadingRateClampCombinerInputs@ is a boolean value indicating
     -- that an implementation clamps the inputs to

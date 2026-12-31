@@ -301,8 +301,8 @@ unmapMemory2 device memoryUnmapInfo = liftIO . evalContT $ do
 -- -   #VUID-VkMemoryMapInfo-sType-unique# The @sType@ value of each
 --     structure in the @pNext@ chain /must/ be unique
 --
--- -   #VUID-VkMemoryMapInfo-flags-parameter# @flags@ /must/ be a valid
---     combination of
+-- -   #VUID-VkMemoryMapInfo-flags-parameter# If @flags@ is not @0@,
+--     @flags@ /must/ be a valid combination of
 --     'Vulkan.Core10.Enums.MemoryMapFlagBits.MemoryMapFlagBits' values
 --
 -- -   #VUID-VkMemoryMapInfo-memory-parameter# @memory@ /must/ be a valid
@@ -427,8 +427,8 @@ instance es ~ '[] => Zero (MemoryMapInfo es) where
 --
 -- -   #VUID-VkMemoryUnmapInfo-pNext-pNext# @pNext@ /must/ be @NULL@
 --
--- -   #VUID-VkMemoryUnmapInfo-flags-parameter# @flags@ /must/ be a valid
---     combination of
+-- -   #VUID-VkMemoryUnmapInfo-flags-parameter# If @flags@ is not @0@,
+--     @flags@ /must/ be a valid combination of
 --     'Vulkan.Core14.Enums.MemoryUnmapFlagBits.MemoryUnmapFlagBits' values
 --
 -- -   #VUID-VkMemoryUnmapInfo-memory-parameter# @memory@ /must/ be a valid

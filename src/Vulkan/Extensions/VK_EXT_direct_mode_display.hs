@@ -163,12 +163,12 @@ foreign import ccall
 -- 'Vulkan.Core10.Handles.PhysicalDevice'
 releaseDisplayEXT :: forall io
                    . (MonadIO io)
-                  => -- | @physicalDevice@ The physical device the display is on.
+                  => -- | @physicalDevice@ is the physical device the display is on.
                      --
                      -- #VUID-vkReleaseDisplayEXT-physicalDevice-parameter# @physicalDevice@
                      -- /must/ be a valid 'Vulkan.Core10.Handles.PhysicalDevice' handle
                      PhysicalDevice
-                  -> -- | @display@ The display to release control of.
+                  -> -- | @display@ is the display to release control of.
                      --
                      -- #VUID-vkReleaseDisplayEXT-display-parameter# @display@ /must/ be a valid
                      -- 'Vulkan.Extensions.Handles.DisplayKHR' handle

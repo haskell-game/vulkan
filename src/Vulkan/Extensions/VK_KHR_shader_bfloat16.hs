@@ -162,7 +162,7 @@ import Vulkan.Core10.Enums.StructureType (StructureType)
 import Vulkan.Core10.Enums.StructureType (StructureType(STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_BFLOAT16_FEATURES_KHR))
 import Vulkan.Extensions.VK_NV_cooperative_vector (ComponentTypeKHR(..))
 -- | VkPhysicalDeviceShaderBfloat16FeaturesKHR - Structure describing
--- bfloat16 features that can be supported by the implementation
+-- bfloat16 features that can be supported by an implementation
 --
 -- = Members
 --

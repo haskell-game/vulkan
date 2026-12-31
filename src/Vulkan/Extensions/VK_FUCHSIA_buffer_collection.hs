@@ -1250,7 +1250,8 @@ instance Zero BufferCollectionPropertiesFUCHSIA where
 --     'Vulkan.Core10.Buffer.BufferCreateInfo' structure
 --
 -- -   #VUID-VkBufferConstraintsInfoFUCHSIA-requiredFormatFeatures-parameter#
---     @requiredFormatFeatures@ /must/ be a valid combination of
+--     If @requiredFormatFeatures@ is not @0@, @requiredFormatFeatures@
+--     /must/ be a valid combination of
 --     'Vulkan.Core10.Enums.FormatFeatureFlagBits.FormatFeatureFlagBits'
 --     values
 --
@@ -1401,9 +1402,6 @@ data ImageFormatConstraintsInfoFUCHSIA = ImageFormatConstraintsInfoFUCHSIA
     -- #VUID-VkImageFormatConstraintsInfoFUCHSIA-requiredFormatFeatures-parameter#
     -- @requiredFormatFeatures@ /must/ be a valid combination of
     -- 'Vulkan.Core10.Enums.FormatFeatureFlagBits.FormatFeatureFlagBits' values
-    --
-    -- #VUID-VkImageFormatConstraintsInfoFUCHSIA-requiredFormatFeatures-requiredbitmask#
-    -- @requiredFormatFeatures@ /must/ not be @0@
     requiredFormatFeatures :: FormatFeatureFlags
   , -- | @flags@ is reserved for future use
     --
@@ -1543,9 +1541,9 @@ instance Zero ImageFormatConstraintsInfoFUCHSIA where
 --     @bufferCollectionConstraints@ /must/ be a valid
 --     'BufferCollectionConstraintsInfoFUCHSIA' structure
 --
--- -   #VUID-VkImageConstraintsInfoFUCHSIA-flags-parameter# @flags@ /must/
---     be a valid combination of 'ImageConstraintsInfoFlagBitsFUCHSIA'
---     values
+-- -   #VUID-VkImageConstraintsInfoFUCHSIA-flags-parameter# If @flags@ is
+--     not @0@, @flags@ /must/ be a valid combination of
+--     'ImageConstraintsInfoFlagBitsFUCHSIA' values
 --
 -- -   #VUID-VkImageConstraintsInfoFUCHSIA-formatConstraintsCount-arraylength#
 --     @formatConstraintsCount@ /must/ be greater than @0@

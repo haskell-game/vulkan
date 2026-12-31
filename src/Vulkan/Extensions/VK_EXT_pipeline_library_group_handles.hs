@@ -25,6 +25,12 @@
 --     and
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_KHR_pipeline_library VK_KHR_pipeline_library>
 --
+-- [__Deprecation State__]
+--
+--     -   /Promoted/ to
+--         <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_KHR_pipeline_library_group_handles VK_KHR_pipeline_library_group_handles>
+--         extension
+--
 -- [__Contact__]
 --
 --     -   Hans-Kristian Arntzen
@@ -78,6 +84,13 @@
 -- addition, querying group handles from COLLECTION objects is also
 -- supported with that API.
 --
+-- == Promotion to @VK_KHR_pipeline_library_group_handles@
+--
+-- All functionality in this extension is included in
+-- @VK_KHR_pipeline_library_group_handles@, with the suffix change to KHR.
+-- The original type, enum, and command names are still available as
+-- aliases of the core functionality.
+--
 -- == New Structures
 --
 -- -   Extending
@@ -94,7 +107,7 @@
 --
 -- -   Extending 'Vulkan.Core10.Enums.StructureType.StructureType':
 --
---     -   'Vulkan.Core10.Enums.StructureType.STRUCTURE_TYPE_PHYSICAL_DEVICE_PIPELINE_LIBRARY_GROUP_HANDLES_FEATURES_EXT'
+--     -   'STRUCTURE_TYPE_PHYSICAL_DEVICE_PIPELINE_LIBRARY_GROUP_HANDLES_FEATURES_EXT'
 --
 -- == Version History
 --
@@ -113,115 +126,25 @@
 --
 -- This page is a generated document. Fixes and changes should be made to
 -- the generator scripts, not directly.
-module Vulkan.Extensions.VK_EXT_pipeline_library_group_handles  ( PhysicalDevicePipelineLibraryGroupHandlesFeaturesEXT(..)
+module Vulkan.Extensions.VK_EXT_pipeline_library_group_handles  ( pattern STRUCTURE_TYPE_PHYSICAL_DEVICE_PIPELINE_LIBRARY_GROUP_HANDLES_FEATURES_EXT
+                                                                , PhysicalDevicePipelineLibraryGroupHandlesFeaturesEXT
                                                                 , EXT_PIPELINE_LIBRARY_GROUP_HANDLES_SPEC_VERSION
                                                                 , pattern EXT_PIPELINE_LIBRARY_GROUP_HANDLES_SPEC_VERSION
                                                                 , EXT_PIPELINE_LIBRARY_GROUP_HANDLES_EXTENSION_NAME
                                                                 , pattern EXT_PIPELINE_LIBRARY_GROUP_HANDLES_EXTENSION_NAME
+                                                                , PhysicalDevicePipelineLibraryGroupHandlesFeaturesKHR(..)
                                                                 ) where
 
-import Foreign.Marshal.Alloc (allocaBytes)
-import Foreign.Ptr (nullPtr)
-import Foreign.Ptr (plusPtr)
-import Vulkan.CStruct (FromCStruct)
-import Vulkan.CStruct (FromCStruct(..))
-import Vulkan.CStruct (ToCStruct)
-import Vulkan.CStruct (ToCStruct(..))
-import Vulkan.Zero (Zero(..))
 import Data.String (IsString)
-import Data.Typeable (Typeable)
-import Foreign.Storable (Storable)
-import Foreign.Storable (Storable(peek))
-import Foreign.Storable (Storable(poke))
-import qualified Foreign.Storable (Storable(..))
-import GHC.Generics (Generic)
-import Foreign.Ptr (Ptr)
-import Data.Kind (Type)
-import Vulkan.Core10.FundamentalTypes (bool32ToBool)
-import Vulkan.Core10.FundamentalTypes (boolToBool32)
-import Vulkan.Core10.FundamentalTypes (Bool32)
-import Vulkan.Core10.Enums.StructureType (StructureType)
-import Vulkan.Core10.Enums.StructureType (StructureType(STRUCTURE_TYPE_PHYSICAL_DEVICE_PIPELINE_LIBRARY_GROUP_HANDLES_FEATURES_EXT))
--- | VkPhysicalDevicePipelineLibraryGroupHandlesFeaturesEXT - Structure
--- describing whether querying shader group handles from a pipeline library
--- is supported by the implementation
---
--- = Members
---
--- This structure describes the following features:
---
--- = Description
---
--- If the 'PhysicalDevicePipelineLibraryGroupHandlesFeaturesEXT' structure
--- is included in the @pNext@ chain of the
--- 'Vulkan.Core11.Promoted_From_VK_KHR_get_physical_device_properties2.PhysicalDeviceFeatures2'
--- structure passed to
--- 'Vulkan.Core11.Promoted_From_VK_KHR_get_physical_device_properties2.getPhysicalDeviceFeatures2',
--- it is filled in to indicate whether each corresponding feature is
--- supported. If the application wishes to use a
--- 'Vulkan.Core10.Handles.Device' with any features described by
--- 'PhysicalDevicePipelineLibraryGroupHandlesFeaturesEXT', it /must/ add an
--- instance of the structure, with the desired feature members set to
--- 'Vulkan.Core10.FundamentalTypes.TRUE', to the @pNext@ chain of
--- 'Vulkan.Core10.Device.DeviceCreateInfo' when creating the
--- 'Vulkan.Core10.Handles.Device'.
---
--- == Structure Chaining
---
--- [<https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#fundamentals-validusage-pNext Extends the structures>]
---
---     -   'Vulkan.Core10.Device.DeviceCreateInfo'
---
---     -   'Vulkan.Core11.Promoted_From_VK_KHR_get_physical_device_properties2.PhysicalDeviceFeatures2'
---
--- = See Also
---
--- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_EXT_pipeline_library_group_handles VK_EXT_pipeline_library_group_handles>,
--- 'Vulkan.Core10.FundamentalTypes.Bool32',
--- 'Vulkan.Core10.Enums.StructureType.StructureType'
-data PhysicalDevicePipelineLibraryGroupHandlesFeaturesEXT = PhysicalDevicePipelineLibraryGroupHandlesFeaturesEXT
-  { -- | #features-pipelineLibraryGroupHandles# @pipelineLibraryGroupHandles@
-    -- indicates whether the implementation supports querying group handles
-    -- directly from a ray tracing pipeline library, and guarantees bitwise
-    -- identical group handles for such libraries when linked into other
-    -- pipelines.
-    pipelineLibraryGroupHandles :: Bool }
-  deriving (Typeable, Eq)
-#if defined(GENERIC_INSTANCES)
-deriving instance Generic (PhysicalDevicePipelineLibraryGroupHandlesFeaturesEXT)
-#endif
-deriving instance Show PhysicalDevicePipelineLibraryGroupHandlesFeaturesEXT
+import Vulkan.Extensions.VK_KHR_pipeline_library_group_handles (PhysicalDevicePipelineLibraryGroupHandlesFeaturesKHR)
+import Vulkan.Core10.Enums.StructureType (StructureType(STRUCTURE_TYPE_PHYSICAL_DEVICE_PIPELINE_LIBRARY_GROUP_HANDLES_FEATURES_KHR))
+import Vulkan.Extensions.VK_KHR_pipeline_library_group_handles (PhysicalDevicePipelineLibraryGroupHandlesFeaturesKHR(..))
+-- No documentation found for TopLevel "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PIPELINE_LIBRARY_GROUP_HANDLES_FEATURES_EXT"
+pattern STRUCTURE_TYPE_PHYSICAL_DEVICE_PIPELINE_LIBRARY_GROUP_HANDLES_FEATURES_EXT = STRUCTURE_TYPE_PHYSICAL_DEVICE_PIPELINE_LIBRARY_GROUP_HANDLES_FEATURES_KHR
 
-instance ToCStruct PhysicalDevicePipelineLibraryGroupHandlesFeaturesEXT where
-  withCStruct x f = allocaBytes 24 $ \p -> pokeCStruct p x (f p)
-  pokeCStruct p PhysicalDevicePipelineLibraryGroupHandlesFeaturesEXT{..} f = do
-    poke ((p `plusPtr` 0 :: Ptr StructureType)) (STRUCTURE_TYPE_PHYSICAL_DEVICE_PIPELINE_LIBRARY_GROUP_HANDLES_FEATURES_EXT)
-    poke ((p `plusPtr` 8 :: Ptr (Ptr ()))) (nullPtr)
-    poke ((p `plusPtr` 16 :: Ptr Bool32)) (boolToBool32 (pipelineLibraryGroupHandles))
-    f
-  cStructSize = 24
-  cStructAlignment = 8
-  pokeZeroCStruct p f = do
-    poke ((p `plusPtr` 0 :: Ptr StructureType)) (STRUCTURE_TYPE_PHYSICAL_DEVICE_PIPELINE_LIBRARY_GROUP_HANDLES_FEATURES_EXT)
-    poke ((p `plusPtr` 8 :: Ptr (Ptr ()))) (nullPtr)
-    poke ((p `plusPtr` 16 :: Ptr Bool32)) (boolToBool32 (zero))
-    f
 
-instance FromCStruct PhysicalDevicePipelineLibraryGroupHandlesFeaturesEXT where
-  peekCStruct p = do
-    pipelineLibraryGroupHandles <- peek @Bool32 ((p `plusPtr` 16 :: Ptr Bool32))
-    pure $ PhysicalDevicePipelineLibraryGroupHandlesFeaturesEXT
-             (bool32ToBool pipelineLibraryGroupHandles)
-
-instance Storable PhysicalDevicePipelineLibraryGroupHandlesFeaturesEXT where
-  sizeOf ~_ = 24
-  alignment ~_ = 8
-  peek = peekCStruct
-  poke ptr poked = pokeCStruct ptr poked (pure ())
-
-instance Zero PhysicalDevicePipelineLibraryGroupHandlesFeaturesEXT where
-  zero = PhysicalDevicePipelineLibraryGroupHandlesFeaturesEXT
-           zero
+-- No documentation found for TopLevel "VkPhysicalDevicePipelineLibraryGroupHandlesFeaturesEXT"
+type PhysicalDevicePipelineLibraryGroupHandlesFeaturesEXT = PhysicalDevicePipelineLibraryGroupHandlesFeaturesKHR
 
 
 type EXT_PIPELINE_LIBRARY_GROUP_HANDLES_SPEC_VERSION = 1

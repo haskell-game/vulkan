@@ -550,8 +550,8 @@ foreign import ccall
 -- -   #VUID-vkGetQueryPoolResults-pData-parameter# @pData@ /must/ be a
 --     valid pointer to an array of @dataSize@ bytes
 --
--- -   #VUID-vkGetQueryPoolResults-flags-parameter# @flags@ /must/ be a
---     valid combination of
+-- -   #VUID-vkGetQueryPoolResults-flags-parameter# If @flags@ is not @0@,
+--     @flags@ /must/ be a valid combination of
 --     'Vulkan.Core10.Enums.QueryResultFlagBits.QueryResultFlagBits' values
 --
 -- -   #VUID-vkGetQueryPoolResults-dataSize-arraylength# @dataSize@ /must/
@@ -730,6 +730,71 @@ getQueryPoolResults device
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkVideoProfileInfoKHR VkVideoProfileInfoKHR>
 --     and its @pNext@ chain
 --
+-- -   #VUID-VkQueryPoolCreateInfo-queryType-12437# If @queryType@ is
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkQueryType VK_QUERY_TYPE_VIDEO_ENCODE_FEEDBACK_KHR>
+--     and the @pNext@ chain includes a
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkQueryPoolVideoEncodeFeedbackCreateInfoKHR VkQueryPoolVideoEncodeFeedbackCreateInfoKHR>
+--     structure with its @encodeFeedbackFlags@ member containing
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkVideoEncodeFeedbackFlagBitsKHR VK_VIDEO_ENCODE_FEEDBACK_AVERAGE_QUANTIZATION_BIT_KHR>,
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkVideoEncodeFeedbackFlagBitsKHR VK_VIDEO_ENCODE_FEEDBACK_MIN_QUANTIZATION_BIT_KHR>,
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkVideoEncodeFeedbackFlagBitsKHR VK_VIDEO_ENCODE_FEEDBACK_MAX_QUANTIZATION_BIT_KHR>,
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkVideoEncodeFeedbackFlagBitsKHR VK_VIDEO_ENCODE_FEEDBACK_INTRA_PIXELS_BIT_KHR>,
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkVideoEncodeFeedbackFlagBitsKHR VK_VIDEO_ENCODE_FEEDBACK_INTER_PIXELS_BIT_KHR>,
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkVideoEncodeFeedbackFlagBitsKHR VK_VIDEO_ENCODE_FEEDBACK_SKIPPED_PIXELS_BIT_KHR>,
+--     or
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkVideoEncodeFeedbackFlagBitsKHR VK_VIDEO_ENCODE_FEEDBACK_PICTURE_PARTITION_COUNT_BIT_KHR>,
+--     then
+--     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#features-videoEncodeFeedback2 videoEncodeFeedback2>
+--     /must/ be enabled
+--
+-- -   #VUID-VkQueryPoolCreateInfo-queryType-12438# If @queryType@ is
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkQueryType VK_QUERY_TYPE_VIDEO_ENCODE_FEEDBACK_KHR>
+--     and the @pNext@ chain includes a
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkQueryPoolVideoEncodePerPartitionFeedbackCreateInfoKHR VkQueryPoolVideoEncodePerPartitionFeedbackCreateInfoKHR>
+--     structure with a non-zero @maxPerPartitionFeedbackEntries@ member,
+--     then
+--     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#features-videoEncodeFeedback2 videoEncodeFeedback2>
+--     /must/ be enabled
+--
+-- -   #VUID-VkQueryPoolCreateInfo-queryType-12439# If @queryType@ is
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkQueryType VK_QUERY_TYPE_VIDEO_ENCODE_FEEDBACK_KHR>
+--     and the @pNext@ chain includes a
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkQueryPoolVideoEncodePerPartitionFeedbackCreateInfoKHR VkQueryPoolVideoEncodePerPartitionFeedbackCreateInfoKHR>
+--     structure with a non-zero @maxPerPartitionFeedbackEntries@ member,
+--     then
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkQueryPoolVideoEncodePerPartitionFeedbackCreateInfoKHR VkQueryPoolVideoEncodePerPartitionFeedbackCreateInfoKHR>::@perPartitionEncodeFeedbackFlags@
+--     /must/ not be zero
+--
+-- -   #VUID-VkQueryPoolCreateInfo-queryType-12440# If @queryType@ is
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkQueryType VK_QUERY_TYPE_VIDEO_ENCODE_FEEDBACK_KHR>
+--     and the @pNext@ chain includes a
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkQueryPoolVideoEncodePerPartitionFeedbackCreateInfoKHR VkQueryPoolVideoEncodePerPartitionFeedbackCreateInfoKHR>
+--     structure, then its @maxPerPartitionFeedbackEntries@ /must/ be less
+--     than or equal to
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkVideoEncodeFeedback2CapabilitiesKHR VkVideoEncodeFeedback2CapabilitiesKHR>::@maxPerPartitionFeedbackEntries@,
+--     as returned by
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkGetPhysicalDeviceVideoCapabilitiesKHR vkGetPhysicalDeviceVideoCapabilitiesKHR>
+--     for the
+--     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#video-profiles video profile>
+--     described by
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkVideoProfileInfoKHR VkVideoProfileInfoKHR>
+--     and its @pNext@ chain
+--
+-- -   #VUID-VkQueryPoolCreateInfo-queryType-12441# If @queryType@ is
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkQueryType VK_QUERY_TYPE_VIDEO_ENCODE_FEEDBACK_KHR>
+--     and the @pNext@ chain includes a
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkQueryPoolVideoEncodePerPartitionFeedbackCreateInfoKHR VkQueryPoolVideoEncodePerPartitionFeedbackCreateInfoKHR>
+--     structure, then its @perPartitionEncodeFeedbackFlags@ /must/ not
+--     contain any bits that are not set in
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkVideoEncodeFeedback2CapabilitiesKHR VkVideoEncodeFeedback2CapabilitiesKHR>::@supportedPerPartitionEncodeFeedbackFlags@,
+--     as returned by
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkGetPhysicalDeviceVideoCapabilitiesKHR vkGetPhysicalDeviceVideoCapabilitiesKHR>
+--     for the
+--     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#video-profiles video profile>
+--     described by
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkVideoProfileInfoKHR VkVideoProfileInfoKHR>
+--     and its @pNext@ chain
+--
 -- -   #VUID-VkQueryPoolCreateInfo-pNext-10248# If the @pNext@ chain
 --     includes a
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkVideoProfileInfoKHR VkVideoProfileInfoKHR>
@@ -757,6 +822,7 @@ getQueryPoolResults device
 --     'Vulkan.Extensions.VK_KHR_performance_query.QueryPoolPerformanceCreateInfoKHR',
 --     'Vulkan.Extensions.VK_INTEL_performance_query.QueryPoolPerformanceQueryCreateInfoINTEL',
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkQueryPoolVideoEncodeFeedbackCreateInfoKHR VkQueryPoolVideoEncodeFeedbackCreateInfoKHR>,
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkQueryPoolVideoEncodePerPartitionFeedbackCreateInfoKHR VkQueryPoolVideoEncodePerPartitionFeedbackCreateInfoKHR>,
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkVideoDecodeAV1ProfileInfoKHR VkVideoDecodeAV1ProfileInfoKHR>,
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkVideoDecodeH264ProfileInfoKHR VkVideoDecodeH264ProfileInfoKHR>,
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkVideoDecodeH265ProfileInfoKHR VkVideoDecodeH265ProfileInfoKHR>,
@@ -772,8 +838,8 @@ getQueryPoolResults device
 -- -   #VUID-VkQueryPoolCreateInfo-sType-unique# The @sType@ value of each
 --     structure in the @pNext@ chain /must/ be unique
 --
--- -   #VUID-VkQueryPoolCreateInfo-flags-parameter# @flags@ /must/ be a
---     valid combination of
+-- -   #VUID-VkQueryPoolCreateInfo-flags-parameter# If @flags@ is not @0@,
+--     @flags@ /must/ be a valid combination of
 --     'Vulkan.Core10.Enums.QueryPoolCreateFlagBits.QueryPoolCreateFlagBits'
 --     values
 --

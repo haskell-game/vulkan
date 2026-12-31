@@ -683,6 +683,22 @@ instance Zero SRTDataNV where
 -- but in practice, this structure produces the correct layout with
 -- existing compilers. The intended bit pattern is for the following:
 --
+-- -   @instanceCustomIndex@ and @mask@ occupy the same memory as if a
+--     single @uint32_t@ was specified in their place
+--
+--     -   @instanceCustomIndex@ occupies the 24 least significant bits of
+--         that memory
+--
+--     -   @mask@ occupies the 8 most significant bits of that memory
+--
+-- -   @instanceShaderBindingTableRecordOffset@ and @flags@ occupy the same
+--     memory as if a single @uint32_t@ was specified in their place
+--
+--     -   @instanceShaderBindingTableRecordOffset@ occupies the 24 least
+--         significant bits of that memory
+--
+--     -   @flags@ occupies the 8 most significant bits of that memory
+--
 -- If a compiler produces code that diverges from that pattern,
 -- applications /must/ employ another method to set values according to the
 -- correct bit pattern.
@@ -694,6 +710,11 @@ instance Zero SRTDataNV where
 -- -   @transformT0@ × (1 - @time@) + @transformT1@ × @time@
 --
 -- == Valid Usage (Implicit)
+--
+-- -   #VUID-VkAccelerationStructureSRTMotionInstanceNV-flags-parameter# If
+--     @flags@ is not @0@, @flags@ /must/ be a valid combination of
+--     'Vulkan.Extensions.VK_KHR_acceleration_structure.GeometryInstanceFlagBitsKHR'
+--     values
 --
 -- = See Also
 --
@@ -710,37 +731,16 @@ data AccelerationStructureSRTMotionInstanceNV = AccelerationStructureSRTMotionIn
     transformT1 :: SRTDataNV
   , -- | @instanceCustomIndex@ is a 24-bit application-specified index value
     -- accessible to ray shaders in the @InstanceCustomIndexKHR@ built-in.
-    --
-    -- @instanceCustomIndex@ and @mask@ occupy the same memory as if a single
-    -- @uint32_t@ was specified in their place
-    --
-    -- -   @instanceCustomIndex@ occupies the 24 least significant bits of that
-    --     memory
-    --
-    -- -   @mask@ occupies the 8 most significant bits of that memory
     instanceCustomIndex :: Word32
   , -- | @mask@ is an 8-bit visibility mask for the geometry. The instance /may/
     -- only be hit if @Cull Mask & instance.mask != 0@
     mask :: Word32
   , -- | @instanceShaderBindingTableRecordOffset@ is a 24-bit offset used in
     -- calculating the hit shader binding table index.
-    --
-    -- @instanceShaderBindingTableRecordOffset@ and @flags@ occupy the same
-    -- memory as if a single @uint32_t@ was specified in their place
-    --
-    -- -   @instanceShaderBindingTableRecordOffset@ occupies the 24 least
-    --     significant bits of that memory
-    --
-    -- -   @flags@ occupies the 8 most significant bits of that memory
     instanceShaderBindingTableRecordOffset :: Word32
   , -- | @flags@ is an 8-bit mask of
     -- 'Vulkan.Extensions.VK_KHR_acceleration_structure.GeometryInstanceFlagBitsKHR'
     -- values to apply to this instance.
-    --
-    -- #VUID-VkAccelerationStructureSRTMotionInstanceNV-flags-parameter#
-    -- @flags@ /must/ be a valid combination of
-    -- 'Vulkan.Extensions.VK_KHR_acceleration_structure.GeometryInstanceFlagBitsKHR'
-    -- values
     flags :: GeometryInstanceFlagsKHR
   , -- | @accelerationStructureReference@ is either:
     --
@@ -827,6 +827,22 @@ instance Zero AccelerationStructureSRTMotionInstanceNV where
 -- but in practice, this structure produces the correct layout with
 -- existing compilers. The intended bit pattern is for the following:
 --
+-- -   @instanceCustomIndex@ and @mask@ occupy the same memory as if a
+--     single @uint32_t@ was specified in their place
+--
+--     -   @instanceCustomIndex@ occupies the 24 least significant bits of
+--         that memory
+--
+--     -   @mask@ occupies the 8 most significant bits of that memory
+--
+-- -   @instanceShaderBindingTableRecordOffset@ and @flags@ occupy the same
+--     memory as if a single @uint32_t@ was specified in their place
+--
+--     -   @instanceShaderBindingTableRecordOffset@ occupies the 24 least
+--         significant bits of that memory
+--
+--     -   @flags@ occupies the 8 most significant bits of that memory
+--
 -- If a compiler produces code that diverges from that pattern,
 -- applications /must/ employ another method to set values according to the
 -- correct bit pattern.
@@ -838,6 +854,11 @@ instance Zero AccelerationStructureSRTMotionInstanceNV where
 -- -   @transformT0@ × (1 - @time@) + @transformT1@ × @time@
 --
 -- == Valid Usage (Implicit)
+--
+-- -   #VUID-VkAccelerationStructureMatrixMotionInstanceNV-flags-parameter#
+--     If @flags@ is not @0@, @flags@ /must/ be a valid combination of
+--     'Vulkan.Extensions.VK_KHR_acceleration_structure.GeometryInstanceFlagBitsKHR'
+--     values
 --
 -- = See Also
 --
@@ -858,37 +879,16 @@ data AccelerationStructureMatrixMotionInstanceNV = AccelerationStructureMatrixMo
     transformT1 :: TransformMatrixKHR
   , -- | @instanceCustomIndex@ is a 24-bit application-specified index value
     -- accessible to ray shaders in the @InstanceCustomIndexKHR@ built-in.
-    --
-    -- @instanceCustomIndex@ and @mask@ occupy the same memory as if a single
-    -- @uint32_t@ was specified in their place
-    --
-    -- -   @instanceCustomIndex@ occupies the 24 least significant bits of that
-    --     memory
-    --
-    -- -   @mask@ occupies the 8 most significant bits of that memory
     instanceCustomIndex :: Word32
   , -- | @mask@ is an 8-bit visibility mask for the geometry. The instance /may/
     -- only be hit if @Cull Mask & instance.mask != 0@
     mask :: Word32
   , -- | @instanceShaderBindingTableRecordOffset@ is a 24-bit offset used in
     -- calculating the hit shader binding table index.
-    --
-    -- @instanceShaderBindingTableRecordOffset@ and @flags@ occupy the same
-    -- memory as if a single @uint32_t@ was specified in their place
-    --
-    -- -   @instanceShaderBindingTableRecordOffset@ occupies the 24 least
-    --     significant bits of that memory
-    --
-    -- -   @flags@ occupies the 8 most significant bits of that memory
     instanceShaderBindingTableRecordOffset :: Word32
   , -- | @flags@ is an 8-bit mask of
     -- 'Vulkan.Extensions.VK_KHR_acceleration_structure.GeometryInstanceFlagBitsKHR'
     -- values to apply to this instance.
-    --
-    -- #VUID-VkAccelerationStructureMatrixMotionInstanceNV-flags-parameter#
-    -- @flags@ /must/ be a valid combination of
-    -- 'Vulkan.Extensions.VK_KHR_acceleration_structure.GeometryInstanceFlagBitsKHR'
-    -- values
     flags :: GeometryInstanceFlagsKHR
   , -- | @accelerationStructureReference@ is either:
     --

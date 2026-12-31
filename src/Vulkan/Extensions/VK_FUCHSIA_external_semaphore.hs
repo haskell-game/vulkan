@@ -376,8 +376,8 @@ importSemaphoreZirconHandleFUCHSIA device
 --     @semaphore@ /must/ be a valid 'Vulkan.Core10.Handles.Semaphore'
 --     handle
 --
--- -   #VUID-VkImportSemaphoreZirconHandleInfoFUCHSIA-flags-parameter#
---     @flags@ /must/ be a valid combination of
+-- -   #VUID-VkImportSemaphoreZirconHandleInfoFUCHSIA-flags-parameter# If
+--     @flags@ is not @0@, @flags@ /must/ be a valid combination of
 --     'Vulkan.Core11.Enums.SemaphoreImportFlagBits.SemaphoreImportFlagBits'
 --     values
 --

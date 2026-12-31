@@ -31,6 +31,8 @@
 --
 --     -   Interacts with VK_EXT_shader_object
 --
+--     -   Interacts with VK_KHR_extended_flags
+--
 --     -   Interacts with VK_NV_mesh_shader
 --
 -- [__Contact__]
@@ -89,10 +91,9 @@
 --
 -- -   Allow @queueFamilyIndexCount@ of 1 in
 --     'Vulkan.Core10.Buffer.BufferCreateInfo',
---     'Vulkan.Core10.Image.ImageCreateInfo',
 --     'Vulkan.Extensions.VK_EXT_image_drm_format_modifier.PhysicalDeviceImageDrmFormatModifierInfoEXT',
---     'Vulkan.Extensions.VK_ARM_tensors.TensorCreateInfoARM' when
---     @sharingMode@ is
+--     'Vulkan.Extensions.VK_ARM_tensors.TensorCreateInfoARM', and
+--     'Vulkan.Core10.Image.ImageCreateInfo', when @sharingMode@ is
 --     'Vulkan.Core10.Enums.SharingMode.SHARING_MODE_CONCURRENT'.
 --
 -- -   Require @minImageTransferGranularity@ to be (1,1,1) even on
@@ -138,6 +139,11 @@
 -- is supported:
 --
 -- -   Extending
+--     'Vulkan.Core10.Enums.PipelineLayoutCreateFlagBits.PipelineLayoutCreateFlagBits':
+--
+--     -   'Vulkan.Core10.Enums.PipelineLayoutCreateFlagBits.PIPELINE_LAYOUT_CREATE_INDEPENDENT_SETS_BIT_EXT'
+--
+-- -   Extending
 --     'Vulkan.Extensions.VK_EXT_shader_object.ShaderCreateFlagBitsEXT':
 --
 --     -   'Vulkan.Extensions.VK_EXT_shader_object.SHADER_CREATE_INDEPENDENT_SETS_BIT_KHR'
@@ -154,6 +160,15 @@
 --     'Vulkan.Core10.Enums.PipelineLayoutCreateFlagBits.PipelineLayoutCreateFlagBits':
 --
 --     -   'Vulkan.Core10.Enums.PipelineLayoutCreateFlagBits.PIPELINE_LAYOUT_CREATE_NO_TASK_SHADER_BIT_KHR'
+--
+-- If
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_KHR_extended_flags VK_KHR_extended_flags>
+-- is supported:
+--
+-- -   Extending
+--     'Vulkan.Extensions.VK_KHR_extended_flags.ImageCreateFlagBits2KHR':
+--
+--     -   'Vulkan.Extensions.VK_KHR_extended_flags.IMAGE_CREATE_2_ALIAS_SINGLE_LAYER_DESCRIPTOR_BIT_KHR'
 --
 -- == Issues
 --

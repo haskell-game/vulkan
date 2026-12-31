@@ -841,36 +841,38 @@ getShaderInstrumentationValuesARM :: forall io
                                      -- @instrumentation@ /must/ have been created, allocated, or retrieved from
                                      -- @device@
                                      ShaderInstrumentationARM
+                                  -> -- | @pMetricBlockCount@ is a pointer to an integer related to the number of
+                                     -- metric blocks available or queried.
+                                     --
+                                     -- #VUID-vkGetShaderInstrumentationValuesARM-pMetricBlockCount-parameter#
+                                     -- @pMetricBlockCount@ /must/ be a valid pointer to a @uint32_t@ value
+                                     ("metricBlockCount" ::: Ptr Word32)
                                   -> -- | @pMetricValues@ is either @NULL@ or a pointer to an
                                      -- application-allocated buffer where the results will be written.
-                                     --
-                                     -- #VUID-vkGetShaderInstrumentationValuesARM-pMetricValues-parameter#
-                                     -- @pMetricValues@ /must/ be a pointer value
                                      ("metricValues" ::: Ptr ())
                                   -> -- | @flags@ is reserved for future use.
                                      --
                                      -- #VUID-vkGetShaderInstrumentationValuesARM-flags-zerobitmask# @flags@
                                      -- /must/ be @0@
                                      ShaderInstrumentationValuesFlagsARM
-                                  -> io (Result, ("metricBlockCount" ::: Word32))
+                                  -> io (Result)
 getShaderInstrumentationValuesARM device
                                     instrumentation
+                                    metricBlockCount
                                     metricValues
-                                    flags = liftIO . evalContT $ do
+                                    flags = liftIO $ do
   let vkGetShaderInstrumentationValuesARMPtr = pVkGetShaderInstrumentationValuesARM (case device of Device{deviceCmds} -> deviceCmds)
-  lift $ unless (vkGetShaderInstrumentationValuesARMPtr /= nullFunPtr) $
+  unless (vkGetShaderInstrumentationValuesARMPtr /= nullFunPtr) $
     throwIO $ IOError Nothing InvalidArgument "" "The function pointer for vkGetShaderInstrumentationValuesARM is null" Nothing Nothing
   let vkGetShaderInstrumentationValuesARM' = mkVkGetShaderInstrumentationValuesARM vkGetShaderInstrumentationValuesARMPtr
-  pPMetricBlockCount <- ContT $ bracket (callocBytes @Word32 4) free
-  r <- lift $ traceAroundEvent "vkGetShaderInstrumentationValuesARM" (vkGetShaderInstrumentationValuesARM'
-                                                                        (deviceHandle (device))
-                                                                        (instrumentation)
-                                                                        (pPMetricBlockCount)
-                                                                        (metricValues)
-                                                                        (flags))
-  lift $ when (r < SUCCESS) (throwIO (VulkanException r))
-  pMetricBlockCount <- lift $ peek @Word32 pPMetricBlockCount
-  pure $ (r, pMetricBlockCount)
+  r <- traceAroundEvent "vkGetShaderInstrumentationValuesARM" (vkGetShaderInstrumentationValuesARM'
+                                                                 (deviceHandle (device))
+                                                                 (instrumentation)
+                                                                 (metricBlockCount)
+                                                                 (metricValues)
+                                                                 (flags))
+  when (r < SUCCESS) (throwIO (VulkanException r))
+  pure $ (r)
 
 
 foreign import ccall
@@ -1214,9 +1216,6 @@ data ShaderInstrumentationMetricDataHeaderARM = ShaderInstrumentationMetricDataH
     -- #VUID-VkShaderInstrumentationMetricDataHeaderARM-stages-parameter#
     -- @stages@ /must/ be a valid combination of
     -- 'Vulkan.Core10.Enums.ShaderStageFlagBits.ShaderStageFlagBits' values
-    --
-    -- #VUID-VkShaderInstrumentationMetricDataHeaderARM-stages-requiredbitmask#
-    -- @stages@ /must/ not be @0@
     stages :: ShaderStageFlags
   , -- | @basicBlockIndex@ is the index of the basic block within the shader that
     -- the metric block is for.

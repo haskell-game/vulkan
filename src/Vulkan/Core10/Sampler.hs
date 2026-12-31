@@ -635,8 +635,8 @@ destroySampler device sampler allocator = liftIO . evalContT $ do
 -- -   #VUID-VkSamplerCreateInfo-sType-unique# The @sType@ value of each
 --     structure in the @pNext@ chain /must/ be unique
 --
--- -   #VUID-VkSamplerCreateInfo-flags-parameter# @flags@ /must/ be a valid
---     combination of
+-- -   #VUID-VkSamplerCreateInfo-flags-parameter# If @flags@ is not @0@,
+--     @flags@ /must/ be a valid combination of
 --     'Vulkan.Core10.Enums.SamplerCreateFlagBits.SamplerCreateFlagBits'
 --     values
 --

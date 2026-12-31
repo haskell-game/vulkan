@@ -305,12 +305,14 @@ import Foreign.Marshal.Alloc (callocBytes)
 import Foreign.Marshal.Alloc (free)
 import GHC.Base (when)
 import GHC.IO (throwIO)
+import GHC.Ptr (castPtr)
 import GHC.Ptr (nullFunPtr)
 import Foreign.Ptr (nullPtr)
 import Foreign.Ptr (plusPtr)
 import GHC.Show (showString)
 import GHC.Show (showsPrec)
 import Numeric (showHex)
+import Data.ByteString (packCStringLen)
 import Data.Coerce (coerce)
 import Control.Monad.Trans.Class (lift)
 import Control.Monad.Trans.Cont (evalContT)
@@ -327,6 +329,7 @@ import Vulkan.Zero (Zero(..))
 import Control.Monad.IO.Class (MonadIO)
 import Data.String (IsString)
 import Data.Typeable (Typeable)
+import Foreign.C.Types (CChar)
 import Foreign.C.Types (CFloat)
 import Foreign.C.Types (CFloat(..))
 import Foreign.C.Types (CFloat(CFloat))
@@ -346,6 +349,7 @@ import GHC.Read (Read(readPrec))
 import GHC.Show (Show(showsPrec))
 import Data.Word (Word32)
 import Data.Word (Word64)
+import Data.ByteString (ByteString)
 import Data.Kind (Type)
 import Control.Monad.Trans.Cont (ContT(..))
 import Data.Vector (Vector)
@@ -650,7 +654,7 @@ foreign import ccall
 -- 'Vulkan.Core10.Handles.Device', 'GpaDeviceGetClockInfoAMD'
 getGpaDeviceClockInfoAMD :: forall io
                           . (MonadIO io)
-                         => -- | @device@ is the logical device that sets the clocks.
+                         => -- | @device@ is the logical device to get clock information from.
                             --
                             -- #VUID-vkGetGpaDeviceClockInfoAMD-device-parameter# @device@ /must/ be a
                             -- valid 'Vulkan.Core10.Handles.Device' handle
@@ -1127,7 +1131,7 @@ foreign import ccall
 -- 'Vulkan.Extensions.Handles.GpaSessionAMD'
 getGpaSessionStatusAMD :: forall io
                         . (MonadIO io)
-                       => -- | @device@ is the logical device that sets the clocks.
+                       => -- | @device@ is the logical device used to create the GPA session.
                           --
                           -- #VUID-vkGetGpaSessionStatusAMD-device-parameter# @device@ /must/ be a
                           -- valid 'Vulkan.Core10.Handles.Device' handle
@@ -1172,13 +1176,10 @@ foreign import ccall
 -- -   #VUID-vkGetGpaSessionResultsAMD-pSizeInBytes-parameter#
 --     @pSizeInBytes@ /must/ be a valid pointer to a @size_t@ value
 --
--- -   #VUID-vkGetGpaSessionResultsAMD-pData-parameter# If @pData@ is not
---     @NULL@, @pData@ /must/ be a valid pointer to an array of
---     @pSizeInBytes@ bytes
---
--- -   #VUID-vkGetGpaSessionResultsAMD-pSizeInBytes-arraylength# If @pData@
---     is not @NULL@, the value referenced by @pSizeInBytes@ /must/ be
---     greater than @0@
+-- -   #VUID-vkGetGpaSessionResultsAMD-pData-parameter# If the value
+--     referenced by @pSizeInBytes@ is not @0@, and @pData@ is not @NULL@,
+--     @pData@ /must/ be a valid pointer to an array of @pSizeInBytes@
+--     bytes
 --
 -- -   #VUID-vkGetGpaSessionResultsAMD-gpaSession-parent# @gpaSession@
 --     /must/ have been created, allocated, or retrieved from @device@
@@ -1206,35 +1207,41 @@ foreign import ccall
 -- 'Vulkan.Extensions.Handles.GpaSessionAMD'
 getGpaSessionResultsAMD :: forall io
                          . (MonadIO io)
-                        => -- | @device@ is the logical device that sets the clocks.
+                        => -- | @device@ is the logical device used to create the GPA session.
                            Device
                         -> -- | @gpaSession@ is the session whose results are queried.
                            GpaSessionAMD
                         -> -- | @sampleID@ is the sample ID, returned by 'cmdBeginGpaSampleAMD', whose
                            -- results are to be queried.
                            ("sampleID" ::: Word32)
-                        -> -- | @pData@ is either @NULL@ or a pointer to an array of @pSizeInBytes@
-                           -- bytes where the results will be written.
-                           ("data" ::: Ptr ())
-                        -> io (("sizeInBytes" ::: Word64))
-getGpaSessionResultsAMD device
-                          gpaSession
-                          sampleID
-                          data' = liftIO . evalContT $ do
+                        -> io (("data" ::: ByteString))
+getGpaSessionResultsAMD device gpaSession sampleID = liftIO . evalContT $ do
   let vkGetGpaSessionResultsAMDPtr = pVkGetGpaSessionResultsAMD (case device of Device{deviceCmds} -> deviceCmds)
   lift $ unless (vkGetGpaSessionResultsAMDPtr /= nullFunPtr) $
     throwIO $ IOError Nothing InvalidArgument "" "The function pointer for vkGetGpaSessionResultsAMD is null" Nothing Nothing
   let vkGetGpaSessionResultsAMD' = mkVkGetGpaSessionResultsAMD vkGetGpaSessionResultsAMDPtr
+  let device' = deviceHandle (device)
   pPSizeInBytes <- ContT $ bracket (callocBytes @CSize 8) free
   r <- lift $ traceAroundEvent "vkGetGpaSessionResultsAMD" (vkGetGpaSessionResultsAMD'
-                                                              (deviceHandle (device))
+                                                              device'
                                                               (gpaSession)
                                                               (sampleID)
                                                               (pPSizeInBytes)
-                                                              (data'))
+                                                              (nullPtr))
   lift $ when (r < SUCCESS) (throwIO (VulkanException r))
   pSizeInBytes <- lift $ peek @CSize pPSizeInBytes
-  pure $ ((coerce @CSize @Word64 pSizeInBytes))
+  pPData <- ContT $ bracket (callocBytes @(()) (fromIntegral ((coerce @CSize @Word64 pSizeInBytes)))) free
+  r' <- lift $ traceAroundEvent "vkGetGpaSessionResultsAMD" (vkGetGpaSessionResultsAMD'
+                                                               device'
+                                                               (gpaSession)
+                                                               (sampleID)
+                                                               (pPSizeInBytes)
+                                                               (pPData))
+  lift $ when (r' < SUCCESS) (throwIO (VulkanException r'))
+  pSizeInBytes'' <- lift $ peek @CSize pPSizeInBytes
+  pData' <- lift $ packCStringLen  ( castPtr @() @CChar pPData
+                                   , (fromIntegral ((coerce @CSize @Word64 pSizeInBytes''))) )
+  pure $ (pData')
 
 
 foreign import ccall
@@ -1269,7 +1276,9 @@ foreign import ccall
 -- 'Vulkan.Extensions.Handles.GpaSessionAMD'
 resetGpaSessionAMD :: forall io
                     . (MonadIO io)
-                   => -- | #VUID-vkResetGpaSessionAMD-device-parameter# @device@ /must/ be a valid
+                   => -- | @device@ is the logical device the GPA session was created from.
+                      --
+                      -- #VUID-vkResetGpaSessionAMD-device-parameter# @device@ /must/ be a valid
                       -- 'Vulkan.Core10.Handles.Device' handle
                       Device
                    -> -- | @gpaSession@ is the handle of the GPA session to reset.
@@ -1622,6 +1631,17 @@ instance Zero PhysicalDeviceGpaFeaturesAMD where
 -- it is filled in with each corresponding implementation-dependent
 -- property.
 --
+-- Note that, as opposed to other physical device property structures,
+-- 'PhysicalDeviceGpaPropertiesAMD' needs
+-- 'Vulkan.Core11.Promoted_From_VK_KHR_get_physical_device_properties2.getPhysicalDeviceProperties2'
+-- to be called twice to obtain the @pPerfBlocks@ array, similar to an
+-- enumeration function. If @pPerfBlocks@ is @NULL@, then the number of
+-- performance blocks is returned in @perfBlockCount@. Otherwise,
+-- @perfBlockCount@ /must/ be set by the application to the number of
+-- elements in the @pPerfBlocks@ array, and on return the variable is
+-- overwritten with the number of elements actually written to
+-- @pPerfBlocks@.
+--
 -- == Structure Chaining
 --
 -- [<https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#fundamentals-validusage-pNext Extends the structure>]
@@ -1871,32 +1891,25 @@ instance Zero GpaPerfCounterAMD where
 -- -   #VUID-VkGpaSampleBeginInfoAMD-sampleType-parameter# @sampleType@
 --     /must/ be a valid 'GpaSampleTypeAMD' value
 --
--- -   #VUID-VkGpaSampleBeginInfoAMD-sqShaderMask-parameter# @sqShaderMask@
---     /must/ be a valid combination of 'GpaSqShaderStageFlagBitsAMD'
---     values
---
--- -   #VUID-VkGpaSampleBeginInfoAMD-sqShaderMask-requiredbitmask#
---     @sqShaderMask@ /must/ not be @0@
+-- -   #VUID-VkGpaSampleBeginInfoAMD-sqShaderMask-parameter# If
+--     @sqShaderMask@ is not @0@, @sqShaderMask@ /must/ be a valid
+--     combination of 'GpaSqShaderStageFlagBitsAMD' values
 --
 -- -   #VUID-VkGpaSampleBeginInfoAMD-pPerfCounters-parameter#
 --     @pPerfCounters@ /must/ be a valid pointer to an array of
 --     @perfCounterCount@ valid 'GpaPerfCounterAMD' structures
 --
--- -   #VUID-VkGpaSampleBeginInfoAMD-timingPreSample-parameter#
---     @timingPreSample@ /must/ be a valid combination of
+-- -   #VUID-VkGpaSampleBeginInfoAMD-timingPreSample-parameter# If
+--     @timingPreSample@ is not @0@, @timingPreSample@ /must/ be a valid
+--     combination of
 --     'Vulkan.Core10.Enums.PipelineStageFlagBits.PipelineStageFlagBits'
 --     values
 --
--- -   #VUID-VkGpaSampleBeginInfoAMD-timingPreSample-requiredbitmask#
---     @timingPreSample@ /must/ not be @0@
---
--- -   #VUID-VkGpaSampleBeginInfoAMD-timingPostSample-parameter#
---     @timingPostSample@ /must/ be a valid combination of
+-- -   #VUID-VkGpaSampleBeginInfoAMD-timingPostSample-parameter# If
+--     @timingPostSample@ is not @0@, @timingPostSample@ /must/ be a valid
+--     combination of
 --     'Vulkan.Core10.Enums.PipelineStageFlagBits.PipelineStageFlagBits'
 --     values
---
--- -   #VUID-VkGpaSampleBeginInfoAMD-timingPostSample-requiredbitmask#
---     @timingPostSample@ /must/ not be @0@
 --
 -- -   #VUID-VkGpaSampleBeginInfoAMD-perfCounterCount-arraylength#
 --     @perfCounterCount@ /must/ be greater than @0@
@@ -2009,14 +2022,11 @@ instance ToCStruct GpaSampleBeginInfoAMD where
     poke ((p `plusPtr` 20 :: Ptr Bool32)) (boolToBool32 (zero))
     poke ((p `plusPtr` 24 :: Ptr Bool32)) (boolToBool32 (zero))
     poke ((p `plusPtr` 28 :: Ptr Bool32)) (boolToBool32 (zero))
-    poke ((p `plusPtr` 32 :: Ptr GpaSqShaderStageFlagsAMD)) (zero)
     poke ((p `plusPtr` 48 :: Ptr Word32)) (zero)
     poke ((p `plusPtr` 56 :: Ptr DeviceSize)) (zero)
     poke ((p `plusPtr` 64 :: Ptr Bool32)) (boolToBool32 (zero))
     poke ((p `plusPtr` 68 :: Ptr Bool32)) (boolToBool32 (zero))
     poke ((p `plusPtr` 72 :: Ptr DeviceSize)) (zero)
-    poke ((p `plusPtr` 80 :: Ptr PipelineStageFlags)) (zero)
-    poke ((p `plusPtr` 84 :: Ptr PipelineStageFlags)) (zero)
     f
 
 instance FromCStruct GpaSampleBeginInfoAMD where
@@ -2237,6 +2247,12 @@ instance Zero GpaDeviceGetClockInfoAMD where
 -- specifying its handle in @secondaryCopySource@, allowing the new GPA
 -- session object to be the target of a copy using
 -- 'cmdCopyGpaSessionResultsAMD'.
+--
+-- == Valid Usage
+--
+-- -   #VUID-VkGpaSessionCreateInfoAMD-secondaryCopySource-12461#
+--     @secondaryCopySource@ /must/ have been used previously to begin and
+--     end a session, and it /must/ not have been reset since then
 --
 -- == Valid Usage (Implicit)
 --

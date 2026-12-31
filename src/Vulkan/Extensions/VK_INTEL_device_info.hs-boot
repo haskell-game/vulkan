@@ -1,0 +1,142 @@
+{-# language CPP #-}
+-- | = Name
+--
+-- VK_INTEL_device_info - device extension
+--
+-- = VK_INTEL_device_info
+--
+-- [__Name String__]
+--     @VK_INTEL_device_info@
+--
+-- [__Extension Type__]
+--     Device extension
+--
+-- [__Registered Extension Number__]
+--     709
+--
+-- [__Revision__]
+--     1
+--
+-- [__Ratification Status__]
+--     Not ratified
+--
+-- [__Extension and Version Dependencies__]
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_KHR_get_physical_device_properties2 VK_KHR_get_physical_device_properties2>
+--     or
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#versions-1.1 Vulkan Version 1.1>
+--
+-- [__Contact__]
+--
+--     -   Jakub Szymczyk
+--         <https://github.com/KhronosGroup/Vulkan-Docs/issues/new?body=[VK_INTEL_device_info] @jakubszy%0A*Here describe the issue or question you have about the VK_INTEL_device_info extension* >
+--
+-- == Other Extension Metadata
+--
+-- [__Last Modified Date__]
+--     2026-09-08
+--
+-- [__IP Status__]
+--     No known IP claims.
+--
+-- [__Contributors__]
+--
+--     -   Jakub Szymczyk, Intel
+--
+--     -   Sławomir Grajewski, Intel
+--
+-- == Description
+--
+-- This extension adds a new query to obtain the version of the graphics
+-- intellectual property (IP) block implemented by a physical device.
+--
+-- The IP version is reported as three separate values: an architecture
+-- generation, a release within that generation, and a revision within that
+-- release.
+-- 'Vulkan.Core10.DeviceInitialization.PhysicalDeviceProperties'::@deviceID@
+-- identifies a device precisely, but does not indicate which graphics IP
+-- that device implements without a lookup table maintained by the
+-- application. These values expose the graphics IP directly, and are
+-- ordered, so an application can compare them in order of significance to
+-- select between code paths tuned for a minimum graphics IP version.
+--
+-- A physical device which does not report an IP version reports zero for
+-- all three values, so an application should check for this case rather
+-- than treating the values as an IP version.
+--
+-- == New Structures
+--
+-- -   Extending
+--     'Vulkan.Core11.Promoted_From_VK_KHR_get_physical_device_properties2.PhysicalDeviceProperties2':
+--
+--     -   'PhysicalDeviceInfoPropertiesINTEL'
+--
+-- == New Enum Constants
+--
+-- -   'INTEL_DEVICE_INFO_EXTENSION_NAME'
+--
+-- -   'INTEL_DEVICE_INFO_SPEC_VERSION'
+--
+-- -   Extending 'Vulkan.Core10.Enums.StructureType.StructureType':
+--
+--     -   'Vulkan.Core10.Enums.StructureType.STRUCTURE_TYPE_PHYSICAL_DEVICE_INFO_PROPERTIES_INTEL'
+--
+-- == Examples
+--
+-- Query the IP version of a physical device:
+--
+-- > VkPhysicalDeviceInfoPropertiesINTEL deviceInfoProps = {};
+-- > deviceInfoProps.sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_INFO_PROPERTIES_INTEL;
+-- >
+-- > VkPhysicalDeviceProperties2 props2 = {};
+-- > props2.sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PROPERTIES_2;
+-- > props2.pNext = &deviceInfoProps;
+-- >
+-- > vkGetPhysicalDeviceProperties2(physicalDevice, &props2);
+--
+-- Reported values could be used to gate certain code paths based on
+-- minimum requirements:
+--
+-- > bool meetsMinimumIpVersion(const VkPhysicalDeviceInfoPropertiesINTEL& props,
+-- >                            uint32_t arch, uint32_t release, uint32_t revision)
+-- > {
+-- >     if (props.deviceIpVersionArch != arch)
+-- >     {
+-- >         return props.deviceIpVersionArch > arch;
+-- >     }
+-- >     if (props.deviceIpVersionRelease != release)
+-- >     {
+-- >         return props.deviceIpVersionRelease > release;
+-- >     }
+-- >     return props.deviceIpVersionRevision >= revision;
+-- > }
+--
+-- == Version History
+--
+-- -   Revision 1, 2026-09-08 (Jakub Szymczyk)
+--
+--     -   Initial draft
+--
+-- == See Also
+--
+-- No cross-references are available
+--
+-- == Document Notes
+--
+-- For more information, see the
+-- <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#VK_INTEL_device_info Vulkan Specification>.
+--
+-- This page is a generated document. Fixes and changes should be made to
+-- the generator scripts, not directly.
+module Vulkan.Extensions.VK_INTEL_device_info  (PhysicalDeviceInfoPropertiesINTEL) where
+
+import Vulkan.CStruct (FromCStruct)
+import Vulkan.CStruct (ToCStruct)
+import Data.Kind (Type)
+
+data PhysicalDeviceInfoPropertiesINTEL
+
+instance ToCStruct PhysicalDeviceInfoPropertiesINTEL
+instance Show PhysicalDeviceInfoPropertiesINTEL
+
+instance FromCStruct PhysicalDeviceInfoPropertiesINTEL
+

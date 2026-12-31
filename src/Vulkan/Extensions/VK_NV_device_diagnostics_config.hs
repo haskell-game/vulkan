@@ -235,6 +235,16 @@ instance Zero PhysicalDeviceDiagnosticsConfigFeaturesNV where
 -- | VkDeviceDiagnosticsConfigCreateInfoNV - Specify diagnostics config for a
 -- Vulkan device
 --
+-- == Valid Usage (Implicit)
+--
+-- -   #VUID-VkDeviceDiagnosticsConfigCreateInfoNV-sType-sType# @sType@
+--     /must/ be
+--     'Vulkan.Core10.Enums.StructureType.STRUCTURE_TYPE_DEVICE_DIAGNOSTICS_CONFIG_CREATE_INFO_NV'
+--
+-- -   #VUID-VkDeviceDiagnosticsConfigCreateInfoNV-flags-parameter# If
+--     @flags@ is not @0@, @flags@ /must/ be a valid combination of
+--     'DeviceDiagnosticsConfigFlagBitsNV' values
+--
 -- == Structure Chaining
 --
 -- [<https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#fundamentals-validusage-pNext Extends the structure>]
@@ -249,10 +259,6 @@ instance Zero PhysicalDeviceDiagnosticsConfigFeaturesNV where
 data DeviceDiagnosticsConfigCreateInfoNV = DeviceDiagnosticsConfigCreateInfoNV
   { -- | @flags@ is a bitmask of 'DeviceDiagnosticsConfigFlagBitsNV' specifying
     -- additional parameters for configuring diagnostic tools.
-    --
-    -- #VUID-VkDeviceDiagnosticsConfigCreateInfoNV-flags-parameter# @flags@
-    -- /must/ be a valid combination of 'DeviceDiagnosticsConfigFlagBitsNV'
-    -- values
     flags :: DeviceDiagnosticsConfigFlagsNV }
   deriving (Typeable, Eq)
 #if defined(GENERIC_INSTANCES)

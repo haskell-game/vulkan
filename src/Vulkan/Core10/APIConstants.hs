@@ -68,6 +68,8 @@ module Vulkan.Core10.APIConstants  ( pattern LOD_CLAMP_NONE
                                    , pattern DATA_GRAPH_MODEL_TOOLCHAIN_VERSION_LENGTH_QCOM
                                    , MAX_DATA_GRAPH_TOSA_NAME_SIZE_ARM
                                    , pattern MAX_DATA_GRAPH_TOSA_NAME_SIZE_ARM
+                                   , MAX_TENSOR_CREATE_INFO_ROLLING_BACKING_WRAP_COUNT_ARM
+                                   , pattern MAX_TENSOR_CREATE_INFO_ROLLING_BACKING_WRAP_COUNT_ARM
                                    , pattern NULL_HANDLE
                                    , IsHandle
                                    , HasObjectType(..)
@@ -493,6 +495,18 @@ type MAX_DATA_GRAPH_TOSA_NAME_SIZE_ARM = 128
 -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_ARM_data_graph_instruction_set_tosa VK_ARM_data_graph_instruction_set_tosa>
 pattern MAX_DATA_GRAPH_TOSA_NAME_SIZE_ARM :: forall a . Integral a => a
 pattern MAX_DATA_GRAPH_TOSA_NAME_SIZE_ARM = 128
+
+
+type MAX_TENSOR_CREATE_INFO_ROLLING_BACKING_WRAP_COUNT_ARM = 4
+
+-- | VK_MAX_TENSOR_CREATE_INFO_ROLLING_BACKING_WRAP_COUNT_ARM - Maximum
+-- number of tensor rolling backing wraps
+--
+-- = See Also
+--
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_ARM_tensor_controls VK_ARM_tensor_controls>
+pattern MAX_TENSOR_CREATE_INFO_ROLLING_BACKING_WRAP_COUNT_ARM :: forall a . Integral a => a
+pattern MAX_TENSOR_CREATE_INFO_ROLLING_BACKING_WRAP_COUNT_ARM = 4
 
 
 -- | VK_NULL_HANDLE - Reserved non-valid object handle

@@ -1,7 +1,6 @@
 {-# language CPP #-}
 -- No documentation found for Chapter "PipelineCreateFlags2"
-module Vulkan.Core14.Enums.PipelineCreateFlags2  ( pattern PIPELINE_CREATE_2_RAY_TRACING_OPACITY_MICROMAP_BIT_EXT
-                                                 , PipelineCreateFlags2
+module Vulkan.Core14.Enums.PipelineCreateFlags2  ( PipelineCreateFlags2
                                                  , PipelineCreateFlagBits2( PIPELINE_CREATE_2_DISABLE_OPTIMIZATION_BIT
                                                                           , PIPELINE_CREATE_2_ALLOW_DERIVATIVES_BIT
                                                                           , PIPELINE_CREATE_2_DERIVATIVE_BIT
@@ -11,14 +10,7 @@ module Vulkan.Core14.Enums.PipelineCreateFlags2  ( pattern PIPELINE_CREATE_2_RAY
                                                                           , PIPELINE_CREATE_2_EARLY_RETURN_ON_FAILURE_BIT
                                                                           , PIPELINE_CREATE_2_NO_PROTECTED_ACCESS_BIT
                                                                           , PIPELINE_CREATE_2_PROTECTED_ACCESS_ONLY_BIT
-                                                                          , PIPELINE_CREATE_2_64_BIT_INDEXING_BIT_EXT
-                                                                          , PIPELINE_CREATE_2_OPACITY_MICROMAP_DISALLOW_MIXED_SPECIAL_INDEX_BIT_KHR
-                                                                          , PIPELINE_CREATE_2_RAY_TRACING_OPACITY_MICROMAP_BIT_KHR
-                                                                          , PIPELINE_CREATE_2_PER_LAYER_FRAGMENT_DENSITY_BIT_VALVE
-                                                                          , PIPELINE_CREATE_2_INSTRUMENT_SHADERS_BIT_ARM
                                                                           , PIPELINE_CREATE_2_DISALLOW_OPACITY_MICROMAP_BIT_ARM
-                                                                          , PIPELINE_CREATE_2_INDIRECT_BINDABLE_BIT_EXT
-                                                                          , PIPELINE_CREATE_2_CAPTURE_DATA_BIT_KHR
                                                                           , PIPELINE_CREATE_2_DESCRIPTOR_BUFFER_BIT_EXT
                                                                           , PIPELINE_CREATE_2_RAY_TRACING_DISPLACEMENT_MICROMAP_BIT_NV
                                                                           , PIPELINE_CREATE_2_DEPTH_STENCIL_ATTACHMENT_FEEDBACK_LOOP_BIT_EXT
@@ -40,6 +32,13 @@ module Vulkan.Core14.Enums.PipelineCreateFlags2  ( pattern PIPELINE_CREATE_2_RAY
                                                                           , PIPELINE_CREATE_2_CAPTURE_INTERNAL_REPRESENTATIONS_BIT_KHR
                                                                           , PIPELINE_CREATE_2_CAPTURE_STATISTICS_BIT_KHR
                                                                           , PIPELINE_CREATE_2_DEFER_COMPILE_BIT_NV
+                                                                          , PIPELINE_CREATE_2_64_BIT_INDEXING_BIT_EXT
+                                                                          , PIPELINE_CREATE_2_OPACITY_MICROMAP_DISALLOW_MIXED_SPECIAL_INDEX_BIT_KHR
+                                                                          , PIPELINE_CREATE_2_RAY_TRACING_OPACITY_MICROMAP_BIT_KHR
+                                                                          , PIPELINE_CREATE_2_PER_LAYER_FRAGMENT_DENSITY_BIT_VALVE
+                                                                          , PIPELINE_CREATE_2_INSTRUMENT_SHADERS_BIT_ARM
+                                                                          , PIPELINE_CREATE_2_INDIRECT_BINDABLE_BIT_EXT
+                                                                          , PIPELINE_CREATE_2_CAPTURE_DATA_BIT_KHR
                                                                           , PIPELINE_CREATE_2_ENABLE_LEGACY_DITHERING_BIT_EXT
                                                                           , PIPELINE_CREATE_2_RAY_TRACING_ALLOW_SPHERES_AND_LINEAR_SWEPT_SPHERES_BIT_NV
                                                                           , PIPELINE_CREATE_2_DESCRIPTOR_HEAP_BIT_EXT
@@ -59,10 +58,6 @@ import Foreign.Storable (Storable)
 import GHC.Read (Read(readPrec))
 import GHC.Show (Show(showsPrec))
 import Vulkan.Core10.FundamentalTypes (Flags64)
--- No documentation found for TopLevel "VK_PIPELINE_CREATE_2_RAY_TRACING_OPACITY_MICROMAP_BIT_EXT"
-pattern PIPELINE_CREATE_2_RAY_TRACING_OPACITY_MICROMAP_BIT_EXT = PIPELINE_CREATE_2_RAY_TRACING_OPACITY_MICROMAP_BIT_KHR
-
-
 type PipelineCreateFlags2 = PipelineCreateFlagBits2
 
 -- | VkPipelineCreateFlagBits2 - Bitmask controlling how a pipeline is
@@ -323,6 +318,7 @@ type PipelineCreateFlags2 = PipelineCreateFlagBits2
 --
 -- = See Also
 --
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_KHR_extended_flags VK_KHR_extended_flags>,
 -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_KHR_maintenance5 VK_KHR_maintenance5>,
 -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_VERSION_1_4 VK_VERSION_1_4>,
 -- 'PipelineCreateFlags2'
@@ -356,29 +352,8 @@ pattern PIPELINE_CREATE_2_NO_PROTECTED_ACCESS_BIT = PipelineCreateFlagBits2 0x00
 -- No documentation found for Nested "VkPipelineCreateFlagBits2" "VK_PIPELINE_CREATE_2_PROTECTED_ACCESS_ONLY_BIT"
 pattern PIPELINE_CREATE_2_PROTECTED_ACCESS_ONLY_BIT = PipelineCreateFlagBits2 0x0000000040000000
 
--- No documentation found for Nested "VkPipelineCreateFlagBits2" "VK_PIPELINE_CREATE_2_64_BIT_INDEXING_BIT_EXT"
-pattern PIPELINE_CREATE_2_64_BIT_INDEXING_BIT_EXT = PipelineCreateFlagBits2 0x0000080000000000
-
--- No documentation found for Nested "VkPipelineCreateFlagBits2" "VK_PIPELINE_CREATE_2_OPACITY_MICROMAP_DISALLOW_MIXED_SPECIAL_INDEX_BIT_KHR"
-pattern PIPELINE_CREATE_2_OPACITY_MICROMAP_DISALLOW_MIXED_SPECIAL_INDEX_BIT_KHR = PipelineCreateFlagBits2 0x0000020000000000
-
--- No documentation found for Nested "VkPipelineCreateFlagBits2" "VK_PIPELINE_CREATE_2_RAY_TRACING_OPACITY_MICROMAP_BIT_KHR"
-pattern PIPELINE_CREATE_2_RAY_TRACING_OPACITY_MICROMAP_BIT_KHR = PipelineCreateFlagBits2 0x0000000001000000
-
--- No documentation found for Nested "VkPipelineCreateFlagBits2" "VK_PIPELINE_CREATE_2_PER_LAYER_FRAGMENT_DENSITY_BIT_VALVE"
-pattern PIPELINE_CREATE_2_PER_LAYER_FRAGMENT_DENSITY_BIT_VALVE = PipelineCreateFlagBits2 0x0000010000000000
-
--- No documentation found for Nested "VkPipelineCreateFlagBits2" "VK_PIPELINE_CREATE_2_INSTRUMENT_SHADERS_BIT_ARM"
-pattern PIPELINE_CREATE_2_INSTRUMENT_SHADERS_BIT_ARM = PipelineCreateFlagBits2 0x0000008000000000
-
 -- No documentation found for Nested "VkPipelineCreateFlagBits2" "VK_PIPELINE_CREATE_2_DISALLOW_OPACITY_MICROMAP_BIT_ARM"
 pattern PIPELINE_CREATE_2_DISALLOW_OPACITY_MICROMAP_BIT_ARM = PipelineCreateFlagBits2 0x0000002000000000
-
--- No documentation found for Nested "VkPipelineCreateFlagBits2" "VK_PIPELINE_CREATE_2_INDIRECT_BINDABLE_BIT_EXT"
-pattern PIPELINE_CREATE_2_INDIRECT_BINDABLE_BIT_EXT = PipelineCreateFlagBits2 0x0000004000000000
-
--- No documentation found for Nested "VkPipelineCreateFlagBits2" "VK_PIPELINE_CREATE_2_CAPTURE_DATA_BIT_KHR"
-pattern PIPELINE_CREATE_2_CAPTURE_DATA_BIT_KHR = PipelineCreateFlagBits2 0x0000000080000000
 
 -- No documentation found for Nested "VkPipelineCreateFlagBits2" "VK_PIPELINE_CREATE_2_DESCRIPTOR_BUFFER_BIT_EXT"
 pattern PIPELINE_CREATE_2_DESCRIPTOR_BUFFER_BIT_EXT = PipelineCreateFlagBits2 0x0000000020000000
@@ -443,6 +418,27 @@ pattern PIPELINE_CREATE_2_CAPTURE_STATISTICS_BIT_KHR = PipelineCreateFlagBits2 0
 -- No documentation found for Nested "VkPipelineCreateFlagBits2" "VK_PIPELINE_CREATE_2_DEFER_COMPILE_BIT_NV"
 pattern PIPELINE_CREATE_2_DEFER_COMPILE_BIT_NV = PipelineCreateFlagBits2 0x0000000000000020
 
+-- No documentation found for Nested "VkPipelineCreateFlagBits2" "VK_PIPELINE_CREATE_2_64_BIT_INDEXING_BIT_EXT"
+pattern PIPELINE_CREATE_2_64_BIT_INDEXING_BIT_EXT = PipelineCreateFlagBits2 0x0000080000000000
+
+-- No documentation found for Nested "VkPipelineCreateFlagBits2" "VK_PIPELINE_CREATE_2_OPACITY_MICROMAP_DISALLOW_MIXED_SPECIAL_INDEX_BIT_KHR"
+pattern PIPELINE_CREATE_2_OPACITY_MICROMAP_DISALLOW_MIXED_SPECIAL_INDEX_BIT_KHR = PipelineCreateFlagBits2 0x0000020000000000
+
+-- No documentation found for Nested "VkPipelineCreateFlagBits2" "VK_PIPELINE_CREATE_2_RAY_TRACING_OPACITY_MICROMAP_BIT_KHR"
+pattern PIPELINE_CREATE_2_RAY_TRACING_OPACITY_MICROMAP_BIT_KHR = PipelineCreateFlagBits2 0x0000000001000000
+
+-- No documentation found for Nested "VkPipelineCreateFlagBits2" "VK_PIPELINE_CREATE_2_PER_LAYER_FRAGMENT_DENSITY_BIT_VALVE"
+pattern PIPELINE_CREATE_2_PER_LAYER_FRAGMENT_DENSITY_BIT_VALVE = PipelineCreateFlagBits2 0x0000010000000000
+
+-- No documentation found for Nested "VkPipelineCreateFlagBits2" "VK_PIPELINE_CREATE_2_INSTRUMENT_SHADERS_BIT_ARM"
+pattern PIPELINE_CREATE_2_INSTRUMENT_SHADERS_BIT_ARM = PipelineCreateFlagBits2 0x0000008000000000
+
+-- No documentation found for Nested "VkPipelineCreateFlagBits2" "VK_PIPELINE_CREATE_2_INDIRECT_BINDABLE_BIT_EXT"
+pattern PIPELINE_CREATE_2_INDIRECT_BINDABLE_BIT_EXT = PipelineCreateFlagBits2 0x0000004000000000
+
+-- No documentation found for Nested "VkPipelineCreateFlagBits2" "VK_PIPELINE_CREATE_2_CAPTURE_DATA_BIT_KHR"
+pattern PIPELINE_CREATE_2_CAPTURE_DATA_BIT_KHR = PipelineCreateFlagBits2 0x0000000080000000
+
 -- No documentation found for Nested "VkPipelineCreateFlagBits2" "VK_PIPELINE_CREATE_2_ENABLE_LEGACY_DITHERING_BIT_EXT"
 pattern PIPELINE_CREATE_2_ENABLE_LEGACY_DITHERING_BIT_EXT = PipelineCreateFlagBits2 0x0000000400000000
 
@@ -500,36 +496,8 @@ showTablePipelineCreateFlagBits2 =
     , "PROTECTED_ACCESS_ONLY_BIT"
     )
   ,
-    ( PIPELINE_CREATE_2_64_BIT_INDEXING_BIT_EXT
-    , "64_BIT_INDEXING_BIT_EXT"
-    )
-  ,
-    ( PIPELINE_CREATE_2_OPACITY_MICROMAP_DISALLOW_MIXED_SPECIAL_INDEX_BIT_KHR
-    , "OPACITY_MICROMAP_DISALLOW_MIXED_SPECIAL_INDEX_BIT_KHR"
-    )
-  ,
-    ( PIPELINE_CREATE_2_RAY_TRACING_OPACITY_MICROMAP_BIT_KHR
-    , "RAY_TRACING_OPACITY_MICROMAP_BIT_KHR"
-    )
-  ,
-    ( PIPELINE_CREATE_2_PER_LAYER_FRAGMENT_DENSITY_BIT_VALVE
-    , "PER_LAYER_FRAGMENT_DENSITY_BIT_VALVE"
-    )
-  ,
-    ( PIPELINE_CREATE_2_INSTRUMENT_SHADERS_BIT_ARM
-    , "INSTRUMENT_SHADERS_BIT_ARM"
-    )
-  ,
     ( PIPELINE_CREATE_2_DISALLOW_OPACITY_MICROMAP_BIT_ARM
     , "DISALLOW_OPACITY_MICROMAP_BIT_ARM"
-    )
-  ,
-    ( PIPELINE_CREATE_2_INDIRECT_BINDABLE_BIT_EXT
-    , "INDIRECT_BINDABLE_BIT_EXT"
-    )
-  ,
-    ( PIPELINE_CREATE_2_CAPTURE_DATA_BIT_KHR
-    , "CAPTURE_DATA_BIT_KHR"
     )
   ,
     ( PIPELINE_CREATE_2_DESCRIPTOR_BUFFER_BIT_EXT
@@ -614,6 +582,34 @@ showTablePipelineCreateFlagBits2 =
   ,
     ( PIPELINE_CREATE_2_DEFER_COMPILE_BIT_NV
     , "DEFER_COMPILE_BIT_NV"
+    )
+  ,
+    ( PIPELINE_CREATE_2_64_BIT_INDEXING_BIT_EXT
+    , "64_BIT_INDEXING_BIT_EXT"
+    )
+  ,
+    ( PIPELINE_CREATE_2_OPACITY_MICROMAP_DISALLOW_MIXED_SPECIAL_INDEX_BIT_KHR
+    , "OPACITY_MICROMAP_DISALLOW_MIXED_SPECIAL_INDEX_BIT_KHR"
+    )
+  ,
+    ( PIPELINE_CREATE_2_RAY_TRACING_OPACITY_MICROMAP_BIT_KHR
+    , "RAY_TRACING_OPACITY_MICROMAP_BIT_KHR"
+    )
+  ,
+    ( PIPELINE_CREATE_2_PER_LAYER_FRAGMENT_DENSITY_BIT_VALVE
+    , "PER_LAYER_FRAGMENT_DENSITY_BIT_VALVE"
+    )
+  ,
+    ( PIPELINE_CREATE_2_INSTRUMENT_SHADERS_BIT_ARM
+    , "INSTRUMENT_SHADERS_BIT_ARM"
+    )
+  ,
+    ( PIPELINE_CREATE_2_INDIRECT_BINDABLE_BIT_EXT
+    , "INDIRECT_BINDABLE_BIT_EXT"
+    )
+  ,
+    ( PIPELINE_CREATE_2_CAPTURE_DATA_BIT_KHR
+    , "CAPTURE_DATA_BIT_KHR"
     )
   ,
     ( PIPELINE_CREATE_2_ENABLE_LEGACY_DITHERING_BIT_EXT

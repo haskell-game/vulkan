@@ -172,6 +172,18 @@ import Vulkan.Extensions.VK_NV_external_memory_capabilities (ExternalMemoryHandl
 -- | VkExternalMemoryImageCreateInfoNV - Specify that an image may be backed
 -- by external memory
 --
+-- == Valid Usage (Implicit)
+--
+-- -   #VUID-VkExternalMemoryImageCreateInfoNV-sType-sType# @sType@ /must/
+--     be
+--     'Vulkan.Core10.Enums.StructureType.STRUCTURE_TYPE_EXTERNAL_MEMORY_IMAGE_CREATE_INFO_NV'
+--
+-- -   #VUID-VkExternalMemoryImageCreateInfoNV-handleTypes-parameter# If
+--     @handleTypes@ is not @0@, @handleTypes@ /must/ be a valid
+--     combination of
+--     'Vulkan.Extensions.VK_NV_external_memory_capabilities.ExternalMemoryHandleTypeFlagBitsNV'
+--     values
+--
 -- == Structure Chaining
 --
 -- [<https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#fundamentals-validusage-pNext Extends the structure>]
@@ -187,11 +199,6 @@ data ExternalMemoryImageCreateInfoNV = ExternalMemoryImageCreateInfoNV
   { -- | @handleTypes@ is zero or a bitmask of
     -- 'Vulkan.Extensions.VK_NV_external_memory_capabilities.ExternalMemoryHandleTypeFlagBitsNV'
     -- specifying one or more external memory handle types.
-    --
-    -- #VUID-VkExternalMemoryImageCreateInfoNV-handleTypes-parameter#
-    -- @handleTypes@ /must/ be a valid combination of
-    -- 'Vulkan.Extensions.VK_NV_external_memory_capabilities.ExternalMemoryHandleTypeFlagBitsNV'
-    -- values
     handleTypes :: ExternalMemoryHandleTypeFlagsNV }
   deriving (Typeable, Eq)
 #if defined(GENERIC_INSTANCES)
@@ -233,6 +240,17 @@ instance Zero ExternalMemoryImageCreateInfoNV where
 -- | VkExportMemoryAllocateInfoNV - Specify memory handle types that may be
 -- exported
 --
+-- == Valid Usage (Implicit)
+--
+-- -   #VUID-VkExportMemoryAllocateInfoNV-sType-sType# @sType@ /must/ be
+--     'Vulkan.Core10.Enums.StructureType.STRUCTURE_TYPE_EXPORT_MEMORY_ALLOCATE_INFO_NV'
+--
+-- -   #VUID-VkExportMemoryAllocateInfoNV-handleTypes-parameter# If
+--     @handleTypes@ is not @0@, @handleTypes@ /must/ be a valid
+--     combination of
+--     'Vulkan.Extensions.VK_NV_external_memory_capabilities.ExternalMemoryHandleTypeFlagBitsNV'
+--     values
+--
 -- == Structure Chaining
 --
 -- [<https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#fundamentals-validusage-pNext Extends the structure>]
@@ -251,11 +269,6 @@ data ExportMemoryAllocateInfoNV = ExportMemoryAllocateInfoNV
     -- Multiple handle types /may/ be requested for the same allocation as long
     -- as they are compatible, as reported by
     -- 'Vulkan.Extensions.VK_NV_external_memory_capabilities.getPhysicalDeviceExternalImageFormatPropertiesNV'.
-    --
-    -- #VUID-VkExportMemoryAllocateInfoNV-handleTypes-parameter# @handleTypes@
-    -- /must/ be a valid combination of
-    -- 'Vulkan.Extensions.VK_NV_external_memory_capabilities.ExternalMemoryHandleTypeFlagBitsNV'
-    -- values
     handleTypes :: ExternalMemoryHandleTypeFlagsNV }
   deriving (Typeable, Eq)
 #if defined(GENERIC_INSTANCES)

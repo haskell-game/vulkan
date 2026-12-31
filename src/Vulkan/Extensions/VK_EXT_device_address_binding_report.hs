@@ -383,6 +383,19 @@ instance Zero PhysicalDeviceAddressBindingReportFeaturesEXT where
 -- implementation /must/ submit a debug message with the following
 -- properties:
 --
+-- -   @messageSeverity@ equal to
+--     'Vulkan.Extensions.VK_EXT_debug_utils.DEBUG_UTILS_MESSAGE_SEVERITY_INFO_BIT_EXT'
+--
+-- -   @messageTypes@ equal to
+--     'Vulkan.Extensions.VK_EXT_debug_utils.DEBUG_UTILS_MESSAGE_TYPE_DEVICE_ADDRESS_BINDING_BIT_EXT'
+--
+-- -   'Vulkan.Extensions.VK_EXT_debug_utils.DebugUtilsMessengerCallbackDataEXT'::@pObjects@
+--     /must/ identify the associated Vulkan object
+--
+-- -   'DeviceAddressBindingCallbackDataEXT' /must/ be included in the
+--     @pNext@ chain of
+--     'Vulkan.Extensions.VK_EXT_debug_utils.DebugUtilsMessengerCallbackDataEXT'
+--
 -- These debug messages /must/ be emitted both for GPU virtual address
 -- space regions that are explicitly bound to a Vulkan object via the
 -- @vkBind@*Memory\/@vkBind@*Memory2 functions, and for those that are
@@ -404,6 +417,23 @@ instance Zero PhysicalDeviceAddressBindingReportFeaturesEXT where
 -- match the handle specified via any previously reported binding events
 -- associated with the object’s creation.
 --
+-- == Valid Usage (Implicit)
+--
+-- -   #VUID-VkDeviceAddressBindingCallbackDataEXT-sType-sType# @sType@
+--     /must/ be
+--     'Vulkan.Core10.Enums.StructureType.STRUCTURE_TYPE_DEVICE_ADDRESS_BINDING_CALLBACK_DATA_EXT'
+--
+-- -   #VUID-VkDeviceAddressBindingCallbackDataEXT-flags-parameter# If
+--     @flags@ is not @0@, @flags@ /must/ be a valid combination of
+--     'DeviceAddressBindingFlagBitsEXT' values
+--
+-- -   #VUID-VkDeviceAddressBindingCallbackDataEXT-baseAddress-parameter#
+--     @baseAddress@ /must/ be a valid
+--     'Vulkan.Core10.FundamentalTypes.DeviceAddress' value
+--
+-- -   #VUID-VkDeviceAddressBindingCallbackDataEXT-bindingType-parameter#
+--     @bindingType@ /must/ be a valid 'DeviceAddressBindingTypeEXT' value
+--
 -- == Structure Chaining
 --
 -- [<https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#fundamentals-validusage-pNext Extends the structure>]
@@ -421,28 +451,17 @@ data DeviceAddressBindingCallbackDataEXT = DeviceAddressBindingCallbackDataEXT
   { -- | @flags@ is a bitmask of 'DeviceAddressBindingFlagBitsEXT' specifying
     -- additional information about the binding event that caused the callback
     -- to be called.
-    --
-    -- #VUID-VkDeviceAddressBindingCallbackDataEXT-flags-parameter# @flags@
-    -- /must/ be a valid combination of 'DeviceAddressBindingFlagBitsEXT'
-    -- values
     flags :: DeviceAddressBindingFlagsEXT
   , -- | @baseAddress@ is a GPU-accessible virtual address identifying the start
     -- of a region of the virtual address space associated with a Vulkan
     -- object, as identified by the @pObjects@ member of
     -- 'Vulkan.Extensions.VK_EXT_debug_utils.DebugUtilsMessengerCallbackDataEXT'.
-    --
-    -- #VUID-VkDeviceAddressBindingCallbackDataEXT-baseAddress-parameter#
-    -- @baseAddress@ /must/ be a valid
-    -- 'Vulkan.Core10.FundamentalTypes.DeviceAddress' value
     baseAddress :: DeviceAddress
   , -- | @size@ is the size in bytes of a region of GPU-accessible virtual
     -- address space.
     size :: DeviceSize
   , -- | @bindingType@ is a 'DeviceAddressBindingTypeEXT' specifying the type of
     -- binding event that caused the callback to be called.
-    --
-    -- #VUID-VkDeviceAddressBindingCallbackDataEXT-bindingType-parameter#
-    -- @bindingType@ /must/ be a valid 'DeviceAddressBindingTypeEXT' value
     bindingType :: DeviceAddressBindingTypeEXT
   }
   deriving (Typeable, Eq)
