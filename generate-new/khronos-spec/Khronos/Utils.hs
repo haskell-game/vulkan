@@ -22,6 +22,7 @@ extensionPatterns p = do
         , not ("32" `T.isSuffixOf` p)
         , not ("64" `T.isSuffixOf` p)
         , not ("int8" `T.isSuffixOf` p)
+        , not ("float8" `T.isSuffixOf` p)
         , not ('_' == p `T.index` (T.length p - 2))
         -> T.toUpper (T.init p) <> "_" <> T.pack (show v)
         | otherwise

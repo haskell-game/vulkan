@@ -178,8 +178,11 @@ parseSpec bs = do
         specExtensionConstants <- parseExtensionConstants (contents node)
         (specSPIRVExtensions, specSPIRVCapabilities) <- case sSpecFlavor @t of
           SSpecVk -> do
-            let disabledExtNameSet = S.fromList
-                  [ exName | Extension {..} <- toList specDisabledExtensions ]
+            let extensionNames es =
+                  S.fromList [ exName | Extension {..} <- toList es ]
+                disabledExtNameSet =
+                  extensionNames specDisabledExtensions
+                    `S.difference` extensionNames specExtensions
                 disabledTypeNameSet = S.fromList (V.toList disabledTypeNames)
                 isDisabledReq (SPIRVReqExtension ext) =
                   S.member ext disabledExtNameSet
