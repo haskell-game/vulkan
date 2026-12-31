@@ -55,6 +55,9 @@ jobs:
           choco install pkgconfiglite --download-checksum=2038c49d23b5ca19e2218ca89f06df18fe6d870b4c6b54c0498548ef88771f6f --download-checksum-type=sha256 &&
             break || sleep 15;
         done
+        for i in $(seq 5); do
+          choco install unzip && break || sleep 15;
+        done
 
         curl -L https://www.libsdl.org/release/SDL2-devel-2.28.4-mingw.tar.gz | tar xz
         SDL2=$(cygpath --windows --absolute "SDL2-2.28.4/x86_64-w64-mingw32")
@@ -69,7 +72,7 @@ jobs:
 
         curl -LO https://github.com/kcat/openal-soft/releases/download/1.23.1/openal-soft-1.23.1-bin.zip
         sha256sum -c <<< "ea8bc36fd7fa05f64e13400d20886de753a227202a4ea3781913489a26b36fc6  openal-soft-1.23.1-bin.zip"
-        7z x -bso0 openal-soft-1.23.1-bin.zip
+        unzip -q openal-soft-1.23.1-bin.zip
         # ld links -lopenal straight against the DLL (auto-import); no
         # mingw import lib ships in the release, so give it the DLL name.
         cp openal-soft-1.23.1-bin/bin/Win64/soft_oal.dll openal-soft-1.23.1-bin/libs/Win64/openal.dll
@@ -200,6 +203,9 @@ jobs:
           choco install pkgconfiglite --download-checksum=2038c49d23b5ca19e2218ca89f06df18fe6d870b4c6b54c0498548ef88771f6f --download-checksum-type=sha256 &&
             break || sleep 15;
         done
+        for i in $(seq 5); do
+          choco install unzip && break || sleep 15;
+        done
 
         curl -L https://www.libsdl.org/release/SDL2-devel-2.0.12-mingw.tar.gz | tar xz
         SDL2=$(cygpath --windows --absolute "SDL2-2.0.12/x86_64-w64-mingw32")
@@ -211,7 +217,7 @@ jobs:
 
         curl -LO https://github.com/kcat/openal-soft/releases/download/1.23.1/openal-soft-1.23.1-bin.zip
         sha256sum -c <<< "ea8bc36fd7fa05f64e13400d20886de753a227202a4ea3781913489a26b36fc6  openal-soft-1.23.1-bin.zip"
-        7z x -bso0 openal-soft-1.23.1-bin.zip
+        unzip -q openal-soft-1.23.1-bin.zip
         # ld links -lopenal straight against the DLL (auto-import); no
         # mingw import lib ships in the release, so give it the DLL name.
         cp openal-soft-1.23.1-bin/bin/Win64/soft_oal.dll openal-soft-1.23.1-bin/libs/Win64/openal.dll
