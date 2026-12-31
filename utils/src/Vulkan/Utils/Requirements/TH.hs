@@ -92,7 +92,7 @@ will be compared against the 'specVersion' field of the
 
 >>> let r = [req|Either.multiview|]
 ...
-    • Data.Either.Either doesn't seem to be the type of a record constructor
+    ...Data.Either.Either doesn't seem to be the type of a record constructor
 ...
 -}
 req :: QuasiQuoter

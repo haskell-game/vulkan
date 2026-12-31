@@ -1,4 +1,4 @@
-resolver: lts-22.44
+resolver: lts-25.3
 packages:
 - .
 - utils
@@ -12,12 +12,8 @@ packages:
 - generate-new
 
 extra-deps:
-- unification-fd-0.12.0.2
-# generate-new
-- validation-selective-0.2.0.0
 - geomancy-0.4.2.0
 - gl-block-1.2
-- ptrdiff-0
 - spirv-enum-1.104.350.0
 - spirv-reflect-ffi-0.4.2
 - spirv-reflect-types-0.4
