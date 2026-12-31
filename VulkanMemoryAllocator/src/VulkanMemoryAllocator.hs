@@ -23,6 +23,7 @@ module VulkanMemoryAllocator  ( createAllocator
                               , setPoolName
                               , allocateMemory
                               , withMemory
+                              , allocateDedicatedMemory
                               , allocateMemoryPages
                               , withMemoryPages
                               , allocateMemoryForBuffer
@@ -32,6 +33,7 @@ module VulkanMemoryAllocator  ( createAllocator
                               , freeMemory
                               , freeMemoryPages
                               , getAllocationInfo
+                              , getAllocationInfo2
                               , setAllocationUserData
                               , setAllocationName
                               , getAllocationMemoryProperties
@@ -42,6 +44,8 @@ module VulkanMemoryAllocator  ( createAllocator
                               , invalidateAllocation
                               , flushAllocations
                               , invalidateAllocations
+                              , copyMemoryToAllocation
+                              , copyAllocationToMemory
                               , checkCorruption
                               , beginDefragmentation
                               , withDefragmentation
@@ -56,11 +60,13 @@ module VulkanMemoryAllocator  ( createAllocator
                               , createBuffer
                               , withBuffer
                               , createBufferWithAlignment
+                              , createDedicatedBuffer
                               , createAliasingBuffer
                               , createAliasingBuffer2
                               , destroyBuffer
                               , createImage
                               , withImage
+                              , createDedicatedImage
                               , createAliasingImage
                               , createAliasingImage2
                               , destroyImage
@@ -88,6 +94,10 @@ module VulkanMemoryAllocator  ( createAllocator
                                                        , ALLOCATOR_CREATE_AMD_DEVICE_COHERENT_MEMORY_BIT
                                                        , ALLOCATOR_CREATE_BUFFER_DEVICE_ADDRESS_BIT
                                                        , ALLOCATOR_CREATE_EXT_MEMORY_PRIORITY_BIT
+                                                       , ALLOCATOR_CREATE_KHR_MAINTENANCE4_BIT
+                                                       , ALLOCATOR_CREATE_KHR_MAINTENANCE5_BIT
+                                                       , ALLOCATOR_CREATE_KHR_EXTERNAL_MEMORY_WIN32_BIT
+                                                       , ALLOCATOR_CREATE_KHR_EXTENDED_FLAGS_BIT
                                                        , ..
                                                        )
                               , MemoryUsage( MEMORY_USAGE_UNKNOWN
@@ -175,6 +185,7 @@ module VulkanMemoryAllocator  ( createAllocator
                               , AllocationCreateInfo(..)
                               , PoolCreateInfo(..)
                               , AllocationInfo(..)
+                              , AllocationInfo2(..)
                               , PFN_vmaCheckDefragmentationBreakFunction
                               , FN_vmaCheckDefragmentationBreakFunction
                               , DefragmentationInfo(..)
@@ -217,6 +228,7 @@ import Vulkan (MemoryRequirements2)
 import Vulkan (PhysicalDeviceMemoryProperties)
 import Vulkan (PhysicalDeviceMemoryProperties2)
 import Vulkan (PhysicalDeviceProperties)
+import Vulkan (PhysicalDeviceProperties2)
 import Vulkan (PhysicalDevice_T)
 import Vulkan (Result)
 import Vulkan.CStruct.Utils (FixedArray)
@@ -255,8 +267,6 @@ import qualified Data.Vector (null)
 import Vulkan.Core10.APIConstants (pattern MAX_MEMORY_HEAPS)
 import Vulkan.Core10.APIConstants (pattern MAX_MEMORY_TYPES)
 import Vulkan.Core10.Enums.Result (pattern SUCCESS)
-import Foreign.C.Types (CChar(..))
-import Foreign.C.Types (CSize(..))
 import Vulkan (Bool32(..))
 import Vulkan (Buffer(..))
 import Vulkan (Image(..))
@@ -279,6 +289,7 @@ import Vulkan.Zero (Zero(..))
 import Control.Monad.IO.Class (MonadIO)
 import Data.Typeable (Typeable)
 import Foreign.C.Types (CChar)
+import Foreign.C.Types (CChar(..))
 import Foreign.C.Types (CFloat)
 import Foreign.C.Types (CFloat(..))
 import Foreign.C.Types (CFloat(CFloat))
@@ -561,28 +572,28 @@ foreign import ccall
   "vmaFindMemoryTypeIndex" ffiVmaFindMemoryTypeIndex
   :: Allocator -> Word32 -> Ptr AllocationCreateInfo -> Ptr Word32 -> IO Result
 
--- | Helps to find memoryTypeIndex, given memoryTypeBits and
+-- | Helps to find @memoryTypeIndex@, given @memoryTypeBits@ and
 -- 'AllocationCreateInfo'.
 --
 -- This algorithm tries to find a memory type that:
 --
--- -   Is allowed by memoryTypeBits.
+-- -   Is allowed by @memoryTypeBits@.
 --
--- -   Contains all the flags from pAllocationCreateInfo->requiredFlags.
+-- -   Contains all the flags from @pAllocationCreateInfo->requiredFlags@.
 --
 -- -   Matches intended usage.
 --
--- -   Has as many flags from pAllocationCreateInfo->preferredFlags as
+-- -   Has as many flags from @pAllocationCreateInfo->preferredFlags@ as
 --     possible.
 --
 -- __Returns__
 --
--- Returns VK_ERROR_FEATURE_NOT_PRESENT if not found. Receiving such result
--- from this function or any other allocating function probably means that
--- your device doesn\'t support any memory type with requested features for
--- the specific type of resource you want to use it for. Please check
--- parameters of your resource, like image layout (OPTIMAL versus LINEAR)
--- or mip level count.
+-- Returns @VK_ERROR_FEATURE_NOT_PRESENT@ if not found. Receiving such
+-- result from this function or any other allocating function probably
+-- means that your device doesn\'t support any memory type with requested
+-- features for the specific type of resource you want to use it for.
+-- Please check parameters of your resource, like image layout (@OPTIMAL@
+-- versus @LINEAR@) or mip level count.
 findMemoryTypeIndex :: forall io
                      . (MonadIO io)
                     => -- No documentation found for Nested "vmaFindMemoryTypeIndex" "allocator"
@@ -614,12 +625,12 @@ foreign import ccall
   "vmaFindMemoryTypeIndexForBufferInfo" ffiVmaFindMemoryTypeIndexForBufferInfo
   :: Allocator -> Ptr (SomeStruct BufferCreateInfo) -> Ptr AllocationCreateInfo -> Ptr Word32 -> IO Result
 
--- | Helps to find memoryTypeIndex, given VkBufferCreateInfo and
+-- | Helps to find @memoryTypeIndex@, given @VkBufferCreateInfo@ and
 -- 'AllocationCreateInfo'.
 --
 -- It can be useful e.g. to determine value to be used as
--- /VmaPoolCreateInfo::memoryTypeIndex/. It internally creates a temporary,
--- dummy buffer that never has memory bound.
+-- /VmaPoolCreateInfo::memoryTypeIndex/. It may need to internally create a
+-- temporary, dummy buffer that never has memory bound.
 findMemoryTypeIndexForBufferInfo :: forall a io
                                   . ( Extendss BufferCreateInfo a
                                     , PokeChain a
@@ -654,12 +665,12 @@ foreign import ccall
   "vmaFindMemoryTypeIndexForImageInfo" ffiVmaFindMemoryTypeIndexForImageInfo
   :: Allocator -> Ptr (SomeStruct ImageCreateInfo) -> Ptr AllocationCreateInfo -> Ptr Word32 -> IO Result
 
--- | Helps to find memoryTypeIndex, given VkImageCreateInfo and
+-- | Helps to find @memoryTypeIndex@, given @VkImageCreateInfo@ and
 -- 'AllocationCreateInfo'.
 --
 -- It can be useful e.g. to determine value to be used as
--- /VmaPoolCreateInfo::memoryTypeIndex/. It internally creates a temporary,
--- dummy image that never has memory bound.
+-- /VmaPoolCreateInfo::memoryTypeIndex/. It may need to internally create a
+-- temporary, dummy image that never has memory bound.
 findMemoryTypeIndexForImageInfo :: forall a io
                                  . ( Extendss ImageCreateInfo a
                                    , PokeChain a
@@ -775,6 +786,9 @@ foreign import ccall
 -- +-----------+------------+-----------------------------------------------+
 -- | out       | pPoolStats | Statistics of specified pool.                 |
 -- +-----------+------------+-----------------------------------------------+
+--
+-- Note that when using the pool from multiple threads, returned
+-- information may immediately become outdated.
 getPoolStatistics :: forall io
                    . (MonadIO io)
                   => -- No documentation found for Nested "vmaGetPoolStatistics" "allocator"
@@ -943,24 +957,39 @@ foreign import ccall
 -- __Parameters__
 --
 -- +-----------+-----------------------+-----------------------------------------------+
--- |           | allocator             |                                               |
+-- |           | allocator             | The main allocator object.                    |
 -- +-----------+-----------------------+-----------------------------------------------+
--- |           | pVkMemoryRequirements |                                               |
+-- |           | pVkMemoryRequirements | Requirements for the allocated memory.        |
 -- +-----------+-----------------------+-----------------------------------------------+
--- |           | pCreateInfo           |                                               |
+-- |           | pCreateInfo           | Allocation creation parameters.               |
 -- +-----------+-----------------------+-----------------------------------------------+
 -- | out       | pAllocation           | Handle to allocated memory.                   |
 -- +-----------+-----------------------+-----------------------------------------------+
--- | out       | pAllocationInfo       | Optional. Information about allocated memory. |
--- |           |                       | It can be later fetched using function        |
--- |           |                       | 'getAllocationInfo'.                          |
+-- | out       | pAllocationInfo       | Optional, can be null. Information about      |
+-- |           |                       | allocated memory. It can be also fetched      |
+-- |           |                       | later using 'getAllocationInfo'.              |
 -- +-----------+-----------------------+-----------------------------------------------+
 --
--- You should free the memory using 'freeMemory' or 'freeMemoryPages'.
+-- The function creates a 'Allocation' object without creating a buffer or
+-- an image together with it.
 --
--- It is recommended to use 'allocateMemoryForBuffer',
--- 'allocateMemoryForImage', 'createBuffer', 'createImage' instead whenever
--- possible.
+-- -   It is recommended to use 'allocateMemoryForBuffer',
+--     'allocateMemoryForImage', 'createBuffer', 'createImage' instead
+--     whenever possible.
+--
+-- -   You can also create a buffer or an image later in an existing
+--     allocation using 'createAliasingBuffer2', 'createAliasingImage2'.
+--
+-- -   You can also create a buffer or an image on your own and bind it to
+--     an existing allocation using 'bindBufferMemory2',
+--     'bindImageMemory2'.
+--
+-- You must free the returned allocation object using 'freeMemory' or
+-- 'freeMemoryPages'.
+--
+-- There is also extended version of this function:
+-- 'allocateDedicatedMemory' that offers additional parameter
+-- @pMemoryAllocateNext@.
 allocateMemory :: forall io
                 . (MonadIO io)
                => -- No documentation found for Nested "vmaAllocateMemory" "allocator"
@@ -1000,6 +1029,53 @@ withMemory :: forall io r . MonadIO io => Allocator -> MemoryRequirements -> All
 withMemory allocator pVkMemoryRequirements pCreateInfo b =
   b (allocateMemory allocator pVkMemoryRequirements pCreateInfo)
     (\(o0, _) -> freeMemory allocator o0)
+
+
+foreign import ccall
+#if !defined(SAFE_FOREIGN_CALLS)
+  unsafe
+#endif
+  "vmaAllocateDedicatedMemory" ffiVmaAllocateDedicatedMemory
+  :: Allocator -> Ptr MemoryRequirements -> Ptr AllocationCreateInfo -> Ptr () -> Ptr Allocation -> Ptr AllocationInfo -> IO Result
+
+-- | General purpose allocation of a dedicated memory.
+--
+-- This function is similar 'allocateMemory', but it always allocates
+-- dedicated memory - flag 'ALLOCATION_CREATE_DEDICATED_MEMORY_BIT' is
+-- implied. It offers additional parameter @pMemoryAllocateNext@, which can
+-- be used to attach @pNext@ chain to the @VkMemoryAllocateInfo@ structure.
+-- It can be useful for importing external memory. For more information,
+-- see /Interop with other graphics APIs/.
+allocateDedicatedMemory :: forall io
+                         . (MonadIO io)
+                        => -- No documentation found for Nested "vmaAllocateDedicatedMemory" "allocator"
+                           Allocator
+                        -> -- No documentation found for Nested "vmaAllocateDedicatedMemory" "pVkMemoryRequirements"
+                           ("vkMemoryRequirements" ::: MemoryRequirements)
+                        -> -- No documentation found for Nested "vmaAllocateDedicatedMemory" "pCreateInfo"
+                           AllocationCreateInfo
+                        -> -- No documentation found for Nested "vmaAllocateDedicatedMemory" "pMemoryAllocateNext"
+                           ("memoryAllocateNext" ::: Ptr ())
+                        -> io (Allocation, AllocationInfo)
+allocateDedicatedMemory allocator
+                          vkMemoryRequirements
+                          createInfo
+                          memoryAllocateNext = liftIO . evalContT $ do
+  pVkMemoryRequirements <- ContT $ withCStruct (vkMemoryRequirements)
+  pCreateInfo <- ContT $ withCStruct (createInfo)
+  pPAllocation <- ContT $ bracket (callocBytes @Allocation 8) free
+  pPAllocationInfo <- ContT (withZeroCStruct @AllocationInfo)
+  r <- lift $ traceAroundEvent "vmaAllocateDedicatedMemory" ((ffiVmaAllocateDedicatedMemory)
+                                                               (allocator)
+                                                               pVkMemoryRequirements
+                                                               pCreateInfo
+                                                               (memoryAllocateNext)
+                                                               (pPAllocation)
+                                                               (pPAllocationInfo))
+  lift $ when (r < SUCCESS) (throwIO (VulkanException r))
+  pAllocation <- lift $ peek @Allocation pPAllocation
+  pAllocationInfo <- lift $ peekCStruct @AllocationInfo pPAllocationInfo
+  pure $ (pAllocation, pAllocationInfo)
 
 
 foreign import ccall
@@ -1058,24 +1134,24 @@ allocateMemoryPages allocator
                       createInfo = liftIO . evalContT $ do
   pPVkMemoryRequirements <- ContT $ allocaBytes @MemoryRequirements ((Data.Vector.length (vkMemoryRequirements)) * 24)
   Data.Vector.imapM_ (\i e -> ContT $ pokeCStruct (pPVkMemoryRequirements `plusPtr` (24 * (i)) :: Ptr MemoryRequirements) (e) . ($ ())) (vkMemoryRequirements)
-  pPCreateInfo <- ContT $ allocaBytes @AllocationCreateInfo ((Data.Vector.length (createInfo)) * 48)
-  lift $ Data.Vector.imapM_ (\i e -> poke (pPCreateInfo `plusPtr` (48 * (i)) :: Ptr AllocationCreateInfo) (e)) (createInfo)
+  pPCreateInfo <- ContT $ allocaBytes @AllocationCreateInfo ((Data.Vector.length (createInfo)) * 56)
+  lift $ Data.Vector.imapM_ (\i e -> poke (pPCreateInfo `plusPtr` (56 * (i)) :: Ptr AllocationCreateInfo) (e)) (createInfo)
   let pVkMemoryRequirementsLength = Data.Vector.length $ (vkMemoryRequirements)
   lift $ unless ((Data.Vector.length $ (createInfo)) == pVkMemoryRequirementsLength) $
     throwIO $ IOError Nothing InvalidArgument "" "pCreateInfo and pVkMemoryRequirements must have the same length" Nothing Nothing
-  pPAllocations <- ContT $ bracket (callocBytes @Allocation ((fromIntegral ((fromIntegral pVkMemoryRequirementsLength :: CSize))) * 8)) free
-  pPAllocationInfo <- ContT $ bracket (callocBytes @AllocationInfo ((fromIntegral ((fromIntegral pVkMemoryRequirementsLength :: CSize))) * 56)) free
-  _ <- traverse (\i -> ContT $ pokeZeroCStruct (pPAllocationInfo `advancePtrBytes` (i * 56) :: Ptr AllocationInfo) . ($ ())) [0..(fromIntegral ((fromIntegral pVkMemoryRequirementsLength :: CSize))) - 1]
+  pPAllocations <- ContT $ bracket (callocBytes @Allocation ((fromIntegral (fromIntegral (pVkMemoryRequirementsLength))) * 8)) free
+  pPAllocationInfo <- ContT $ bracket (callocBytes @AllocationInfo ((fromIntegral (fromIntegral (pVkMemoryRequirementsLength))) * 56)) free
+  _ <- traverse (\i -> ContT $ pokeZeroCStruct (pPAllocationInfo `advancePtrBytes` (i * 56) :: Ptr AllocationInfo) . ($ ())) [0..(fromIntegral (fromIntegral (pVkMemoryRequirementsLength))) - 1]
   r <- lift $ traceAroundEvent "vmaAllocateMemoryPages" ((ffiVmaAllocateMemoryPages)
                                                            (allocator)
                                                            (pPVkMemoryRequirements)
                                                            (pPCreateInfo)
-                                                           ((fromIntegral pVkMemoryRequirementsLength :: CSize))
+                                                           (fromIntegral (pVkMemoryRequirementsLength))
                                                            (pPAllocations)
                                                            ((pPAllocationInfo)))
   lift $ when (r < SUCCESS) (throwIO (VulkanException r))
-  pAllocations <- lift $ generateM (fromIntegral ((fromIntegral pVkMemoryRequirementsLength :: CSize))) (\i -> peek @Allocation ((pPAllocations `advancePtrBytes` (8 * (i)) :: Ptr Allocation)))
-  pAllocationInfo <- lift $ generateM (fromIntegral ((fromIntegral pVkMemoryRequirementsLength :: CSize))) (\i -> peekCStruct @AllocationInfo (((pPAllocationInfo) `advancePtrBytes` (56 * (i)) :: Ptr AllocationInfo)))
+  pAllocations <- lift $ generateM (fromIntegral (fromIntegral (pVkMemoryRequirementsLength))) (\i -> peek @Allocation ((pPAllocations `advancePtrBytes` (8 * (i)) :: Ptr Allocation)))
+  pAllocationInfo <- lift $ generateM (fromIntegral (fromIntegral (pVkMemoryRequirementsLength))) (\i -> peekCStruct @AllocationInfo (((pPAllocationInfo) `advancePtrBytes` (56 * (i)) :: Ptr AllocationInfo)))
   pure $ (pAllocations, pAllocationInfo)
 
 -- | A convenience wrapper to make a compatible pair of calls to
@@ -1287,7 +1363,7 @@ freeMemoryPages allocator allocations = liftIO . evalContT $ do
   lift $ Data.Vector.imapM_ (\i e -> poke (pPAllocations `plusPtr` (8 * (i)) :: Ptr Allocation) (e)) (allocations)
   lift $ traceAroundEvent "vmaFreeMemoryPages" ((ffiVmaFreeMemoryPages)
                                                   (allocator)
-                                                  ((fromIntegral (Data.Vector.length $ (allocations)) :: CSize))
+                                                  (fromIntegral ((Data.Vector.length $ (allocations))))
                                                   (pPAllocations))
   pure $ ()
 
@@ -1309,6 +1385,10 @@ foreign import ccall
 -- 'AllocationInfo' structure while creating your resource, from function
 -- 'createBuffer', 'createImage'. You can remember it if you are sure
 -- parameters don\'t change (e.g. due to defragmentation).
+--
+-- There is also a new function 'getAllocationInfo2' that offers extended
+-- information about the allocation, returned using new structure
+-- 'AllocationInfo2'.
 getAllocationInfo :: forall io
                    . (MonadIO io)
                   => -- No documentation found for Nested "vmaGetAllocationInfo" "allocator"
@@ -1323,6 +1403,36 @@ getAllocationInfo allocator allocation = liftIO . evalContT $ do
                                                     (allocation)
                                                     (pPAllocationInfo))
   pAllocationInfo <- lift $ peekCStruct @AllocationInfo pPAllocationInfo
+  pure $ (pAllocationInfo)
+
+
+foreign import ccall
+#if !defined(SAFE_FOREIGN_CALLS)
+  unsafe
+#endif
+  "vmaGetAllocationInfo2" ffiVmaGetAllocationInfo2
+  :: Allocator -> Allocation -> Ptr AllocationInfo2 -> IO ()
+
+-- | Returns extended information about specified allocation.
+--
+-- Current parameters of given allocation are returned in
+-- @pAllocationInfo@. Extended parameters in structure 'AllocationInfo2'
+-- include memory block size and a flag telling whether the allocation has
+-- dedicated memory. It can be useful e.g. for interop with OpenGL.
+getAllocationInfo2 :: forall io
+                    . (MonadIO io)
+                   => -- No documentation found for Nested "vmaGetAllocationInfo2" "allocator"
+                      Allocator
+                   -> -- No documentation found for Nested "vmaGetAllocationInfo2" "allocation"
+                      Allocation
+                   -> io (AllocationInfo2)
+getAllocationInfo2 allocator allocation = liftIO . evalContT $ do
+  pPAllocationInfo <- ContT (withZeroCStruct @AllocationInfo2)
+  lift $ traceAroundEvent "vmaGetAllocationInfo2" ((ffiVmaGetAllocationInfo2)
+                                                     (allocator)
+                                                     (allocation)
+                                                     (pPAllocationInfo))
+  pAllocationInfo <- lift $ peekCStruct @AllocationInfo2 pPAllocationInfo
   pure $ (pAllocationInfo)
 
 
@@ -1660,7 +1770,7 @@ foreign import ccall
 -- +-----------------+--------------------------------------------------------+
 -- | offsets         | If not null, it must point to an array of offsets of   |
 -- |                 | regions to flush, relative to the beginning of         |
--- |                 | respective allocations. Null means all ofsets are      |
+-- |                 | respective allocations. Null means all offsets are     |
 -- |                 | zero.                                                  |
 -- +-----------------+--------------------------------------------------------+
 -- | sizes           | If not null, it must point to an array of sizes of     |
@@ -1736,7 +1846,7 @@ foreign import ccall
 -- +-----------------+--------------------------------------------------------+
 -- | offsets         | If not null, it must point to an array of offsets of   |
 -- |                 | regions to flush, relative to the beginning of         |
--- |                 | respective allocations. Null means all ofsets are      |
+-- |                 | respective allocations. Null means all offsets are     |
 -- |                 | zero.                                                  |
 -- +-----------------+--------------------------------------------------------+
 -- | sizes           | If not null, it must point to an array of sizes of     |
@@ -1790,6 +1900,145 @@ invalidateAllocations allocator
                                                              offsets'
                                                              sizes')
   lift $ when (r < SUCCESS) (throwIO (VulkanException r))
+
+
+foreign import ccall
+#if !defined(SAFE_FOREIGN_CALLS)
+  unsafe
+#endif
+  "vmaCopyMemoryToAllocation" ffiVmaCopyMemoryToAllocation
+  :: Allocator -> Ptr () -> Allocation -> DeviceSize -> DeviceSize -> IO Result
+
+-- | Maps the allocation temporarily if needed, copies data from specified
+-- host pointer to it, and flushes the memory from the host caches if
+-- needed.
+--
+-- __Parameters__
+--
+-- +--------------------------+--------------------------------------------------------+
+-- | allocator                |                                                        |
+-- +--------------------------+--------------------------------------------------------+
+-- | pSrcHostPointer          | Pointer to the host data that become source of the     |
+-- |                          | copy.                                                  |
+-- +--------------------------+--------------------------------------------------------+
+-- | dstAllocation            | Handle to the allocation that becomes destination of   |
+-- |                          | the copy.                                              |
+-- +--------------------------+--------------------------------------------------------+
+-- | dstAllocationLocalOffset | Offset within @dstAllocation@ where to write copied    |
+-- |                          | data, in bytes.                                        |
+-- +--------------------------+--------------------------------------------------------+
+-- | size                     | Number of bytes to copy.                               |
+-- +--------------------------+--------------------------------------------------------+
+--
+-- This is a convenience function that allows to copy data from a host
+-- pointer to an allocation easily. Same behavior can be achieved by
+-- calling 'mapMemory', @memcpy()@, 'unmapMemory', 'flushAllocation'.
+--
+-- This function can be called only for allocations created in a memory
+-- type that has @VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT@ flag. It can be
+-- ensured e.g. by using 'MEMORY_USAGE_AUTO' and
+-- 'ALLOCATION_CREATE_HOST_ACCESS_SEQUENTIAL_WRITE_BIT' or
+-- 'ALLOCATION_CREATE_HOST_ACCESS_RANDOM_BIT'. Otherwise, the function will
+-- fail and generate a Validation Layers error.
+--
+-- @dstAllocationLocalOffset@ is relative to the contents of given
+-- @dstAllocation@. If you mean whole allocation, you should pass 0. Do not
+-- pass allocation\'s offset within device memory block this parameter!
+copyMemoryToAllocation :: forall io
+                        . (MonadIO io)
+                       => -- No documentation found for Nested "vmaCopyMemoryToAllocation" "allocator"
+                          Allocator
+                       -> -- No documentation found for Nested "vmaCopyMemoryToAllocation" "pSrcHostPointer"
+                          ("srcHostPointer" ::: Ptr ())
+                       -> -- No documentation found for Nested "vmaCopyMemoryToAllocation" "dstAllocation"
+                          ("dstAllocation" ::: Allocation)
+                       -> -- No documentation found for Nested "vmaCopyMemoryToAllocation" "dstAllocationLocalOffset"
+                          ("dstAllocationLocalOffset" ::: DeviceSize)
+                       -> -- No documentation found for Nested "vmaCopyMemoryToAllocation" "size"
+                          DeviceSize
+                       -> io ()
+copyMemoryToAllocation allocator
+                         srcHostPointer
+                         dstAllocation
+                         dstAllocationLocalOffset
+                         size = liftIO $ do
+  r <- traceAroundEvent "vmaCopyMemoryToAllocation" ((ffiVmaCopyMemoryToAllocation)
+                                                       (allocator)
+                                                       (srcHostPointer)
+                                                       (dstAllocation)
+                                                       (dstAllocationLocalOffset)
+                                                       (size))
+  when (r < SUCCESS) (throwIO (VulkanException r))
+
+
+foreign import ccall
+#if !defined(SAFE_FOREIGN_CALLS)
+  unsafe
+#endif
+  "vmaCopyAllocationToMemory" ffiVmaCopyAllocationToMemory
+  :: Allocator -> Allocation -> DeviceSize -> Ptr () -> DeviceSize -> IO Result
+
+-- | Invalidates memory in the host caches if needed, maps the allocation
+-- temporarily if needed, and copies data from it to a specified host
+-- pointer.
+--
+-- __Parameters__
+--
+-- +--------------------------+--------------------------------------------------------+
+-- | allocator                |                                                        |
+-- +--------------------------+--------------------------------------------------------+
+-- | srcAllocation            | Handle to the allocation that becomes source of the    |
+-- |                          | copy.                                                  |
+-- +--------------------------+--------------------------------------------------------+
+-- | srcAllocationLocalOffset | Offset within @srcAllocation@ where to read copied     |
+-- |                          | data, in bytes.                                        |
+-- +--------------------------+--------------------------------------------------------+
+-- | pDstHostPointer          | Pointer to the host memory that become destination of  |
+-- |                          | the copy.                                              |
+-- +--------------------------+--------------------------------------------------------+
+-- | size                     | Number of bytes to copy.                               |
+-- +--------------------------+--------------------------------------------------------+
+--
+-- This is a convenience function that allows to copy data from an
+-- allocation to a host pointer easily. Same behavior can be achieved by
+-- calling 'invalidateAllocation', 'mapMemory', @memcpy()@, 'unmapMemory'.
+--
+-- This function should be called only for allocations created in a memory
+-- type that has @VK_MEMORY_PROPERTY_HOST_VISIBLE_BIT@ and
+-- @VK_MEMORY_PROPERTY_HOST_CACHED_BIT@ flag. It can be ensured e.g. by
+-- using 'MEMORY_USAGE_AUTO' and
+-- 'ALLOCATION_CREATE_HOST_ACCESS_RANDOM_BIT'. Otherwise, the function may
+-- fail and generate a Validation Layers error. It may also work very
+-- slowly when reading from an uncached memory.
+--
+-- @srcAllocationLocalOffset@ is relative to the contents of given
+-- @srcAllocation@. If you mean whole allocation, you should pass 0. Do not
+-- pass allocation\'s offset within device memory block as this parameter!
+copyAllocationToMemory :: forall io
+                        . (MonadIO io)
+                       => -- No documentation found for Nested "vmaCopyAllocationToMemory" "allocator"
+                          Allocator
+                       -> -- No documentation found for Nested "vmaCopyAllocationToMemory" "srcAllocation"
+                          ("srcAllocation" ::: Allocation)
+                       -> -- No documentation found for Nested "vmaCopyAllocationToMemory" "srcAllocationLocalOffset"
+                          ("srcAllocationLocalOffset" ::: DeviceSize)
+                       -> -- No documentation found for Nested "vmaCopyAllocationToMemory" "pDstHostPointer"
+                          ("dstHostPointer" ::: Ptr ())
+                       -> -- No documentation found for Nested "vmaCopyAllocationToMemory" "size"
+                          DeviceSize
+                       -> io ()
+copyAllocationToMemory allocator
+                         srcAllocation
+                         srcAllocationLocalOffset
+                         dstHostPointer
+                         size = liftIO $ do
+  r <- traceAroundEvent "vmaCopyAllocationToMemory" ((ffiVmaCopyAllocationToMemory)
+                                                       (allocator)
+                                                       (srcAllocation)
+                                                       (srcAllocationLocalOffset)
+                                                       (dstHostPointer)
+                                                       (size))
+  when (r < SUCCESS) (throwIO (VulkanException r))
 
 
 foreign import ccall
@@ -2268,19 +2517,19 @@ foreign import ccall
 -- __Parameters__
 --
 -- +-----------+-----------------------+-----------------------------------------------+
--- |           | allocator             |                                               |
+-- |           | allocator             | The main allocator object.                    |
 -- +-----------+-----------------------+-----------------------------------------------+
--- |           | pBufferCreateInfo     |                                               |
+-- |           | pBufferCreateInfo     | Buffer creation parameters.                   |
 -- +-----------+-----------------------+-----------------------------------------------+
--- |           | pAllocationCreateInfo |                                               |
+-- |           | pAllocationCreateInfo | Allocation creation parameters.               |
 -- +-----------+-----------------------+-----------------------------------------------+
 -- | out       | pBuffer               | Buffer that was created.                      |
 -- +-----------+-----------------------+-----------------------------------------------+
 -- | out       | pAllocation           | Allocation that was created.                  |
 -- +-----------+-----------------------+-----------------------------------------------+
--- | out       | pAllocationInfo       | Optional. Information about allocated memory. |
--- |           |                       | It can be later fetched using function        |
--- |           |                       | 'getAllocationInfo'.                          |
+-- | out       | pAllocationInfo       | Optional, can be null. Information about      |
+-- |           |                       | allocated memory. It can be also fetched      |
+-- |           |                       | later using 'getAllocationInfo'.              |
 -- +-----------+-----------------------+-----------------------------------------------+
 --
 -- This function automatically:
@@ -2293,20 +2542,19 @@ foreign import ccall
 --
 -- If any of these operations fail, buffer and allocation are not created,
 -- returned value is negative error code, @*pBuffer@ and @*pAllocation@ are
--- null.
+-- returned as null.
 --
 -- If the function succeeded, you must destroy both buffer and allocation
 -- when you no longer need them using either convenience function
 -- 'destroyBuffer' or separately, using @vkDestroyBuffer()@ and
 -- 'freeMemory'.
 --
--- If 'ALLOCATOR_CREATE_KHR_DEDICATED_ALLOCATION_BIT' flag was used,
--- VK_KHR_dedicated_allocation extension is used internally to query driver
--- whether it requires or prefers the new buffer to have dedicated
--- allocation. If yes, and if dedicated allocation is possible
--- ('ALLOCATION_CREATE_NEVER_ALLOCATE_BIT' is not used), it creates
--- dedicated allocation for this buffer, just like when using
--- 'ALLOCATION_CREATE_DEDICATED_MEMORY_BIT'.
+-- If VK_KHR_dedicated_allocation extenion or Vulkan version >= 1.1 is
+-- used, the function queries the driver whether it requires or prefers the
+-- new buffer to have dedicated allocation. If yes, and if dedicated
+-- allocation is possible ('ALLOCATION_CREATE_NEVER_ALLOCATE_BIT' is not
+-- used), it creates dedicated allocation for this buffer, just like when
+-- using 'ALLOCATION_CREATE_DEDICATED_MEMORY_BIT'.
 --
 -- Note
 --
@@ -2314,6 +2562,10 @@ foreign import ccall
 -- large buffer, although recommended as a good practice, is out of scope
 -- of this library and could be implemented by the user as a higher-level
 -- logic on top of VMA.
+--
+-- There is also an extended versions of this function available with
+-- additional parameter @pMemoryAllocateNext@ - see
+-- 'createDedicatedBuffer'.
 createBuffer :: forall a io
               . (Extendss BufferCreateInfo a, PokeChain a, MonadIO io)
              => -- No documentation found for Nested "vmaCreateBuffer" "allocator"
@@ -2371,6 +2623,13 @@ foreign import ccall
 -- @minAlignment@ which allows to specify custom, minimum alignment to be
 -- used when placing the buffer inside a larger memory block, which may be
 -- needed e.g. for interop with OpenGL.
+--
+-- /Deprecated/
+--
+-- This function in obsolete since new
+-- /VmaAllocationCreateInfo::minAlignment/ member allows specifying custom
+-- alignment while using any allocation function, like the standard
+-- 'createBuffer'.
 createBufferWithAlignment :: forall a io
                            . ( Extendss BufferCreateInfo a
                              , PokeChain a
@@ -2401,6 +2660,58 @@ createBufferWithAlignment allocator
                                                                  (pPBuffer)
                                                                  (pPAllocation)
                                                                  (pPAllocationInfo))
+  lift $ when (r < SUCCESS) (throwIO (VulkanException r))
+  pBuffer <- lift $ peek @Buffer pPBuffer
+  pAllocation <- lift $ peek @Allocation pPAllocation
+  pAllocationInfo <- lift $ peekCStruct @AllocationInfo pPAllocationInfo
+  pure $ (pBuffer, pAllocation, pAllocationInfo)
+
+
+foreign import ccall
+#if !defined(SAFE_FOREIGN_CALLS)
+  unsafe
+#endif
+  "vmaCreateDedicatedBuffer" ffiVmaCreateDedicatedBuffer
+  :: Allocator -> Ptr (SomeStruct BufferCreateInfo) -> Ptr AllocationCreateInfo -> Ptr () -> Ptr Buffer -> Ptr Allocation -> Ptr AllocationInfo -> IO Result
+
+-- | Creates a dedicated buffer while offering extra parameter
+-- @pMemoryAllocateNext@.
+--
+-- This function is similar 'createBuffer', but it always allocates
+-- dedicated memory for the buffer - flag
+-- 'ALLOCATION_CREATE_DEDICATED_MEMORY_BIT' is implied. It offers
+-- additional parameter @pMemoryAllocateNext@, which can be used to attach
+-- @pNext@ chain to the @VkMemoryAllocateInfo@ structure. It can be useful
+-- for importing external memory. For more information, see /Interop with
+-- other graphics APIs/.
+createDedicatedBuffer :: forall a io
+                       . (Extendss BufferCreateInfo a, PokeChain a, MonadIO io)
+                      => -- No documentation found for Nested "vmaCreateDedicatedBuffer" "allocator"
+                         Allocator
+                      -> -- No documentation found for Nested "vmaCreateDedicatedBuffer" "pBufferCreateInfo"
+                         (BufferCreateInfo a)
+                      -> -- No documentation found for Nested "vmaCreateDedicatedBuffer" "pAllocationCreateInfo"
+                         AllocationCreateInfo
+                      -> -- No documentation found for Nested "vmaCreateDedicatedBuffer" "pMemoryAllocateNext"
+                         ("memoryAllocateNext" ::: Ptr ())
+                      -> io (Buffer, Allocation, AllocationInfo)
+createDedicatedBuffer allocator
+                        bufferCreateInfo
+                        allocationCreateInfo
+                        memoryAllocateNext = liftIO . evalContT $ do
+  pBufferCreateInfo <- ContT $ withCStruct (bufferCreateInfo)
+  pAllocationCreateInfo <- ContT $ withCStruct (allocationCreateInfo)
+  pPBuffer <- ContT $ bracket (callocBytes @Buffer 8) free
+  pPAllocation <- ContT $ bracket (callocBytes @Allocation 8) free
+  pPAllocationInfo <- ContT (withZeroCStruct @AllocationInfo)
+  r <- lift $ traceAroundEvent "vmaCreateDedicatedBuffer" ((ffiVmaCreateDedicatedBuffer)
+                                                             (allocator)
+                                                             (forgetExtensions pBufferCreateInfo)
+                                                             pAllocationCreateInfo
+                                                             (memoryAllocateNext)
+                                                             (pPBuffer)
+                                                             (pPAllocation)
+                                                             (pPAllocationInfo))
   lift $ when (r < SUCCESS) (throwIO (VulkanException r))
   pBuffer <- lift $ peek @Buffer pPBuffer
   pAllocation <- lift $ peek @Allocation pPAllocation
@@ -2583,7 +2894,11 @@ foreign import ccall
   "vmaCreateImage" ffiVmaCreateImage
   :: Allocator -> Ptr (SomeStruct ImageCreateInfo) -> Ptr AllocationCreateInfo -> Ptr Image -> Ptr Allocation -> Ptr AllocationInfo -> IO Result
 
--- | Function similar to 'createBuffer'.
+-- | Function similar to 'createBuffer' but for images.
+--
+-- There is also an extended version of this function available:
+-- 'createDedicatedImage' which offers additional parameter
+-- @pMemoryAllocateNext@.
 createImage :: forall a io
              . (Extendss ImageCreateInfo a, PokeChain a, MonadIO io)
             => -- No documentation found for Nested "vmaCreateImage" "allocator"
@@ -2626,6 +2941,57 @@ withImage :: forall a io r . (Extendss ImageCreateInfo a, PokeChain a, MonadIO i
 withImage allocator pImageCreateInfo pAllocationCreateInfo b =
   b (createImage allocator pImageCreateInfo pAllocationCreateInfo)
     (\(o0, o1, _) -> destroyImage allocator o0 o1)
+
+
+foreign import ccall
+#if !defined(SAFE_FOREIGN_CALLS)
+  unsafe
+#endif
+  "vmaCreateDedicatedImage" ffiVmaCreateDedicatedImage
+  :: Allocator -> Ptr (SomeStruct ImageCreateInfo) -> Ptr AllocationCreateInfo -> Ptr () -> Ptr Image -> Ptr Allocation -> Ptr AllocationInfo -> IO Result
+
+-- | Function similar to 'createDedicatedBuffer' but for images.
+--
+-- This function is similar 'createImage', but it always allocates
+-- dedicated memory for the image - flag
+-- 'ALLOCATION_CREATE_DEDICATED_MEMORY_BIT' is implied. It offers
+-- additional parameter @pMemoryAllocateNext@, which can be used to attach
+-- @pNext@ chain to the @VkMemoryAllocateInfo@ structure. It can be useful
+-- for importing external memory. For more information, see /Interop with
+-- other graphics APIs/.
+createDedicatedImage :: forall a io
+                      . (Extendss ImageCreateInfo a, PokeChain a, MonadIO io)
+                     => -- No documentation found for Nested "vmaCreateDedicatedImage" "allocator"
+                        Allocator
+                     -> -- No documentation found for Nested "vmaCreateDedicatedImage" "pImageCreateInfo"
+                        (ImageCreateInfo a)
+                     -> -- No documentation found for Nested "vmaCreateDedicatedImage" "pAllocationCreateInfo"
+                        AllocationCreateInfo
+                     -> -- No documentation found for Nested "vmaCreateDedicatedImage" "pMemoryAllocateNext"
+                        ("memoryAllocateNext" ::: Ptr ())
+                     -> io (Image, Allocation, AllocationInfo)
+createDedicatedImage allocator
+                       imageCreateInfo
+                       allocationCreateInfo
+                       memoryAllocateNext = liftIO . evalContT $ do
+  pImageCreateInfo <- ContT $ withCStruct (imageCreateInfo)
+  pAllocationCreateInfo <- ContT $ withCStruct (allocationCreateInfo)
+  pPImage <- ContT $ bracket (callocBytes @Image 8) free
+  pPAllocation <- ContT $ bracket (callocBytes @Allocation 8) free
+  pPAllocationInfo <- ContT (withZeroCStruct @AllocationInfo)
+  r <- lift $ traceAroundEvent "vmaCreateDedicatedImage" ((ffiVmaCreateDedicatedImage)
+                                                            (allocator)
+                                                            (forgetExtensions pImageCreateInfo)
+                                                            pAllocationCreateInfo
+                                                            (memoryAllocateNext)
+                                                            (pPImage)
+                                                            (pPAllocation)
+                                                            (pPAllocationInfo))
+  lift $ when (r < SUCCESS) (throwIO (VulkanException r))
+  pImage <- lift $ peek @Image pPImage
+  pAllocation <- lift $ peek @Allocation pPAllocation
+  pAllocationInfo <- lift $ peekCStruct @AllocationInfo pPAllocationInfo
+  pure $ (pImage, pAllocation, pAllocationInfo)
 
 
 foreign import ccall
@@ -3254,6 +3620,11 @@ type FN_vkGetPhysicalDeviceProperties = Ptr PhysicalDevice_T -> ("pProperties" :
 type PFN_vkGetPhysicalDeviceProperties = FunPtr FN_vkGetPhysicalDeviceProperties
 
 
+type FN_vkGetPhysicalDeviceProperties2KHR = Ptr PhysicalDevice_T -> ("pProperties" ::: Ptr (SomeStruct PhysicalDeviceProperties2)) -> IO ()
+-- No documentation found for TopLevel "PFN_vkGetPhysicalDeviceProperties2KHR"
+type PFN_vkGetPhysicalDeviceProperties2KHR = FunPtr FN_vkGetPhysicalDeviceProperties2KHR
+
+
 type FN_vkGetDeviceProcAddr = Ptr Device_T -> ("pName" ::: Ptr CChar) -> IO PFN_vkVoidFunction
 -- No documentation found for TopLevel "PFN_vkGetDeviceProcAddr"
 type PFN_vkGetDeviceProcAddr = FunPtr FN_vkGetDeviceProcAddr
@@ -3289,9 +3660,19 @@ type FN_vkGetDeviceBufferMemoryRequirements = Ptr Device_T -> ("pInfo" ::: Ptr D
 type PFN_vkGetDeviceBufferMemoryRequirements = FunPtr FN_vkGetDeviceBufferMemoryRequirements
 
 
+type FN_vkGetDeviceBufferMemoryRequirementsKHR = Ptr Device_T -> ("pInfo" ::: Ptr DeviceBufferMemoryRequirements) -> ("pMemoryRequirements" ::: Ptr (SomeStruct MemoryRequirements2)) -> IO ()
+-- No documentation found for TopLevel "PFN_vkGetDeviceBufferMemoryRequirementsKHR"
+type PFN_vkGetDeviceBufferMemoryRequirementsKHR = FunPtr FN_vkGetDeviceBufferMemoryRequirementsKHR
+
+
 type FN_vkGetDeviceImageMemoryRequirements = Ptr Device_T -> ("pInfo" ::: Ptr DeviceImageMemoryRequirements) -> ("pMemoryRequirements" ::: Ptr (SomeStruct MemoryRequirements2)) -> IO ()
 -- No documentation found for TopLevel "PFN_vkGetDeviceImageMemoryRequirements"
 type PFN_vkGetDeviceImageMemoryRequirements = FunPtr FN_vkGetDeviceImageMemoryRequirements
+
+
+type FN_vkGetDeviceImageMemoryRequirementsKHR = Ptr Device_T -> ("pInfo" ::: Ptr DeviceImageMemoryRequirements) -> ("pMemoryRequirements" ::: Ptr (SomeStruct MemoryRequirements2)) -> IO ()
+-- No documentation found for TopLevel "PFN_vkGetDeviceImageMemoryRequirementsKHR"
+type PFN_vkGetDeviceImageMemoryRequirementsKHR = FunPtr FN_vkGetDeviceImageMemoryRequirementsKHR
 
 
 type AllocatorCreateFlags = AllocatorCreateFlagBits
@@ -3332,7 +3713,7 @@ pattern ALLOCATOR_CREATE_EXTERNALLY_SYNCHRONIZED_BIT = AllocatorCreateFlagBits 0
 -- When this flag is set, you can experience following warnings reported by
 -- Vulkan validation layer. You can ignore them.
 --
--- ‍vkBindBufferMemory(): Binding memory to buffer 0x2d but
+-- vkBindBufferMemory(): Binding memory to buffer 0x2d but
 -- vkGetBufferMemoryRequirements() has not been called on that buffer.
 pattern ALLOCATOR_CREATE_KHR_DEDICATED_ALLOCATION_BIT = AllocatorCreateFlagBits 0x00000002
 
@@ -3396,7 +3777,8 @@ pattern ALLOCATOR_CREATE_AMD_DEVICE_COHERENT_MEMORY_BIT = AllocatorCreateFlagBit
 
 -- | Enables usage of \"buffer device address\" feature, which allows you to
 -- use function @vkGetBufferDeviceAddress*@ to get raw GPU pointer to a
--- buffer and pass it for usage inside a shader.
+-- buffer and use it in shaders, acceleration structure operations, or
+-- device-address-based commands.
 --
 -- You may set this flag only if you:
 --
@@ -3437,6 +3819,65 @@ pattern ALLOCATOR_CREATE_BUFFER_DEVICE_ADDRESS_BIT = AllocatorCreateFlagBits 0x0
 -- VK_EXT_memory_priority extension.
 pattern ALLOCATOR_CREATE_EXT_MEMORY_PRIORITY_BIT = AllocatorCreateFlagBits 0x00000040
 
+-- | Enables usage of VK_KHR_maintenance4 extension in the library.
+--
+-- You may set this flag only if you found available and enabled this
+-- device extension, along with
+-- @VkPhysicalDeviceMaintenance4FeaturesKHR::maintenance4 == VK_TRUE@,
+-- while creating Vulkan device passed as /VmaAllocatorCreateInfo::device/.
+--
+-- When this flag is set, the library may use
+-- @vkGetDeviceBufferMemoryRequirementsKHR@ and
+-- @vkGetDeviceImageMemoryRequirementsKHR@, avoiding temporary resource
+-- creation.
+--
+-- The flag is not needed when /VmaAllocatorCreateInfo::vulkanApiVersion/
+-- @>= VK_API_VERSION_1_3@, because equivalent functionality is used from
+-- core Vulkan 1.3.
+pattern ALLOCATOR_CREATE_KHR_MAINTENANCE4_BIT = AllocatorCreateFlagBits 0x00000080
+
+-- | Enables usage of VK_KHR_maintenance5 extension in the library.
+--
+-- You should set this flag only if the maintenance5 feature was enabled
+-- while creating Vulkan device passed as /VmaAllocatorCreateInfo::device/,
+-- either via core Vulkan 1.4 with
+-- @VkPhysicalDeviceVulkan14Features::maintenance5 == VK_TRUE@, or via
+-- VK_KHR_maintenance5 extension with
+-- @VkPhysicalDeviceMaintenance5FeaturesKHR::maintenance5 == VK_TRUE@.
+--
+-- When this flag is set, the library uses extended buffer usage flags
+-- provided via @VkBufferUsageFlags2CreateInfoKHR@ in the @pNext@ chain of
+-- @VkBufferCreateInfo@. The same behavior can alternatively be enabled
+-- with 'ALLOCATOR_CREATE_KHR_EXTENDED_FLAGS_BIT'.
+pattern ALLOCATOR_CREATE_KHR_MAINTENANCE5_BIT = AllocatorCreateFlagBits 0x00000100
+
+-- | Enables usage of VK_KHR_external_memory_win32 extension in the library.
+--
+-- You should set this flag if you found available and enabled this device
+-- extension, while creating Vulkan device passed as
+-- /VmaAllocatorCreateInfo::device/.
+--
+-- When this flag is set, the library imports @vkGetMemoryWin32HandleKHR@
+-- for use by /vmaGetMemoryWin32Handle()/ and /vmaGetMemoryWin32Handle2()/.
+--
+-- For more information, see /Interop with other graphics APIs/.
+pattern ALLOCATOR_CREATE_KHR_EXTERNAL_MEMORY_WIN32_BIT = AllocatorCreateFlagBits 0x00000200
+
+-- | Enables usage of VK_KHR_extended_flags extension in the library.
+--
+-- You should set this flag only if you found available and enabled this
+-- device extension, along with
+-- @VkPhysicalDeviceExtendedFlagsFeaturesKHR::extendedFlags == VK_TRUE@,
+-- while creating Vulkan device passed as /VmaAllocatorCreateInfo::device/.
+--
+-- When this flag is set, the library uses extended buffer and image flags
+-- provided via @VkBufferUsageFlags2CreateInfoKHR@,
+-- @VkImageCreateFlags2CreateInfoKHR@, and
+-- @VkImageUsageFlags2CreateInfoKHR@. For
+-- @VkBufferUsageFlags2CreateInfoKHR@, this flag can be used as an
+-- alternative to 'ALLOCATOR_CREATE_KHR_MAINTENANCE5_BIT'.
+pattern ALLOCATOR_CREATE_KHR_EXTENDED_FLAGS_BIT = AllocatorCreateFlagBits 0x00000400
+
 conNameAllocatorCreateFlagBits :: String
 conNameAllocatorCreateFlagBits = "AllocatorCreateFlagBits"
 
@@ -3472,6 +3913,22 @@ showTableAllocatorCreateFlagBits =
   ,
     ( ALLOCATOR_CREATE_EXT_MEMORY_PRIORITY_BIT
     , "EXT_MEMORY_PRIORITY_BIT"
+    )
+  ,
+    ( ALLOCATOR_CREATE_KHR_MAINTENANCE4_BIT
+    , "KHR_MAINTENANCE4_BIT"
+    )
+  ,
+    ( ALLOCATOR_CREATE_KHR_MAINTENANCE5_BIT
+    , "KHR_MAINTENANCE5_BIT"
+    )
+  ,
+    ( ALLOCATOR_CREATE_KHR_EXTERNAL_MEMORY_WIN32_BIT
+    , "KHR_EXTERNAL_MEMORY_WIN32_BIT"
+    )
+  ,
+    ( ALLOCATOR_CREATE_KHR_EXTENDED_FLAGS_BIT
+    , "KHR_EXTENDED_FLAGS_BIT"
     )
   ]
 
@@ -3658,6 +4115,9 @@ newtype AllocationCreateFlagBits = AllocationCreateFlagBits Flags
 --
 -- Use it for special, big resources, like fullscreen images used as
 -- attachments.
+--
+-- If you use this flag while creating a buffer or an image,
+-- @VkMemoryDedicatedAllocateInfo@ structure is applied if possible.
 pattern ALLOCATION_CREATE_DEDICATED_MEMORY_BIT = AllocationCreateFlagBits 0x00000001
 
 -- | Set this flag to only try to allocate from existing @VkDeviceMemory@
@@ -3763,7 +4223,7 @@ pattern ALLOCATION_CREATE_HOST_ACCESS_SEQUENTIAL_WRITE_BIT = AllocationCreateFla
 --     This includes allocations created in /Custom memory pools/.
 --
 -- Declares that mapped memory can be read, written, and accessed in random
--- order, so a @HOST_CACHED@ memory type is required.
+-- order, so a @HOST_CACHED@ memory type is preferred.
 pattern ALLOCATION_CREATE_HOST_ACCESS_RANDOM_BIT = AllocationCreateFlagBits 0x00000800
 
 -- | Together with 'ALLOCATION_CREATE_HOST_ACCESS_SEQUENTIAL_WRITE_BIT' or
@@ -4479,25 +4939,29 @@ data VulkanFunctions = VulkanFunctions
   , -- | Fetch \"vkBindImageMemory2\" on Vulkan >= 1.1, fetch
     -- \"vkBindImageMemory2KHR\" when using VK_KHR_bind_memory2 extension.
     vkBindImageMemory2KHR :: PFN_vkBindImageMemory2KHR
-  , 
+  , -- No documentation found for Nested "VmaVulkanFunctions" "vkGetPhysicalDeviceMemoryProperties2KHR"
     vkGetPhysicalDeviceMemoryProperties2KHR :: PFN_vkGetPhysicalDeviceMemoryProperties2KHR
   , -- | Fetch from \"vkGetDeviceBufferMemoryRequirements\" on Vulkan >= 1.3, but
     -- you can also fetch it from \"vkGetDeviceBufferMemoryRequirementsKHR\" if
     -- you enabled extension VK_KHR_maintenance4.
-    vkGetDeviceBufferMemoryRequirements :: PFN_vkGetDeviceBufferMemoryRequirements
+    vkGetDeviceBufferMemoryRequirements :: PFN_vkGetDeviceBufferMemoryRequirementsKHR
   , -- | Fetch from \"vkGetDeviceImageMemoryRequirements\" on Vulkan >= 1.3, but
     -- you can also fetch it from \"vkGetDeviceImageMemoryRequirementsKHR\" if
     -- you enabled extension VK_KHR_maintenance4.
-    vkGetDeviceImageMemoryRequirements :: PFN_vkGetDeviceImageMemoryRequirements
+    vkGetDeviceImageMemoryRequirements :: PFN_vkGetDeviceImageMemoryRequirementsKHR
+  , 
+    vkGetMemoryWin32HandleKHR :: Ptr ()
+  , -- No documentation found for Nested "VmaVulkanFunctions" "vkGetPhysicalDeviceProperties2KHR"
+    vkGetPhysicalDeviceProperties2KHR :: PFN_vkGetPhysicalDeviceProperties2KHR
   }
-  deriving (Typeable, Eq)
+  deriving (Typeable)
 #if defined(GENERIC_INSTANCES)
 deriving instance Generic (VulkanFunctions)
 #endif
 deriving instance Show VulkanFunctions
 
 instance ToCStruct VulkanFunctions where
-  withCStruct x f = allocaBytes 208 $ \p -> pokeCStruct p x (f p)
+  withCStruct x f = allocaBytes 224 $ \p -> pokeCStruct p x (f p)
   pokeCStruct p VulkanFunctions{..} f = do
     poke ((p `plusPtr` 0 :: Ptr PFN_vkGetInstanceProcAddr)) (vkGetInstanceProcAddr)
     poke ((p `plusPtr` 8 :: Ptr PFN_vkGetDeviceProcAddr)) (vkGetDeviceProcAddr)
@@ -4523,10 +4987,12 @@ instance ToCStruct VulkanFunctions where
     poke ((p `plusPtr` 168 :: Ptr PFN_vkBindBufferMemory2KHR)) (vkBindBufferMemory2KHR)
     poke ((p `plusPtr` 176 :: Ptr PFN_vkBindImageMemory2KHR)) (vkBindImageMemory2KHR)
     poke ((p `plusPtr` 184 :: Ptr PFN_vkGetPhysicalDeviceMemoryProperties2KHR)) (vkGetPhysicalDeviceMemoryProperties2KHR)
-    poke ((p `plusPtr` 192 :: Ptr PFN_vkGetDeviceBufferMemoryRequirements)) (vkGetDeviceBufferMemoryRequirements)
-    poke ((p `plusPtr` 200 :: Ptr PFN_vkGetDeviceImageMemoryRequirements)) (vkGetDeviceImageMemoryRequirements)
+    poke ((p `plusPtr` 192 :: Ptr PFN_vkGetDeviceBufferMemoryRequirementsKHR)) (vkGetDeviceBufferMemoryRequirements)
+    poke ((p `plusPtr` 200 :: Ptr PFN_vkGetDeviceImageMemoryRequirementsKHR)) (vkGetDeviceImageMemoryRequirements)
+    poke ((p `plusPtr` 208 :: Ptr (Ptr ()))) (vkGetMemoryWin32HandleKHR)
+    poke ((p `plusPtr` 216 :: Ptr PFN_vkGetPhysicalDeviceProperties2KHR)) (vkGetPhysicalDeviceProperties2KHR)
     f
-  cStructSize = 208
+  cStructSize = 224
   cStructAlignment = 8
   pokeZeroCStruct _ f = f
 
@@ -4556,8 +5022,10 @@ instance FromCStruct VulkanFunctions where
     vkBindBufferMemory2KHR <- peek @PFN_vkBindBufferMemory2KHR ((p `plusPtr` 168 :: Ptr PFN_vkBindBufferMemory2KHR))
     vkBindImageMemory2KHR <- peek @PFN_vkBindImageMemory2KHR ((p `plusPtr` 176 :: Ptr PFN_vkBindImageMemory2KHR))
     vkGetPhysicalDeviceMemoryProperties2KHR <- peek @PFN_vkGetPhysicalDeviceMemoryProperties2KHR ((p `plusPtr` 184 :: Ptr PFN_vkGetPhysicalDeviceMemoryProperties2KHR))
-    vkGetDeviceBufferMemoryRequirements <- peek @PFN_vkGetDeviceBufferMemoryRequirements ((p `plusPtr` 192 :: Ptr PFN_vkGetDeviceBufferMemoryRequirements))
-    vkGetDeviceImageMemoryRequirements <- peek @PFN_vkGetDeviceImageMemoryRequirements ((p `plusPtr` 200 :: Ptr PFN_vkGetDeviceImageMemoryRequirements))
+    vkGetDeviceBufferMemoryRequirements <- peek @PFN_vkGetDeviceBufferMemoryRequirementsKHR ((p `plusPtr` 192 :: Ptr PFN_vkGetDeviceBufferMemoryRequirementsKHR))
+    vkGetDeviceImageMemoryRequirements <- peek @PFN_vkGetDeviceImageMemoryRequirementsKHR ((p `plusPtr` 200 :: Ptr PFN_vkGetDeviceImageMemoryRequirementsKHR))
+    vkGetMemoryWin32HandleKHR <- peek @(Ptr ()) ((p `plusPtr` 208 :: Ptr (Ptr ())))
+    vkGetPhysicalDeviceProperties2KHR <- peek @PFN_vkGetPhysicalDeviceProperties2KHR ((p `plusPtr` 216 :: Ptr PFN_vkGetPhysicalDeviceProperties2KHR))
     pure $ VulkanFunctions
              vkGetInstanceProcAddr
              vkGetDeviceProcAddr
@@ -4585,15 +5053,19 @@ instance FromCStruct VulkanFunctions where
              vkGetPhysicalDeviceMemoryProperties2KHR
              vkGetDeviceBufferMemoryRequirements
              vkGetDeviceImageMemoryRequirements
+             vkGetMemoryWin32HandleKHR
+             vkGetPhysicalDeviceProperties2KHR
 
 instance Storable VulkanFunctions where
-  sizeOf ~_ = 208
+  sizeOf ~_ = 224
   alignment ~_ = 8
   peek = peekCStruct
   poke ptr poked = pokeCStruct ptr poked (pure ())
 
 instance Zero VulkanFunctions where
   zero = VulkanFunctions
+           zero
+           zero
            zero
            zero
            zero
@@ -4689,17 +5161,19 @@ data AllocatorCreateInfo = AllocatorCreateInfo
     -- Starting from version 3.0.0 this member is no longer optional, it must
     -- be set!
     instance' :: Ptr Instance_T
-  , -- | Optional. The highest version of Vulkan that the application is designed
-    -- to use.
+  , -- | Optional. Vulkan version that the application uses.
     --
     -- It must be a value in the format as created by macro @VK_MAKE_VERSION@
     -- or a constant like: @VK_API_VERSION_1_1@, @VK_API_VERSION_1_0@. The
     -- patch version number specified is ignored. Only the major and minor
-    -- versions are considered. It must be less or equal (preferably equal) to
-    -- value as passed to @vkCreateInstance@ as
-    -- @VkApplicationInfo::apiVersion@. Only versions 1.0, 1.1, 1.2, 1.3 are
-    -- supported by the current implementation. Leaving it initialized to zero
-    -- is equivalent to @VK_API_VERSION_1_0@.
+    -- versions are considered. Only versions 1.0...1.4 are supported by the
+    -- current implementation. Leaving it initialized to zero is equivalent to
+    -- @VK_API_VERSION_1_0@. It must match the Vulkan version used by the
+    -- application and supported on the selected physical device, so it must be
+    -- no higher than @VkApplicationInfo::apiVersion@ passed to
+    -- @vkCreateInstance@ and no higher than
+    -- @VkPhysicalDeviceProperties::apiVersion@ found on the physical device
+    -- used.
     vulkanApiVersion :: Word32
   , -- | Either null or a pointer to an array of external memory handle types for
     -- each Vulkan memory type.
@@ -5235,6 +5709,21 @@ data AllocationCreateInfo = AllocationCreateInfo
     -- 'ALLOCATION_CREATE_DEDICATED_MEMORY_BIT'. Otherwise, it has the priority
     -- of a memory block where it is placed and this variable is ignored.
     priority :: Float
+  , -- | Additional minimum alignment to be used for this allocation. Can be 0.
+    --
+    -- Leave 0 (default) not to impose any additional alignment. If not 0, it
+    -- must be a power of two.
+    --
+    -- When creating a buffer or an image, specifying a custom alignment is not
+    -- needed in most cases, because Vulkan implementation inspects the
+    -- @CreateInfo@ structure (including intended usage flags) and returns
+    -- required alignment through functions like
+    -- @vkGetBufferMemoryRequirements2@, which VMA automatically uses and
+    -- respects. Extra alignment may be needed in some cases, like when using a
+    -- buffer for acceleration structure scratch
+    -- (@VkPhysicalDeviceAccelerationStructurePropertiesKHR::minAccelerationStructureScratchOffsetAlignment@,
+    -- see also issue #523) or when doing interop with OpenGL.
+    minAlignment :: DeviceSize
   }
   deriving (Typeable)
 #if defined(GENERIC_INSTANCES)
@@ -5243,7 +5732,7 @@ deriving instance Generic (AllocationCreateInfo)
 deriving instance Show AllocationCreateInfo
 
 instance ToCStruct AllocationCreateInfo where
-  withCStruct x f = allocaBytes 48 $ \p -> pokeCStruct p x (f p)
+  withCStruct x f = allocaBytes 56 $ \p -> pokeCStruct p x (f p)
   pokeCStruct p AllocationCreateInfo{..} f = do
     poke ((p `plusPtr` 0 :: Ptr AllocationCreateFlags)) (flags)
     poke ((p `plusPtr` 4 :: Ptr MemoryUsage)) (usage)
@@ -5253,8 +5742,9 @@ instance ToCStruct AllocationCreateInfo where
     poke ((p `plusPtr` 24 :: Ptr Pool)) (pool)
     poke ((p `plusPtr` 32 :: Ptr (Ptr ()))) (userData)
     poke ((p `plusPtr` 40 :: Ptr CFloat)) (CFloat (priority))
+    poke ((p `plusPtr` 48 :: Ptr DeviceSize)) (minAlignment)
     f
-  cStructSize = 48
+  cStructSize = 56
   cStructAlignment = 8
   pokeZeroCStruct p f = do
     poke ((p `plusPtr` 0 :: Ptr AllocationCreateFlags)) (zero)
@@ -5263,6 +5753,7 @@ instance ToCStruct AllocationCreateInfo where
     poke ((p `plusPtr` 12 :: Ptr MemoryPropertyFlags)) (zero)
     poke ((p `plusPtr` 16 :: Ptr Word32)) (zero)
     poke ((p `plusPtr` 40 :: Ptr CFloat)) (CFloat (zero))
+    poke ((p `plusPtr` 48 :: Ptr DeviceSize)) (zero)
     f
 
 instance FromCStruct AllocationCreateInfo where
@@ -5275,6 +5766,7 @@ instance FromCStruct AllocationCreateInfo where
     pool <- peek @Pool ((p `plusPtr` 24 :: Ptr Pool))
     pUserData <- peek @(Ptr ()) ((p `plusPtr` 32 :: Ptr (Ptr ())))
     priority <- peek @CFloat ((p `plusPtr` 40 :: Ptr CFloat))
+    minAlignment <- peek @DeviceSize ((p `plusPtr` 48 :: Ptr DeviceSize))
     pure $ AllocationCreateInfo
              flags
              usage
@@ -5284,15 +5776,17 @@ instance FromCStruct AllocationCreateInfo where
              pool
              pUserData
              (coerce @CFloat @Float priority)
+             minAlignment
 
 instance Storable AllocationCreateInfo where
-  sizeOf ~_ = 48
+  sizeOf ~_ = 56
   alignment ~_ = 8
   peek = peekCStruct
   poke ptr poked = pokeCStruct ptr poked (pure ())
 
 instance Zero AllocationCreateInfo where
   zero = AllocationCreateInfo
+           zero
            zero
            zero
            zero
@@ -5345,9 +5839,17 @@ data PoolCreateInfo = PoolCreateInfo
     -- this pool. Can be 0.
     --
     -- Leave 0 (default) not to impose any additional alignment. If not 0, it
-    -- must be a power of two. It can be useful in cases where alignment
-    -- returned by Vulkan by functions like @vkGetBufferMemoryRequirements@ is
-    -- not enough, e.g. when doing interop with OpenGL.
+    -- must be a power of two.
+    --
+    -- When creating a buffer or an image, specifying a custom alignment is not
+    -- needed in most cases, because Vulkan implementation inspects the
+    -- @CreateInfo@ structure (including intended usage flags) and returns
+    -- required alignment through functions like
+    -- @vkGetBufferMemoryRequirements2@, which VMA automatically uses and
+    -- respects. Extra alignment may be needed in some cases, like when using a
+    -- buffer for acceleration structure scratch
+    -- (@VkPhysicalDeviceAccelerationStructurePropertiesKHR::minAccelerationStructureScratchOffsetAlignment@,
+    -- see also issue #523) or when doing interop with OpenGL.
     minAllocationAlignment :: DeviceSize
   , -- | Additional @pNext@ chain to be attached to @VkMemoryAllocateInfo@ used
     -- for every allocation made by this pool. Optional.
@@ -5436,6 +5938,9 @@ instance Zero PoolCreateInfo where
 --
 -- Parameters of 'Allocation' objects, that can be retrieved using function
 -- 'getAllocationInfo'.
+--
+-- There is also an extended version of this structure that carries
+-- additional parameters: 'AllocationInfo2'.
 data AllocationInfo = AllocationInfo
   { -- | Memory type index that this allocation was allocated from.
     --
@@ -5545,6 +6050,65 @@ instance Zero AllocationInfo where
            zero
            zero
            Nothing
+
+
+-- | VmaAllocationInfo2
+--
+-- Extended parameters of a 'Allocation' object that can be retrieved using
+-- function 'getAllocationInfo2'.
+data AllocationInfo2 = AllocationInfo2
+  { -- | Basic parameters of the allocation.
+    --
+    -- If you need only these, you can use function 'getAllocationInfo' and
+    -- structure 'AllocationInfo' instead.
+    allocationInfo :: AllocationInfo
+  , -- | Size of the @VkDeviceMemory@ block that the allocation belongs to.
+    --
+    -- In case of an allocation with dedicated memory, it will be equal to
+    -- @allocationInfo.size@.
+    blockSize :: DeviceSize
+  , -- | @VK_TRUE@ if the allocation has dedicated memory, @VK_FALSE@ if it was
+    -- placed as part of a larger memory block.
+    --
+    -- When @VK_TRUE@, it also means @VkMemoryDedicatedAllocateInfo@ was used
+    -- when creating the allocation (if VK_KHR_dedicated_allocation extension
+    -- or Vulkan version >= 1.1 is enabled).
+    dedicatedMemory :: Bool
+  }
+  deriving (Typeable)
+#if defined(GENERIC_INSTANCES)
+deriving instance Generic (AllocationInfo2)
+#endif
+deriving instance Show AllocationInfo2
+
+instance ToCStruct AllocationInfo2 where
+  withCStruct x f = allocaBytes 72 $ \p -> pokeCStruct p x (f p)
+  pokeCStruct p AllocationInfo2{..} f = evalContT $ do
+    ContT $ pokeCStruct ((p `plusPtr` 0 :: Ptr AllocationInfo)) (allocationInfo) . ($ ())
+    lift $ poke ((p `plusPtr` 56 :: Ptr DeviceSize)) (blockSize)
+    lift $ poke ((p `plusPtr` 64 :: Ptr Bool32)) (boolToBool32 (dedicatedMemory))
+    lift $ f
+  cStructSize = 72
+  cStructAlignment = 8
+  pokeZeroCStruct p f = evalContT $ do
+    ContT $ pokeCStruct ((p `plusPtr` 0 :: Ptr AllocationInfo)) (zero) . ($ ())
+    lift $ poke ((p `plusPtr` 56 :: Ptr DeviceSize)) (zero)
+    lift $ poke ((p `plusPtr` 64 :: Ptr Bool32)) (boolToBool32 (zero))
+    lift $ f
+
+instance FromCStruct AllocationInfo2 where
+  peekCStruct p = do
+    allocationInfo <- peekCStruct @AllocationInfo ((p `plusPtr` 0 :: Ptr AllocationInfo))
+    blockSize <- peek @DeviceSize ((p `plusPtr` 56 :: Ptr DeviceSize))
+    dedicatedMemory <- peek @Bool32 ((p `plusPtr` 64 :: Ptr Bool32))
+    pure $ AllocationInfo2
+             allocationInfo blockSize (bool32ToBool dedicatedMemory)
+
+instance Zero AllocationInfo2 where
+  zero = AllocationInfo2
+           zero
+           zero
+           zero
 
 
 type FN_vmaCheckDefragmentationBreakFunction = ("pUserData" ::: Ptr ()) -> IO Bool32
