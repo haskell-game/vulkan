@@ -97,7 +97,7 @@ main =
                              ["./Vulkan-Docs/gen/include"]
                              vmaHeader
     enums    <- unitEnums ts ds
-    structs  <- unitStructs ts ds
+    structs  <- inSourceOrder <$> unitStructs ts ds
     commands <- unitCommands ds
     let handles = unitHandles ds
     funcPointers <- unitFuncPointers ds
@@ -116,10 +116,11 @@ main =
           rn <- specRenderedNames spec
           ti <- specTypeInfo spec
           pure (rn, ti)
+      vmaRenderedNames <- structRenderedNames (snd <$> structs)
 
       runInputConst headerInfo
         . runInputConst specTI
-        . runInputConst renderedNames
+        . runInputConst (vmaRenderedNames <> renderedNames)
         . evalStateIO initialRenderState
         $ do
             vkFuns <- vulkanFuncPointers
@@ -140,12 +141,15 @@ main =
               (fmap makeRenderElementInternal . renderFuncPointer)
               vkFuns
             let sortedRenderElems =
-                  snd <$> V.modify (V.sortBy (comparing fst)) renderElems
+                  snd <$> inSourceOrder renderElems
                 segments =
                   [ Segment (ModName "VulkanMemoryAllocator")
                             (sortedRenderElems <> renderedVulkanFuncPointers)
                   ]
             renderSegments getDocumentation "out-vma" segments
+
+inSourceOrder :: Vector (NodeInfo, a) -> Vector (NodeInfo, a)
+inSourceOrder = V.modify (V.sortBy (comparing fst))
 
 marshalParams :: Vector Handle -> Sem r MarshalParams
 marshalParams handles =
@@ -294,6 +298,7 @@ vulkanFuncPointers =
         , "vkGetPhysicalDeviceMemoryProperties"
         , "vkGetPhysicalDeviceMemoryProperties2KHR"
         , "vkGetPhysicalDeviceProperties"
+        , "vkGetPhysicalDeviceProperties2KHR"
         , "vkGetDeviceProcAddr"
         , "vkGetInstanceProcAddr"
         , "vkInvalidateMappedMemoryRanges"

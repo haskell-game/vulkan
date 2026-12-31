@@ -227,6 +227,7 @@ vulkanManifest getVar structStyle RenderParams {..} =
                    , "VkMemoryRequirements2"
                    , "VkImageMemoryRequirementsInfo2"
                    , "VkPhysicalDeviceMemoryProperties2"
+                   , "VkPhysicalDeviceProperties2"
                    ]
           -> someVk n
         _ -> Nothing
