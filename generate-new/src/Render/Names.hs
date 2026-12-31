@@ -2,6 +2,7 @@ module Render.Names
   ( HasRenderedNames
   , withRenderedNames
   , specRenderedNames
+  , structRenderedNames
   , isStructOrUnion
   , getRenderedStruct
   , isNewtype
@@ -51,9 +52,8 @@ instance Monoid RenderedNames where
 specRenderedNames :: HasRenderParams r => Spec t -> Sem r RenderedNames
 specRenderedNames Spec {..} = do
   RenderParams {..} <- input
+  RenderedNames { rnStructs = rnStructs } <- structRenderedNames specStructs
   let
-    rnStructs =
-      Map.fromList [ (mkTyName . sName $ s, s) | s <- toList specStructs ]
     rnUnions = Set.fromList (mkTyName . sName <$> toList specUnions)
     rnEnums  = Set.fromList
       [ mkTyName n
@@ -84,6 +84,15 @@ specRenderedNames Spec {..} = do
     -- TODO: Handle alias cycles!
     rnResolveAlias n = maybe n rnResolveAlias (Map.lookup n aliasMap)
   pure RenderedNames { .. }
+
+structRenderedNames
+  :: (HasRenderParams r, Foldable f) => f Struct -> Sem r RenderedNames
+structRenderedNames structs = do
+  RenderParams {..} <- input
+  pure mempty
+    { rnStructs = Map.fromList
+                    [ (mkTyName . sName $ s, s) | s <- toList structs ]
+    }
 
 withRenderedNames
   :: HasRenderParams r => Spec t -> Sem (Input RenderedNames ': r) a -> Sem r a
