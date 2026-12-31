@@ -1,5 +1,10 @@
 # Change Log
 
+## WIP
+
+- `spirvExtensionRequirements` and `spirvCapabilityRequirements` list the
+  required extensions and their features again. They were missing in 3.27.
+
 ## [3.27] - 2026-06-13
 
 Bump API version to v1.4.351 — first Vulkan 1.4 release,
