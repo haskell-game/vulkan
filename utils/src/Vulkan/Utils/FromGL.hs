@@ -155,18 +155,18 @@ internalFormat = \case
   --
   -- PVRTC
   --
-  GL_COMPRESSED_RGB_PVRTC_2BPPV1_IMG -> Just Vk.FORMAT_PVRTC1_2BPP_UNORM_BLOCK_IMG -- 3-component PVRTC, 16x8 blocks, unsigned normalized
-  GL_COMPRESSED_RGB_PVRTC_4BPPV1_IMG -> Just Vk.FORMAT_PVRTC1_4BPP_UNORM_BLOCK_IMG -- 3-component PVRTC,  8x8 blocks, unsigned normalized
-  GL_COMPRESSED_RGBA_PVRTC_2BPPV1_IMG -> Just Vk.FORMAT_PVRTC1_2BPP_UNORM_BLOCK_IMG -- 4-component PVRTC, 16x8 blocks, unsigned normalized
-  GL_COMPRESSED_RGBA_PVRTC_4BPPV1_IMG -> Just Vk.FORMAT_PVRTC1_4BPP_UNORM_BLOCK_IMG -- 4-component PVRTC,  8x8 blocks, unsigned normalized
-  GL_COMPRESSED_RGBA_PVRTC_2BPPV2_IMG -> Just Vk.FORMAT_PVRTC2_2BPP_UNORM_BLOCK_IMG -- 4-component PVRTC,  8x4 blocks, unsigned normalized
-  GL_COMPRESSED_RGBA_PVRTC_4BPPV2_IMG -> Just Vk.FORMAT_PVRTC2_4BPP_UNORM_BLOCK_IMG -- 4-component PVRTC,  4x4 blocks, unsigned normalized
-  GL_COMPRESSED_SRGB_PVRTC_2BPPV1_EXT -> Just Vk.FORMAT_PVRTC1_2BPP_SRGB_BLOCK_IMG -- 3-component PVRTC, 16x8 blocks, sRGB
-  GL_COMPRESSED_SRGB_PVRTC_4BPPV1_EXT -> Just Vk.FORMAT_PVRTC1_4BPP_SRGB_BLOCK_IMG -- 3-component PVRTC,  8x8 blocks, sRGB
-  GL_COMPRESSED_SRGB_ALPHA_PVRTC_2BPPV1_EXT -> Just Vk.FORMAT_PVRTC1_2BPP_SRGB_BLOCK_IMG -- 4-component PVRTC, 16x8 blocks, sRGB
-  GL_COMPRESSED_SRGB_ALPHA_PVRTC_4BPPV1_EXT -> Just Vk.FORMAT_PVRTC1_4BPP_SRGB_BLOCK_IMG -- 4-component PVRTC,  8x8 blocks, sRGB
-  GL_COMPRESSED_SRGB_ALPHA_PVRTC_2BPPV2_IMG -> Just Vk.FORMAT_PVRTC2_2BPP_SRGB_BLOCK_IMG -- 4-component PVRTC,  8x4 blocks, sRGB
-  GL_COMPRESSED_SRGB_ALPHA_PVRTC_4BPPV2_IMG -> Just Vk.FORMAT_PVRTC2_4BPP_SRGB_BLOCK_IMG -- 4-component PVRTC,  4x4 blocks, sRGB
+  GL_COMPRESSED_RGB_PVRTC_2BPPV1_IMG -> Nothing -- 3-component PVRTC, 16x8 blocks, unsigned normalized
+  GL_COMPRESSED_RGB_PVRTC_4BPPV1_IMG -> Nothing -- 3-component PVRTC,  8x8 blocks, unsigned normalized
+  GL_COMPRESSED_RGBA_PVRTC_2BPPV1_IMG -> Nothing -- 4-component PVRTC, 16x8 blocks, unsigned normalized
+  GL_COMPRESSED_RGBA_PVRTC_4BPPV1_IMG -> Nothing -- 4-component PVRTC,  8x8 blocks, unsigned normalized
+  GL_COMPRESSED_RGBA_PVRTC_2BPPV2_IMG -> Nothing -- 4-component PVRTC,  8x4 blocks, unsigned normalized
+  GL_COMPRESSED_RGBA_PVRTC_4BPPV2_IMG -> Nothing -- 4-component PVRTC,  4x4 blocks, unsigned normalized
+  GL_COMPRESSED_SRGB_PVRTC_2BPPV1_EXT -> Nothing -- 3-component PVRTC, 16x8 blocks, sRGB
+  GL_COMPRESSED_SRGB_PVRTC_4BPPV1_EXT -> Nothing -- 3-component PVRTC,  8x8 blocks, sRGB
+  GL_COMPRESSED_SRGB_ALPHA_PVRTC_2BPPV1_EXT -> Nothing -- 4-component PVRTC, 16x8 blocks, sRGB
+  GL_COMPRESSED_SRGB_ALPHA_PVRTC_4BPPV1_EXT -> Nothing -- 4-component PVRTC,  8x8 blocks, sRGB
+  GL_COMPRESSED_SRGB_ALPHA_PVRTC_2BPPV2_IMG -> Nothing -- 4-component PVRTC,  8x4 blocks, sRGB
+  GL_COMPRESSED_SRGB_ALPHA_PVRTC_4BPPV2_IMG -> Nothing -- 4-component PVRTC,  4x4 blocks, sRGB
 
   --
   -- ASTC

@@ -1,5 +1,11 @@
 # Change Log
 
+## WIP
+
+- Support `vulkan-3.28`, which only has `KHR` and `EXT` extensions.
+  `Vulkan.Utils.FromGL.internalFormat` returns `Nothing` for PVRTC formats,
+  because they need `VK_IMG_format_pvrtc`.
+
 ## [0.5.11.0] - 2026-07-01
 
 A large additive release: helpers for dynamic rendering, dynamic pipeline
