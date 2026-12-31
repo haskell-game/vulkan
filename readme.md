@@ -434,13 +434,18 @@ any version of nixpkgs from the last 3 months should do the trick.
 
 ### Building on Windows with Stack
 
+This doesn't work with GHC 9.12 and older. The module list of `vulkan` is too
+long for a Windows command line. Cabal 3.16 avoids the limit, but Stack uses the
+Cabal version that comes with GHC. Use `cabal-install` 3.16 and GHC 9.4, or newer
+versions of them, instead.
+
 Stack is currently (2020-11-02) bundled with an msys2 installation which is
 too old to use the package repositories (see
 https://github.com/commercialhaskell/stack/issues/5300) so installing the
 Vulkan SDK, `SDL2` and `pkg-config` is not possible with the bundled package
 manager.
 
-Nevertheless, it should be possible to use Stack by adding the following to
+With a newer GHC it should be possible to use Stack by adding the following to
 `stack.yaml` (changed appropriately according to SDL2 and VulkanSDK install
 locations) and building after following the instructions above.
 
