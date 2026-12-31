@@ -51,6 +51,6 @@ library
     , sdl2 ==2.5.*
     , text
     , vector
-    , vulkan >=3.6.14 && <3.28
+    , vulkan >=3.6.14 && <3.29
     , vulkan-utils
   default-language: Haskell2010
