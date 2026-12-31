@@ -97,7 +97,7 @@
 --
 -- == New Enums
 --
--- -   'Vulkan.Extensions.VK_NV_cooperative_vector.ComponentTypeKHR'
+-- -   'ComponentTypeKHR'
 --
 -- -   'ScopeKHR'
 --
@@ -153,7 +153,6 @@
 module Vulkan.Extensions.VK_KHR_cooperative_matrix  ( CooperativeMatrixPropertiesKHR
                                                     , PhysicalDeviceCooperativeMatrixFeaturesKHR
                                                     , PhysicalDeviceCooperativeMatrixPropertiesKHR
-                                                    , ScopeKHR
                                                     ) where
 
 import Vulkan.CStruct (FromCStruct)
@@ -182,7 +181,4 @@ instance ToCStruct PhysicalDeviceCooperativeMatrixPropertiesKHR
 instance Show PhysicalDeviceCooperativeMatrixPropertiesKHR
 
 instance FromCStruct PhysicalDeviceCooperativeMatrixPropertiesKHR
-
-
-data ScopeKHR
 

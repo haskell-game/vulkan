@@ -99,7 +99,6 @@ isIntegral =
           , TypeName "size_t"
           , TypeName "VkDeviceSize"
           , TypeName "VkDeviceAddress"
-          , TypeName "VkDeviceOrHostAddressConstAMDX"
           , TypeName "VkDeviceOrHostAddressConstKHR"
           , TypeName "VkDeviceOrHostAddressKHR"
           , TypeName "VkBool32"
@@ -125,11 +124,7 @@ isDefaultableForeignType t =
            , TypeName "DWORD"
            , TypeName "LPCWSTR"
            , Ptr CType.Const (TypeName "SECURITY_ATTRIBUTES")
-           , TypeName "zx_handle_t"
            , TypeName "IOSurfaceRef"
-           , TypeName "NvSciBufAttrList"
-           , TypeName "NvSciBufObj"
-           , TypeName "NvSciSyncAttrList"
            ]
     )
     || case t of
@@ -138,7 +133,7 @@ isDefaultableForeignType t =
 
 -- TODO: These shouldn't be defaultable, probably a spec oversight
 hasUnknownEnum :: CType -> Bool
-hasUnknownEnum = (`elem` [TypeName "VkFormat", TypeName "VkObjectType", TypeName "VkOpticalFlowPerformanceLevelNV", TypeName "VkDataGraphOpticalFlowPerformanceLevelARM"])
+hasUnknownEnum = (`elem` [TypeName "VkFormat", TypeName "VkObjectType"])
 
 -- | Embedded structs that are marked optional="true" but have no Maybe representation;
 -- the zeroed value is the "absent" form. Add new spec entries here when needed.
@@ -155,7 +150,6 @@ isPassAsPointerType' = \case
              , "wl_surface"
              , "Display"
              , "xcb_connection_t"
-             , "AHardwareBuffer"
              , "ANativeWindow"
              , "CAMetalLayer"
              , "SECURITY_ATTRIBUTES"
@@ -163,10 +157,6 @@ isPassAsPointerType' = \case
              , "IDirectFBSurface"
              , "IUnknown"
              , "jobject"
-             , "_screen_buffer"
-             , "_screen_window"
-             , "_screen_context"
-             , "NvSciSyncFence"
              -- This is used in a slightly weird way in
              -- VkGetPipelinePropertiesEXT, Just fall back to having the user
              -- allocate it and assume they know what they're doing

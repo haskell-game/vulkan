@@ -145,9 +145,9 @@ module Vulkan.Extensions.VK_KHR_external_memory_win32  ( getMemoryWin32HandleKHR
                                                        , pattern KHR_EXTERNAL_MEMORY_WIN32_SPEC_VERSION
                                                        , KHR_EXTERNAL_MEMORY_WIN32_EXTENSION_NAME
                                                        , pattern KHR_EXTERNAL_MEMORY_WIN32_EXTENSION_NAME
-                                                       , LPCWSTR
                                                        , HANDLE
                                                        , DWORD
+                                                       , LPCWSTR
                                                        , SECURITY_ATTRIBUTES
                                                        ) where
 
@@ -186,7 +186,6 @@ import Foreign.Ptr (Ptr)
 import Data.Word (Word32)
 import Data.Kind (Type)
 import Control.Monad.Trans.Cont (ContT(..))
-import Vulkan.Extensions.VK_NV_external_memory_win32 (DWORD)
 import Vulkan.Core10.Handles (Device)
 import Vulkan.Core10.Handles (Device(..))
 import Vulkan.Core10.Handles (Device(Device))
@@ -196,10 +195,8 @@ import Vulkan.Core10.Handles (DeviceMemory)
 import Vulkan.Core10.Handles (Device_T)
 import Vulkan.Core11.Enums.ExternalMemoryHandleTypeFlagBits (ExternalMemoryHandleTypeFlagBits)
 import Vulkan.Core11.Enums.ExternalMemoryHandleTypeFlagBits (ExternalMemoryHandleTypeFlagBits(..))
-import Vulkan.Extensions.VK_NV_external_memory_win32 (HANDLE)
 import Vulkan.Core10.Enums.Result (Result)
 import Vulkan.Core10.Enums.Result (Result(..))
-import Vulkan.Extensions.VK_NV_external_memory_win32 (SECURITY_ATTRIBUTES)
 import Vulkan.Core10.Enums.StructureType (StructureType)
 import Vulkan.Exception (VulkanException(..))
 import Vulkan.Core10.Enums.StructureType (StructureType(STRUCTURE_TYPE_EXPORT_MEMORY_WIN32_HANDLE_INFO_KHR))
@@ -207,9 +204,6 @@ import Vulkan.Core10.Enums.StructureType (StructureType(STRUCTURE_TYPE_IMPORT_ME
 import Vulkan.Core10.Enums.StructureType (StructureType(STRUCTURE_TYPE_MEMORY_GET_WIN32_HANDLE_INFO_KHR))
 import Vulkan.Core10.Enums.StructureType (StructureType(STRUCTURE_TYPE_MEMORY_WIN32_HANDLE_PROPERTIES_KHR))
 import Vulkan.Core10.Enums.Result (Result(SUCCESS))
-import Vulkan.Extensions.VK_NV_external_memory_win32 (DWORD)
-import Vulkan.Extensions.VK_NV_external_memory_win32 (HANDLE)
-import Vulkan.Extensions.VK_NV_external_memory_win32 (SECURITY_ATTRIBUTES)
 foreign import ccall
 #if !defined(SAFE_FOREIGN_CALLS)
   unsafe
@@ -385,7 +379,7 @@ getMemoryWin32HandlePropertiesKHR device
 -- -   #VUID-VkImportMemoryWin32HandleInfoKHR-handleType-09861# If
 --     @handleType@ is not @0@, it /must/ be supported for import, as
 --     reported by
---     'Vulkan.Extensions.VK_ARM_tensors.ExternalTensorPropertiesARM',
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkExternalTensorPropertiesARM VkExternalTensorPropertiesARM>,
 --     'Vulkan.Core11.Promoted_From_VK_KHR_external_memory_capabilities.ExternalImageFormatProperties',
 --     or
 --     'Vulkan.Core11.Promoted_From_VK_KHR_external_memory_capabilities.ExternalBufferProperties'
@@ -551,9 +545,7 @@ instance Zero ImportMemoryWin32HandleInfoKHR where
 --
 -- -   #VUID-VkExportMemoryWin32HandleInfoKHR-pAttributes-parameter# If
 --     @pAttributes@ is not @NULL@, @pAttributes@ /must/ be a valid pointer
---     to a valid
---     'Vulkan.Extensions.VK_NV_external_memory_win32.SECURITY_ATTRIBUTES'
---     value
+--     to a valid 'SECURITY_ATTRIBUTES' value
 --
 -- == Structure Chaining
 --
@@ -566,12 +558,10 @@ instance Zero ImportMemoryWin32HandleInfoKHR where
 -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_KHR_external_memory_win32 VK_KHR_external_memory_win32>,
 -- 'Vulkan.Core10.Enums.StructureType.StructureType'
 data ExportMemoryWin32HandleInfoKHR = ExportMemoryWin32HandleInfoKHR
-  { -- | @pAttributes@ is a pointer to a Windows
-    -- 'Vulkan.Extensions.VK_NV_external_memory_win32.SECURITY_ATTRIBUTES'
-    -- structure specifying security attributes of the handle.
+  { -- | @pAttributes@ is a pointer to a Windows 'SECURITY_ATTRIBUTES' structure
+    -- specifying security attributes of the handle.
     attributes :: Ptr SECURITY_ATTRIBUTES
-  , -- | @dwAccess@ is a 'Vulkan.Extensions.VK_NV_external_memory_win32.DWORD'
-    -- specifying access rights of the handle.
+  , -- | @dwAccess@ is a 'DWORD' specifying access rights of the handle.
     dwAccess :: DWORD
   , -- | @name@ is a null-terminated UTF-16 string to associate with the payload
     -- referenced by NT handles exported from the created memory.
@@ -787,5 +777,14 @@ pattern KHR_EXTERNAL_MEMORY_WIN32_EXTENSION_NAME :: forall a . (Eq a, IsString a
 pattern KHR_EXTERNAL_MEMORY_WIN32_EXTENSION_NAME = "VK_KHR_external_memory_win32"
 
 
+type HANDLE = Ptr ()
+
+
+type DWORD = Word32
+
+
 type LPCWSTR = Ptr CWchar
+
+
+data SECURITY_ATTRIBUTES
 

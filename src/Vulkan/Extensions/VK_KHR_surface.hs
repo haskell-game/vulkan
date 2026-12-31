@@ -386,7 +386,6 @@ module Vulkan.Extensions.VK_KHR_surface  ( destroySurfaceKHR
                                                          , ..
                                                          )
                                          , ColorSpaceKHR( COLOR_SPACE_SRGB_NONLINEAR_KHR
-                                                        , COLOR_SPACE_DISPLAY_NATIVE_AMD
                                                         , COLOR_SPACE_EXTENDED_SRGB_NONLINEAR_EXT
                                                         , COLOR_SPACE_PASS_THROUGH_EXT
                                                         , COLOR_SPACE_ADOBERGB_NONLINEAR_EXT
@@ -1374,7 +1373,7 @@ instance Zero SurfaceFormatKHR where
 -- = See Also
 --
 -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_KHR_surface VK_KHR_surface>,
--- 'Vulkan.Extensions.VK_NV_low_latency2.LatencySurfaceCapabilitiesNV',
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkLatencySurfaceCapabilitiesNV VkLatencySurfaceCapabilitiesNV>,
 -- 'Vulkan.Extensions.VK_KHR_surface_maintenance1.SurfacePresentModeCompatibilityKHR',
 -- 'Vulkan.Extensions.VK_KHR_surface_maintenance1.SurfacePresentModeKHR',
 -- 'Vulkan.Extensions.VK_KHR_swapchain.SwapchainCreateInfoKHR',
@@ -1515,9 +1514,10 @@ instance Read PresentModeKHR where
 --     used “as is”. This is intended to allow applications to supply data
 --     for color spaces not described here.
 --
--- -   'COLOR_SPACE_DISPLAY_NATIVE_AMD' specifies support for the display’s
---     native color space. This matches the color space expectations of
---     AMD’s FreeSync2 standard, for displays supporting it.
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkColorSpaceKHR VK_COLOR_SPACE_DISPLAY_NATIVE_AMD>
+--     specifies support for the display’s native color space. This matches
+--     the color space expectations of AMD’s FreeSync2 standard, for
+--     displays supporting it.
 --
 -- In the initial release of the @VK_KHR_surface@ and @VK_KHR_swapchain@
 -- extensions, the token 'COLORSPACE_SRGB_NONLINEAR_KHR' was used. Starting
@@ -1636,9 +1636,6 @@ newtype ColorSpaceKHR = ColorSpaceKHR Int32
 -- No documentation found for Nested "VkColorSpaceKHR" "VK_COLOR_SPACE_SRGB_NONLINEAR_KHR"
 pattern COLOR_SPACE_SRGB_NONLINEAR_KHR = ColorSpaceKHR 0
 
--- No documentation found for Nested "VkColorSpaceKHR" "VK_COLOR_SPACE_DISPLAY_NATIVE_AMD"
-pattern COLOR_SPACE_DISPLAY_NATIVE_AMD = ColorSpaceKHR 1000213000
-
 -- No documentation found for Nested "VkColorSpaceKHR" "VK_COLOR_SPACE_EXTENDED_SRGB_NONLINEAR_EXT"
 pattern COLOR_SPACE_EXTENDED_SRGB_NONLINEAR_EXT = ColorSpaceKHR 1000104014
 
@@ -1683,7 +1680,6 @@ pattern COLOR_SPACE_DISPLAY_P3_NONLINEAR_EXT = ColorSpaceKHR 1000104001
 
 {-# COMPLETE
   COLOR_SPACE_SRGB_NONLINEAR_KHR
-  , COLOR_SPACE_DISPLAY_NATIVE_AMD
   , COLOR_SPACE_EXTENDED_SRGB_NONLINEAR_EXT
   , COLOR_SPACE_PASS_THROUGH_EXT
   , COLOR_SPACE_ADOBERGB_NONLINEAR_EXT
@@ -1712,10 +1708,6 @@ showTableColorSpaceKHR =
   [
     ( COLOR_SPACE_SRGB_NONLINEAR_KHR
     , "SRGB_NONLINEAR_KHR"
-    )
-  ,
-    ( COLOR_SPACE_DISPLAY_NATIVE_AMD
-    , "DISPLAY_NATIVE_AMD"
     )
   ,
     ( COLOR_SPACE_EXTENDED_SRGB_NONLINEAR_EXT
@@ -1911,10 +1903,10 @@ type SurfaceTransformFlagsKHR = SurfaceTransformFlagBitsKHR
 -- = See Also
 --
 -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_KHR_surface VK_KHR_surface>,
--- 'Vulkan.Extensions.VK_QCOM_render_pass_transform.CommandBufferInheritanceRenderPassTransformInfoQCOM',
--- 'Vulkan.Extensions.VK_QCOM_rotated_copy_commands.CopyCommandTransformInfoQCOM',
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkCommandBufferInheritanceRenderPassTransformInfoQCOM VkCommandBufferInheritanceRenderPassTransformInfoQCOM>,
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkCopyCommandTransformInfoQCOM VkCopyCommandTransformInfoQCOM>,
 -- 'Vulkan.Extensions.VK_KHR_display.DisplaySurfaceCreateInfoKHR',
--- 'Vulkan.Extensions.VK_QCOM_render_pass_transform.RenderPassTransformBeginInfoQCOM',
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkRenderPassTransformBeginInfoQCOM VkRenderPassTransformBeginInfoQCOM>,
 -- 'Vulkan.Extensions.VK_EXT_display_surface_counter.SurfaceCapabilities2EXT',
 -- 'SurfaceCapabilitiesKHR', 'SurfaceTransformFlagsKHR',
 -- 'Vulkan.Extensions.VK_KHR_swapchain.SwapchainCreateInfoKHR'

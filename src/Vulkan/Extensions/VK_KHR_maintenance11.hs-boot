@@ -92,8 +92,8 @@
 -- -   Allow @queueFamilyIndexCount@ of 1 in
 --     'Vulkan.Core10.Buffer.BufferCreateInfo',
 --     'Vulkan.Extensions.VK_EXT_image_drm_format_modifier.PhysicalDeviceImageDrmFormatModifierInfoEXT',
---     'Vulkan.Extensions.VK_ARM_tensors.TensorCreateInfoARM', and
---     'Vulkan.Core10.Image.ImageCreateInfo', when @sharingMode@ is
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkTensorCreateInfoARM VkTensorCreateInfoARM>,
+--     and 'Vulkan.Core10.Image.ImageCreateInfo', when @sharingMode@ is
 --     'Vulkan.Core10.Enums.SharingMode.SHARING_MODE_CONCURRENT'.
 --
 -- -   Require @minImageTransferGranularity@ to be (1,1,1) even on

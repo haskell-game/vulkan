@@ -408,31 +408,31 @@
 -- -   Aliased functionality — enums, structures, and commands that are
 --     considered equivalent:
 --
---     -   'Vulkan.Extensions.VK_NV_ray_tracing.RayTracingShaderGroupTypeNV'
+--     -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkRayTracingShaderGroupTypeNV VkRayTracingShaderGroupTypeNV>
 --         ↔ 'RayTracingShaderGroupTypeKHR'
 --
---     -   'Vulkan.Extensions.VK_NV_ray_tracing.getRayTracingShaderGroupHandlesNV'
+--     -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkGetRayTracingShaderGroupHandlesNV vkGetRayTracingShaderGroupHandlesNV>
 --         ↔ 'getRayTracingShaderGroupHandlesKHR'
 --
 -- -   Changed enums, structures, and commands:
 --
---     -   'Vulkan.Extensions.VK_NV_ray_tracing.RayTracingShaderGroupCreateInfoNV'
+--     -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkRayTracingShaderGroupCreateInfoNV VkRayTracingShaderGroupCreateInfoNV>
 --         → 'RayTracingShaderGroupCreateInfoKHR' (added
 --         @pShaderGroupCaptureReplayHandle@)
 --
---     -   'Vulkan.Extensions.VK_NV_ray_tracing.RayTracingPipelineCreateInfoNV'
+--     -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkRayTracingPipelineCreateInfoNV VkRayTracingPipelineCreateInfoNV>
 --         → 'RayTracingPipelineCreateInfoKHR' (changed type of @pGroups@,
 --         added @libraries@, @pLibraryInterface@, and @pDynamicState@)
 --
---     -   'Vulkan.Extensions.VK_NV_ray_tracing.PhysicalDeviceRayTracingPropertiesNV'
+--     -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPhysicalDeviceRayTracingPropertiesNV VkPhysicalDeviceRayTracingPropertiesNV>
 --         → 'PhysicalDeviceRayTracingPipelinePropertiesKHR' (renamed
 --         @maxTriangleCount@ to @maxPrimitiveCount@, added
 --         @shaderGroupHandleCaptureReplaySize@)
 --
---     -   'Vulkan.Extensions.VK_NV_ray_tracing.cmdTraceRaysNV' →
---         'cmdTraceRaysKHR' (params to struct)
+--     -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkCmdTraceRaysNV vkCmdTraceRaysNV>
+--         → 'cmdTraceRaysKHR' (params to struct)
 --
---     -   'Vulkan.Extensions.VK_NV_ray_tracing.createRayTracingPipelinesNV'
+--     -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkCreateRayTracingPipelinesNV vkCreateRayTracingPipelinesNV>
 --         → 'createRayTracingPipelinesKHR' (different struct, changed
 --         functionality)
 --
@@ -473,10 +473,10 @@
 --
 -- -   Functionality removed:
 --
---     -   'Vulkan.Core10.Enums.PipelineCreateFlagBits.PIPELINE_CREATE_DEFER_COMPILE_BIT_NV'
+--     -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPipelineCreateFlagBits VK_PIPELINE_CREATE_DEFER_COMPILE_BIT_NV>
 --
---     -   'Vulkan.Extensions.VK_NV_ray_tracing.compileDeferredNV' command
---         (replaced with @VK_KHR_deferred_host_operations@)
+--     -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkCompileDeferredNV vkCompileDeferredNV>
+--         command (replaced with @VK_KHR_deferred_host_operations@)
 --
 -- (3) What are the changes between the public provisional
 -- (VK_KHR_ray_tracing v8) release and the internal provisional
@@ -579,7 +579,7 @@
 --
 --     -   'Vulkan.Core10.Enums.BufferUsageFlagBits.BUFFER_USAGE_SHADER_BINDING_TABLE_BIT_KHR'
 --         is added as an alias of
---         'Vulkan.Extensions.VK_NV_ray_tracing.BUFFER_USAGE_RAY_TRACING_BIT_NV'
+--         <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkBufferUsageFlagBits VK_BUFFER_USAGE_RAY_TRACING_BIT_NV>
 --         and is required on shader binding table buffers
 --
 --     -   'Vulkan.Core10.Enums.BufferUsageFlagBits.BUFFER_USAGE_STORAGE_BUFFER_BIT'
@@ -732,7 +732,6 @@ module Vulkan.Extensions.VK_KHR_ray_tracing_pipeline  ( PhysicalDeviceRayTracing
                                                       , StridedDeviceAddressRegionKHR
                                                       , TraceRaysIndirectCommandKHR
                                                       , ShaderGroupShaderKHR
-                                                      , RayTracingShaderGroupTypeKHR
                                                       ) where
 
 import Vulkan.CStruct (FromCStruct)
@@ -802,7 +801,4 @@ instance FromCStruct TraceRaysIndirectCommandKHR
 
 
 data ShaderGroupShaderKHR
-
-
-data RayTracingShaderGroupTypeKHR
 

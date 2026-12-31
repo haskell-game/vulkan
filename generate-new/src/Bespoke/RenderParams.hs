@@ -48,7 +48,6 @@ renderParams handles = r
             . ( case parent of
                   "VkPerformanceCounterResultKHR" -> (<> "Counter")
                   "VkDeviceOrHostAddressConstKHR" -> (<> "Const")
-                  "VkDeviceOrHostAddressConstAMDX" -> (<> "ConstAMDX")
                   "VkDescriptorDataEXT" -> articalize
                   "VkResourceDescriptorDataEXT" -> articalize
                   _ -> id
@@ -160,16 +159,6 @@ renderParams handles = r
                 , ("VK_PIPELINE_EXECUTABLE_STATISTIC_FORMAT_INT64_KHR", "i64")
                 , ("VK_PIPELINE_EXECUTABLE_STATISTIC_FORMAT_UINT64_KHR", "u64")
                 , ("VK_PIPELINE_EXECUTABLE_STATISTIC_FORMAT_FLOAT64_KHR", "f64")
-                ]
-            , UnionDiscriminator
-                "VkPerformanceValueDataINTEL"
-                "VkPerformanceValueTypeINTEL"
-                "type"
-                [ ("VK_PERFORMANCE_VALUE_TYPE_UINT32_INTEL", "value32")
-                , ("VK_PERFORMANCE_VALUE_TYPE_UINT64_INTEL", "value64")
-                , ("VK_PERFORMANCE_VALUE_TYPE_FLOAT_INTEL", "valueFloat")
-                , ("VK_PERFORMANCE_VALUE_TYPE_BOOL_INTEL", "valueBool")
-                , ("VK_PERFORMANCE_VALUE_TYPE_STRING_INTEL", "valueString")
                 ]
             , UnionDiscriminator
                 "VkAccelerationStructureGeometryDataKHR"

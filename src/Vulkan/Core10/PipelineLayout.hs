@@ -366,8 +366,8 @@ instance Zero PushConstantRange where
 --     bit set with a @descriptorType@ of
 --     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER',
 --     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_SAMPLED_IMAGE',
---     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_SAMPLE_WEIGHT_IMAGE_QCOM',
---     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_BLOCK_MATCH_IMAGE_QCOM',
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDescriptorType VK_DESCRIPTOR_TYPE_SAMPLE_WEIGHT_IMAGE_QCOM>,
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDescriptorType VK_DESCRIPTOR_TYPE_BLOCK_MATCH_IMAGE_QCOM>,
 --     and
 --     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_UNIFORM_TEXEL_BUFFER',
 --     accessible to any given shader stage across all elements of
@@ -775,10 +775,10 @@ instance Zero PushConstantRange where
 --
 -- -   #VUID-VkPipelineLayoutCreateInfo-descriptorType-02381# The total
 --     number of bindings with a @descriptorType@ of
---     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_ACCELERATION_STRUCTURE_NV'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDescriptorType VK_DESCRIPTOR_TYPE_ACCELERATION_STRUCTURE_NV>
 --     accessible across all shader stages and across all elements of
 --     @pSetLayouts@ /must/ be less than or equal to
---     'Vulkan.Extensions.VK_NV_ray_tracing.PhysicalDeviceRayTracingPropertiesNV'::@maxDescriptorSetAccelerationStructures@
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPhysicalDeviceRayTracingPropertiesNV VkPhysicalDeviceRayTracingPropertiesNV>::@maxDescriptorSetAccelerationStructures@
 --
 -- -   #VUID-VkPipelineLayoutCreateInfo-pImmutableSamplers-03566# The total
 --     number of @pImmutableSamplers@ created with @flags@ containing
@@ -812,37 +812,37 @@ instance Zero PushConstantRange where
 --     of descriptors in descriptor set layouts created without the
 --     'Vulkan.Core10.Enums.DescriptorSetLayoutCreateFlagBits.DESCRIPTOR_SET_LAYOUT_CREATE_UPDATE_AFTER_BIND_POOL_BIT'
 --     bit set with a @descriptorType@ of
---     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_TENSOR_ARM'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDescriptorType VK_DESCRIPTOR_TYPE_TENSOR_ARM>
 --     accessible to any given shader stage across all elements of
 --     @pSetLayouts@ /must/ be less than or equal to
---     'Vulkan.Extensions.VK_ARM_tensors.PhysicalDeviceTensorPropertiesARM'::@maxPerStageDescriptorSetStorageTensors@
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPhysicalDeviceTensorPropertiesARM VkPhysicalDeviceTensorPropertiesARM>::@maxPerStageDescriptorSetStorageTensors@
 --
 -- -   #VUID-VkPipelineLayoutCreateInfo-pSetLayouts-09699# The total number
 --     of descriptors in descriptor set layouts created without the
 --     'Vulkan.Core10.Enums.DescriptorSetLayoutCreateFlagBits.DESCRIPTOR_SET_LAYOUT_CREATE_UPDATE_AFTER_BIND_POOL_BIT'
 --     bit set with a @descriptorType@ of
---     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_TENSOR_ARM'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDescriptorType VK_DESCRIPTOR_TYPE_TENSOR_ARM>
 --     accessible across all shader stages and across all elements of
 --     @pSetLayouts@ /must/ be less than or equal to
---     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#limits-maxDescriptorSetStorageTensors ::maxDescriptorSetStorageTensors>
+--     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#limits-maxDescriptorSetStorageTensors VkPhysicalDeviceTensorPropertiesARM::maxDescriptorSetStorageTensors>
 --
 -- -   #VUID-VkPipelineLayoutCreateInfo-pSetLayouts-09878# The total number
 --     of descriptors of the type
---     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_TENSOR_ARM'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDescriptorType VK_DESCRIPTOR_TYPE_TENSOR_ARM>
 --     accessible across all shader stages and across all elements of
 --     @pSetLayouts@ /must/ be less than or equal to the maximum of
---     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#limits-maxDescriptorSetStorageTensors ::maxDescriptorSetStorageTensors>
+--     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#limits-maxDescriptorSetStorageTensors VkPhysicalDeviceTensorPropertiesARM::maxDescriptorSetStorageTensors>
 --     and
---     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#limits-maxDescriptorSetUpdateAfterBindStorageTensors ::maxDescriptorSetUpdateAfterBindStorageTensors>
+--     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#limits-maxDescriptorSetUpdateAfterBindStorageTensors VkPhysicalDeviceTensorPropertiesARM::maxDescriptorSetUpdateAfterBindStorageTensors>
 --
 -- -   #VUID-VkPipelineLayoutCreateInfo-descriptorType-09879# The total
 --     number of descriptors with a @descriptorType@ of
---     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_TENSOR_ARM'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDescriptorType VK_DESCRIPTOR_TYPE_TENSOR_ARM>
 --     accessible to any given shader stage across all elements of
 --     @pSetLayouts@ /must/ be less than or equal to the maximum of
---     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#limits-maxPerStageDescriptorSetStorageTensors ::maxPerStageDescriptorSetStorageTensors>
+--     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#limits-maxPerStageDescriptorSetStorageTensors VkPhysicalDeviceTensorPropertiesARM::maxPerStageDescriptorSetStorageTensors>
 --     and
---     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#limits-maxPerStageDescriptorUpdateAfterBindStorageTensors ::maxPerStageDescriptorUpdateAfterBindStorageTensors>
+--     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#limits-maxPerStageDescriptorUpdateAfterBindStorageTensors VkPhysicalDeviceTensorPropertiesARM::maxPerStageDescriptorUpdateAfterBindStorageTensors>
 --
 -- -   #VUID-VkPipelineLayoutCreateInfo-flags-13352# If @flags@ has
 --     'Vulkan.Core10.Enums.PipelineLayoutCreateFlagBits.PIPELINE_LAYOUT_CREATE_NO_TASK_SHADER_BIT_KHR'

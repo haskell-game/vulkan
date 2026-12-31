@@ -146,7 +146,6 @@ import Vulkan.Core10.Handles (Device(Device))
 import Vulkan.Dynamic (DeviceCmds(pVkGetDeviceProcAddr))
 import Vulkan.Core10.FundamentalTypes (DeviceSize)
 import Vulkan.Core10.Handles (Device_T)
-import {-# SOURCE #-} Vulkan.Extensions.VK_LUNARG_direct_driver_loading (DirectDriverLoadingListLUNARG)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_metal_objects (ExportMetalObjectCreateInfoEXT)
 import Vulkan.CStruct.Extends (Extends)
 import Vulkan.CStruct.Extends (Extendss)
@@ -1536,11 +1535,11 @@ instance Zero ApplicationInfo where
 -- create persistent callback objects.
 --
 -- An application can add additional drivers by including the
--- 'Vulkan.Extensions.VK_LUNARG_direct_driver_loading.DirectDriverLoadingListLUNARG'
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDirectDriverLoadingListLUNARG VkDirectDriverLoadingListLUNARG>
 -- structure in the @pNext@ chain of the 'InstanceCreateInfo' structure
 -- passed to 'createInstance'.
 --
--- 'Vulkan.Extensions.VK_LUNARG_direct_driver_loading.DirectDriverLoadingListLUNARG'
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDirectDriverLoadingListLUNARG VkDirectDriverLoadingListLUNARG>
 -- allows applications to ship drivers with themselves. Only drivers that
 -- are designed to work with it should be used, such as drivers that
 -- implement Vulkan in software or that implement Vulkan by translating it
@@ -1576,7 +1575,7 @@ instance Zero ApplicationInfo where
 --
 -- -   #VUID-VkInstanceCreateInfo-pNext-09400# If the @pNext@ chain of
 --     'InstanceCreateInfo' includes a
---     'Vulkan.Extensions.VK_LUNARG_direct_driver_loading.DirectDriverLoadingListLUNARG'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDirectDriverLoadingListLUNARG VkDirectDriverLoadingListLUNARG>
 --     structure, the list of enabled extensions in
 --     @ppEnabledExtensionNames@ /must/ contain
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_LUNARG_direct_driver_loading VK_LUNARG_direct_driver_loading>
@@ -1612,7 +1611,7 @@ instance Zero ApplicationInfo where
 --     @NULL@ or a pointer to a valid instance of
 --     'Vulkan.Extensions.VK_EXT_debug_report.DebugReportCallbackCreateInfoEXT',
 --     'Vulkan.Extensions.VK_EXT_debug_utils.DebugUtilsMessengerCreateInfoEXT',
---     'Vulkan.Extensions.VK_LUNARG_direct_driver_loading.DirectDriverLoadingListLUNARG',
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDirectDriverLoadingListLUNARG VkDirectDriverLoadingListLUNARG>,
 --     'Vulkan.Extensions.VK_EXT_metal_objects.ExportMetalObjectCreateInfoEXT',
 --     'Vulkan.Extensions.VK_EXT_layer_settings.LayerSettingsCreateInfoEXT',
 --     'Vulkan.Extensions.VK_EXT_validation_features.ValidationFeaturesEXT',
@@ -1689,7 +1688,6 @@ instance Extensible InstanceCreateInfo where
   getNext InstanceCreateInfo{..} = next
   extends :: forall e b proxy. Typeable e => proxy e -> (Extends InstanceCreateInfo e => b) -> Maybe b
   extends _ f
-    | Just Refl <- eqT @e @DirectDriverLoadingListLUNARG = Just f
     | Just Refl <- eqT @e @ExportMetalObjectCreateInfoEXT = Just f
     | Just Refl <- eqT @e @DebugUtilsMessengerCreateInfoEXT = Just f
     | Just Refl <- eqT @e @LayerSettingsCreateInfoEXT = Just f
@@ -1951,12 +1949,12 @@ instance Zero QueueFamilyProperties where
 -- as device-local.
 --
 -- Memory contents within a tile memory heap, denoted by
--- 'Vulkan.Core10.Enums.MemoryHeapFlagBits.MEMORY_HEAP_TILE_MEMORY_BIT_QCOM',
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkMemoryHeapFlagBits VK_MEMORY_HEAP_TILE_MEMORY_BIT_QCOM>,
 -- are only visible across the command buffers executed in a single command
 -- buffer submission batch within a 'Vulkan.Core10.Queue.queueSubmit' or
 -- 'Vulkan.Core13.Promoted_From_VK_KHR_synchronization2.queueSubmit2' call.
 -- If the
--- 'Vulkan.Extensions.VK_QCOM_tile_memory_heap.PhysicalDeviceTileMemoryHeapPropertiesQCOM'::@queueSubmitBoundary@
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPhysicalDeviceTileMemoryHeapPropertiesQCOM VkPhysicalDeviceTileMemoryHeapPropertiesQCOM>::@queueSubmitBoundary@
 -- property is set, the visibility is extended across all batches in the
 -- submit call. Memory contents are discarded and made undefined after the
 -- respective submission batch or submit call. Tile memory /may/ have
@@ -2030,7 +2028,7 @@ instance Zero QueueFamilyProperties where
 --     |
 --     'Vulkan.Core10.Enums.MemoryPropertyFlagBits.MEMORY_PROPERTY_HOST_COHERENT_BIT'
 --     |
---     'Vulkan.Core10.Enums.MemoryPropertyFlagBits.MEMORY_PROPERTY_DEVICE_COHERENT_BIT_AMD'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkMemoryPropertyFlagBits VK_MEMORY_PROPERTY_DEVICE_COHERENT_BIT_AMD>
 --
 -- -   'Vulkan.Core10.Enums.MemoryPropertyFlagBits.MEMORY_PROPERTY_HOST_VISIBLE_BIT'
 --     |
@@ -2038,11 +2036,11 @@ instance Zero QueueFamilyProperties where
 --     |
 --     'Vulkan.Core10.Enums.MemoryPropertyFlagBits.MEMORY_PROPERTY_HOST_COHERENT_BIT'
 --     |
---     'Vulkan.Core10.Enums.MemoryPropertyFlagBits.MEMORY_PROPERTY_DEVICE_COHERENT_BIT_AMD'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkMemoryPropertyFlagBits VK_MEMORY_PROPERTY_DEVICE_COHERENT_BIT_AMD>
 --
 -- -   'Vulkan.Core10.Enums.MemoryPropertyFlagBits.MEMORY_PROPERTY_DEVICE_LOCAL_BIT'
 --     |
---     'Vulkan.Core10.Enums.MemoryPropertyFlagBits.MEMORY_PROPERTY_DEVICE_COHERENT_BIT_AMD'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkMemoryPropertyFlagBits VK_MEMORY_PROPERTY_DEVICE_COHERENT_BIT_AMD>
 --
 -- -   'Vulkan.Core10.Enums.MemoryPropertyFlagBits.MEMORY_PROPERTY_DEVICE_LOCAL_BIT'
 --     |
@@ -2050,7 +2048,7 @@ instance Zero QueueFamilyProperties where
 --     |
 --     'Vulkan.Core10.Enums.MemoryPropertyFlagBits.MEMORY_PROPERTY_HOST_COHERENT_BIT'
 --     |
---     'Vulkan.Core10.Enums.MemoryPropertyFlagBits.MEMORY_PROPERTY_DEVICE_COHERENT_BIT_AMD'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkMemoryPropertyFlagBits VK_MEMORY_PROPERTY_DEVICE_COHERENT_BIT_AMD>
 --
 -- -   'Vulkan.Core10.Enums.MemoryPropertyFlagBits.MEMORY_PROPERTY_DEVICE_LOCAL_BIT'
 --     |
@@ -2060,15 +2058,15 @@ instance Zero QueueFamilyProperties where
 --     |
 --     'Vulkan.Core10.Enums.MemoryPropertyFlagBits.MEMORY_PROPERTY_HOST_COHERENT_BIT'
 --     |
---     'Vulkan.Core10.Enums.MemoryPropertyFlagBits.MEMORY_PROPERTY_DEVICE_COHERENT_BIT_AMD'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkMemoryPropertyFlagBits VK_MEMORY_PROPERTY_DEVICE_COHERENT_BIT_AMD>
 --
 -- -   'Vulkan.Core10.Enums.MemoryPropertyFlagBits.MEMORY_PROPERTY_HOST_VISIBLE_BIT'
 --     |
 --     'Vulkan.Core10.Enums.MemoryPropertyFlagBits.MEMORY_PROPERTY_HOST_COHERENT_BIT'
 --     |
---     'Vulkan.Core10.Enums.MemoryPropertyFlagBits.MEMORY_PROPERTY_DEVICE_COHERENT_BIT_AMD'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkMemoryPropertyFlagBits VK_MEMORY_PROPERTY_DEVICE_COHERENT_BIT_AMD>
 --     |
---     'Vulkan.Core10.Enums.MemoryPropertyFlagBits.MEMORY_PROPERTY_DEVICE_UNCACHED_BIT_AMD'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkMemoryPropertyFlagBits VK_MEMORY_PROPERTY_DEVICE_UNCACHED_BIT_AMD>
 --
 -- -   'Vulkan.Core10.Enums.MemoryPropertyFlagBits.MEMORY_PROPERTY_HOST_VISIBLE_BIT'
 --     |
@@ -2076,15 +2074,15 @@ instance Zero QueueFamilyProperties where
 --     |
 --     'Vulkan.Core10.Enums.MemoryPropertyFlagBits.MEMORY_PROPERTY_HOST_COHERENT_BIT'
 --     |
---     'Vulkan.Core10.Enums.MemoryPropertyFlagBits.MEMORY_PROPERTY_DEVICE_COHERENT_BIT_AMD'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkMemoryPropertyFlagBits VK_MEMORY_PROPERTY_DEVICE_COHERENT_BIT_AMD>
 --     |
---     'Vulkan.Core10.Enums.MemoryPropertyFlagBits.MEMORY_PROPERTY_DEVICE_UNCACHED_BIT_AMD'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkMemoryPropertyFlagBits VK_MEMORY_PROPERTY_DEVICE_UNCACHED_BIT_AMD>
 --
 -- -   'Vulkan.Core10.Enums.MemoryPropertyFlagBits.MEMORY_PROPERTY_DEVICE_LOCAL_BIT'
 --     |
---     'Vulkan.Core10.Enums.MemoryPropertyFlagBits.MEMORY_PROPERTY_DEVICE_COHERENT_BIT_AMD'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkMemoryPropertyFlagBits VK_MEMORY_PROPERTY_DEVICE_COHERENT_BIT_AMD>
 --     |
---     'Vulkan.Core10.Enums.MemoryPropertyFlagBits.MEMORY_PROPERTY_DEVICE_UNCACHED_BIT_AMD'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkMemoryPropertyFlagBits VK_MEMORY_PROPERTY_DEVICE_UNCACHED_BIT_AMD>
 --
 -- -   'Vulkan.Core10.Enums.MemoryPropertyFlagBits.MEMORY_PROPERTY_DEVICE_LOCAL_BIT'
 --     |
@@ -2092,9 +2090,9 @@ instance Zero QueueFamilyProperties where
 --     |
 --     'Vulkan.Core10.Enums.MemoryPropertyFlagBits.MEMORY_PROPERTY_HOST_COHERENT_BIT'
 --     |
---     'Vulkan.Core10.Enums.MemoryPropertyFlagBits.MEMORY_PROPERTY_DEVICE_COHERENT_BIT_AMD'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkMemoryPropertyFlagBits VK_MEMORY_PROPERTY_DEVICE_COHERENT_BIT_AMD>
 --     |
---     'Vulkan.Core10.Enums.MemoryPropertyFlagBits.MEMORY_PROPERTY_DEVICE_UNCACHED_BIT_AMD'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkMemoryPropertyFlagBits VK_MEMORY_PROPERTY_DEVICE_UNCACHED_BIT_AMD>
 --
 -- -   'Vulkan.Core10.Enums.MemoryPropertyFlagBits.MEMORY_PROPERTY_DEVICE_LOCAL_BIT'
 --     |
@@ -2104,13 +2102,13 @@ instance Zero QueueFamilyProperties where
 --     |
 --     'Vulkan.Core10.Enums.MemoryPropertyFlagBits.MEMORY_PROPERTY_HOST_COHERENT_BIT'
 --     |
---     'Vulkan.Core10.Enums.MemoryPropertyFlagBits.MEMORY_PROPERTY_DEVICE_COHERENT_BIT_AMD'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkMemoryPropertyFlagBits VK_MEMORY_PROPERTY_DEVICE_COHERENT_BIT_AMD>
 --     |
---     'Vulkan.Core10.Enums.MemoryPropertyFlagBits.MEMORY_PROPERTY_DEVICE_UNCACHED_BIT_AMD'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkMemoryPropertyFlagBits VK_MEMORY_PROPERTY_DEVICE_UNCACHED_BIT_AMD>
 --
 -- -   'Vulkan.Core10.Enums.MemoryPropertyFlagBits.MEMORY_PROPERTY_DEVICE_LOCAL_BIT'
 --     |
---     'Vulkan.Core10.Enums.MemoryPropertyFlagBits.MEMORY_PROPERTY_RDMA_CAPABLE_BIT_NV'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkMemoryPropertyFlagBits VK_MEMORY_PROPERTY_RDMA_CAPABLE_BIT_NV>
 --
 -- There /must/ be at least one memory type with both the
 -- 'Vulkan.Core10.Enums.MemoryPropertyFlagBits.MEMORY_PROPERTY_HOST_VISIBLE_BIT'
@@ -2122,7 +2120,7 @@ instance Zero QueueFamilyProperties where
 -- bit set in its @propertyFlags@. If the
 -- <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#features-deviceCoherentMemory deviceCoherentMemory>
 -- feature is enabled, there /must/ be at least one memory type with the
--- 'Vulkan.Core10.Enums.MemoryPropertyFlagBits.MEMORY_PROPERTY_DEVICE_COHERENT_BIT_AMD'
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkMemoryPropertyFlagBits VK_MEMORY_PROPERTY_DEVICE_COHERENT_BIT_AMD>
 -- bit set in its @propertyFlags@.
 --
 -- For each pair of elements __X__ and __Y__ returned in @memoryTypes@,
@@ -2137,9 +2135,9 @@ instance Zero QueueFamilyProperties where
 --     an implementation-specific manner) ; or
 --
 -- -   the @propertyFlags@ members of __Y__ includes
---     'Vulkan.Core10.Enums.MemoryPropertyFlagBits.MEMORY_PROPERTY_DEVICE_COHERENT_BIT_AMD'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkMemoryPropertyFlagBits VK_MEMORY_PROPERTY_DEVICE_COHERENT_BIT_AMD>
 --     or
---     'Vulkan.Core10.Enums.MemoryPropertyFlagBits.MEMORY_PROPERTY_DEVICE_UNCACHED_BIT_AMD'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkMemoryPropertyFlagBits VK_MEMORY_PROPERTY_DEVICE_UNCACHED_BIT_AMD>
 --     and __X__ does not
 --
 -- There is no ordering requirement between __X__ and __Y__ elements for
@@ -2546,7 +2544,7 @@ instance Zero FormatProperties where
 -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_VERSION_1_0 VK_VERSION_1_0>,
 -- 'Vulkan.Core10.FundamentalTypes.DeviceSize',
 -- 'Vulkan.Core10.FundamentalTypes.Extent3D',
--- 'Vulkan.Extensions.VK_NV_external_memory_capabilities.ExternalImageFormatPropertiesNV',
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkExternalImageFormatPropertiesNV VkExternalImageFormatPropertiesNV>,
 -- 'Vulkan.Core11.Promoted_From_VK_KHR_get_physical_device_properties2.ImageFormatProperties2',
 -- 'Vulkan.Core10.Enums.SampleCountFlagBits.SampleCountFlags',
 -- 'getPhysicalDeviceImageFormatProperties'
@@ -2806,12 +2804,12 @@ data PhysicalDeviceFeatures = PhysicalDeviceFeatures
     --     be 0 and 1, respectively.
     --
     -- -   The @exclusiveScissorCount@ member of the
-    --     'Vulkan.Extensions.VK_NV_scissor_exclusive.PipelineViewportExclusiveScissorStateCreateInfoNV'
+    --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPipelineViewportExclusiveScissorStateCreateInfoNV VkPipelineViewportExclusiveScissorStateCreateInfoNV>
     --     structure /must/ be 0 or 1.
     --
     -- -   The @firstExclusiveScissor@ and @exclusiveScissorCount@ parameters
     --     to the
-    --     'Vulkan.Extensions.VK_NV_scissor_exclusive.cmdSetExclusiveScissorNV'
+    --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkCmdSetExclusiveScissorNV vkCmdSetExclusiveScissorNV>
     --     command /must/ be 0 and 1, respectively.
     multiViewport :: Bool
   , -- | #features-samplerAnisotropy# @samplerAnisotropy@ specifies whether

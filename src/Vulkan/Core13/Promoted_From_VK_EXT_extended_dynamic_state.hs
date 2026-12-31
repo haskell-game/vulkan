@@ -458,7 +458,7 @@ foreign import ccall
 --
 -- -   #VUID-vkCmdSetViewportWithCount-commandBuffer-04819# @commandBuffer@
 --     /must/ not have
---     'Vulkan.Extensions.VK_NV_inherited_viewport_scissor.CommandBufferInheritanceViewportScissorInfoNV'::@viewportScissor2D@
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkCommandBufferInheritanceViewportScissorInfoNV VkCommandBufferInheritanceViewportScissorInfoNV>::@viewportScissor2D@
 --     enabled
 --
 -- == Valid Usage (Implicit)
@@ -602,7 +602,7 @@ foreign import ccall
 --
 -- -   #VUID-vkCmdSetScissorWithCount-commandBuffer-04820# @commandBuffer@
 --     /must/ not have
---     'Vulkan.Extensions.VK_NV_inherited_viewport_scissor.CommandBufferInheritanceViewportScissorInfoNV'::@viewportScissor2D@
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkCommandBufferInheritanceViewportScissorInfoNV VkCommandBufferInheritanceViewportScissorInfoNV>::@viewportScissor2D@
 --     enabled
 --
 -- == Valid Usage (Implicit)

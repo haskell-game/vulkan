@@ -78,13 +78,10 @@ brackets marshaledCommands handles = context "brackets" $ do
     , cdBracket "Framebuffer"
     , cdBracket "RenderPass"
     , cdBracket "PipelineCache"
-    , cdBracket "IndirectCommandsLayoutNV"
     , cdBracket "DescriptorUpdateTemplate"
     , cdBracket "SamplerYcbcrConversion"
     , cdBracket "ValidationCacheEXT"
     , cdBracket "AccelerationStructureKHR"
-    , cdBracket "AccelerationStructureNV"
-      --  ^ TODO: remove when generating from a pre 1.2.162 spec
     , cdBracket "SwapchainKHR"
     , cdBracket "DebugReportCallbackEXT"
     , cdBracket "DebugUtilsMessengerEXT"
@@ -92,19 +89,9 @@ brackets marshaledCommands handles = context "brackets" $ do
     , cdBracket "PrivateDataSlot"
     -- , cdBracket "VideoSessionKHR"
     -- , cdBracket "VideoSessionParametersKHR"
-    , cdBracket "CuModuleNVX"
-    , cdBracket "CuFunctionNVX"
-    , cdBracket "BufferCollectionFUCHSIA"
-    , cdBracket "OpticalFlowSessionNV"
     , cdBracket "MicromapEXT"
     , cdBracket "IndirectCommandsLayoutEXT"
     , cdBracket "IndirectExecutionSetEXT"
-    , cdBracket "TensorARM"
-    , cdBracket "TensorViewARM"
-    , cdBracket "DataGraphPipelineSessionARM"
-    , cdBracket "ExternalComputeQueueNV"
-    , cdBracket "GpaSessionAMD"
-    , cdBracket "ShaderInstrumentationARM"
     , pure withCommmandBuffers
     , afBracket "Memory"
     , pure withDescriptorSets
@@ -120,10 +107,6 @@ brackets marshaledCommands handles = context "brackets" $ do
                    "vkCreateRayTracingPipelinesKHR"
                    "vkDestroyPipeline"
                    "vkWithRayTracingPipelinesKHR"
-    , autoBracket' BracketCPS
-                   "vkCreateRayTracingPipelinesNV"
-                   "vkDestroyPipeline"
-                   "vkWithRayTracingPipelinesNV"
     , autoBracket' BracketCPS "vkMapMemory" "vkUnmapMemory" "vkWithMappedMemory"
     , autoBracket' BracketBookend
                    "vkBeginCommandBuffer"
@@ -141,13 +124,6 @@ brackets marshaledCommands handles = context "brackets" $ do
                    "vkCreateShadersEXT"
                    "vkDestroyShaderEXT"
                    "vkWithShadersEXT"
-    -- , cdBracket "SemaphoreSciSyncPoolNV"
-    ] <>
-    [ cdBracket "CudaModuleNV"
-    | "VkCudaModuleNV" `elem` (hName <$> handles)
-    ] <>
-    [ cdBracket "CudaFunctionNV"
-    | "VkCudaFunctionNV" `elem` (hName <$> handles)
     ]
 
   --
@@ -159,8 +135,9 @@ brackets marshaledCommands handles = context "brackets" $ do
         , "VkDisplayKHR"
         , "VkDisplayModeKHR"
         , "VkSurfaceKHR"
-        , "VkPerformanceConfigurationINTEL"
         , "VkPipelineBinaryKHR"
+        , "VkAccelerationStructureNV"
+        , "VkTensorARM"
         ]
       handleNames = hName <$> handles
       -- A crude way of getting all the type names we generate

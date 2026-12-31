@@ -11,16 +11,6 @@ module Vulkan.Core10.Enums.DynamicState  (DynamicState( DYNAMIC_STATE_VIEWPORT
                                                       , DYNAMIC_STATE_STENCIL_REFERENCE
                                                       , DYNAMIC_STATE_DEPTH_CLAMP_RANGE_EXT
                                                       , DYNAMIC_STATE_ATTACHMENT_FEEDBACK_LOOP_ENABLE_EXT
-                                                      , DYNAMIC_STATE_COVERAGE_REDUCTION_MODE_NV
-                                                      , DYNAMIC_STATE_REPRESENTATIVE_FRAGMENT_TEST_ENABLE_NV
-                                                      , DYNAMIC_STATE_SHADING_RATE_IMAGE_ENABLE_NV
-                                                      , DYNAMIC_STATE_COVERAGE_MODULATION_TABLE_NV
-                                                      , DYNAMIC_STATE_COVERAGE_MODULATION_TABLE_ENABLE_NV
-                                                      , DYNAMIC_STATE_COVERAGE_MODULATION_MODE_NV
-                                                      , DYNAMIC_STATE_COVERAGE_TO_COLOR_LOCATION_NV
-                                                      , DYNAMIC_STATE_COVERAGE_TO_COLOR_ENABLE_NV
-                                                      , DYNAMIC_STATE_VIEWPORT_SWIZZLE_NV
-                                                      , DYNAMIC_STATE_VIEWPORT_W_SCALING_ENABLE_NV
                                                       , DYNAMIC_STATE_DEPTH_CLIP_NEGATIVE_ONE_TO_ONE_EXT
                                                       , DYNAMIC_STATE_LINE_STIPPLE_ENABLE_EXT
                                                       , DYNAMIC_STATE_LINE_RASTERIZATION_MODE_EXT
@@ -47,16 +37,11 @@ module Vulkan.Core10.Enums.DynamicState  (DynamicState( DYNAMIC_STATE_VIEWPORT
                                                       , DYNAMIC_STATE_PATCH_CONTROL_POINTS_EXT
                                                       , DYNAMIC_STATE_VERTEX_INPUT_EXT
                                                       , DYNAMIC_STATE_FRAGMENT_SHADING_RATE_KHR
-                                                      , DYNAMIC_STATE_EXCLUSIVE_SCISSOR_NV
-                                                      , DYNAMIC_STATE_EXCLUSIVE_SCISSOR_ENABLE_NV
-                                                      , DYNAMIC_STATE_VIEWPORT_COARSE_SAMPLE_ORDER_NV
-                                                      , DYNAMIC_STATE_VIEWPORT_SHADING_RATE_PALETTE_NV
                                                       , DYNAMIC_STATE_RAY_TRACING_PIPELINE_STACK_SIZE_KHR
                                                       , DYNAMIC_STATE_SAMPLE_LOCATIONS_EXT
                                                       , DYNAMIC_STATE_DISCARD_RECTANGLE_MODE_EXT
                                                       , DYNAMIC_STATE_DISCARD_RECTANGLE_ENABLE_EXT
                                                       , DYNAMIC_STATE_DISCARD_RECTANGLE_EXT
-                                                      , DYNAMIC_STATE_VIEWPORT_W_SCALING_NV
                                                       , DYNAMIC_STATE_LINE_STIPPLE
                                                       , DYNAMIC_STATE_PRIMITIVE_RESTART_ENABLE
                                                       , DYNAMIC_STATE_DEPTH_BIAS_ENABLE
@@ -178,13 +163,13 @@ import GHC.Show (Show(showsPrec))
 --     member @stencilTestEnable@ set to
 --     'Vulkan.Core10.FundamentalTypes.TRUE'
 --
--- -   'DYNAMIC_STATE_VIEWPORT_W_SCALING_NV' specifies that the
---     @pViewportWScalings@ state in
---     'Vulkan.Extensions.VK_NV_clip_space_w_scaling.PipelineViewportWScalingStateCreateInfoNV'
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDynamicState VK_DYNAMIC_STATE_VIEWPORT_W_SCALING_NV>
+--     specifies that the @pViewportWScalings@ state in
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPipelineViewportWScalingStateCreateInfoNV VkPipelineViewportWScalingStateCreateInfoNV>
 --     will be ignored and /must/ be set dynamically with
---     'Vulkan.Extensions.VK_NV_clip_space_w_scaling.cmdSetViewportWScalingNV'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkCmdSetViewportWScalingNV vkCmdSetViewportWScalingNV>
 --     before any draws are performed with a pipeline state with
---     'Vulkan.Extensions.VK_NV_clip_space_w_scaling.PipelineViewportWScalingStateCreateInfoNV'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPipelineViewportWScalingStateCreateInfoNV VkPipelineViewportWScalingStateCreateInfoNV>
 --     member @viewportScalingEnable@ set to
 --     'Vulkan.Core10.FundamentalTypes.TRUE'
 --
@@ -226,34 +211,35 @@ import GHC.Show (Show(showsPrec))
 --     is still indicated by the @sampleLocationsEnable@ member of
 --     'Vulkan.Extensions.VK_EXT_sample_locations.PipelineSampleLocationsStateCreateInfoEXT'.
 --
--- -   'DYNAMIC_STATE_EXCLUSIVE_SCISSOR_NV' specifies that the
---     @pExclusiveScissors@ state in
---     'Vulkan.Extensions.VK_NV_scissor_exclusive.PipelineViewportExclusiveScissorStateCreateInfoNV'
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDynamicState VK_DYNAMIC_STATE_EXCLUSIVE_SCISSOR_NV>
+--     specifies that the @pExclusiveScissors@ state in
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPipelineViewportExclusiveScissorStateCreateInfoNV VkPipelineViewportExclusiveScissorStateCreateInfoNV>
 --     will be ignored and /must/ be set dynamically with
---     'Vulkan.Extensions.VK_NV_scissor_exclusive.cmdSetExclusiveScissorNV'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkCmdSetExclusiveScissorNV vkCmdSetExclusiveScissorNV>
 --     before any drawing commands.
 --
--- -   'DYNAMIC_STATE_EXCLUSIVE_SCISSOR_ENABLE_NV' specifies that the
---     exclusive scissors /must/ be explicitly enabled with
---     'Vulkan.Extensions.VK_NV_scissor_exclusive.cmdSetExclusiveScissorEnableNV'
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDynamicState VK_DYNAMIC_STATE_EXCLUSIVE_SCISSOR_ENABLE_NV>
+--     specifies that the exclusive scissors /must/ be explicitly enabled
+--     with
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkCmdSetExclusiveScissorEnableNV vkCmdSetExclusiveScissorEnableNV>
 --     and the @exclusiveScissorCount@ value in
---     'Vulkan.Extensions.VK_NV_scissor_exclusive.PipelineViewportExclusiveScissorStateCreateInfoNV'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPipelineViewportExclusiveScissorStateCreateInfoNV VkPipelineViewportExclusiveScissorStateCreateInfoNV>
 --     will not implicitly enable them. This is available on
 --     implementations that support at least @specVersion@ @2@ of the
 --     @VK_NV_scissor_exclusive@ extension.
 --
--- -   'DYNAMIC_STATE_VIEWPORT_SHADING_RATE_PALETTE_NV' specifies that the
---     @pShadingRatePalettes@ state in
---     'Vulkan.Extensions.VK_NV_shading_rate_image.PipelineViewportShadingRateImageStateCreateInfoNV'
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDynamicState VK_DYNAMIC_STATE_VIEWPORT_SHADING_RATE_PALETTE_NV>
+--     specifies that the @pShadingRatePalettes@ state in
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPipelineViewportShadingRateImageStateCreateInfoNV VkPipelineViewportShadingRateImageStateCreateInfoNV>
 --     will be ignored and /must/ be set dynamically with
---     'Vulkan.Extensions.VK_NV_shading_rate_image.cmdSetViewportShadingRatePaletteNV'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkCmdSetViewportShadingRatePaletteNV vkCmdSetViewportShadingRatePaletteNV>
 --     before any drawing commands.
 --
--- -   'DYNAMIC_STATE_VIEWPORT_COARSE_SAMPLE_ORDER_NV' specifies that the
---     coarse sample order state in
---     'Vulkan.Extensions.VK_NV_shading_rate_image.PipelineViewportCoarseSampleOrderStateCreateInfoNV'
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDynamicState VK_DYNAMIC_STATE_VIEWPORT_COARSE_SAMPLE_ORDER_NV>
+--     specifies that the coarse sample order state in
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPipelineViewportCoarseSampleOrderStateCreateInfoNV VkPipelineViewportCoarseSampleOrderStateCreateInfoNV>
 --     will be ignored and /must/ be set dynamically with
---     'Vulkan.Extensions.VK_NV_shading_rate_image.cmdSetCoarseSampleOrderNV'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkCmdSetCoarseSampleOrderNV vkCmdSetCoarseSampleOrderNV>
 --     before any drawing commands.
 --
 -- -   'DYNAMIC_STATE_LINE_STIPPLE' specifies that the @lineStippleFactor@
@@ -392,11 +378,11 @@ import GHC.Show (Show(showsPrec))
 -- -   'DYNAMIC_STATE_FRAGMENT_SHADING_RATE_KHR' specifies that state in
 --     'Vulkan.Extensions.VK_KHR_fragment_shading_rate.PipelineFragmentShadingRateStateCreateInfoKHR'
 --     and
---     'Vulkan.Extensions.VK_NV_fragment_shading_rate_enums.PipelineFragmentShadingRateEnumStateCreateInfoNV'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPipelineFragmentShadingRateEnumStateCreateInfoNV VkPipelineFragmentShadingRateEnumStateCreateInfoNV>
 --     will be ignored and /must/ be set dynamically with
 --     'Vulkan.Extensions.VK_KHR_fragment_shading_rate.cmdSetFragmentShadingRateKHR'
 --     or
---     'Vulkan.Extensions.VK_NV_fragment_shading_rate_enums.cmdSetFragmentShadingRateEnumNV'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkCmdSetFragmentShadingRateEnumNV vkCmdSetFragmentShadingRateEnumNV>
 --     before any drawing commands.
 --
 -- -   'DYNAMIC_STATE_RAY_TRACING_PIPELINE_STACK_SIZE_KHR' specifies that
@@ -577,75 +563,76 @@ import GHC.Show (Show(showsPrec))
 --     'Vulkan.Extensions.VK_EXT_depth_clamp_control.cmdSetDepthClampRangeEXT'
 --     before any draw call.
 --
--- -   'DYNAMIC_STATE_VIEWPORT_W_SCALING_ENABLE_NV' specifies that the
---     @viewportWScalingEnable@ state in
---     'Vulkan.Extensions.VK_NV_clip_space_w_scaling.PipelineViewportWScalingStateCreateInfoNV'
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDynamicState VK_DYNAMIC_STATE_VIEWPORT_W_SCALING_ENABLE_NV>
+--     specifies that the @viewportWScalingEnable@ state in
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPipelineViewportWScalingStateCreateInfoNV VkPipelineViewportWScalingStateCreateInfoNV>
 --     will be ignored and /must/ be set dynamically with
---     'Vulkan.Extensions.VK_EXT_extended_dynamic_state3.cmdSetViewportWScalingEnableNV'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkCmdSetViewportWScalingEnableNV vkCmdSetViewportWScalingEnableNV>
 --     before any draw call.
 --
--- -   'DYNAMIC_STATE_VIEWPORT_SWIZZLE_NV' specifies that the
---     @viewportCount@, and @pViewportSwizzles@ states in
---     'Vulkan.Extensions.VK_NV_viewport_swizzle.PipelineViewportSwizzleStateCreateInfoNV'
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDynamicState VK_DYNAMIC_STATE_VIEWPORT_SWIZZLE_NV>
+--     specifies that the @viewportCount@, and @pViewportSwizzles@ states
+--     in
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPipelineViewportSwizzleStateCreateInfoNV VkPipelineViewportSwizzleStateCreateInfoNV>
 --     will be ignored and /must/ be set dynamically with
---     'Vulkan.Extensions.VK_EXT_extended_dynamic_state3.cmdSetViewportSwizzleNV'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkCmdSetViewportSwizzleNV vkCmdSetViewportSwizzleNV>
 --     before any draw call.
 --
--- -   'DYNAMIC_STATE_COVERAGE_TO_COLOR_ENABLE_NV' specifies that the
---     @coverageToColorEnable@ state in
---     'Vulkan.Extensions.VK_NV_fragment_coverage_to_color.PipelineCoverageToColorStateCreateInfoNV'
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDynamicState VK_DYNAMIC_STATE_COVERAGE_TO_COLOR_ENABLE_NV>
+--     specifies that the @coverageToColorEnable@ state in
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPipelineCoverageToColorStateCreateInfoNV VkPipelineCoverageToColorStateCreateInfoNV>
 --     will be ignored and /must/ be set dynamically with
---     'Vulkan.Extensions.VK_EXT_extended_dynamic_state3.cmdSetCoverageToColorEnableNV'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkCmdSetCoverageToColorEnableNV vkCmdSetCoverageToColorEnableNV>
 --     before any draw call.
 --
--- -   'DYNAMIC_STATE_COVERAGE_TO_COLOR_LOCATION_NV' specifies that the
---     @coverageToColorLocation@ state in
---     'Vulkan.Extensions.VK_NV_fragment_coverage_to_color.PipelineCoverageToColorStateCreateInfoNV'
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDynamicState VK_DYNAMIC_STATE_COVERAGE_TO_COLOR_LOCATION_NV>
+--     specifies that the @coverageToColorLocation@ state in
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPipelineCoverageToColorStateCreateInfoNV VkPipelineCoverageToColorStateCreateInfoNV>
 --     will be ignored and /must/ be set dynamically with
---     'Vulkan.Extensions.VK_EXT_extended_dynamic_state3.cmdSetCoverageToColorLocationNV'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkCmdSetCoverageToColorLocationNV vkCmdSetCoverageToColorLocationNV>
 --     before any draw call.
 --
--- -   'DYNAMIC_STATE_COVERAGE_MODULATION_MODE_NV' specifies that the
---     @coverageModulationMode@ state in
---     'Vulkan.Extensions.VK_NV_framebuffer_mixed_samples.PipelineCoverageModulationStateCreateInfoNV'
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDynamicState VK_DYNAMIC_STATE_COVERAGE_MODULATION_MODE_NV>
+--     specifies that the @coverageModulationMode@ state in
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPipelineCoverageModulationStateCreateInfoNV VkPipelineCoverageModulationStateCreateInfoNV>
 --     will be ignored and /must/ be set dynamically with
---     'Vulkan.Extensions.VK_EXT_extended_dynamic_state3.cmdSetCoverageModulationModeNV'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkCmdSetCoverageModulationModeNV vkCmdSetCoverageModulationModeNV>
 --     before any draw call.
 --
--- -   'DYNAMIC_STATE_COVERAGE_MODULATION_TABLE_ENABLE_NV' specifies that
---     the @coverageModulationTableEnable@ state in
---     'Vulkan.Extensions.VK_NV_framebuffer_mixed_samples.PipelineCoverageModulationStateCreateInfoNV'
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDynamicState VK_DYNAMIC_STATE_COVERAGE_MODULATION_TABLE_ENABLE_NV>
+--     specifies that the @coverageModulationTableEnable@ state in
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPipelineCoverageModulationStateCreateInfoNV VkPipelineCoverageModulationStateCreateInfoNV>
 --     will be ignored and /must/ be set dynamically with
---     'Vulkan.Extensions.VK_EXT_extended_dynamic_state3.cmdSetCoverageModulationTableEnableNV'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkCmdSetCoverageModulationTableEnableNV vkCmdSetCoverageModulationTableEnableNV>
 --     before any draw call.
 --
--- -   'DYNAMIC_STATE_COVERAGE_MODULATION_TABLE_NV' specifies that the
---     @coverageModulationTableCount@, and @pCoverageModulationTable@
---     states in
---     'Vulkan.Extensions.VK_NV_framebuffer_mixed_samples.PipelineCoverageModulationStateCreateInfoNV'
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDynamicState VK_DYNAMIC_STATE_COVERAGE_MODULATION_TABLE_NV>
+--     specifies that the @coverageModulationTableCount@, and
+--     @pCoverageModulationTable@ states in
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPipelineCoverageModulationStateCreateInfoNV VkPipelineCoverageModulationStateCreateInfoNV>
 --     will be ignored and /must/ be set dynamically with
---     'Vulkan.Extensions.VK_EXT_extended_dynamic_state3.cmdSetCoverageModulationTableNV'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkCmdSetCoverageModulationTableNV vkCmdSetCoverageModulationTableNV>
 --     before any draw call.
 --
--- -   'DYNAMIC_STATE_SHADING_RATE_IMAGE_ENABLE_NV' specifies that the
---     @shadingRateImageEnable@ state in
---     'Vulkan.Extensions.VK_NV_shading_rate_image.PipelineViewportShadingRateImageStateCreateInfoNV'
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDynamicState VK_DYNAMIC_STATE_SHADING_RATE_IMAGE_ENABLE_NV>
+--     specifies that the @shadingRateImageEnable@ state in
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPipelineViewportShadingRateImageStateCreateInfoNV VkPipelineViewportShadingRateImageStateCreateInfoNV>
 --     will be ignored and /must/ be set dynamically with
---     'Vulkan.Extensions.VK_EXT_extended_dynamic_state3.cmdSetShadingRateImageEnableNV'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkCmdSetShadingRateImageEnableNV vkCmdSetShadingRateImageEnableNV>
 --     before any draw call.
 --
--- -   'DYNAMIC_STATE_REPRESENTATIVE_FRAGMENT_TEST_ENABLE_NV' specifies
---     that the @representativeFragmentTestEnable@ state in
---     'Vulkan.Extensions.VK_NV_representative_fragment_test.PipelineRepresentativeFragmentTestStateCreateInfoNV'
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDynamicState VK_DYNAMIC_STATE_REPRESENTATIVE_FRAGMENT_TEST_ENABLE_NV>
+--     specifies that the @representativeFragmentTestEnable@ state in
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPipelineRepresentativeFragmentTestStateCreateInfoNV VkPipelineRepresentativeFragmentTestStateCreateInfoNV>
 --     will be ignored and /must/ be set dynamically with
---     'Vulkan.Extensions.VK_EXT_extended_dynamic_state3.cmdSetRepresentativeFragmentTestEnableNV'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkCmdSetRepresentativeFragmentTestEnableNV vkCmdSetRepresentativeFragmentTestEnableNV>
 --     before any draw call.
 --
--- -   'DYNAMIC_STATE_COVERAGE_REDUCTION_MODE_NV' specifies that the
---     @coverageReductionMode@ state in
---     'Vulkan.Extensions.VK_NV_coverage_reduction_mode.PipelineCoverageReductionStateCreateInfoNV'
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDynamicState VK_DYNAMIC_STATE_COVERAGE_REDUCTION_MODE_NV>
+--     specifies that the @coverageReductionMode@ state in
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPipelineCoverageReductionStateCreateInfoNV VkPipelineCoverageReductionStateCreateInfoNV>
 --     will be ignored and /must/ be set dynamically with
---     'Vulkan.Extensions.VK_EXT_extended_dynamic_state3.cmdSetCoverageReductionModeNV'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkCmdSetCoverageReductionModeNV vkCmdSetCoverageReductionModeNV>
 --     before any draw call.
 --
 -- -   'DYNAMIC_STATE_ATTACHMENT_FEEDBACK_LOOP_ENABLE_EXT' specifies that
@@ -696,36 +683,6 @@ pattern DYNAMIC_STATE_DEPTH_CLAMP_RANGE_EXT = DynamicState 1000582000
 
 -- No documentation found for Nested "VkDynamicState" "VK_DYNAMIC_STATE_ATTACHMENT_FEEDBACK_LOOP_ENABLE_EXT"
 pattern DYNAMIC_STATE_ATTACHMENT_FEEDBACK_LOOP_ENABLE_EXT = DynamicState 1000524000
-
--- No documentation found for Nested "VkDynamicState" "VK_DYNAMIC_STATE_COVERAGE_REDUCTION_MODE_NV"
-pattern DYNAMIC_STATE_COVERAGE_REDUCTION_MODE_NV = DynamicState 1000455032
-
--- No documentation found for Nested "VkDynamicState" "VK_DYNAMIC_STATE_REPRESENTATIVE_FRAGMENT_TEST_ENABLE_NV"
-pattern DYNAMIC_STATE_REPRESENTATIVE_FRAGMENT_TEST_ENABLE_NV = DynamicState 1000455031
-
--- No documentation found for Nested "VkDynamicState" "VK_DYNAMIC_STATE_SHADING_RATE_IMAGE_ENABLE_NV"
-pattern DYNAMIC_STATE_SHADING_RATE_IMAGE_ENABLE_NV = DynamicState 1000455030
-
--- No documentation found for Nested "VkDynamicState" "VK_DYNAMIC_STATE_COVERAGE_MODULATION_TABLE_NV"
-pattern DYNAMIC_STATE_COVERAGE_MODULATION_TABLE_NV = DynamicState 1000455029
-
--- No documentation found for Nested "VkDynamicState" "VK_DYNAMIC_STATE_COVERAGE_MODULATION_TABLE_ENABLE_NV"
-pattern DYNAMIC_STATE_COVERAGE_MODULATION_TABLE_ENABLE_NV = DynamicState 1000455028
-
--- No documentation found for Nested "VkDynamicState" "VK_DYNAMIC_STATE_COVERAGE_MODULATION_MODE_NV"
-pattern DYNAMIC_STATE_COVERAGE_MODULATION_MODE_NV = DynamicState 1000455027
-
--- No documentation found for Nested "VkDynamicState" "VK_DYNAMIC_STATE_COVERAGE_TO_COLOR_LOCATION_NV"
-pattern DYNAMIC_STATE_COVERAGE_TO_COLOR_LOCATION_NV = DynamicState 1000455026
-
--- No documentation found for Nested "VkDynamicState" "VK_DYNAMIC_STATE_COVERAGE_TO_COLOR_ENABLE_NV"
-pattern DYNAMIC_STATE_COVERAGE_TO_COLOR_ENABLE_NV = DynamicState 1000455025
-
--- No documentation found for Nested "VkDynamicState" "VK_DYNAMIC_STATE_VIEWPORT_SWIZZLE_NV"
-pattern DYNAMIC_STATE_VIEWPORT_SWIZZLE_NV = DynamicState 1000455024
-
--- No documentation found for Nested "VkDynamicState" "VK_DYNAMIC_STATE_VIEWPORT_W_SCALING_ENABLE_NV"
-pattern DYNAMIC_STATE_VIEWPORT_W_SCALING_ENABLE_NV = DynamicState 1000455023
 
 -- No documentation found for Nested "VkDynamicState" "VK_DYNAMIC_STATE_DEPTH_CLIP_NEGATIVE_ONE_TO_ONE_EXT"
 pattern DYNAMIC_STATE_DEPTH_CLIP_NEGATIVE_ONE_TO_ONE_EXT = DynamicState 1000455022
@@ -805,18 +762,6 @@ pattern DYNAMIC_STATE_VERTEX_INPUT_EXT = DynamicState 1000352000
 -- No documentation found for Nested "VkDynamicState" "VK_DYNAMIC_STATE_FRAGMENT_SHADING_RATE_KHR"
 pattern DYNAMIC_STATE_FRAGMENT_SHADING_RATE_KHR = DynamicState 1000226000
 
--- No documentation found for Nested "VkDynamicState" "VK_DYNAMIC_STATE_EXCLUSIVE_SCISSOR_NV"
-pattern DYNAMIC_STATE_EXCLUSIVE_SCISSOR_NV = DynamicState 1000205001
-
--- No documentation found for Nested "VkDynamicState" "VK_DYNAMIC_STATE_EXCLUSIVE_SCISSOR_ENABLE_NV"
-pattern DYNAMIC_STATE_EXCLUSIVE_SCISSOR_ENABLE_NV = DynamicState 1000205000
-
--- No documentation found for Nested "VkDynamicState" "VK_DYNAMIC_STATE_VIEWPORT_COARSE_SAMPLE_ORDER_NV"
-pattern DYNAMIC_STATE_VIEWPORT_COARSE_SAMPLE_ORDER_NV = DynamicState 1000164006
-
--- No documentation found for Nested "VkDynamicState" "VK_DYNAMIC_STATE_VIEWPORT_SHADING_RATE_PALETTE_NV"
-pattern DYNAMIC_STATE_VIEWPORT_SHADING_RATE_PALETTE_NV = DynamicState 1000164004
-
 -- No documentation found for Nested "VkDynamicState" "VK_DYNAMIC_STATE_RAY_TRACING_PIPELINE_STACK_SIZE_KHR"
 pattern DYNAMIC_STATE_RAY_TRACING_PIPELINE_STACK_SIZE_KHR = DynamicState 1000347000
 
@@ -831,9 +776,6 @@ pattern DYNAMIC_STATE_DISCARD_RECTANGLE_ENABLE_EXT = DynamicState 1000099001
 
 -- No documentation found for Nested "VkDynamicState" "VK_DYNAMIC_STATE_DISCARD_RECTANGLE_EXT"
 pattern DYNAMIC_STATE_DISCARD_RECTANGLE_EXT = DynamicState 1000099000
-
--- No documentation found for Nested "VkDynamicState" "VK_DYNAMIC_STATE_VIEWPORT_W_SCALING_NV"
-pattern DYNAMIC_STATE_VIEWPORT_W_SCALING_NV = DynamicState 1000087000
 
 -- No documentation found for Nested "VkDynamicState" "VK_DYNAMIC_STATE_LINE_STIPPLE"
 pattern DYNAMIC_STATE_LINE_STIPPLE = DynamicState 1000259000
@@ -895,16 +837,6 @@ pattern DYNAMIC_STATE_CULL_MODE = DynamicState 1000267000
   , DYNAMIC_STATE_STENCIL_REFERENCE
   , DYNAMIC_STATE_DEPTH_CLAMP_RANGE_EXT
   , DYNAMIC_STATE_ATTACHMENT_FEEDBACK_LOOP_ENABLE_EXT
-  , DYNAMIC_STATE_COVERAGE_REDUCTION_MODE_NV
-  , DYNAMIC_STATE_REPRESENTATIVE_FRAGMENT_TEST_ENABLE_NV
-  , DYNAMIC_STATE_SHADING_RATE_IMAGE_ENABLE_NV
-  , DYNAMIC_STATE_COVERAGE_MODULATION_TABLE_NV
-  , DYNAMIC_STATE_COVERAGE_MODULATION_TABLE_ENABLE_NV
-  , DYNAMIC_STATE_COVERAGE_MODULATION_MODE_NV
-  , DYNAMIC_STATE_COVERAGE_TO_COLOR_LOCATION_NV
-  , DYNAMIC_STATE_COVERAGE_TO_COLOR_ENABLE_NV
-  , DYNAMIC_STATE_VIEWPORT_SWIZZLE_NV
-  , DYNAMIC_STATE_VIEWPORT_W_SCALING_ENABLE_NV
   , DYNAMIC_STATE_DEPTH_CLIP_NEGATIVE_ONE_TO_ONE_EXT
   , DYNAMIC_STATE_LINE_STIPPLE_ENABLE_EXT
   , DYNAMIC_STATE_LINE_RASTERIZATION_MODE_EXT
@@ -931,16 +863,11 @@ pattern DYNAMIC_STATE_CULL_MODE = DynamicState 1000267000
   , DYNAMIC_STATE_PATCH_CONTROL_POINTS_EXT
   , DYNAMIC_STATE_VERTEX_INPUT_EXT
   , DYNAMIC_STATE_FRAGMENT_SHADING_RATE_KHR
-  , DYNAMIC_STATE_EXCLUSIVE_SCISSOR_NV
-  , DYNAMIC_STATE_EXCLUSIVE_SCISSOR_ENABLE_NV
-  , DYNAMIC_STATE_VIEWPORT_COARSE_SAMPLE_ORDER_NV
-  , DYNAMIC_STATE_VIEWPORT_SHADING_RATE_PALETTE_NV
   , DYNAMIC_STATE_RAY_TRACING_PIPELINE_STACK_SIZE_KHR
   , DYNAMIC_STATE_SAMPLE_LOCATIONS_EXT
   , DYNAMIC_STATE_DISCARD_RECTANGLE_MODE_EXT
   , DYNAMIC_STATE_DISCARD_RECTANGLE_ENABLE_EXT
   , DYNAMIC_STATE_DISCARD_RECTANGLE_EXT
-  , DYNAMIC_STATE_VIEWPORT_W_SCALING_NV
   , DYNAMIC_STATE_LINE_STIPPLE
   , DYNAMIC_STATE_PRIMITIVE_RESTART_ENABLE
   , DYNAMIC_STATE_DEPTH_BIAS_ENABLE
@@ -990,46 +917,6 @@ showTableDynamicState =
   ,
     ( DYNAMIC_STATE_ATTACHMENT_FEEDBACK_LOOP_ENABLE_EXT
     , "ATTACHMENT_FEEDBACK_LOOP_ENABLE_EXT"
-    )
-  ,
-    ( DYNAMIC_STATE_COVERAGE_REDUCTION_MODE_NV
-    , "COVERAGE_REDUCTION_MODE_NV"
-    )
-  ,
-    ( DYNAMIC_STATE_REPRESENTATIVE_FRAGMENT_TEST_ENABLE_NV
-    , "REPRESENTATIVE_FRAGMENT_TEST_ENABLE_NV"
-    )
-  ,
-    ( DYNAMIC_STATE_SHADING_RATE_IMAGE_ENABLE_NV
-    , "SHADING_RATE_IMAGE_ENABLE_NV"
-    )
-  ,
-    ( DYNAMIC_STATE_COVERAGE_MODULATION_TABLE_NV
-    , "COVERAGE_MODULATION_TABLE_NV"
-    )
-  ,
-    ( DYNAMIC_STATE_COVERAGE_MODULATION_TABLE_ENABLE_NV
-    , "COVERAGE_MODULATION_TABLE_ENABLE_NV"
-    )
-  ,
-    ( DYNAMIC_STATE_COVERAGE_MODULATION_MODE_NV
-    , "COVERAGE_MODULATION_MODE_NV"
-    )
-  ,
-    ( DYNAMIC_STATE_COVERAGE_TO_COLOR_LOCATION_NV
-    , "COVERAGE_TO_COLOR_LOCATION_NV"
-    )
-  ,
-    ( DYNAMIC_STATE_COVERAGE_TO_COLOR_ENABLE_NV
-    , "COVERAGE_TO_COLOR_ENABLE_NV"
-    )
-  ,
-    ( DYNAMIC_STATE_VIEWPORT_SWIZZLE_NV
-    , "VIEWPORT_SWIZZLE_NV"
-    )
-  ,
-    ( DYNAMIC_STATE_VIEWPORT_W_SCALING_ENABLE_NV
-    , "VIEWPORT_W_SCALING_ENABLE_NV"
     )
   ,
     ( DYNAMIC_STATE_DEPTH_CLIP_NEGATIVE_ONE_TO_ONE_EXT
@@ -1124,22 +1011,6 @@ showTableDynamicState =
     , "FRAGMENT_SHADING_RATE_KHR"
     )
   ,
-    ( DYNAMIC_STATE_EXCLUSIVE_SCISSOR_NV
-    , "EXCLUSIVE_SCISSOR_NV"
-    )
-  ,
-    ( DYNAMIC_STATE_EXCLUSIVE_SCISSOR_ENABLE_NV
-    , "EXCLUSIVE_SCISSOR_ENABLE_NV"
-    )
-  ,
-    ( DYNAMIC_STATE_VIEWPORT_COARSE_SAMPLE_ORDER_NV
-    , "VIEWPORT_COARSE_SAMPLE_ORDER_NV"
-    )
-  ,
-    ( DYNAMIC_STATE_VIEWPORT_SHADING_RATE_PALETTE_NV
-    , "VIEWPORT_SHADING_RATE_PALETTE_NV"
-    )
-  ,
     ( DYNAMIC_STATE_RAY_TRACING_PIPELINE_STACK_SIZE_KHR
     , "RAY_TRACING_PIPELINE_STACK_SIZE_KHR"
     )
@@ -1158,10 +1029,6 @@ showTableDynamicState =
   ,
     ( DYNAMIC_STATE_DISCARD_RECTANGLE_EXT
     , "DISCARD_RECTANGLE_EXT"
-    )
-  ,
-    ( DYNAMIC_STATE_VIEWPORT_W_SCALING_NV
-    , "VIEWPORT_W_SCALING_NV"
     )
   , (DYNAMIC_STATE_LINE_STIPPLE, "LINE_STIPPLE")
   ,

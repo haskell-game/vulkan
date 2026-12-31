@@ -215,7 +215,6 @@ import Vulkan.Extensions.Handles (DisplayKHR)
 import Vulkan.Extensions.Handles (DisplayKHR(..))
 import Vulkan.Extensions.Handles (DisplayModeKHR)
 import Vulkan.Extensions.VK_KHR_display (DisplayModePropertiesKHR)
-import {-# SOURCE #-} Vulkan.Extensions.VK_NV_display_stereo (DisplayModeStereoPropertiesNV)
 import Vulkan.Extensions.VK_KHR_display (DisplayPlaneCapabilitiesKHR)
 import Vulkan.Extensions.VK_KHR_display (DisplayPlanePropertiesKHR)
 import Vulkan.Extensions.VK_KHR_display (DisplayPropertiesKHR)
@@ -702,7 +701,7 @@ instance Zero DisplayPlaneProperties2KHR where
 --
 -- -   #VUID-VkDisplayModeProperties2KHR-pNext-pNext# @pNext@ /must/ be
 --     @NULL@ or a pointer to a valid instance of
---     'Vulkan.Extensions.VK_NV_display_stereo.DisplayModeStereoPropertiesNV'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDisplayModeStereoPropertiesNV VkDisplayModeStereoPropertiesNV>
 --
 -- -   #VUID-VkDisplayModeProperties2KHR-sType-unique# The @sType@ value of
 --     each structure in the @pNext@ chain /must/ be unique
@@ -732,7 +731,6 @@ instance Extensible DisplayModeProperties2KHR where
   getNext DisplayModeProperties2KHR{..} = next
   extends :: forall e b proxy. Typeable e => proxy e -> (Extends DisplayModeProperties2KHR e => b) -> Maybe b
   extends _ f
-    | Just Refl <- eqT @e @DisplayModeStereoPropertiesNV = Just f
     | otherwise = Nothing
 
 instance ( Extendss DisplayModeProperties2KHR es

@@ -99,10 +99,10 @@ foreign import ccall
 -- Once created, a pipeline cache /can/ be passed to the
 -- 'Vulkan.Core10.GraphicsPipeline.createGraphicsPipelines'
 -- 'Vulkan.Extensions.VK_KHR_ray_tracing_pipeline.createRayTracingPipelinesKHR',
--- 'Vulkan.Extensions.VK_NV_ray_tracing.createRayTracingPipelinesNV',
--- 'Vulkan.Extensions.VK_ARM_data_graph.createDataGraphPipelinesARM', and
--- 'Vulkan.Core10.ComputePipeline.createComputePipelines' commands. If the
--- pipeline cache passed into these commands is not
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkCreateRayTracingPipelinesNV vkCreateRayTracingPipelinesNV>,
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkCreateDataGraphPipelinesARM vkCreateDataGraphPipelinesARM>,
+-- and 'Vulkan.Core10.ComputePipeline.createComputePipelines' commands. If
+-- the pipeline cache passed into these commands is not
 -- 'Vulkan.Core10.APIConstants.NULL_HANDLE', the implementation will query
 -- it for possible reuse opportunities and update it with new content. The
 -- use of the pipeline cache object in these commands is internally
@@ -331,7 +331,7 @@ foreign import ccall
 -- -   #VUID-vkGetPipelineCacheData-pipelineCache-11834# @pipelineCache@
 --     /must/ not have been created with the @headerVersion@ member of
 --     'PipelineCacheCreateInfo'::@pInitialData@ equal to
---     'Vulkan.Core10.Enums.PipelineCacheHeaderVersion.PIPELINE_CACHE_HEADER_VERSION_DATA_GRAPH_QCOM'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPipelineCacheHeaderVersion VK_PIPELINE_CACHE_HEADER_VERSION_DATA_GRAPH_QCOM>
 --
 -- == Valid Usage (Implicit)
 --
@@ -436,12 +436,12 @@ foreign import ccall
 -- -   #VUID-vkMergePipelineCaches-dstCache-11832# @dstCache@ /must/ not
 --     have been created with the @headerVersion@ member of
 --     'PipelineCacheCreateInfo'::@pInitialData@ equal to
---     'Vulkan.Core10.Enums.PipelineCacheHeaderVersion.PIPELINE_CACHE_HEADER_VERSION_DATA_GRAPH_QCOM'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPipelineCacheHeaderVersion VK_PIPELINE_CACHE_HEADER_VERSION_DATA_GRAPH_QCOM>
 --
 -- -   #VUID-vkMergePipelineCaches-headerVersion-11833# Each member of
 --     pSrcCaches /must/ not have been created with the @headerVersion@
 --     member of 'PipelineCacheCreateInfo'::@pInitialData@ equal to
---     'Vulkan.Core10.Enums.PipelineCacheHeaderVersion.PIPELINE_CACHE_HEADER_VERSION_DATA_GRAPH_QCOM'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPipelineCacheHeaderVersion VK_PIPELINE_CACHE_HEADER_VERSION_DATA_GRAPH_QCOM>
 --
 -- == Valid Usage (Implicit)
 --

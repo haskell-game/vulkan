@@ -298,49 +298,49 @@
 -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_NV_clip_space_w_scaling VK_NV_clip_space_w_scaling>
 -- is supported:
 --
--- -   'Vulkan.Extensions.VK_EXT_extended_dynamic_state3.cmdSetViewportWScalingEnableNV'
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkCmdSetViewportWScalingEnableNV vkCmdSetViewportWScalingEnableNV>
 --
 -- If
 -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_NV_coverage_reduction_mode VK_NV_coverage_reduction_mode>
 -- is supported:
 --
--- -   'Vulkan.Extensions.VK_EXT_extended_dynamic_state3.cmdSetCoverageReductionModeNV'
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkCmdSetCoverageReductionModeNV vkCmdSetCoverageReductionModeNV>
 --
 -- If
 -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_NV_fragment_coverage_to_color VK_NV_fragment_coverage_to_color>
 -- is supported:
 --
--- -   'Vulkan.Extensions.VK_EXT_extended_dynamic_state3.cmdSetCoverageToColorEnableNV'
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkCmdSetCoverageToColorEnableNV vkCmdSetCoverageToColorEnableNV>
 --
--- -   'Vulkan.Extensions.VK_EXT_extended_dynamic_state3.cmdSetCoverageToColorLocationNV'
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkCmdSetCoverageToColorLocationNV vkCmdSetCoverageToColorLocationNV>
 --
 -- If
 -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_NV_framebuffer_mixed_samples VK_NV_framebuffer_mixed_samples>
 -- is supported:
 --
--- -   'Vulkan.Extensions.VK_EXT_extended_dynamic_state3.cmdSetCoverageModulationModeNV'
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkCmdSetCoverageModulationModeNV vkCmdSetCoverageModulationModeNV>
 --
--- -   'Vulkan.Extensions.VK_EXT_extended_dynamic_state3.cmdSetCoverageModulationTableEnableNV'
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkCmdSetCoverageModulationTableEnableNV vkCmdSetCoverageModulationTableEnableNV>
 --
--- -   'Vulkan.Extensions.VK_EXT_extended_dynamic_state3.cmdSetCoverageModulationTableNV'
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkCmdSetCoverageModulationTableNV vkCmdSetCoverageModulationTableNV>
 --
 -- If
 -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_NV_representative_fragment_test VK_NV_representative_fragment_test>
 -- is supported:
 --
--- -   'Vulkan.Extensions.VK_EXT_extended_dynamic_state3.cmdSetRepresentativeFragmentTestEnableNV'
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkCmdSetRepresentativeFragmentTestEnableNV vkCmdSetRepresentativeFragmentTestEnableNV>
 --
 -- If
 -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_NV_shading_rate_image VK_NV_shading_rate_image>
 -- is supported:
 --
--- -   'Vulkan.Extensions.VK_EXT_extended_dynamic_state3.cmdSetShadingRateImageEnableNV'
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkCmdSetShadingRateImageEnableNV vkCmdSetShadingRateImageEnableNV>
 --
 -- If
 -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_NV_viewport_swizzle VK_NV_viewport_swizzle>
 -- is supported:
 --
--- -   'Vulkan.Extensions.VK_EXT_extended_dynamic_state3.cmdSetViewportSwizzleNV'
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkCmdSetViewportSwizzleNV vkCmdSetViewportSwizzleNV>
 --
 -- If
 -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#versions-1.4 Vulkan Version 1.4>
@@ -788,7 +788,6 @@ module Vulkan.Extensions.VK_EXT_shader_object  ( createShadersEXT
                                                                         , SHADER_CREATE_INDEPENDENT_SETS_BIT_KHR
                                                                         , SHADER_CREATE_64_BIT_INDEXING_BIT_EXT
                                                                         , SHADER_CREATE_OPACITY_MICROMAP_DISALLOW_MIXED_SPECIAL_INDEX_BIT_EXT
-                                                                        , SHADER_CREATE_INSTRUMENT_SHADER_BIT_ARM
                                                                         , SHADER_CREATE_INDIRECT_BINDABLE_BIT_EXT
                                                                         , SHADER_CREATE_FRAGMENT_DENSITY_MAP_ATTACHMENT_BIT_EXT
                                                                         , SHADER_CREATE_FRAGMENT_SHADING_RATE_ATTACHMENT_BIT_EXT
@@ -809,7 +808,6 @@ module Vulkan.Extensions.VK_EXT_shader_object  ( createShadersEXT
                                                , EXT_SHADER_OBJECT_EXTENSION_NAME
                                                , pattern EXT_SHADER_OBJECT_EXTENSION_NAME
                                                , ShaderEXT(..)
-                                               , ViewportSwizzleNV(..)
                                                , ColorBlendEquationEXT(..)
                                                , ColorBlendAdvancedEXT(..)
                                                , VertexInputBindingDescription2EXT(..)
@@ -838,22 +836,9 @@ module Vulkan.Extensions.VK_EXT_shader_object  ( createShadersEXT
                                                , cmdSetLineRasterizationModeEXT
                                                , cmdSetLineStippleEnableEXT
                                                , cmdSetDepthClipNegativeOneToOneEXT
-                                               , cmdSetViewportWScalingEnableNV
-                                               , cmdSetViewportSwizzleNV
-                                               , cmdSetCoverageToColorEnableNV
-                                               , cmdSetCoverageToColorLocationNV
-                                               , cmdSetCoverageModulationModeNV
-                                               , cmdSetCoverageModulationTableEnableNV
-                                               , cmdSetCoverageModulationTableNV
-                                               , cmdSetShadingRateImageEnableNV
-                                               , cmdSetCoverageReductionModeNV
-                                               , cmdSetRepresentativeFragmentTestEnableNV
                                                , cmdSetVertexInputEXT
                                                , cmdSetDepthClampRangeEXT
-                                               , ViewportCoordinateSwizzleNV(..)
                                                , BlendOverlapEXT(..)
-                                               , CoverageModulationModeNV(..)
-                                               , CoverageReductionModeNV(..)
                                                , ConservativeRasterizationModeEXT(..)
                                                , ProvokingVertexModeEXT(..)
                                                , DepthClampModeEXT(..)
@@ -1006,12 +991,6 @@ import Vulkan.Extensions.VK_EXT_extended_dynamic_state3 (cmdSetColorBlendEnableE
 import Vulkan.Extensions.VK_EXT_extended_dynamic_state3 (cmdSetColorBlendEquationEXT)
 import Vulkan.Extensions.VK_EXT_extended_dynamic_state3 (cmdSetColorWriteMaskEXT)
 import Vulkan.Extensions.VK_EXT_extended_dynamic_state3 (cmdSetConservativeRasterizationModeEXT)
-import Vulkan.Extensions.VK_EXT_extended_dynamic_state3 (cmdSetCoverageModulationModeNV)
-import Vulkan.Extensions.VK_EXT_extended_dynamic_state3 (cmdSetCoverageModulationTableEnableNV)
-import Vulkan.Extensions.VK_EXT_extended_dynamic_state3 (cmdSetCoverageModulationTableNV)
-import Vulkan.Extensions.VK_EXT_extended_dynamic_state3 (cmdSetCoverageReductionModeNV)
-import Vulkan.Extensions.VK_EXT_extended_dynamic_state3 (cmdSetCoverageToColorEnableNV)
-import Vulkan.Extensions.VK_EXT_extended_dynamic_state3 (cmdSetCoverageToColorLocationNV)
 import Vulkan.Extensions.VK_EXT_extended_dynamic_state (cmdSetCullModeEXT)
 import Vulkan.Extensions.VK_EXT_extended_dynamic_state2 (cmdSetDepthBiasEnableEXT)
 import Vulkan.Extensions.VK_EXT_extended_dynamic_state (cmdSetDepthBoundsTestEnableEXT)
@@ -1036,24 +1015,18 @@ import Vulkan.Extensions.VK_EXT_extended_dynamic_state3 (cmdSetProvokingVertexMo
 import Vulkan.Extensions.VK_EXT_extended_dynamic_state3 (cmdSetRasterizationSamplesEXT)
 import Vulkan.Extensions.VK_EXT_extended_dynamic_state3 (cmdSetRasterizationStreamEXT)
 import Vulkan.Extensions.VK_EXT_extended_dynamic_state2 (cmdSetRasterizerDiscardEnableEXT)
-import Vulkan.Extensions.VK_EXT_extended_dynamic_state3 (cmdSetRepresentativeFragmentTestEnableNV)
 import Vulkan.Extensions.VK_EXT_extended_dynamic_state3 (cmdSetSampleLocationsEnableEXT)
 import Vulkan.Extensions.VK_EXT_extended_dynamic_state3 (cmdSetSampleMaskEXT)
 import Vulkan.Extensions.VK_EXT_extended_dynamic_state (cmdSetScissorWithCountEXT)
-import Vulkan.Extensions.VK_EXT_extended_dynamic_state3 (cmdSetShadingRateImageEnableNV)
 import Vulkan.Extensions.VK_EXT_extended_dynamic_state (cmdSetStencilOpEXT)
 import Vulkan.Extensions.VK_EXT_extended_dynamic_state (cmdSetStencilTestEnableEXT)
 import Vulkan.Extensions.VK_EXT_extended_dynamic_state3 (cmdSetTessellationDomainOriginEXT)
 import Vulkan.Extensions.VK_EXT_vertex_input_dynamic_state (cmdSetVertexInputEXT)
-import Vulkan.Extensions.VK_EXT_extended_dynamic_state3 (cmdSetViewportSwizzleNV)
-import Vulkan.Extensions.VK_EXT_extended_dynamic_state3 (cmdSetViewportWScalingEnableNV)
 import Vulkan.Extensions.VK_EXT_extended_dynamic_state (cmdSetViewportWithCountEXT)
 import Vulkan.Extensions.VK_EXT_blend_operation_advanced (BlendOverlapEXT(..))
 import Vulkan.Extensions.VK_EXT_extended_dynamic_state3 (ColorBlendAdvancedEXT(..))
 import Vulkan.Extensions.VK_EXT_extended_dynamic_state3 (ColorBlendEquationEXT(..))
 import Vulkan.Extensions.VK_EXT_conservative_rasterization (ConservativeRasterizationModeEXT(..))
-import Vulkan.Extensions.VK_NV_framebuffer_mixed_samples (CoverageModulationModeNV(..))
-import Vulkan.Extensions.VK_NV_coverage_reduction_mode (CoverageReductionModeNV(..))
 import Vulkan.Extensions.VK_EXT_depth_clamp_control (DepthClampModeEXT(..))
 import Vulkan.Extensions.VK_EXT_depth_clamp_control (DepthClampRangeEXT(..))
 import Vulkan.Extensions.VK_EXT_line_rasterization (LineRasterizationModeEXT)
@@ -1061,8 +1034,6 @@ import Vulkan.Extensions.VK_EXT_provoking_vertex (ProvokingVertexModeEXT(..))
 import Vulkan.Extensions.Handles (ShaderEXT(..))
 import Vulkan.Extensions.VK_EXT_vertex_input_dynamic_state (VertexInputAttributeDescription2EXT(..))
 import Vulkan.Extensions.VK_EXT_vertex_input_dynamic_state (VertexInputBindingDescription2EXT(..))
-import Vulkan.Extensions.VK_NV_viewport_swizzle (ViewportCoordinateSwizzleNV(..))
-import Vulkan.Extensions.VK_NV_viewport_swizzle (ViewportSwizzleNV(..))
 foreign import ccall
 #if !defined(SAFE_FOREIGN_CALLS)
   unsafe
@@ -1635,11 +1606,11 @@ foreign import ccall
 --
 -- -   #VUID-vkCmdBindShadersEXT-pStages-08467# @pStages@ /must/ not
 --     contain
---     'Vulkan.Core10.Enums.ShaderStageFlagBits.SHADER_STAGE_SUBPASS_SHADING_BIT_HUAWEI'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkShaderStageFlagBits VK_SHADER_STAGE_SUBPASS_SHADING_BIT_HUAWEI>
 --
 -- -   #VUID-vkCmdBindShadersEXT-pStages-08468# @pStages@ /must/ not
 --     contain
---     'Vulkan.Core10.Enums.ShaderStageFlagBits.SHADER_STAGE_CLUSTER_CULLING_BIT_HUAWEI'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkShaderStageFlagBits VK_SHADER_STAGE_CLUSTER_CULLING_BIT_HUAWEI>
 --
 -- -   #VUID-vkCmdBindShadersEXT-pShaders-08469# For each element of
 --     @pStages@, if @pShaders@ is not @NULL@, and the element of the
@@ -2258,10 +2229,10 @@ instance Zero PhysicalDeviceShaderObjectPropertiesEXT where
 --     'Vulkan.Core10.Enums.ShaderStageFlagBits.SHADER_STAGE_MESH_BIT_EXT'
 --
 -- -   #VUID-VkShaderCreateInfoEXT-stage-08425# @stage@ /must/ not be
---     'Vulkan.Core10.Enums.ShaderStageFlagBits.SHADER_STAGE_SUBPASS_SHADING_BIT_HUAWEI'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkShaderStageFlagBits VK_SHADER_STAGE_SUBPASS_SHADING_BIT_HUAWEI>
 --
 -- -   #VUID-VkShaderCreateInfoEXT-stage-08426# @stage@ /must/ not be
---     'Vulkan.Core10.Enums.ShaderStageFlagBits.SHADER_STAGE_CLUSTER_CULLING_BIT_HUAWEI'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkShaderStageFlagBits VK_SHADER_STAGE_CLUSTER_CULLING_BIT_HUAWEI>
 --
 -- -   #VUID-VkShaderCreateInfoEXT-nextStage-08427# If @stage@ is
 --     'Vulkan.Core10.Enums.ShaderStageFlagBits.SHADER_STAGE_VERTEX_BIT',
@@ -2845,9 +2816,6 @@ pattern SHADER_CREATE_64_BIT_INDEXING_BIT_EXT = ShaderCreateFlagBitsEXT 0x000080
 -- No documentation found for Nested "VkShaderCreateFlagBitsEXT" "VK_SHADER_CREATE_OPACITY_MICROMAP_DISALLOW_MIXED_SPECIAL_INDEX_BIT_EXT"
 pattern SHADER_CREATE_OPACITY_MICROMAP_DISALLOW_MIXED_SPECIAL_INDEX_BIT_EXT = ShaderCreateFlagBitsEXT 0x00001000
 
--- No documentation found for Nested "VkShaderCreateFlagBitsEXT" "VK_SHADER_CREATE_INSTRUMENT_SHADER_BIT_ARM"
-pattern SHADER_CREATE_INSTRUMENT_SHADER_BIT_ARM = ShaderCreateFlagBitsEXT 0x00000800
-
 -- No documentation found for Nested "VkShaderCreateFlagBitsEXT" "VK_SHADER_CREATE_INDIRECT_BINDABLE_BIT_EXT"
 pattern SHADER_CREATE_INDIRECT_BINDABLE_BIT_EXT = ShaderCreateFlagBitsEXT 0x00000080
 
@@ -2895,10 +2863,6 @@ showTableShaderCreateFlagBitsEXT =
   ,
     ( SHADER_CREATE_OPACITY_MICROMAP_DISALLOW_MIXED_SPECIAL_INDEX_BIT_EXT
     , "OPACITY_MICROMAP_DISALLOW_MIXED_SPECIAL_INDEX_BIT_EXT"
-    )
-  ,
-    ( SHADER_CREATE_INSTRUMENT_SHADER_BIT_ARM
-    , "INSTRUMENT_SHADER_BIT_ARM"
     )
   ,
     ( SHADER_CREATE_INDIRECT_BINDABLE_BIT_EXT

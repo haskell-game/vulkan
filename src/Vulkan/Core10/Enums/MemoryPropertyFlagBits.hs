@@ -6,9 +6,6 @@ module Vulkan.Core10.Enums.MemoryPropertyFlagBits  ( MemoryPropertyFlags
                                                                            , MEMORY_PROPERTY_HOST_COHERENT_BIT
                                                                            , MEMORY_PROPERTY_HOST_CACHED_BIT
                                                                            , MEMORY_PROPERTY_LAZILY_ALLOCATED_BIT
-                                                                           , MEMORY_PROPERTY_RDMA_CAPABLE_BIT_NV
-                                                                           , MEMORY_PROPERTY_DEVICE_UNCACHED_BIT_AMD
-                                                                           , MEMORY_PROPERTY_DEVICE_COHERENT_BIT_AMD
                                                                            , MEMORY_PROPERTY_PROTECTED_BIT
                                                                            , ..
                                                                            )
@@ -72,26 +69,27 @@ type MemoryPropertyFlags = MemoryPropertyFlagBits
 --     'MEMORY_PROPERTY_HOST_COHERENT_BIT' set, or
 --     'MEMORY_PROPERTY_HOST_CACHED_BIT' set.
 --
--- -   'MEMORY_PROPERTY_DEVICE_COHERENT_BIT_AMD' bit specifies that device
---     accesses to allocations of this memory type are automatically made
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkMemoryPropertyFlagBits VK_MEMORY_PROPERTY_DEVICE_COHERENT_BIT_AMD>
+--     bit specifies that device accesses to allocations of this memory
+--     type are automatically made
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#synchronization-dependencies-available-and-visible available and visible>
 --     on the device. If paired with 'MEMORY_PROPERTY_HOST_COHERENT_BIT',
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#synchronization-dependencies-available-and-visible memory domain operations>
 --     are also performed automatically between host and device.
 --
--- -   'MEMORY_PROPERTY_DEVICE_UNCACHED_BIT_AMD' bit specifies that memory
---     allocated with this type is not cached on the device. Uncached
---     device memory is always device coherent.
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkMemoryPropertyFlagBits VK_MEMORY_PROPERTY_DEVICE_UNCACHED_BIT_AMD>
+--     bit specifies that memory allocated with this type is not cached on
+--     the device. Uncached device memory is always device coherent.
 --
--- -   'MEMORY_PROPERTY_RDMA_CAPABLE_BIT_NV' bit specifies that external
---     devices can access this memory directly.
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkMemoryPropertyFlagBits VK_MEMORY_PROPERTY_RDMA_CAPABLE_BIT_NV>
+--     bit specifies that external devices can access this memory directly.
 --
 -- For any memory allocated with both the
 -- 'MEMORY_PROPERTY_HOST_COHERENT_BIT' and the
--- 'MEMORY_PROPERTY_DEVICE_COHERENT_BIT_AMD', host or device accesses also
--- perform automatic memory domain transfer operations, such that writes
--- are always automatically available and visible to both host and device
--- memory domains.
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkMemoryPropertyFlagBits VK_MEMORY_PROPERTY_DEVICE_COHERENT_BIT_AMD>,
+-- host or device accesses also perform automatic memory domain transfer
+-- operations, such that writes are always automatically available and
+-- visible to both host and device memory domains.
 --
 -- Device coherence is a useful property for certain debugging use cases
 -- (e.g. crash analysis, where performing separate coherence actions could
@@ -185,15 +183,6 @@ pattern MEMORY_PROPERTY_HOST_CACHED_BIT = MemoryPropertyFlagBits 0x00000008
 -- No documentation found for Nested "VkMemoryPropertyFlagBits" "VK_MEMORY_PROPERTY_LAZILY_ALLOCATED_BIT"
 pattern MEMORY_PROPERTY_LAZILY_ALLOCATED_BIT = MemoryPropertyFlagBits 0x00000010
 
--- No documentation found for Nested "VkMemoryPropertyFlagBits" "VK_MEMORY_PROPERTY_RDMA_CAPABLE_BIT_NV"
-pattern MEMORY_PROPERTY_RDMA_CAPABLE_BIT_NV = MemoryPropertyFlagBits 0x00000100
-
--- No documentation found for Nested "VkMemoryPropertyFlagBits" "VK_MEMORY_PROPERTY_DEVICE_UNCACHED_BIT_AMD"
-pattern MEMORY_PROPERTY_DEVICE_UNCACHED_BIT_AMD = MemoryPropertyFlagBits 0x00000080
-
--- No documentation found for Nested "VkMemoryPropertyFlagBits" "VK_MEMORY_PROPERTY_DEVICE_COHERENT_BIT_AMD"
-pattern MEMORY_PROPERTY_DEVICE_COHERENT_BIT_AMD = MemoryPropertyFlagBits 0x00000040
-
 -- No documentation found for Nested "VkMemoryPropertyFlagBits" "VK_MEMORY_PROPERTY_PROTECTED_BIT"
 pattern MEMORY_PROPERTY_PROTECTED_BIT = MemoryPropertyFlagBits 0x00000020
 
@@ -224,18 +213,6 @@ showTableMemoryPropertyFlagBits =
   ,
     ( MEMORY_PROPERTY_LAZILY_ALLOCATED_BIT
     , "LAZILY_ALLOCATED_BIT"
-    )
-  ,
-    ( MEMORY_PROPERTY_RDMA_CAPABLE_BIT_NV
-    , "RDMA_CAPABLE_BIT_NV"
-    )
-  ,
-    ( MEMORY_PROPERTY_DEVICE_UNCACHED_BIT_AMD
-    , "DEVICE_UNCACHED_BIT_AMD"
-    )
-  ,
-    ( MEMORY_PROPERTY_DEVICE_COHERENT_BIT_AMD
-    , "DEVICE_COHERENT_BIT_AMD"
     )
   ,
     ( MEMORY_PROPERTY_PROTECTED_BIT

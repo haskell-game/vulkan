@@ -29,14 +29,8 @@ module Vulkan.Core13.Enums.PipelineStageFlags2  ( pattern PIPELINE_STAGE_2_TRANS
                                                                         , PIPELINE_STAGE_2_PRE_RASTERIZATION_SHADERS_BIT
                                                                         , PIPELINE_STAGE_2_MEMORY_DECOMPRESSION_BIT_EXT
                                                                         , PIPELINE_STAGE_2_COPY_INDIRECT_BIT_KHR
-                                                                        , PIPELINE_STAGE_2_DATA_GRAPH_BIT_ARM
-                                                                        , PIPELINE_STAGE_2_CONVERT_COOPERATIVE_VECTOR_MATRIX_BIT_NV
-                                                                        , PIPELINE_STAGE_2_OPTICAL_FLOW_BIT_NV
-                                                                        , PIPELINE_STAGE_2_CLUSTER_CULLING_SHADER_BIT_HUAWEI
                                                                         , PIPELINE_STAGE_2_MICROMAP_BUILD_BIT_EXT
                                                                         , PIPELINE_STAGE_2_ACCELERATION_STRUCTURE_COPY_BIT_KHR
-                                                                        , PIPELINE_STAGE_2_INVOCATION_MASK_BIT_HUAWEI
-                                                                        , PIPELINE_STAGE_2_SUBPASS_SHADER_BIT_HUAWEI
                                                                         , PIPELINE_STAGE_2_MESH_SHADER_BIT_EXT
                                                                         , PIPELINE_STAGE_2_TASK_SHADER_BIT_EXT
                                                                         , PIPELINE_STAGE_2_FRAGMENT_DENSITY_PROCESS_BIT_EXT
@@ -77,7 +71,7 @@ type PipelineStageFlags2 = PipelineStageFlagBits2
 -- -   'PIPELINE_STAGE_2_DRAW_INDIRECT_BIT' specifies the stage of the
 --     pipeline where indirect command parameters are consumed. This stage
 --     also includes reading commands written by
---     'Vulkan.Extensions.VK_NV_device_generated_commands.cmdPreprocessGeneratedCommandsNV'.
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkCmdPreprocessGeneratedCommandsNV vkCmdPreprocessGeneratedCommandsNV>.
 --     This stage also includes reading commands written by
 --     'Vulkan.Extensions.VK_EXT_device_generated_commands.cmdPreprocessGeneratedCommandsEXT'.
 --
@@ -128,7 +122,7 @@ type PipelineStageFlags2 = PipelineStageFlagBits2
 --
 --     -   'PIPELINE_STAGE_2_MESH_SHADER_BIT_EXT'
 --
---     -   'PIPELINE_STAGE_2_CLUSTER_CULLING_SHADER_BIT_HUAWEI'
+--     -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPipelineStageFlagBits2KHR VK_PIPELINE_STAGE_2_CLUSTER_CULLING_SHADER_BIT_HUAWEI>
 --
 -- -   'PIPELINE_STAGE_2_FRAGMENT_SHADER_BIT' specifies the fragment shader
 --     stage.
@@ -247,11 +241,11 @@ type PipelineStageFlags2 = PipelineStageFlagBits2
 --
 --     -   'PIPELINE_STAGE_2_FRAGMENT_DENSITY_PROCESS_BIT_EXT'
 --
---     -   'PIPELINE_STAGE_2_SUBPASS_SHADER_BIT_HUAWEI'
+--     -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPipelineStageFlagBits2KHR VK_PIPELINE_STAGE_2_SUBPASS_SHADER_BIT_HUAWEI>
 --
---     -   'PIPELINE_STAGE_2_INVOCATION_MASK_BIT_HUAWEI'
+--     -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPipelineStageFlagBits2KHR VK_PIPELINE_STAGE_2_INVOCATION_MASK_BIT_HUAWEI>
 --
---     -   'PIPELINE_STAGE_2_CLUSTER_CULLING_SHADER_BIT_HUAWEI'
+--     -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPipelineStageFlagBits2KHR VK_PIPELINE_STAGE_2_CLUSTER_CULLING_SHADER_BIT_HUAWEI>
 --
 -- -   'PIPELINE_STAGE_2_ALL_COMMANDS_BIT' specifies all operations
 --     performed by all commands supported on the queue it is used with.
@@ -264,10 +258,10 @@ type PipelineStageFlags2 = PipelineStageFlagBits2
 --     the pipeline where vertex attribute output values are written to the
 --     transform feedback buffers.
 --
--- -   'Vulkan.Extensions.VK_KHR_synchronization2.PIPELINE_STAGE_2_COMMAND_PREPROCESS_BIT_NV'
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPipelineStageFlagBits2KHR VK_PIPELINE_STAGE_2_COMMAND_PREPROCESS_BIT_NV>
 --     specifies the stage of the pipeline where device-side generation of
 --     commands via
---     'Vulkan.Extensions.VK_NV_device_generated_commands.cmdPreprocessGeneratedCommandsNV'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkCmdPreprocessGeneratedCommandsNV vkCmdPreprocessGeneratedCommandsNV>
 --     is handled.
 --
 -- -   'PIPELINE_STAGE_2_COMMAND_PREPROCESS_BIT_EXT' specifies the stage of
@@ -287,9 +281,9 @@ type PipelineStageFlags2 = PipelineStageFlagBits2
 --     stage of the pipeline where the fragment density map is read to
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#fragmentdensitymapops generate the fragment areas>.
 --
--- -   'PIPELINE_STAGE_2_INVOCATION_MASK_BIT_HUAWEI' specifies the stage of
---     the pipeline where the invocation mask image is read by the
---     implementation to optimize the ray dispatch.
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPipelineStageFlagBits2KHR VK_PIPELINE_STAGE_2_INVOCATION_MASK_BIT_HUAWEI>
+--     specifies the stage of the pipeline where the invocation mask image
+--     is read by the implementation to optimize the ray dispatch.
 --
 -- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPipelineStageFlagBits2KHR VK_PIPELINE_STAGE_2_VIDEO_DECODE_BIT_KHR>
 --     specifies the execution of
@@ -299,24 +293,24 @@ type PipelineStageFlags2 = PipelineStageFlagBits2
 --     specifies the execution of
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#video-encode-operations video encode operations>.
 --
--- -   'PIPELINE_STAGE_2_OPTICAL_FLOW_BIT_NV' specifies the stage of the
---     pipeline where
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPipelineStageFlagBits2KHR VK_PIPELINE_STAGE_2_OPTICAL_FLOW_BIT_NV>
+--     specifies the stage of the pipeline where
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#opticalflow-operations optical flow operation>
 --     are performed.
 --
--- -   'PIPELINE_STAGE_2_SUBPASS_SHADER_BIT_HUAWEI' specifies the subpass
---     shading shader stage.
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPipelineStageFlagBits2KHR VK_PIPELINE_STAGE_2_SUBPASS_SHADER_BIT_HUAWEI>
+--     specifies the subpass shading shader stage.
 --
 -- -   'PIPELINE_STAGE_2_MICROMAP_BUILD_BIT_EXT' specifies the execution of
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#micromap micromap commands>
 --     for 'Vulkan.Extensions.Handles.MicromapEXT' objects.
 --
--- -   'PIPELINE_STAGE_2_CLUSTER_CULLING_SHADER_BIT_HUAWEI' specifies the
---     cluster culling shader stage.
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPipelineStageFlagBits2KHR VK_PIPELINE_STAGE_2_CLUSTER_CULLING_SHADER_BIT_HUAWEI>
+--     specifies the cluster culling shader stage.
 --
--- -   'PIPELINE_STAGE_2_CONVERT_COOPERATIVE_VECTOR_MATRIX_BIT_NV'
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPipelineStageFlagBits2KHR VK_PIPELINE_STAGE_2_CONVERT_COOPERATIVE_VECTOR_MATRIX_BIT_NV>
 --     specifies the execution of
---     'Vulkan.Extensions.VK_NV_cooperative_vector.cmdConvertCooperativeVectorMatrixNV'.
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkCmdConvertCooperativeVectorMatrixNV vkCmdConvertCooperativeVectorMatrixNV>.
 --
 -- -   'PIPELINE_STAGE_2_COPY_INDIRECT_BIT_KHR' specifies the stage of the
 --     pipeline where indirect copy commands (vkCmdCopyMemoryIndirect* and
@@ -433,29 +427,11 @@ pattern PIPELINE_STAGE_2_MEMORY_DECOMPRESSION_BIT_EXT = PipelineStageFlagBits2 0
 -- No documentation found for Nested "VkPipelineStageFlagBits2" "VK_PIPELINE_STAGE_2_COPY_INDIRECT_BIT_KHR"
 pattern PIPELINE_STAGE_2_COPY_INDIRECT_BIT_KHR = PipelineStageFlagBits2 0x0000400000000000
 
--- No documentation found for Nested "VkPipelineStageFlagBits2" "VK_PIPELINE_STAGE_2_DATA_GRAPH_BIT_ARM"
-pattern PIPELINE_STAGE_2_DATA_GRAPH_BIT_ARM = PipelineStageFlagBits2 0x0000040000000000
-
--- No documentation found for Nested "VkPipelineStageFlagBits2" "VK_PIPELINE_STAGE_2_CONVERT_COOPERATIVE_VECTOR_MATRIX_BIT_NV"
-pattern PIPELINE_STAGE_2_CONVERT_COOPERATIVE_VECTOR_MATRIX_BIT_NV = PipelineStageFlagBits2 0x0000100000000000
-
--- No documentation found for Nested "VkPipelineStageFlagBits2" "VK_PIPELINE_STAGE_2_OPTICAL_FLOW_BIT_NV"
-pattern PIPELINE_STAGE_2_OPTICAL_FLOW_BIT_NV = PipelineStageFlagBits2 0x0000000020000000
-
--- No documentation found for Nested "VkPipelineStageFlagBits2" "VK_PIPELINE_STAGE_2_CLUSTER_CULLING_SHADER_BIT_HUAWEI"
-pattern PIPELINE_STAGE_2_CLUSTER_CULLING_SHADER_BIT_HUAWEI = PipelineStageFlagBits2 0x0000020000000000
-
 -- No documentation found for Nested "VkPipelineStageFlagBits2" "VK_PIPELINE_STAGE_2_MICROMAP_BUILD_BIT_EXT"
 pattern PIPELINE_STAGE_2_MICROMAP_BUILD_BIT_EXT = PipelineStageFlagBits2 0x0000000040000000
 
 -- No documentation found for Nested "VkPipelineStageFlagBits2" "VK_PIPELINE_STAGE_2_ACCELERATION_STRUCTURE_COPY_BIT_KHR"
 pattern PIPELINE_STAGE_2_ACCELERATION_STRUCTURE_COPY_BIT_KHR = PipelineStageFlagBits2 0x0000000010000000
-
--- No documentation found for Nested "VkPipelineStageFlagBits2" "VK_PIPELINE_STAGE_2_INVOCATION_MASK_BIT_HUAWEI"
-pattern PIPELINE_STAGE_2_INVOCATION_MASK_BIT_HUAWEI = PipelineStageFlagBits2 0x0000010000000000
-
--- No documentation found for Nested "VkPipelineStageFlagBits2" "VK_PIPELINE_STAGE_2_SUBPASS_SHADER_BIT_HUAWEI"
-pattern PIPELINE_STAGE_2_SUBPASS_SHADER_BIT_HUAWEI = PipelineStageFlagBits2 0x0000008000000000
 
 -- No documentation found for Nested "VkPipelineStageFlagBits2" "VK_PIPELINE_STAGE_2_MESH_SHADER_BIT_EXT"
 pattern PIPELINE_STAGE_2_MESH_SHADER_BIT_EXT = PipelineStageFlagBits2 0x0000000000100000
@@ -586,36 +562,12 @@ showTablePipelineStageFlagBits2 =
     , "COPY_INDIRECT_BIT_KHR"
     )
   ,
-    ( PIPELINE_STAGE_2_DATA_GRAPH_BIT_ARM
-    , "DATA_GRAPH_BIT_ARM"
-    )
-  ,
-    ( PIPELINE_STAGE_2_CONVERT_COOPERATIVE_VECTOR_MATRIX_BIT_NV
-    , "CONVERT_COOPERATIVE_VECTOR_MATRIX_BIT_NV"
-    )
-  ,
-    ( PIPELINE_STAGE_2_OPTICAL_FLOW_BIT_NV
-    , "OPTICAL_FLOW_BIT_NV"
-    )
-  ,
-    ( PIPELINE_STAGE_2_CLUSTER_CULLING_SHADER_BIT_HUAWEI
-    , "CLUSTER_CULLING_SHADER_BIT_HUAWEI"
-    )
-  ,
     ( PIPELINE_STAGE_2_MICROMAP_BUILD_BIT_EXT
     , "MICROMAP_BUILD_BIT_EXT"
     )
   ,
     ( PIPELINE_STAGE_2_ACCELERATION_STRUCTURE_COPY_BIT_KHR
     , "ACCELERATION_STRUCTURE_COPY_BIT_KHR"
-    )
-  ,
-    ( PIPELINE_STAGE_2_INVOCATION_MASK_BIT_HUAWEI
-    , "INVOCATION_MASK_BIT_HUAWEI"
-    )
-  ,
-    ( PIPELINE_STAGE_2_SUBPASS_SHADER_BIT_HUAWEI
-    , "SUBPASS_SHADER_BIT_HUAWEI"
     )
   ,
     ( PIPELINE_STAGE_2_MESH_SHADER_BIT_EXT

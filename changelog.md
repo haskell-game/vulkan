@@ -5,6 +5,17 @@
 - `spirvExtensionRequirements` and `spirvCapabilityRequirements` list the
   required extensions and their features again. They were missing in 3.27.
 
+### Breaking Changes
+
+- Only `KHR` and `EXT` extensions are generated. The 168 extension modules from
+  other vendors are gone, along with their enum values, structs and commands in
+  the remaining modules. Extensions that were promoted, such as
+  `VK_NV_compute_shader_derivatives`, are available under their `KHR` or `EXT`
+  names. Please open an issue if you need a vendor back.
+- A few vendor types remain where `KHR` and `EXT` extensions refer to them.
+  These are `AccelerationStructureNV`, `TensorARM` and `TensorViewCreateInfoARM`
+  with its flags.
+
 ## [3.27] - 2026-06-13
 
 Bump API version to v1.4.351 — first Vulkan 1.4 release,

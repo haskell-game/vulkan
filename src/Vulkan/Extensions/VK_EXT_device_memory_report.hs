@@ -477,13 +477,13 @@ instance Zero DeviceDeviceMemoryReportCreateInfoEXT where
 --
 -- If an internally-allocated device memory object or a
 -- 'Vulkan.Core10.Handles.DeviceMemory' supports being exported via
--- 'Vulkan.Core11.Enums.ExternalMemoryHandleTypeFlagBits.EXTERNAL_MEMORY_HANDLE_TYPE_ANDROID_HARDWARE_BUFFER_BIT_ANDROID',
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkExternalMemoryHandleTypeFlagBitsKHR VK_EXTERNAL_MEMORY_HANDLE_TYPE_ANDROID_HARDWARE_BUFFER_BIT_ANDROID>,
 -- @memoryObjectId@ /must/ be unique system wide.
 --
 -- If an internal device memory object or a
 -- 'Vulkan.Core10.Handles.DeviceMemory' is backed by an external memory
 -- object imported via
--- 'Vulkan.Core11.Enums.ExternalMemoryHandleTypeFlagBits.EXTERNAL_MEMORY_HANDLE_TYPE_ANDROID_HARDWARE_BUFFER_BIT_ANDROID',
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkExternalMemoryHandleTypeFlagBitsKHR VK_EXTERNAL_MEMORY_HANDLE_TYPE_ANDROID_HARDWARE_BUFFER_BIT_ANDROID>,
 -- @memoryObjectId@ /must/ be unique system wide.
 --
 -- This structure should only be considered valid during the lifetime of

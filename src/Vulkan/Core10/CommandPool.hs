@@ -55,7 +55,6 @@ import Vulkan.Core10.Handles (CommandPool(..))
 import Vulkan.Core10.Enums.CommandPoolCreateFlagBits (CommandPoolCreateFlags)
 import Vulkan.Core10.Enums.CommandPoolResetFlagBits (CommandPoolResetFlagBits(..))
 import Vulkan.Core10.Enums.CommandPoolResetFlagBits (CommandPoolResetFlags)
-import {-# SOURCE #-} Vulkan.Extensions.VK_ARM_data_graph (DataGraphProcessingEngineCreateInfoARM)
 import Vulkan.Core10.Handles (Device)
 import Vulkan.Core10.Handles (Device(..))
 import Vulkan.Core10.Handles (Device(Device))
@@ -381,35 +380,35 @@ resetCommandPool device commandPool flags = liftIO $ do
 --
 -- -   #VUID-VkCommandPoolCreateInfo-pNext-09908# If the @pNext@ chain
 --     includes a
---     'Vulkan.Extensions.VK_ARM_data_graph.DataGraphProcessingEngineCreateInfoARM'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDataGraphProcessingEngineCreateInfoARM VkDataGraphProcessingEngineCreateInfoARM>
 --     structure, then @queueFamilyIndex@ /must/ designate a queue family
 --     that supports
---     'Vulkan.Core10.Enums.QueueFlagBits.QUEUE_DATA_GRAPH_BIT_ARM'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkQueueFlagBits VK_QUEUE_DATA_GRAPH_BIT_ARM>
 --
 -- -   #VUID-VkCommandPoolCreateInfo-pNext-09909# If the @pNext@ chain
 --     includes a
---     'Vulkan.Extensions.VK_ARM_data_graph.DataGraphProcessingEngineCreateInfoARM'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDataGraphProcessingEngineCreateInfoARM VkDataGraphProcessingEngineCreateInfoARM>
 --     structure, each member of @pProcessingEngines@ /must/ be identical
 --     to
---     'Vulkan.Extensions.VK_ARM_data_graph.QueueFamilyDataGraphPropertiesARM'::@engine@
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkQueueFamilyDataGraphPropertiesARM VkQueueFamilyDataGraphPropertiesARM>::@engine@
 --     retrieved from
---     'Vulkan.Extensions.VK_ARM_data_graph.getPhysicalDeviceQueueFamilyDataGraphPropertiesARM'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkGetPhysicalDeviceQueueFamilyDataGraphPropertiesARM vkGetPhysicalDeviceQueueFamilyDataGraphPropertiesARM>
 --     with @queueFamilyIndex@ and the @physicalDevice@ that was used to
 --     create @device@
 --
 -- -   #VUID-VkCommandPoolCreateInfo-queueFamilyIndex-11830# If
 --     @queueFamilyIndex@ designates a queue family that supports
---     'Vulkan.Core10.Enums.QueueFlagBits.QUEUE_DATA_GRAPH_BIT_ARM' and
---     enumerates a foreign engine through
---     'Vulkan.Extensions.VK_ARM_data_graph.getPhysicalDeviceQueueFamilyDataGraphPropertiesARM'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkQueueFlagBits VK_QUEUE_DATA_GRAPH_BIT_ARM>
+--     and enumerates a foreign engine through
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkGetPhysicalDeviceQueueFamilyDataGraphPropertiesARM vkGetPhysicalDeviceQueueFamilyDataGraphPropertiesARM>
 --     with type
---     'Vulkan.Extensions.VK_ARM_data_graph.PHYSICAL_DEVICE_DATA_GRAPH_PROCESSING_ENGINE_TYPE_NEURAL_QCOM'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPhysicalDeviceDataGraphProcessingEngineTypeARM VK_PHYSICAL_DEVICE_DATA_GRAPH_PROCESSING_ENGINE_TYPE_NEURAL_QCOM>
 --     or
---     'Vulkan.Extensions.VK_ARM_data_graph.PHYSICAL_DEVICE_DATA_GRAPH_PROCESSING_ENGINE_TYPE_COMPUTE_QCOM',
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPhysicalDeviceDataGraphProcessingEngineTypeARM VK_PHYSICAL_DEVICE_DATA_GRAPH_PROCESSING_ENGINE_TYPE_COMPUTE_QCOM>,
 --     the @pNext@ chain must include
---     'Vulkan.Extensions.VK_ARM_data_graph.DataGraphProcessingEngineCreateInfoARM'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDataGraphProcessingEngineCreateInfoARM VkDataGraphProcessingEngineCreateInfoARM>
 --     with
---     'Vulkan.Extensions.VK_ARM_data_graph.PhysicalDeviceDataGraphProcessingEngineARM'::@isForeign@
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPhysicalDeviceDataGraphProcessingEngineARM VkPhysicalDeviceDataGraphProcessingEngineARM>::@isForeign@
 --     set to 'Vulkan.Core10.FundamentalTypes.TRUE' for all elements of
 --     @pProcessingEngines@
 --
@@ -420,7 +419,7 @@ resetCommandPool device commandPool flags = liftIO $ do
 --
 -- -   #VUID-VkCommandPoolCreateInfo-pNext-pNext# @pNext@ /must/ be @NULL@
 --     or a pointer to a valid instance of
---     'Vulkan.Extensions.VK_ARM_data_graph.DataGraphProcessingEngineCreateInfoARM'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDataGraphProcessingEngineCreateInfoARM VkDataGraphProcessingEngineCreateInfoARM>
 --
 -- -   #VUID-VkCommandPoolCreateInfo-sType-unique# The @sType@ value of
 --     each structure in the @pNext@ chain /must/ be unique
@@ -461,7 +460,6 @@ instance Extensible CommandPoolCreateInfo where
   getNext CommandPoolCreateInfo{..} = next
   extends :: forall e b proxy. Typeable e => proxy e -> (Extends CommandPoolCreateInfo e => b) -> Maybe b
   extends _ f
-    | Just Refl <- eqT @e @DataGraphProcessingEngineCreateInfoARM = Just f
     | otherwise = Nothing
 
 instance ( Extendss CommandPoolCreateInfo es

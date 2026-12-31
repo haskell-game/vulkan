@@ -41,7 +41,7 @@ import Vulkan.Core10.Enums.StructureType (StructureType(..))
 -- 'Vulkan.Core11.Promoted_From_VK_KHR_get_memory_requirements2.MemoryRequirements2'
 -- structure passed as the @pMemoryRequirements@ parameter of
 -- 'Vulkan.Core11.Promoted_From_VK_KHR_get_memory_requirements2.getBufferMemoryRequirements2',
--- 'Vulkan.Extensions.VK_ARM_tensors.getTensorMemoryRequirementsARM',
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkGetTensorMemoryRequirementsARM vkGetTensorMemoryRequirementsARM>,
 -- 'Vulkan.Core13.Promoted_From_VK_KHR_maintenance4.getDeviceBufferMemoryRequirements',
 -- 'Vulkan.Core13.Promoted_From_VK_KHR_maintenance4.getDeviceImageMemoryRequirements',
 -- or
@@ -110,25 +110,26 @@ import Vulkan.Core10.Enums.StructureType (StructureType(..))
 --
 -- -   @requiresDedicatedAllocation@ /may/ be
 --     'Vulkan.Core10.FundamentalTypes.TRUE' if the @pNext@ chain of
---     'Vulkan.Extensions.VK_ARM_tensors.TensorCreateInfoARM' for the call
---     to 'Vulkan.Extensions.VK_ARM_tensors.createTensorARM' used to create
---     the tensor being queried included a
---     'Vulkan.Extensions.VK_ARM_tensors.ExternalMemoryTensorCreateInfoARM'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkTensorCreateInfoARM VkTensorCreateInfoARM>
+--     for the call to @vkCreateTensorARM@ used to create the tensor being
+--     queried included a
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkExternalMemoryTensorCreateInfoARM VkExternalMemoryTensorCreateInfoARM>
 --     structure, and any of the handle types specified in
---     'Vulkan.Extensions.VK_ARM_tensors.ExternalMemoryTensorCreateInfoARM'::@handleTypes@
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkExternalMemoryTensorCreateInfoARM VkExternalMemoryTensorCreateInfoARM>::@handleTypes@
 --     requires dedicated allocation, as reported by
---     'Vulkan.Extensions.VK_ARM_tensors.getPhysicalDeviceExternalTensorPropertiesARM'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkGetPhysicalDeviceExternalTensorPropertiesARM vkGetPhysicalDeviceExternalTensorPropertiesARM>
 --     in
---     'Vulkan.Extensions.VK_ARM_tensors.ExternalTensorPropertiesARM'::@externalMemoryProperties.externalMemoryFeatures@.
+--     @VkExternalTensorPropertiesARM@::@externalMemoryProperties.externalMemoryFeatures@.
 --
 -- -   @requiresDedicatedAllocation@ will be
 --     'Vulkan.Core10.FundamentalTypes.TRUE' if the
---     'Vulkan.Extensions.VK_ARM_tensors.TensorDescriptionARM'::@tiling@
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkTensorDescriptionARM VkTensorDescriptionARM>::@tiling@
 --     provided via the
---     'Vulkan.Extensions.VK_ARM_tensors.TensorCreateInfoARM' structure for
---     the call to 'Vulkan.Extensions.VK_ARM_tensors.createTensorARM' used
---     to create the tensor being queried was
---     'Vulkan.Extensions.VK_ARM_tensors.TENSOR_TILING_BLOCK_U_INTERLEAVED_64K_ARM'.
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkTensorCreateInfoARM VkTensorCreateInfoARM>
+--     structure for the call to
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkCreateTensorARM vkCreateTensorARM>
+--     used to create the tensor being queried was
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkTensorTilingARM VK_TENSOR_TILING_BLOCK_U_INTERLEAVED_64K_ARM>.
 --
 -- -   @requiresDedicatedAllocation@ will otherwise be
 --     'Vulkan.Core10.FundamentalTypes.FALSE'.
@@ -305,7 +306,7 @@ instance Zero MemoryDedicatedRequirements where
 --     'Vulkan.Core10.APIConstants.NULL_HANDLE' and
 --     'Vulkan.Core10.Memory.MemoryAllocateInfo' defines a memory import
 --     operation with handle type
---     'Vulkan.Core11.Enums.ExternalMemoryHandleTypeFlagBits.EXTERNAL_MEMORY_HANDLE_TYPE_ZIRCON_VMO_BIT_FUCHSIA',
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkExternalMemoryHandleTypeFlagBitsKHR VK_EXTERNAL_MEMORY_HANDLE_TYPE_ZIRCON_VMO_BIT_FUCHSIA>,
 --     the memory being imported /must/ also be a dedicated image
 --     allocation and @image@ /must/ be identical to the image associated
 --     with the imported memory
@@ -314,7 +315,7 @@ instance Zero MemoryDedicatedRequirements where
 --     'Vulkan.Core10.APIConstants.NULL_HANDLE' and
 --     'Vulkan.Core10.Memory.MemoryAllocateInfo' defines a memory import
 --     operation with handle type
---     'Vulkan.Core11.Enums.ExternalMemoryHandleTypeFlagBits.EXTERNAL_MEMORY_HANDLE_TYPE_ZIRCON_VMO_BIT_FUCHSIA',
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkExternalMemoryHandleTypeFlagBitsKHR VK_EXTERNAL_MEMORY_HANDLE_TYPE_ZIRCON_VMO_BIT_FUCHSIA>,
 --     the memory being imported /must/ also be a dedicated buffer
 --     allocation and @buffer@ /must/ be identical to the buffer associated
 --     with the imported memory

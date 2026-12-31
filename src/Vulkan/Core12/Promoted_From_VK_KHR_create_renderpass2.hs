@@ -88,7 +88,6 @@ import Vulkan.Core10.Handles (Device_T)
 import Vulkan.CStruct.Extends (Extends)
 import Vulkan.CStruct.Extends (Extendss)
 import Vulkan.CStruct.Extends (Extensible(..))
-import {-# SOURCE #-} Vulkan.Extensions.VK_ANDROID_external_memory_android_hardware_buffer (ExternalFormatANDROID)
 import Vulkan.Core10.Enums.Format (Format)
 import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_fragment_shading_rate (FragmentShadingRateAttachmentInfoKHR)
 import Vulkan.Core10.Enums.ImageAspectFlagBits (ImageAspectFlags)
@@ -111,7 +110,6 @@ import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_subpass_merge_feedback (RenderPas
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_fragment_density_map (RenderPassFragmentDensityMapCreateInfoEXT)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_fragment_density_map_offset (RenderPassFragmentDensityMapOffsetEndInfoEXT)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_subpass_merge_feedback (RenderPassSubpassFeedbackCreateInfoEXT)
-import {-# SOURCE #-} Vulkan.Extensions.VK_QCOM_tile_shading (RenderPassTileShadingCreateInfoQCOM)
 import Vulkan.Core10.Enums.Result (Result)
 import Vulkan.Core10.Enums.Result (Result(..))
 import Vulkan.Core10.Enums.SampleCountFlagBits (SampleCountFlagBits)
@@ -120,7 +118,6 @@ import Vulkan.Core10.Enums.StructureType (StructureType)
 import Vulkan.Core10.Enums.SubpassContents (SubpassContents)
 import {-# SOURCE #-} Vulkan.Core12.Promoted_From_VK_KHR_depth_stencil_resolve (SubpassDescriptionDepthStencilResolve)
 import Vulkan.Core10.Enums.SubpassDescriptionFlagBits (SubpassDescriptionFlags)
-import {-# SOURCE #-} Vulkan.Extensions.VK_QCOM_tile_memory_heap (TileMemorySizeInfoQCOM)
 import Vulkan.Exception (VulkanException(..))
 import Vulkan.Core10.Enums.StructureType (StructureType(STRUCTURE_TYPE_ATTACHMENT_DESCRIPTION_2))
 import Vulkan.Core10.Enums.StructureType (StructureType(STRUCTURE_TYPE_ATTACHMENT_REFERENCE_2))
@@ -154,9 +151,9 @@ foreign import ccall
 --     'Vulkan.Core10.Enums.QueueFlagBits.QUEUE_GRAPHICS_BIT' capability
 --
 -- -   #VUID-vkCreateRenderPass2-flags-10649#
---     'Vulkan.Extensions.VK_QCOM_tile_shading.RenderPassTileShadingCreateInfoQCOM'::@flags@
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkRenderPassTileShadingCreateInfoQCOM VkRenderPassTileShadingCreateInfoQCOM>::@flags@
 --     /must/ not include
---     'Vulkan.Extensions.VK_QCOM_tile_shading.TILE_SHADING_RENDER_PASS_PER_TILE_EXECUTION_BIT_QCOM'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkTileShadingRenderPassFlagBitsQCOM VK_TILE_SHADING_RENDER_PASS_PER_TILE_EXECUTION_BIT_QCOM>
 --
 -- == Valid Usage (Implicit)
 --
@@ -446,9 +443,9 @@ foreign import ccall
 --     usage flags set
 --
 -- -   #VUID-vkCmdBeginRenderPass2-flags-10652# If
---     'Vulkan.Extensions.VK_QCOM_tile_shading.TILE_SHADING_RENDER_PASS_ENABLE_BIT_QCOM'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkTileShadingRenderPassFlagBitsQCOM VK_TILE_SHADING_RENDER_PASS_ENABLE_BIT_QCOM>
 --     was included in the
---     'Vulkan.Extensions.VK_QCOM_tile_shading.RenderPassTileShadingCreateInfoQCOM'::@flags@
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkRenderPassTileShadingCreateInfoQCOM VkRenderPassTileShadingCreateInfoQCOM>::@flags@
 --     used to create the @renderPass@, @commandBuffer@ /must/ not have
 --     been recorded with
 --     'Vulkan.Core10.Enums.CommandBufferUsageFlagBits.COMMAND_BUFFER_USAGE_SIMULTANEOUS_USE_BIT'
@@ -1109,7 +1106,7 @@ cmdEndRenderPass2 commandBuffer subpassEndInfo = liftIO . evalContT $ do
 --
 -- -   #VUID-VkAttachmentDescription2-format-09334# If @format@ is
 --     'Vulkan.Core10.Enums.Format.FORMAT_UNDEFINED', there /must/ be a
---     'Vulkan.Extensions.VK_ANDROID_external_memory_android_hardware_buffer.ExternalFormatANDROID'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkExternalFormatANDROID VkExternalFormatANDROID>
 --     structure in the @pNext@ chain with a @externalFormat@ that is not
 --     equal to @0@
 --
@@ -1122,7 +1119,7 @@ cmdEndRenderPass2 commandBuffer subpassEndInfo = liftIO . evalContT $ do
 --     any structure (including this one) in the @pNext@ chain /must/ be
 --     either @NULL@ or a pointer to a valid instance of
 --     'Vulkan.Core12.Promoted_From_VK_KHR_separate_depth_stencil_layouts.AttachmentDescriptionStencilLayout',
---     'Vulkan.Extensions.VK_ANDROID_external_memory_android_hardware_buffer.ExternalFormatANDROID',
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkExternalFormatANDROID VkExternalFormatANDROID>,
 --     or
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkExternalFormatOHOS VkExternalFormatOHOS>
 --
@@ -1229,7 +1226,6 @@ instance Extensible AttachmentDescription2 where
   extends :: forall e b proxy. Typeable e => proxy e -> (Extends AttachmentDescription2 e => b) -> Maybe b
   extends _ f
     | Just Refl <- eqT @e @AttachmentDescriptionStencilLayout = Just f
-    | Just Refl <- eqT @e @ExternalFormatANDROID = Just f
     | otherwise = Nothing
 
 instance ( Extendss AttachmentDescription2 es
@@ -1485,10 +1481,10 @@ instance es ~ '[] => Zero (AttachmentReference2 es) where
 -- that subpass.
 --
 -- If any element of @pResolveAttachments@ is an image specified with an
--- 'Vulkan.Extensions.VK_ANDROID_external_memory_android_hardware_buffer.ExternalFormatANDROID',
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkExternalFormatANDROID VkExternalFormatANDROID>,
 -- values in the corresponding color attachment will be resolved to the
 -- resolve attachment in the same manner as specified for
--- <VkResolveModeFlagBits.html >.
+-- <VkResolveModeFlagBits.html VK_RESOLVE_MODE_EXTERNAL_FORMAT_DOWNSAMPLE_BIT_ANDROID>.
 --
 -- If the
 -- <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#limits-nullColorAttachmentWithExternalFormatResolve nullColorAttachmentWithExternalFormatResolve>
@@ -1542,7 +1538,7 @@ instance es ~ '[] => Zero (AttachmentReference2 es) where
 -- >     .forceExplicitReconstruction = ... };
 --
 -- where @properties@ is equal to
--- 'Vulkan.Extensions.VK_ANDROID_external_format_resolve.PhysicalDeviceExternalFormatResolvePropertiesANDROID'
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPhysicalDeviceExternalFormatResolvePropertiesANDROID VkPhysicalDeviceExternalFormatResolvePropertiesANDROID>
 -- returned by the device and @forceExplicitReconstruction@ is effectively
 -- ignored as the
 -- 'Vulkan.Core11.Enums.SamplerYcbcrModelConversion.SAMPLER_YCBCR_MODEL_CONVERSION_RGB_IDENTITY'
@@ -1648,9 +1644,9 @@ instance es ~ '[] => Zero (AttachmentReference2 es) where
 --     'Vulkan.Extensions.VK_KHR_synchronization2.IMAGE_LAYOUT_READ_ONLY_OPTIMAL_KHR'
 --
 -- -   #VUID-VkSubpassDescription2-flags-10683# If @flags@ includes
---     'Vulkan.Core10.Enums.SubpassDescriptionFlagBits.SUBPASS_DESCRIPTION_TILE_SHADING_APRON_BIT_QCOM',
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkSubpassDescriptionFlagBits VK_SUBPASS_DESCRIPTION_TILE_SHADING_APRON_BIT_QCOM>,
 --     the render pass /must/ have been created with a
---     'Vulkan.Extensions.VK_QCOM_tile_shading.RenderPassTileShadingCreateInfoQCOM'::@tileApronSize@
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkRenderPassTileShadingCreateInfoQCOM VkRenderPassTileShadingCreateInfoQCOM>::@tileApronSize@
 --     greater than @(0,0)@
 --
 -- -   #VUID-VkSubpassDescription2-inputAttachmentCount-12293#
@@ -1682,7 +1678,7 @@ instance es ~ '[] => Zero (AttachmentReference2 es) where
 --     @pipelineBindPoint@ /must/ be
 --     'Vulkan.Core10.Enums.PipelineBindPoint.PIPELINE_BIND_POINT_GRAPHICS'
 --     or
---     'Vulkan.Core10.Enums.PipelineBindPoint.PIPELINE_BIND_POINT_SUBPASS_SHADING_HUAWEI'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPipelineBindPoint VK_PIPELINE_BIND_POINT_SUBPASS_SHADING_HUAWEI>
 --
 -- -   #VUID-VkSubpassDescription2-pResolveAttachments-03067# If
 --     @pResolveAttachments@ is not @NULL@, each resolve attachment that is
@@ -1751,7 +1747,7 @@ instance es ~ '[] => Zero (AttachmentReference2 es) where
 --         property is 'Vulkan.Core10.FundamentalTypes.FALSE'
 --
 --     -   does not have a non-zero value of
---         'Vulkan.Extensions.VK_ANDROID_external_memory_android_hardware_buffer.ExternalFormatANDROID'::@externalFormat@
+--         <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkExternalFormatANDROID VkExternalFormatANDROID>::@externalFormat@
 --
 --     /must/ have image formats whose
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#potential-format-features potential format features>
@@ -1794,7 +1790,7 @@ instance es ~ '[] => Zero (AttachmentReference2 es) where
 --     formats whose
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#potential-format-features potential format features>
 --     /must/ contain
---     'Vulkan.Core13.Enums.FormatFeatureFlags2.FORMAT_FEATURE_2_LINEAR_COLOR_ATTACHMENT_BIT_NV'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkFormatFeatureFlagBits2KHR VK_FORMAT_FEATURE_2_LINEAR_COLOR_ATTACHMENT_BIT_NV>
 --
 -- -   #VUID-VkSubpassDescription2-linearColorAttachment-06500# If the
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#features-linearColorAttachment linearColorAttachment>
@@ -1805,7 +1801,7 @@ instance es ~ '[] => Zero (AttachmentReference2 es) where
 --     formats whose
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#potential-format-features potential format features>
 --     /must/ contain
---     'Vulkan.Core13.Enums.FormatFeatureFlags2.FORMAT_FEATURE_2_LINEAR_COLOR_ATTACHMENT_BIT_NV'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkFormatFeatureFlagBits2KHR VK_FORMAT_FEATURE_2_LINEAR_COLOR_ATTACHMENT_BIT_NV>
 --
 -- -   #VUID-VkSubpassDescription2-linearColorAttachment-06501# If the
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#features-linearColorAttachment linearColorAttachment>
@@ -1816,7 +1812,7 @@ instance es ~ '[] => Zero (AttachmentReference2 es) where
 --     formats whose
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#potential-format-features potential format features>
 --     /must/ contain
---     'Vulkan.Core13.Enums.FormatFeatureFlags2.FORMAT_FEATURE_2_LINEAR_COLOR_ATTACHMENT_BIT_NV'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkFormatFeatureFlagBits2KHR VK_FORMAT_FEATURE_2_LINEAR_COLOR_ATTACHMENT_BIT_NV>
 --
 -- -   #VUID-VkSubpassDescription2-None-09456# If either of the following
 --     is enabled:
@@ -1886,9 +1882,9 @@ instance es ~ '[] => Zero (AttachmentReference2 es) where
 --     use the same @layout@
 --
 -- -   #VUID-VkSubpassDescription2-flags-03076# If @flags@ includes
---     'Vulkan.Core10.Enums.SubpassDescriptionFlagBits.SUBPASS_DESCRIPTION_PER_VIEW_POSITION_X_ONLY_BIT_NVX',
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkSubpassDescriptionFlagBits VK_SUBPASS_DESCRIPTION_PER_VIEW_POSITION_X_ONLY_BIT_NVX>,
 --     it /must/ also include
---     'Vulkan.Core10.Enums.SubpassDescriptionFlagBits.SUBPASS_DESCRIPTION_PER_VIEW_ATTRIBUTES_BIT_NVX'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkSubpassDescriptionFlagBits VK_SUBPASS_DESCRIPTION_PER_VIEW_ATTRIBUTES_BIT_NVX>
 --
 -- -   #VUID-VkSubpassDescription2-attachment-02799# If the @attachment@
 --     member of any element of @pInputAttachments@ is not
@@ -2629,7 +2625,7 @@ instance es ~ '[] => Zero (SubpassDependency2 es) where
 --     the
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#features-fragmentDensityMapLayered fragmentDensityMapLayered>
 --     feature is not enabled, @flags@ /must/ not contain
---     'Vulkan.Core10.Enums.RenderPassCreateFlagBits.RENDER_PASS_CREATE_PER_LAYER_FRAGMENT_DENSITY_BIT_VALVE'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkRenderPassCreateFlagBits VK_RENDER_PASS_CREATE_PER_LAYER_FRAGMENT_DENSITY_BIT_VALVE>
 --
 -- -   #VUID-VkRenderPassCreateInfo2-pSubpasses-06473# If the @pSubpasses@
 --     pNext chain includes a
@@ -2729,7 +2725,7 @@ instance es ~ '[] => Zero (SubpassDependency2 es) where
 --     'Vulkan.Core10.Enums.AttachmentLoadOp.ATTACHMENT_LOAD_OP_CLEAR'
 --
 -- -   #VUID-VkRenderPassCreateInfo2-flags-04521# If @flags@ includes
---     'Vulkan.Core10.Enums.RenderPassCreateFlagBits.RENDER_PASS_CREATE_TRANSFORM_BIT_QCOM',
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkRenderPassCreateFlagBits VK_RENDER_PASS_CREATE_TRANSFORM_BIT_QCOM>,
 --     an element of @pSubpasses@ includes an instance of
 --     'Vulkan.Extensions.VK_KHR_fragment_shading_rate.FragmentShadingRateAttachmentInfoKHR'
 --     in its @pNext@ chain, and the @pFragmentShadingRateAttachment@
@@ -2790,16 +2786,16 @@ instance es ~ '[] => Zero (SubpassDependency2 es) where
 --     element of @pResolveAttachments@ of any element of @pSubpasses@
 --     references an attachment description with a format of
 --     'Vulkan.Core10.Enums.Format.FORMAT_UNDEFINED',
---     'Vulkan.Extensions.VK_QCOM_tile_shading.TILE_SHADING_RENDER_PASS_ENABLE_BIT_QCOM'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkTileShadingRenderPassFlagBitsQCOM VK_TILE_SHADING_RENDER_PASS_ENABLE_BIT_QCOM>
 --     /must/ not be included in
---     'Vulkan.Extensions.VK_QCOM_tile_shading.RenderPassTileShadingCreateInfoQCOM'::@flags@
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkRenderPassTileShadingCreateInfoQCOM VkRenderPassTileShadingCreateInfoQCOM>::@flags@
 --
 -- -   #VUID-VkRenderPassCreateInfo2-fragmentDensityMapAttachment-10651# If
 --     'Vulkan.Extensions.VK_EXT_fragment_density_map.RenderPassFragmentDensityMapCreateInfoEXT'::@fragmentDensityMapAttachment@
 --     is not 'Vulkan.Core10.APIConstants.ATTACHMENT_UNUSED',
---     'Vulkan.Extensions.VK_QCOM_tile_shading.TILE_SHADING_RENDER_PASS_ENABLE_BIT_QCOM'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkTileShadingRenderPassFlagBitsQCOM VK_TILE_SHADING_RENDER_PASS_ENABLE_BIT_QCOM>
 --     /must/ not be included in
---     'Vulkan.Extensions.VK_QCOM_tile_shading.RenderPassTileShadingCreateInfoQCOM'::@flags@
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkRenderPassTileShadingCreateInfoQCOM VkRenderPassTileShadingCreateInfoQCOM>::@flags@
 --
 -- -   #VUID-VkRenderPassCreateInfo2-None-10916# If any subpass preserves
 --     an attachment, there /must/ be a subpass dependency from a prior
@@ -2816,9 +2812,9 @@ instance es ~ '[] => Zero (SubpassDependency2 es) where
 --     'Vulkan.Extensions.VK_EXT_subpass_merge_feedback.RenderPassCreationControlEXT',
 --     'Vulkan.Extensions.VK_EXT_subpass_merge_feedback.RenderPassCreationFeedbackCreateInfoEXT',
 --     'Vulkan.Extensions.VK_EXT_fragment_density_map.RenderPassFragmentDensityMapCreateInfoEXT',
---     'Vulkan.Extensions.VK_QCOM_tile_shading.RenderPassTileShadingCreateInfoQCOM',
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkRenderPassTileShadingCreateInfoQCOM VkRenderPassTileShadingCreateInfoQCOM>,
 --     or
---     'Vulkan.Extensions.VK_QCOM_tile_memory_heap.TileMemorySizeInfoQCOM'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkTileMemorySizeInfoQCOM VkTileMemorySizeInfoQCOM>
 --
 -- -   #VUID-VkRenderPassCreateInfo2-sType-unique# The @sType@ value of
 --     each structure in the @pNext@ chain /must/ be unique
@@ -2891,8 +2887,6 @@ instance Extensible RenderPassCreateInfo2 where
   getNext RenderPassCreateInfo2{..} = next
   extends :: forall e b proxy. Typeable e => proxy e -> (Extends RenderPassCreateInfo2 e => b) -> Maybe b
   extends _ f
-    | Just Refl <- eqT @e @RenderPassTileShadingCreateInfoQCOM = Just f
-    | Just Refl <- eqT @e @TileMemorySizeInfoQCOM = Just f
     | Just Refl <- eqT @e @RenderPassCreationFeedbackCreateInfoEXT = Just f
     | Just Refl <- eqT @e @RenderPassCreationControlEXT = Just f
     | Just Refl <- eqT @e @RenderPassFragmentDensityMapCreateInfoEXT = Just f

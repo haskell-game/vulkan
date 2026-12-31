@@ -215,7 +215,7 @@ import Vulkan.Core10.FundamentalTypes (bool32ToBool)
 import Vulkan.Core10.FundamentalTypes (boolToBool32)
 import Vulkan.NamedType ((:::))
 import Vulkan.Core10.FundamentalTypes (Bool32)
-import Vulkan.Extensions.VK_NV_cooperative_vector (ComponentTypeKHR)
+import Vulkan.Extensions.VK_KHR_cooperative_matrix (ComponentTypeKHR)
 import Vulkan.Core10.FundamentalTypes (Flags)
 import Vulkan.Dynamic (InstanceCmds(pVkGetPhysicalDeviceCooperativeMatrixProperties2EXT))
 import Vulkan.Core10.Handles (PhysicalDevice)
@@ -231,7 +231,7 @@ import Vulkan.Core10.Enums.StructureType (StructureType(STRUCTURE_TYPE_COOPERATI
 import Vulkan.Core10.Enums.StructureType (StructureType(STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_MATRIX_INFO_2_EXT))
 import Vulkan.Core10.Enums.StructureType (StructureType(STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_MATRIX_MAINTENANCE_1_FEATURES_EXT))
 import Vulkan.Core10.Enums.Result (Result(SUCCESS))
-import Vulkan.Extensions.VK_NV_cooperative_vector (ComponentTypeKHR(..))
+import Vulkan.Extensions.VK_KHR_cooperative_matrix (ComponentTypeKHR(..))
 import Vulkan.Extensions.VK_KHR_cooperative_matrix (ScopeKHR(..))
 foreign import ccall
 #if !defined(SAFE_FOREIGN_CALLS)
@@ -272,7 +272,7 @@ foreign import ccall
 --     'Vulkan.Core11.Originally_Based_On_VK_KHR_subgroup.PhysicalDeviceSubgroupProperties'::@subgroupSize@
 --
 -- -   if the
---     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#features-cooperativeMatrixWorkgroupScope ::cooperativeMatrixWorkgroupScope>
+--     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#features-cooperativeMatrixWorkgroupScope VkPhysicalDeviceCooperativeMatrix2FeaturesNV::cooperativeMatrixWorkgroupScope>
 --     feature is supported: @scope@ equals
 --     'Vulkan.Extensions.VK_KHR_cooperative_matrix.SCOPE_WORKGROUP_KHR',
 --     @invocations@ is any power of two between
@@ -286,23 +286,23 @@ foreign import ccall
 -- be returned for each of the following combinations of component types:
 --
 -- -   @AType@ and @BType@ are
---     'Vulkan.Extensions.VK_NV_cooperative_vector.COMPONENT_TYPE_FLOAT16_KHR',
+--     'Vulkan.Extensions.VK_KHR_cooperative_matrix.COMPONENT_TYPE_FLOAT16_KHR',
 --     @CType@ and @ResultType@ are either both
---     'Vulkan.Extensions.VK_NV_cooperative_vector.COMPONENT_TYPE_FLOAT16_KHR'
+--     'Vulkan.Extensions.VK_KHR_cooperative_matrix.COMPONENT_TYPE_FLOAT16_KHR'
 --     or both
---     'Vulkan.Extensions.VK_NV_cooperative_vector.COMPONENT_TYPE_FLOAT32_KHR'
+--     'Vulkan.Extensions.VK_KHR_cooperative_matrix.COMPONENT_TYPE_FLOAT32_KHR'
 --
 -- -   @AType@ and @BType@ are
---     'Vulkan.Extensions.VK_NV_cooperative_vector.COMPONENT_TYPE_UINT8_KHR',
+--     'Vulkan.Extensions.VK_KHR_cooperative_matrix.COMPONENT_TYPE_UINT8_KHR',
 --     @CType@ and @ResultType@ are either both
---     'Vulkan.Extensions.VK_NV_cooperative_vector.COMPONENT_TYPE_UINT32_KHR'
+--     'Vulkan.Extensions.VK_KHR_cooperative_matrix.COMPONENT_TYPE_UINT32_KHR'
 --     or both
---     'Vulkan.Extensions.VK_NV_cooperative_vector.COMPONENT_TYPE_SINT32_KHR'
+--     'Vulkan.Extensions.VK_KHR_cooperative_matrix.COMPONENT_TYPE_SINT32_KHR'
 --
 -- -   @AType@ and @BType@ are
---     'Vulkan.Extensions.VK_NV_cooperative_vector.COMPONENT_TYPE_SINT8_KHR',
+--     'Vulkan.Extensions.VK_KHR_cooperative_matrix.COMPONENT_TYPE_SINT8_KHR',
 --     @CType@ and @ResultType@ are
---     'Vulkan.Extensions.VK_NV_cooperative_vector.COMPONENT_TYPE_SINT32_KHR'
+--     'Vulkan.Extensions.VK_KHR_cooperative_matrix.COMPONENT_TYPE_SINT32_KHR'
 --
 -- == Valid Usage
 --
@@ -447,7 +447,7 @@ getPhysicalDeviceCooperativeMatrixProperties2EXT physicalDevice
 --
 -- -   #VUID-VkPhysicalDeviceCooperativeMatrixInfo2EXT-cooperativeMatrixWorkgroupScope-13373#
 --     If the
---     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#features-cooperativeMatrixWorkgroupScope ::cooperativeMatrixWorkgroupScope>
+--     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#features-cooperativeMatrixWorkgroupScope VkPhysicalDeviceCooperativeMatrix2FeaturesNV::cooperativeMatrixWorkgroupScope>
 --     feature is not supported, @scope@ /must/ not equal
 --     'Vulkan.Extensions.VK_KHR_cooperative_matrix.SCOPE_WORKGROUP_KHR'
 --
@@ -604,7 +604,7 @@ instance Zero PhysicalDeviceCooperativeMatrixInfo2EXT where
 -- = See Also
 --
 -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_EXT_cooperative_matrix_maintenance1 VK_EXT_cooperative_matrix_maintenance1>,
--- 'Vulkan.Extensions.VK_NV_cooperative_vector.ComponentTypeKHR',
+-- 'Vulkan.Extensions.VK_KHR_cooperative_matrix.ComponentTypeKHR',
 -- 'Vulkan.Core10.Enums.StructureType.StructureType',
 -- 'getPhysicalDeviceCooperativeMatrixProperties2EXT'
 data CooperativeMatrixProperties2EXT = CooperativeMatrixProperties2EXT
@@ -621,17 +621,17 @@ data CooperativeMatrixProperties2EXT = CooperativeMatrixProperties2EXT
     -- value.
     kGranularity :: Word32
   , -- | @AType@ is the component type of matrix @A@, of type
-    -- 'Vulkan.Extensions.VK_NV_cooperative_vector.ComponentTypeKHR'.
+    -- 'Vulkan.Extensions.VK_KHR_cooperative_matrix.ComponentTypeKHR'.
     aType :: ComponentTypeKHR
   , -- | @BType@ is the component type of matrix @B@, of type
-    -- 'Vulkan.Extensions.VK_NV_cooperative_vector.ComponentTypeKHR'.
+    -- 'Vulkan.Extensions.VK_KHR_cooperative_matrix.ComponentTypeKHR'.
     bType :: ComponentTypeKHR
   , -- | @CType@ is the component type of matrix @C@, of type
-    -- 'Vulkan.Extensions.VK_NV_cooperative_vector.ComponentTypeKHR'.
+    -- 'Vulkan.Extensions.VK_KHR_cooperative_matrix.ComponentTypeKHR'.
     cType :: ComponentTypeKHR
   , -- | @ResultType@ is the component type of matrix
     -- 'Vulkan.Core10.Enums.Result.Result', of type
-    -- 'Vulkan.Extensions.VK_NV_cooperative_vector.ComponentTypeKHR'.
+    -- 'Vulkan.Extensions.VK_KHR_cooperative_matrix.ComponentTypeKHR'.
     resultType :: ComponentTypeKHR
   }
   deriving (Typeable, Eq)

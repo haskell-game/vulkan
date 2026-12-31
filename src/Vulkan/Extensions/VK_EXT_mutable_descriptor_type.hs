@@ -349,7 +349,7 @@ instance Zero PhysicalDeviceMutableDescriptorTypeFeaturesEXT where
 --
 -- -   #VUID-VkMutableDescriptorTypeListEXT-pDescriptorTypes-09696#
 --     @pDescriptorTypes@ /must/ not contain
---     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_TENSOR_ARM'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDescriptorType VK_DESCRIPTOR_TYPE_TENSOR_ARM>
 --
 -- == Valid Usage (Implicit)
 --

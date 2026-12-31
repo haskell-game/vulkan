@@ -81,10 +81,10 @@
 -- -   Extending
 --     'Vulkan.Core10.GraphicsPipeline.GraphicsPipelineCreateInfo',
 --     'Vulkan.Core10.ComputePipeline.ComputePipelineCreateInfo',
---     'Vulkan.Extensions.VK_NV_ray_tracing.RayTracingPipelineCreateInfoNV',
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkRayTracingPipelineCreateInfoNV VkRayTracingPipelineCreateInfoNV>,
 --     'Vulkan.Extensions.VK_KHR_ray_tracing_pipeline.RayTracingPipelineCreateInfoKHR',
---     'Vulkan.Extensions.VK_AMDX_shader_enqueue.ExecutionGraphPipelineCreateInfoAMDX',
---     'Vulkan.Extensions.VK_ARM_data_graph.DataGraphPipelineCreateInfoARM':
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkExecutionGraphPipelineCreateInfoAMDX VkExecutionGraphPipelineCreateInfoAMDX>,
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDataGraphPipelineCreateInfoARM VkDataGraphPipelineCreateInfoARM>:
 --
 --     -   'PipelineCreationFeedbackCreateInfoEXT'
 --

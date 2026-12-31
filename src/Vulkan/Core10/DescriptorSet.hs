@@ -80,7 +80,6 @@ import Vulkan.Core10.AllocationCallbacks (AllocationCallbacks)
 import Vulkan.Core10.Handles (Buffer)
 import Vulkan.Core10.Handles (BufferView)
 import Vulkan.CStruct.Extends (Chain)
-import {-# SOURCE #-} Vulkan.Extensions.VK_ARM_data_graph (DataGraphProcessingEngineCreateInfoARM)
 import Vulkan.Core10.Handles (DescriptorPool)
 import Vulkan.Core10.Handles (DescriptorPool(..))
 import Vulkan.Core10.Enums.DescriptorPoolCreateFlagBits (DescriptorPoolCreateFlags)
@@ -126,9 +125,7 @@ import Vulkan.CStruct.Extends (SomeStruct)
 import Vulkan.Core10.Enums.StructureType (StructureType)
 import Vulkan.Exception (VulkanException(..))
 import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_acceleration_structure (WriteDescriptorSetAccelerationStructureKHR)
-import {-# SOURCE #-} Vulkan.Extensions.VK_NV_ray_tracing (WriteDescriptorSetAccelerationStructureNV)
 import {-# SOURCE #-} Vulkan.Core13.Promoted_From_VK_EXT_inline_uniform_block (WriteDescriptorSetInlineUniformBlock)
-import {-# SOURCE #-} Vulkan.Extensions.VK_ARM_tensors (WriteDescriptorSetTensorARM)
 import Vulkan.Core10.Enums.StructureType (StructureType(STRUCTURE_TYPE_COPY_DESCRIPTOR_SET))
 import Vulkan.Core10.Enums.StructureType (StructureType(STRUCTURE_TYPE_DESCRIPTOR_POOL_CREATE_INFO))
 import Vulkan.Core10.Enums.StructureType (StructureType(STRUCTURE_TYPE_DESCRIPTOR_SET_ALLOCATE_INFO))
@@ -934,8 +931,8 @@ foreign import ccall
 --     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_SAMPLED_IMAGE',
 --     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_STORAGE_IMAGE',
 --     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_INPUT_ATTACHMENT',
---     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_SAMPLE_WEIGHT_IMAGE_QCOM',
---     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_BLOCK_MATCH_IMAGE_QCOM',
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDescriptorType VK_DESCRIPTOR_TYPE_SAMPLE_WEIGHT_IMAGE_QCOM>,
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDescriptorType VK_DESCRIPTOR_TYPE_BLOCK_MATCH_IMAGE_QCOM>,
 --     or
 --     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER'
 --     the @imageView@ member of any element of @pDescriptorWrites@[i]
@@ -951,17 +948,17 @@ foreign import ccall
 --
 -- -   #VUID-vkUpdateDescriptorSets-pDescriptorWrites-06241# For each
 --     element i where @pDescriptorWrites@[i].@descriptorType@ is
---     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_ACCELERATION_STRUCTURE_NV',
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDescriptorType VK_DESCRIPTOR_TYPE_ACCELERATION_STRUCTURE_NV>,
 --     elements of the @pAccelerationStructures@ member of a
---     'Vulkan.Extensions.VK_NV_ray_tracing.WriteDescriptorSetAccelerationStructureNV'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkWriteDescriptorSetAccelerationStructureNV VkWriteDescriptorSetAccelerationStructureNV>
 --     structure in the @pNext@ chain of @pDescriptorWrites@[i] /must/ have
 --     been created on @device@
 --
 -- -   #VUID-vkUpdateDescriptorSets-pDescriptorWrites-12324# For each
 --     element i where @pDescriptorWrites@[i].@descriptorType@ is
---     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_TENSOR_ARM',
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDescriptorType VK_DESCRIPTOR_TYPE_TENSOR_ARM>,
 --     elements of the @pTensorViews@ member of a
---     'Vulkan.Extensions.VK_ARM_tensors.WriteDescriptorSetTensorARM'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkWriteDescriptorSetTensorARM VkWriteDescriptorSetTensorARM>
 --     structure in the @pNext@ chain of @pDescriptorWrites@[i] /must/ have
 --     been created on @device@
 --
@@ -971,8 +968,8 @@ foreign import ccall
 --     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER',
 --     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_SAMPLED_IMAGE',
 --     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_STORAGE_IMAGE',
---     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_SAMPLE_WEIGHT_IMAGE_QCOM',
---     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_BLOCK_MATCH_IMAGE_QCOM',
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDescriptorType VK_DESCRIPTOR_TYPE_SAMPLE_WEIGHT_IMAGE_QCOM>,
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDescriptorType VK_DESCRIPTOR_TYPE_BLOCK_MATCH_IMAGE_QCOM>,
 --     or
 --     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_INPUT_ATTACHMENT',
 --     @pDescriptorWrites@[i].@pImageInfo@ /must/ be a valid pointer to an
@@ -1383,19 +1380,19 @@ instance Zero DescriptorImageInfo where
 -- 'Vulkan.Extensions.VK_KHR_acceleration_structure.WriteDescriptorSetAccelerationStructureKHR'
 -- structure in the @pNext@ chain of 'WriteDescriptorSet'. When updating
 -- descriptor sets with a @descriptorType@ of
--- 'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_ACCELERATION_STRUCTURE_NV',
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDescriptorType VK_DESCRIPTOR_TYPE_ACCELERATION_STRUCTURE_NV>,
 -- none of the @pImageInfo@, @pBufferInfo@, or @pTexelBufferView@ members
 -- are accessed, instead the source data of the descriptor update operation
 -- is taken from the
--- 'Vulkan.Extensions.VK_NV_ray_tracing.WriteDescriptorSetAccelerationStructureNV'
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkWriteDescriptorSetAccelerationStructureNV VkWriteDescriptorSetAccelerationStructureNV>
 -- structure in the @pNext@ chain of 'WriteDescriptorSet'. When updating
 -- descriptor sets with a @descriptorType@ of
--- 'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_TENSOR_ARM', none of
--- the @pImageInfo@, @pBufferInfo@, or @pTexelBufferView@ members are
--- accessed, instead the source data of the descriptor update operation is
--- taken from the instance of
--- 'Vulkan.Extensions.VK_ARM_tensors.WriteDescriptorSetTensorARM' in the
--- @pNext@ chain of 'WriteDescriptorSet'.
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDescriptorType VK_DESCRIPTOR_TYPE_TENSOR_ARM>,
+-- none of the @pImageInfo@, @pBufferInfo@, or @pTexelBufferView@ members
+-- are accessed, instead the source data of the descriptor update operation
+-- is taken from the instance of
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkWriteDescriptorSetTensorARM VkWriteDescriptorSetTensorARM>
+-- in the @pNext@ chain of 'WriteDescriptorSet'.
 --
 -- If the
 -- <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#features-nullDescriptor nullDescriptor>
@@ -1553,8 +1550,8 @@ instance Zero DescriptorImageInfo where
 --
 -- -   #VUID-VkWriteDescriptorSet-descriptorType-07683# If @descriptorType@
 --     is
---     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_SAMPLE_WEIGHT_IMAGE_QCOM',
---     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_BLOCK_MATCH_IMAGE_QCOM',
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDescriptorType VK_DESCRIPTOR_TYPE_SAMPLE_WEIGHT_IMAGE_QCOM>,
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDescriptorType VK_DESCRIPTOR_TYPE_BLOCK_MATCH_IMAGE_QCOM>,
 --     or
 --     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_INPUT_ATTACHMENT',
 --     then the @imageView@ member of each element of @pImageInfo@ /must/
@@ -1577,16 +1574,17 @@ instance Zero DescriptorImageInfo where
 --
 -- -   #VUID-VkWriteDescriptorSet-descriptorType-03817# If @descriptorType@
 --     is
---     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_ACCELERATION_STRUCTURE_NV',
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDescriptorType VK_DESCRIPTOR_TYPE_ACCELERATION_STRUCTURE_NV>,
 --     the @pNext@ chain /must/ include a
---     'Vulkan.Extensions.VK_NV_ray_tracing.WriteDescriptorSetAccelerationStructureNV'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkWriteDescriptorSetAccelerationStructureNV VkWriteDescriptorSetAccelerationStructureNV>
 --     structure whose @accelerationStructureCount@ member equals
 --     @descriptorCount@
 --
 -- -   #VUID-VkWriteDescriptorSet-descriptorType-09945# If @descriptorType@
---     is 'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_TENSOR_ARM',
+--     is
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDescriptorType VK_DESCRIPTOR_TYPE_TENSOR_ARM>,
 --     the @pNext@ chain /must/ include a
---     'Vulkan.Extensions.VK_ARM_tensors.WriteDescriptorSetTensorARM'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkWriteDescriptorSetTensorARM VkWriteDescriptorSetTensorARM>
 --     structure whose @tensorViewCount@ member equals @descriptorCount@
 --
 -- -   #VUID-VkWriteDescriptorSet-descriptorType-01946# If @descriptorType@
@@ -1812,18 +1810,18 @@ instance Zero DescriptorImageInfo where
 --
 -- -   #VUID-VkWriteDescriptorSet-descriptorType-06942# If @descriptorType@
 --     is
---     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_SAMPLE_WEIGHT_IMAGE_QCOM',
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDescriptorType VK_DESCRIPTOR_TYPE_SAMPLE_WEIGHT_IMAGE_QCOM>,
 --     the @imageView@ member of each element of @pImageInfo@ /must/ have
 --     been created with a view created with an @image@ created with the
---     'Vulkan.Core10.Enums.ImageUsageFlagBits.IMAGE_USAGE_SAMPLE_WEIGHT_BIT_QCOM'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImageUsageFlagBits VK_IMAGE_USAGE_SAMPLE_WEIGHT_BIT_QCOM>
 --     usage flag set
 --
 -- -   #VUID-VkWriteDescriptorSet-descriptorType-06943# If @descriptorType@
 --     is
---     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_BLOCK_MATCH_IMAGE_QCOM',
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDescriptorType VK_DESCRIPTOR_TYPE_BLOCK_MATCH_IMAGE_QCOM>,
 --     the @imageView@ member of each element of @pImageInfo@ /must/ have
 --     been created with a view created with an @image@ created with the
---     'Vulkan.Core10.Enums.ImageUsageFlagBits.IMAGE_USAGE_SAMPLE_BLOCK_MATCH_BIT_QCOM'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImageUsageFlagBits VK_IMAGE_USAGE_SAMPLE_BLOCK_MATCH_BIT_QCOM>
 --     usage flag set
 --
 -- == Valid Usage (Implicit)
@@ -1835,10 +1833,11 @@ instance Zero DescriptorImageInfo where
 --     structure (including this one) in the @pNext@ chain /must/ be either
 --     @NULL@ or a pointer to a valid instance of
 --     'Vulkan.Extensions.VK_KHR_acceleration_structure.WriteDescriptorSetAccelerationStructureKHR',
---     'Vulkan.Extensions.VK_NV_ray_tracing.WriteDescriptorSetAccelerationStructureNV',
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkWriteDescriptorSetAccelerationStructureNV VkWriteDescriptorSetAccelerationStructureNV>,
 --     'Vulkan.Core13.Promoted_From_VK_EXT_inline_uniform_block.WriteDescriptorSetInlineUniformBlock',
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkWriteDescriptorSetPartitionedAccelerationStructureNV VkWriteDescriptorSetPartitionedAccelerationStructureNV>,
---     or 'Vulkan.Extensions.VK_ARM_tensors.WriteDescriptorSetTensorARM'
+--     or
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkWriteDescriptorSetTensorARM VkWriteDescriptorSetTensorARM>
 --
 -- -   #VUID-VkWriteDescriptorSet-sType-unique# The @sType@ value of each
 --     structure in the @pNext@ chain /must/ be unique
@@ -1900,11 +1899,11 @@ data WriteDescriptorSet (es :: [Type]) = WriteDescriptorSet
     -- -   a value matching the @accelerationStructureCount@ of a
     --     'Vulkan.Extensions.VK_KHR_acceleration_structure.WriteDescriptorSetAccelerationStructureKHR'
     --     or
-    --     'Vulkan.Extensions.VK_NV_ray_tracing.WriteDescriptorSetAccelerationStructureNV'
+    --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkWriteDescriptorSetAccelerationStructureNV VkWriteDescriptorSetAccelerationStructureNV>
     --     structure in the @pNext@ chain
     --
     -- -   a value matching the @descriptorCount@ of a
-    --     'Vulkan.Extensions.VK_ARM_tensors.WriteDescriptorSetTensorARM'
+    --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkWriteDescriptorSetTensorARM VkWriteDescriptorSetTensorARM>
     --     structure in the @pNext@ chain
     descriptorCount :: Word32
   , -- | @descriptorType@ is a
@@ -1942,8 +1941,6 @@ instance Extensible WriteDescriptorSet where
   getNext WriteDescriptorSet{..} = next
   extends :: forall e b proxy. Typeable e => proxy e -> (Extends WriteDescriptorSet e => b) -> Maybe b
   extends _ f
-    | Just Refl <- eqT @e @WriteDescriptorSetTensorARM = Just f
-    | Just Refl <- eqT @e @WriteDescriptorSetAccelerationStructureNV = Just f
     | Just Refl <- eqT @e @WriteDescriptorSetAccelerationStructureKHR = Just f
     | Just Refl <- eqT @e @WriteDescriptorSetInlineUniformBlock = Just f
     | otherwise = Nothing
@@ -2411,7 +2408,7 @@ instance Zero CopyDescriptorSet where
 --
 -- -   #VUID-VkDescriptorSetLayoutBinding-flags-09466# If
 --     'DescriptorSetLayoutCreateInfo'::@flags@ contains
---     'Vulkan.Core10.Enums.DescriptorSetLayoutCreateFlagBits.DESCRIPTOR_SET_LAYOUT_CREATE_PER_STAGE_BIT_NV',
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDescriptorSetLayoutCreateFlagBits VK_DESCRIPTOR_SET_LAYOUT_CREATE_PER_STAGE_BIT_NV>,
 --     and @descriptorCount@ is not @0@, then @stageFlags@ /must/ be 0 or a
 --     valid combination of
 --     'Vulkan.Core10.Enums.ShaderStageFlagBits.SHADER_STAGE_VERTEX_BIT',
@@ -2558,7 +2555,7 @@ instance Zero DescriptorSetLayoutBinding where
 -- -   #VUID-VkDescriptorSetLayoutCreateInfo-binding-00279# If the
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#features-perStageDescriptorSet perStageDescriptorSet>
 --     feature is not enabled, or @flags@ does not contain
---     'Vulkan.Core10.Enums.DescriptorSetLayoutCreateFlagBits.DESCRIPTOR_SET_LAYOUT_CREATE_PER_STAGE_BIT_NV',
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDescriptorSetLayoutCreateFlagBits VK_DESCRIPTOR_SET_LAYOUT_CREATE_PER_STAGE_BIT_NV>,
 --     then the 'DescriptorSetLayoutBinding'::@binding@ members of the
 --     elements of the @pBindings@ array /must/ each have different values
 --
@@ -2680,14 +2677,14 @@ instance Zero DescriptorSetLayoutBinding where
 --
 -- -   #VUID-VkDescriptorSetLayoutCreateInfo-flags-09463# If @flags@
 --     contains
---     'Vulkan.Core10.Enums.DescriptorSetLayoutCreateFlagBits.DESCRIPTOR_SET_LAYOUT_CREATE_PER_STAGE_BIT_NV',
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDescriptorSetLayoutCreateFlagBits VK_DESCRIPTOR_SET_LAYOUT_CREATE_PER_STAGE_BIT_NV>,
 --     then
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#features-perStageDescriptorSet perStageDescriptorSet>
 --     /must/ be enabled
 --
 -- -   #VUID-VkDescriptorSetLayoutCreateInfo-flags-09464# If @flags@
 --     contains
---     'Vulkan.Core10.Enums.DescriptorSetLayoutCreateFlagBits.DESCRIPTOR_SET_LAYOUT_CREATE_PER_STAGE_BIT_NV',
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDescriptorSetLayoutCreateFlagBits VK_DESCRIPTOR_SET_LAYOUT_CREATE_PER_STAGE_BIT_NV>,
 --     then there /must/ not be any two elements of the @pBindings@ array
 --     with the same 'DescriptorSetLayoutBinding'::@binding@ value and
 --     their 'DescriptorSetLayoutBinding'::@stageFlags@ containing the same
@@ -2971,13 +2968,13 @@ instance Zero DescriptorPoolSize where
 --     If the
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#features-descriptorPoolOverallocation descriptorPoolOverallocation>
 --     feature is not enabled, or @flags@ does not have
---     'Vulkan.Core10.Enums.DescriptorPoolCreateFlagBits.DESCRIPTOR_POOL_CREATE_ALLOW_OVERALLOCATION_SETS_BIT_NV'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDescriptorPoolCreateFlagBits VK_DESCRIPTOR_POOL_CREATE_ALLOW_OVERALLOCATION_SETS_BIT_NV>
 --     set, @maxSets@ /must/ be greater than @0@
 --
 -- -   #VUID-VkDescriptorPoolCreateInfo-flags-09228# If @flags@ has the
---     'Vulkan.Core10.Enums.DescriptorPoolCreateFlagBits.DESCRIPTOR_POOL_CREATE_ALLOW_OVERALLOCATION_SETS_BIT_NV'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDescriptorPoolCreateFlagBits VK_DESCRIPTOR_POOL_CREATE_ALLOW_OVERALLOCATION_SETS_BIT_NV>
 --     or
---     'Vulkan.Core10.Enums.DescriptorPoolCreateFlagBits.DESCRIPTOR_POOL_CREATE_ALLOW_OVERALLOCATION_POOLS_BIT_NV'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDescriptorPoolCreateFlagBits VK_DESCRIPTOR_POOL_CREATE_ALLOW_OVERALLOCATION_POOLS_BIT_NV>
 --     bits set, then
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#features-descriptorPoolOverallocation descriptorPoolOverallocation>
 --     /must/ be enabled
@@ -3015,12 +3012,12 @@ instance Zero DescriptorPoolSize where
 --     structure whose @maxInlineUniformBlockBindings@ member is not zero
 --
 -- -   #VUID-VkDescriptorPoolCreateInfo-pNext-09946# If a
---     'Vulkan.Extensions.VK_ARM_data_graph.DataGraphProcessingEngineCreateInfoARM'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDataGraphProcessingEngineCreateInfoARM VkDataGraphProcessingEngineCreateInfoARM>
 --     structure is included in the @pNext@ chain, each member of
 --     @pProcessingEngines@ /must/ be identical to an
---     'Vulkan.Extensions.VK_ARM_data_graph.QueueFamilyDataGraphPropertiesARM'::@engine@
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkQueueFamilyDataGraphPropertiesARM VkQueueFamilyDataGraphPropertiesARM>::@engine@
 --     retrieved from
---     'Vulkan.Extensions.VK_ARM_data_graph.getPhysicalDeviceQueueFamilyDataGraphPropertiesARM'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkGetPhysicalDeviceQueueFamilyDataGraphPropertiesARM vkGetPhysicalDeviceQueueFamilyDataGraphPropertiesARM>
 --     with the @physicalDevice@ that was used to create @device@
 --
 -- == Valid Usage (Implicit)
@@ -3031,7 +3028,7 @@ instance Zero DescriptorPoolSize where
 -- -   #VUID-VkDescriptorPoolCreateInfo-pNext-pNext# Each @pNext@ member of
 --     any structure (including this one) in the @pNext@ chain /must/ be
 --     either @NULL@ or a pointer to a valid instance of
---     'Vulkan.Extensions.VK_ARM_data_graph.DataGraphProcessingEngineCreateInfoARM',
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDataGraphProcessingEngineCreateInfoARM VkDataGraphProcessingEngineCreateInfoARM>,
 --     'Vulkan.Core13.Promoted_From_VK_EXT_inline_uniform_block.DescriptorPoolInlineUniformBlockCreateInfo',
 --     or
 --     'Vulkan.Extensions.VK_EXT_mutable_descriptor_type.MutableDescriptorTypeCreateInfoEXT'
@@ -3081,7 +3078,6 @@ instance Extensible DescriptorPoolCreateInfo where
   getNext DescriptorPoolCreateInfo{..} = next
   extends :: forall e b proxy. Typeable e => proxy e -> (Extends DescriptorPoolCreateInfo e => b) -> Maybe b
   extends _ f
-    | Just Refl <- eqT @e @DataGraphProcessingEngineCreateInfoARM = Just f
     | Just Refl <- eqT @e @MutableDescriptorTypeCreateInfoEXT = Just f
     | Just Refl <- eqT @e @DescriptorPoolInlineUniformBlockCreateInfo = Just f
     | otherwise = Nothing

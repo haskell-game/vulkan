@@ -165,7 +165,7 @@
 --
 -- -   Extending
 --     'Vulkan.Extensions.VK_KHR_acceleration_structure.AccelerationStructureGeometryTrianglesDataKHR',
---     'Vulkan.Extensions.VK_AMDX_dense_geometry_format.AccelerationStructureDenseGeometryFormatTrianglesDataAMDX':
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccelerationStructureDenseGeometryFormatTrianglesDataAMDX VkAccelerationStructureDenseGeometryFormatTrianglesDataAMDX>:
 --
 --     -   'AccelerationStructureTrianglesOpacityMicromapEXT'
 --
@@ -524,7 +524,6 @@ module Vulkan.Extensions.VK_EXT_opacity_micromap  ( createMicromapEXT
                                                   , PhysicalDeviceOpacityMicromapPropertiesEXT(..)
                                                   , AccelerationStructureTrianglesOpacityMicromapEXT(..)
                                                   , MicromapTypeEXT( MICROMAP_TYPE_OPACITY_MICROMAP_EXT
-                                                                   , MICROMAP_TYPE_DISPLACEMENT_MICROMAP_NV
                                                                    , ..
                                                                    )
                                                   , BuildMicromapFlagsEXT
@@ -2617,10 +2616,10 @@ pattern OPACITY_MICROMAP_SPECIAL_INDEX_FULLY_UNKNOWN_OPAQUE_EXT = OPACITY_MICROM
 --     from 'OpacityMicromapFormatEXT'
 --
 -- -   #VUID-VkMicromapBuildInfoEXT-format-11653# If @type@ is
---     'MICROMAP_TYPE_DISPLACEMENT_MICROMAP_NV', for each member of
---     @pUsageCounts@ or @ppUsageCounts@, @format@ /must/ be a valid value
---     from
---     'Vulkan.Extensions.VK_NV_displacement_micromap.DisplacementMicromapFormatNV'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkMicromapTypeEXT VK_MICROMAP_TYPE_DISPLACEMENT_MICROMAP_NV>,
+--     for each member of @pUsageCounts@ or @ppUsageCounts@, @format@
+--     /must/ be a valid value from
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDisplacementMicromapFormatNV VkDisplacementMicromapFormatNV>
 --
 -- -   #VUID-VkMicromapBuildInfoEXT-subdivisionLevel-11654# If @type@ is
 --     'MICROMAP_TYPE_OPACITY_MICROMAP_EXT', for each member of
@@ -2637,10 +2636,10 @@ pattern OPACITY_MICROMAP_SPECIAL_INDEX_FULLY_UNKNOWN_OPAQUE_EXT = OPACITY_MICROM
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#limits-maxOpacity4StateSubdivisionLevelEXT ::maxOpacity4StateSubdivisionLevel>
 --
 -- -   #VUID-VkMicromapBuildInfoEXT-subdivisionLevel-11656# If @type@ is
---     'MICROMAP_TYPE_DISPLACEMENT_MICROMAP_NV', for each member of
---     @pUsageCounts@ or @ppUsageCounts@, @subdivisionLevel@ /must/ be less
---     than or equal to
---     'Vulkan.Extensions.VK_NV_displacement_micromap.PhysicalDeviceDisplacementMicromapPropertiesNV'::@maxDisplacementMicromapSubdivisionLevel@
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkMicromapTypeEXT VK_MICROMAP_TYPE_DISPLACEMENT_MICROMAP_NV>,
+--     for each member of @pUsageCounts@ or @ppUsageCounts@,
+--     @subdivisionLevel@ /must/ be less than or equal to
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPhysicalDeviceDisplacementMicromapPropertiesNV VkPhysicalDeviceDisplacementMicromapPropertiesNV>::@maxDisplacementMicromapSubdivisionLevel@
 --
 -- -   #VUID-VkMicromapBuildInfoEXT-format-11657# If @type@ is
 --     'MICROMAP_TYPE_OPACITY_MICROMAP_EXT', for each member of
@@ -2648,9 +2647,10 @@ pattern OPACITY_MICROMAP_SPECIAL_INDEX_FULLY_UNKNOWN_OPAQUE_EXT = OPACITY_MICROM
 --     'OpacityMicromapFormatEXT'
 --
 -- -   #VUID-VkMicromapBuildInfoEXT-format-11658# If @type@ is
---     'MICROMAP_TYPE_DISPLACEMENT_MICROMAP_NV', for each member of
---     @triangleArray@, @format@ /must/ be a valid value from
---     'Vulkan.Extensions.VK_NV_displacement_micromap.DisplacementMicromapFormatNV'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkMicromapTypeEXT VK_MICROMAP_TYPE_DISPLACEMENT_MICROMAP_NV>,
+--     for each member of @triangleArray@, @format@ /must/ be a valid value
+--     from
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDisplacementMicromapFormatNV VkDisplacementMicromapFormatNV>
 --
 -- -   #VUID-VkMicromapBuildInfoEXT-subdivisionLevel-11659# If @type@ is
 --     'MICROMAP_TYPE_OPACITY_MICROMAP_EXT', for each member of
@@ -2667,9 +2667,10 @@ pattern OPACITY_MICROMAP_SPECIAL_INDEX_FULLY_UNKNOWN_OPAQUE_EXT = OPACITY_MICROM
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#limits-maxOpacity4StateSubdivisionLevelEXT ::maxOpacity4StateSubdivisionLevel>
 --
 -- -   #VUID-VkMicromapBuildInfoEXT-subdivisionLevel-11661# If @type@ is
---     'MICROMAP_TYPE_DISPLACEMENT_MICROMAP_NV', for each member of
---     @triangleArray@, @subdivisionLevel@ /must/ be less than or equal to
---     'Vulkan.Extensions.VK_NV_displacement_micromap.PhysicalDeviceDisplacementMicromapPropertiesNV'::@maxDisplacementMicromapSubdivisionLevel@
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkMicromapTypeEXT VK_MICROMAP_TYPE_DISPLACEMENT_MICROMAP_NV>,
+--     for each member of @triangleArray@, @subdivisionLevel@ /must/ be
+--     less than or equal to
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPhysicalDeviceDisplacementMicromapPropertiesNV VkPhysicalDeviceDisplacementMicromapPropertiesNV>::@maxDisplacementMicromapSubdivisionLevel@
 --
 -- == Valid Usage (Implicit)
 --
@@ -3369,7 +3370,7 @@ instance Zero MicromapBuildSizesInfoEXT where
 -- = See Also
 --
 -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_EXT_opacity_micromap VK_EXT_opacity_micromap>,
--- 'Vulkan.Extensions.VK_NV_displacement_micromap.AccelerationStructureTrianglesDisplacementMicromapNV',
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccelerationStructureTrianglesDisplacementMicromapNV VkAccelerationStructureTrianglesDisplacementMicromapNV>,
 -- 'AccelerationStructureTrianglesOpacityMicromapEXT',
 -- 'MicromapBuildInfoEXT'
 data MicromapUsageEXT = MicromapUsageEXT
@@ -3604,7 +3605,7 @@ instance Zero PhysicalDeviceOpacityMicromapPropertiesEXT where
 --
 -- If 'AccelerationStructureTrianglesOpacityMicromapEXT' is included in the
 -- @pNext@ chain of a
--- 'Vulkan.Extensions.VK_AMDX_dense_geometry_format.AccelerationStructureDenseGeometryFormatTrianglesDataAMDX'
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccelerationStructureDenseGeometryFormatTrianglesDataAMDX VkAccelerationStructureDenseGeometryFormatTrianglesDataAMDX>
 -- or
 -- 'Vulkan.Extensions.VK_KHR_acceleration_structure.AccelerationStructureGeometryTrianglesDataKHR'
 -- structure, that geometry will reference that micromap.
@@ -3685,18 +3686,18 @@ instance Zero PhysicalDeviceOpacityMicromapPropertiesEXT where
 -- -   #VUID-VkAccelerationStructureTrianglesOpacityMicromapEXT-format-11682#
 --     If @micromap@ is not 'Vulkan.Core10.APIConstants.NULL_HANDLE', the
 --     @type@ used to construct @micromap@ is
---     'MICROMAP_TYPE_DISPLACEMENT_MICROMAP_NV', the @format@ member of
---     each element of @pUsageCounts@ or @ppUsageCounts@ /must/ be a valid
---     value from
---     'Vulkan.Extensions.VK_NV_displacement_micromap.DisplacementMicromapFormatNV'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkMicromapTypeEXT VK_MICROMAP_TYPE_DISPLACEMENT_MICROMAP_NV>,
+--     the @format@ member of each element of @pUsageCounts@ or
+--     @ppUsageCounts@ /must/ be a valid value from
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDisplacementMicromapFormatNV VkDisplacementMicromapFormatNV>
 --
 -- -   #VUID-VkAccelerationStructureTrianglesOpacityMicromapEXT-subdivisionLevel-11683#
 --     If @micromap@ is not 'Vulkan.Core10.APIConstants.NULL_HANDLE', the
 --     @type@ used to construct @micromap@ is
---     'MICROMAP_TYPE_DISPLACEMENT_MICROMAP_NV', for each member of
---     @pUsageCounts@ or @ppUsageCounts@ @subdivisionLevel@ /must/ be less
---     than or equal to
---     'Vulkan.Extensions.VK_NV_displacement_micromap.PhysicalDeviceDisplacementMicromapPropertiesNV'::@maxDisplacementMicromapSubdivisionLevel@
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkMicromapTypeEXT VK_MICROMAP_TYPE_DISPLACEMENT_MICROMAP_NV>,
+--     for each member of @pUsageCounts@ or @ppUsageCounts@
+--     @subdivisionLevel@ /must/ be less than or equal to
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPhysicalDeviceDisplacementMicromapPropertiesNV VkPhysicalDeviceDisplacementMicromapPropertiesNV>::@maxDisplacementMicromapSubdivisionLevel@
 --
 -- == Valid Usage (Implicit)
 --
@@ -3727,7 +3728,7 @@ instance Zero PhysicalDeviceOpacityMicromapPropertiesEXT where
 --
 -- [<https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#fundamentals-validusage-pNext Extends the structures>]
 --
---     -   'Vulkan.Extensions.VK_AMDX_dense_geometry_format.AccelerationStructureDenseGeometryFormatTrianglesDataAMDX'
+--     -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccelerationStructureDenseGeometryFormatTrianglesDataAMDX VkAccelerationStructureDenseGeometryFormatTrianglesDataAMDX>
 --
 --     -   'Vulkan.Extensions.VK_KHR_acceleration_structure.AccelerationStructureGeometryTrianglesDataKHR'
 --
@@ -3810,8 +3811,9 @@ instance Zero AccelerationStructureTrianglesOpacityMicromapEXT where
 -- -   'MICROMAP_TYPE_OPACITY_MICROMAP_EXT' is a micromap containing data
 --     to control the opacity of a triangle.
 --
--- -   'MICROMAP_TYPE_DISPLACEMENT_MICROMAP_NV' is a micromap containing
---     data to control the displacement of subtriangles within a triangle.
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkMicromapTypeEXT VK_MICROMAP_TYPE_DISPLACEMENT_MICROMAP_NV>
+--     is a micromap containing data to control the displacement of
+--     subtriangles within a triangle.
 --
 -- = See Also
 --
@@ -3823,32 +3825,16 @@ newtype MicromapTypeEXT = MicromapTypeEXT Int32
 -- No documentation found for Nested "VkMicromapTypeEXT" "VK_MICROMAP_TYPE_OPACITY_MICROMAP_EXT"
 pattern MICROMAP_TYPE_OPACITY_MICROMAP_EXT = MicromapTypeEXT 0
 
--- No documentation found for Nested "VkMicromapTypeEXT" "VK_MICROMAP_TYPE_DISPLACEMENT_MICROMAP_NV"
-pattern MICROMAP_TYPE_DISPLACEMENT_MICROMAP_NV = MicromapTypeEXT 1000397000
-
-{-# COMPLETE
-  MICROMAP_TYPE_OPACITY_MICROMAP_EXT
-  , MICROMAP_TYPE_DISPLACEMENT_MICROMAP_NV ::
-    MicromapTypeEXT
-  #-}
+{-# COMPLETE MICROMAP_TYPE_OPACITY_MICROMAP_EXT :: MicromapTypeEXT #-}
 
 conNameMicromapTypeEXT :: String
 conNameMicromapTypeEXT = "MicromapTypeEXT"
 
 enumPrefixMicromapTypeEXT :: String
-enumPrefixMicromapTypeEXT = "MICROMAP_TYPE_"
+enumPrefixMicromapTypeEXT = "MICROMAP_TYPE_OPACITY_MICROMAP_EXT"
 
 showTableMicromapTypeEXT :: [(MicromapTypeEXT, String)]
-showTableMicromapTypeEXT =
-  [
-    ( MICROMAP_TYPE_OPACITY_MICROMAP_EXT
-    , "OPACITY_MICROMAP_EXT"
-    )
-  ,
-    ( MICROMAP_TYPE_DISPLACEMENT_MICROMAP_NV
-    , "DISPLACEMENT_MICROMAP_NV"
-    )
-  ]
+showTableMicromapTypeEXT = [(MICROMAP_TYPE_OPACITY_MICROMAP_EXT, "")]
 
 instance Show MicromapTypeEXT where
   showsPrec =

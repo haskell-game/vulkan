@@ -203,7 +203,7 @@
 --
 -- -   Extending 'Vulkan.Core10.ComputePipeline.ComputePipelineCreateInfo',
 --     'Vulkan.Core10.GraphicsPipeline.GraphicsPipelineCreateInfo',
---     'Vulkan.Extensions.VK_NV_ray_tracing.RayTracingPipelineCreateInfoNV',
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkRayTracingPipelineCreateInfoNV VkRayTracingPipelineCreateInfoNV>,
 --     'Vulkan.Extensions.VK_KHR_ray_tracing_pipeline.RayTracingPipelineCreateInfoKHR':
 --
 --     -   'Vulkan.Extensions.VK_KHR_maintenance5.PipelineCreateFlags2CreateInfoKHR'
@@ -375,7 +375,7 @@
 -- -   Extending
 --     'Vulkan.Core14.Enums.PipelineCreateFlags2.PipelineCreateFlagBits2':
 --
---     -   'Vulkan.Core14.Enums.PipelineCreateFlags2.PIPELINE_CREATE_2_DISALLOW_OPACITY_MICROMAP_BIT_ARM'
+--     -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPipelineCreateFlagBits2KHR VK_PIPELINE_CREATE_2_DISALLOW_OPACITY_MICROMAP_BIT_ARM>
 --
 -- If
 -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_ARM_tensors VK_ARM_tensors>
@@ -383,7 +383,7 @@
 --
 -- -   Extending 'ImageUsageFlagBits2KHR':
 --
---     -   'IMAGE_USAGE_2_TENSOR_ALIASING_BIT_ARM'
+--     -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImageUsageFlagBits2KHR VK_IMAGE_USAGE_2_TENSOR_ALIASING_BIT_ARM>
 --
 -- If
 -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_EXT_attachment_feedback_loop_layout VK_EXT_attachment_feedback_loop_layout>
@@ -519,7 +519,7 @@
 --
 -- -   Extending 'ImageUsageFlagBits2KHR':
 --
---     -   'IMAGE_USAGE_2_INVOCATION_MASK_BIT_HUAWEI'
+--     -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImageUsageFlagBits2KHR VK_IMAGE_USAGE_2_INVOCATION_MASK_BIT_HUAWEI>
 --
 -- If
 -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_KHR_acceleration_structure VK_KHR_acceleration_structure>
@@ -656,7 +656,7 @@
 --
 -- -   Extending 'ImageCreateFlagBits2KHR':
 --
---     -   'IMAGE_CREATE_2_CORNER_SAMPLED_BIT_NV'
+--     -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImageCreateFlagBits2KHR VK_IMAGE_CREATE_2_CORNER_SAMPLED_BIT_NV>
 --
 -- If
 -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_NV_device_generated_commands VK_NV_device_generated_commands>
@@ -665,7 +665,7 @@
 -- -   Extending
 --     'Vulkan.Core14.Enums.PipelineCreateFlags2.PipelineCreateFlagBits2':
 --
---     -   'Vulkan.Core14.Enums.PipelineCreateFlags2.PIPELINE_CREATE_2_INDIRECT_BINDABLE_BIT_NV'
+--     -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPipelineCreateFlagBits2KHR VK_PIPELINE_CREATE_2_INDIRECT_BINDABLE_BIT_NV>
 --
 -- If
 -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_NV_displacement_micromap VK_NV_displacement_micromap>
@@ -674,7 +674,7 @@
 -- -   Extending
 --     'Vulkan.Core14.Enums.PipelineCreateFlags2.PipelineCreateFlagBits2':
 --
---     -   'Vulkan.Core14.Enums.PipelineCreateFlags2.PIPELINE_CREATE_2_RAY_TRACING_DISPLACEMENT_MICROMAP_BIT_NV'
+--     -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPipelineCreateFlagBits2KHR VK_PIPELINE_CREATE_2_RAY_TRACING_DISPLACEMENT_MICROMAP_BIT_NV>
 --
 -- If
 -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_NV_ray_tracing VK_NV_ray_tracing>
@@ -683,7 +683,7 @@
 -- -   Extending
 --     'Vulkan.Core14.Enums.PipelineCreateFlags2.PipelineCreateFlagBits2':
 --
---     -   'Vulkan.Core14.Enums.PipelineCreateFlags2.PIPELINE_CREATE_2_DEFER_COMPILE_BIT_NV'
+--     -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPipelineCreateFlagBits2KHR VK_PIPELINE_CREATE_2_DEFER_COMPILE_BIT_NV>
 --
 -- If
 -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_NV_ray_tracing_motion_blur VK_NV_ray_tracing_motion_blur>
@@ -692,7 +692,7 @@
 -- -   Extending
 --     'Vulkan.Core14.Enums.PipelineCreateFlags2.PipelineCreateFlagBits2':
 --
---     -   'Vulkan.Core14.Enums.PipelineCreateFlags2.PIPELINE_CREATE_2_RAY_TRACING_ALLOW_MOTION_BIT_NV'
+--     -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPipelineCreateFlagBits2KHR VK_PIPELINE_CREATE_2_RAY_TRACING_ALLOW_MOTION_BIT_NV>
 --
 -- If
 -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_QCOM_image_processing VK_QCOM_image_processing>
@@ -700,9 +700,9 @@
 --
 -- -   Extending 'ImageUsageFlagBits2KHR':
 --
---     -   'IMAGE_USAGE_2_SAMPLE_BLOCK_MATCH_BIT_QCOM'
+--     -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImageUsageFlagBits2KHR VK_IMAGE_USAGE_2_SAMPLE_BLOCK_MATCH_BIT_QCOM>
 --
---     -   'IMAGE_USAGE_2_SAMPLE_WEIGHT_BIT_QCOM'
+--     -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImageUsageFlagBits2KHR VK_IMAGE_USAGE_2_SAMPLE_WEIGHT_BIT_QCOM>
 --
 -- If
 -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_QCOM_tile_memory_heap VK_QCOM_tile_memory_heap>
@@ -710,7 +710,7 @@
 --
 -- -   Extending 'ImageUsageFlagBits2KHR':
 --
---     -   'IMAGE_USAGE_2_TILE_MEMORY_BIT_QCOM'
+--     -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImageUsageFlagBits2KHR VK_IMAGE_USAGE_2_TILE_MEMORY_BIT_QCOM>
 --
 -- If
 -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#versions-1.0 Vulkan Version 1.0>
@@ -819,15 +819,10 @@ module Vulkan.Extensions.VK_KHR_extended_flags  ( pattern PIPELINE_CREATE_2_RAY_
                                                                         , IMAGE_USAGE_2_DEPTH_STENCIL_ATTACHMENT_BIT_KHR
                                                                         , IMAGE_USAGE_2_TRANSIENT_ATTACHMENT_BIT_KHR
                                                                         , IMAGE_USAGE_2_INPUT_ATTACHMENT_BIT_KHR
-                                                                        , IMAGE_USAGE_2_TILE_MEMORY_BIT_QCOM
                                                                         , IMAGE_USAGE_2_VIDEO_ENCODE_EMPHASIS_MAP_BIT_KHR
                                                                         , IMAGE_USAGE_2_VIDEO_ENCODE_QUANTIZATION_DELTA_MAP_BIT_KHR
-                                                                        , IMAGE_USAGE_2_TENSOR_ALIASING_BIT_ARM
                                                                         , IMAGE_USAGE_2_HOST_TRANSFER_BIT_KHR
-                                                                        , IMAGE_USAGE_2_SAMPLE_BLOCK_MATCH_BIT_QCOM
-                                                                        , IMAGE_USAGE_2_SAMPLE_WEIGHT_BIT_QCOM
                                                                         , IMAGE_USAGE_2_ATTACHMENT_FEEDBACK_LOOP_BIT_EXT
-                                                                        , IMAGE_USAGE_2_INVOCATION_MASK_BIT_HUAWEI
                                                                         , IMAGE_USAGE_2_VIDEO_ENCODE_DPB_BIT_KHR
                                                                         , IMAGE_USAGE_2_VIDEO_ENCODE_SRC_BIT_KHR
                                                                         , IMAGE_USAGE_2_VIDEO_ENCODE_DST_BIT_KHR
@@ -850,7 +845,6 @@ module Vulkan.Extensions.VK_KHR_extended_flags  ( pattern PIPELINE_CREATE_2_RAY_
                                                                          , IMAGE_CREATE_2_DESCRIPTOR_BUFFER_CAPTURE_REPLAY_BIT_EXT
                                                                          , IMAGE_CREATE_2_FRAGMENT_DENSITY_MAP_OFFSET_BIT_EXT
                                                                          , IMAGE_CREATE_2_SUBSAMPLED_BIT_EXT
-                                                                         , IMAGE_CREATE_2_CORNER_SAMPLED_BIT_NV
                                                                          , IMAGE_CREATE_2_SAMPLE_LOCATIONS_COMPATIBLE_DEPTH_BIT_EXT
                                                                          , IMAGE_CREATE_2_PROTECTED_BIT_KHR
                                                                          , IMAGE_CREATE_2_ALIAS_BIT_KHR
@@ -1662,10 +1656,11 @@ type ImageUsageFlags2KHR = ImageUsageFlagBits2KHR
 --     image /can/ be used as a color or depth\/stencil attachment with
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#renderpass-feedbackloop feedback loop enabled>.
 --
--- -   'IMAGE_USAGE_2_TILE_MEMORY_BIT_QCOM' specifies that the image /can/
---     be bound to 'Vulkan.Core10.Handles.DeviceMemory' allocated from a
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImageUsageFlagBits2KHR VK_IMAGE_USAGE_2_TILE_MEMORY_BIT_QCOM>
+--     specifies that the image /can/ be bound to
+--     'Vulkan.Core10.Handles.DeviceMemory' allocated from a
 --     'Vulkan.Core10.DeviceInitialization.MemoryHeap' with the
---     'Vulkan.Core10.Enums.MemoryHeapFlagBits.MEMORY_HEAP_TILE_MEMORY_BIT_QCOM'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkMemoryHeapFlagBits VK_MEMORY_HEAP_TILE_MEMORY_BIT_QCOM>
 --     property.
 --
 -- -   'IMAGE_USAGE_2_HOST_TRANSFER_BIT_KHR' specifies that the image /can/
@@ -1683,9 +1678,9 @@ type ImageUsageFlags2KHR = ImageUsageFlagBits2KHR
 --     in a
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#video-encode-operations video encode operation>.
 --
--- -   'IMAGE_USAGE_2_TENSOR_ALIASING_BIT_ARM' specifies that the image
---     /can/ be transitioned to the
---     'Vulkan.Core10.Enums.ImageLayout.IMAGE_LAYOUT_TENSOR_ALIASING_ARM'
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImageUsageFlagBits2KHR VK_IMAGE_USAGE_2_TENSOR_ALIASING_BIT_ARM>
+--     specifies that the image /can/ be transitioned to the
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImageLayout VK_IMAGE_LAYOUT_TENSOR_ALIASING_ARM>
 --     layout. See
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#resources-memory-aliasing>
 --     for a complete set of rules for tensor\/image aliasing.
@@ -1721,32 +1716,17 @@ pattern IMAGE_USAGE_2_TRANSIENT_ATTACHMENT_BIT_KHR = ImageUsageFlagBits2KHR 0x00
 -- No documentation found for Nested "VkImageUsageFlagBits2KHR" "VK_IMAGE_USAGE_2_INPUT_ATTACHMENT_BIT_KHR"
 pattern IMAGE_USAGE_2_INPUT_ATTACHMENT_BIT_KHR = ImageUsageFlagBits2KHR 0x0000000000000080
 
--- No documentation found for Nested "VkImageUsageFlagBits2KHR" "VK_IMAGE_USAGE_2_TILE_MEMORY_BIT_QCOM"
-pattern IMAGE_USAGE_2_TILE_MEMORY_BIT_QCOM = ImageUsageFlagBits2KHR 0x0000000008000000
-
 -- No documentation found for Nested "VkImageUsageFlagBits2KHR" "VK_IMAGE_USAGE_2_VIDEO_ENCODE_EMPHASIS_MAP_BIT_KHR"
 pattern IMAGE_USAGE_2_VIDEO_ENCODE_EMPHASIS_MAP_BIT_KHR = ImageUsageFlagBits2KHR 0x0000000004000000
 
 -- No documentation found for Nested "VkImageUsageFlagBits2KHR" "VK_IMAGE_USAGE_2_VIDEO_ENCODE_QUANTIZATION_DELTA_MAP_BIT_KHR"
 pattern IMAGE_USAGE_2_VIDEO_ENCODE_QUANTIZATION_DELTA_MAP_BIT_KHR = ImageUsageFlagBits2KHR 0x0000000002000000
 
--- No documentation found for Nested "VkImageUsageFlagBits2KHR" "VK_IMAGE_USAGE_2_TENSOR_ALIASING_BIT_ARM"
-pattern IMAGE_USAGE_2_TENSOR_ALIASING_BIT_ARM = ImageUsageFlagBits2KHR 0x0000000000800000
-
 -- No documentation found for Nested "VkImageUsageFlagBits2KHR" "VK_IMAGE_USAGE_2_HOST_TRANSFER_BIT_KHR"
 pattern IMAGE_USAGE_2_HOST_TRANSFER_BIT_KHR = ImageUsageFlagBits2KHR 0x0000000000400000
 
--- No documentation found for Nested "VkImageUsageFlagBits2KHR" "VK_IMAGE_USAGE_2_SAMPLE_BLOCK_MATCH_BIT_QCOM"
-pattern IMAGE_USAGE_2_SAMPLE_BLOCK_MATCH_BIT_QCOM = ImageUsageFlagBits2KHR 0x0000000000200000
-
--- No documentation found for Nested "VkImageUsageFlagBits2KHR" "VK_IMAGE_USAGE_2_SAMPLE_WEIGHT_BIT_QCOM"
-pattern IMAGE_USAGE_2_SAMPLE_WEIGHT_BIT_QCOM = ImageUsageFlagBits2KHR 0x0000000000100000
-
 -- No documentation found for Nested "VkImageUsageFlagBits2KHR" "VK_IMAGE_USAGE_2_ATTACHMENT_FEEDBACK_LOOP_BIT_EXT"
 pattern IMAGE_USAGE_2_ATTACHMENT_FEEDBACK_LOOP_BIT_EXT = ImageUsageFlagBits2KHR 0x0000000000080000
-
--- No documentation found for Nested "VkImageUsageFlagBits2KHR" "VK_IMAGE_USAGE_2_INVOCATION_MASK_BIT_HUAWEI"
-pattern IMAGE_USAGE_2_INVOCATION_MASK_BIT_HUAWEI = ImageUsageFlagBits2KHR 0x0000000000040000
 
 -- No documentation found for Nested "VkImageUsageFlagBits2KHR" "VK_IMAGE_USAGE_2_VIDEO_ENCODE_DPB_BIT_KHR"
 pattern IMAGE_USAGE_2_VIDEO_ENCODE_DPB_BIT_KHR = ImageUsageFlagBits2KHR 0x0000000000008000
@@ -1813,10 +1793,6 @@ showTableImageUsageFlagBits2KHR =
     , "INPUT_ATTACHMENT_BIT_KHR"
     )
   ,
-    ( IMAGE_USAGE_2_TILE_MEMORY_BIT_QCOM
-    , "TILE_MEMORY_BIT_QCOM"
-    )
-  ,
     ( IMAGE_USAGE_2_VIDEO_ENCODE_EMPHASIS_MAP_BIT_KHR
     , "VIDEO_ENCODE_EMPHASIS_MAP_BIT_KHR"
     )
@@ -1825,28 +1801,12 @@ showTableImageUsageFlagBits2KHR =
     , "VIDEO_ENCODE_QUANTIZATION_DELTA_MAP_BIT_KHR"
     )
   ,
-    ( IMAGE_USAGE_2_TENSOR_ALIASING_BIT_ARM
-    , "TENSOR_ALIASING_BIT_ARM"
-    )
-  ,
     ( IMAGE_USAGE_2_HOST_TRANSFER_BIT_KHR
     , "HOST_TRANSFER_BIT_KHR"
     )
   ,
-    ( IMAGE_USAGE_2_SAMPLE_BLOCK_MATCH_BIT_QCOM
-    , "SAMPLE_BLOCK_MATCH_BIT_QCOM"
-    )
-  ,
-    ( IMAGE_USAGE_2_SAMPLE_WEIGHT_BIT_QCOM
-    , "SAMPLE_WEIGHT_BIT_QCOM"
-    )
-  ,
     ( IMAGE_USAGE_2_ATTACHMENT_FEEDBACK_LOOP_BIT_EXT
     , "ATTACHMENT_FEEDBACK_LOOP_BIT_EXT"
-    )
-  ,
-    ( IMAGE_USAGE_2_INVOCATION_MASK_BIT_HUAWEI
-    , "INVOCATION_MASK_BIT_HUAWEI"
     )
   ,
     ( IMAGE_USAGE_2_VIDEO_ENCODE_DPB_BIT_KHR
@@ -1988,7 +1948,7 @@ type ImageCreateFlags2KHR = ImageCreateFlagBits2KHR
 --     If the @pNext@ chain includes a
 --     'Vulkan.Core11.Promoted_From_VK_KHR_external_memory.ExternalMemoryImageCreateInfo'
 --     or
---     'Vulkan.Extensions.VK_NV_external_memory.ExternalMemoryImageCreateInfoNV'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkExternalMemoryImageCreateInfoNV VkExternalMemoryImageCreateInfoNV>
 --     structure whose @handleTypes@ member is not @0@, it is as if
 --     'IMAGE_CREATE_2_ALIAS_BIT_KHR' is set.
 --
@@ -1997,7 +1957,8 @@ type ImageCreateFlags2KHR = ImageCreateFlagBits2KHR
 --     with custom sample locations when used as a depth\/stencil
 --     attachment.
 --
--- -   'IMAGE_CREATE_2_CORNER_SAMPLED_BIT_NV' specifies that the image is a
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImageCreateFlagBits2KHR VK_IMAGE_CREATE_2_CORNER_SAMPLED_BIT_NV>
+--     specifies that the image is a
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#resources-images-corner-sampled corner-sampled image>.
 --
 -- -   'IMAGE_CREATE_2_SUBSAMPLED_BIT_EXT' specifies that an image /can/ be
@@ -2140,9 +2101,6 @@ pattern IMAGE_CREATE_2_FRAGMENT_DENSITY_MAP_OFFSET_BIT_EXT = ImageCreateFlagBits
 -- No documentation found for Nested "VkImageCreateFlagBits2KHR" "VK_IMAGE_CREATE_2_SUBSAMPLED_BIT_EXT"
 pattern IMAGE_CREATE_2_SUBSAMPLED_BIT_EXT = ImageCreateFlagBits2KHR 0x0000000000004000
 
--- No documentation found for Nested "VkImageCreateFlagBits2KHR" "VK_IMAGE_CREATE_2_CORNER_SAMPLED_BIT_NV"
-pattern IMAGE_CREATE_2_CORNER_SAMPLED_BIT_NV = ImageCreateFlagBits2KHR 0x0000000000002000
-
 -- No documentation found for Nested "VkImageCreateFlagBits2KHR" "VK_IMAGE_CREATE_2_SAMPLE_LOCATIONS_COMPATIBLE_DEPTH_BIT_EXT"
 pattern IMAGE_CREATE_2_SAMPLE_LOCATIONS_COMPATIBLE_DEPTH_BIT_EXT = ImageCreateFlagBits2KHR 0x0000000000001000
 
@@ -2221,10 +2179,6 @@ showTableImageCreateFlagBits2KHR =
   ,
     ( IMAGE_CREATE_2_SUBSAMPLED_BIT_EXT
     , "SUBSAMPLED_BIT_EXT"
-    )
-  ,
-    ( IMAGE_CREATE_2_CORNER_SAMPLED_BIT_NV
-    , "CORNER_SAMPLED_BIT_NV"
     )
   ,
     ( IMAGE_CREATE_2_SAMPLE_LOCATIONS_COMPATIBLE_DEPTH_BIT_EXT

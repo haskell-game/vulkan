@@ -7,7 +7,6 @@ module Vulkan.Core13.Enums.RenderingFlagBits  ( RenderingFlags
                                                                  , RENDERING_LOCAL_READ_CONCURRENT_ACCESS_CONTROL_BIT_KHR
                                                                  , RENDERING_CUSTOM_RESOLVE_BIT_EXT
                                                                  , RENDERING_FRAGMENT_REGION_BIT_EXT
-                                                                 , RENDERING_PER_LAYER_FRAGMENT_DENSITY_BIT_VALVE
                                                                  , RENDERING_CONTENTS_INLINE_BIT_KHR
                                                                  , RENDERING_ENABLE_LEGACY_DITHERING_BIT_EXT
                                                                  , ..
@@ -61,8 +60,9 @@ type RenderingFlags = RenderingFlagBits
 --     contents to be recorded both inline and in secondary command
 --     buffers.
 --
--- -   'RENDERING_PER_LAYER_FRAGMENT_DENSITY_BIT_VALVE' specifies that the
---     render pass /can/ be used with layered fragment density maps.
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkRenderingFlagBitsKHR VK_RENDERING_PER_LAYER_FRAGMENT_DENSITY_BIT_VALVE>
+--     specifies that the render pass /can/ be used with layered fragment
+--     density maps.
 --
 -- -   'RENDERING_LOCAL_READ_CONCURRENT_ACCESS_CONTROL_BIT_KHR' specifies
 --     that
@@ -114,9 +114,6 @@ pattern RENDERING_CUSTOM_RESOLVE_BIT_EXT = RenderingFlagBits 0x00000080
 -- No documentation found for Nested "VkRenderingFlagBits" "VK_RENDERING_FRAGMENT_REGION_BIT_EXT"
 pattern RENDERING_FRAGMENT_REGION_BIT_EXT = RenderingFlagBits 0x00000040
 
--- No documentation found for Nested "VkRenderingFlagBits" "VK_RENDERING_PER_LAYER_FRAGMENT_DENSITY_BIT_VALVE"
-pattern RENDERING_PER_LAYER_FRAGMENT_DENSITY_BIT_VALVE = RenderingFlagBits 0x00000020
-
 -- No documentation found for Nested "VkRenderingFlagBits" "VK_RENDERING_CONTENTS_INLINE_BIT_KHR"
 pattern RENDERING_CONTENTS_INLINE_BIT_KHR = RenderingFlagBits 0x00000010
 
@@ -148,10 +145,6 @@ showTableRenderingFlagBits =
   ,
     ( RENDERING_FRAGMENT_REGION_BIT_EXT
     , "FRAGMENT_REGION_BIT_EXT"
-    )
-  ,
-    ( RENDERING_PER_LAYER_FRAGMENT_DENSITY_BIT_VALVE
-    , "PER_LAYER_FRAGMENT_DENSITY_BIT_VALVE"
     )
   ,
     ( RENDERING_CONTENTS_INLINE_BIT_KHR

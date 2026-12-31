@@ -316,7 +316,7 @@ setPrivateData :: forall io
                   --
                   -- #VUID-vkSetPrivateData-privateDataSlot-12502# @privateDataSlot@ /must/
                   -- not have been created with
-                  -- 'Vulkan.Core13.Enums.PrivateDataSlotCreateFlagBits.PRIVATE_DATA_SLOT_CREATE_BASE_OBJECT_HANDLE_BIT_NV'
+                  -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPrivateDataSlotCreateFlagBitsEXT VK_PRIVATE_DATA_SLOT_CREATE_BASE_OBJECT_HANDLE_BIT_NV>
                   --
                   -- #VUID-vkSetPrivateData-privateDataSlot-parameter# @privateDataSlot@
                   -- /must/ be a valid 'Vulkan.Core13.Handles.PrivateDataSlot' handle
@@ -484,7 +484,7 @@ instance Zero DevicePrivateDataCreateInfo where
 -- == Valid Usage
 --
 -- -   #VUID-VkPrivateDataSlotCreateInfo-flags-12501# If @flags@ contain
---     'Vulkan.Core13.Enums.PrivateDataSlotCreateFlagBits.PRIVATE_DATA_SLOT_CREATE_BASE_OBJECT_HANDLE_BIT_NV',
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPrivateDataSlotCreateFlagBitsEXT VK_PRIVATE_DATA_SLOT_CREATE_BASE_OBJECT_HANDLE_BIT_NV>,
 --     the
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#features-privateDataBaseHandle privateDataBaseHandle>
 --     feature /must/ be enabled

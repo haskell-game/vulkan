@@ -27,28 +27,11 @@ module Vulkan.Core13.Enums.FormatFeatureFlags2  ( FormatFeatureFlags2
                                                                         , FORMAT_FEATURE_2_STORAGE_READ_WITHOUT_FORMAT_BIT
                                                                         , FORMAT_FEATURE_2_STORAGE_WRITE_WITHOUT_FORMAT_BIT
                                                                         , FORMAT_FEATURE_2_SAMPLED_IMAGE_DEPTH_COMPARISON_BIT
-                                                                        , FORMAT_FEATURE_2_DATA_GRAPH_OPTICAL_FLOW_COST_BIT_ARM
-                                                                        , FORMAT_FEATURE_2_DATA_GRAPH_OPTICAL_FLOW_VECTOR_BIT_ARM
-                                                                        , FORMAT_FEATURE_2_DATA_GRAPH_OPTICAL_FLOW_IMAGE_BIT_ARM
                                                                         , FORMAT_FEATURE_2_STENCIL_COPY_ON_TRANSFER_QUEUE_BIT_KHR
                                                                         , FORMAT_FEATURE_2_STENCIL_COPY_ON_COMPUTE_QUEUE_BIT_KHR
                                                                         , FORMAT_FEATURE_2_DEPTH_COPY_ON_TRANSFER_QUEUE_BIT_KHR
                                                                         , FORMAT_FEATURE_2_DEPTH_COPY_ON_COMPUTE_QUEUE_BIT_KHR
-                                                                        , FORMAT_FEATURE_2_SAMPLED_IMAGE_FILTER_LINEAR_2D_BIT_IMG
                                                                         , FORMAT_FEATURE_2_COPY_IMAGE_INDIRECT_DST_BIT_KHR
-                                                                        , FORMAT_FEATURE_2_TENSOR_DATA_GRAPH_BIT_ARM
-                                                                        , FORMAT_FEATURE_2_OPTICAL_FLOW_COST_BIT_NV
-                                                                        , FORMAT_FEATURE_2_OPTICAL_FLOW_VECTOR_BIT_NV
-                                                                        , FORMAT_FEATURE_2_OPTICAL_FLOW_IMAGE_BIT_NV
-                                                                        , FORMAT_FEATURE_2_TENSOR_IMAGE_ALIASING_BIT_ARM
-                                                                        , FORMAT_FEATURE_2_TENSOR_SHADER_BIT_ARM
-                                                                        , FORMAT_FEATURE_2_BOX_FILTER_SAMPLED_BIT_QCOM
-                                                                        , FORMAT_FEATURE_2_BLOCK_MATCHING_BIT_QCOM
-                                                                        , FORMAT_FEATURE_2_WEIGHT_SAMPLED_IMAGE_BIT_QCOM
-                                                                        , FORMAT_FEATURE_2_WEIGHT_IMAGE_BIT_QCOM
-                                                                        , FORMAT_FEATURE_2_LINEAR_COLOR_ATTACHMENT_BIT_NV
-                                                                        , FORMAT_FEATURE_2_ACCELERATION_STRUCTURE_RADIUS_BUFFER_BIT_NV
-                                                                        , FORMAT_FEATURE_2_BLOCK_MATCHING_SXD_BIT_QCOM
                                                                         , FORMAT_FEATURE_2_FRAGMENT_SHADING_RATE_ATTACHMENT_BIT_KHR
                                                                         , FORMAT_FEATURE_2_FRAGMENT_DENSITY_MAP_BIT_EXT
                                                                         , FORMAT_FEATURE_2_ACCELERATION_STRUCTURE_VERTEX_BUFFER_BIT_KHR
@@ -327,32 +310,35 @@ type FormatFeatureFlags2 = FormatFeatureFlagBits2
 --     image views created with this format /can/ be used for depth
 --     comparison performed by @OpImage*Dref*@ instructions.
 --
--- -   'FORMAT_FEATURE_2_LINEAR_COLOR_ATTACHMENT_BIT_NV' specifies that the
---     format is supported as a renderable
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkFormatFeatureFlagBits2KHR VK_FORMAT_FEATURE_2_LINEAR_COLOR_ATTACHMENT_BIT_NV>
+--     specifies that the format is supported as a renderable
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#glossary-linear-color-attachment Linear Color Attachment>.
 --     This bit will be set for renderable color formats in the
 --     @linearTilingFeatures@. This /must/ not be set in the
 --     @optimalTilingFeatures@ or @bufferFeatures@ members.
 --
--- -   'FORMAT_FEATURE_2_WEIGHT_IMAGE_BIT_QCOM' specifies that image views
---     created with this format /can/ be used as the
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkFormatFeatureFlagBits2KHR VK_FORMAT_FEATURE_2_WEIGHT_IMAGE_BIT_QCOM>
+--     specifies that image views created with this format /can/ be used as
+--     the
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#descriptors-weightimage weight image>
 --     input to
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#textures-weightimage weight image sampling>
 --     operations.
 --
--- -   'FORMAT_FEATURE_2_WEIGHT_SAMPLED_IMAGE_BIT_QCOM' specifies that
---     image views created with this format /can/ be sampled in
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkFormatFeatureFlagBits2KHR VK_FORMAT_FEATURE_2_WEIGHT_SAMPLED_IMAGE_BIT_QCOM>
+--     specifies that image views created with this format /can/ be sampled
+--     in
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#textures-weightimage weight image sampling>
 --     operations.
 --
--- -   'FORMAT_FEATURE_2_BLOCK_MATCHING_BIT_QCOM' specifies that image
---     views created with this format /can/ be used in
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkFormatFeatureFlagBits2KHR VK_FORMAT_FEATURE_2_BLOCK_MATCHING_BIT_QCOM>
+--     specifies that image views created with this format /can/ be used in
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#textures-blockmatch block matching>
 --     operations.
 --
--- -   'FORMAT_FEATURE_2_BOX_FILTER_SAMPLED_BIT_QCOM' specifies that image
---     views created with this format /can/ be sampled in
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkFormatFeatureFlagBits2KHR VK_FORMAT_FEATURE_2_BOX_FILTER_SAMPLED_BIT_QCOM>
+--     specifies that image views created with this format /can/ be sampled
+--     in
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#textures-boxfilter box filter sampling>
 --     operations.
 --
@@ -384,8 +370,8 @@ type FormatFeatureFlags2 = FormatFeatureFlagBits2
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkGetPhysicalDeviceVideoFormatPropertiesKHR vkGetPhysicalDeviceVideoFormatPropertiesKHR>
 --     command.
 --
--- -   'FORMAT_FEATURE_2_SAMPLED_IMAGE_FILTER_LINEAR_2D_BIT_IMG' specifies
---     that a format supports the behavior required by
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkFormatFeatureFlagBits2KHR VK_FORMAT_FEATURE_2_SAMPLED_IMAGE_FILTER_LINEAR_2D_BIT_IMG>
+--     specifies that a format supports the behavior required by
 --     'FORMAT_FEATURE_2_SAMPLED_IMAGE_FILTER_LINEAR_BIT' but only for
 --     'Vulkan.Core10.Enums.ImageType.ImageType'
 --     'Vulkan.Core10.Enums.ImageType.IMAGE_TYPE_2D' and
@@ -427,13 +413,12 @@ type FormatFeatureFlags2 = FormatFeatureFlagBits2
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#host-acceleration-structure host acceleration structure>
 --     builds.
 --
--- -   'FORMAT_FEATURE_2_ACCELERATION_STRUCTURE_RADIUS_BUFFER_BIT_NV'
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkFormatFeatureFlagBits2KHR VK_FORMAT_FEATURE_2_ACCELERATION_STRUCTURE_RADIUS_BUFFER_BIT_NV>
 --     specifies that the format /can/ be used as the radius format when
 --     creating an
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#acceleration-structure acceleration structure>
---     ('Vulkan.Extensions.VK_NV_ray_tracing_linear_swept_spheres.AccelerationStructureGeometryLinearSweptSpheresDataNV'::@radiusFormat@
---     or
---     'Vulkan.Extensions.VK_NV_ray_tracing_linear_swept_spheres.AccelerationStructureGeometrySpheresDataNV'::@radiusFormat@).
+--     (@VkAccelerationStructureGeometryLinearSweptSpheresDataNV@::@radiusFormat@
+--     or @VkAccelerationStructureGeometrySpheresDataNV@::@radiusFormat@).
 --     This format /can/ also be used as the radius format in host memory
 --     when doing
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#host-acceleration-structure host acceleration structure>
@@ -449,39 +434,43 @@ type FormatFeatureFlags2 = FormatFeatureFlagBits2
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#descriptors-storagetexelbuffer storage texel buffers>
 --     for write operations without specifying a format.
 --
--- -   'FORMAT_FEATURE_2_OPTICAL_FLOW_IMAGE_BIT_NV' specifies that an image
---     view with this format /can/ be used as an input or reference to
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkFormatFeatureFlagBits2KHR VK_FORMAT_FEATURE_2_OPTICAL_FLOW_IMAGE_BIT_NV>
+--     specifies that an image view with this format /can/ be used as an
+--     input or reference to
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#opticalflow-operations optical flow operations>
 --
--- -   'FORMAT_FEATURE_2_OPTICAL_FLOW_VECTOR_BIT_NV' specifies that an
---     image view with this format /can/ be used as a flow vector map
---     (either as hint, output or global flow) for
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkFormatFeatureFlagBits2KHR VK_FORMAT_FEATURE_2_OPTICAL_FLOW_VECTOR_BIT_NV>
+--     specifies that an image view with this format /can/ be used as a
+--     flow vector map (either as hint, output or global flow) for
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#opticalflow-operations optical flow operations>
 --
--- -   'FORMAT_FEATURE_2_OPTICAL_FLOW_COST_BIT_NV' specifies that an image
---     view with this format /can/ be used as an output cost map for
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkFormatFeatureFlagBits2KHR VK_FORMAT_FEATURE_2_OPTICAL_FLOW_COST_BIT_NV>
+--     specifies that an image view with this format /can/ be used as an
+--     output cost map for
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#opticalflow-operations optical flow operations>
 --
--- -   'FORMAT_FEATURE_2_BLOCK_MATCHING_SXD_BIT_QCOM' specifies that image
---     views created with this format /can/ be used in
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkFormatFeatureFlagBits2KHR VK_FORMAT_FEATURE_2_BLOCK_MATCHING_SXD_BIT_QCOM>
+--     specifies that image views created with this format /can/ be used in
 --     @OpImageBlockMatchSSDQCOM@ and @OpImageBlockMatchSADQCOM@
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#textures-blockmatch block matching>
 --     operations. Implementations /must/ set this flag for all formats
---     which it sets the 'FORMAT_FEATURE_2_BLOCK_MATCHING_BIT_QCOM' flag.
+--     which it sets the
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkFormatFeatureFlagBits2KHR VK_FORMAT_FEATURE_2_BLOCK_MATCHING_BIT_QCOM>
+--     flag.
 --
--- -   'FORMAT_FEATURE_2_DATA_GRAPH_OPTICAL_FLOW_IMAGE_BIT_ARM' specifies
---     that an image view with this format /can/ be used as an input or
---     reference to
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkFormatFeatureFlagBits2KHR VK_FORMAT_FEATURE_2_DATA_GRAPH_OPTICAL_FLOW_IMAGE_BIT_ARM>
+--     specifies that an image view with this format /can/ be used as an
+--     input or reference to
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#graphs-operations-opticalflow optical flow operations>
 --
--- -   'FORMAT_FEATURE_2_DATA_GRAPH_OPTICAL_FLOW_VECTOR_BIT_ARM' specifies
---     that an image view with this format /can/ be used as a flow vector
---     map (either as hint, output or global flow) for
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkFormatFeatureFlagBits2KHR VK_FORMAT_FEATURE_2_DATA_GRAPH_OPTICAL_FLOW_VECTOR_BIT_ARM>
+--     specifies that an image view with this format /can/ be used as a
+--     flow vector map (either as hint, output or global flow) for
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#graphs-operations-opticalflow optical flow operations>
 --
--- -   'FORMAT_FEATURE_2_DATA_GRAPH_OPTICAL_FLOW_COST_BIT_ARM' specifies
---     that an image view with this format /can/ be used as an output cost
---     map for
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkFormatFeatureFlagBits2KHR VK_FORMAT_FEATURE_2_DATA_GRAPH_OPTICAL_FLOW_COST_BIT_ARM>
+--     specifies that an image view with this format /can/ be used as an
+--     output cost map for
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#graphs-operations-opticalflow optical flow operations>
 --
 -- = See Also
@@ -570,15 +559,6 @@ pattern FORMAT_FEATURE_2_STORAGE_WRITE_WITHOUT_FORMAT_BIT = FormatFeatureFlagBit
 -- No documentation found for Nested "VkFormatFeatureFlagBits2" "VK_FORMAT_FEATURE_2_SAMPLED_IMAGE_DEPTH_COMPARISON_BIT"
 pattern FORMAT_FEATURE_2_SAMPLED_IMAGE_DEPTH_COMPARISON_BIT = FormatFeatureFlagBits2 0x0000000200000000
 
--- No documentation found for Nested "VkFormatFeatureFlagBits2" "VK_FORMAT_FEATURE_2_DATA_GRAPH_OPTICAL_FLOW_COST_BIT_ARM"
-pattern FORMAT_FEATURE_2_DATA_GRAPH_OPTICAL_FLOW_COST_BIT_ARM = FormatFeatureFlagBits2 0x0400000000000000
-
--- No documentation found for Nested "VkFormatFeatureFlagBits2" "VK_FORMAT_FEATURE_2_DATA_GRAPH_OPTICAL_FLOW_VECTOR_BIT_ARM"
-pattern FORMAT_FEATURE_2_DATA_GRAPH_OPTICAL_FLOW_VECTOR_BIT_ARM = FormatFeatureFlagBits2 0x0200000000000000
-
--- No documentation found for Nested "VkFormatFeatureFlagBits2" "VK_FORMAT_FEATURE_2_DATA_GRAPH_OPTICAL_FLOW_IMAGE_BIT_ARM"
-pattern FORMAT_FEATURE_2_DATA_GRAPH_OPTICAL_FLOW_IMAGE_BIT_ARM = FormatFeatureFlagBits2 0x0100000000000000
-
 -- No documentation found for Nested "VkFormatFeatureFlagBits2" "VK_FORMAT_FEATURE_2_STENCIL_COPY_ON_TRANSFER_QUEUE_BIT_KHR"
 pattern FORMAT_FEATURE_2_STENCIL_COPY_ON_TRANSFER_QUEUE_BIT_KHR = FormatFeatureFlagBits2 0x0080000000000000
 
@@ -591,50 +571,8 @@ pattern FORMAT_FEATURE_2_DEPTH_COPY_ON_TRANSFER_QUEUE_BIT_KHR = FormatFeatureFla
 -- No documentation found for Nested "VkFormatFeatureFlagBits2" "VK_FORMAT_FEATURE_2_DEPTH_COPY_ON_COMPUTE_QUEUE_BIT_KHR"
 pattern FORMAT_FEATURE_2_DEPTH_COPY_ON_COMPUTE_QUEUE_BIT_KHR = FormatFeatureFlagBits2 0x0010000000000000
 
--- No documentation found for Nested "VkFormatFeatureFlagBits2" "VK_FORMAT_FEATURE_2_SAMPLED_IMAGE_FILTER_LINEAR_2D_BIT_IMG"
-pattern FORMAT_FEATURE_2_SAMPLED_IMAGE_FILTER_LINEAR_2D_BIT_IMG = FormatFeatureFlagBits2 0x0000200000000000
-
 -- No documentation found for Nested "VkFormatFeatureFlagBits2" "VK_FORMAT_FEATURE_2_COPY_IMAGE_INDIRECT_DST_BIT_KHR"
 pattern FORMAT_FEATURE_2_COPY_IMAGE_INDIRECT_DST_BIT_KHR = FormatFeatureFlagBits2 0x0800000000000000
-
--- No documentation found for Nested "VkFormatFeatureFlagBits2" "VK_FORMAT_FEATURE_2_TENSOR_DATA_GRAPH_BIT_ARM"
-pattern FORMAT_FEATURE_2_TENSOR_DATA_GRAPH_BIT_ARM = FormatFeatureFlagBits2 0x0001000000000000
-
--- No documentation found for Nested "VkFormatFeatureFlagBits2" "VK_FORMAT_FEATURE_2_OPTICAL_FLOW_COST_BIT_NV"
-pattern FORMAT_FEATURE_2_OPTICAL_FLOW_COST_BIT_NV = FormatFeatureFlagBits2 0x0000040000000000
-
--- No documentation found for Nested "VkFormatFeatureFlagBits2" "VK_FORMAT_FEATURE_2_OPTICAL_FLOW_VECTOR_BIT_NV"
-pattern FORMAT_FEATURE_2_OPTICAL_FLOW_VECTOR_BIT_NV = FormatFeatureFlagBits2 0x0000020000000000
-
--- No documentation found for Nested "VkFormatFeatureFlagBits2" "VK_FORMAT_FEATURE_2_OPTICAL_FLOW_IMAGE_BIT_NV"
-pattern FORMAT_FEATURE_2_OPTICAL_FLOW_IMAGE_BIT_NV = FormatFeatureFlagBits2 0x0000010000000000
-
--- No documentation found for Nested "VkFormatFeatureFlagBits2" "VK_FORMAT_FEATURE_2_TENSOR_IMAGE_ALIASING_BIT_ARM"
-pattern FORMAT_FEATURE_2_TENSOR_IMAGE_ALIASING_BIT_ARM = FormatFeatureFlagBits2 0x0000080000000000
-
--- No documentation found for Nested "VkFormatFeatureFlagBits2" "VK_FORMAT_FEATURE_2_TENSOR_SHADER_BIT_ARM"
-pattern FORMAT_FEATURE_2_TENSOR_SHADER_BIT_ARM = FormatFeatureFlagBits2 0x0000008000000000
-
--- No documentation found for Nested "VkFormatFeatureFlagBits2" "VK_FORMAT_FEATURE_2_BOX_FILTER_SAMPLED_BIT_QCOM"
-pattern FORMAT_FEATURE_2_BOX_FILTER_SAMPLED_BIT_QCOM = FormatFeatureFlagBits2 0x0000002000000000
-
--- No documentation found for Nested "VkFormatFeatureFlagBits2" "VK_FORMAT_FEATURE_2_BLOCK_MATCHING_BIT_QCOM"
-pattern FORMAT_FEATURE_2_BLOCK_MATCHING_BIT_QCOM = FormatFeatureFlagBits2 0x0000001000000000
-
--- No documentation found for Nested "VkFormatFeatureFlagBits2" "VK_FORMAT_FEATURE_2_WEIGHT_SAMPLED_IMAGE_BIT_QCOM"
-pattern FORMAT_FEATURE_2_WEIGHT_SAMPLED_IMAGE_BIT_QCOM = FormatFeatureFlagBits2 0x0000000800000000
-
--- No documentation found for Nested "VkFormatFeatureFlagBits2" "VK_FORMAT_FEATURE_2_WEIGHT_IMAGE_BIT_QCOM"
-pattern FORMAT_FEATURE_2_WEIGHT_IMAGE_BIT_QCOM = FormatFeatureFlagBits2 0x0000000400000000
-
--- No documentation found for Nested "VkFormatFeatureFlagBits2" "VK_FORMAT_FEATURE_2_LINEAR_COLOR_ATTACHMENT_BIT_NV"
-pattern FORMAT_FEATURE_2_LINEAR_COLOR_ATTACHMENT_BIT_NV = FormatFeatureFlagBits2 0x0000004000000000
-
--- No documentation found for Nested "VkFormatFeatureFlagBits2" "VK_FORMAT_FEATURE_2_ACCELERATION_STRUCTURE_RADIUS_BUFFER_BIT_NV"
-pattern FORMAT_FEATURE_2_ACCELERATION_STRUCTURE_RADIUS_BUFFER_BIT_NV = FormatFeatureFlagBits2 0x0008000000000000
-
--- No documentation found for Nested "VkFormatFeatureFlagBits2" "VK_FORMAT_FEATURE_2_BLOCK_MATCHING_SXD_BIT_QCOM"
-pattern FORMAT_FEATURE_2_BLOCK_MATCHING_SXD_BIT_QCOM = FormatFeatureFlagBits2 0x0000100000000000
 
 -- No documentation found for Nested "VkFormatFeatureFlagBits2" "VK_FORMAT_FEATURE_2_FRAGMENT_SHADING_RATE_ATTACHMENT_BIT_KHR"
 pattern FORMAT_FEATURE_2_FRAGMENT_SHADING_RATE_ATTACHMENT_BIT_KHR = FormatFeatureFlagBits2 0x0000000040000000
@@ -764,18 +702,6 @@ showTableFormatFeatureFlagBits2 =
     , "SAMPLED_IMAGE_DEPTH_COMPARISON_BIT"
     )
   ,
-    ( FORMAT_FEATURE_2_DATA_GRAPH_OPTICAL_FLOW_COST_BIT_ARM
-    , "DATA_GRAPH_OPTICAL_FLOW_COST_BIT_ARM"
-    )
-  ,
-    ( FORMAT_FEATURE_2_DATA_GRAPH_OPTICAL_FLOW_VECTOR_BIT_ARM
-    , "DATA_GRAPH_OPTICAL_FLOW_VECTOR_BIT_ARM"
-    )
-  ,
-    ( FORMAT_FEATURE_2_DATA_GRAPH_OPTICAL_FLOW_IMAGE_BIT_ARM
-    , "DATA_GRAPH_OPTICAL_FLOW_IMAGE_BIT_ARM"
-    )
-  ,
     ( FORMAT_FEATURE_2_STENCIL_COPY_ON_TRANSFER_QUEUE_BIT_KHR
     , "STENCIL_COPY_ON_TRANSFER_QUEUE_BIT_KHR"
     )
@@ -792,64 +718,8 @@ showTableFormatFeatureFlagBits2 =
     , "DEPTH_COPY_ON_COMPUTE_QUEUE_BIT_KHR"
     )
   ,
-    ( FORMAT_FEATURE_2_SAMPLED_IMAGE_FILTER_LINEAR_2D_BIT_IMG
-    , "SAMPLED_IMAGE_FILTER_LINEAR_2D_BIT_IMG"
-    )
-  ,
     ( FORMAT_FEATURE_2_COPY_IMAGE_INDIRECT_DST_BIT_KHR
     , "COPY_IMAGE_INDIRECT_DST_BIT_KHR"
-    )
-  ,
-    ( FORMAT_FEATURE_2_TENSOR_DATA_GRAPH_BIT_ARM
-    , "TENSOR_DATA_GRAPH_BIT_ARM"
-    )
-  ,
-    ( FORMAT_FEATURE_2_OPTICAL_FLOW_COST_BIT_NV
-    , "OPTICAL_FLOW_COST_BIT_NV"
-    )
-  ,
-    ( FORMAT_FEATURE_2_OPTICAL_FLOW_VECTOR_BIT_NV
-    , "OPTICAL_FLOW_VECTOR_BIT_NV"
-    )
-  ,
-    ( FORMAT_FEATURE_2_OPTICAL_FLOW_IMAGE_BIT_NV
-    , "OPTICAL_FLOW_IMAGE_BIT_NV"
-    )
-  ,
-    ( FORMAT_FEATURE_2_TENSOR_IMAGE_ALIASING_BIT_ARM
-    , "TENSOR_IMAGE_ALIASING_BIT_ARM"
-    )
-  ,
-    ( FORMAT_FEATURE_2_TENSOR_SHADER_BIT_ARM
-    , "TENSOR_SHADER_BIT_ARM"
-    )
-  ,
-    ( FORMAT_FEATURE_2_BOX_FILTER_SAMPLED_BIT_QCOM
-    , "BOX_FILTER_SAMPLED_BIT_QCOM"
-    )
-  ,
-    ( FORMAT_FEATURE_2_BLOCK_MATCHING_BIT_QCOM
-    , "BLOCK_MATCHING_BIT_QCOM"
-    )
-  ,
-    ( FORMAT_FEATURE_2_WEIGHT_SAMPLED_IMAGE_BIT_QCOM
-    , "WEIGHT_SAMPLED_IMAGE_BIT_QCOM"
-    )
-  ,
-    ( FORMAT_FEATURE_2_WEIGHT_IMAGE_BIT_QCOM
-    , "WEIGHT_IMAGE_BIT_QCOM"
-    )
-  ,
-    ( FORMAT_FEATURE_2_LINEAR_COLOR_ATTACHMENT_BIT_NV
-    , "LINEAR_COLOR_ATTACHMENT_BIT_NV"
-    )
-  ,
-    ( FORMAT_FEATURE_2_ACCELERATION_STRUCTURE_RADIUS_BUFFER_BIT_NV
-    , "ACCELERATION_STRUCTURE_RADIUS_BUFFER_BIT_NV"
-    )
-  ,
-    ( FORMAT_FEATURE_2_BLOCK_MATCHING_SXD_BIT_QCOM
-    , "BLOCK_MATCHING_SXD_BIT_QCOM"
     )
   ,
     ( FORMAT_FEATURE_2_FRAGMENT_SHADING_RATE_ATTACHMENT_BIT_KHR

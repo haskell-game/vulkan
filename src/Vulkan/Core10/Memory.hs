@@ -57,9 +57,7 @@ import Data.Vector (Vector)
 import Vulkan.CStruct.Extends (forgetExtensions)
 import Vulkan.NamedType ((:::))
 import Vulkan.Core10.AllocationCallbacks (AllocationCallbacks)
-import {-# SOURCE #-} Vulkan.Extensions.VK_VALVE_buffer_device_address_allocation_alignment (BufferDeviceAddressAlignmentAllocateInfoVALVE)
 import Vulkan.CStruct.Extends (Chain)
-import {-# SOURCE #-} Vulkan.Extensions.VK_NV_dedicated_allocation (DedicatedAllocationMemoryAllocateInfoNV)
 import Vulkan.Core10.Handles (Device)
 import Vulkan.Core10.Handles (Device(..))
 import Vulkan.Core10.Handles (Device(Device))
@@ -75,26 +73,18 @@ import Vulkan.Core10.Handles (DeviceMemory(..))
 import Vulkan.Core10.FundamentalTypes (DeviceSize)
 import Vulkan.Core10.Handles (Device_T)
 import {-# SOURCE #-} Vulkan.Core11.Promoted_From_VK_KHR_external_memory (ExportMemoryAllocateInfo)
-import {-# SOURCE #-} Vulkan.Extensions.VK_NV_external_memory (ExportMemoryAllocateInfoNV)
 import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_external_memory_win32 (ExportMemoryWin32HandleInfoKHR)
-import {-# SOURCE #-} Vulkan.Extensions.VK_NV_external_memory_win32 (ExportMemoryWin32HandleInfoNV)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_metal_objects (ExportMetalObjectCreateInfoEXT)
 import Vulkan.CStruct.Extends (Extends)
 import Vulkan.CStruct.Extends (Extendss)
 import Vulkan.CStruct.Extends (Extensible(..))
-import {-# SOURCE #-} Vulkan.Extensions.VK_ANDROID_external_memory_android_hardware_buffer (ImportAndroidHardwareBufferInfoANDROID)
-import {-# SOURCE #-} Vulkan.Extensions.VK_FUCHSIA_buffer_collection (ImportMemoryBufferCollectionFUCHSIA)
 import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_external_memory_fd (ImportMemoryFdInfoKHR)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_external_memory_host (ImportMemoryHostPointerInfoEXT)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_external_memory_metal (ImportMemoryMetalHandleInfoEXT)
 import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_external_memory_win32 (ImportMemoryWin32HandleInfoKHR)
-import {-# SOURCE #-} Vulkan.Extensions.VK_NV_external_memory_win32 (ImportMemoryWin32HandleInfoNV)
-import {-# SOURCE #-} Vulkan.Extensions.VK_FUCHSIA_external_memory (ImportMemoryZirconHandleInfoFUCHSIA)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_metal_objects (ImportMetalBufferInfoEXT)
-import {-# SOURCE #-} Vulkan.Extensions.VK_QNX_external_memory_screen_buffer (ImportScreenBufferInfoQNX)
 import {-# SOURCE #-} Vulkan.Core11.Promoted_From_VK_KHR_device_group (MemoryAllocateFlagsInfo)
 import {-# SOURCE #-} Vulkan.Core11.Promoted_From_VK_KHR_dedicated_allocation (MemoryDedicatedAllocateInfo)
-import {-# SOURCE #-} Vulkan.Extensions.VK_ARM_tensors (MemoryDedicatedAllocateInfoTensorARM)
 import Vulkan.Core10.Enums.MemoryMapFlagBits (MemoryMapFlagBits(..))
 import Vulkan.Core10.Enums.MemoryMapFlagBits (MemoryMapFlags)
 import {-# SOURCE #-} Vulkan.Core12.Promoted_From_VK_KHR_buffer_device_address (MemoryOpaqueCaptureAddressAllocateInfo)
@@ -131,7 +121,7 @@ foreign import ccall
 -- would be 128-byte aligned. This ensures that applications /can/
 -- correctly suballocate objects of different types (with potentially
 -- different alignment requirements) in the same memory object. If
--- 'Vulkan.Extensions.VK_VALVE_buffer_device_address_allocation_alignment.BufferDeviceAddressAlignmentAllocateInfoVALVE'
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkBufferDeviceAddressAlignmentAllocateInfoVALVE VkBufferDeviceAddressAlignmentAllocateInfoVALVE>
 -- is included in the @pNext@ chain of @pAllocateInfo@, the allocation
 -- requirements /can/ be further increased to meet alignment requirements
 -- which are beyond the requirements imposed by the implementation. This
@@ -144,7 +134,7 @@ foreign import ccall
 -- <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#memory-import-operation import>
 -- operation, and the same memory object is imported into multiple
 -- 'Vulkan.Core10.Handles.DeviceMemory' handles,
--- 'Vulkan.Extensions.VK_VALVE_buffer_device_address_allocation_alignment.BufferDeviceAddressAlignmentAllocateInfoVALVE'::@alignment@
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkBufferDeviceAddressAlignmentAllocateInfoVALVE VkBufferDeviceAddressAlignmentAllocateInfoVALVE>::@alignment@
 -- /may/ be ignored, and the implementation /may/ use the alignment of an
 -- existing import of the same handle.
 --
@@ -203,7 +193,7 @@ foreign import ccall
 -- the @VK_AMD_memory_overallocation_behavior@ extension.
 --
 -- If the @memoryTypeIndex@ belongs to a heap with the
--- 'Vulkan.Core10.Enums.MemoryHeapFlagBits.MEMORY_HEAP_TILE_MEMORY_BIT_QCOM'
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkMemoryHeapFlagBits VK_MEMORY_HEAP_TILE_MEMORY_BIT_QCOM>
 -- bit included in its properties, this allocation is backed by tile
 -- memory, which is an on device cache. Unlike other heaps, allocations out
 -- of the tile memory will always have a starting address at the start of
@@ -259,7 +249,7 @@ foreign import ccall
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#features-deviceCoherentMemory deviceCoherentMemory>
 --     feature is not enabled, @pAllocateInfo->memoryTypeIndex@ /must/ not
 --     identify a memory type supporting
---     'Vulkan.Core10.Enums.MemoryPropertyFlagBits.MEMORY_PROPERTY_DEVICE_COHERENT_BIT_AMD'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkMemoryPropertyFlagBits VK_MEMORY_PROPERTY_DEVICE_COHERENT_BIT_AMD>
 --
 -- -   #VUID-vkAllocateMemory-maxMemoryAllocationCount-04101# There /must/
 --     be less than
@@ -271,7 +261,7 @@ foreign import ccall
 --     feature is not enabled, @pAllocateInfo->memoryTypeIndex@ /must/ not
 --     identify a memory type that corresponds to a
 --     'Vulkan.Core10.DeviceInitialization.MemoryHeap' with the
---     'Vulkan.Core10.Enums.MemoryHeapFlagBits.MEMORY_HEAP_TILE_MEMORY_BIT_QCOM'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkMemoryHeapFlagBits VK_MEMORY_HEAP_TILE_MEMORY_BIT_QCOM>
 --     property
 --
 -- == Valid Usage (Implicit)
@@ -1009,15 +999,15 @@ getDeviceMemoryCommitment device memory = liftIO . evalContT $ do
 -- -   'Vulkan.Extensions.VK_EXT_external_memory_host.ImportMemoryHostPointerInfoEXT'
 --     with a non-zero @handleType@ value
 --
--- -   'Vulkan.Extensions.VK_ANDROID_external_memory_android_hardware_buffer.ImportAndroidHardwareBufferInfoANDROID'
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImportAndroidHardwareBufferInfoANDROID VkImportAndroidHardwareBufferInfoANDROID>
 --     with a non-@NULL@ @buffer@ value
 --
--- -   'Vulkan.Extensions.VK_FUCHSIA_external_memory.ImportMemoryZirconHandleInfoFUCHSIA'
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImportMemoryZirconHandleInfoFUCHSIA VkImportMemoryZirconHandleInfoFUCHSIA>
 --     with a non-zero @handleType@ value
 --
--- -   'Vulkan.Extensions.VK_FUCHSIA_buffer_collection.ImportMemoryBufferCollectionFUCHSIA'
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImportMemoryBufferCollectionFUCHSIA VkImportMemoryBufferCollectionFUCHSIA>
 --
--- -   'Vulkan.Extensions.VK_QNX_external_memory_screen_buffer.ImportScreenBufferInfoQNX'
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImportScreenBufferInfoQNX VkImportScreenBufferInfoQNX>
 --     with a non-@NULL@ @buffer@ value
 --
 -- -   'Vulkan.Extensions.VK_EXT_external_memory_metal.ImportMemoryMetalHandleInfoEXT'
@@ -1076,7 +1066,7 @@ getDeviceMemoryCommitment device memory = liftIO . evalContT $ do
 -- with the error code
 -- 'Vulkan.Core10.Enums.Result.ERROR_INVALID_EXTERNAL_HANDLE'. If the
 -- parameters define an export operation and the external handle type is
--- 'Vulkan.Core11.Enums.ExternalMemoryHandleTypeFlagBits.EXTERNAL_MEMORY_HANDLE_TYPE_ANDROID_HARDWARE_BUFFER_BIT_ANDROID',
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkExternalMemoryHandleTypeFlagBitsKHR VK_EXTERNAL_MEMORY_HANDLE_TYPE_ANDROID_HARDWARE_BUFFER_BIT_ANDROID>,
 -- implementations /should/ not strictly follow @memoryTypeIndex@. Instead,
 -- they /should/ modify the allocation internally to use the required
 -- memory type for the application’s given usage. This is because for an
@@ -1096,46 +1086,48 @@ getDeviceMemoryCommitment device memory = liftIO . evalContT $ do
 --
 -- -   #VUID-VkMemoryAllocateInfo-allocationSize-07899# If the parameters
 --     define an export operation and the handle type is not
---     'Vulkan.Core11.Enums.ExternalMemoryHandleTypeFlagBits.EXTERNAL_MEMORY_HANDLE_TYPE_ANDROID_HARDWARE_BUFFER_BIT_ANDROID'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkExternalMemoryHandleTypeFlagBitsKHR VK_EXTERNAL_MEMORY_HANDLE_TYPE_ANDROID_HARDWARE_BUFFER_BIT_ANDROID>
 --     , @allocationSize@ /must/ be greater than @0@
 --
 -- -   #VUID-VkMemoryAllocateInfo-buffer-06380# If the parameters define an
 --     import operation from an
---     'Vulkan.Extensions.Handles.BufferCollectionFUCHSIA', and
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkBufferCollectionFUCHSIA VkBufferCollectionFUCHSIA>,
+--     and
 --     'Vulkan.Core11.Promoted_From_VK_KHR_dedicated_allocation.MemoryDedicatedAllocateInfo'::@buffer@
 --     is present and non-NULL,
---     'Vulkan.Extensions.VK_FUCHSIA_buffer_collection.ImportMemoryBufferCollectionFUCHSIA'::@collection@
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImportMemoryBufferCollectionFUCHSIA VkImportMemoryBufferCollectionFUCHSIA>::@collection@
 --     and
---     'Vulkan.Extensions.VK_FUCHSIA_buffer_collection.ImportMemoryBufferCollectionFUCHSIA'::@index@
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImportMemoryBufferCollectionFUCHSIA VkImportMemoryBufferCollectionFUCHSIA>::@index@
 --     /must/ match
---     'Vulkan.Extensions.VK_FUCHSIA_buffer_collection.BufferCollectionBufferCreateInfoFUCHSIA'::@collection@
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkBufferCollectionBufferCreateInfoFUCHSIA VkBufferCollectionBufferCreateInfoFUCHSIA>::@collection@
 --     and
---     'Vulkan.Extensions.VK_FUCHSIA_buffer_collection.BufferCollectionBufferCreateInfoFUCHSIA'::@index@,
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkBufferCollectionBufferCreateInfoFUCHSIA VkBufferCollectionBufferCreateInfoFUCHSIA>::@index@,
 --     respectively, of the
---     'Vulkan.Extensions.VK_FUCHSIA_buffer_collection.BufferCollectionBufferCreateInfoFUCHSIA'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkBufferCollectionBufferCreateInfoFUCHSIA VkBufferCollectionBufferCreateInfoFUCHSIA>
 --     structure used to create the
 --     'Vulkan.Core11.Promoted_From_VK_KHR_dedicated_allocation.MemoryDedicatedAllocateInfo'::@buffer@
 --
 -- -   #VUID-VkMemoryAllocateInfo-image-06381# If the parameters define an
 --     import operation from an
---     'Vulkan.Extensions.Handles.BufferCollectionFUCHSIA', and
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkBufferCollectionFUCHSIA VkBufferCollectionFUCHSIA>,
+--     and
 --     'Vulkan.Core11.Promoted_From_VK_KHR_dedicated_allocation.MemoryDedicatedAllocateInfo'::@image@
 --     is present and non-NULL,
---     'Vulkan.Extensions.VK_FUCHSIA_buffer_collection.ImportMemoryBufferCollectionFUCHSIA'::@collection@
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImportMemoryBufferCollectionFUCHSIA VkImportMemoryBufferCollectionFUCHSIA>::@collection@
 --     and
---     'Vulkan.Extensions.VK_FUCHSIA_buffer_collection.ImportMemoryBufferCollectionFUCHSIA'::@index@
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImportMemoryBufferCollectionFUCHSIA VkImportMemoryBufferCollectionFUCHSIA>::@index@
 --     /must/ match
---     'Vulkan.Extensions.VK_FUCHSIA_buffer_collection.BufferCollectionImageCreateInfoFUCHSIA'::@collection@
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkBufferCollectionImageCreateInfoFUCHSIA VkBufferCollectionImageCreateInfoFUCHSIA>::@collection@
 --     and
---     'Vulkan.Extensions.VK_FUCHSIA_buffer_collection.BufferCollectionImageCreateInfoFUCHSIA'::@index@,
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkBufferCollectionImageCreateInfoFUCHSIA VkBufferCollectionImageCreateInfoFUCHSIA>::@index@,
 --     respectively, of the
---     'Vulkan.Extensions.VK_FUCHSIA_buffer_collection.BufferCollectionImageCreateInfoFUCHSIA'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkBufferCollectionImageCreateInfoFUCHSIA VkBufferCollectionImageCreateInfoFUCHSIA>
 --     structure used to create the
 --     'Vulkan.Core11.Promoted_From_VK_KHR_dedicated_allocation.MemoryDedicatedAllocateInfo'::@image@
 --
 -- -   #VUID-VkMemoryAllocateInfo-allocationSize-06382# If the parameters
 --     define an import operation from an
---     'Vulkan.Extensions.Handles.BufferCollectionFUCHSIA',
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkBufferCollectionFUCHSIA VkBufferCollectionFUCHSIA>,
 --     @allocationSize@ /must/ match
 --     'Vulkan.Core10.MemoryManagement.MemoryRequirements'::@size@ value
 --     retrieved by
@@ -1145,39 +1137,41 @@ getDeviceMemoryCommitment device memory = liftIO . evalContT $ do
 --
 -- -   #VUID-VkMemoryAllocateInfo-pNext-06383# If the parameters define an
 --     import operation from an
---     'Vulkan.Extensions.Handles.BufferCollectionFUCHSIA', the @pNext@
---     chain /must/ include a
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkBufferCollectionFUCHSIA VkBufferCollectionFUCHSIA>,
+--     the @pNext@ chain /must/ include a
 --     'Vulkan.Core11.Promoted_From_VK_KHR_dedicated_allocation.MemoryDedicatedAllocateInfo'
 --     structure with either its @image@ or @buffer@ field set to a value
 --     other than 'Vulkan.Core10.APIConstants.NULL_HANDLE'
 --
 -- -   #VUID-VkMemoryAllocateInfo-image-06384# If the parameters define an
 --     import operation from an
---     'Vulkan.Extensions.Handles.BufferCollectionFUCHSIA' and
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkBufferCollectionFUCHSIA VkBufferCollectionFUCHSIA>
+--     and
 --     'Vulkan.Core11.Promoted_From_VK_KHR_dedicated_allocation.MemoryDedicatedAllocateInfo'::@image@
 --     is not 'Vulkan.Core10.APIConstants.NULL_HANDLE', the @image@ /must/
 --     be created with a
---     'Vulkan.Extensions.VK_FUCHSIA_buffer_collection.BufferCollectionImageCreateInfoFUCHSIA'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkBufferCollectionImageCreateInfoFUCHSIA VkBufferCollectionImageCreateInfoFUCHSIA>
 --     structure chained to its
 --     'Vulkan.Core10.Image.ImageCreateInfo'::@pNext@ pointer
 --
 -- -   #VUID-VkMemoryAllocateInfo-buffer-06385# If the parameters define an
 --     import operation from an
---     'Vulkan.Extensions.Handles.BufferCollectionFUCHSIA' and
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkBufferCollectionFUCHSIA VkBufferCollectionFUCHSIA>
+--     and
 --     'Vulkan.Core11.Promoted_From_VK_KHR_dedicated_allocation.MemoryDedicatedAllocateInfo'::@buffer@
 --     is not 'Vulkan.Core10.APIConstants.NULL_HANDLE', the @buffer@ /must/
 --     be created with a
---     'Vulkan.Extensions.VK_FUCHSIA_buffer_collection.BufferCollectionBufferCreateInfoFUCHSIA'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkBufferCollectionBufferCreateInfoFUCHSIA VkBufferCollectionBufferCreateInfoFUCHSIA>
 --     structure chained to its
 --     'Vulkan.Core10.Buffer.BufferCreateInfo'::@pNext@ pointer
 --
 -- -   #VUID-VkMemoryAllocateInfo-memoryTypeIndex-06386# If the parameters
 --     define an import operation from an
---     'Vulkan.Extensions.Handles.BufferCollectionFUCHSIA',
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkBufferCollectionFUCHSIA VkBufferCollectionFUCHSIA>,
 --     @memoryTypeIndex@ /must/ be from
---     'Vulkan.Extensions.VK_FUCHSIA_buffer_collection.BufferCollectionPropertiesFUCHSIA'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkBufferCollectionPropertiesFUCHSIA VkBufferCollectionPropertiesFUCHSIA>
 --     as retrieved by
---     'Vulkan.Extensions.VK_FUCHSIA_buffer_collection.getBufferCollectionPropertiesFUCHSIA'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkGetBufferCollectionPropertiesFUCHSIA vkGetBufferCollectionPropertiesFUCHSIA>
 --
 -- -   #VUID-VkMemoryAllocateInfo-pNext-00639# If the @pNext@ chain
 --     includes a
@@ -1194,10 +1188,9 @@ getDeviceMemoryCommitment device memory = liftIO . evalContT $ do
 --     'Vulkan.Core11.Promoted_From_VK_KHR_external_memory_capabilities.ExternalBufferProperties'::@externalMemoryProperties.externalMemoryFeatures@,
 --     the @pNext@ chain /must/ include a
 --     'Vulkan.Core11.Promoted_From_VK_KHR_dedicated_allocation.MemoryDedicatedAllocateInfo'
---     or
---     'Vulkan.Extensions.VK_NV_dedicated_allocation.DedicatedAllocationMemoryAllocateInfoNV'
---     structure with either its @image@ or @buffer@ member set to a value
---     other than 'Vulkan.Core10.APIConstants.NULL_HANDLE'
+--     or @VkDedicatedAllocationMemoryAllocateInfoNV@ structure with either
+--     its @image@ or @buffer@ member set to a value other than
+--     'Vulkan.Core10.APIConstants.NULL_HANDLE'
 --
 -- -   #VUID-VkMemoryAllocateInfo-pNext-09858# If the @pNext@ chain
 --     includes a
@@ -1205,28 +1198,28 @@ getDeviceMemoryCommitment device memory = liftIO . evalContT $ do
 --     structure, and any of the handle types specified in
 --     'Vulkan.Core11.Promoted_From_VK_KHR_external_memory.ExportMemoryAllocateInfo'::@handleTypes@
 --     require a dedicated allocation, as reported by
---     'Vulkan.Extensions.VK_ARM_tensors.getPhysicalDeviceExternalTensorPropertiesARM'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkGetPhysicalDeviceExternalTensorPropertiesARM vkGetPhysicalDeviceExternalTensorPropertiesARM>
 --     in
---     'Vulkan.Extensions.VK_ARM_tensors.ExternalTensorPropertiesARM'::@externalMemoryProperties.externalMemoryFeatures@,
+--     @VkExternalTensorPropertiesARM@::@externalMemoryProperties.externalMemoryFeatures@,
 --     the @pNext@ chain /must/ include a
---     'Vulkan.Extensions.VK_ARM_tensors.MemoryDedicatedAllocateInfoTensorARM'
---     structure with its @tensor@ member set to a value other than
+--     @VkMemoryDedicatedAllocateInfoTensorARM@ structure with its @tensor@
+--     member set to a value other than
 --     'Vulkan.Core10.APIConstants.NULL_HANDLE'
 --
 -- -   #VUID-VkMemoryAllocateInfo-pNext-00640# If the @pNext@ chain
 --     includes a
 --     'Vulkan.Core11.Promoted_From_VK_KHR_external_memory.ExportMemoryAllocateInfo'
 --     structure, it /must/ not include a
---     'Vulkan.Extensions.VK_NV_external_memory.ExportMemoryAllocateInfoNV'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkExportMemoryAllocateInfoNV VkExportMemoryAllocateInfoNV>
 --     or
---     'Vulkan.Extensions.VK_NV_external_memory_win32.ExportMemoryWin32HandleInfoNV'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkExportMemoryWin32HandleInfoNV VkExportMemoryWin32HandleInfoNV>
 --     structure
 --
 -- -   #VUID-VkMemoryAllocateInfo-pNext-00641# If the @pNext@ chain
 --     includes a
 --     'Vulkan.Extensions.VK_KHR_external_memory_win32.ImportMemoryWin32HandleInfoKHR'
 --     structure, it /must/ not include a
---     'Vulkan.Extensions.VK_NV_external_memory_win32.ImportMemoryWin32HandleInfoNV'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImportMemoryWin32HandleInfoNV VkImportMemoryWin32HandleInfoNV>
 --     structure
 --
 -- -   #VUID-VkMemoryAllocateInfo-allocationSize-01742# If the parameters
@@ -1302,7 +1295,7 @@ getDeviceMemoryCommitment device memory = liftIO . evalContT $ do
 -- -   #VUID-VkMemoryAllocateInfo-pNext-02805# If the parameters define an
 --     import operation and the external handle is a host pointer, the
 --     @pNext@ chain /must/ not include a
---     'Vulkan.Extensions.VK_NV_dedicated_allocation.DedicatedAllocationMemoryAllocateInfoNV'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDedicatedAllocationMemoryAllocateInfoNV VkDedicatedAllocationMemoryAllocateInfoNV>
 --     structure with either its @image@ or @buffer@ field set to a value
 --     other than 'Vulkan.Core10.APIConstants.NULL_HANDLE'
 --
@@ -1315,14 +1308,14 @@ getDeviceMemoryCommitment device memory = liftIO . evalContT $ do
 --
 -- -   #VUID-VkMemoryAllocateInfo-allocationSize-02383# If the parameters
 --     define an import operation and the external handle type is
---     'Vulkan.Core11.Enums.ExternalMemoryHandleTypeFlagBits.EXTERNAL_MEMORY_HANDLE_TYPE_ANDROID_HARDWARE_BUFFER_BIT_ANDROID',
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkExternalMemoryHandleTypeFlagBitsKHR VK_EXTERNAL_MEMORY_HANDLE_TYPE_ANDROID_HARDWARE_BUFFER_BIT_ANDROID>,
 --     @allocationSize@ /must/ be the size returned by
---     'Vulkan.Extensions.VK_ANDROID_external_memory_android_hardware_buffer.getAndroidHardwareBufferPropertiesANDROID'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkGetAndroidHardwareBufferPropertiesANDROID vkGetAndroidHardwareBufferPropertiesANDROID>
 --     for the Android hardware buffer
 --
 -- -   #VUID-VkMemoryAllocateInfo-pNext-02384# If the parameters define an
 --     import operation and the external handle type is
---     'Vulkan.Core11.Enums.ExternalMemoryHandleTypeFlagBits.EXTERNAL_MEMORY_HANDLE_TYPE_ANDROID_HARDWARE_BUFFER_BIT_ANDROID',
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkExternalMemoryHandleTypeFlagBitsKHR VK_EXTERNAL_MEMORY_HANDLE_TYPE_ANDROID_HARDWARE_BUFFER_BIT_ANDROID>,
 --     and the @pNext@ chain does not include a
 --     'Vulkan.Core11.Promoted_From_VK_KHR_dedicated_allocation.MemoryDedicatedAllocateInfo'
 --     structure or
@@ -1334,16 +1327,16 @@ getDeviceMemoryCommitment device memory = liftIO . evalContT $ do
 --
 -- -   #VUID-VkMemoryAllocateInfo-memoryTypeIndex-02385# If the parameters
 --     define an import operation and the external handle type is
---     'Vulkan.Core11.Enums.ExternalMemoryHandleTypeFlagBits.EXTERNAL_MEMORY_HANDLE_TYPE_ANDROID_HARDWARE_BUFFER_BIT_ANDROID',
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkExternalMemoryHandleTypeFlagBitsKHR VK_EXTERNAL_MEMORY_HANDLE_TYPE_ANDROID_HARDWARE_BUFFER_BIT_ANDROID>,
 --     @memoryTypeIndex@ /must/ be one of those returned by
---     'Vulkan.Extensions.VK_ANDROID_external_memory_android_hardware_buffer.getAndroidHardwareBufferPropertiesANDROID'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkGetAndroidHardwareBufferPropertiesANDROID vkGetAndroidHardwareBufferPropertiesANDROID>
 --     for the Android hardware buffer
 --
 -- -   #VUID-VkMemoryAllocateInfo-pNext-01874# If the parameters do not
 --     define an import operation, and the @pNext@ chain includes a
 --     'Vulkan.Core11.Promoted_From_VK_KHR_external_memory.ExportMemoryAllocateInfo'
 --     structure with
---     'Vulkan.Core11.Enums.ExternalMemoryHandleTypeFlagBits.EXTERNAL_MEMORY_HANDLE_TYPE_ANDROID_HARDWARE_BUFFER_BIT_ANDROID'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkExternalMemoryHandleTypeFlagBitsKHR VK_EXTERNAL_MEMORY_HANDLE_TYPE_ANDROID_HARDWARE_BUFFER_BIT_ANDROID>
 --     included in its @handleTypes@ member, and the @pNext@ chain includes
 --     a
 --     'Vulkan.Core11.Promoted_From_VK_KHR_dedicated_allocation.MemoryDedicatedAllocateInfo'
@@ -1353,14 +1346,14 @@ getDeviceMemoryCommitment device memory = liftIO . evalContT $ do
 --
 -- -   #VUID-VkMemoryAllocateInfo-pNext-07900# If the parameters define an
 --     export operation, the handle type is
---     'Vulkan.Core11.Enums.ExternalMemoryHandleTypeFlagBits.EXTERNAL_MEMORY_HANDLE_TYPE_ANDROID_HARDWARE_BUFFER_BIT_ANDROID',
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkExternalMemoryHandleTypeFlagBitsKHR VK_EXTERNAL_MEMORY_HANDLE_TYPE_ANDROID_HARDWARE_BUFFER_BIT_ANDROID>,
 --     and the @pNext@ does not include a
 --     'Vulkan.Core11.Promoted_From_VK_KHR_dedicated_allocation.MemoryDedicatedAllocateInfo'
 --     structure, @allocationSize@ /must/ be greater than @0@
 --
 -- -   #VUID-VkMemoryAllocateInfo-pNext-07901# If the parameters define an
 --     export operation, the handle type is
---     'Vulkan.Core11.Enums.ExternalMemoryHandleTypeFlagBits.EXTERNAL_MEMORY_HANDLE_TYPE_ANDROID_HARDWARE_BUFFER_BIT_ANDROID',
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkExternalMemoryHandleTypeFlagBitsKHR VK_EXTERNAL_MEMORY_HANDLE_TYPE_ANDROID_HARDWARE_BUFFER_BIT_ANDROID>,
 --     and the @pNext@ chain includes a
 --     'Vulkan.Core11.Promoted_From_VK_KHR_dedicated_allocation.MemoryDedicatedAllocateInfo'
 --     structure with @buffer@ set to a valid
@@ -1373,7 +1366,7 @@ getDeviceMemoryCommitment device memory = liftIO . evalContT $ do
 --     'Vulkan.Core11.Promoted_From_VK_KHR_dedicated_allocation.MemoryDedicatedAllocateInfo'
 --     with @image@ that is not 'Vulkan.Core10.APIConstants.NULL_HANDLE',
 --     the Android hardware buffer’s
---     'Vulkan.Extensions.VK_ANDROID_external_memory_android_hardware_buffer.AHardwareBuffer'::@usage@
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#AHardwareBuffer AHardwareBuffer>::@usage@
 --     /must/ include at least one of
 --     @AHARDWAREBUFFER_USAGE_GPU_FRAMEBUFFER@,
 --     @AHARDWAREBUFFER_USAGE_GPU_SAMPLED_IMAGE@ or
@@ -1387,9 +1380,9 @@ getDeviceMemoryCommitment device memory = liftIO . evalContT $ do
 --     the format of @image@ /must/ be
 --     'Vulkan.Core10.Enums.Format.FORMAT_UNDEFINED' or the format returned
 --     by
---     'Vulkan.Extensions.VK_ANDROID_external_memory_android_hardware_buffer.getAndroidHardwareBufferPropertiesANDROID'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkGetAndroidHardwareBufferPropertiesANDROID vkGetAndroidHardwareBufferPropertiesANDROID>
 --     in
---     'Vulkan.Extensions.VK_ANDROID_external_memory_android_hardware_buffer.AndroidHardwareBufferFormatPropertiesANDROID'::@format@
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAndroidHardwareBufferFormatPropertiesANDROID VkAndroidHardwareBufferFormatPropertiesANDROID>::@format@
 --     for the Android hardware buffer
 --
 -- -   #VUID-VkMemoryAllocateInfo-pNext-02388# If the parameters define an
@@ -1408,7 +1401,7 @@ getDeviceMemoryCommitment device memory = liftIO . evalContT $ do
 --     structure with @image@ that is not
 --     'Vulkan.Core10.APIConstants.NULL_HANDLE', and the Android hardware
 --     buffer’s
---     'Vulkan.Extensions.VK_ANDROID_external_memory_android_hardware_buffer.AHardwareBuffer'::@usage@
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#AHardwareBuffer AHardwareBuffer>::@usage@
 --     includes @AHARDWAREBUFFER_USAGE_GPU_MIPMAP_COMPLETE@, the @image@
 --     /must/ have a complete mipmap chain
 --
@@ -1419,7 +1412,7 @@ getDeviceMemoryCommitment device memory = liftIO . evalContT $ do
 --     structure with @image@ that is not
 --     'Vulkan.Core10.APIConstants.NULL_HANDLE', and the Android hardware
 --     buffer’s
---     'Vulkan.Extensions.VK_ANDROID_external_memory_android_hardware_buffer.AHardwareBuffer'::@usage@
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#AHardwareBuffer AHardwareBuffer>::@usage@
 --     does not include @AHARDWAREBUFFER_USAGE_GPU_MIPMAP_COMPLETE@, the
 --     @image@ /must/ have exactly one mipmap level
 --
@@ -1438,22 +1431,22 @@ getDeviceMemoryCommitment device memory = liftIO . evalContT $ do
 -- -   #VUID-VkMemoryAllocateInfo-screenBufferImport-08941# If the
 --     parameters define an import operation and the external handle type
 --     is
---     'Vulkan.Core11.Enums.ExternalMemoryHandleTypeFlagBits.EXTERNAL_MEMORY_HANDLE_TYPE_SCREEN_BUFFER_BIT_QNX',
---     'Vulkan.Extensions.VK_QNX_external_memory_screen_buffer.PhysicalDeviceExternalMemoryScreenBufferFeaturesQNX'::@screenBufferImport@
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkExternalMemoryHandleTypeFlagBitsKHR VK_EXTERNAL_MEMORY_HANDLE_TYPE_SCREEN_BUFFER_BIT_QNX>,
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPhysicalDeviceExternalMemoryScreenBufferFeaturesQNX VkPhysicalDeviceExternalMemoryScreenBufferFeaturesQNX>::@screenBufferImport@
 --     /must/ be enabled
 --
 -- -   #VUID-VkMemoryAllocateInfo-allocationSize-08942# If the parameters
 --     define an import operation and the external handle type is
---     'Vulkan.Core11.Enums.ExternalMemoryHandleTypeFlagBits.EXTERNAL_MEMORY_HANDLE_TYPE_SCREEN_BUFFER_BIT_QNX',
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkExternalMemoryHandleTypeFlagBitsKHR VK_EXTERNAL_MEMORY_HANDLE_TYPE_SCREEN_BUFFER_BIT_QNX>,
 --     @allocationSize@ /must/ be the size returned by
---     'Vulkan.Extensions.VK_QNX_external_memory_screen_buffer.getScreenBufferPropertiesQNX'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkGetScreenBufferPropertiesQNX vkGetScreenBufferPropertiesQNX>
 --     for the QNX Screen buffer
 --
 -- -   #VUID-VkMemoryAllocateInfo-memoryTypeIndex-08943# If the parameters
 --     define an import operation and the external handle type is
---     'Vulkan.Core11.Enums.ExternalMemoryHandleTypeFlagBits.EXTERNAL_MEMORY_HANDLE_TYPE_SCREEN_BUFFER_BIT_QNX',
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkExternalMemoryHandleTypeFlagBitsKHR VK_EXTERNAL_MEMORY_HANDLE_TYPE_SCREEN_BUFFER_BIT_QNX>,
 --     @memoryTypeIndex@ /must/ be one of those returned by
---     'Vulkan.Extensions.VK_QNX_external_memory_screen_buffer.getScreenBufferPropertiesQNX'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkGetScreenBufferPropertiesQNX vkGetScreenBufferPropertiesQNX>
 --     for the QNX Screen buffer
 --
 -- -   #VUID-VkMemoryAllocateInfo-pNext-08944# If the parameters define an
@@ -1472,9 +1465,9 @@ getDeviceMemoryCommitment device memory = liftIO . evalContT $ do
 --     the format of @image@ /must/ be
 --     'Vulkan.Core10.Enums.Format.FORMAT_UNDEFINED' or the format returned
 --     by
---     'Vulkan.Extensions.VK_QNX_external_memory_screen_buffer.getScreenBufferPropertiesQNX'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkGetScreenBufferPropertiesQNX vkGetScreenBufferPropertiesQNX>
 --     in
---     'Vulkan.Extensions.VK_QNX_external_memory_screen_buffer.ScreenBufferFormatPropertiesQNX'::@format@
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkScreenBufferFormatPropertiesQNX VkScreenBufferFormatPropertiesQNX>::@format@
 --     for the QNX Screen buffer
 --
 -- -   #VUID-VkMemoryAllocateInfo-pNext-08946# If the parameters define an
@@ -1484,8 +1477,7 @@ getDeviceMemoryCommitment device memory = liftIO . evalContT $ do
 --     structure with @image@ that is not
 --     'Vulkan.Core10.APIConstants.NULL_HANDLE', the width, height, and
 --     array layer dimensions of @image@ and the QNX Screen buffer’s
---     'Vulkan.Extensions.VK_QNX_external_memory_screen_buffer.Screen_buffer'
---     /must/ be identical
+--     @_screen_buffer@ /must/ be identical
 --
 -- -   #VUID-VkMemoryAllocateInfo-pNext-10395# If the parameters define an
 --     import operation and the external handle is a
@@ -1548,21 +1540,21 @@ getDeviceMemoryCommitment device memory = liftIO . evalContT $ do
 --
 -- -   #VUID-VkMemoryAllocateInfo-None-04749# If the parameters define an
 --     import operation and the external handle type is
---     'Vulkan.Core11.Enums.ExternalMemoryHandleTypeFlagBits.EXTERNAL_MEMORY_HANDLE_TYPE_ZIRCON_VMO_BIT_FUCHSIA',
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkExternalMemoryHandleTypeFlagBitsKHR VK_EXTERNAL_MEMORY_HANDLE_TYPE_ZIRCON_VMO_BIT_FUCHSIA>,
 --     the value of @memoryTypeIndex@ /must/ be an index identifying a
 --     memory type from the @memoryTypeBits@ field of the
---     'Vulkan.Extensions.VK_FUCHSIA_external_memory.MemoryZirconHandlePropertiesFUCHSIA'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkMemoryZirconHandlePropertiesFUCHSIA VkMemoryZirconHandlePropertiesFUCHSIA>
 --     structure populated by a call to
---     'Vulkan.Extensions.VK_FUCHSIA_external_memory.getMemoryZirconHandlePropertiesFUCHSIA'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkGetMemoryZirconHandlePropertiesFUCHSIA vkGetMemoryZirconHandlePropertiesFUCHSIA>
 --
 -- -   #VUID-VkMemoryAllocateInfo-allocationSize-07902# If the parameters
 --     define an import operation and the external handle type is
---     'Vulkan.Core11.Enums.ExternalMemoryHandleTypeFlagBits.EXTERNAL_MEMORY_HANDLE_TYPE_ZIRCON_VMO_BIT_FUCHSIA',
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkExternalMemoryHandleTypeFlagBitsKHR VK_EXTERNAL_MEMORY_HANDLE_TYPE_ZIRCON_VMO_BIT_FUCHSIA>,
 --     the value of @allocationSize@ /must/ be greater than @0@
 --
 -- -   #VUID-VkMemoryAllocateInfo-allocationSize-07903# If the parameters
 --     define an import operation and the external handle type is
---     'Vulkan.Core11.Enums.ExternalMemoryHandleTypeFlagBits.EXTERNAL_MEMORY_HANDLE_TYPE_ZIRCON_VMO_BIT_FUCHSIA',
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkExternalMemoryHandleTypeFlagBitsKHR VK_EXTERNAL_MEMORY_HANDLE_TYPE_ZIRCON_VMO_BIT_FUCHSIA>,
 --     the value of @allocationSize@ /must/ be less than or equal to the
 --     size of the VMO as determined by @zx_vmo_get_size@(@handle@) where
 --     @handle@ is the VMO handle to the imported external memory
@@ -1577,11 +1569,11 @@ getDeviceMemoryCommitment device memory = liftIO . evalContT $ do
 --     'Vulkan.Core11.Promoted_From_VK_KHR_device_group.MemoryAllocateFlagsInfo'::@flags@
 --     does not include
 --     'Vulkan.Core11.Enums.MemoryAllocateFlagBits.MEMORY_ALLOCATE_DEVICE_ADDRESS_BIT',
---     'Vulkan.Extensions.VK_VALVE_buffer_device_address_allocation_alignment.BufferDeviceAddressAlignmentAllocateInfoVALVE'::@alignment@
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkBufferDeviceAddressAlignmentAllocateInfoVALVE VkBufferDeviceAddressAlignmentAllocateInfoVALVE>::@alignment@
 --     /must/ be 0
 --
 -- -   #VUID-VkMemoryAllocateInfo-alignment-12511# If
---     'Vulkan.Extensions.VK_VALVE_buffer_device_address_allocation_alignment.BufferDeviceAddressAlignmentAllocateInfoVALVE'::@alignment@
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkBufferDeviceAddressAlignmentAllocateInfoVALVE VkBufferDeviceAddressAlignmentAllocateInfoVALVE>::@alignment@
 --     is not 0,
 --     'Vulkan.Core12.Promoted_From_VK_KHR_buffer_device_address.MemoryOpaqueCaptureAddressAllocateInfo'::@opaqueCaptureAddress@
 --     /must/ be 0
@@ -1594,27 +1586,27 @@ getDeviceMemoryCommitment device memory = liftIO . evalContT $ do
 -- -   #VUID-VkMemoryAllocateInfo-pNext-pNext# Each @pNext@ member of any
 --     structure (including this one) in the @pNext@ chain /must/ be either
 --     @NULL@ or a pointer to a valid instance of
---     'Vulkan.Extensions.VK_VALVE_buffer_device_address_allocation_alignment.BufferDeviceAddressAlignmentAllocateInfoVALVE',
---     'Vulkan.Extensions.VK_NV_dedicated_allocation.DedicatedAllocationMemoryAllocateInfoNV',
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkBufferDeviceAddressAlignmentAllocateInfoVALVE VkBufferDeviceAddressAlignmentAllocateInfoVALVE>,
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDedicatedAllocationMemoryAllocateInfoNV VkDedicatedAllocationMemoryAllocateInfoNV>,
 --     'Vulkan.Core11.Promoted_From_VK_KHR_external_memory.ExportMemoryAllocateInfo',
---     'Vulkan.Extensions.VK_NV_external_memory.ExportMemoryAllocateInfoNV',
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkExportMemoryAllocateInfoNV VkExportMemoryAllocateInfoNV>,
 --     'Vulkan.Extensions.VK_KHR_external_memory_win32.ExportMemoryWin32HandleInfoKHR',
---     'Vulkan.Extensions.VK_NV_external_memory_win32.ExportMemoryWin32HandleInfoNV',
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkExportMemoryWin32HandleInfoNV VkExportMemoryWin32HandleInfoNV>,
 --     'Vulkan.Extensions.VK_EXT_metal_objects.ExportMetalObjectCreateInfoEXT',
---     'Vulkan.Extensions.VK_ANDROID_external_memory_android_hardware_buffer.ImportAndroidHardwareBufferInfoANDROID',
---     'Vulkan.Extensions.VK_FUCHSIA_buffer_collection.ImportMemoryBufferCollectionFUCHSIA',
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImportAndroidHardwareBufferInfoANDROID VkImportAndroidHardwareBufferInfoANDROID>,
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImportMemoryBufferCollectionFUCHSIA VkImportMemoryBufferCollectionFUCHSIA>,
 --     'Vulkan.Extensions.VK_KHR_external_memory_fd.ImportMemoryFdInfoKHR',
 --     'Vulkan.Extensions.VK_EXT_external_memory_host.ImportMemoryHostPointerInfoEXT',
 --     'Vulkan.Extensions.VK_EXT_external_memory_metal.ImportMemoryMetalHandleInfoEXT',
 --     'Vulkan.Extensions.VK_KHR_external_memory_win32.ImportMemoryWin32HandleInfoKHR',
---     'Vulkan.Extensions.VK_NV_external_memory_win32.ImportMemoryWin32HandleInfoNV',
---     'Vulkan.Extensions.VK_FUCHSIA_external_memory.ImportMemoryZirconHandleInfoFUCHSIA',
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImportMemoryWin32HandleInfoNV VkImportMemoryWin32HandleInfoNV>,
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImportMemoryZirconHandleInfoFUCHSIA VkImportMemoryZirconHandleInfoFUCHSIA>,
 --     'Vulkan.Extensions.VK_EXT_metal_objects.ImportMetalBufferInfoEXT',
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImportNativeBufferInfoOHOS VkImportNativeBufferInfoOHOS>,
---     'Vulkan.Extensions.VK_QNX_external_memory_screen_buffer.ImportScreenBufferInfoQNX',
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImportScreenBufferInfoQNX VkImportScreenBufferInfoQNX>,
 --     'Vulkan.Core11.Promoted_From_VK_KHR_device_group.MemoryAllocateFlagsInfo',
 --     'Vulkan.Core11.Promoted_From_VK_KHR_dedicated_allocation.MemoryDedicatedAllocateInfo',
---     'Vulkan.Extensions.VK_ARM_tensors.MemoryDedicatedAllocateInfoTensorARM',
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkMemoryDedicatedAllocateInfoTensorARM VkMemoryDedicatedAllocateInfoTensorARM>,
 --     'Vulkan.Core12.Promoted_From_VK_KHR_buffer_device_address.MemoryOpaqueCaptureAddressAllocateInfo',
 --     or
 --     'Vulkan.Extensions.VK_EXT_memory_priority.MemoryPriorityAllocateInfoEXT'
@@ -1652,28 +1644,18 @@ instance Extensible MemoryAllocateInfo where
   getNext MemoryAllocateInfo{..} = next
   extends :: forall e b proxy. Typeable e => proxy e -> (Extends MemoryAllocateInfo e => b) -> Maybe b
   extends _ f
-    | Just Refl <- eqT @e @BufferDeviceAddressAlignmentAllocateInfoVALVE = Just f
-    | Just Refl <- eqT @e @MemoryDedicatedAllocateInfoTensorARM = Just f
-    | Just Refl <- eqT @e @ImportScreenBufferInfoQNX = Just f
     | Just Refl <- eqT @e @ImportMetalBufferInfoEXT = Just f
     | Just Refl <- eqT @e @ExportMetalObjectCreateInfoEXT = Just f
-    | Just Refl <- eqT @e @ImportMemoryBufferCollectionFUCHSIA = Just f
     | Just Refl <- eqT @e @MemoryOpaqueCaptureAddressAllocateInfo = Just f
     | Just Refl <- eqT @e @MemoryPriorityAllocateInfoEXT = Just f
-    | Just Refl <- eqT @e @ImportAndroidHardwareBufferInfoANDROID = Just f
     | Just Refl <- eqT @e @ImportMemoryHostPointerInfoEXT = Just f
     | Just Refl <- eqT @e @MemoryDedicatedAllocateInfo = Just f
     | Just Refl <- eqT @e @MemoryAllocateFlagsInfo = Just f
     | Just Refl <- eqT @e @ImportMemoryMetalHandleInfoEXT = Just f
     | Just Refl <- eqT @e @ImportMemoryFdInfoKHR = Just f
-    | Just Refl <- eqT @e @ImportMemoryZirconHandleInfoFUCHSIA = Just f
     | Just Refl <- eqT @e @ExportMemoryWin32HandleInfoKHR = Just f
     | Just Refl <- eqT @e @ImportMemoryWin32HandleInfoKHR = Just f
     | Just Refl <- eqT @e @ExportMemoryAllocateInfo = Just f
-    | Just Refl <- eqT @e @ExportMemoryWin32HandleInfoNV = Just f
-    | Just Refl <- eqT @e @ImportMemoryWin32HandleInfoNV = Just f
-    | Just Refl <- eqT @e @ExportMemoryAllocateInfoNV = Just f
-    | Just Refl <- eqT @e @DedicatedAllocationMemoryAllocateInfoNV = Just f
     | otherwise = Nothing
 
 instance ( Extendss MemoryAllocateInfo es

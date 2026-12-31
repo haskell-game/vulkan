@@ -1107,8 +1107,8 @@ module Vulkan.Extensions.VK_KHR_swapchain  ( createSwapchainKHR
                                                                        , SWAPCHAIN_CREATE_PRESENT_ID_2_BIT_KHR
                                                                        , SWAPCHAIN_CREATE_PRESENT_TIMING_BIT_EXT
                                                                        , SWAPCHAIN_CREATE_MUTABLE_FORMAT_BIT_KHR
-                                                                       , SWAPCHAIN_CREATE_SPLIT_INSTANCE_BIND_REGIONS_BIT_KHR
                                                                        , SWAPCHAIN_CREATE_PROTECTED_BIT_KHR
+                                                                       , SWAPCHAIN_CREATE_SPLIT_INSTANCE_BIND_REGIONS_BIT_KHR
                                                                        , ..
                                                                        )
                                            , KHR_SWAPCHAIN_SPEC_VERSION
@@ -1210,7 +1210,6 @@ import Vulkan.Core10.Handles (Fence(..))
 import Vulkan.Core10.FundamentalTypes (Flags)
 import Vulkan.Core10.Enums.Format (Format)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_frame_boundary (FrameBoundaryEXT)
-import {-# SOURCE #-} Vulkan.Extensions.VK_ARM_tensors (FrameBoundaryTensorsARM)
 import Vulkan.Core10.Handles (Image)
 import Vulkan.Core10.Handles (Image(..))
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_image_compression_control (ImageCompressionControlEXT)
@@ -1227,12 +1226,10 @@ import Vulkan.Core10.Handles (PhysicalDevice(PhysicalDevice))
 import Vulkan.Core10.Handles (PhysicalDevice_T)
 import Vulkan.CStruct.Extends (PokeChain)
 import Vulkan.CStruct.Extends (PokeChain(..))
-import {-# SOURCE #-} Vulkan.Extensions.VK_GGP_frame_token (PresentFrameTokenGGP)
 import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_present_id2 (PresentId2KHR)
 import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_present_id (PresentIdKHR)
 import Vulkan.Extensions.VK_KHR_surface (PresentModeKHR)
 import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_incremental_present (PresentRegionsKHR)
-import {-# SOURCE #-} Vulkan.Extensions.VK_GOOGLE_display_timing (PresentTimesInfoGOOGLE)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_present_timing (PresentTimingsInfoEXT)
 import Vulkan.Core10.Handles (Queue)
 import Vulkan.Core10.Handles (Queue(..))
@@ -1243,7 +1240,6 @@ import Vulkan.Core10.Enums.Result (Result)
 import Vulkan.Core10.Enums.Result (Result(..))
 import Vulkan.Core10.Handles (Semaphore)
 import Vulkan.Core10.Handles (Semaphore(..))
-import {-# SOURCE #-} Vulkan.Extensions.VK_NV_present_metering (SetPresentConfigNV)
 import Vulkan.Core10.Enums.SharingMode (SharingMode)
 import Vulkan.CStruct.Extends (SomeStruct)
 import Vulkan.Core10.Enums.StructureType (StructureType)
@@ -1253,11 +1249,8 @@ import Vulkan.Extensions.Handles (SurfaceKHR)
 import Vulkan.Extensions.Handles (SurfaceKHR(..))
 import Vulkan.Extensions.VK_KHR_surface (SurfaceTransformFlagBitsKHR)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_display_control (SwapchainCounterCreateInfoEXT)
-import {-# SOURCE #-} Vulkan.Extensions.VK_AMD_display_native_hdr (SwapchainDisplayNativeHdrCreateInfoAMD)
 import Vulkan.Extensions.Handles (SwapchainKHR)
 import Vulkan.Extensions.Handles (SwapchainKHR(..))
-import {-# SOURCE #-} Vulkan.Extensions.VK_NV_low_latency2 (SwapchainLatencyCreateInfoNV)
-import {-# SOURCE #-} Vulkan.Extensions.VK_NV_present_barrier (SwapchainPresentBarrierCreateInfoNV)
 import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_swapchain_maintenance1 (SwapchainPresentFenceInfoKHR)
 import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_swapchain_maintenance1 (SwapchainPresentModeInfoKHR)
 import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_swapchain_maintenance1 (SwapchainPresentModesCreateInfoKHR)
@@ -1401,12 +1394,12 @@ foreign import ccall
 -- physical device and monitor are not compatible in this mode.
 --
 -- If the @pNext@ chain of 'SwapchainCreateInfoKHR' includes a
--- 'Vulkan.Extensions.VK_NV_present_barrier.SwapchainPresentBarrierCreateInfoNV'
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkSwapchainPresentBarrierCreateInfoNV VkSwapchainPresentBarrierCreateInfoNV>
 -- structure, then that structure includes additional swapchain creation
 -- parameters specific to the present barrier. Swapchain creation /may/
 -- fail if the state of the current system restricts the usage of the
 -- present barrier feature
--- 'Vulkan.Extensions.VK_NV_present_barrier.SurfaceCapabilitiesPresentBarrierNV',
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkSurfaceCapabilitiesPresentBarrierNV VkSurfaceCapabilitiesPresentBarrierNV>,
 -- or a swapchain itself does not satisfy all the required conditions. In
 -- this scenario 'Vulkan.Core10.Enums.Result.ERROR_INITIALIZATION_FAILED'
 -- is returned.
@@ -2900,9 +2893,9 @@ getPhysicalDevicePresentRectanglesKHR physicalDevice
 --     'Vulkan.Extensions.VK_EXT_full_screen_exclusive.SurfaceFullScreenExclusiveInfoEXT',
 --     'Vulkan.Extensions.VK_EXT_full_screen_exclusive.SurfaceFullScreenExclusiveWin32InfoEXT',
 --     'Vulkan.Extensions.VK_EXT_display_control.SwapchainCounterCreateInfoEXT',
---     'Vulkan.Extensions.VK_AMD_display_native_hdr.SwapchainDisplayNativeHdrCreateInfoAMD',
---     'Vulkan.Extensions.VK_NV_low_latency2.SwapchainLatencyCreateInfoNV',
---     'Vulkan.Extensions.VK_NV_present_barrier.SwapchainPresentBarrierCreateInfoNV',
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkSwapchainDisplayNativeHdrCreateInfoAMD VkSwapchainDisplayNativeHdrCreateInfoAMD>,
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkSwapchainLatencyCreateInfoNV VkSwapchainLatencyCreateInfoNV>,
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkSwapchainPresentBarrierCreateInfoNV VkSwapchainPresentBarrierCreateInfoNV>,
 --     'Vulkan.Extensions.VK_KHR_swapchain_maintenance1.SwapchainPresentModesCreateInfoKHR',
 --     or
 --     'Vulkan.Extensions.VK_KHR_swapchain_maintenance1.SwapchainPresentScalingCreateInfoKHR'
@@ -3086,15 +3079,12 @@ instance Extensible SwapchainCreateInfoKHR where
   getNext SwapchainCreateInfoKHR{..} = next
   extends :: forall e b proxy. Typeable e => proxy e -> (Extends SwapchainCreateInfoKHR e => b) -> Maybe b
   extends _ f
-    | Just Refl <- eqT @e @SwapchainLatencyCreateInfoNV = Just f
     | Just Refl <- eqT @e @SwapchainPresentScalingCreateInfoKHR = Just f
     | Just Refl <- eqT @e @SwapchainPresentModesCreateInfoKHR = Just f
     | Just Refl <- eqT @e @ImageCompressionControlEXT = Just f
-    | Just Refl <- eqT @e @SwapchainPresentBarrierCreateInfoNV = Just f
     | Just Refl <- eqT @e @SurfaceFullScreenExclusiveWin32InfoEXT = Just f
     | Just Refl <- eqT @e @SurfaceFullScreenExclusiveInfoEXT = Just f
     | Just Refl <- eqT @e @ImageFormatListCreateInfo = Just f
-    | Just Refl <- eqT @e @SwapchainDisplayNativeHdrCreateInfoAMD = Just f
     | Just Refl <- eqT @e @DeviceGroupSwapchainCreateInfoKHR = Just f
     | Just Refl <- eqT @e @SwapchainCounterCreateInfoEXT = Just f
     | Just Refl <- eqT @e @ImageUsageFlags2CreateInfoKHR = Just f
@@ -3269,8 +3259,8 @@ instance es ~ '[] => Zero (SwapchainCreateInfoKHR es) where
 --
 -- -   #VUID-VkPresentInfoKHR-pNext-09759# If the @pNext@ chain of this
 --     structure includes a
---     'Vulkan.Extensions.VK_ARM_tensors.FrameBoundaryTensorsARM' structure
---     then it /must/ also include a
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkFrameBoundaryTensorsARM VkFrameBoundaryTensorsARM>
+--     structure then it /must/ also include a
 --     'Vulkan.Extensions.VK_EXT_frame_boundary.FrameBoundaryEXT' structure
 --
 -- -   #VUID-VkPresentInfoKHR-pNext-10821# If a
@@ -3300,14 +3290,14 @@ instance es ~ '[] => Zero (SwapchainCreateInfoKHR es) where
 --     'DeviceGroupPresentInfoKHR',
 --     'Vulkan.Extensions.VK_KHR_display_swapchain.DisplayPresentInfoKHR',
 --     'Vulkan.Extensions.VK_EXT_frame_boundary.FrameBoundaryEXT',
---     'Vulkan.Extensions.VK_ARM_tensors.FrameBoundaryTensorsARM',
---     'Vulkan.Extensions.VK_GGP_frame_token.PresentFrameTokenGGP',
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkFrameBoundaryTensorsARM VkFrameBoundaryTensorsARM>,
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPresentFrameTokenGGP VkPresentFrameTokenGGP>,
 --     'Vulkan.Extensions.VK_KHR_present_id2.PresentId2KHR',
 --     'Vulkan.Extensions.VK_KHR_present_id.PresentIdKHR',
 --     'Vulkan.Extensions.VK_KHR_incremental_present.PresentRegionsKHR',
---     'Vulkan.Extensions.VK_GOOGLE_display_timing.PresentTimesInfoGOOGLE',
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPresentTimesInfoGOOGLE VkPresentTimesInfoGOOGLE>,
 --     'Vulkan.Extensions.VK_EXT_present_timing.PresentTimingsInfoEXT',
---     'Vulkan.Extensions.VK_NV_present_metering.SetPresentConfigNV',
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkSetPresentConfigNV VkSetPresentConfigNV>,
 --     'Vulkan.Extensions.VK_KHR_swapchain_maintenance1.SwapchainPresentFenceInfoKHR',
 --     or
 --     'Vulkan.Extensions.VK_KHR_swapchain_maintenance1.SwapchainPresentModeInfoKHR'
@@ -3391,13 +3381,9 @@ instance Extensible PresentInfoKHR where
   getNext PresentInfoKHR{..} = next
   extends :: forall e b proxy. Typeable e => proxy e -> (Extends PresentInfoKHR e => b) -> Maybe b
   extends _ f
-    | Just Refl <- eqT @e @FrameBoundaryTensorsARM = Just f
-    | Just Refl <- eqT @e @SetPresentConfigNV = Just f
     | Just Refl <- eqT @e @SwapchainPresentModeInfoKHR = Just f
     | Just Refl <- eqT @e @SwapchainPresentFenceInfoKHR = Just f
     | Just Refl <- eqT @e @FrameBoundaryEXT = Just f
-    | Just Refl <- eqT @e @PresentFrameTokenGGP = Just f
-    | Just Refl <- eqT @e @PresentTimesInfoGOOGLE = Just f
     | Just Refl <- eqT @e @PresentTimingsInfoEXT = Just f
     | Just Refl <- eqT @e @PresentId2KHR = Just f
     | Just Refl <- eqT @e @PresentIdKHR = Just f
@@ -4264,11 +4250,11 @@ pattern SWAPCHAIN_CREATE_PRESENT_TIMING_BIT_EXT = SwapchainCreateFlagBitsKHR 0x0
 -- No documentation found for Nested "VkSwapchainCreateFlagBitsKHR" "VK_SWAPCHAIN_CREATE_MUTABLE_FORMAT_BIT_KHR"
 pattern SWAPCHAIN_CREATE_MUTABLE_FORMAT_BIT_KHR = SwapchainCreateFlagBitsKHR 0x00000004
 
--- No documentation found for Nested "VkSwapchainCreateFlagBitsKHR" "VK_SWAPCHAIN_CREATE_SPLIT_INSTANCE_BIND_REGIONS_BIT_KHR"
-pattern SWAPCHAIN_CREATE_SPLIT_INSTANCE_BIND_REGIONS_BIT_KHR = SwapchainCreateFlagBitsKHR 0x00000001
-
 -- No documentation found for Nested "VkSwapchainCreateFlagBitsKHR" "VK_SWAPCHAIN_CREATE_PROTECTED_BIT_KHR"
 pattern SWAPCHAIN_CREATE_PROTECTED_BIT_KHR = SwapchainCreateFlagBitsKHR 0x00000002
+
+-- No documentation found for Nested "VkSwapchainCreateFlagBitsKHR" "VK_SWAPCHAIN_CREATE_SPLIT_INSTANCE_BIND_REGIONS_BIT_KHR"
+pattern SWAPCHAIN_CREATE_SPLIT_INSTANCE_BIND_REGIONS_BIT_KHR = SwapchainCreateFlagBitsKHR 0x00000001
 
 conNameSwapchainCreateFlagBitsKHR :: String
 conNameSwapchainCreateFlagBitsKHR = "SwapchainCreateFlagBitsKHR"
@@ -4303,12 +4289,12 @@ showTableSwapchainCreateFlagBitsKHR =
     , "MUTABLE_FORMAT_BIT_KHR"
     )
   ,
-    ( SWAPCHAIN_CREATE_SPLIT_INSTANCE_BIND_REGIONS_BIT_KHR
-    , "SPLIT_INSTANCE_BIND_REGIONS_BIT_KHR"
-    )
-  ,
     ( SWAPCHAIN_CREATE_PROTECTED_BIT_KHR
     , "PROTECTED_BIT_KHR"
+    )
+  ,
+    ( SWAPCHAIN_CREATE_SPLIT_INSTANCE_BIND_REGIONS_BIT_KHR
+    , "SPLIT_INSTANCE_BIND_REGIONS_BIT_KHR"
     )
   ]
 

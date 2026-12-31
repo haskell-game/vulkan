@@ -3,7 +3,6 @@
 module Vulkan.Core12.Enums.SamplerReductionMode  (SamplerReductionMode( SAMPLER_REDUCTION_MODE_WEIGHTED_AVERAGE
                                                                       , SAMPLER_REDUCTION_MODE_MIN
                                                                       , SAMPLER_REDUCTION_MODE_MAX
-                                                                      , SAMPLER_REDUCTION_MODE_WEIGHTED_AVERAGE_RANGECLAMP_QCOM
                                                                       , ..
                                                                       )) where
 
@@ -33,8 +32,8 @@ import GHC.Show (Show(showsPrec))
 --     combined by taking the component-wise maximum of values in the
 --     footprint with non-zero weights.
 --
--- -   'SAMPLER_REDUCTION_MODE_WEIGHTED_AVERAGE_RANGECLAMP_QCOM' specifies
---     values are combined as described by
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkSamplerReductionModeEXT VK_SAMPLER_REDUCTION_MODE_WEIGHTED_AVERAGE_RANGECLAMP_QCOM>
+--     specifies values are combined as described by
 --     'SAMPLER_REDUCTION_MODE_WEIGHTED_AVERAGE', followed by a
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#textures-texel-range-clamp texel range clamp>.
 --
@@ -55,14 +54,10 @@ pattern SAMPLER_REDUCTION_MODE_MIN = SamplerReductionMode 1
 -- No documentation found for Nested "VkSamplerReductionMode" "VK_SAMPLER_REDUCTION_MODE_MAX"
 pattern SAMPLER_REDUCTION_MODE_MAX = SamplerReductionMode 2
 
--- No documentation found for Nested "VkSamplerReductionMode" "VK_SAMPLER_REDUCTION_MODE_WEIGHTED_AVERAGE_RANGECLAMP_QCOM"
-pattern SAMPLER_REDUCTION_MODE_WEIGHTED_AVERAGE_RANGECLAMP_QCOM = SamplerReductionMode 1000521000
-
 {-# COMPLETE
   SAMPLER_REDUCTION_MODE_WEIGHTED_AVERAGE
   , SAMPLER_REDUCTION_MODE_MIN
-  , SAMPLER_REDUCTION_MODE_MAX
-  , SAMPLER_REDUCTION_MODE_WEIGHTED_AVERAGE_RANGECLAMP_QCOM ::
+  , SAMPLER_REDUCTION_MODE_MAX ::
     SamplerReductionMode
   #-}
 
@@ -80,10 +75,6 @@ showTableSamplerReductionMode =
     )
   , (SAMPLER_REDUCTION_MODE_MIN, "MIN")
   , (SAMPLER_REDUCTION_MODE_MAX, "MAX")
-  ,
-    ( SAMPLER_REDUCTION_MODE_WEIGHTED_AVERAGE_RANGECLAMP_QCOM
-    , "WEIGHTED_AVERAGE_RANGECLAMP_QCOM"
-    )
   ]
 
 instance Show SamplerReductionMode where

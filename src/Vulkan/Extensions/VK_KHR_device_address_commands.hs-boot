@@ -173,7 +173,7 @@
 -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_AMD_buffer_marker VK_AMD_buffer_marker>
 -- is supported:
 --
--- -   'cmdWriteMarkerToMemoryAMD'
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkCmdWriteMarkerToMemoryAMD vkCmdWriteMarkerToMemoryAMD>
 --
 -- If
 -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_EXT_conditional_rendering VK_EXT_conditional_rendering>
@@ -256,7 +256,7 @@
 -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_AMD_buffer_marker VK_AMD_buffer_marker>
 -- is supported:
 --
--- -   'MemoryMarkerInfoAMD'
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkMemoryMarkerInfoAMD VkMemoryMarkerInfoAMD>
 --
 -- If
 -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_EXT_conditional_rendering VK_EXT_conditional_rendering>
@@ -322,7 +322,7 @@
 --
 -- -   Extending 'Vulkan.Core10.Enums.StructureType.StructureType':
 --
---     -   'Vulkan.Core10.Enums.StructureType.STRUCTURE_TYPE_MEMORY_MARKER_INFO_AMD'
+--     -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkStructureType VK_STRUCTURE_TYPE_MEMORY_MARKER_INFO_AMD>
 --
 -- If
 -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_EXT_conditional_rendering VK_EXT_conditional_rendering>
@@ -384,7 +384,6 @@ module Vulkan.Extensions.VK_KHR_device_address_commands  ( AccelerationStructure
                                                          , DispatchIndirect2InfoKHR
                                                          , DrawIndirect2InfoKHR
                                                          , DrawIndirectCount2InfoKHR
-                                                         , MemoryMarkerInfoAMD
                                                          , MemoryRangeBarrierKHR
                                                          , MemoryRangeBarriersInfoKHR
                                                          , PhysicalDeviceDeviceAddressCommandsFeaturesKHR
@@ -508,14 +507,6 @@ instance ToCStruct DrawIndirectCount2InfoKHR
 instance Show DrawIndirectCount2InfoKHR
 
 instance FromCStruct DrawIndirectCount2InfoKHR
-
-
-data MemoryMarkerInfoAMD
-
-instance ToCStruct MemoryMarkerInfoAMD
-instance Show MemoryMarkerInfoAMD
-
-instance FromCStruct MemoryMarkerInfoAMD
 
 
 data MemoryRangeBarrierKHR

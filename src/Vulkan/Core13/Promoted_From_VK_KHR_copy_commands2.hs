@@ -62,14 +62,12 @@ import Vulkan.CStruct.Extends (forgetExtensions)
 import Vulkan.CStruct.Utils (lowerArrayPtr)
 import Vulkan.CStruct.Extends (peekSomeCStruct)
 import Vulkan.CStruct.Extends (pokeSomeCStruct)
-import {-# SOURCE #-} Vulkan.Extensions.VK_QCOM_filter_cubic_weights (BlitImageCubicWeightsInfoQCOM)
 import Vulkan.Core10.Handles (Buffer)
 import Vulkan.CStruct.Extends (Chain)
 import Vulkan.Core10.Handles (CommandBuffer)
 import Vulkan.Core10.Handles (CommandBuffer(..))
 import Vulkan.Core10.Handles (CommandBuffer(CommandBuffer))
 import Vulkan.Core10.Handles (CommandBuffer_T)
-import {-# SOURCE #-} Vulkan.Extensions.VK_QCOM_rotated_copy_commands (CopyCommandTransformInfoQCOM)
 import Vulkan.Dynamic (DeviceCmds(pVkCmdBlitImage2))
 import Vulkan.Dynamic (DeviceCmds(pVkCmdCopyBuffer2))
 import Vulkan.Dynamic (DeviceCmds(pVkCmdCopyBufferToImage2))
@@ -1328,7 +1326,7 @@ instance Zero ImageCopy2 where
 --
 -- -   #VUID-VkImageBlit2-pNext-pNext# @pNext@ /must/ be @NULL@ or a
 --     pointer to a valid instance of
---     'Vulkan.Extensions.VK_QCOM_rotated_copy_commands.CopyCommandTransformInfoQCOM'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkCopyCommandTransformInfoQCOM VkCopyCommandTransformInfoQCOM>
 --
 -- -   #VUID-VkImageBlit2-sType-unique# The @sType@ value of each structure
 --     in the @pNext@ chain /must/ be unique
@@ -1379,7 +1377,6 @@ instance Extensible ImageBlit2 where
   getNext ImageBlit2{..} = next
   extends :: forall e b proxy. Typeable e => proxy e -> (Extends ImageBlit2 e => b) -> Maybe b
   extends _ f
-    | Just Refl <- eqT @e @CopyCommandTransformInfoQCOM = Just f
     | otherwise = Nothing
 
 instance ( Extendss ImageBlit2 es
@@ -1488,7 +1485,7 @@ instance es ~ '[] => Zero (ImageBlit2 es) where
 --
 -- -   #VUID-VkBufferImageCopy2-pNext-pNext# @pNext@ /must/ be @NULL@ or a
 --     pointer to a valid instance of
---     'Vulkan.Extensions.VK_QCOM_rotated_copy_commands.CopyCommandTransformInfoQCOM'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkCopyCommandTransformInfoQCOM VkCopyCommandTransformInfoQCOM>
 --
 -- -   #VUID-VkBufferImageCopy2-sType-unique# The @sType@ value of each
 --     structure in the @pNext@ chain /must/ be unique
@@ -1546,7 +1543,6 @@ instance Extensible BufferImageCopy2 where
   getNext BufferImageCopy2{..} = next
   extends :: forall e b proxy. Typeable e => proxy e -> (Extends BufferImageCopy2 e => b) -> Maybe b
   extends _ f
-    | Just Refl <- eqT @e @CopyCommandTransformInfoQCOM = Just f
     | otherwise = Nothing
 
 instance ( Extendss BufferImageCopy2 es
@@ -2695,19 +2691,19 @@ instance Zero CopyImageInfo2 where
 --
 -- -   #VUID-VkBlitImageInfo2-pRegions-04561# If any element of @pRegions@
 --     contains
---     'Vulkan.Extensions.VK_QCOM_rotated_copy_commands.CopyCommandTransformInfoQCOM'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkCopyCommandTransformInfoQCOM VkCopyCommandTransformInfoQCOM>
 --     in its @pNext@ chain, then @srcImage@ and @dstImage@ /must/ not be
 --     block-compressed images
 --
 -- -   #VUID-VkBlitImageInfo2KHR-pRegions-06207# If any element of
 --     @pRegions@ contains
---     'Vulkan.Extensions.VK_QCOM_rotated_copy_commands.CopyCommandTransformInfoQCOM'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkCopyCommandTransformInfoQCOM VkCopyCommandTransformInfoQCOM>
 --     in its @pNext@ chain, then @srcImage@ /must/ be of type
 --     'Vulkan.Core10.Enums.ImageType.IMAGE_TYPE_2D'
 --
 -- -   #VUID-VkBlitImageInfo2KHR-pRegions-06208# If any element of
 --     @pRegions@ contains
---     'Vulkan.Extensions.VK_QCOM_rotated_copy_commands.CopyCommandTransformInfoQCOM'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkCopyCommandTransformInfoQCOM VkCopyCommandTransformInfoQCOM>
 --     in its @pNext@ chain, then @srcImage@ /must/ not have a
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#formats-multiplanar multi-planar format>
 --
@@ -2715,7 +2711,7 @@ instance Zero CopyImageInfo2 where
 --     'Vulkan.Core10.Enums.Filter.FILTER_CUBIC_EXT' and if the
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#features-selectableCubicWeights selectableCubicWeights>
 --     feature is not enabled then the cubic weights /must/ be
---     'Vulkan.Extensions.VK_QCOM_filter_cubic_weights.CUBIC_FILTER_WEIGHTS_CATMULL_ROM_QCOM'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkCubicFilterWeightsQCOM VK_CUBIC_FILTER_WEIGHTS_CATMULL_ROM_QCOM>
 --
 -- == Valid Usage (Implicit)
 --
@@ -2724,7 +2720,7 @@ instance Zero CopyImageInfo2 where
 --
 -- -   #VUID-VkBlitImageInfo2-pNext-pNext# @pNext@ /must/ be @NULL@ or a
 --     pointer to a valid instance of
---     'Vulkan.Extensions.VK_QCOM_filter_cubic_weights.BlitImageCubicWeightsInfoQCOM'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkBlitImageCubicWeightsInfoQCOM VkBlitImageCubicWeightsInfoQCOM>
 --
 -- -   #VUID-VkBlitImageInfo2-sType-unique# The @sType@ value of each
 --     structure in the @pNext@ chain /must/ be unique
@@ -2797,7 +2793,6 @@ instance Extensible BlitImageInfo2 where
   getNext BlitImageInfo2{..} = next
   extends :: forall e b proxy. Typeable e => proxy e -> (Extends BlitImageInfo2 e => b) -> Maybe b
   extends _ f
-    | Just Refl <- eqT @e @BlitImageCubicWeightsInfoQCOM = Just f
     | otherwise = Nothing
 
 instance ( Extendss BlitImageInfo2 es
@@ -2870,32 +2865,32 @@ instance es ~ '[] => Zero (BlitImageInfo2 es) where
 --
 -- -   #VUID-VkCopyBufferToImageInfo2-pRegions-04565# The image region
 --     specified by each element of @pRegions@ that does not contain
---     'Vulkan.Extensions.VK_QCOM_rotated_copy_commands.CopyCommandTransformInfoQCOM'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkCopyCommandTransformInfoQCOM VkCopyCommandTransformInfoQCOM>
 --     in its @pNext@ chain /must/ be contained within the specified
 --     @imageSubresource@ of @dstImage@
 --
 -- -   #VUID-VkCopyBufferToImageInfo2KHR-pRegions-04554# If the image
 --     region specified by each element of @pRegions@ contains
---     'Vulkan.Extensions.VK_QCOM_rotated_copy_commands.CopyCommandTransformInfoQCOM'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkCopyCommandTransformInfoQCOM VkCopyCommandTransformInfoQCOM>
 --     in its @pNext@ chain, the
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#copies-buffers-images-rotation-addressing rotated destination region>
 --     /must/ be contained within @dstImage@
 --
 -- -   #VUID-VkCopyBufferToImageInfo2KHR-pRegions-04555# If any element of
 --     @pRegions@ contains
---     'Vulkan.Extensions.VK_QCOM_rotated_copy_commands.CopyCommandTransformInfoQCOM'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkCopyCommandTransformInfoQCOM VkCopyCommandTransformInfoQCOM>
 --     in its @pNext@ chain, then @dstImage@ /must/ have a 1x1x1
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#formats-compatibility-classes texel block extent>
 --
 -- -   #VUID-VkCopyBufferToImageInfo2KHR-pRegions-06203# If any element of
 --     @pRegions@ contains
---     'Vulkan.Extensions.VK_QCOM_rotated_copy_commands.CopyCommandTransformInfoQCOM'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkCopyCommandTransformInfoQCOM VkCopyCommandTransformInfoQCOM>
 --     in its @pNext@ chain, then @dstImage@ /must/ be of type
 --     'Vulkan.Core10.Enums.ImageType.IMAGE_TYPE_2D'
 --
 -- -   #VUID-VkCopyBufferToImageInfo2KHR-pRegions-06204# If any element of
 --     @pRegions@ contains
---     'Vulkan.Extensions.VK_QCOM_rotated_copy_commands.CopyCommandTransformInfoQCOM'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkCopyCommandTransformInfoQCOM VkCopyCommandTransformInfoQCOM>
 --     in its @pNext@ chain, then @dstImage@ /must/ not have a
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#formats-multiplanar multi-planar format>
 --
@@ -2998,7 +2993,7 @@ instance es ~ '[] => Zero (BlitImageInfo2 es) where
 --
 -- -   #VUID-VkCopyBufferToImageInfo2-dstImage-07274# For each element of
 --     @pRegions@, if
---     'Vulkan.Extensions.VK_QCOM_rotated_copy_commands.CopyCommandTransformInfoQCOM'::@transform@
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkCopyCommandTransformInfoQCOM VkCopyCommandTransformInfoQCOM>::@transform@
 --     is equal to
 --     'Vulkan.Extensions.VK_KHR_surface.SURFACE_TRANSFORM_IDENTITY_BIT_KHR'
 --     or
@@ -3009,7 +3004,7 @@ instance es ~ '[] => Zero (BlitImageInfo2 es) where
 --
 -- -   #VUID-VkCopyBufferToImageInfo2-imageOffset-10051# For each element
 --     of @pRegions@, if
---     'Vulkan.Extensions.VK_QCOM_rotated_copy_commands.CopyCommandTransformInfoQCOM'::@transform@
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkCopyCommandTransformInfoQCOM VkCopyCommandTransformInfoQCOM>::@transform@
 --     is equal to
 --     'Vulkan.Extensions.VK_KHR_surface.SURFACE_TRANSFORM_ROTATE_180_BIT_KHR'
 --     or
@@ -3022,7 +3017,7 @@ instance es ~ '[] => Zero (BlitImageInfo2 es) where
 --
 -- -   #VUID-VkCopyBufferToImageInfo2-dstImage-07275# For each element of
 --     @pRegions@, if
---     'Vulkan.Extensions.VK_QCOM_rotated_copy_commands.CopyCommandTransformInfoQCOM'::@transform@
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkCopyCommandTransformInfoQCOM VkCopyCommandTransformInfoQCOM>::@transform@
 --     is equal to
 --     'Vulkan.Extensions.VK_KHR_surface.SURFACE_TRANSFORM_IDENTITY_BIT_KHR'
 --     or
@@ -3033,7 +3028,7 @@ instance es ~ '[] => Zero (BlitImageInfo2 es) where
 --
 -- -   #VUID-VkCopyBufferToImageInfo2-imageOffset-10052# For each element
 --     of @pRegions@, if
---     'Vulkan.Extensions.VK_QCOM_rotated_copy_commands.CopyCommandTransformInfoQCOM'::@transform@
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkCopyCommandTransformInfoQCOM VkCopyCommandTransformInfoQCOM>::@transform@
 --     is equal to
 --     'Vulkan.Extensions.VK_KHR_surface.SURFACE_TRANSFORM_ROTATE_270_BIT_KHR'
 --     or
@@ -3051,7 +3046,7 @@ instance es ~ '[] => Zero (BlitImageInfo2 es) where
 --
 -- -   #VUID-VkCopyBufferToImageInfo2-dstImage-00207# For each element of
 --     @pRegions@, if
---     'Vulkan.Extensions.VK_QCOM_rotated_copy_commands.CopyCommandTransformInfoQCOM'::@transform@
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkCopyCommandTransformInfoQCOM VkCopyCommandTransformInfoQCOM>::@transform@
 --     is equal to
 --     'Vulkan.Extensions.VK_KHR_surface.SURFACE_TRANSFORM_IDENTITY_BIT_KHR',
 --     the sum of @imageOffset.x@ and @extent.width@ does not equal the
@@ -3062,7 +3057,7 @@ instance es ~ '[] => Zero (BlitImageInfo2 es) where
 --
 -- -   #VUID-VkCopyBufferToImageInfo2-imageOffset-10053# For each element
 --     of @pRegions@, if
---     'Vulkan.Extensions.VK_QCOM_rotated_copy_commands.CopyCommandTransformInfoQCOM'::@transform@
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkCopyCommandTransformInfoQCOM VkCopyCommandTransformInfoQCOM>::@transform@
 --     is equal to
 --     'Vulkan.Extensions.VK_KHR_surface.SURFACE_TRANSFORM_ROTATE_90_BIT_KHR',
 --     the difference of @imageOffset.x@ and @extent.height@ /must/ be a
@@ -3072,7 +3067,7 @@ instance es ~ '[] => Zero (BlitImageInfo2 es) where
 --
 -- -   #VUID-VkCopyBufferToImageInfo2-imageOffset-10054# For each element
 --     of @pRegions@, if
---     'Vulkan.Extensions.VK_QCOM_rotated_copy_commands.CopyCommandTransformInfoQCOM'::@transform@
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkCopyCommandTransformInfoQCOM VkCopyCommandTransformInfoQCOM>::@transform@
 --     is equal to
 --     'Vulkan.Extensions.VK_KHR_surface.SURFACE_TRANSFORM_ROTATE_180_BIT_KHR',
 --     the difference of @imageOffset.x@ and @extent.width@ /must/ be a
@@ -3082,7 +3077,7 @@ instance es ~ '[] => Zero (BlitImageInfo2 es) where
 --
 -- -   #VUID-VkCopyBufferToImageInfo2-imageOffset-10055# For each element
 --     of @pRegions@, if
---     'Vulkan.Extensions.VK_QCOM_rotated_copy_commands.CopyCommandTransformInfoQCOM'::@transform@
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkCopyCommandTransformInfoQCOM VkCopyCommandTransformInfoQCOM>::@transform@
 --     is equal to
 --     'Vulkan.Extensions.VK_KHR_surface.SURFACE_TRANSFORM_ROTATE_270_BIT_KHR',
 --     the sum of @imageOffset.x@ and @extent.height@ does not equal the
@@ -3093,7 +3088,7 @@ instance es ~ '[] => Zero (BlitImageInfo2 es) where
 --
 -- -   #VUID-VkCopyBufferToImageInfo2-dstImage-00208# For each element of
 --     @pRegions@, if
---     'Vulkan.Extensions.VK_QCOM_rotated_copy_commands.CopyCommandTransformInfoQCOM'::@transform@
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkCopyCommandTransformInfoQCOM VkCopyCommandTransformInfoQCOM>::@transform@
 --     is equal to
 --     'Vulkan.Extensions.VK_KHR_surface.SURFACE_TRANSFORM_IDENTITY_BIT_KHR',
 --     and the sum of @imageOffset.y@ and @extent.height@ does not equal
@@ -3104,7 +3099,7 @@ instance es ~ '[] => Zero (BlitImageInfo2 es) where
 --
 -- -   #VUID-VkCopyBufferToImageInfo2-imageOffset-10056# For each element
 --     of @pRegions@, if
---     'Vulkan.Extensions.VK_QCOM_rotated_copy_commands.CopyCommandTransformInfoQCOM'::@transform@
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkCopyCommandTransformInfoQCOM VkCopyCommandTransformInfoQCOM>::@transform@
 --     is equal to
 --     'Vulkan.Extensions.VK_KHR_surface.SURFACE_TRANSFORM_ROTATE_90_BIT_KHR',
 --     the sum of @imageOffset.y@ and @extent.width@ does not equal the
@@ -3115,7 +3110,7 @@ instance es ~ '[] => Zero (BlitImageInfo2 es) where
 --
 -- -   #VUID-VkCopyBufferToImageInfo2-imageOffset-10057# For each element
 --     of @pRegions@, if
---     'Vulkan.Extensions.VK_QCOM_rotated_copy_commands.CopyCommandTransformInfoQCOM'::@transform@
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkCopyCommandTransformInfoQCOM VkCopyCommandTransformInfoQCOM>::@transform@
 --     is equal to
 --     'Vulkan.Extensions.VK_KHR_surface.SURFACE_TRANSFORM_ROTATE_180_BIT_KHR',
 --     the difference of @imageOffset.y@ and @extent.height@ /must/ be a
@@ -3125,7 +3120,7 @@ instance es ~ '[] => Zero (BlitImageInfo2 es) where
 --
 -- -   #VUID-VkCopyBufferToImageInfo2-imageOffset-10058# For each element
 --     of @pRegions@, if
---     'Vulkan.Extensions.VK_QCOM_rotated_copy_commands.CopyCommandTransformInfoQCOM'::@transform@
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkCopyCommandTransformInfoQCOM VkCopyCommandTransformInfoQCOM>::@transform@
 --     is equal to
 --     'Vulkan.Extensions.VK_KHR_surface.SURFACE_TRANSFORM_ROTATE_270_BIT_KHR',
 --     the difference of @imageOffset.y@ and @extent.width@ /must/ be a
@@ -3192,17 +3187,15 @@ instance es ~ '[] => Zero (BlitImageInfo2 es) where
 --     @pRegions@ /must/ be a multiple of @4@
 --
 -- -   #VUID-VkCopyBufferToImageInfo2-pRegions-06223# For each element of
---     @pRegions@ not containing
---     'Vulkan.Extensions.VK_QCOM_rotated_copy_commands.CopyCommandTransformInfoQCOM'
---     in its @pNext@ chain, @imageOffset.x@ and (@imageExtent.width@ +
+--     @pRegions@ not containing @VkCopyCommandTransformInfoQCOM@ in its
+--     @pNext@ chain, @imageOffset.x@ and (@imageExtent.width@ +
 --     @imageOffset.x@) /must/ both be greater than or equal to @0@ and
 --     less than or equal to the width of the specified @imageSubresource@
 --     of @dstImage@
 --
 -- -   #VUID-VkCopyBufferToImageInfo2-pRegions-06224# For each element of
---     @pRegions@ not containing
---     'Vulkan.Extensions.VK_QCOM_rotated_copy_commands.CopyCommandTransformInfoQCOM'
---     in its @pNext@ chain, @imageOffset.y@ and (@imageExtent.height@ +
+--     @pRegions@ not containing @VkCopyCommandTransformInfoQCOM@ in its
+--     @pNext@ chain, @imageOffset.y@ and (@imageExtent.height@ +
 --     @imageOffset.y@) /must/ both be greater than or equal to @0@ and
 --     less than or equal to the height of the specified @imageSubresource@
 --     of @dstImage@
@@ -3311,32 +3304,32 @@ instance Zero CopyBufferToImageInfo2 where
 --
 -- -   #VUID-VkCopyImageToBufferInfo2-pRegions-04566# The image region
 --     specified by each element of @pRegions@ that does not contain
---     'Vulkan.Extensions.VK_QCOM_rotated_copy_commands.CopyCommandTransformInfoQCOM'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkCopyCommandTransformInfoQCOM VkCopyCommandTransformInfoQCOM>
 --     in its @pNext@ chain /must/ be contained within the specified
 --     @imageSubresource@ of @srcImage@
 --
 -- -   #VUID-VkCopyImageToBufferInfo2KHR-pRegions-04557# If the image
 --     region specified by each element of @pRegions@ contains
---     'Vulkan.Extensions.VK_QCOM_rotated_copy_commands.CopyCommandTransformInfoQCOM'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkCopyCommandTransformInfoQCOM VkCopyCommandTransformInfoQCOM>
 --     in its @pNext@ chain, the
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#copies-buffers-images-rotation-addressing rotated source region>
 --     /must/ be contained within @srcImage@
 --
 -- -   #VUID-VkCopyImageToBufferInfo2KHR-pRegions-04558# If any element of
 --     @pRegions@ contains
---     'Vulkan.Extensions.VK_QCOM_rotated_copy_commands.CopyCommandTransformInfoQCOM'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkCopyCommandTransformInfoQCOM VkCopyCommandTransformInfoQCOM>
 --     in its @pNext@ chain, then @srcImage@ /must/ have a 1x1x1
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#formats-compatibility-classes texel block extent>
 --
 -- -   #VUID-VkCopyImageToBufferInfo2KHR-pRegions-06205# If any element of
 --     @pRegions@ contains
---     'Vulkan.Extensions.VK_QCOM_rotated_copy_commands.CopyCommandTransformInfoQCOM'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkCopyCommandTransformInfoQCOM VkCopyCommandTransformInfoQCOM>
 --     in its @pNext@ chain, then @srcImage@ /must/ be of type
 --     'Vulkan.Core10.Enums.ImageType.IMAGE_TYPE_2D'
 --
 -- -   #VUID-VkCopyImageToBufferInfo2KHR-pRegions-06206# If any element of
 --     @pRegions@ contains
---     'Vulkan.Extensions.VK_QCOM_rotated_copy_commands.CopyCommandTransformInfoQCOM'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkCopyCommandTransformInfoQCOM VkCopyCommandTransformInfoQCOM>
 --     in its @pNext@ chain, then @srcImage@ /must/ not have a
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#formats-multiplanar multi-planar format>
 --
@@ -3433,7 +3426,7 @@ instance Zero CopyBufferToImageInfo2 where
 --
 -- -   #VUID-VkCopyImageToBufferInfo2-srcImage-07274# For each element of
 --     @pRegions@, if
---     'Vulkan.Extensions.VK_QCOM_rotated_copy_commands.CopyCommandTransformInfoQCOM'::@transform@
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkCopyCommandTransformInfoQCOM VkCopyCommandTransformInfoQCOM>::@transform@
 --     is equal to
 --     'Vulkan.Extensions.VK_KHR_surface.SURFACE_TRANSFORM_IDENTITY_BIT_KHR'
 --     or
@@ -3444,7 +3437,7 @@ instance Zero CopyBufferToImageInfo2 where
 --
 -- -   #VUID-VkCopyImageToBufferInfo2-imageOffset-10051# For each element
 --     of @pRegions@, if
---     'Vulkan.Extensions.VK_QCOM_rotated_copy_commands.CopyCommandTransformInfoQCOM'::@transform@
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkCopyCommandTransformInfoQCOM VkCopyCommandTransformInfoQCOM>::@transform@
 --     is equal to
 --     'Vulkan.Extensions.VK_KHR_surface.SURFACE_TRANSFORM_ROTATE_180_BIT_KHR'
 --     or
@@ -3457,7 +3450,7 @@ instance Zero CopyBufferToImageInfo2 where
 --
 -- -   #VUID-VkCopyImageToBufferInfo2-srcImage-07275# For each element of
 --     @pRegions@, if
---     'Vulkan.Extensions.VK_QCOM_rotated_copy_commands.CopyCommandTransformInfoQCOM'::@transform@
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkCopyCommandTransformInfoQCOM VkCopyCommandTransformInfoQCOM>::@transform@
 --     is equal to
 --     'Vulkan.Extensions.VK_KHR_surface.SURFACE_TRANSFORM_IDENTITY_BIT_KHR'
 --     or
@@ -3468,7 +3461,7 @@ instance Zero CopyBufferToImageInfo2 where
 --
 -- -   #VUID-VkCopyImageToBufferInfo2-imageOffset-10052# For each element
 --     of @pRegions@, if
---     'Vulkan.Extensions.VK_QCOM_rotated_copy_commands.CopyCommandTransformInfoQCOM'::@transform@
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkCopyCommandTransformInfoQCOM VkCopyCommandTransformInfoQCOM>::@transform@
 --     is equal to
 --     'Vulkan.Extensions.VK_KHR_surface.SURFACE_TRANSFORM_ROTATE_270_BIT_KHR'
 --     or
@@ -3486,7 +3479,7 @@ instance Zero CopyBufferToImageInfo2 where
 --
 -- -   #VUID-VkCopyImageToBufferInfo2-srcImage-00207# For each element of
 --     @pRegions@, if
---     'Vulkan.Extensions.VK_QCOM_rotated_copy_commands.CopyCommandTransformInfoQCOM'::@transform@
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkCopyCommandTransformInfoQCOM VkCopyCommandTransformInfoQCOM>::@transform@
 --     is equal to
 --     'Vulkan.Extensions.VK_KHR_surface.SURFACE_TRANSFORM_IDENTITY_BIT_KHR',
 --     the sum of @imageOffset.x@ and @extent.width@ does not equal the
@@ -3497,7 +3490,7 @@ instance Zero CopyBufferToImageInfo2 where
 --
 -- -   #VUID-VkCopyImageToBufferInfo2-imageOffset-10053# For each element
 --     of @pRegions@, if
---     'Vulkan.Extensions.VK_QCOM_rotated_copy_commands.CopyCommandTransformInfoQCOM'::@transform@
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkCopyCommandTransformInfoQCOM VkCopyCommandTransformInfoQCOM>::@transform@
 --     is equal to
 --     'Vulkan.Extensions.VK_KHR_surface.SURFACE_TRANSFORM_ROTATE_90_BIT_KHR',
 --     the difference of @imageOffset.x@ and @extent.height@ /must/ be a
@@ -3507,7 +3500,7 @@ instance Zero CopyBufferToImageInfo2 where
 --
 -- -   #VUID-VkCopyImageToBufferInfo2-imageOffset-10054# For each element
 --     of @pRegions@, if
---     'Vulkan.Extensions.VK_QCOM_rotated_copy_commands.CopyCommandTransformInfoQCOM'::@transform@
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkCopyCommandTransformInfoQCOM VkCopyCommandTransformInfoQCOM>::@transform@
 --     is equal to
 --     'Vulkan.Extensions.VK_KHR_surface.SURFACE_TRANSFORM_ROTATE_180_BIT_KHR',
 --     the difference of @imageOffset.x@ and @extent.width@ /must/ be a
@@ -3517,7 +3510,7 @@ instance Zero CopyBufferToImageInfo2 where
 --
 -- -   #VUID-VkCopyImageToBufferInfo2-imageOffset-10055# For each element
 --     of @pRegions@, if
---     'Vulkan.Extensions.VK_QCOM_rotated_copy_commands.CopyCommandTransformInfoQCOM'::@transform@
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkCopyCommandTransformInfoQCOM VkCopyCommandTransformInfoQCOM>::@transform@
 --     is equal to
 --     'Vulkan.Extensions.VK_KHR_surface.SURFACE_TRANSFORM_ROTATE_270_BIT_KHR',
 --     the sum of @imageOffset.x@ and @extent.height@ does not equal the
@@ -3528,7 +3521,7 @@ instance Zero CopyBufferToImageInfo2 where
 --
 -- -   #VUID-VkCopyImageToBufferInfo2-srcImage-00208# For each element of
 --     @pRegions@, if
---     'Vulkan.Extensions.VK_QCOM_rotated_copy_commands.CopyCommandTransformInfoQCOM'::@transform@
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkCopyCommandTransformInfoQCOM VkCopyCommandTransformInfoQCOM>::@transform@
 --     is equal to
 --     'Vulkan.Extensions.VK_KHR_surface.SURFACE_TRANSFORM_IDENTITY_BIT_KHR',
 --     and the sum of @imageOffset.y@ and @extent.height@ does not equal
@@ -3539,7 +3532,7 @@ instance Zero CopyBufferToImageInfo2 where
 --
 -- -   #VUID-VkCopyImageToBufferInfo2-imageOffset-10056# For each element
 --     of @pRegions@, if
---     'Vulkan.Extensions.VK_QCOM_rotated_copy_commands.CopyCommandTransformInfoQCOM'::@transform@
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkCopyCommandTransformInfoQCOM VkCopyCommandTransformInfoQCOM>::@transform@
 --     is equal to
 --     'Vulkan.Extensions.VK_KHR_surface.SURFACE_TRANSFORM_ROTATE_90_BIT_KHR',
 --     the sum of @imageOffset.y@ and @extent.width@ does not equal the
@@ -3550,7 +3543,7 @@ instance Zero CopyBufferToImageInfo2 where
 --
 -- -   #VUID-VkCopyImageToBufferInfo2-imageOffset-10057# For each element
 --     of @pRegions@, if
---     'Vulkan.Extensions.VK_QCOM_rotated_copy_commands.CopyCommandTransformInfoQCOM'::@transform@
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkCopyCommandTransformInfoQCOM VkCopyCommandTransformInfoQCOM>::@transform@
 --     is equal to
 --     'Vulkan.Extensions.VK_KHR_surface.SURFACE_TRANSFORM_ROTATE_180_BIT_KHR',
 --     the difference of @imageOffset.y@ and @extent.height@ /must/ be a
@@ -3560,7 +3553,7 @@ instance Zero CopyBufferToImageInfo2 where
 --
 -- -   #VUID-VkCopyImageToBufferInfo2-imageOffset-10058# For each element
 --     of @pRegions@, if
---     'Vulkan.Extensions.VK_QCOM_rotated_copy_commands.CopyCommandTransformInfoQCOM'::@transform@
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkCopyCommandTransformInfoQCOM VkCopyCommandTransformInfoQCOM>::@transform@
 --     is equal to
 --     'Vulkan.Extensions.VK_KHR_surface.SURFACE_TRANSFORM_ROTATE_270_BIT_KHR',
 --     the difference of @imageOffset.y@ and @extent.width@ /must/ be a
@@ -3627,17 +3620,15 @@ instance Zero CopyBufferToImageInfo2 where
 --     @pRegions@ /must/ be a multiple of @4@
 --
 -- -   #VUID-VkCopyImageToBufferInfo2-imageOffset-00197# For each element
---     of @pRegions@ not containing
---     'Vulkan.Extensions.VK_QCOM_rotated_copy_commands.CopyCommandTransformInfoQCOM'
---     in its @pNext@ chain, @imageOffset.x@ and (@imageExtent.width@ +
+--     of @pRegions@ not containing @VkCopyCommandTransformInfoQCOM@ in its
+--     @pNext@ chain, @imageOffset.x@ and (@imageExtent.width@ +
 --     @imageOffset.x@) /must/ both be greater than or equal to @0@ and
 --     less than or equal to the width of the specified @imageSubresource@
 --     of @srcImage@
 --
 -- -   #VUID-VkCopyImageToBufferInfo2-imageOffset-00198# For each element
---     of @pRegions@ not containing
---     'Vulkan.Extensions.VK_QCOM_rotated_copy_commands.CopyCommandTransformInfoQCOM'
---     in its @pNext@ chain, @imageOffset.y@ and (@imageExtent.height@ +
+--     of @pRegions@ not containing @VkCopyCommandTransformInfoQCOM@ in its
+--     @pNext@ chain, @imageOffset.y@ and (@imageExtent.height@ +
 --     @imageOffset.y@) /must/ both be greater than or equal to @0@ and
 --     less than or equal to the height of the specified @imageSubresource@
 --     of @srcImage@
@@ -3853,7 +3844,7 @@ instance Zero CopyImageToBufferInfo2 where
 --     'Vulkan.Core10.Enums.ImageTiling.IMAGE_TILING_LINEAR', the
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#resources-image-format-features format features>
 --     of @dstImage@ /must/ contain
---     'Vulkan.Core13.Enums.FormatFeatureFlags2.FORMAT_FEATURE_2_LINEAR_COLOR_ATTACHMENT_BIT_NV'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkFormatFeatureFlagBits2KHR VK_FORMAT_FEATURE_2_LINEAR_COLOR_ATTACHMENT_BIT_NV>
 --
 -- -   #VUID-VkResolveImageInfo2-srcImage-01386# @srcImage@ and @dstImage@
 --     /must/ have been created with the same image format

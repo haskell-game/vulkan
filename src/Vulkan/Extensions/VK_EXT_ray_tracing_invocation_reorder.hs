@@ -370,7 +370,7 @@ instance Zero PhysicalDeviceRayTracingInvocationReorderPropertiesEXT where
 -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_EXT_ray_tracing_invocation_reorder VK_EXT_ray_tracing_invocation_reorder>,
 -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_NV_ray_tracing_invocation_reorder VK_NV_ray_tracing_invocation_reorder>,
 -- 'PhysicalDeviceRayTracingInvocationReorderPropertiesEXT',
--- 'Vulkan.Extensions.VK_NV_ray_tracing_invocation_reorder.PhysicalDeviceRayTracingInvocationReorderPropertiesNV'
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPhysicalDeviceRayTracingInvocationReorderPropertiesNV VkPhysicalDeviceRayTracingInvocationReorderPropertiesNV>
 newtype RayTracingInvocationReorderModeEXT = RayTracingInvocationReorderModeEXT Int32
   deriving newtype (Eq, Ord, Storable, Zero)
 

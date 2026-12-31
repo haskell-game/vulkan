@@ -198,7 +198,6 @@ import Vulkan.CStruct.Utils (advancePtrBytes)
 import Vulkan.CStruct.Extends (forgetExtensions)
 import Vulkan.NamedType ((:::))
 import Vulkan.CStruct.Extends (Chain)
-import {-# SOURCE #-} Vulkan.Extensions.VK_AMD_display_native_hdr (DisplayNativeHdrSurfaceCapabilitiesAMD)
 import Vulkan.CStruct.Extends (Extends)
 import Vulkan.CStruct.Extends (Extendss)
 import Vulkan.CStruct.Extends (Extensible(..))
@@ -206,7 +205,6 @@ import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_image_compression_control (ImageC
 import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_extended_flags (ImageUsageFlags2CreateInfoKHR)
 import Vulkan.Dynamic (InstanceCmds(pVkGetPhysicalDeviceSurfaceCapabilities2KHR))
 import Vulkan.Dynamic (InstanceCmds(pVkGetPhysicalDeviceSurfaceFormats2KHR))
-import {-# SOURCE #-} Vulkan.Extensions.VK_NV_low_latency2 (LatencySurfaceCapabilitiesNV)
 import Vulkan.CStruct.Extends (PeekChain)
 import Vulkan.CStruct.Extends (PeekChain(..))
 import Vulkan.Core10.Handles (PhysicalDevice)
@@ -224,7 +222,6 @@ import Vulkan.CStruct.Extends (SomeStruct)
 import Vulkan.Core10.Enums.StructureType (StructureType)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_full_screen_exclusive (SurfaceCapabilitiesFullScreenExclusiveEXT)
 import Vulkan.Extensions.VK_KHR_surface (SurfaceCapabilitiesKHR)
-import {-# SOURCE #-} Vulkan.Extensions.VK_NV_present_barrier (SurfaceCapabilitiesPresentBarrierNV)
 import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_present_id2 (SurfaceCapabilitiesPresentId2KHR)
 import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_present_wait2 (SurfaceCapabilitiesPresentWait2KHR)
 import Vulkan.Extensions.VK_KHR_surface (SurfaceFormatKHR)
@@ -680,14 +677,14 @@ instance es ~ '[] => Zero (PhysicalDeviceSurfaceInfo2KHR es) where
 -- -   #VUID-VkSurfaceCapabilities2KHR-pNext-pNext# Each @pNext@ member of
 --     any structure (including this one) in the @pNext@ chain /must/ be
 --     either @NULL@ or a pointer to a valid instance of
---     'Vulkan.Extensions.VK_AMD_display_native_hdr.DisplayNativeHdrSurfaceCapabilitiesAMD',
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDisplayNativeHdrSurfaceCapabilitiesAMD VkDisplayNativeHdrSurfaceCapabilitiesAMD>,
 --     'Vulkan.Extensions.VK_KHR_extended_flags.ImageUsageFlags2CreateInfoKHR',
---     'Vulkan.Extensions.VK_NV_low_latency2.LatencySurfaceCapabilitiesNV',
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkLatencySurfaceCapabilitiesNV VkLatencySurfaceCapabilitiesNV>,
 --     'Vulkan.Extensions.VK_EXT_present_timing.PresentTimingSurfaceCapabilitiesEXT',
 --     'Vulkan.Extensions.VK_KHR_extended_flags.SharedPresentSurfaceCapabilities2KHR',
 --     'Vulkan.Extensions.VK_KHR_shared_presentable_image.SharedPresentSurfaceCapabilitiesKHR',
 --     'Vulkan.Extensions.VK_EXT_full_screen_exclusive.SurfaceCapabilitiesFullScreenExclusiveEXT',
---     'Vulkan.Extensions.VK_NV_present_barrier.SurfaceCapabilitiesPresentBarrierNV',
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkSurfaceCapabilitiesPresentBarrierNV VkSurfaceCapabilitiesPresentBarrierNV>,
 --     'Vulkan.Extensions.VK_KHR_present_id2.SurfaceCapabilitiesPresentId2KHR',
 --     'Vulkan.Extensions.VK_KHR_present_wait2.SurfaceCapabilitiesPresentWait2KHR',
 --     'Vulkan.Extensions.VK_KHR_surface_maintenance1.SurfacePresentModeCompatibilityKHR',
@@ -725,18 +722,15 @@ instance Extensible SurfaceCapabilities2KHR where
   getNext SurfaceCapabilities2KHR{..} = next
   extends :: forall e b proxy. Typeable e => proxy e -> (Extends SurfaceCapabilities2KHR e => b) -> Maybe b
   extends _ f
-    | Just Refl <- eqT @e @LatencySurfaceCapabilitiesNV = Just f
     | Just Refl <- eqT @e @SurfacePresentModeCompatibilityKHR = Just f
     | Just Refl <- eqT @e @SurfacePresentScalingCapabilitiesKHR = Just f
     | Just Refl <- eqT @e @SurfaceCapabilitiesPresentWait2KHR = Just f
     | Just Refl <- eqT @e @SurfaceCapabilitiesPresentId2KHR = Just f
-    | Just Refl <- eqT @e @SurfaceCapabilitiesPresentBarrierNV = Just f
     | Just Refl <- eqT @e @SurfaceCapabilitiesFullScreenExclusiveEXT = Just f
     | Just Refl <- eqT @e @SurfaceProtectedCapabilitiesKHR = Just f
     | Just Refl <- eqT @e @SharedPresentSurfaceCapabilities2KHR = Just f
     | Just Refl <- eqT @e @SwapchainFlagsSurfaceCapabilitiesEXT = Just f
     | Just Refl <- eqT @e @SharedPresentSurfaceCapabilitiesKHR = Just f
-    | Just Refl <- eqT @e @DisplayNativeHdrSurfaceCapabilitiesAMD = Just f
     | Just Refl <- eqT @e @PresentTimingSurfaceCapabilitiesEXT = Just f
     | Just Refl <- eqT @e @ImageUsageFlags2CreateInfoKHR = Just f
     | otherwise = Nothing

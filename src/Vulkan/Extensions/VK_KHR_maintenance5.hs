@@ -235,7 +235,7 @@
 --
 -- -   Extending 'Vulkan.Core10.ComputePipeline.ComputePipelineCreateInfo',
 --     'Vulkan.Core10.GraphicsPipeline.GraphicsPipelineCreateInfo',
---     'Vulkan.Extensions.VK_NV_ray_tracing.RayTracingPipelineCreateInfoNV',
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkRayTracingPipelineCreateInfoNV VkRayTracingPipelineCreateInfoNV>,
 --     'Vulkan.Extensions.VK_KHR_ray_tracing_pipeline.RayTracingPipelineCreateInfoKHR':
 --
 --     -   'PipelineCreateFlags2CreateInfoKHR'
@@ -360,7 +360,7 @@
 -- -   Extending
 --     'Vulkan.Core14.Enums.PipelineCreateFlags2.PipelineCreateFlagBits2':
 --
---     -   'Vulkan.Core14.Enums.PipelineCreateFlags2.PIPELINE_CREATE_2_DISALLOW_OPACITY_MICROMAP_BIT_ARM'
+--     -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPipelineCreateFlagBits2KHR VK_PIPELINE_CREATE_2_DISALLOW_OPACITY_MICROMAP_BIT_ARM>
 --
 -- If
 -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_ARM_shader_instrumentation VK_ARM_shader_instrumentation>
@@ -369,12 +369,12 @@
 -- -   Extending
 --     'Vulkan.Core14.Enums.PipelineCreateFlags2.PipelineCreateFlagBits2':
 --
---     -   'Vulkan.Core14.Enums.PipelineCreateFlags2.PIPELINE_CREATE_2_INSTRUMENT_SHADERS_BIT_ARM'
+--     -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPipelineCreateFlagBits2KHR VK_PIPELINE_CREATE_2_INSTRUMENT_SHADERS_BIT_ARM>
 --
 -- -   Extending
 --     'Vulkan.Extensions.VK_EXT_shader_object.ShaderCreateFlagBitsEXT':
 --
---     -   'Vulkan.Extensions.VK_EXT_shader_object.SHADER_CREATE_INSTRUMENT_SHADER_BIT_ARM'
+--     -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkShaderCreateFlagBitsEXT VK_SHADER_CREATE_INSTRUMENT_SHADER_BIT_ARM>
 --
 -- If
 -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_EXT_attachment_feedback_loop_layout VK_EXT_attachment_feedback_loop_layout>
@@ -522,7 +522,7 @@
 -- -   Extending
 --     'Vulkan.Core14.Enums.PipelineCreateFlags2.PipelineCreateFlagBits2':
 --
---     -   'Vulkan.Core14.Enums.PipelineCreateFlags2.PIPELINE_CREATE_2_INDIRECT_BINDABLE_BIT_NV'
+--     -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPipelineCreateFlagBits2KHR VK_PIPELINE_CREATE_2_INDIRECT_BINDABLE_BIT_NV>
 --
 -- If
 -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_NV_displacement_micromap VK_NV_displacement_micromap>
@@ -531,7 +531,7 @@
 -- -   Extending
 --     'Vulkan.Core14.Enums.PipelineCreateFlags2.PipelineCreateFlagBits2':
 --
---     -   'Vulkan.Core14.Enums.PipelineCreateFlags2.PIPELINE_CREATE_2_RAY_TRACING_DISPLACEMENT_MICROMAP_BIT_NV'
+--     -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPipelineCreateFlagBits2KHR VK_PIPELINE_CREATE_2_RAY_TRACING_DISPLACEMENT_MICROMAP_BIT_NV>
 --
 -- If
 -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_NV_ray_tracing VK_NV_ray_tracing>
@@ -540,12 +540,12 @@
 -- -   Extending
 --     'Vulkan.Core14.Enums.BufferUsageFlags2.BufferUsageFlagBits2':
 --
---     -   'BUFFER_USAGE_2_RAY_TRACING_BIT_NV'
+--     -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkBufferUsageFlagBits2KHR VK_BUFFER_USAGE_2_RAY_TRACING_BIT_NV>
 --
 -- -   Extending
 --     'Vulkan.Core14.Enums.PipelineCreateFlags2.PipelineCreateFlagBits2':
 --
---     -   'Vulkan.Core14.Enums.PipelineCreateFlags2.PIPELINE_CREATE_2_DEFER_COMPILE_BIT_NV'
+--     -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPipelineCreateFlagBits2KHR VK_PIPELINE_CREATE_2_DEFER_COMPILE_BIT_NV>
 --
 -- If
 -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_NV_ray_tracing_motion_blur VK_NV_ray_tracing_motion_blur>
@@ -554,7 +554,7 @@
 -- -   Extending
 --     'Vulkan.Core14.Enums.PipelineCreateFlags2.PipelineCreateFlagBits2':
 --
---     -   'Vulkan.Core14.Enums.PipelineCreateFlags2.PIPELINE_CREATE_2_RAY_TRACING_ALLOW_MOTION_BIT_NV'
+--     -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPipelineCreateFlagBits2KHR VK_PIPELINE_CREATE_2_RAY_TRACING_ALLOW_MOTION_BIT_NV>
 --
 -- If
 -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#versions-1.2 Vulkan Version 1.2>
@@ -646,7 +646,6 @@ module Vulkan.Extensions.VK_KHR_maintenance5  ( pattern STRUCTURE_TYPE_PHYSICAL_
                                               , pattern PIPELINE_CREATE_2_EARLY_RETURN_ON_FAILURE_BIT_KHR
                                               , pattern PIPELINE_CREATE_2_NO_PROTECTED_ACCESS_BIT_EXT
                                               , pattern PIPELINE_CREATE_2_PROTECTED_ACCESS_ONLY_BIT_EXT
-                                              , pattern BUFFER_USAGE_2_RAY_TRACING_BIT_NV
                                               , pattern BUFFER_USAGE_2_SHADER_DEVICE_ADDRESS_BIT_KHR
                                               , getRenderingAreaGranularityKHR
                                               , cmdBindIndexBuffer2KHR
@@ -668,8 +667,6 @@ module Vulkan.Extensions.VK_KHR_maintenance5  ( pattern STRUCTURE_TYPE_PHYSICAL_
                                               , pattern KHR_MAINTENANCE_5_SPEC_VERSION
                                               , KHR_MAINTENANCE_5_EXTENSION_NAME
                                               , pattern KHR_MAINTENANCE_5_EXTENSION_NAME
-                                              , ShaderCreateFlagBitsEXT(..)
-                                              , ShaderCreateFlagsEXT
                                               ) where
 
 import Data.String (IsString)
@@ -693,8 +690,6 @@ import Vulkan.Core14.Enums.BufferUsageFlags2 (BufferUsageFlags2)
 import Vulkan.Core14.Enums.BufferUsageFlags2 (BufferUsageFlagBits2(BUFFER_USAGE_2_INDEX_BUFFER_BIT))
 import Vulkan.Core14.Enums.BufferUsageFlags2 (BufferUsageFlags2)
 import Vulkan.Core14.Enums.BufferUsageFlags2 (BufferUsageFlagBits2(BUFFER_USAGE_2_INDIRECT_BUFFER_BIT))
-import Vulkan.Core14.Enums.BufferUsageFlags2 (BufferUsageFlags2)
-import Vulkan.Core14.Enums.BufferUsageFlags2 (BufferUsageFlagBits2(BUFFER_USAGE_2_SHADER_BINDING_TABLE_BIT_KHR))
 import Vulkan.Core14.Enums.BufferUsageFlags2 (BufferUsageFlags2)
 import Vulkan.Core14.Enums.BufferUsageFlags2 (BufferUsageFlagBits2(BUFFER_USAGE_2_SHADER_DEVICE_ADDRESS_BIT))
 import Vulkan.Core14.Enums.BufferUsageFlags2 (BufferUsageFlags2)
@@ -739,8 +734,6 @@ import Vulkan.Core10.Enums.StructureType (StructureType(STRUCTURE_TYPE_PHYSICAL_
 import Vulkan.Core10.Enums.StructureType (StructureType(STRUCTURE_TYPE_PIPELINE_CREATE_FLAGS_2_CREATE_INFO))
 import Vulkan.Core10.Enums.StructureType (StructureType(STRUCTURE_TYPE_RENDERING_AREA_INFO))
 import Vulkan.Core10.Enums.StructureType (StructureType(STRUCTURE_TYPE_SUBRESOURCE_LAYOUT_2))
-import Vulkan.Extensions.VK_EXT_shader_object (ShaderCreateFlagBitsEXT(..))
-import Vulkan.Extensions.VK_EXT_shader_object (ShaderCreateFlagsEXT)
 -- No documentation found for TopLevel "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_MAINTENANCE_5_FEATURES_KHR"
 pattern STRUCTURE_TYPE_PHYSICAL_DEVICE_MAINTENANCE_5_FEATURES_KHR = STRUCTURE_TYPE_PHYSICAL_DEVICE_MAINTENANCE_5_FEATURES
 
@@ -851,10 +844,6 @@ pattern PIPELINE_CREATE_2_NO_PROTECTED_ACCESS_BIT_EXT = PIPELINE_CREATE_2_NO_PRO
 
 -- No documentation found for TopLevel "VK_PIPELINE_CREATE_2_PROTECTED_ACCESS_ONLY_BIT_EXT"
 pattern PIPELINE_CREATE_2_PROTECTED_ACCESS_ONLY_BIT_EXT = PIPELINE_CREATE_2_PROTECTED_ACCESS_ONLY_BIT
-
-
--- No documentation found for TopLevel "VK_BUFFER_USAGE_2_RAY_TRACING_BIT_NV"
-pattern BUFFER_USAGE_2_RAY_TRACING_BIT_NV = BUFFER_USAGE_2_SHADER_BINDING_TABLE_BIT_KHR
 
 
 -- No documentation found for TopLevel "VK_BUFFER_USAGE_2_SHADER_DEVICE_ADDRESS_BIT_KHR"

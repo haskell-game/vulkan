@@ -358,7 +358,7 @@ getMemoryFdPropertiesKHR device handleType fd = liftIO . evalContT $ do
 --
 -- -   #VUID-VkImportMemoryFdInfoKHR-handleType-09862# If @handleType@ is
 --     not @0@, it /must/ be supported for import, as reported by
---     'Vulkan.Extensions.VK_ARM_tensors.ExternalTensorPropertiesARM',
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkExternalTensorPropertiesARM VkExternalTensorPropertiesARM>,
 --     'Vulkan.Core11.Promoted_From_VK_KHR_external_memory_capabilities.ExternalImageFormatProperties'
 --     or
 --     'Vulkan.Core11.Promoted_From_VK_KHR_external_memory_capabilities.ExternalBufferProperties'

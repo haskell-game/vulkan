@@ -87,17 +87,17 @@
 -- is supported:
 --
 -- -   Extending
---     'Vulkan.Extensions.VK_NV_cooperative_vector.ComponentTypeKHR':
+--     'Vulkan.Extensions.VK_KHR_cooperative_matrix.ComponentTypeKHR':
 --
---     -   'Vulkan.Extensions.VK_NV_cooperative_vector.COMPONENT_TYPE_FLOAT4_E2M1_EXT'
+--     -   'Vulkan.Extensions.VK_KHR_cooperative_matrix.COMPONENT_TYPE_FLOAT4_E2M1_EXT'
 --
---     -   'Vulkan.Extensions.VK_NV_cooperative_vector.COMPONENT_TYPE_FLOAT6_E2M3_EXT'
+--     -   'Vulkan.Extensions.VK_KHR_cooperative_matrix.COMPONENT_TYPE_FLOAT6_E2M3_EXT'
 --
---     -   'Vulkan.Extensions.VK_NV_cooperative_vector.COMPONENT_TYPE_FLOAT6_E3M2_EXT'
+--     -   'Vulkan.Extensions.VK_KHR_cooperative_matrix.COMPONENT_TYPE_FLOAT6_E3M2_EXT'
 --
---     -   'Vulkan.Extensions.VK_NV_cooperative_vector.COMPONENT_TYPE_FLOAT8_UNSIGNED_E8M0_EXT'
+--     -   'Vulkan.Extensions.VK_KHR_cooperative_matrix.COMPONENT_TYPE_FLOAT8_UNSIGNED_E8M0_EXT'
 --
---     -   'Vulkan.Extensions.VK_NV_cooperative_vector.COMPONENT_TYPE_MXINT8_EXT'
+--     -   'Vulkan.Extensions.VK_KHR_cooperative_matrix.COMPONENT_TYPE_MXINT8_EXT'
 --
 -- == New SPIR-V Capabilities
 --
@@ -179,7 +179,7 @@ import Vulkan.Core10.FundamentalTypes (boolToBool32)
 import Vulkan.Core10.FundamentalTypes (Bool32)
 import Vulkan.Core10.Enums.StructureType (StructureType)
 import Vulkan.Core10.Enums.StructureType (StructureType(STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_OCP_MICROSCALING_TYPES_FEATURES_EXT))
-import Vulkan.Extensions.VK_NV_cooperative_vector (ComponentTypeKHR(..))
+import Vulkan.Extensions.VK_KHR_cooperative_matrix (ComponentTypeKHR(..))
 -- | VkPhysicalDeviceShaderOCPMicroscalingTypesFeaturesEXT - Structure
 -- describing OCP microscaling types features that can be supported by an
 -- implementation

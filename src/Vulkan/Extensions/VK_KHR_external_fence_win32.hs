@@ -168,7 +168,7 @@ import Foreign.Ptr (FunPtr)
 import Foreign.Ptr (Ptr)
 import Data.Kind (Type)
 import Control.Monad.Trans.Cont (ContT(..))
-import Vulkan.Extensions.VK_NV_external_memory_win32 (DWORD)
+import Vulkan.Extensions.VK_KHR_external_memory_win32 (DWORD)
 import Vulkan.Core10.Handles (Device)
 import Vulkan.Core10.Handles (Device(..))
 import Vulkan.Core10.Handles (Device(Device))
@@ -178,21 +178,21 @@ import Vulkan.Core10.Handles (Device_T)
 import Vulkan.Core11.Enums.ExternalFenceHandleTypeFlagBits (ExternalFenceHandleTypeFlagBits)
 import Vulkan.Core10.Handles (Fence)
 import Vulkan.Core11.Enums.FenceImportFlagBits (FenceImportFlags)
-import Vulkan.Extensions.VK_NV_external_memory_win32 (HANDLE)
+import Vulkan.Extensions.VK_KHR_external_memory_win32 (HANDLE)
 import Vulkan.Extensions.VK_KHR_external_memory_win32 (LPCWSTR)
 import Vulkan.Core10.Enums.Result (Result)
 import Vulkan.Core10.Enums.Result (Result(..))
-import Vulkan.Extensions.VK_NV_external_memory_win32 (SECURITY_ATTRIBUTES)
+import Vulkan.Extensions.VK_KHR_external_memory_win32 (SECURITY_ATTRIBUTES)
 import Vulkan.Core10.Enums.StructureType (StructureType)
 import Vulkan.Exception (VulkanException(..))
 import Vulkan.Core10.Enums.StructureType (StructureType(STRUCTURE_TYPE_EXPORT_FENCE_WIN32_HANDLE_INFO_KHR))
 import Vulkan.Core10.Enums.StructureType (StructureType(STRUCTURE_TYPE_FENCE_GET_WIN32_HANDLE_INFO_KHR))
 import Vulkan.Core10.Enums.StructureType (StructureType(STRUCTURE_TYPE_IMPORT_FENCE_WIN32_HANDLE_INFO_KHR))
 import Vulkan.Core10.Enums.Result (Result(SUCCESS))
-import Vulkan.Extensions.VK_NV_external_memory_win32 (DWORD)
-import Vulkan.Extensions.VK_NV_external_memory_win32 (HANDLE)
+import Vulkan.Extensions.VK_KHR_external_memory_win32 (DWORD)
+import Vulkan.Extensions.VK_KHR_external_memory_win32 (HANDLE)
 import Vulkan.Extensions.VK_KHR_external_memory_win32 (LPCWSTR)
-import Vulkan.Extensions.VK_NV_external_memory_win32 (SECURITY_ATTRIBUTES)
+import Vulkan.Extensions.VK_KHR_external_memory_win32 (SECURITY_ATTRIBUTES)
 foreign import ccall
 #if !defined(SAFE_FOREIGN_CALLS)
   unsafe
@@ -524,7 +524,7 @@ instance Zero ImportFenceWin32HandleInfoKHR where
 -- -   #VUID-VkExportFenceWin32HandleInfoKHR-pAttributes-parameter# If
 --     @pAttributes@ is not @NULL@, @pAttributes@ /must/ be a valid pointer
 --     to a valid
---     'Vulkan.Extensions.VK_NV_external_memory_win32.SECURITY_ATTRIBUTES'
+--     'Vulkan.Extensions.VK_KHR_external_memory_win32.SECURITY_ATTRIBUTES'
 --     value
 --
 -- == Structure Chaining
@@ -539,10 +539,10 @@ instance Zero ImportFenceWin32HandleInfoKHR where
 -- 'Vulkan.Core10.Enums.StructureType.StructureType'
 data ExportFenceWin32HandleInfoKHR = ExportFenceWin32HandleInfoKHR
   { -- | @pAttributes@ is a pointer to a Windows
-    -- 'Vulkan.Extensions.VK_NV_external_memory_win32.SECURITY_ATTRIBUTES'
+    -- 'Vulkan.Extensions.VK_KHR_external_memory_win32.SECURITY_ATTRIBUTES'
     -- structure specifying security attributes of the handle.
     attributes :: Ptr SECURITY_ATTRIBUTES
-  , -- | @dwAccess@ is a 'Vulkan.Extensions.VK_NV_external_memory_win32.DWORD'
+  , -- | @dwAccess@ is a 'Vulkan.Extensions.VK_KHR_external_memory_win32.DWORD'
     -- specifying access rights of the handle.
     dwAccess :: DWORD
   , -- | @name@ is a null-terminated UTF-16 string to associate with the

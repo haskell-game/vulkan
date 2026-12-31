@@ -601,7 +601,6 @@ import Vulkan.Extensions.Handles (DisplayKHR)
 import Vulkan.Extensions.Handles (DisplayKHR(..))
 import Vulkan.Extensions.Handles (DisplayModeKHR)
 import Vulkan.Extensions.Handles (DisplayModeKHR(..))
-import {-# SOURCE #-} Vulkan.Extensions.VK_NV_display_stereo (DisplaySurfaceStereoCreateInfoNV)
 import Vulkan.CStruct.Extends (Extends)
 import Vulkan.CStruct.Extends (Extendss)
 import Vulkan.CStruct.Extends (Extensible(..))
@@ -1856,11 +1855,11 @@ instance Zero DisplayPlaneCapabilitiesKHR where
 --
 -- -   #VUID-VkDisplaySurfaceCreateInfoKHR-pNext-10284# If the @pNext@
 --     chain includes a
---     'Vulkan.Extensions.VK_NV_display_stereo.DisplaySurfaceStereoCreateInfoNV'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDisplaySurfaceStereoCreateInfoNV VkDisplaySurfaceStereoCreateInfoNV>
 --     structure whose @stereoType@ member is
---     'Vulkan.Extensions.VK_NV_display_stereo.DISPLAY_SURFACE_STEREO_TYPE_HDMI_3D_NV',
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDisplaySurfaceStereoTypeNV VK_DISPLAY_SURFACE_STEREO_TYPE_HDMI_3D_NV>,
 --     then the @hdmi3DSupported@ member of the
---     'Vulkan.Extensions.VK_NV_display_stereo.DisplayModeStereoPropertiesNV'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDisplayModeStereoPropertiesNV VkDisplayModeStereoPropertiesNV>
 --     structure in the @pNext@ chain of the
 --     'Vulkan.Extensions.VK_KHR_get_display_properties2.DisplayModeProperties2KHR'
 --     structure returned by
@@ -1875,7 +1874,7 @@ instance Zero DisplayPlaneCapabilitiesKHR where
 --
 -- -   #VUID-VkDisplaySurfaceCreateInfoKHR-pNext-pNext# @pNext@ /must/ be
 --     @NULL@ or a pointer to a valid instance of
---     'Vulkan.Extensions.VK_NV_display_stereo.DisplaySurfaceStereoCreateInfoNV'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDisplaySurfaceStereoCreateInfoNV VkDisplaySurfaceStereoCreateInfoNV>
 --
 -- -   #VUID-VkDisplaySurfaceCreateInfoKHR-sType-unique# The @sType@ value
 --     of each structure in the @pNext@ chain /must/ be unique
@@ -1942,7 +1941,6 @@ instance Extensible DisplaySurfaceCreateInfoKHR where
   getNext DisplaySurfaceCreateInfoKHR{..} = next
   extends :: forall e b proxy. Typeable e => proxy e -> (Extends DisplaySurfaceCreateInfoKHR e => b) -> Maybe b
   extends _ f
-    | Just Refl <- eqT @e @DisplaySurfaceStereoCreateInfoNV = Just f
     | otherwise = Nothing
 
 instance ( Extendss DisplaySurfaceCreateInfoKHR es

@@ -444,72 +444,72 @@
 -- -   Aliased functionality — enums, structures, and commands that are
 --     considered equivalent:
 --
---     -   'Vulkan.Extensions.VK_NV_ray_tracing.GeometryTypeNV' ↔
---         'GeometryTypeKHR'
+--     -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkGeometryTypeNV VkGeometryTypeNV>
+--         ↔ 'GeometryTypeKHR'
 --
---     -   'Vulkan.Extensions.VK_NV_ray_tracing.AccelerationStructureTypeNV'
+--     -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccelerationStructureTypeNV VkAccelerationStructureTypeNV>
 --         ↔ 'AccelerationStructureTypeKHR'
 --
---     -   'Vulkan.Extensions.VK_NV_ray_tracing.CopyAccelerationStructureModeNV'
+--     -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkCopyAccelerationStructureModeNV VkCopyAccelerationStructureModeNV>
 --         ↔ 'CopyAccelerationStructureModeKHR'
 --
---     -   'Vulkan.Extensions.VK_NV_ray_tracing.GeometryFlagsNV' ↔
---         'GeometryFlagsKHR'
+--     -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkGeometryFlagsNV VkGeometryFlagsNV>
+--         ↔ 'GeometryFlagsKHR'
 --
---     -   'Vulkan.Extensions.VK_NV_ray_tracing.GeometryFlagBitsNV' ↔
---         'GeometryFlagBitsKHR'
+--     -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkGeometryFlagBitsNV VkGeometryFlagBitsNV>
+--         ↔ 'GeometryFlagBitsKHR'
 --
---     -   'Vulkan.Extensions.VK_NV_ray_tracing.GeometryInstanceFlagsNV' ↔
---         'GeometryInstanceFlagsKHR'
+--     -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkGeometryInstanceFlagsNV VkGeometryInstanceFlagsNV>
+--         ↔ 'GeometryInstanceFlagsKHR'
 --
---     -   'Vulkan.Extensions.VK_NV_ray_tracing.GeometryInstanceFlagBitsNV'
+--     -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkGeometryInstanceFlagBitsNV VkGeometryInstanceFlagBitsNV>
 --         ↔ 'GeometryInstanceFlagBitsKHR'
 --
---     -   'Vulkan.Extensions.VK_NV_ray_tracing.BuildAccelerationStructureFlagsNV'
+--     -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkBuildAccelerationStructureFlagsNV VkBuildAccelerationStructureFlagsNV>
 --         ↔ 'BuildAccelerationStructureFlagsKHR'
 --
---     -   'Vulkan.Extensions.VK_NV_ray_tracing.BuildAccelerationStructureFlagBitsNV'
+--     -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkBuildAccelerationStructureFlagBitsNV VkBuildAccelerationStructureFlagBitsNV>
 --         ↔ 'BuildAccelerationStructureFlagBitsKHR'
 --
---     -   'Vulkan.Extensions.VK_NV_ray_tracing.TransformMatrixNV' ↔
---         'TransformMatrixKHR' (added to VK_NV_ray_tracing for descriptive
+--     -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkTransformMatrixNV VkTransformMatrixNV>
+--         ↔ 'TransformMatrixKHR' (added to VK_NV_ray_tracing for
+--         descriptive purposes)
+--
+--     -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAabbPositionsNV VkAabbPositionsNV>
+--         ↔ 'AabbPositionsKHR' (added to VK_NV_ray_tracing for descriptive
 --         purposes)
 --
---     -   'Vulkan.Extensions.VK_NV_ray_tracing.AabbPositionsNV' ↔
---         'AabbPositionsKHR' (added to VK_NV_ray_tracing for descriptive
---         purposes)
---
---     -   'Vulkan.Extensions.VK_NV_ray_tracing.AccelerationStructureInstanceNV'
+--     -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccelerationStructureInstanceNV VkAccelerationStructureInstanceNV>
 --         ↔ 'AccelerationStructureInstanceKHR' (added to VK_NV_ray_tracing
 --         for descriptive purposes)
 --
 -- -   Changed enums, structures, and commands:
 --
 --     -   renamed
---         'Vulkan.Extensions.VK_NV_ray_tracing.GEOMETRY_INSTANCE_TRIANGLE_CULL_DISABLE_BIT_NV'
+--         <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkGeometryInstanceFlagBitsNV VK_GEOMETRY_INSTANCE_TRIANGLE_CULL_DISABLE_BIT_NV>
 --         → 'GEOMETRY_INSTANCE_TRIANGLE_FACING_CULL_DISABLE_BIT_KHR' in
 --         'GeometryInstanceFlagBitsKHR'
 --
---     -   'Vulkan.Extensions.VK_NV_ray_tracing.GeometryTrianglesNV' →
---         'AccelerationStructureGeometryTrianglesDataKHR' (device or host
+--     -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkGeometryTrianglesNV VkGeometryTrianglesNV>
+--         → 'AccelerationStructureGeometryTrianglesDataKHR' (device or
+--         host address instead of buffer+offset)
+--
+--     -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkGeometryAABBNV VkGeometryAABBNV>
+--         → 'AccelerationStructureGeometryAabbsDataKHR' (device or host
 --         address instead of buffer+offset)
 --
---     -   'Vulkan.Extensions.VK_NV_ray_tracing.GeometryAABBNV' →
---         'AccelerationStructureGeometryAabbsDataKHR' (device or host
---         address instead of buffer+offset)
---
---     -   'Vulkan.Extensions.VK_NV_ray_tracing.GeometryDataNV' →
---         'AccelerationStructureGeometryDataKHR' (union of
+--     -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkGeometryDataNV VkGeometryDataNV>
+--         → 'AccelerationStructureGeometryDataKHR' (union of
 --         triangle\/aabbs\/instances)
 --
---     -   'Vulkan.Extensions.VK_NV_ray_tracing.GeometryNV' →
---         'AccelerationStructureGeometryKHR' (changed type of geometry)
+--     -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkGeometryNV VkGeometryNV>
+--         → 'AccelerationStructureGeometryKHR' (changed type of geometry)
 --
---     -   'Vulkan.Extensions.VK_NV_ray_tracing.AccelerationStructureCreateInfoNV'
+--     -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccelerationStructureCreateInfoNV VkAccelerationStructureCreateInfoNV>
 --         → 'AccelerationStructureCreateInfoKHR' (reshuffle geometry
 --         layout\/information)
 --
---     -   'Vulkan.Extensions.VK_NV_ray_tracing.PhysicalDeviceRayTracingPropertiesNV'
+--     -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPhysicalDeviceRayTracingPropertiesNV VkPhysicalDeviceRayTracingPropertiesNV>
 --         → 'PhysicalDeviceAccelerationStructurePropertiesKHR' (for
 --         acceleration structure properties, renamed @maxTriangleCount@ to
 --         @maxPrimitiveCount@, added per stage and update after bind
@@ -517,43 +517,43 @@
 --         'Vulkan.Extensions.VK_KHR_ray_tracing_pipeline.PhysicalDeviceRayTracingPipelinePropertiesKHR'
 --         (for ray tracing pipeline properties)
 --
---     -   'Vulkan.Extensions.VK_NV_ray_tracing.AccelerationStructureMemoryRequirementsInfoNV'
+--     -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccelerationStructureMemoryRequirementsInfoNV VkAccelerationStructureMemoryRequirementsInfoNV>
 --         (deleted - replaced by allocating on top of
 --         'Vulkan.Core10.Handles.Buffer')
 --
---     -   'Vulkan.Extensions.VK_NV_ray_tracing.WriteDescriptorSetAccelerationStructureNV'
+--     -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkWriteDescriptorSetAccelerationStructureNV VkWriteDescriptorSetAccelerationStructureNV>
 --         → 'WriteDescriptorSetAccelerationStructureKHR' (different
 --         acceleration structure type)
 --
---     -   'Vulkan.Extensions.VK_NV_ray_tracing.createAccelerationStructureNV'
+--     -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkCreateAccelerationStructureNV vkCreateAccelerationStructureNV>
 --         → 'createAccelerationStructureKHR' (device address, different
 --         geometry layout\/information)
 --
---     -   'Vulkan.Extensions.VK_NV_ray_tracing.getAccelerationStructureMemoryRequirementsNV'
+--     -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkGetAccelerationStructureMemoryRequirementsNV vkGetAccelerationStructureMemoryRequirementsNV>
 --         (deleted - replaced by allocating on top of
 --         'Vulkan.Core10.Handles.Buffer')
 --
---     -   'Vulkan.Extensions.VK_NV_ray_tracing.cmdBuildAccelerationStructureNV'
+--     -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkCmdBuildAccelerationStructureNV vkCmdBuildAccelerationStructureNV>
 --         → 'cmdBuildAccelerationStructuresKHR' (params moved to structs,
 --         layout differences)
 --
---     -   'Vulkan.Extensions.VK_NV_ray_tracing.cmdCopyAccelerationStructureNV'
+--     -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkCmdCopyAccelerationStructureNV vkCmdCopyAccelerationStructureNV>
 --         → 'cmdCopyAccelerationStructureKHR' (params to struct,
 --         extendable)
 --
---     -   'Vulkan.Extensions.VK_NV_ray_tracing.getAccelerationStructureHandleNV'
+--     -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkGetAccelerationStructureHandleNV vkGetAccelerationStructureHandleNV>
 --         → 'getAccelerationStructureDeviceAddressKHR' (device address
 --         instead of handle)
 --
---     -   'Vulkan.Extensions.VK_NV_ray_tracing.AccelerationStructureMemoryRequirementsTypeNV'
+--     -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccelerationStructureMemoryRequirementsTypeNV VkAccelerationStructureMemoryRequirementsTypeNV>
 --         → size queries for scratch space moved to
 --         'getAccelerationStructureBuildSizesKHR'
 --
---     -   'Vulkan.Extensions.VK_NV_ray_tracing.destroyAccelerationStructureNV'
+--     -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkDestroyAccelerationStructureNV vkDestroyAccelerationStructureNV>
 --         → 'destroyAccelerationStructureKHR' (different acceleration
 --         structure types)
 --
---     -   'Vulkan.Extensions.VK_NV_ray_tracing.cmdWriteAccelerationStructuresPropertiesNV'
+--     -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkCmdWriteAccelerationStructuresPropertiesNV vkCmdWriteAccelerationStructuresPropertiesNV>
 --         → 'cmdWriteAccelerationStructuresPropertiesKHR' (different
 --         acceleration structure types)
 --
@@ -712,10 +712,9 @@
 --
 -- -   Change acceleration structure build to always be sized
 --
---     -   de-alias
---         'Vulkan.Extensions.VK_NV_ray_tracing.AccelerationStructureMemoryRequirementsTypeNV'
---         and @VkAccelerationStructureMemoryRequirementsTypeKHR@, and
---         remove @VkAccelerationStructureMemoryRequirementsTypeKHR@
+--     -   de-alias @VkAccelerationStructureMemoryRequirementsTypeNV@ and
+--         @VkAccelerationStructureMemoryRequirementsTypeKHR@, and remove
+--         @VkAccelerationStructureMemoryRequirementsTypeKHR@
 --
 --     -   add 'getAccelerationStructureBuildSizesKHR' command and
 --         'AccelerationStructureBuildSizesInfoKHR' structure and
@@ -753,13 +752,13 @@
 --
 -- -   clarify buffer usage flags for ray tracing
 --
---     -   'Vulkan.Extensions.VK_NV_ray_tracing.BUFFER_USAGE_RAY_TRACING_BIT_NV'
+--     -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkBufferUsageFlagBits VK_BUFFER_USAGE_RAY_TRACING_BIT_NV>
 --         is left alone in @VK_NV_ray_tracing@ (required on @scratch@ and
 --         @instanceData@)
 --
 --     -   'Vulkan.Core10.Enums.BufferUsageFlagBits.BUFFER_USAGE_SHADER_BINDING_TABLE_BIT_KHR'
 --         is added as an alias of
---         'Vulkan.Extensions.VK_NV_ray_tracing.BUFFER_USAGE_RAY_TRACING_BIT_NV'
+--         <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkBufferUsageFlagBits VK_BUFFER_USAGE_RAY_TRACING_BIT_NV>
 --         in @VK_KHR_ray_tracing_pipeline@ and is required on shader
 --         binding table buffers
 --
@@ -777,11 +776,9 @@
 -- -   Allocate acceleration structures from @VkBuffers@ and add a mode to
 --     constrain the device address
 --
---     -   de-alias
---         'Vulkan.Extensions.VK_NV_ray_tracing.BindAccelerationStructureMemoryInfoNV'
---         and
---         'Vulkan.Extensions.VK_NV_ray_tracing.bindAccelerationStructureMemoryNV',
---         and remove @VkBindAccelerationStructureMemoryInfoKHR@,
+--     -   de-alias @VkBindAccelerationStructureMemoryInfoNV@ and
+--         @vkBindAccelerationStructureMemoryNV@, and remove
+--         @VkBindAccelerationStructureMemoryInfoKHR@,
 --         @VkAccelerationStructureMemoryRequirementsInfoKHR@, and
 --         @vkGetAccelerationStructureMemoryRequirementsKHR@
 --
@@ -1205,14 +1202,11 @@ module Vulkan.Extensions.VK_KHR_acceleration_structure  ( destroyAccelerationStr
                                                                                                , BUILD_ACCELERATION_STRUCTURE_ALLOW_DISABLE_OPACITY_MICROMAPS_BIT_KHR
                                                                                                , BUILD_ACCELERATION_STRUCTURE_ALLOW_OPACITY_MICROMAP_UPDATE_BIT_KHR
                                                                                                , BUILD_ACCELERATION_STRUCTURE_ALLOW_DATA_ACCESS_BIT_KHR
-                                                                                               , BUILD_ACCELERATION_STRUCTURE_ALLOW_DISPLACEMENT_MICROMAP_UPDATE_BIT_NV
                                                                                                , BUILD_ACCELERATION_STRUCTURE_ALLOW_OPACITY_MICROMAP_DATA_UPDATE_BIT_EXT
-                                                                                               , BUILD_ACCELERATION_STRUCTURE_MOTION_BIT_NV
                                                                                                , ..
                                                                                                )
                                                         , AccelerationStructureCreateFlagsKHR
                                                         , AccelerationStructureCreateFlagBitsKHR( ACCELERATION_STRUCTURE_CREATE_DEVICE_ADDRESS_CAPTURE_REPLAY_BIT_KHR
-                                                                                                , ACCELERATION_STRUCTURE_CREATE_MOTION_BIT_NV
                                                                                                 , ACCELERATION_STRUCTURE_CREATE_DESCRIPTOR_BUFFER_CAPTURE_REPLAY_BIT_EXT
                                                                                                 , ..
                                                                                                 )
@@ -1236,9 +1230,6 @@ module Vulkan.Extensions.VK_KHR_acceleration_structure  ( destroyAccelerationStr
                                                                          , GEOMETRY_TYPE_AABBS_KHR
                                                                          , GEOMETRY_TYPE_INSTANCES_KHR
                                                                          , GEOMETRY_TYPE_MICROMAP_KHR
-                                                                         , GEOMETRY_TYPE_DENSE_GEOMETRY_FORMAT_TRIANGLES_AMDX
-                                                                         , GEOMETRY_TYPE_LINEAR_SWEPT_SPHERES_NV
-                                                                         , GEOMETRY_TYPE_SPHERES_NV
                                                                          , ..
                                                                          )
                                                         , AccelerationStructureBuildTypeKHR( ACCELERATION_STRUCTURE_BUILD_TYPE_HOST_KHR
@@ -1339,15 +1330,9 @@ import Vulkan.CStruct.Extends (forgetExtensions)
 import Vulkan.CStruct.Utils (lowerArrayPtr)
 import Vulkan.CStruct.Extends (pokeSomeCStruct)
 import Vulkan.NamedType ((:::))
-import {-# SOURCE #-} Vulkan.Extensions.VK_AMDX_dense_geometry_format (AccelerationStructureDenseGeometryFormatTrianglesDataAMDX)
-import {-# SOURCE #-} Vulkan.Extensions.VK_NV_ray_tracing_linear_swept_spheres (AccelerationStructureGeometryLinearSweptSpheresDataNV)
 import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_opacity_micromap (AccelerationStructureGeometryMicromapDataKHR)
-import {-# SOURCE #-} Vulkan.Extensions.VK_NV_ray_tracing_motion_blur (AccelerationStructureGeometryMotionTrianglesDataNV)
-import {-# SOURCE #-} Vulkan.Extensions.VK_NV_ray_tracing_linear_swept_spheres (AccelerationStructureGeometrySpheresDataNV)
 import Vulkan.Extensions.Handles (AccelerationStructureKHR)
 import Vulkan.Extensions.Handles (AccelerationStructureKHR(..))
-import {-# SOURCE #-} Vulkan.Extensions.VK_NV_ray_tracing_motion_blur (AccelerationStructureMotionInfoNV)
-import {-# SOURCE #-} Vulkan.Extensions.VK_NV_displacement_micromap (AccelerationStructureTrianglesDisplacementMicromapNV)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_opacity_micromap (AccelerationStructureTrianglesOpacityMicromapEXT)
 import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_opacity_micromap (AccelerationStructureTrianglesOpacityMicromapKHR)
 import Vulkan.Core10.AllocationCallbacks (AllocationCallbacks)
@@ -1845,7 +1830,7 @@ foreign import ccall
 --
 -- The corresponding handles matching the values returned by
 -- 'getAccelerationStructureDeviceAddressKHR' or
--- 'Vulkan.Extensions.VK_NV_ray_tracing.getAccelerationStructureHandleNV'
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkGetAccelerationStructureHandleNV vkGetAccelerationStructureHandleNV>
 -- are tightly packed in the buffer following the count. The application is
 -- expected to store a mapping between those handles and the original
 -- application-generated bottom-level acceleration structures to provide
@@ -3053,8 +3038,8 @@ foreign import ccall
 -- A 'AccelerationStructureBuildRangeInfoKHR' structure is not used when
 -- building an acceleration structure with any of the following geometry
 -- types, and /must/ be NULL: __
--- 'GEOMETRY_TYPE_DENSE_GEOMETRY_FORMAT_TRIANGLES_AMDX' __
--- 'GEOMETRY_TYPE_MICROMAP_KHR'
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkGeometryTypeNV VK_GEOMETRY_TYPE_DENSE_GEOMETRY_FORMAT_TRIANGLES_AMDX>
+-- __ 'GEOMETRY_TYPE_MICROMAP_KHR'
 --
 -- The required alignment of the device addresses passed in to parameters
 -- below might not be provided by the base address of a
@@ -3092,10 +3077,10 @@ foreign import ccall
 -- as appropriate.
 --
 -- Accesses to other input buffers as identified by any used values of
--- 'Vulkan.Extensions.VK_NV_ray_tracing_motion_blur.AccelerationStructureGeometryMotionTrianglesDataNV'::@vertexData@,
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccelerationStructureGeometryMotionTrianglesDataNV VkAccelerationStructureGeometryMotionTrianglesDataNV>::@vertexData@,
 -- 'Vulkan.Extensions.VK_KHR_opacity_micromap.AccelerationStructureGeometryMicromapDataKHR'::@data@,
 -- 'Vulkan.Extensions.VK_KHR_opacity_micromap.AccelerationStructureGeometryMicromapDataKHR'::@triangleArray@,
--- 'Vulkan.Extensions.VK_AMDX_dense_geometry_format.AccelerationStructureDenseGeometryFormatTrianglesDataAMDX'::@compressedData@,
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccelerationStructureDenseGeometryFormatTrianglesDataAMDX VkAccelerationStructureDenseGeometryFormatTrianglesDataAMDX>::@compressedData@,
 -- 'AccelerationStructureGeometryTrianglesDataKHR'::@vertexData@,
 -- 'AccelerationStructureGeometryTrianglesDataKHR'::@indexData@,
 -- 'AccelerationStructureGeometryTrianglesDataKHR'::@transformData@,
@@ -3122,14 +3107,14 @@ foreign import ccall
 --     'AccelerationStructureBuildRangeInfoKHR' structures if the
 --     @pInfos@[i].type is not one of:
 --
---     -   'GEOMETRY_TYPE_DENSE_GEOMETRY_FORMAT_TRIANGLES_AMDX'
+--     -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkGeometryTypeNV VK_GEOMETRY_TYPE_DENSE_GEOMETRY_FORMAT_TRIANGLES_AMDX>
 --
 --     -   'ACCELERATION_STRUCTURE_TYPE_OPACITY_MICROMAP_KHR'
 --
 -- -   #VUID-vkCmdBuildAccelerationStructuresKHR-pInfos-10906# For each
 --     element of @pInfos@[i] whose @pGeometries@ or @ppGeometries@ members
 --     have a @geometryType@ of
---     'GEOMETRY_TYPE_DENSE_GEOMETRY_FORMAT_TRIANGLES_AMDX',
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkGeometryTypeNV VK_GEOMETRY_TYPE_DENSE_GEOMETRY_FORMAT_TRIANGLES_AMDX>,
 --     @ppBuildRangeInfos@[i] /must/ be @NULL@
 --
 -- -   #VUID-vkCmdBuildAccelerationStructuresKHR-ppBuildRangeInfos-11544#
@@ -3513,9 +3498,9 @@ foreign import ccall
 --     'BUILD_ACCELERATION_STRUCTURE_MODE_UPDATE_KHR', then for each
 --     'AccelerationStructureGeometryKHR' structure referred to by its
 --     @pGeometries@ or @ppGeometries@ members, if @geometryType@ is
---     'GEOMETRY_TYPE_DENSE_GEOMETRY_FORMAT_TRIANGLES_AMDX', the
---     @numTriangles@ member of the
---     'Vulkan.Extensions.VK_AMDX_dense_geometry_format.AccelerationStructureDenseGeometryFormatTrianglesDataAMDX'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkGeometryTypeNV VK_GEOMETRY_TYPE_DENSE_GEOMETRY_FORMAT_TRIANGLES_AMDX>,
+--     the @numTriangles@ member of the
+--     @VkAccelerationStructureDenseGeometryFormatTrianglesDataAMDX@
 --     structure in the @pNext@ chain /must/ have the same value which was
 --     specified when @srcAccelerationStructure@ was last built
 --
@@ -3524,9 +3509,9 @@ foreign import ccall
 --     'BUILD_ACCELERATION_STRUCTURE_MODE_UPDATE_KHR', then for each
 --     'AccelerationStructureGeometryKHR' structure referred to by its
 --     @pGeometries@ or @ppGeometries@ members, if @geometryType@ is
---     'GEOMETRY_TYPE_DENSE_GEOMETRY_FORMAT_TRIANGLES_AMDX', the
---     @numVertices@ member of the
---     'Vulkan.Extensions.VK_AMDX_dense_geometry_format.AccelerationStructureDenseGeometryFormatTrianglesDataAMDX'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkGeometryTypeNV VK_GEOMETRY_TYPE_DENSE_GEOMETRY_FORMAT_TRIANGLES_AMDX>,
+--     the @numVertices@ member of the
+--     @VkAccelerationStructureDenseGeometryFormatTrianglesDataAMDX@
 --     structure in the @pNext@ chain /must/ have the same value which was
 --     specified when @srcAccelerationStructure@ was last built
 --
@@ -3535,9 +3520,9 @@ foreign import ccall
 --     'BUILD_ACCELERATION_STRUCTURE_MODE_UPDATE_KHR', then for each
 --     'AccelerationStructureGeometryKHR' structure referred to by its
 --     @pGeometries@ or @ppGeometries@ members, if @geometryType@ is
---     'GEOMETRY_TYPE_DENSE_GEOMETRY_FORMAT_TRIANGLES_AMDX', the
---     @maxPrimitiveIndex@ member of the
---     'Vulkan.Extensions.VK_AMDX_dense_geometry_format.AccelerationStructureDenseGeometryFormatTrianglesDataAMDX'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkGeometryTypeNV VK_GEOMETRY_TYPE_DENSE_GEOMETRY_FORMAT_TRIANGLES_AMDX>,
+--     the @maxPrimitiveIndex@ member of the
+--     @VkAccelerationStructureDenseGeometryFormatTrianglesDataAMDX@
 --     structure in the @pNext@ chain /must/ have the same value which was
 --     specified when @srcAccelerationStructure@ was last built
 --
@@ -3546,9 +3531,9 @@ foreign import ccall
 --     'BUILD_ACCELERATION_STRUCTURE_MODE_UPDATE_KHR', then for each
 --     'AccelerationStructureGeometryKHR' structure referred to by its
 --     @pGeometries@ or @ppGeometries@ members, if @geometryType@ is
---     'GEOMETRY_TYPE_DENSE_GEOMETRY_FORMAT_TRIANGLES_AMDX', the
---     @maxGeometryIndex@ member of the
---     'Vulkan.Extensions.VK_AMDX_dense_geometry_format.AccelerationStructureDenseGeometryFormatTrianglesDataAMDX'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkGeometryTypeNV VK_GEOMETRY_TYPE_DENSE_GEOMETRY_FORMAT_TRIANGLES_AMDX>,
+--     the @maxGeometryIndex@ member of the
+--     @VkAccelerationStructureDenseGeometryFormatTrianglesDataAMDX@
 --     structure in the @pNext@ chain /must/ have the same value which was
 --     specified when @srcAccelerationStructure@ was last built
 --
@@ -3557,9 +3542,9 @@ foreign import ccall
 --     'BUILD_ACCELERATION_STRUCTURE_MODE_UPDATE_KHR', then for each
 --     'AccelerationStructureGeometryKHR' structure referred to by its
 --     @pGeometries@ or @ppGeometries@ members, if @geometryType@ is
---     'GEOMETRY_TYPE_DENSE_GEOMETRY_FORMAT_TRIANGLES_AMDX', the @format@
---     member of the
---     'Vulkan.Extensions.VK_AMDX_dense_geometry_format.AccelerationStructureDenseGeometryFormatTrianglesDataAMDX'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkGeometryTypeNV VK_GEOMETRY_TYPE_DENSE_GEOMETRY_FORMAT_TRIANGLES_AMDX>,
+--     the @format@ member of the
+--     @VkAccelerationStructureDenseGeometryFormatTrianglesDataAMDX@
 --     structure in the @pNext@ chain /must/ have the same value which was
 --     specified when @srcAccelerationStructure@ was last built
 --
@@ -3568,9 +3553,9 @@ foreign import ccall
 --     'BUILD_ACCELERATION_STRUCTURE_MODE_UPDATE_KHR', then for each
 --     'AccelerationStructureGeometryKHR' structure referred to by its
 --     @pGeometries@ or @ppGeometries@ members, if @geometryType@ is
---     'GEOMETRY_TYPE_DENSE_GEOMETRY_FORMAT_TRIANGLES_AMDX', the @dataSize@
---     member of the
---     'Vulkan.Extensions.VK_AMDX_dense_geometry_format.AccelerationStructureDenseGeometryFormatTrianglesDataAMDX'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkGeometryTypeNV VK_GEOMETRY_TYPE_DENSE_GEOMETRY_FORMAT_TRIANGLES_AMDX>,
+--     the @dataSize@ member of the
+--     @VkAccelerationStructureDenseGeometryFormatTrianglesDataAMDX@
 --     structure in the @pNext@ chain /must/ have the same value which was
 --     specified when @srcAccelerationStructure@ was last built
 --
@@ -3906,56 +3891,68 @@ foreign import ccall
 --
 -- -   #VUID-vkCmdBuildAccelerationStructuresKHR-pInfos-11846# For each
 --     element of @pInfos@[i].@pGeometries@ or @pInfos@[i].@ppGeometries@
---     with a @geometryType@ of 'GEOMETRY_TYPE_SPHERES_NV', if
---     'Vulkan.Extensions.VK_NV_ray_tracing_linear_swept_spheres.AccelerationStructureGeometrySpheresDataNV'::@indexType@
+--     with a @geometryType@ of
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkGeometryTypeNV VK_GEOMETRY_TYPE_SPHERES_NV>,
+--     if
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccelerationStructureGeometrySpheresDataNV VkAccelerationStructureGeometrySpheresDataNV>::@indexType@
 --     is 'Vulkan.Core10.Enums.IndexType.INDEX_TYPE_NONE_KHR', then its
 --     @indexData.deviceAddress@ /must/ be 0
 --
 -- -   #VUID-vkCmdBuildAccelerationStructuresKHR-pInfos-11847# For each
 --     element of @pInfos@[i].@pGeometries@ or @pInfos@[i].@ppGeometries@
---     with a @geometryType@ of 'GEOMETRY_TYPE_SPHERES_NV', if
---     'Vulkan.Extensions.VK_NV_ray_tracing_linear_swept_spheres.AccelerationStructureGeometrySpheresDataNV'::@indexType@
+--     with a @geometryType@ of
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkGeometryTypeNV VK_GEOMETRY_TYPE_SPHERES_NV>,
+--     if
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccelerationStructureGeometrySpheresDataNV VkAccelerationStructureGeometrySpheresDataNV>::@indexType@
 --     is not 'Vulkan.Core10.Enums.IndexType.INDEX_TYPE_NONE_KHR', then its
 --     @indexData.deviceAddress@ /must/ be a valid
 --     'Vulkan.Core10.FundamentalTypes.DeviceAddress'
 --
 -- -   #VUID-vkCmdBuildAccelerationStructuresKHR-pInfos-11848# For each
 --     element of @pInfos@[i].@pGeometries@ or @pInfos@[i].@ppGeometries@
---     with a @geometryType@ of 'GEOMETRY_TYPE_SPHERES_NV',
---     'Vulkan.Extensions.VK_NV_ray_tracing_linear_swept_spheres.AccelerationStructureGeometrySpheresDataNV'::@vertexData.deviceAddress@
+--     with a @geometryType@ of
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkGeometryTypeNV VK_GEOMETRY_TYPE_SPHERES_NV>,
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccelerationStructureGeometrySpheresDataNV VkAccelerationStructureGeometrySpheresDataNV>::@vertexData.deviceAddress@
 --     /must/ be a valid 'Vulkan.Core10.FundamentalTypes.DeviceAddress'
 --
 -- -   #VUID-vkCmdBuildAccelerationStructuresKHR-pInfos-11849# For each
 --     element of @pInfos@[i].@pGeometries@ or @pInfos@[i].@ppGeometries@
---     with a @geometryType@ of 'GEOMETRY_TYPE_SPHERES_NV',
---     'Vulkan.Extensions.VK_NV_ray_tracing_linear_swept_spheres.AccelerationStructureGeometrySpheresDataNV'::@radiusData.deviceAddress@
+--     with a @geometryType@ of
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkGeometryTypeNV VK_GEOMETRY_TYPE_SPHERES_NV>,
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccelerationStructureGeometrySpheresDataNV VkAccelerationStructureGeometrySpheresDataNV>::@radiusData.deviceAddress@
 --     /must/ be a valid 'Vulkan.Core10.FundamentalTypes.DeviceAddress'
 --
 -- -   #VUID-vkCmdBuildAccelerationStructuresKHR-pInfos-11850# For each
 --     element of @pInfos@[i].@pGeometries@ or @pInfos@[i].@ppGeometries@
---     with a @geometryType@ of 'GEOMETRY_TYPE_LINEAR_SWEPT_SPHERES_NV', if
---     'Vulkan.Extensions.VK_NV_ray_tracing_linear_swept_spheres.AccelerationStructureGeometryLinearSweptSpheresDataNV'::@indexType@
+--     with a @geometryType@ of
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkGeometryTypeNV VK_GEOMETRY_TYPE_LINEAR_SWEPT_SPHERES_NV>,
+--     if
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccelerationStructureGeometryLinearSweptSpheresDataNV VkAccelerationStructureGeometryLinearSweptSpheresDataNV>::@indexType@
 --     is 'Vulkan.Core10.Enums.IndexType.INDEX_TYPE_NONE_KHR', then its
 --     @indexData.deviceAddress@ /must/ be 0
 --
 -- -   #VUID-vkCmdBuildAccelerationStructuresKHR-pInfos-11851# For each
 --     element of @pInfos@[i].@pGeometries@ or @pInfos@[i].@ppGeometries@
---     with a @geometryType@ of 'GEOMETRY_TYPE_LINEAR_SWEPT_SPHERES_NV', if
---     'Vulkan.Extensions.VK_NV_ray_tracing_linear_swept_spheres.AccelerationStructureGeometryLinearSweptSpheresDataNV'::@indexType@
+--     with a @geometryType@ of
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkGeometryTypeNV VK_GEOMETRY_TYPE_LINEAR_SWEPT_SPHERES_NV>,
+--     if
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccelerationStructureGeometryLinearSweptSpheresDataNV VkAccelerationStructureGeometryLinearSweptSpheresDataNV>::@indexType@
 --     is not 'Vulkan.Core10.Enums.IndexType.INDEX_TYPE_NONE_KHR', then its
 --     @indexData.deviceAddress@ /must/ be a valid
 --     'Vulkan.Core10.FundamentalTypes.DeviceAddress'
 --
 -- -   #VUID-vkCmdBuildAccelerationStructuresKHR-pInfos-11852# For each
 --     element of @pInfos@[i].@pGeometries@ or @pInfos@[i].@ppGeometries@
---     with a @geometryType@ of 'GEOMETRY_TYPE_LINEAR_SWEPT_SPHERES_NV',
---     'Vulkan.Extensions.VK_NV_ray_tracing_linear_swept_spheres.AccelerationStructureGeometryLinearSweptSpheresDataNV'::@vertexData.deviceAddress@
+--     with a @geometryType@ of
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkGeometryTypeNV VK_GEOMETRY_TYPE_LINEAR_SWEPT_SPHERES_NV>,
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccelerationStructureGeometryLinearSweptSpheresDataNV VkAccelerationStructureGeometryLinearSweptSpheresDataNV>::@vertexData.deviceAddress@
 --     /must/ be a valid 'Vulkan.Core10.FundamentalTypes.DeviceAddress'
 --
 -- -   #VUID-vkCmdBuildAccelerationStructuresKHR-pInfos-11853# For each
 --     element of @pInfos@[i].@pGeometries@ or @pInfos@[i].@ppGeometries@
---     with a @geometryType@ of 'GEOMETRY_TYPE_LINEAR_SWEPT_SPHERES_NV',
---     'Vulkan.Extensions.VK_NV_ray_tracing_linear_swept_spheres.AccelerationStructureGeometryLinearSweptSpheresDataNV'::@radiusData.deviceAddress@
+--     with a @geometryType@ of
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkGeometryTypeNV VK_GEOMETRY_TYPE_LINEAR_SWEPT_SPHERES_NV>,
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccelerationStructureGeometryLinearSweptSpheresDataNV VkAccelerationStructureGeometryLinearSweptSpheresDataNV>::@radiusData.deviceAddress@
 --     /must/ be a valid 'Vulkan.Core10.FundamentalTypes.DeviceAddress'
 --
 -- -   #VUID-vkCmdBuildAccelerationStructuresKHR-pInfos-10126# For each
@@ -3978,7 +3975,7 @@ foreign import ccall
 --     element of @pInfos@[i].@pGeometries@ or @pInfos@[i].@ppGeometries@
 --     with a @geometryType@ of 'GEOMETRY_TYPE_TRIANGLES_KHR', if there is
 --     an instance of
---     'Vulkan.Extensions.VK_NV_ray_tracing_motion_blur.AccelerationStructureGeometryMotionTrianglesDataNV'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccelerationStructureGeometryMotionTrianglesDataNV VkAccelerationStructureGeometryMotionTrianglesDataNV>
 --     in the @geometry.triangles.pNext@ chain, then its
 --     @vertexData.deviceAddress@ /must/ be a valid
 --     'Vulkan.Core10.FundamentalTypes.DeviceAddress'
@@ -4348,9 +4345,9 @@ foreign import ccall
 --     'BUILD_ACCELERATION_STRUCTURE_MODE_UPDATE_KHR', then for each
 --     'AccelerationStructureGeometryKHR' structure referred to by its
 --     @pGeometries@ or @ppGeometries@ members, if @geometryType@ is
---     'GEOMETRY_TYPE_DENSE_GEOMETRY_FORMAT_TRIANGLES_AMDX', the
---     @numTriangles@ member of the
---     'Vulkan.Extensions.VK_AMDX_dense_geometry_format.AccelerationStructureDenseGeometryFormatTrianglesDataAMDX'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkGeometryTypeNV VK_GEOMETRY_TYPE_DENSE_GEOMETRY_FORMAT_TRIANGLES_AMDX>,
+--     the @numTriangles@ member of the
+--     @VkAccelerationStructureDenseGeometryFormatTrianglesDataAMDX@
 --     structure in the @pNext@ chain /must/ have the same value which was
 --     specified when @srcAccelerationStructure@ was last built
 --
@@ -4359,9 +4356,9 @@ foreign import ccall
 --     'BUILD_ACCELERATION_STRUCTURE_MODE_UPDATE_KHR', then for each
 --     'AccelerationStructureGeometryKHR' structure referred to by its
 --     @pGeometries@ or @ppGeometries@ members, if @geometryType@ is
---     'GEOMETRY_TYPE_DENSE_GEOMETRY_FORMAT_TRIANGLES_AMDX', the
---     @numVertices@ member of the
---     'Vulkan.Extensions.VK_AMDX_dense_geometry_format.AccelerationStructureDenseGeometryFormatTrianglesDataAMDX'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkGeometryTypeNV VK_GEOMETRY_TYPE_DENSE_GEOMETRY_FORMAT_TRIANGLES_AMDX>,
+--     the @numVertices@ member of the
+--     @VkAccelerationStructureDenseGeometryFormatTrianglesDataAMDX@
 --     structure in the @pNext@ chain /must/ have the same value which was
 --     specified when @srcAccelerationStructure@ was last built
 --
@@ -4370,9 +4367,9 @@ foreign import ccall
 --     'BUILD_ACCELERATION_STRUCTURE_MODE_UPDATE_KHR', then for each
 --     'AccelerationStructureGeometryKHR' structure referred to by its
 --     @pGeometries@ or @ppGeometries@ members, if @geometryType@ is
---     'GEOMETRY_TYPE_DENSE_GEOMETRY_FORMAT_TRIANGLES_AMDX', the
---     @maxPrimitiveIndex@ member of the
---     'Vulkan.Extensions.VK_AMDX_dense_geometry_format.AccelerationStructureDenseGeometryFormatTrianglesDataAMDX'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkGeometryTypeNV VK_GEOMETRY_TYPE_DENSE_GEOMETRY_FORMAT_TRIANGLES_AMDX>,
+--     the @maxPrimitiveIndex@ member of the
+--     @VkAccelerationStructureDenseGeometryFormatTrianglesDataAMDX@
 --     structure in the @pNext@ chain /must/ have the same value which was
 --     specified when @srcAccelerationStructure@ was last built
 --
@@ -4381,9 +4378,9 @@ foreign import ccall
 --     'BUILD_ACCELERATION_STRUCTURE_MODE_UPDATE_KHR', then for each
 --     'AccelerationStructureGeometryKHR' structure referred to by its
 --     @pGeometries@ or @ppGeometries@ members, if @geometryType@ is
---     'GEOMETRY_TYPE_DENSE_GEOMETRY_FORMAT_TRIANGLES_AMDX', the
---     @maxGeometryIndex@ member of the
---     'Vulkan.Extensions.VK_AMDX_dense_geometry_format.AccelerationStructureDenseGeometryFormatTrianglesDataAMDX'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkGeometryTypeNV VK_GEOMETRY_TYPE_DENSE_GEOMETRY_FORMAT_TRIANGLES_AMDX>,
+--     the @maxGeometryIndex@ member of the
+--     @VkAccelerationStructureDenseGeometryFormatTrianglesDataAMDX@
 --     structure in the @pNext@ chain /must/ have the same value which was
 --     specified when @srcAccelerationStructure@ was last built
 --
@@ -4392,9 +4389,9 @@ foreign import ccall
 --     'BUILD_ACCELERATION_STRUCTURE_MODE_UPDATE_KHR', then for each
 --     'AccelerationStructureGeometryKHR' structure referred to by its
 --     @pGeometries@ or @ppGeometries@ members, if @geometryType@ is
---     'GEOMETRY_TYPE_DENSE_GEOMETRY_FORMAT_TRIANGLES_AMDX', the @format@
---     member of the
---     'Vulkan.Extensions.VK_AMDX_dense_geometry_format.AccelerationStructureDenseGeometryFormatTrianglesDataAMDX'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkGeometryTypeNV VK_GEOMETRY_TYPE_DENSE_GEOMETRY_FORMAT_TRIANGLES_AMDX>,
+--     the @format@ member of the
+--     @VkAccelerationStructureDenseGeometryFormatTrianglesDataAMDX@
 --     structure in the @pNext@ chain /must/ have the same value which was
 --     specified when @srcAccelerationStructure@ was last built
 --
@@ -4403,9 +4400,9 @@ foreign import ccall
 --     'BUILD_ACCELERATION_STRUCTURE_MODE_UPDATE_KHR', then for each
 --     'AccelerationStructureGeometryKHR' structure referred to by its
 --     @pGeometries@ or @ppGeometries@ members, if @geometryType@ is
---     'GEOMETRY_TYPE_DENSE_GEOMETRY_FORMAT_TRIANGLES_AMDX', the @dataSize@
---     member of the
---     'Vulkan.Extensions.VK_AMDX_dense_geometry_format.AccelerationStructureDenseGeometryFormatTrianglesDataAMDX'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkGeometryTypeNV VK_GEOMETRY_TYPE_DENSE_GEOMETRY_FORMAT_TRIANGLES_AMDX>,
+--     the @dataSize@ member of the
+--     @VkAccelerationStructureDenseGeometryFormatTrianglesDataAMDX@
 --     structure in the @pNext@ chain /must/ have the same value which was
 --     specified when @srcAccelerationStructure@ was last built
 --
@@ -4753,16 +4750,18 @@ foreign import ccall
 -- -   #VUID-vkCmdBuildAccelerationStructuresIndirectKHR-pInfos-11846# For
 --     each element of @pInfos@[i].@pGeometries@ or
 --     @pInfos@[i].@ppGeometries@ with a @geometryType@ of
---     'GEOMETRY_TYPE_SPHERES_NV', if
---     'Vulkan.Extensions.VK_NV_ray_tracing_linear_swept_spheres.AccelerationStructureGeometrySpheresDataNV'::@indexType@
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkGeometryTypeNV VK_GEOMETRY_TYPE_SPHERES_NV>,
+--     if
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccelerationStructureGeometrySpheresDataNV VkAccelerationStructureGeometrySpheresDataNV>::@indexType@
 --     is 'Vulkan.Core10.Enums.IndexType.INDEX_TYPE_NONE_KHR', then its
 --     @indexData.deviceAddress@ /must/ be 0
 --
 -- -   #VUID-vkCmdBuildAccelerationStructuresIndirectKHR-pInfos-11847# For
 --     each element of @pInfos@[i].@pGeometries@ or
 --     @pInfos@[i].@ppGeometries@ with a @geometryType@ of
---     'GEOMETRY_TYPE_SPHERES_NV', if
---     'Vulkan.Extensions.VK_NV_ray_tracing_linear_swept_spheres.AccelerationStructureGeometrySpheresDataNV'::@indexType@
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkGeometryTypeNV VK_GEOMETRY_TYPE_SPHERES_NV>,
+--     if
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccelerationStructureGeometrySpheresDataNV VkAccelerationStructureGeometrySpheresDataNV>::@indexType@
 --     is not 'Vulkan.Core10.Enums.IndexType.INDEX_TYPE_NONE_KHR', then its
 --     @indexData.deviceAddress@ /must/ be a valid
 --     'Vulkan.Core10.FundamentalTypes.DeviceAddress'
@@ -4770,30 +4769,32 @@ foreign import ccall
 -- -   #VUID-vkCmdBuildAccelerationStructuresIndirectKHR-pInfos-11848# For
 --     each element of @pInfos@[i].@pGeometries@ or
 --     @pInfos@[i].@ppGeometries@ with a @geometryType@ of
---     'GEOMETRY_TYPE_SPHERES_NV',
---     'Vulkan.Extensions.VK_NV_ray_tracing_linear_swept_spheres.AccelerationStructureGeometrySpheresDataNV'::@vertexData.deviceAddress@
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkGeometryTypeNV VK_GEOMETRY_TYPE_SPHERES_NV>,
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccelerationStructureGeometrySpheresDataNV VkAccelerationStructureGeometrySpheresDataNV>::@vertexData.deviceAddress@
 --     /must/ be a valid 'Vulkan.Core10.FundamentalTypes.DeviceAddress'
 --
 -- -   #VUID-vkCmdBuildAccelerationStructuresIndirectKHR-pInfos-11849# For
 --     each element of @pInfos@[i].@pGeometries@ or
 --     @pInfos@[i].@ppGeometries@ with a @geometryType@ of
---     'GEOMETRY_TYPE_SPHERES_NV',
---     'Vulkan.Extensions.VK_NV_ray_tracing_linear_swept_spheres.AccelerationStructureGeometrySpheresDataNV'::@radiusData.deviceAddress@
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkGeometryTypeNV VK_GEOMETRY_TYPE_SPHERES_NV>,
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccelerationStructureGeometrySpheresDataNV VkAccelerationStructureGeometrySpheresDataNV>::@radiusData.deviceAddress@
 --     /must/ be a valid 'Vulkan.Core10.FundamentalTypes.DeviceAddress'
 --
 -- -   #VUID-vkCmdBuildAccelerationStructuresIndirectKHR-pInfos-11850# For
 --     each element of @pInfos@[i].@pGeometries@ or
 --     @pInfos@[i].@ppGeometries@ with a @geometryType@ of
---     'GEOMETRY_TYPE_LINEAR_SWEPT_SPHERES_NV', if
---     'Vulkan.Extensions.VK_NV_ray_tracing_linear_swept_spheres.AccelerationStructureGeometryLinearSweptSpheresDataNV'::@indexType@
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkGeometryTypeNV VK_GEOMETRY_TYPE_LINEAR_SWEPT_SPHERES_NV>,
+--     if
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccelerationStructureGeometryLinearSweptSpheresDataNV VkAccelerationStructureGeometryLinearSweptSpheresDataNV>::@indexType@
 --     is 'Vulkan.Core10.Enums.IndexType.INDEX_TYPE_NONE_KHR', then its
 --     @indexData.deviceAddress@ /must/ be 0
 --
 -- -   #VUID-vkCmdBuildAccelerationStructuresIndirectKHR-pInfos-11851# For
 --     each element of @pInfos@[i].@pGeometries@ or
 --     @pInfos@[i].@ppGeometries@ with a @geometryType@ of
---     'GEOMETRY_TYPE_LINEAR_SWEPT_SPHERES_NV', if
---     'Vulkan.Extensions.VK_NV_ray_tracing_linear_swept_spheres.AccelerationStructureGeometryLinearSweptSpheresDataNV'::@indexType@
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkGeometryTypeNV VK_GEOMETRY_TYPE_LINEAR_SWEPT_SPHERES_NV>,
+--     if
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccelerationStructureGeometryLinearSweptSpheresDataNV VkAccelerationStructureGeometryLinearSweptSpheresDataNV>::@indexType@
 --     is not 'Vulkan.Core10.Enums.IndexType.INDEX_TYPE_NONE_KHR', then its
 --     @indexData.deviceAddress@ /must/ be a valid
 --     'Vulkan.Core10.FundamentalTypes.DeviceAddress'
@@ -4801,15 +4802,15 @@ foreign import ccall
 -- -   #VUID-vkCmdBuildAccelerationStructuresIndirectKHR-pInfos-11852# For
 --     each element of @pInfos@[i].@pGeometries@ or
 --     @pInfos@[i].@ppGeometries@ with a @geometryType@ of
---     'GEOMETRY_TYPE_LINEAR_SWEPT_SPHERES_NV',
---     'Vulkan.Extensions.VK_NV_ray_tracing_linear_swept_spheres.AccelerationStructureGeometryLinearSweptSpheresDataNV'::@vertexData.deviceAddress@
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkGeometryTypeNV VK_GEOMETRY_TYPE_LINEAR_SWEPT_SPHERES_NV>,
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccelerationStructureGeometryLinearSweptSpheresDataNV VkAccelerationStructureGeometryLinearSweptSpheresDataNV>::@vertexData.deviceAddress@
 --     /must/ be a valid 'Vulkan.Core10.FundamentalTypes.DeviceAddress'
 --
 -- -   #VUID-vkCmdBuildAccelerationStructuresIndirectKHR-pInfos-11853# For
 --     each element of @pInfos@[i].@pGeometries@ or
 --     @pInfos@[i].@ppGeometries@ with a @geometryType@ of
---     'GEOMETRY_TYPE_LINEAR_SWEPT_SPHERES_NV',
---     'Vulkan.Extensions.VK_NV_ray_tracing_linear_swept_spheres.AccelerationStructureGeometryLinearSweptSpheresDataNV'::@radiusData.deviceAddress@
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkGeometryTypeNV VK_GEOMETRY_TYPE_LINEAR_SWEPT_SPHERES_NV>,
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccelerationStructureGeometryLinearSweptSpheresDataNV VkAccelerationStructureGeometryLinearSweptSpheresDataNV>::@radiusData.deviceAddress@
 --     /must/ be a valid 'Vulkan.Core10.FundamentalTypes.DeviceAddress'
 --
 -- -   #VUID-vkCmdBuildAccelerationStructuresIndirectKHR-pIndirectDeviceAddresses-03646#
@@ -5249,9 +5250,9 @@ foreign import ccall
 --     'BUILD_ACCELERATION_STRUCTURE_MODE_UPDATE_KHR', then for each
 --     'AccelerationStructureGeometryKHR' structure referred to by its
 --     @pGeometries@ or @ppGeometries@ members, if @geometryType@ is
---     'GEOMETRY_TYPE_DENSE_GEOMETRY_FORMAT_TRIANGLES_AMDX', the
---     @numTriangles@ member of the
---     'Vulkan.Extensions.VK_AMDX_dense_geometry_format.AccelerationStructureDenseGeometryFormatTrianglesDataAMDX'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkGeometryTypeNV VK_GEOMETRY_TYPE_DENSE_GEOMETRY_FORMAT_TRIANGLES_AMDX>,
+--     the @numTriangles@ member of the
+--     @VkAccelerationStructureDenseGeometryFormatTrianglesDataAMDX@
 --     structure in the @pNext@ chain /must/ have the same value which was
 --     specified when @srcAccelerationStructure@ was last built
 --
@@ -5260,9 +5261,9 @@ foreign import ccall
 --     'BUILD_ACCELERATION_STRUCTURE_MODE_UPDATE_KHR', then for each
 --     'AccelerationStructureGeometryKHR' structure referred to by its
 --     @pGeometries@ or @ppGeometries@ members, if @geometryType@ is
---     'GEOMETRY_TYPE_DENSE_GEOMETRY_FORMAT_TRIANGLES_AMDX', the
---     @numVertices@ member of the
---     'Vulkan.Extensions.VK_AMDX_dense_geometry_format.AccelerationStructureDenseGeometryFormatTrianglesDataAMDX'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkGeometryTypeNV VK_GEOMETRY_TYPE_DENSE_GEOMETRY_FORMAT_TRIANGLES_AMDX>,
+--     the @numVertices@ member of the
+--     @VkAccelerationStructureDenseGeometryFormatTrianglesDataAMDX@
 --     structure in the @pNext@ chain /must/ have the same value which was
 --     specified when @srcAccelerationStructure@ was last built
 --
@@ -5271,9 +5272,9 @@ foreign import ccall
 --     'BUILD_ACCELERATION_STRUCTURE_MODE_UPDATE_KHR', then for each
 --     'AccelerationStructureGeometryKHR' structure referred to by its
 --     @pGeometries@ or @ppGeometries@ members, if @geometryType@ is
---     'GEOMETRY_TYPE_DENSE_GEOMETRY_FORMAT_TRIANGLES_AMDX', the
---     @maxPrimitiveIndex@ member of the
---     'Vulkan.Extensions.VK_AMDX_dense_geometry_format.AccelerationStructureDenseGeometryFormatTrianglesDataAMDX'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkGeometryTypeNV VK_GEOMETRY_TYPE_DENSE_GEOMETRY_FORMAT_TRIANGLES_AMDX>,
+--     the @maxPrimitiveIndex@ member of the
+--     @VkAccelerationStructureDenseGeometryFormatTrianglesDataAMDX@
 --     structure in the @pNext@ chain /must/ have the same value which was
 --     specified when @srcAccelerationStructure@ was last built
 --
@@ -5282,9 +5283,9 @@ foreign import ccall
 --     'BUILD_ACCELERATION_STRUCTURE_MODE_UPDATE_KHR', then for each
 --     'AccelerationStructureGeometryKHR' structure referred to by its
 --     @pGeometries@ or @ppGeometries@ members, if @geometryType@ is
---     'GEOMETRY_TYPE_DENSE_GEOMETRY_FORMAT_TRIANGLES_AMDX', the
---     @maxGeometryIndex@ member of the
---     'Vulkan.Extensions.VK_AMDX_dense_geometry_format.AccelerationStructureDenseGeometryFormatTrianglesDataAMDX'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkGeometryTypeNV VK_GEOMETRY_TYPE_DENSE_GEOMETRY_FORMAT_TRIANGLES_AMDX>,
+--     the @maxGeometryIndex@ member of the
+--     @VkAccelerationStructureDenseGeometryFormatTrianglesDataAMDX@
 --     structure in the @pNext@ chain /must/ have the same value which was
 --     specified when @srcAccelerationStructure@ was last built
 --
@@ -5293,9 +5294,9 @@ foreign import ccall
 --     'BUILD_ACCELERATION_STRUCTURE_MODE_UPDATE_KHR', then for each
 --     'AccelerationStructureGeometryKHR' structure referred to by its
 --     @pGeometries@ or @ppGeometries@ members, if @geometryType@ is
---     'GEOMETRY_TYPE_DENSE_GEOMETRY_FORMAT_TRIANGLES_AMDX', the @format@
---     member of the
---     'Vulkan.Extensions.VK_AMDX_dense_geometry_format.AccelerationStructureDenseGeometryFormatTrianglesDataAMDX'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkGeometryTypeNV VK_GEOMETRY_TYPE_DENSE_GEOMETRY_FORMAT_TRIANGLES_AMDX>,
+--     the @format@ member of the
+--     @VkAccelerationStructureDenseGeometryFormatTrianglesDataAMDX@
 --     structure in the @pNext@ chain /must/ have the same value which was
 --     specified when @srcAccelerationStructure@ was last built
 --
@@ -5304,9 +5305,9 @@ foreign import ccall
 --     'BUILD_ACCELERATION_STRUCTURE_MODE_UPDATE_KHR', then for each
 --     'AccelerationStructureGeometryKHR' structure referred to by its
 --     @pGeometries@ or @ppGeometries@ members, if @geometryType@ is
---     'GEOMETRY_TYPE_DENSE_GEOMETRY_FORMAT_TRIANGLES_AMDX', the @dataSize@
---     member of the
---     'Vulkan.Extensions.VK_AMDX_dense_geometry_format.AccelerationStructureDenseGeometryFormatTrianglesDataAMDX'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkGeometryTypeNV VK_GEOMETRY_TYPE_DENSE_GEOMETRY_FORMAT_TRIANGLES_AMDX>,
+--     the @dataSize@ member of the
+--     @VkAccelerationStructureDenseGeometryFormatTrianglesDataAMDX@
 --     structure in the @pNext@ chain /must/ have the same value which was
 --     specified when @srcAccelerationStructure@ was last built
 --
@@ -5475,9 +5476,9 @@ foreign import ccall
 -- -   #VUID-vkBuildAccelerationStructuresKHR-pInfos-04930# For each
 --     element of @pInfos@[i].@pGeometries@ or @pInfos@[i].@ppGeometries@
 --     with a @geometryType@ of 'GEOMETRY_TYPE_INSTANCES_KHR' with
---     'BUILD_ACCELERATION_STRUCTURE_MOTION_BIT_NV' set, each
---     @accelerationStructureReference@ in any structure in
---     'Vulkan.Extensions.VK_NV_ray_tracing_motion_blur.AccelerationStructureMotionInstanceNV'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkBuildAccelerationStructureFlagBitsNV VK_BUILD_ACCELERATION_STRUCTURE_MOTION_BIT_NV>
+--     set, each @accelerationStructureReference@ in any structure in
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccelerationStructureMotionInstanceNV VkAccelerationStructureMotionInstanceNV>
 --     value in @geometry.instances.data.hostAddress@ /must/ be a valid
 --     'Vulkan.Extensions.Handles.AccelerationStructureKHR' object
 --
@@ -5485,7 +5486,7 @@ foreign import ccall
 --     element of @pInfos@[i].@pGeometries@ or @pInfos@[i].@ppGeometries@
 --     with a @geometryType@ of 'GEOMETRY_TYPE_TRIANGLES_KHR', if there is
 --     an instance of
---     'Vulkan.Extensions.VK_NV_ray_tracing_motion_blur.AccelerationStructureGeometryMotionTrianglesDataNV'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccelerationStructureGeometryMotionTrianglesDataNV VkAccelerationStructureGeometryMotionTrianglesDataNV>
 --     in the @geometry.triangles.pNext@ chain, then its
 --     @vertexData.hostAddress@ /must/ not be 0
 --
@@ -5517,60 +5518,68 @@ foreign import ccall
 --
 -- -   #VUID-vkBuildAccelerationStructuresKHR-pInfos-11822# For each
 --     element of @pInfos@[i].@pGeometries@ or @pInfos@[i].@ppGeometries@
---     with a @geometryType@ of 'GEOMETRY_TYPE_SPHERES_NV',
---     'Vulkan.Extensions.VK_NV_ray_tracing_linear_swept_spheres.AccelerationStructureGeometrySpheresDataNV'::@indexType@
+--     with a @geometryType@ of
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkGeometryTypeNV VK_GEOMETRY_TYPE_SPHERES_NV>,
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccelerationStructureGeometrySpheresDataNV VkAccelerationStructureGeometrySpheresDataNV>::@indexType@
 --     is 'Vulkan.Core10.Enums.IndexType.INDEX_TYPE_NONE_KHR', then its
 --     @indexData.hostAddress@ /must/ be 0
 --
 -- -   #VUID-vkBuildAccelerationStructuresKHR-pInfos-11823# For each
 --     element of @pInfos@[i].@pGeometries@ or @pInfos@[i].@ppGeometries@
---     with a @geometryType@ of 'GEOMETRY_TYPE_SPHERES_NV',
---     'Vulkan.Extensions.VK_NV_ray_tracing_linear_swept_spheres.AccelerationStructureGeometrySpheresDataNV'::@indexType@
+--     with a @geometryType@ of
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkGeometryTypeNV VK_GEOMETRY_TYPE_SPHERES_NV>,
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccelerationStructureGeometrySpheresDataNV VkAccelerationStructureGeometrySpheresDataNV>::@indexType@
 --     is not 'Vulkan.Core10.Enums.IndexType.INDEX_TYPE_NONE_KHR', then its
 --     @indexData.hostAddress@ /must/ not be 0
 --
 -- -   #VUID-vkBuildAccelerationStructuresKHR-pInfos-11824# For each
 --     element of @pInfos@[i].@pGeometries@ or @pInfos@[i].@ppGeometries@
---     with a @geometryType@ of 'GEOMETRY_TYPE_SPHERES_NV',
---     'Vulkan.Extensions.VK_NV_ray_tracing_linear_swept_spheres.AccelerationStructureGeometrySpheresDataNV'::@vertexData.hostAddress@
+--     with a @geometryType@ of
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkGeometryTypeNV VK_GEOMETRY_TYPE_SPHERES_NV>,
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccelerationStructureGeometrySpheresDataNV VkAccelerationStructureGeometrySpheresDataNV>::@vertexData.hostAddress@
 --     /must/ not be 0
 --
 -- -   #VUID-vkBuildAccelerationStructuresKHR-pInfos-11825# For each
 --     element of @pInfos@[i].@pGeometries@ or @pInfos@[i].@ppGeometries@
---     with a @geometryType@ of 'GEOMETRY_TYPE_SPHERES_NV',
---     'Vulkan.Extensions.VK_NV_ray_tracing_linear_swept_spheres.AccelerationStructureGeometrySpheresDataNV'::@radiusData.hostAddress@
+--     with a @geometryType@ of
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkGeometryTypeNV VK_GEOMETRY_TYPE_SPHERES_NV>,
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccelerationStructureGeometrySpheresDataNV VkAccelerationStructureGeometrySpheresDataNV>::@radiusData.hostAddress@
 --     /must/ not be 0
 --
 -- -   #VUID-vkBuildAccelerationStructuresKHR-pInfos-11826# For each
 --     element of @pInfos@[i].@pGeometries@ or @pInfos@[i].@ppGeometries@
---     with a @geometryType@ of 'GEOMETRY_TYPE_LINEAR_SWEPT_SPHERES_NV',
---     'Vulkan.Extensions.VK_NV_ray_tracing_linear_swept_spheres.AccelerationStructureGeometryLinearSweptSpheresDataNV'::@indexType@
+--     with a @geometryType@ of
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkGeometryTypeNV VK_GEOMETRY_TYPE_LINEAR_SWEPT_SPHERES_NV>,
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccelerationStructureGeometryLinearSweptSpheresDataNV VkAccelerationStructureGeometryLinearSweptSpheresDataNV>::@indexType@
 --     is 'Vulkan.Core10.Enums.IndexType.INDEX_TYPE_NONE_KHR', then its
 --     @indexData.hostAddress@ /must/ be 0
 --
 -- -   #VUID-vkBuildAccelerationStructuresKHR-pInfos-11827# For each
 --     element of @pInfos@[i].@pGeometries@ or @pInfos@[i].@ppGeometries@
---     with a @geometryType@ of 'GEOMETRY_TYPE_LINEAR_SWEPT_SPHERES_NV',
---     'Vulkan.Extensions.VK_NV_ray_tracing_linear_swept_spheres.AccelerationStructureGeometryLinearSweptSpheresDataNV'::@indexType@
+--     with a @geometryType@ of
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkGeometryTypeNV VK_GEOMETRY_TYPE_LINEAR_SWEPT_SPHERES_NV>,
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccelerationStructureGeometryLinearSweptSpheresDataNV VkAccelerationStructureGeometryLinearSweptSpheresDataNV>::@indexType@
 --     is not 'Vulkan.Core10.Enums.IndexType.INDEX_TYPE_NONE_KHR', then its
 --     @indexData.hostAddress@ /must/ not be 0
 --
 -- -   #VUID-vkBuildAccelerationStructuresKHR-pInfos-11828# For each
 --     element of @pInfos@[i].@pGeometries@ or @pInfos@[i].@ppGeometries@
---     with a @geometryType@ of 'GEOMETRY_TYPE_LINEAR_SWEPT_SPHERES_NV',
---     'Vulkan.Extensions.VK_NV_ray_tracing_linear_swept_spheres.AccelerationStructureGeometryLinearSweptSpheresDataNV'::@vertexData.hostAddress@
+--     with a @geometryType@ of
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkGeometryTypeNV VK_GEOMETRY_TYPE_LINEAR_SWEPT_SPHERES_NV>,
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccelerationStructureGeometryLinearSweptSpheresDataNV VkAccelerationStructureGeometryLinearSweptSpheresDataNV>::@vertexData.hostAddress@
 --     /must/ not be 0
 --
 -- -   #VUID-vkBuildAccelerationStructuresKHR-pInfos-11829# For each
 --     element of @pInfos@[i].@pGeometries@ or @pInfos@[i].@ppGeometries@
---     with a @geometryType@ of 'GEOMETRY_TYPE_LINEAR_SWEPT_SPHERES_NV',
---     'Vulkan.Extensions.VK_NV_ray_tracing_linear_swept_spheres.AccelerationStructureGeometryLinearSweptSpheresDataNV'::@radiusData.hostAddress@
+--     with a @geometryType@ of
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkGeometryTypeNV VK_GEOMETRY_TYPE_LINEAR_SWEPT_SPHERES_NV>,
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccelerationStructureGeometryLinearSweptSpheresDataNV VkAccelerationStructureGeometryLinearSweptSpheresDataNV>::@radiusData.hostAddress@
 --     /must/ not be 0
 --
 -- -   #VUID-vkBuildAccelerationStructuresKHR-pInfos-10893# For each
 --     element of @pInfos@[i].@pGeometries@ or @pInfos@[i].@ppGeometries@,
 --     @geometryType@ /must/ not be
---     'GEOMETRY_TYPE_DENSE_GEOMETRY_FORMAT_TRIANGLES_AMDX'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkGeometryTypeNV VK_GEOMETRY_TYPE_DENSE_GEOMETRY_FORMAT_TRIANGLES_AMDX>
 --
 -- == Valid Usage (Implicit)
 --
@@ -5863,41 +5872,41 @@ foreign import ccall
 --
 --     -   For each element of either @pGeometries@ or @ppGeometries@ at a
 --         given index, with a @geometryType@ member equal to
---         'GEOMETRY_TYPE_DENSE_GEOMETRY_FORMAT_TRIANGLES_AMDX', the
---         @numTriangles@ member of the
---         'Vulkan.Extensions.VK_AMDX_dense_geometry_format.AccelerationStructureDenseGeometryFormatTrianglesDataAMDX'
+--         <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkGeometryTypeNV VK_GEOMETRY_TYPE_DENSE_GEOMETRY_FORMAT_TRIANGLES_AMDX>,
+--         the @numTriangles@ member of the
+--         <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccelerationStructureDenseGeometryFormatTrianglesDataAMDX VkAccelerationStructureDenseGeometryFormatTrianglesDataAMDX>
 --         structure in the @pNext@ chain is less than or equal to the
 --         corresponding member of the same element in @pBuildInfo@
 --
 --     -   For each element of either @pGeometries@ or @ppGeometries@ at a
 --         given index, with a @geometryType@ member equal to
---         'GEOMETRY_TYPE_DENSE_GEOMETRY_FORMAT_TRIANGLES_AMDX', the
---         @numVertices@ member of the
---         'Vulkan.Extensions.VK_AMDX_dense_geometry_format.AccelerationStructureDenseGeometryFormatTrianglesDataAMDX'
+--         <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkGeometryTypeNV VK_GEOMETRY_TYPE_DENSE_GEOMETRY_FORMAT_TRIANGLES_AMDX>,
+--         the @numVertices@ member of the
+--         <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccelerationStructureDenseGeometryFormatTrianglesDataAMDX VkAccelerationStructureDenseGeometryFormatTrianglesDataAMDX>
 --         structure in the @pNext@ chain is less than or equal to the
 --         corresponding member of the same element in @pBuildInfo@
 --
 --     -   For each element of either @pGeometries@ or @ppGeometries@ at a
 --         given index, with a @geometryType@ member equal to
---         'GEOMETRY_TYPE_DENSE_GEOMETRY_FORMAT_TRIANGLES_AMDX', the
---         @maxPrimitiveIndex@ member of the
---         'Vulkan.Extensions.VK_AMDX_dense_geometry_format.AccelerationStructureDenseGeometryFormatTrianglesDataAMDX'
+--         <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkGeometryTypeNV VK_GEOMETRY_TYPE_DENSE_GEOMETRY_FORMAT_TRIANGLES_AMDX>,
+--         the @maxPrimitiveIndex@ member of the
+--         <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccelerationStructureDenseGeometryFormatTrianglesDataAMDX VkAccelerationStructureDenseGeometryFormatTrianglesDataAMDX>
 --         structure in the @pNext@ chain is less than or equal to the
 --         corresponding member of the same element in @pBuildInfo@
 --
 --     -   For each element of either @pGeometries@ or @ppGeometries@ at a
 --         given index, with a @geometryType@ member equal to
---         'GEOMETRY_TYPE_DENSE_GEOMETRY_FORMAT_TRIANGLES_AMDX', the
---         @maxGeometryIndex@ member of the
---         'Vulkan.Extensions.VK_AMDX_dense_geometry_format.AccelerationStructureDenseGeometryFormatTrianglesDataAMDX'
+--         <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkGeometryTypeNV VK_GEOMETRY_TYPE_DENSE_GEOMETRY_FORMAT_TRIANGLES_AMDX>,
+--         the @maxGeometryIndex@ member of the
+--         <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccelerationStructureDenseGeometryFormatTrianglesDataAMDX VkAccelerationStructureDenseGeometryFormatTrianglesDataAMDX>
 --         structure in the @pNext@ chain is less than or equal to the
 --         corresponding member of the same element in @pBuildInfo@
 --
 --     -   For each element of either @pGeometries@ or @ppGeometries@ at a
 --         given index, with a @geometryType@ member equal to
---         'GEOMETRY_TYPE_DENSE_GEOMETRY_FORMAT_TRIANGLES_AMDX', the
---         @format@ member of the
---         'Vulkan.Extensions.VK_AMDX_dense_geometry_format.AccelerationStructureDenseGeometryFormatTrianglesDataAMDX'
+--         <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkGeometryTypeNV VK_GEOMETRY_TYPE_DENSE_GEOMETRY_FORMAT_TRIANGLES_AMDX>,
+--         the @format@ member of the
+--         <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccelerationStructureDenseGeometryFormatTrianglesDataAMDX VkAccelerationStructureDenseGeometryFormatTrianglesDataAMDX>
 --         structure in the @pNext@ chain is equal to the corresponding
 --         member of the same element in @pBuildInfo@
 --
@@ -5918,9 +5927,9 @@ foreign import ccall
 --     -   For each element of either @pGeometries@ or @ppGeometries@ at a
 --         given index, with a @geometryType@ member equal to
 --         'GEOMETRY_TYPE_TRIANGLES_KHR', if the @pNext@ chain contains
---         'Vulkan.Extensions.VK_NV_displacement_micromap.AccelerationStructureTrianglesDisplacementMicromapNV'
+--         <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccelerationStructureTrianglesDisplacementMicromapNV VkAccelerationStructureTrianglesDisplacementMicromapNV>
 --         the corresponding member of @pBuildInfo@ also contains
---         'Vulkan.Extensions.VK_NV_displacement_micromap.AccelerationStructureTrianglesDisplacementMicromapNV'
+--         <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccelerationStructureTrianglesDisplacementMicromapNV VkAccelerationStructureTrianglesDisplacementMicromapNV>
 --         and with an equivalent @micromap@.
 --
 -- -   For each 'AccelerationStructureBuildRangeInfoKHR' corresponding to
@@ -6280,7 +6289,7 @@ instance Zero PhysicalDeviceAccelerationStructureFeaturesKHR where
 --
 -- Limits specified by this structure /must/ match those specified with the
 -- same name in
--- 'Vulkan.Extensions.VK_NV_ray_tracing.PhysicalDeviceRayTracingPropertiesNV'.
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPhysicalDeviceRayTracingPropertiesNV VkPhysicalDeviceRayTracingPropertiesNV>.
 --
 -- == Structure Chaining
 --
@@ -6461,8 +6470,8 @@ instance Zero PhysicalDeviceAccelerationStructurePropertiesKHR where
 --     Each @pNext@ member of any structure (including this one) in the
 --     @pNext@ chain /must/ be either @NULL@ or a pointer to a valid
 --     instance of
---     'Vulkan.Extensions.VK_NV_ray_tracing_motion_blur.AccelerationStructureGeometryMotionTrianglesDataNV',
---     'Vulkan.Extensions.VK_NV_displacement_micromap.AccelerationStructureTrianglesDisplacementMicromapNV',
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccelerationStructureGeometryMotionTrianglesDataNV VkAccelerationStructureGeometryMotionTrianglesDataNV>,
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccelerationStructureTrianglesDisplacementMicromapNV VkAccelerationStructureTrianglesDisplacementMicromapNV>,
 --     'Vulkan.Extensions.VK_EXT_opacity_micromap.AccelerationStructureTrianglesOpacityMicromapEXT',
 --     or
 --     'Vulkan.Extensions.VK_KHR_opacity_micromap.AccelerationStructureTrianglesOpacityMicromapKHR'
@@ -6525,10 +6534,8 @@ instance Extensible AccelerationStructureGeometryTrianglesDataKHR where
   getNext AccelerationStructureGeometryTrianglesDataKHR{..} = next
   extends :: forall e b proxy. Typeable e => proxy e -> (Extends AccelerationStructureGeometryTrianglesDataKHR e => b) -> Maybe b
   extends _ f
-    | Just Refl <- eqT @e @AccelerationStructureTrianglesDisplacementMicromapNV = Just f
     | Just Refl <- eqT @e @AccelerationStructureTrianglesOpacityMicromapEXT = Just f
     | Just Refl <- eqT @e @AccelerationStructureTrianglesOpacityMicromapKHR = Just f
-    | Just Refl <- eqT @e @AccelerationStructureGeometryMotionTrianglesDataNV = Just f
     | otherwise = Nothing
 
 instance ( Extendss AccelerationStructureGeometryTrianglesDataKHR es
@@ -6650,10 +6657,10 @@ data AccelerationStructureGeometryInstancesDataKHR = AccelerationStructureGeomet
     -- <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#acceleration-structure-motion-instances motion instances>
     -- if @arrayOfPointers@ is 'Vulkan.Core10.FundamentalTypes.TRUE', or the
     -- address of an array of 'AccelerationStructureInstanceKHR' or
-    -- 'Vulkan.Extensions.VK_NV_ray_tracing_motion_blur.AccelerationStructureMotionInstanceNV'
+    -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccelerationStructureMotionInstanceNV VkAccelerationStructureMotionInstanceNV>
     -- structures. Addresses and 'AccelerationStructureInstanceKHR' structures
     -- are tightly packed.
-    -- 'Vulkan.Extensions.VK_NV_ray_tracing_motion_blur.AccelerationStructureMotionInstanceNV'
+    -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccelerationStructureMotionInstanceNV VkAccelerationStructureMotionInstanceNV>
     -- structures have a stride of 160 bytes.
     data' :: DeviceOrHostAddressConstKHR
   }
@@ -6710,11 +6717,11 @@ instance Zero AccelerationStructureGeometryInstancesDataKHR where
 -- -   #VUID-VkAccelerationStructureGeometryKHR-pNext-pNext# Each @pNext@
 --     member of any structure (including this one) in the @pNext@ chain
 --     /must/ be either @NULL@ or a pointer to a valid instance of
---     'Vulkan.Extensions.VK_AMDX_dense_geometry_format.AccelerationStructureDenseGeometryFormatTrianglesDataAMDX',
---     'Vulkan.Extensions.VK_NV_ray_tracing_linear_swept_spheres.AccelerationStructureGeometryLinearSweptSpheresDataNV',
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccelerationStructureDenseGeometryFormatTrianglesDataAMDX VkAccelerationStructureDenseGeometryFormatTrianglesDataAMDX>,
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccelerationStructureGeometryLinearSweptSpheresDataNV VkAccelerationStructureGeometryLinearSweptSpheresDataNV>,
 --     'Vulkan.Extensions.VK_KHR_opacity_micromap.AccelerationStructureGeometryMicromapDataKHR',
 --     or
---     'Vulkan.Extensions.VK_NV_ray_tracing_linear_swept_spheres.AccelerationStructureGeometrySpheresDataNV'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccelerationStructureGeometrySpheresDataNV VkAccelerationStructureGeometrySpheresDataNV>
 --
 -- -   #VUID-VkAccelerationStructureGeometryKHR-sType-unique# The @sType@
 --     value of each structure in the @pNext@ chain /must/ be unique
@@ -6772,10 +6779,7 @@ instance Extensible AccelerationStructureGeometryKHR where
   getNext AccelerationStructureGeometryKHR{..} = next
   extends :: forall e b proxy. Typeable e => proxy e -> (Extends AccelerationStructureGeometryKHR e => b) -> Maybe b
   extends _ f
-    | Just Refl <- eqT @e @(AccelerationStructureDenseGeometryFormatTrianglesDataAMDX '[]) = Just f
     | Just Refl <- eqT @e @AccelerationStructureGeometryMicromapDataKHR = Just f
-    | Just Refl <- eqT @e @AccelerationStructureGeometrySpheresDataNV = Just f
-    | Just Refl <- eqT @e @AccelerationStructureGeometryLinearSweptSpheresDataNV = Just f
     | otherwise = Nothing
 
 instance ( Extendss AccelerationStructureGeometryKHR es
@@ -6827,29 +6831,31 @@ instance es ~ '[] => Zero (AccelerationStructureGeometryKHR es) where
 -- The geometry index is available to ray queries via the
 -- @OpRayQueryGetIntersectionGeometryIndexKHR@ instruction.
 --
--- Setting 'BUILD_ACCELERATION_STRUCTURE_MOTION_BIT_NV' in @flags@
--- indicates that this build is a motion top level acceleration structure.
--- A motion top level uses instances of format
--- 'Vulkan.Extensions.VK_NV_ray_tracing_motion_blur.AccelerationStructureMotionInstanceNV'
+-- Setting
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkBuildAccelerationStructureFlagBitsNV VK_BUILD_ACCELERATION_STRUCTURE_MOTION_BIT_NV>
+-- in @flags@ indicates that this build is a motion top level acceleration
+-- structure. A motion top level uses instances of format
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccelerationStructureMotionInstanceNV VkAccelerationStructureMotionInstanceNV>
 -- if 'AccelerationStructureGeometryInstancesDataKHR'::@arrayOfPointers@ is
 -- 'Vulkan.Core10.FundamentalTypes.FALSE'.
 --
 -- If 'AccelerationStructureGeometryInstancesDataKHR'::@arrayOfPointers@ is
 -- 'Vulkan.Core10.FundamentalTypes.TRUE', the pointer for each element of
 -- the array of instance pointers consists of 4 bits of
--- 'Vulkan.Extensions.VK_NV_ray_tracing_motion_blur.AccelerationStructureMotionInstanceTypeNV'
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccelerationStructureMotionInstanceTypeNV VkAccelerationStructureMotionInstanceTypeNV>
 -- in the low 4 bits of the pointer identifying the type of structure at
 -- the pointer. The device address accessed is the value in the array with
 -- the low 4 bits set to zero. The structure at the pointer is one of
 -- 'AccelerationStructureInstanceKHR',
--- 'Vulkan.Extensions.VK_NV_ray_tracing_motion_blur.AccelerationStructureMatrixMotionInstanceNV'
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccelerationStructureMatrixMotionInstanceNV VkAccelerationStructureMatrixMotionInstanceNV>
 -- or
--- 'Vulkan.Extensions.VK_NV_ray_tracing_motion_blur.AccelerationStructureSRTMotionInstanceNV',
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccelerationStructureSRTMotionInstanceNV VkAccelerationStructureSRTMotionInstanceNV>,
 -- depending on the type value encoded in the low 4 bits.
 --
 -- A top level acceleration structure with either motion instances or
 -- vertex motion in its instances /must/ set
--- 'BUILD_ACCELERATION_STRUCTURE_MOTION_BIT_NV' in @flags@.
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkBuildAccelerationStructureFlagBitsNV VK_BUILD_ACCELERATION_STRUCTURE_MOTION_BIT_NV>
+-- in @flags@.
 --
 -- Members @srcAccelerationStructure@ and @dstAccelerationStructure@ /may/
 -- be the same or different for an update operation (when @mode@ is
@@ -6893,8 +6899,8 @@ instance es ~ '[] => Zero (AccelerationStructureGeometryKHR es) where
 -- -   #VUID-VkAccelerationStructureBuildGeometryInfoKHR-type-10884# If
 --     @type@ is 'ACCELERATION_STRUCTURE_TYPE_BOTTOM_LEVEL_KHR' and the
 --     @geometryType@ member of either @pGeometries@ or @ppGeometries@ is
---     'GEOMETRY_TYPE_DENSE_GEOMETRY_FORMAT_TRIANGLES_AMDX', then
---     @geometryCount@ /must/ be @1@
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkGeometryTypeNV VK_GEOMETRY_TYPE_DENSE_GEOMETRY_FORMAT_TRIANGLES_AMDX>,
+--     then @geometryCount@ /must/ be @1@
 --
 -- -   #VUID-VkAccelerationStructureBuildGeometryInfoKHR-type-03794# If
 --     @type@ is 'ACCELERATION_STRUCTURE_TYPE_BOTTOM_LEVEL_KHR' and the
@@ -6918,20 +6924,22 @@ instance es ~ '[] => Zero (AccelerationStructureGeometryKHR es) where
 --
 -- -   #VUID-VkAccelerationStructureBuildGeometryInfoKHR-dstAccelerationStructure-04927#
 --     If @dstAccelerationStructure@ was created with
---     'ACCELERATION_STRUCTURE_CREATE_MOTION_BIT_NV' set in
---     'AccelerationStructureCreateInfoKHR'::@createFlags@,
---     'BUILD_ACCELERATION_STRUCTURE_MOTION_BIT_NV' /must/ be set in
---     @flags@
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccelerationStructureCreateFlagBitsKHR VK_ACCELERATION_STRUCTURE_CREATE_MOTION_BIT_NV>
+--     set in 'AccelerationStructureCreateInfoKHR'::@createFlags@,
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkBuildAccelerationStructureFlagBitsNV VK_BUILD_ACCELERATION_STRUCTURE_MOTION_BIT_NV>
+--     /must/ be set in @flags@
 --
 -- -   #VUID-VkAccelerationStructureBuildGeometryInfoKHR-flags-04928# If
---     'BUILD_ACCELERATION_STRUCTURE_MOTION_BIT_NV' is set in @flags@,
---     @dstAccelerationStructure@ /must/ have been created with
---     'ACCELERATION_STRUCTURE_CREATE_MOTION_BIT_NV' set in
---     'AccelerationStructureCreateInfoKHR'::@createFlags@
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkBuildAccelerationStructureFlagBitsNV VK_BUILD_ACCELERATION_STRUCTURE_MOTION_BIT_NV>
+--     is set in @flags@, @dstAccelerationStructure@ /must/ have been
+--     created with
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccelerationStructureCreateFlagBitsKHR VK_ACCELERATION_STRUCTURE_CREATE_MOTION_BIT_NV>
+--     set in 'AccelerationStructureCreateInfoKHR'::@createFlags@
 --
 -- -   #VUID-VkAccelerationStructureBuildGeometryInfoKHR-flags-04929# If
---     'BUILD_ACCELERATION_STRUCTURE_MOTION_BIT_NV' is set in @flags@,
---     @type@ /must/ not be 'ACCELERATION_STRUCTURE_TYPE_GENERIC_KHR'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkBuildAccelerationStructureFlagBitsNV VK_BUILD_ACCELERATION_STRUCTURE_MOTION_BIT_NV>
+--     is set in @flags@, @type@ /must/ not be
+--     'ACCELERATION_STRUCTURE_TYPE_GENERIC_KHR'
 --
 -- -   #VUID-VkAccelerationStructureBuildGeometryInfoKHR-flags-11558# If
 --     @flags@ has the
@@ -7218,54 +7226,56 @@ instance Zero AccelerationStructureBuildGeometryInfoKHR where
 --     'AccelerationStructureGeometryAabbsDataKHR'::@data@, starting at an
 --     offset of @primitiveOffset@.
 --
--- -   For geometries of type 'GEOMETRY_TYPE_SPHERES_NV', @primitiveCount@
---     is the number of spheres to be built, where each sphere is treated
---     as 1 vertex.
+-- -   For geometries of type
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkGeometryTypeNV VK_GEOMETRY_TYPE_SPHERES_NV>,
+--     @primitiveCount@ is the number of spheres to be built, where each
+--     sphere is treated as 1 vertex.
 --
 --     -   If the geometry uses indices, @primitiveCount@ indices are
 --         consumed from
---         'Vulkan.Extensions.VK_NV_ray_tracing_linear_swept_spheres.AccelerationStructureGeometrySpheresDataNV'::@indexData@,
+--         <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccelerationStructureGeometrySpheresDataNV VkAccelerationStructureGeometrySpheresDataNV>::@indexData@,
 --         starting at an offset of @primitiveOffset@. The value of
 --         @firstVertex@ is added to the index values before fetching
 --         vertices and radii.
 --
 --     -   If the geometry does not use indices, @primitiveCount@ vertices
 --         and radii are consumed from
---         'Vulkan.Extensions.VK_NV_ray_tracing_linear_swept_spheres.AccelerationStructureGeometrySpheresDataNV'::@vertexData@,
+--         <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccelerationStructureGeometrySpheresDataNV VkAccelerationStructureGeometrySpheresDataNV>::@vertexData@,
 --         starting at an offset of @primitiveOffset@ +
---         'Vulkan.Extensions.VK_NV_ray_tracing_linear_swept_spheres.AccelerationStructureGeometrySpheresDataNV'::@vertexStride@
+--         <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccelerationStructureGeometrySpheresDataNV VkAccelerationStructureGeometrySpheresDataNV>::@vertexStride@
 --         × @firstVertex@ and
---         'Vulkan.Extensions.VK_NV_ray_tracing_linear_swept_spheres.AccelerationStructureGeometrySpheresDataNV'::@radiusData@,
+--         <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccelerationStructureGeometrySpheresDataNV VkAccelerationStructureGeometrySpheresDataNV>::@radiusData@,
 --         starting at an offset of @primitiveOffset@ +
---         'Vulkan.Extensions.VK_NV_ray_tracing_linear_swept_spheres.AccelerationStructureGeometrySpheresDataNV'::@radiusStride@
+--         <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccelerationStructureGeometrySpheresDataNV VkAccelerationStructureGeometrySpheresDataNV>::@radiusStride@
 --         × @firstVertex@ respectively.
 --
--- -   For geometries of type 'GEOMETRY_TYPE_LINEAR_SWEPT_SPHERES_NV',
+-- -   For geometries of type
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkGeometryTypeNV VK_GEOMETRY_TYPE_LINEAR_SWEPT_SPHERES_NV>,
 --     @primitiveCount@ is the number of LSS primitives to be built, where
 --     each LSS primitive is treated as 2 vertices.
 --
 --     -   If the geometry uses indices, @primitiveCount@ × 2 indices are
 --         consumed from
---         'Vulkan.Extensions.VK_NV_ray_tracing_linear_swept_spheres.AccelerationStructureGeometryLinearSweptSpheresDataNV'::@indexData@,
+--         <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccelerationStructureGeometryLinearSweptSpheresDataNV VkAccelerationStructureGeometryLinearSweptSpheresDataNV>::@indexData@,
 --         starting at an offset of @primitiveOffset@. The value of
 --         @firstVertex@ is added to the index values before fetching
 --         vertices and radii.
 --
 --     -   If the geometry does not use indices, @primitiveCount@ × 2
 --         vertices and radii are consumed from
---         'Vulkan.Extensions.VK_NV_ray_tracing_linear_swept_spheres.AccelerationStructureGeometryLinearSweptSpheresDataNV'::@vertexData@,
+--         <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccelerationStructureGeometryLinearSweptSpheresDataNV VkAccelerationStructureGeometryLinearSweptSpheresDataNV>::@vertexData@,
 --         starting at an offset of @primitiveOffset@ +
---         'Vulkan.Extensions.VK_NV_ray_tracing_linear_swept_spheres.AccelerationStructureGeometryLinearSweptSpheresDataNV'::@vertexStride@
+--         <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccelerationStructureGeometryLinearSweptSpheresDataNV VkAccelerationStructureGeometryLinearSweptSpheresDataNV>::@vertexStride@
 --         × @firstVertex@ and
---         'Vulkan.Extensions.VK_NV_ray_tracing_linear_swept_spheres.AccelerationStructureGeometryLinearSweptSpheresDataNV'::@radiusData@,
+--         <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccelerationStructureGeometryLinearSweptSpheresDataNV VkAccelerationStructureGeometryLinearSweptSpheresDataNV>::@radiusData@,
 --         starting at an offset of @primitiveOffset@ +
---         'Vulkan.Extensions.VK_NV_ray_tracing_linear_swept_spheres.AccelerationStructureGeometryLinearSweptSpheresDataNV'::@radiusStride@
+--         <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccelerationStructureGeometryLinearSweptSpheresDataNV VkAccelerationStructureGeometryLinearSweptSpheresDataNV>::@radiusStride@
 --         × @firstVertex@ respectively.
 --
 -- -   For geometries of type 'GEOMETRY_TYPE_INSTANCES_KHR',
 --     @primitiveCount@ is the number of acceleration structures.
 --     @primitiveCount@ 'AccelerationStructureInstanceKHR' or
---     'Vulkan.Extensions.VK_NV_ray_tracing_motion_blur.AccelerationStructureMotionInstanceNV'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccelerationStructureMotionInstanceNV VkAccelerationStructureMotionInstanceNV>
 --     structures are consumed from
 --     'AccelerationStructureGeometryInstancesDataKHR'::@data@, starting at
 --     an offset of @primitiveOffset@.
@@ -7464,10 +7474,12 @@ instance Zero AccelerationStructureBuildRangeInfoKHR where
 -- compacted size required.
 --
 -- If the acceleration structure will be the target of a build operation
--- with 'BUILD_ACCELERATION_STRUCTURE_MOTION_BIT_NV' it /must/ include
--- 'ACCELERATION_STRUCTURE_CREATE_MOTION_BIT_NV' in @createFlags@ and
--- include
--- 'Vulkan.Extensions.VK_NV_ray_tracing_motion_blur.AccelerationStructureMotionInfoNV'
+-- with
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkBuildAccelerationStructureFlagBitsNV VK_BUILD_ACCELERATION_STRUCTURE_MOTION_BIT_NV>
+-- it /must/ include
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccelerationStructureCreateFlagBitsKHR VK_ACCELERATION_STRUCTURE_CREATE_MOTION_BIT_NV>
+-- in @createFlags@ and include
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccelerationStructureMotionInfoNV VkAccelerationStructureMotionInfoNV>
 -- as an extension structure in @pNext@ with the number of instances as
 -- metadata for the object.
 --
@@ -7530,17 +7542,17 @@ instance Zero AccelerationStructureBuildRangeInfoKHR where
 --     feature /must/ be enabled
 --
 -- -   #VUID-VkAccelerationStructureCreateInfoKHR-createFlags-04954# If
---     'ACCELERATION_STRUCTURE_CREATE_MOTION_BIT_NV' is set in
---     @createFlags@ and @type@ is
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccelerationStructureCreateFlagBitsKHR VK_ACCELERATION_STRUCTURE_CREATE_MOTION_BIT_NV>
+--     is set in @createFlags@ and @type@ is
 --     'ACCELERATION_STRUCTURE_TYPE_TOP_LEVEL_KHR', one member of the
 --     @pNext@ chain /must/ be a pointer to a valid instance of
---     'Vulkan.Extensions.VK_NV_ray_tracing_motion_blur.AccelerationStructureMotionInfoNV'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccelerationStructureMotionInfoNV VkAccelerationStructureMotionInfoNV>
 --
 -- -   #VUID-VkAccelerationStructureCreateInfoKHR-createFlags-04955# If any
 --     geometry includes
---     'Vulkan.Extensions.VK_NV_ray_tracing_motion_blur.AccelerationStructureGeometryMotionTrianglesDataNV'
---     then @createFlags@ /must/ contain
---     'ACCELERATION_STRUCTURE_CREATE_MOTION_BIT_NV'
+--     @VkAccelerationStructureGeometryMotionTrianglesDataNV@ then
+--     @createFlags@ /must/ contain
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccelerationStructureCreateFlagBitsKHR VK_ACCELERATION_STRUCTURE_CREATE_MOTION_BIT_NV>
 --
 -- -   #VUID-VkAccelerationStructureCreateInfoKHR-createFlags-08108# If
 --     @createFlags@ includes
@@ -7564,7 +7576,7 @@ instance Zero AccelerationStructureBuildRangeInfoKHR where
 -- -   #VUID-VkAccelerationStructureCreateInfoKHR-pNext-pNext# Each @pNext@
 --     member of any structure (including this one) in the @pNext@ chain
 --     /must/ be either @NULL@ or a pointer to a valid instance of
---     'Vulkan.Extensions.VK_NV_ray_tracing_motion_blur.AccelerationStructureMotionInfoNV'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccelerationStructureMotionInfoNV VkAccelerationStructureMotionInfoNV>
 --     or
 --     'Vulkan.Extensions.VK_EXT_descriptor_buffer.OpaqueCaptureDescriptorDataCreateInfoEXT'
 --
@@ -7632,7 +7644,6 @@ instance Extensible AccelerationStructureCreateInfoKHR where
   getNext AccelerationStructureCreateInfoKHR{..} = next
   extends :: forall e b proxy. Typeable e => proxy e -> (Extends AccelerationStructureCreateInfoKHR e => b) -> Maybe b
   extends _ f
-    | Just Refl <- eqT @e @AccelerationStructureMotionInfoNV = Just f
     | Just Refl <- eqT @e @OpaqueCaptureDescriptorDataCreateInfoEXT = Just f
     | otherwise = Nothing
 
@@ -7791,7 +7802,7 @@ instance Zero AabbPositionsKHR where
 -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_KHR_acceleration_structure VK_KHR_acceleration_structure>,
 -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_NV_ray_tracing VK_NV_ray_tracing>,
 -- 'AccelerationStructureInstanceKHR',
--- 'Vulkan.Extensions.VK_NV_ray_tracing_motion_blur.AccelerationStructureMatrixMotionInstanceNV',
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccelerationStructureMatrixMotionInstanceNV VkAccelerationStructureMatrixMotionInstanceNV>,
 -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPartitionedAccelerationStructureWriteInstanceDataNV VkPartitionedAccelerationStructureWriteInstanceDataNV>
 data TransformMatrixKHR = TransformMatrixKHR
   { -- No documentation found for Nested "VkTransformMatrixKHR" "matrixRow0"
@@ -7941,7 +7952,7 @@ instance Zero TransformMatrixKHR where
 --
 -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_KHR_acceleration_structure VK_KHR_acceleration_structure>,
 -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_NV_ray_tracing VK_NV_ray_tracing>,
--- 'Vulkan.Extensions.VK_NV_ray_tracing_motion_blur.AccelerationStructureMotionInstanceDataNV',
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccelerationStructureMotionInstanceDataNV VkAccelerationStructureMotionInstanceDataNV>,
 -- 'GeometryInstanceFlagsKHR', 'TransformMatrixKHR'
 data AccelerationStructureInstanceKHR = AccelerationStructureInstanceKHR
   { -- | @transform@ is a 'TransformMatrixKHR' structure describing a
@@ -7963,7 +7974,7 @@ data AccelerationStructureInstanceKHR = AccelerationStructureInstanceKHR
     --
     -- -   a device address containing the value obtained from
     --     'getAccelerationStructureDeviceAddressKHR' or
-    --     'Vulkan.Extensions.VK_NV_ray_tracing.getAccelerationStructureHandleNV'
+    --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkGetAccelerationStructureHandleNV vkGetAccelerationStructureHandleNV>
     --     for a bottom level acceleration structure (used by device operations
     --     which reference acceleration structures) or,
     --
@@ -8847,7 +8858,7 @@ type BuildAccelerationStructureFlagsKHR = BuildAccelerationStructureFlagBitsKHR
 --     of 'BUILD_ACCELERATION_STRUCTURE_MODE_UPDATE_KHR' in
 --     'AccelerationStructureBuildGeometryInfoKHR' or an @update@ of
 --     'Vulkan.Core10.FundamentalTypes.TRUE' in
---     'Vulkan.Extensions.VK_NV_ray_tracing.cmdBuildAccelerationStructureNV'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkCmdBuildAccelerationStructureNV vkCmdBuildAccelerationStructureNV>
 --     . For sphere and LSS primitives, only positions and radii may be
 --     updated, the provided index buffers and flags /must/ remain
 --     unchanged from the initial build.
@@ -8900,7 +8911,7 @@ type BuildAccelerationStructureFlagsKHR = BuildAccelerationStructureFlagBitsKHR
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#ray-opacity-micromap Ray Opacity Micromap>,
 --     which /may/ support additional subdivision levels.
 --
--- -   'BUILD_ACCELERATION_STRUCTURE_ALLOW_DISPLACEMENT_MICROMAP_UPDATE_BIT_NV'
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkBuildAccelerationStructureFlagBitsNV VK_BUILD_ACCELERATION_STRUCTURE_ALLOW_DISPLACEMENT_MICROMAP_UPDATE_BIT_NV>
 --     specifies that the displacement micromaps associated with the
 --     specified acceleration structure /may/ change with an acceleration
 --     structure update.
@@ -8952,14 +8963,8 @@ pattern BUILD_ACCELERATION_STRUCTURE_ALLOW_OPACITY_MICROMAP_UPDATE_BIT_KHR = Bui
 -- No documentation found for Nested "VkBuildAccelerationStructureFlagBitsKHR" "VK_BUILD_ACCELERATION_STRUCTURE_ALLOW_DATA_ACCESS_BIT_KHR"
 pattern BUILD_ACCELERATION_STRUCTURE_ALLOW_DATA_ACCESS_BIT_KHR = BuildAccelerationStructureFlagBitsKHR 0x00000800
 
--- No documentation found for Nested "VkBuildAccelerationStructureFlagBitsKHR" "VK_BUILD_ACCELERATION_STRUCTURE_ALLOW_DISPLACEMENT_MICROMAP_UPDATE_BIT_NV"
-pattern BUILD_ACCELERATION_STRUCTURE_ALLOW_DISPLACEMENT_MICROMAP_UPDATE_BIT_NV = BuildAccelerationStructureFlagBitsKHR 0x00000200
-
 -- No documentation found for Nested "VkBuildAccelerationStructureFlagBitsKHR" "VK_BUILD_ACCELERATION_STRUCTURE_ALLOW_OPACITY_MICROMAP_DATA_UPDATE_BIT_EXT"
 pattern BUILD_ACCELERATION_STRUCTURE_ALLOW_OPACITY_MICROMAP_DATA_UPDATE_BIT_EXT = BuildAccelerationStructureFlagBitsKHR 0x00000100
-
--- No documentation found for Nested "VkBuildAccelerationStructureFlagBitsKHR" "VK_BUILD_ACCELERATION_STRUCTURE_MOTION_BIT_NV"
-pattern BUILD_ACCELERATION_STRUCTURE_MOTION_BIT_NV = BuildAccelerationStructureFlagBitsKHR 0x00000020
 
 conNameBuildAccelerationStructureFlagBitsKHR :: String
 conNameBuildAccelerationStructureFlagBitsKHR = "BuildAccelerationStructureFlagBitsKHR"
@@ -9006,16 +9011,8 @@ showTableBuildAccelerationStructureFlagBitsKHR =
     , "ALLOW_DATA_ACCESS_BIT_KHR"
     )
   ,
-    ( BUILD_ACCELERATION_STRUCTURE_ALLOW_DISPLACEMENT_MICROMAP_UPDATE_BIT_NV
-    , "ALLOW_DISPLACEMENT_MICROMAP_UPDATE_BIT_NV"
-    )
-  ,
     ( BUILD_ACCELERATION_STRUCTURE_ALLOW_OPACITY_MICROMAP_DATA_UPDATE_BIT_EXT
     , "ALLOW_OPACITY_MICROMAP_DATA_UPDATE_BIT_EXT"
-    )
-  ,
-    ( BUILD_ACCELERATION_STRUCTURE_MOTION_BIT_NV
-    , "MOTION_BIT_NV"
     )
   ]
 
@@ -9054,9 +9051,10 @@ type AccelerationStructureCreateFlagsKHR = AccelerationStructureCreateFlagBitsKH
 --     'Vulkan.Extensions.VK_EXT_descriptor_buffer.OpaqueCaptureDescriptorDataCreateInfoEXT'
 --     for more detail.
 --
--- -   'ACCELERATION_STRUCTURE_CREATE_MOTION_BIT_NV' specifies that the
---     acceleration structure will be used with motion information, see
---     'Vulkan.Extensions.VK_NV_ray_tracing_motion_blur.AccelerationStructureMotionInfoNV'
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccelerationStructureCreateFlagBitsKHR VK_ACCELERATION_STRUCTURE_CREATE_MOTION_BIT_NV>
+--     specifies that the acceleration structure will be used with motion
+--     information, see
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccelerationStructureMotionInfoNV VkAccelerationStructureMotionInfoNV>
 --     for more detail.
 --
 -- = See Also
@@ -9069,9 +9067,6 @@ newtype AccelerationStructureCreateFlagBitsKHR = AccelerationStructureCreateFlag
 -- No documentation found for Nested "VkAccelerationStructureCreateFlagBitsKHR" "VK_ACCELERATION_STRUCTURE_CREATE_DEVICE_ADDRESS_CAPTURE_REPLAY_BIT_KHR"
 pattern ACCELERATION_STRUCTURE_CREATE_DEVICE_ADDRESS_CAPTURE_REPLAY_BIT_KHR = AccelerationStructureCreateFlagBitsKHR 0x00000001
 
--- No documentation found for Nested "VkAccelerationStructureCreateFlagBitsKHR" "VK_ACCELERATION_STRUCTURE_CREATE_MOTION_BIT_NV"
-pattern ACCELERATION_STRUCTURE_CREATE_MOTION_BIT_NV = AccelerationStructureCreateFlagBitsKHR 0x00000004
-
 -- No documentation found for Nested "VkAccelerationStructureCreateFlagBitsKHR" "VK_ACCELERATION_STRUCTURE_CREATE_DESCRIPTOR_BUFFER_CAPTURE_REPLAY_BIT_EXT"
 pattern ACCELERATION_STRUCTURE_CREATE_DESCRIPTOR_BUFFER_CAPTURE_REPLAY_BIT_EXT = AccelerationStructureCreateFlagBitsKHR 0x00000008
 
@@ -9079,21 +9074,17 @@ conNameAccelerationStructureCreateFlagBitsKHR :: String
 conNameAccelerationStructureCreateFlagBitsKHR = "AccelerationStructureCreateFlagBitsKHR"
 
 enumPrefixAccelerationStructureCreateFlagBitsKHR :: String
-enumPrefixAccelerationStructureCreateFlagBitsKHR = "ACCELERATION_STRUCTURE_CREATE_"
+enumPrefixAccelerationStructureCreateFlagBitsKHR = "ACCELERATION_STRUCTURE_CREATE_DE"
 
 showTableAccelerationStructureCreateFlagBitsKHR :: [(AccelerationStructureCreateFlagBitsKHR, String)]
 showTableAccelerationStructureCreateFlagBitsKHR =
   [
     ( ACCELERATION_STRUCTURE_CREATE_DEVICE_ADDRESS_CAPTURE_REPLAY_BIT_KHR
-    , "DEVICE_ADDRESS_CAPTURE_REPLAY_BIT_KHR"
-    )
-  ,
-    ( ACCELERATION_STRUCTURE_CREATE_MOTION_BIT_NV
-    , "MOTION_BIT_NV"
+    , "VICE_ADDRESS_CAPTURE_REPLAY_BIT_KHR"
     )
   ,
     ( ACCELERATION_STRUCTURE_CREATE_DESCRIPTOR_BUFFER_CAPTURE_REPLAY_BIT_EXT
-    , "DESCRIPTOR_BUFFER_CAPTURE_REPLAY_BIT_EXT"
+    , "SCRIPTOR_BUFFER_CAPTURE_REPLAY_BIT_EXT"
     )
   ]
 
@@ -9131,7 +9122,7 @@ instance Read AccelerationStructureCreateFlagBitsKHR where
 --     compact version of an acceleration structure @src@ into @dst@. The
 --     acceleration structure @dst@ /must/ have been created with a size at
 --     least as large as that returned by
---     'Vulkan.Extensions.VK_NV_ray_tracing.cmdWriteAccelerationStructuresPropertiesNV'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkCmdWriteAccelerationStructuresPropertiesNV vkCmdWriteAccelerationStructuresPropertiesNV>
 --     , 'cmdWriteAccelerationStructuresPropertiesKHR', or
 --     'writeAccelerationStructuresPropertiesKHR' after the build of the
 --     acceleration structure specified by @src@. If @src@ contains
@@ -9155,7 +9146,7 @@ instance Read AccelerationStructureCreateFlagBitsKHR where
 -- 'CopyAccelerationStructureInfoKHR',
 -- 'CopyAccelerationStructureToMemoryInfoKHR',
 -- 'CopyMemoryToAccelerationStructureInfoKHR',
--- 'Vulkan.Extensions.VK_NV_ray_tracing.cmdCopyAccelerationStructureNV'
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkCmdCopyAccelerationStructureNV vkCmdCopyAccelerationStructureNV>
 newtype CopyAccelerationStructureModeKHR = CopyAccelerationStructureModeKHR Int32
   deriving newtype (Eq, Ord, Storable, Zero)
 
@@ -9318,7 +9309,7 @@ instance Read BuildAccelerationStructureModeKHR where
 -- 'AccelerationStructureBuildGeometryInfoKHR',
 -- 'Vulkan.Extensions.VK_KHR_device_address_commands.AccelerationStructureCreateInfo2KHR',
 -- 'AccelerationStructureCreateInfoKHR',
--- 'Vulkan.Extensions.VK_NV_ray_tracing.AccelerationStructureInfoNV'
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccelerationStructureInfoNV VkAccelerationStructureInfoNV>
 newtype AccelerationStructureTypeKHR = AccelerationStructureTypeKHR Int32
   deriving newtype (Eq, Ord, Storable, Zero)
 
@@ -9399,14 +9390,16 @@ instance Read AccelerationStructureTypeKHR where
 -- -   'GEOMETRY_TYPE_INSTANCES_KHR' specifies a geometry type consisting
 --     of acceleration structure instances.
 --
--- -   'GEOMETRY_TYPE_DENSE_GEOMETRY_FORMAT_TRIANGLES_AMDX' specifies a
---     geometry type consisting of triangles from compressed data.
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkGeometryTypeNV VK_GEOMETRY_TYPE_DENSE_GEOMETRY_FORMAT_TRIANGLES_AMDX>
+--     specifies a geometry type consisting of triangles from compressed
+--     data.
 --
--- -   'GEOMETRY_TYPE_SPHERES_NV' specifies a geometry type consisting of
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkGeometryTypeNV VK_GEOMETRY_TYPE_SPHERES_NV>
+--     specifies a geometry type consisting of
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#sphere-primitive spheres>.
 --
--- -   'GEOMETRY_TYPE_LINEAR_SWEPT_SPHERES_NV' specifies a geometry type
---     consisting of
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkGeometryTypeNV VK_GEOMETRY_TYPE_LINEAR_SWEPT_SPHERES_NV>
+--     specifies a geometry type consisting of
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#linear-swept-sphere-primitive linear swept spheres>.
 --
 -- -   VK_GEOMETRY_TYPE_MICROMAP_KHR specifies a geometry type consisting
@@ -9418,7 +9411,7 @@ instance Read AccelerationStructureTypeKHR where
 -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_KHR_acceleration_structure VK_KHR_acceleration_structure>,
 -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_NV_ray_tracing VK_NV_ray_tracing>,
 -- 'AccelerationStructureGeometryKHR',
--- 'Vulkan.Extensions.VK_NV_ray_tracing.GeometryNV'
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkGeometryNV VkGeometryNV>
 newtype GeometryTypeKHR = GeometryTypeKHR Int32
   deriving newtype (Eq, Ord, Storable, Zero)
 
@@ -9434,23 +9427,11 @@ pattern GEOMETRY_TYPE_INSTANCES_KHR = GeometryTypeKHR 2
 -- No documentation found for Nested "VkGeometryTypeKHR" "VK_GEOMETRY_TYPE_MICROMAP_KHR"
 pattern GEOMETRY_TYPE_MICROMAP_KHR = GeometryTypeKHR 1000623000
 
--- No documentation found for Nested "VkGeometryTypeKHR" "VK_GEOMETRY_TYPE_DENSE_GEOMETRY_FORMAT_TRIANGLES_AMDX"
-pattern GEOMETRY_TYPE_DENSE_GEOMETRY_FORMAT_TRIANGLES_AMDX = GeometryTypeKHR 1000478000
-
--- No documentation found for Nested "VkGeometryTypeKHR" "VK_GEOMETRY_TYPE_LINEAR_SWEPT_SPHERES_NV"
-pattern GEOMETRY_TYPE_LINEAR_SWEPT_SPHERES_NV = GeometryTypeKHR 1000429005
-
--- No documentation found for Nested "VkGeometryTypeKHR" "VK_GEOMETRY_TYPE_SPHERES_NV"
-pattern GEOMETRY_TYPE_SPHERES_NV = GeometryTypeKHR 1000429004
-
 {-# COMPLETE
   GEOMETRY_TYPE_TRIANGLES_KHR
   , GEOMETRY_TYPE_AABBS_KHR
   , GEOMETRY_TYPE_INSTANCES_KHR
-  , GEOMETRY_TYPE_MICROMAP_KHR
-  , GEOMETRY_TYPE_DENSE_GEOMETRY_FORMAT_TRIANGLES_AMDX
-  , GEOMETRY_TYPE_LINEAR_SWEPT_SPHERES_NV
-  , GEOMETRY_TYPE_SPHERES_NV ::
+  , GEOMETRY_TYPE_MICROMAP_KHR ::
     GeometryTypeKHR
   #-}
 
@@ -9466,15 +9447,6 @@ showTableGeometryTypeKHR =
   , (GEOMETRY_TYPE_AABBS_KHR, "AABBS_KHR")
   , (GEOMETRY_TYPE_INSTANCES_KHR, "INSTANCES_KHR")
   , (GEOMETRY_TYPE_MICROMAP_KHR, "MICROMAP_KHR")
-  ,
-    ( GEOMETRY_TYPE_DENSE_GEOMETRY_FORMAT_TRIANGLES_AMDX
-    , "DENSE_GEOMETRY_FORMAT_TRIANGLES_AMDX"
-    )
-  ,
-    ( GEOMETRY_TYPE_LINEAR_SWEPT_SPHERES_NV
-    , "LINEAR_SWEPT_SPHERES_NV"
-    )
-  , (GEOMETRY_TYPE_SPHERES_NV, "SPHERES_NV")
   ]
 
 instance Show GeometryTypeKHR where

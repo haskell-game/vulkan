@@ -317,48 +317,6 @@ library
       Vulkan.Extensions
       Vulkan.Extensions.Dependencies
       Vulkan.Extensions.Handles
-      Vulkan.Extensions.VK_AMD_anti_lag
-      Vulkan.Extensions.VK_AMD_buffer_marker
-      Vulkan.Extensions.VK_AMD_device_coherent_memory
-      Vulkan.Extensions.VK_AMD_display_native_hdr
-      Vulkan.Extensions.VK_AMD_draw_indirect_count
-      Vulkan.Extensions.VK_AMD_gcn_shader
-      Vulkan.Extensions.VK_AMD_gpa_interface
-      Vulkan.Extensions.VK_AMD_gpu_shader_half_float
-      Vulkan.Extensions.VK_AMD_gpu_shader_int16
-      Vulkan.Extensions.VK_AMD_memory_overallocation_behavior
-      Vulkan.Extensions.VK_AMD_mixed_attachment_samples
-      Vulkan.Extensions.VK_AMD_negative_viewport_height
-      Vulkan.Extensions.VK_AMD_pipeline_compiler_control
-      Vulkan.Extensions.VK_AMD_rasterization_order
-      Vulkan.Extensions.VK_AMD_shader_ballot
-      Vulkan.Extensions.VK_AMD_shader_core_properties
-      Vulkan.Extensions.VK_AMD_shader_core_properties2
-      Vulkan.Extensions.VK_AMD_shader_early_and_late_fragment_tests
-      Vulkan.Extensions.VK_AMD_shader_explicit_vertex_parameter
-      Vulkan.Extensions.VK_AMD_shader_fragment_mask
-      Vulkan.Extensions.VK_AMD_shader_image_load_store_lod
-      Vulkan.Extensions.VK_AMD_shader_info
-      Vulkan.Extensions.VK_AMD_shader_trinary_minmax
-      Vulkan.Extensions.VK_AMD_texture_gather_bias_lod
-      Vulkan.Extensions.VK_AMDX_dense_geometry_format
-      Vulkan.Extensions.VK_AMDX_shader_enqueue
-      Vulkan.Extensions.VK_ANDROID_external_format_resolve
-      Vulkan.Extensions.VK_ANDROID_external_memory_android_hardware_buffer
-      Vulkan.Extensions.VK_ARM_data_graph
-      Vulkan.Extensions.VK_ARM_data_graph_instruction_set_tosa
-      Vulkan.Extensions.VK_ARM_data_graph_neural_accelerator_statistics
-      Vulkan.Extensions.VK_ARM_data_graph_optical_flow
-      Vulkan.Extensions.VK_ARM_format_pack
-      Vulkan.Extensions.VK_ARM_pipeline_opacity_micromap
-      Vulkan.Extensions.VK_ARM_rasterization_order_attachment_access
-      Vulkan.Extensions.VK_ARM_render_pass_striped
-      Vulkan.Extensions.VK_ARM_scheduling_controls
-      Vulkan.Extensions.VK_ARM_shader_core_builtins
-      Vulkan.Extensions.VK_ARM_shader_core_properties
-      Vulkan.Extensions.VK_ARM_shader_instrumentation
-      Vulkan.Extensions.VK_ARM_tensor_controls
-      Vulkan.Extensions.VK_ARM_tensors
       Vulkan.Extensions.VK_EXT_4444_formats
       Vulkan.Extensions.VK_EXT_acquire_drm_display
       Vulkan.Extensions.VK_EXT_acquire_xlib_display
@@ -511,28 +469,6 @@ library
       Vulkan.Extensions.VK_EXT_ycbcr_2plane_444_formats
       Vulkan.Extensions.VK_EXT_ycbcr_image_arrays
       Vulkan.Extensions.VK_EXT_zero_initialize_device_memory
-      Vulkan.Extensions.VK_FUCHSIA_buffer_collection
-      Vulkan.Extensions.VK_FUCHSIA_external_memory
-      Vulkan.Extensions.VK_FUCHSIA_external_semaphore
-      Vulkan.Extensions.VK_FUCHSIA_imagepipe_surface
-      Vulkan.Extensions.VK_GGP_frame_token
-      Vulkan.Extensions.VK_GGP_stream_descriptor_surface
-      Vulkan.Extensions.VK_GOOGLE_decorate_string
-      Vulkan.Extensions.VK_GOOGLE_display_timing
-      Vulkan.Extensions.VK_GOOGLE_hlsl_functionality1
-      Vulkan.Extensions.VK_GOOGLE_surfaceless_query
-      Vulkan.Extensions.VK_GOOGLE_user_type
-      Vulkan.Extensions.VK_HUAWEI_cluster_culling_shader
-      Vulkan.Extensions.VK_HUAWEI_hdr_vivid
-      Vulkan.Extensions.VK_HUAWEI_invocation_mask
-      Vulkan.Extensions.VK_HUAWEI_subpass_shading
-      Vulkan.Extensions.VK_IMG_filter_cubic
-      Vulkan.Extensions.VK_IMG_filter_linear_2d
-      Vulkan.Extensions.VK_IMG_format_pvrtc
-      Vulkan.Extensions.VK_IMG_relaxed_line_rasterization
-      Vulkan.Extensions.VK_INTEL_device_info
-      Vulkan.Extensions.VK_INTEL_performance_query
-      Vulkan.Extensions.VK_INTEL_shader_integer_functions2
       Vulkan.Extensions.VK_KHR_16bit_storage
       Vulkan.Extensions.VK_KHR_8bit_storage
       Vulkan.Extensions.VK_KHR_acceleration_structure
@@ -668,110 +604,6 @@ library
       Vulkan.Extensions.VK_KHR_xcb_surface
       Vulkan.Extensions.VK_KHR_xlib_surface
       Vulkan.Extensions.VK_KHR_zero_initialize_workgroup_memory
-      Vulkan.Extensions.VK_LUNARG_direct_driver_loading
-      Vulkan.Extensions.VK_MESA_image_alignment_control
-      Vulkan.Extensions.VK_MSFT_layered_driver
-      Vulkan.Extensions.VK_MVK_ios_surface
-      Vulkan.Extensions.VK_MVK_macos_surface
-      Vulkan.Extensions.VK_NN_vi_surface
-      Vulkan.Extensions.VK_NV_acquire_winrt_display
-      Vulkan.Extensions.VK_NV_clip_space_w_scaling
-      Vulkan.Extensions.VK_NV_command_buffer_inheritance
-      Vulkan.Extensions.VK_NV_compute_occupancy_priority
-      Vulkan.Extensions.VK_NV_compute_shader_derivatives
-      Vulkan.Extensions.VK_NV_cooperative_matrix
-      Vulkan.Extensions.VK_NV_cooperative_matrix2
-      Vulkan.Extensions.VK_NV_cooperative_matrix_decode_vector
-      Vulkan.Extensions.VK_NV_cooperative_vector
-      Vulkan.Extensions.VK_NV_copy_memory_indirect
-      Vulkan.Extensions.VK_NV_corner_sampled_image
-      Vulkan.Extensions.VK_NV_coverage_reduction_mode
-      Vulkan.Extensions.VK_NV_cuda_kernel_launch
-      Vulkan.Extensions.VK_NV_dedicated_allocation
-      Vulkan.Extensions.VK_NV_dedicated_allocation_image_aliasing
-      Vulkan.Extensions.VK_NV_descriptor_pool_overallocation
-      Vulkan.Extensions.VK_NV_device_diagnostic_checkpoints
-      Vulkan.Extensions.VK_NV_device_diagnostics_config
-      Vulkan.Extensions.VK_NV_device_generated_commands
-      Vulkan.Extensions.VK_NV_device_generated_commands_compute
-      Vulkan.Extensions.VK_NV_displacement_micromap
-      Vulkan.Extensions.VK_NV_display_stereo
-      Vulkan.Extensions.VK_NV_extended_sparse_address_space
-      Vulkan.Extensions.VK_NV_external_compute_queue
-      Vulkan.Extensions.VK_NV_external_memory
-      Vulkan.Extensions.VK_NV_external_memory_capabilities
-      Vulkan.Extensions.VK_NV_external_memory_rdma
-      Vulkan.Extensions.VK_NV_external_memory_win32
-      Vulkan.Extensions.VK_NV_fill_rectangle
-      Vulkan.Extensions.VK_NV_fragment_coverage_to_color
-      Vulkan.Extensions.VK_NV_fragment_shader_barycentric
-      Vulkan.Extensions.VK_NV_fragment_shading_rate_enums
-      Vulkan.Extensions.VK_NV_framebuffer_mixed_samples
-      Vulkan.Extensions.VK_NV_geometry_shader_passthrough
-      Vulkan.Extensions.VK_NV_glsl_shader
-      Vulkan.Extensions.VK_NV_inherited_viewport_scissor
-      Vulkan.Extensions.VK_NV_linear_color_attachment
-      Vulkan.Extensions.VK_NV_low_latency
-      Vulkan.Extensions.VK_NV_low_latency2
-      Vulkan.Extensions.VK_NV_memory_decompression
-      Vulkan.Extensions.VK_NV_mesh_shader
-      Vulkan.Extensions.VK_NV_optical_flow
-      Vulkan.Extensions.VK_NV_per_stage_descriptor_set
-      Vulkan.Extensions.VK_NV_present_barrier
-      Vulkan.Extensions.VK_NV_present_metering
-      Vulkan.Extensions.VK_NV_private_data_base_handle
-      Vulkan.Extensions.VK_NV_push_constant_bank
-      Vulkan.Extensions.VK_NV_raw_access_chains
-      Vulkan.Extensions.VK_NV_ray_tracing
-      Vulkan.Extensions.VK_NV_ray_tracing_invocation_reorder
-      Vulkan.Extensions.VK_NV_ray_tracing_linear_swept_spheres
-      Vulkan.Extensions.VK_NV_ray_tracing_motion_blur
-      Vulkan.Extensions.VK_NV_ray_tracing_validation
-      Vulkan.Extensions.VK_NV_representative_fragment_test
-      Vulkan.Extensions.VK_NV_sample_mask_override_coverage
-      Vulkan.Extensions.VK_NV_scissor_exclusive
-      Vulkan.Extensions.VK_NV_shader_atomic_float16_vector
-      Vulkan.Extensions.VK_NV_shader_image_footprint
-      Vulkan.Extensions.VK_NV_shader_sm_builtins
-      Vulkan.Extensions.VK_NV_shader_subgroup_partitioned
-      Vulkan.Extensions.VK_NV_shading_rate_image
-      Vulkan.Extensions.VK_NV_viewport_array2
-      Vulkan.Extensions.VK_NV_viewport_swizzle
-      Vulkan.Extensions.VK_NV_win32_keyed_mutex
-      Vulkan.Extensions.VK_NVX_binary_import
-      Vulkan.Extensions.VK_NVX_image_view_handle
-      Vulkan.Extensions.VK_NVX_multiview_per_view_attributes
-      Vulkan.Extensions.VK_QCOM_cooperative_matrix_conversion
-      Vulkan.Extensions.VK_QCOM_data_graph_model
-      Vulkan.Extensions.VK_QCOM_elapsed_timer_query
-      Vulkan.Extensions.VK_QCOM_filter_cubic_clamp
-      Vulkan.Extensions.VK_QCOM_filter_cubic_weights
-      Vulkan.Extensions.VK_QCOM_fragment_density_map_offset
-      Vulkan.Extensions.VK_QCOM_image_processing
-      Vulkan.Extensions.VK_QCOM_image_processing2
-      Vulkan.Extensions.VK_QCOM_image_processing3
-      Vulkan.Extensions.VK_QCOM_multiview_per_view_render_areas
-      Vulkan.Extensions.VK_QCOM_multiview_per_view_viewports
-      Vulkan.Extensions.VK_QCOM_queue_perf_hint
-      Vulkan.Extensions.VK_QCOM_render_pass_shader_resolve
-      Vulkan.Extensions.VK_QCOM_render_pass_store_ops
-      Vulkan.Extensions.VK_QCOM_render_pass_transform
-      Vulkan.Extensions.VK_QCOM_rotated_copy_commands
-      Vulkan.Extensions.VK_QCOM_shader_multiple_wait_queues
-      Vulkan.Extensions.VK_QCOM_tile_memory_heap
-      Vulkan.Extensions.VK_QCOM_tile_properties
-      Vulkan.Extensions.VK_QCOM_tile_shading
-      Vulkan.Extensions.VK_QCOM_ycbcr_degamma
-      Vulkan.Extensions.VK_QNX_external_memory_screen_buffer
-      Vulkan.Extensions.VK_QNX_screen_surface
-      Vulkan.Extensions.VK_SEC_amigo_profiling
-      Vulkan.Extensions.VK_SEC_pipeline_cache_incremental_mode
-      Vulkan.Extensions.VK_SEC_throttle_hint
-      Vulkan.Extensions.VK_VALVE_buffer_device_address_allocation_alignment
-      Vulkan.Extensions.VK_VALVE_descriptor_set_host_mapping
-      Vulkan.Extensions.VK_VALVE_fragment_density_map_layered
-      Vulkan.Extensions.VK_VALVE_mutable_descriptor_type
-      Vulkan.Extensions.VK_VALVE_shader_mixed_float_dot_product
       Vulkan.NamedType
       Vulkan.SPIRVRequirements
       Vulkan.Version

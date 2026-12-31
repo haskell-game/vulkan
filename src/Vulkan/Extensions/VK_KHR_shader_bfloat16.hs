@@ -101,9 +101,9 @@
 -- is supported:
 --
 -- -   Extending
---     'Vulkan.Extensions.VK_NV_cooperative_vector.ComponentTypeKHR':
+--     'Vulkan.Extensions.VK_KHR_cooperative_matrix.ComponentTypeKHR':
 --
---     -   'Vulkan.Extensions.VK_NV_cooperative_vector.COMPONENT_TYPE_BFLOAT16_KHR'
+--     -   'Vulkan.Extensions.VK_KHR_cooperative_matrix.COMPONENT_TYPE_BFLOAT16_KHR'
 --
 -- == New SPIR-V Capabilities
 --
@@ -160,7 +160,7 @@ import Vulkan.Core10.FundamentalTypes (boolToBool32)
 import Vulkan.Core10.FundamentalTypes (Bool32)
 import Vulkan.Core10.Enums.StructureType (StructureType)
 import Vulkan.Core10.Enums.StructureType (StructureType(STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_BFLOAT16_FEATURES_KHR))
-import Vulkan.Extensions.VK_NV_cooperative_vector (ComponentTypeKHR(..))
+import Vulkan.Extensions.VK_KHR_cooperative_matrix (ComponentTypeKHR(..))
 -- | VkPhysicalDeviceShaderBfloat16FeaturesKHR - Structure describing
 -- bfloat16 features that can be supported by an implementation
 --

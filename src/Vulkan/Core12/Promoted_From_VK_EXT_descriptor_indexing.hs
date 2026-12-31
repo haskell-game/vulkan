@@ -902,7 +902,7 @@ instance Zero PhysicalDeviceDescriptorIndexingProperties where
 --     is not enabled, all bindings with descriptor type
 --     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_ACCELERATION_STRUCTURE_KHR'
 --     or
---     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_ACCELERATION_STRUCTURE_NV'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDescriptorType VK_DESCRIPTOR_TYPE_ACCELERATION_STRUCTURE_NV>
 --     /must/ not use
 --     'Vulkan.Core12.Enums.DescriptorBindingFlagBits.DESCRIPTOR_BINDING_UPDATE_AFTER_BIND_BIT'
 --
@@ -943,9 +943,9 @@ instance Zero PhysicalDeviceDescriptorIndexingProperties where
 --
 -- -   #VUID-VkDescriptorSetLayoutBindingFlagsCreateInfo-descriptorBindingStorageTensorUpdateAfterBind-09697#
 --     If
---     'Vulkan.Extensions.VK_ARM_tensors.PhysicalDeviceTensorFeaturesARM'::@descriptorBindingStorageTensorUpdateAfterBind@
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPhysicalDeviceTensorFeaturesARM VkPhysicalDeviceTensorFeaturesARM>::@descriptorBindingStorageTensorUpdateAfterBind@
 --     is not enabled, all bindings with descriptor type
---     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_TENSOR_ARM'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDescriptorType VK_DESCRIPTOR_TYPE_TENSOR_ARM>
 --     /must/ not use
 --     'Vulkan.Core12.Enums.DescriptorBindingFlagBits.DESCRIPTOR_BINDING_UPDATE_AFTER_BIND_BIT'
 --

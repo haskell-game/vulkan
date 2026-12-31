@@ -5,20 +5,16 @@ module Vulkan.Core10.Enums.PipelineCreateFlagBits  ( PipelineCreateFlags
                                                                            , PIPELINE_CREATE_ALLOW_DERIVATIVES_BIT
                                                                            , PIPELINE_CREATE_DERIVATIVE_BIT
                                                                            , PIPELINE_CREATE_RAY_TRACING_OPACITY_MICROMAP_BIT_KHR
-                                                                           , PIPELINE_CREATE_RAY_TRACING_DISPLACEMENT_MICROMAP_BIT_NV
                                                                            , PIPELINE_CREATE_DEPTH_STENCIL_ATTACHMENT_FEEDBACK_LOOP_BIT_EXT
                                                                            , PIPELINE_CREATE_COLOR_ATTACHMENT_FEEDBACK_LOOP_BIT_EXT
-                                                                           , PIPELINE_CREATE_RAY_TRACING_ALLOW_MOTION_BIT_NV
                                                                            , PIPELINE_CREATE_LINK_TIME_OPTIMIZATION_BIT_EXT
                                                                            , PIPELINE_CREATE_RETAIN_LINK_TIME_OPTIMIZATION_INFO_BIT_EXT
                                                                            , PIPELINE_CREATE_DESCRIPTOR_BUFFER_BIT_EXT
                                                                            , PIPELINE_CREATE_LIBRARY_BIT_KHR
-                                                                           , PIPELINE_CREATE_INDIRECT_BINDABLE_BIT_NV
                                                                            , PIPELINE_CREATE_CAPTURE_INTERNAL_REPRESENTATIONS_BIT_KHR
                                                                            , PIPELINE_CREATE_CAPTURE_STATISTICS_BIT_KHR
                                                                            , PIPELINE_CREATE_RENDERING_FRAGMENT_SHADING_RATE_ATTACHMENT_BIT_KHR
                                                                            , PIPELINE_CREATE_RENDERING_FRAGMENT_DENSITY_MAP_ATTACHMENT_BIT_EXT
-                                                                           , PIPELINE_CREATE_DEFER_COMPILE_BIT_NV
                                                                            , PIPELINE_CREATE_RAY_TRACING_SHADER_GROUP_HANDLE_CAPTURE_REPLAY_BIT_KHR
                                                                            , PIPELINE_CREATE_RAY_TRACING_SKIP_AABBS_BIT_KHR
                                                                            , PIPELINE_CREATE_RAY_TRACING_SKIP_TRIANGLES_BIT_KHR
@@ -73,11 +69,13 @@ type PipelineCreateFlags = PipelineCreateFlagBits
 --     'Vulkan.Core11.Promoted_From_VK_KHR_device_group.cmdDispatchBase'
 --     with a non-zero base workgroup.
 --
--- -   'PIPELINE_CREATE_DEFER_COMPILE_BIT_NV' specifies that a pipeline is
---     created with all shaders in the deferred state. Before using the
---     pipeline the application /must/ call
---     'Vulkan.Extensions.VK_NV_ray_tracing.compileDeferredNV' exactly once
---     on each shader in the pipeline before using the pipeline.
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPipelineCreateFlagBits VK_PIPELINE_CREATE_DEFER_COMPILE_BIT_NV>
+--     specifies that a pipeline is created with all shaders in the
+--     deferred state. Before using the pipeline the application /must/
+--     call
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkCompileDeferredNV vkCompileDeferredNV>
+--     exactly once on each shader in the pipeline before using the
+--     pipeline.
 --
 -- -   'PIPELINE_CREATE_CAPTURE_STATISTICS_BIT_KHR' specifies that the
 --     shader compiler should capture statistics for the pipeline
@@ -148,8 +146,8 @@ type PipelineCreateFlags = PipelineCreateFlagBits
 --     specifies that the shader group handles /can/ be saved and reused on
 --     a subsequent run (e.g. for trace capture and replay).
 --
--- -   'PIPELINE_CREATE_INDIRECT_BINDABLE_BIT_NV' specifies that the
---     pipeline /can/ be used in combination with
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPipelineCreateFlagBits VK_PIPELINE_CREATE_INDIRECT_BINDABLE_BIT_NV>
+--     specifies that the pipeline /can/ be used in combination with
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#device-generated-commands>.
 --
 -- -   'PIPELINE_CREATE_FAIL_ON_PIPELINE_COMPILE_REQUIRED_BIT' specifies
@@ -166,8 +164,8 @@ type PipelineCreateFlags = PipelineCreateFlagBits
 --     returns a result which is not 'Vulkan.Core10.Enums.Result.SUCCESS'
 --     rather than continuing to create additional pipelines.
 --
--- -   'PIPELINE_CREATE_RAY_TRACING_ALLOW_MOTION_BIT_NV' specifies that the
---     pipeline is allowed to use @OpTraceRayMotionNV@.
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPipelineCreateFlagBits VK_PIPELINE_CREATE_RAY_TRACING_ALLOW_MOTION_BIT_NV>
+--     specifies that the pipeline is allowed to use @OpTraceRayMotionNV@.
 --
 -- -   'PIPELINE_CREATE_RENDERING_FRAGMENT_SHADING_RATE_ATTACHMENT_BIT_KHR'
 --     specifies that the pipeline will be used with a fragment shading
@@ -212,9 +210,10 @@ type PipelineCreateFlags = PipelineCreateFlagBits
 --     structures which reference an opacity micromap array. This flag has
 --     no effect on using opacity micromaps with ray queries.
 --
--- -   'PIPELINE_CREATE_RAY_TRACING_DISPLACEMENT_MICROMAP_BIT_NV' specifies
---     that the ray tracing pipeline /can/ be used with acceleration
---     structures which reference a displacement micromap array.
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPipelineCreateFlagBits VK_PIPELINE_CREATE_RAY_TRACING_DISPLACEMENT_MICROMAP_BIT_NV>
+--     specifies that the ray tracing pipeline /can/ be used with
+--     acceleration structures which reference a displacement micromap
+--     array.
 --
 -- -   'PIPELINE_CREATE_NO_PROTECTED_ACCESS_BIT' specifies that the
 --     pipeline /must/ not be bound to a protected command buffer.
@@ -266,17 +265,11 @@ pattern PIPELINE_CREATE_DERIVATIVE_BIT = PipelineCreateFlagBits 0x00000004
 -- No documentation found for Nested "VkPipelineCreateFlagBits" "VK_PIPELINE_CREATE_RAY_TRACING_OPACITY_MICROMAP_BIT_KHR"
 pattern PIPELINE_CREATE_RAY_TRACING_OPACITY_MICROMAP_BIT_KHR = PipelineCreateFlagBits 0x01000000
 
--- No documentation found for Nested "VkPipelineCreateFlagBits" "VK_PIPELINE_CREATE_RAY_TRACING_DISPLACEMENT_MICROMAP_BIT_NV"
-pattern PIPELINE_CREATE_RAY_TRACING_DISPLACEMENT_MICROMAP_BIT_NV = PipelineCreateFlagBits 0x10000000
-
 -- No documentation found for Nested "VkPipelineCreateFlagBits" "VK_PIPELINE_CREATE_DEPTH_STENCIL_ATTACHMENT_FEEDBACK_LOOP_BIT_EXT"
 pattern PIPELINE_CREATE_DEPTH_STENCIL_ATTACHMENT_FEEDBACK_LOOP_BIT_EXT = PipelineCreateFlagBits 0x04000000
 
 -- No documentation found for Nested "VkPipelineCreateFlagBits" "VK_PIPELINE_CREATE_COLOR_ATTACHMENT_FEEDBACK_LOOP_BIT_EXT"
 pattern PIPELINE_CREATE_COLOR_ATTACHMENT_FEEDBACK_LOOP_BIT_EXT = PipelineCreateFlagBits 0x02000000
-
--- No documentation found for Nested "VkPipelineCreateFlagBits" "VK_PIPELINE_CREATE_RAY_TRACING_ALLOW_MOTION_BIT_NV"
-pattern PIPELINE_CREATE_RAY_TRACING_ALLOW_MOTION_BIT_NV = PipelineCreateFlagBits 0x00100000
 
 -- No documentation found for Nested "VkPipelineCreateFlagBits" "VK_PIPELINE_CREATE_LINK_TIME_OPTIMIZATION_BIT_EXT"
 pattern PIPELINE_CREATE_LINK_TIME_OPTIMIZATION_BIT_EXT = PipelineCreateFlagBits 0x00000400
@@ -290,9 +283,6 @@ pattern PIPELINE_CREATE_DESCRIPTOR_BUFFER_BIT_EXT = PipelineCreateFlagBits 0x200
 -- No documentation found for Nested "VkPipelineCreateFlagBits" "VK_PIPELINE_CREATE_LIBRARY_BIT_KHR"
 pattern PIPELINE_CREATE_LIBRARY_BIT_KHR = PipelineCreateFlagBits 0x00000800
 
--- No documentation found for Nested "VkPipelineCreateFlagBits" "VK_PIPELINE_CREATE_INDIRECT_BINDABLE_BIT_NV"
-pattern PIPELINE_CREATE_INDIRECT_BINDABLE_BIT_NV = PipelineCreateFlagBits 0x00040000
-
 -- No documentation found for Nested "VkPipelineCreateFlagBits" "VK_PIPELINE_CREATE_CAPTURE_INTERNAL_REPRESENTATIONS_BIT_KHR"
 pattern PIPELINE_CREATE_CAPTURE_INTERNAL_REPRESENTATIONS_BIT_KHR = PipelineCreateFlagBits 0x00000080
 
@@ -304,9 +294,6 @@ pattern PIPELINE_CREATE_RENDERING_FRAGMENT_SHADING_RATE_ATTACHMENT_BIT_KHR = Pip
 
 -- No documentation found for Nested "VkPipelineCreateFlagBits" "VK_PIPELINE_CREATE_RENDERING_FRAGMENT_DENSITY_MAP_ATTACHMENT_BIT_EXT"
 pattern PIPELINE_CREATE_RENDERING_FRAGMENT_DENSITY_MAP_ATTACHMENT_BIT_EXT = PipelineCreateFlagBits 0x00400000
-
--- No documentation found for Nested "VkPipelineCreateFlagBits" "VK_PIPELINE_CREATE_DEFER_COMPILE_BIT_NV"
-pattern PIPELINE_CREATE_DEFER_COMPILE_BIT_NV = PipelineCreateFlagBits 0x00000020
 
 -- No documentation found for Nested "VkPipelineCreateFlagBits" "VK_PIPELINE_CREATE_RAY_TRACING_SHADER_GROUP_HANDLE_CAPTURE_REPLAY_BIT_KHR"
 pattern PIPELINE_CREATE_RAY_TRACING_SHADER_GROUP_HANDLE_CAPTURE_REPLAY_BIT_KHR = PipelineCreateFlagBits 0x00080000
@@ -372,20 +359,12 @@ showTablePipelineCreateFlagBits =
     , "RAY_TRACING_OPACITY_MICROMAP_BIT_KHR"
     )
   ,
-    ( PIPELINE_CREATE_RAY_TRACING_DISPLACEMENT_MICROMAP_BIT_NV
-    , "RAY_TRACING_DISPLACEMENT_MICROMAP_BIT_NV"
-    )
-  ,
     ( PIPELINE_CREATE_DEPTH_STENCIL_ATTACHMENT_FEEDBACK_LOOP_BIT_EXT
     , "DEPTH_STENCIL_ATTACHMENT_FEEDBACK_LOOP_BIT_EXT"
     )
   ,
     ( PIPELINE_CREATE_COLOR_ATTACHMENT_FEEDBACK_LOOP_BIT_EXT
     , "COLOR_ATTACHMENT_FEEDBACK_LOOP_BIT_EXT"
-    )
-  ,
-    ( PIPELINE_CREATE_RAY_TRACING_ALLOW_MOTION_BIT_NV
-    , "RAY_TRACING_ALLOW_MOTION_BIT_NV"
     )
   ,
     ( PIPELINE_CREATE_LINK_TIME_OPTIMIZATION_BIT_EXT
@@ -404,10 +383,6 @@ showTablePipelineCreateFlagBits =
     , "LIBRARY_BIT_KHR"
     )
   ,
-    ( PIPELINE_CREATE_INDIRECT_BINDABLE_BIT_NV
-    , "INDIRECT_BINDABLE_BIT_NV"
-    )
-  ,
     ( PIPELINE_CREATE_CAPTURE_INTERNAL_REPRESENTATIONS_BIT_KHR
     , "CAPTURE_INTERNAL_REPRESENTATIONS_BIT_KHR"
     )
@@ -422,10 +397,6 @@ showTablePipelineCreateFlagBits =
   ,
     ( PIPELINE_CREATE_RENDERING_FRAGMENT_DENSITY_MAP_ATTACHMENT_BIT_EXT
     , "RENDERING_FRAGMENT_DENSITY_MAP_ATTACHMENT_BIT_EXT"
-    )
-  ,
-    ( PIPELINE_CREATE_DEFER_COMPILE_BIT_NV
-    , "DEFER_COMPILE_BIT_NV"
     )
   ,
     ( PIPELINE_CREATE_RAY_TRACING_SHADER_GROUP_HANDLE_CAPTURE_REPLAY_BIT_KHR
