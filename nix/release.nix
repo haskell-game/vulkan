@@ -30,7 +30,7 @@ let
   # Generate a
   #
   combineDocs = ps:
-    pkgs.runCommandNoCC "docs-combined" {
+    pkgs.runCommand "docs-combined" {
       nativeBuildInputs = with pkgs; [ fd haskellPackages.ghc ];
     } ''
       for p in ${

@@ -19,13 +19,13 @@ in if forShell then
     packages = p: [ p.vulkan-examples ];
     buildInputs = with pkgs;
       [ shaderc ] ++ pkgs.lib.optional withOpenXR libglvnd
-      ++ pkgs.lib.optional buildProfiling [
+      ++ pkgs.lib.optionals buildProfiling [
         haskellPackages.eventlog2html
         haskellPackages.hs-speedscope
         haskellPackages.opentelemetry-extra
         pkgs.tracy
         pkgs.gdb
-        pkgs.linuxPackages.perf
+        pkgs.perf
       ];
     withHoogle = hoogle;
     VK_LAYER_PATH = with pkgs;
