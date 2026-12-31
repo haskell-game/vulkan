@@ -38,7 +38,7 @@ import Vulkan.Core11.Enums.SubgroupFeatureFlagBits (SubgroupFeatureFlagBits(SUBG
 import Vulkan.Core11.Enums.SubgroupFeatureFlagBits (SubgroupFeatureFlags)
 import Vulkan.Core11.Enums.SubgroupFeatureFlagBits (SubgroupFeatureFlagBits(SUBGROUP_FEATURE_VOTE_BIT))
 -- | Check if the intersection of bits is non-zero
-(.&&.) :: Bits a => a -> a -> Bool
+(.&&.) :: (Bits a) => a -> a -> Bool
 x .&&. y = (x .&. y) /= zeroBits
 
 spirvExtensionRequirements :: ByteString -> ([InstanceRequirement], [DeviceRequirement])

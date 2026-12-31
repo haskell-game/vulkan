@@ -90,7 +90,6 @@ import Control.Monad.Trans.Cont (evalContT)
 import Data.Vector (generateM)
 import qualified Data.Vector (imapM_)
 import qualified Data.Vector (length)
-import Foreign.C.Types (CChar(..))
 import Vulkan.CStruct (FromCStruct)
 import Vulkan.CStruct (FromCStruct(..))
 import Vulkan.CStruct (ToCStruct)
@@ -100,6 +99,7 @@ import Control.Monad.IO.Class (MonadIO)
 import Data.Type.Equality ((:~:)(Refl))
 import Data.Typeable (Typeable)
 import Foreign.C.Types (CChar)
+import Foreign.C.Types (CChar(..))
 import Foreign.C.Types (CFloat)
 import Foreign.C.Types (CFloat(..))
 import Foreign.C.Types (CFloat(CFloat))
@@ -559,31 +559,28 @@ foreign import ccall
 -- /must/ only be called with a dispatchable object (the first parameter)
 -- that is @device@ or a child of @device@.
 --
--- +------------------+------------------+------------------+
--- | @device@         | @pName@          | return value     |
--- +==================+==================+==================+
--- | @NULL@           | *1               | undefined        |
--- +------------------+------------------+------------------+
--- | invalid device   | *1               | undefined        |
--- +------------------+------------------+------------------+
--- | device           | @NULL@           | undefined        |
--- +------------------+------------------+------------------+
--- | device           | requested core   | fp4              |
--- |                  | version2         |                  |
--- |                  | device-level     |                  |
--- |                  | dispatchable     |                  |
--- |                  | command3         |                  |
--- +------------------+------------------+------------------+
--- | device           | enabled          | fp4              |
--- |                  | extension        |                  |
--- |                  | device-level     |                  |
--- |                  | dispatchable     |                  |
--- |                  | command3         |                  |
--- +------------------+------------------+------------------+
--- | any other case,  |                  | @NULL@           |
--- | not covered      |                  |                  |
--- | above            |                  |                  |
--- +------------------+------------------+------------------+
+-- +--------------------+--------------------+------------------+
+-- | @device@           | @pName@            | return value     |
+-- +====================+====================+==================+
+-- | @NULL@             | *1                 | undefined        |
+-- +--------------------+--------------------+------------------+
+-- | invalid device     | *1                 | undefined        |
+-- +--------------------+--------------------+------------------+
+-- | device             | @NULL@             | undefined        |
+-- +--------------------+--------------------+------------------+
+-- | device             | requested core     | fp4              |
+-- |                    | version2           |                  |
+-- |                    | device-level       |                  |
+-- |                    | dispatchable       |                  |
+-- |                    | command3           |                  |
+-- +--------------------+--------------------+------------------+
+-- | device             | enabled extension  | fp4              |
+-- |                    | device-level       |                  |
+-- |                    | dispatchable       |                  |
+-- |                    | command3           |                  |
+-- +--------------------+--------------------+------------------+
+-- | any other case, not covered above       | @NULL@           |
+-- +-----------------------------------------+------------------+
 --
 -- 'getDeviceProcAddr' behavior
 --
@@ -665,38 +662,35 @@ foreign import ccall
 -- 'Vulkan.Core10.FuncPointers.PFN_vkVoidFunction', and /must/ be cast to
 -- the type of the command being queried before use.
 --
--- +------------------+-----------------------+------------------+
--- | @instance@       | @pName@               | return value     |
--- +==================+=======================+==================+
--- | *1               | @NULL@                | undefined        |
--- +------------------+-----------------------+------------------+
--- | invalid          | *1                    | undefined        |
--- | non-@NULL@       |                       |                  |
--- | instance         |                       |                  |
--- +------------------+-----------------------+------------------+
--- | @NULL@           | /global command/2     | fp               |
--- +------------------+-----------------------+------------------+
--- | @NULL@           | 'getInstanceProcAddr' | fp5              |
--- +------------------+-----------------------+------------------+
--- | instance         | 'getInstanceProcAddr' | fp               |
--- +------------------+-----------------------+------------------+
--- | instance         | core /dispatchable    | fp3              |
--- |                  | command/              |                  |
--- +------------------+-----------------------+------------------+
--- | instance         | enabled instance      | fp3              |
--- |                  | extension             |                  |
--- |                  | dispatchable command  |                  |
--- |                  | for @instance@        |                  |
--- +------------------+-----------------------+------------------+
--- | instance         | available device      | fp3              |
--- |                  | extension4            |                  |
--- |                  | dispatchable command  |                  |
--- |                  | for @instance@        |                  |
--- +------------------+-----------------------+------------------+
--- | any other case,  |                       | @NULL@           |
--- | not covered      |                       |                  |
--- | above            |                       |                  |
--- +------------------+-----------------------+------------------+
+-- +--------------------+-----------------------+------------------+
+-- | @instance@         | @pName@               | return value     |
+-- +====================+=======================+==================+
+-- | *1                 | @NULL@                | undefined        |
+-- +--------------------+-----------------------+------------------+
+-- | invalid non-@NULL@ | *1                    | undefined        |
+-- | instance           |                       |                  |
+-- +--------------------+-----------------------+------------------+
+-- | @NULL@             | /global command/2     | fp               |
+-- +--------------------+-----------------------+------------------+
+-- | @NULL@             | 'getInstanceProcAddr' | fp5              |
+-- +--------------------+-----------------------+------------------+
+-- | instance           | 'getInstanceProcAddr' | fp               |
+-- +--------------------+-----------------------+------------------+
+-- | instance           | core /dispatchable    | fp3              |
+-- |                    | command/              |                  |
+-- +--------------------+-----------------------+------------------+
+-- | instance           | enabled instance      | fp3              |
+-- |                    | extension             |                  |
+-- |                    | dispatchable command  |                  |
+-- |                    | for @instance@        |                  |
+-- +--------------------+-----------------------+------------------+
+-- | instance           | available device      | fp3              |
+-- |                    | extension4            |                  |
+-- |                    | dispatchable command  |                  |
+-- |                    | for @instance@        |                  |
+-- +--------------------+-----------------------+------------------+
+-- | any other case, not covered above          | @NULL@           |
+-- +--------------------------------------------+------------------+
 --
 -- 'getInstanceProcAddr' behavior
 --

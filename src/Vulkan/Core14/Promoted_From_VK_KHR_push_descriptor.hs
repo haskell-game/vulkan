@@ -400,7 +400,7 @@ foreign import ccall
 -- vkCmdPushDescriptorSetWithTemplate is not affected by
 -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#drawing-conditional-rendering conditional rendering>
 --
--- __API Example__
+-- API Example
 --
 -- > struct AppDataStructure
 -- > {
