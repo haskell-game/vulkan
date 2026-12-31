@@ -268,6 +268,8 @@ foreign import ccall
 --     'Vulkan.Core10.DeviceInitialization.ImageFormatProperties'::@sampleCounts@
 --     returned by
 --     'Vulkan.Core10.DeviceInitialization.getPhysicalDeviceImageFormatProperties'
+--     or
+--     'Vulkan.Core11.Promoted_From_VK_KHR_get_physical_device_properties2.getPhysicalDeviceQueueFamilyProperties2'
 --     with @format@, @type@, @tiling@, and @usage@ equal to those in this
 --     command
 --
@@ -291,9 +293,6 @@ foreign import ccall
 -- -   #VUID-vkGetPhysicalDeviceSparseImageFormatProperties-usage-parameter#
 --     @usage@ /must/ be a valid combination of
 --     'Vulkan.Core10.Enums.ImageUsageFlagBits.ImageUsageFlagBits' values
---
--- -   #VUID-vkGetPhysicalDeviceSparseImageFormatProperties-usage-requiredbitmask#
---     @usage@ /must/ not be @0@
 --
 -- -   #VUID-vkGetPhysicalDeviceSparseImageFormatProperties-tiling-parameter#
 --     @tiling@ /must/ be a valid
@@ -699,9 +698,6 @@ data ImageSubresource = ImageSubresource
     -- #VUID-VkImageSubresource-aspectMask-parameter# @aspectMask@ /must/ be a
     -- valid combination of
     -- 'Vulkan.Core10.Enums.ImageAspectFlagBits.ImageAspectFlagBits' values
-    --
-    -- #VUID-VkImageSubresource-aspectMask-requiredbitmask# @aspectMask@ /must/
-    -- not be @0@
     aspectMask :: ImageAspectFlags
   , -- | @mipLevel@ selects the mipmap level.
     mipLevel :: Word32
@@ -847,8 +843,8 @@ instance Zero ImageSubresource where
 --     'Vulkan.Core10.APIConstants.NULL_HANDLE', @memory@ /must/ be a valid
 --     'Vulkan.Core10.Handles.DeviceMemory' handle
 --
--- -   #VUID-VkSparseMemoryBind-flags-parameter# @flags@ /must/ be a valid
---     combination of
+-- -   #VUID-VkSparseMemoryBind-flags-parameter# If @flags@ is not @0@,
+--     @flags@ /must/ be a valid combination of
 --     'Vulkan.Core10.Enums.SparseMemoryBindFlagBits.SparseMemoryBindFlagBits'
 --     values
 --
@@ -1003,8 +999,8 @@ instance Zero SparseMemoryBind where
 --     'Vulkan.Core10.APIConstants.NULL_HANDLE', @memory@ /must/ be a valid
 --     'Vulkan.Core10.Handles.DeviceMemory' handle
 --
--- -   #VUID-VkSparseImageMemoryBind-flags-parameter# @flags@ /must/ be a
---     valid combination of
+-- -   #VUID-VkSparseImageMemoryBind-flags-parameter# If @flags@ is not
+--     @0@, @flags@ /must/ be a valid combination of
 --     'Vulkan.Core10.Enums.SparseMemoryBindFlagBits.SparseMemoryBindFlagBits'
 --     values
 --

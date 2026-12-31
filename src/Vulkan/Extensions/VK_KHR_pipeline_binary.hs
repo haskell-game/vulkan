@@ -21,9 +21,11 @@
 --     Ratified
 --
 -- [__Extension and Version Dependencies__]
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_KHR_maintenance5 VK_KHR_maintenance5>
---     or
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#versions-1.4 Vulkan Version 1.4>
+--     or
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_KHR_extended_flags VK_KHR_extended_flags>
+--     or
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_KHR_maintenance5 VK_KHR_maintenance5>
 --
 -- [__Contact__]
 --
@@ -1184,6 +1186,17 @@ instance Zero PipelineBinaryKeysAndDataKHR where
 -- uniquely identify a pipeline binary.
 --
 -- == Valid Usage (Implicit)
+--
+-- -   #VUID-VkPipelineBinaryKeyKHR-sType-sType# @sType@ /must/ be
+--     'Vulkan.Core10.Enums.StructureType.STRUCTURE_TYPE_PIPELINE_BINARY_KEY_KHR'
+--
+-- -   #VUID-VkPipelineBinaryKeyKHR-pNext-pNext# @pNext@ /must/ be @NULL@
+--
+-- -   #VUID-VkPipelineBinaryKeyKHR-key-parameter# Each element of @key@
+--     /must/ be a valid pointer to an array of @keySize@ @uint8_t@ values
+--
+-- -   #VUID-VkPipelineBinaryKeyKHR-keySize-arraylength# @keySize@ /must/
+--     be greater than @0@
 --
 -- = See Also
 --

@@ -526,7 +526,36 @@ instance Zero MemoryFdPropertiesKHR where
 -- then the application /can/ query the file’s actual size with
 -- <https://man7.org/linux/man-pages/man2/lseek.2.html lseek>.
 --
+-- == Valid Usage
+--
+-- -   #VUID-VkMemoryGetFdInfoKHR-handleType-00671# @handleType@ /must/
+--     have been included in
+--     'Vulkan.Core11.Promoted_From_VK_KHR_external_memory.ExportMemoryAllocateInfo'::@handleTypes@
+--     when @memory@ was created
+--
+-- -   #VUID-VkMemoryGetFdInfoKHR-handleType-00672# @handleType@ /must/ be
+--     'Vulkan.Core11.Enums.ExternalMemoryHandleTypeFlagBits.EXTERNAL_MEMORY_HANDLE_TYPE_OPAQUE_FD_BIT'
+--     or
+--     'Vulkan.Core11.Enums.ExternalMemoryHandleTypeFlagBits.EXTERNAL_MEMORY_HANDLE_TYPE_DMA_BUF_BIT_EXT'
+--
+-- -   #VUID-VkMemoryGetFdInfoKHR-handleType-12524# If @handleType@ is
+--     'Vulkan.Core11.Enums.ExternalMemoryHandleTypeFlagBits.EXTERNAL_MEMORY_HANDLE_TYPE_DMA_BUF_BIT_EXT',
+--     @memory@ /must/ not have been allocated with multiple instances
+--
 -- == Valid Usage (Implicit)
+--
+-- -   #VUID-VkMemoryGetFdInfoKHR-sType-sType# @sType@ /must/ be
+--     'Vulkan.Core10.Enums.StructureType.STRUCTURE_TYPE_MEMORY_GET_FD_INFO_KHR'
+--
+-- -   #VUID-VkMemoryGetFdInfoKHR-pNext-pNext# @pNext@ /must/ be @NULL@
+--
+-- -   #VUID-VkMemoryGetFdInfoKHR-memory-parameter# @memory@ /must/ be a
+--     valid 'Vulkan.Core10.Handles.DeviceMemory' handle
+--
+-- -   #VUID-VkMemoryGetFdInfoKHR-handleType-parameter# @handleType@ /must/
+--     be a valid
+--     'Vulkan.Core11.Enums.ExternalMemoryHandleTypeFlagBits.ExternalMemoryHandleTypeFlagBits'
+--     value
 --
 -- = See Also
 --
@@ -536,28 +565,10 @@ instance Zero MemoryFdPropertiesKHR where
 -- 'Vulkan.Core10.Enums.StructureType.StructureType', 'getMemoryFdKHR'
 data MemoryGetFdInfoKHR = MemoryGetFdInfoKHR
   { -- | @memory@ is the memory object from which the handle will be exported.
-    --
-    -- #VUID-VkMemoryGetFdInfoKHR-memory-parameter# @memory@ /must/ be a valid
-    -- 'Vulkan.Core10.Handles.DeviceMemory' handle
     memory :: DeviceMemory
   , -- | @handleType@ is a
     -- 'Vulkan.Core11.Enums.ExternalMemoryHandleTypeFlagBits.ExternalMemoryHandleTypeFlagBits'
     -- value specifying the type of handle requested.
-    --
-    -- #VUID-VkMemoryGetFdInfoKHR-handleType-00671# @handleType@ /must/ have
-    -- been included in
-    -- 'Vulkan.Core11.Promoted_From_VK_KHR_external_memory.ExportMemoryAllocateInfo'::@handleTypes@
-    -- when @memory@ was created
-    --
-    -- #VUID-VkMemoryGetFdInfoKHR-handleType-00672# @handleType@ /must/ be
-    -- 'Vulkan.Core11.Enums.ExternalMemoryHandleTypeFlagBits.EXTERNAL_MEMORY_HANDLE_TYPE_OPAQUE_FD_BIT'
-    -- or
-    -- 'Vulkan.Core11.Enums.ExternalMemoryHandleTypeFlagBits.EXTERNAL_MEMORY_HANDLE_TYPE_DMA_BUF_BIT_EXT'
-    --
-    -- #VUID-VkMemoryGetFdInfoKHR-handleType-parameter# @handleType@ /must/ be
-    -- a valid
-    -- 'Vulkan.Core11.Enums.ExternalMemoryHandleTypeFlagBits.ExternalMemoryHandleTypeFlagBits'
-    -- value
     handleType :: ExternalMemoryHandleTypeFlagBits
   }
   deriving (Typeable, Eq)

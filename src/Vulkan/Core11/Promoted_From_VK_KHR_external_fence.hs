@@ -42,8 +42,9 @@ import Vulkan.Core10.Enums.StructureType (StructureType(..))
 -- -   #VUID-VkExportFenceCreateInfo-sType-sType# @sType@ /must/ be
 --     'Vulkan.Core10.Enums.StructureType.STRUCTURE_TYPE_EXPORT_FENCE_CREATE_INFO'
 --
--- -   #VUID-VkExportFenceCreateInfo-handleTypes-parameter# @handleTypes@
---     /must/ be a valid combination of
+-- -   #VUID-VkExportFenceCreateInfo-handleTypes-parameter# If
+--     @handleTypes@ is not @0@, @handleTypes@ /must/ be a valid
+--     combination of
 --     'Vulkan.Core11.Enums.ExternalFenceHandleTypeFlagBits.ExternalFenceHandleTypeFlagBits'
 --     values
 --

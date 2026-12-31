@@ -162,7 +162,9 @@
 -- > VkPhysicalDeviceToolPropertiesEXT *pToolProperties;
 -- > vkGetPhysicalDeviceToolPropertiesEXT(physicalDevice, &num_tools, NULL);
 -- >
--- > pToolProperties = (VkPhysicalDeviceToolPropertiesEXT*)malloc(sizeof(VkPhysicalDeviceToolPropertiesEXT) * num_tools);
+-- > pToolProperties = (VkPhysicalDeviceToolPropertiesEXT*)calloc(num_tools, sizeof(*pToolProperties));
+-- > for (int i = 0; i < num_tools; ++i)
+-- >     pToolProperties[i].sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_TOOL_PROPERTIES_EXT;
 -- >
 -- > vkGetPhysicalDeviceToolPropertiesEXT(physicalDevice, &num_tools, pToolProperties);
 -- >
@@ -174,11 +176,13 @@
 -- >     printf("\t%s\n", pToolProperties[i].description);
 -- >     printf("Purposes:\n");
 -- >     printf("\t%s\n", VkToolPurposeFlagBitsEXT_to_string(pToolProperties[i].purposes));
--- >     if (strnlen_s(pToolProperties[i].layer,VK_MAX_EXTENSION_NAME_SIZE) > 0) {
+-- >     if (strlen(pToolProperties[i].layer) > 0) {
 -- >         printf("Corresponding Layer:\n");
 -- >         printf("\t%s\n", pToolProperties[i].layer);
 -- >     }
 -- > }
+-- >
+-- > free(pToolProperties);
 --
 -- == Issues
 --

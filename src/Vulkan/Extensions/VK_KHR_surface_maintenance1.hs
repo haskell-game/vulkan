@@ -339,6 +339,24 @@ instance Zero SurfacePresentModeKHR where
 -- through the use of
 -- 'Vulkan.Extensions.VK_KHR_swapchain_maintenance1.SwapchainPresentScalingCreateInfoKHR'.
 --
+-- == Valid Usage (Implicit)
+--
+-- -   #VUID-VkSurfacePresentScalingCapabilitiesKHR-sType-sType# @sType@
+--     /must/ be
+--     'Vulkan.Core10.Enums.StructureType.STRUCTURE_TYPE_SURFACE_PRESENT_SCALING_CAPABILITIES_KHR'
+--
+-- -   #VUID-VkSurfacePresentScalingCapabilitiesKHR-supportedPresentScaling-parameter#
+--     If @supportedPresentScaling@ is not @0@, @supportedPresentScaling@
+--     /must/ be a valid combination of 'PresentScalingFlagBitsKHR' values
+--
+-- -   #VUID-VkSurfacePresentScalingCapabilitiesKHR-supportedPresentGravityX-parameter#
+--     If @supportedPresentGravityX@ is not @0@, @supportedPresentGravityX@
+--     /must/ be a valid combination of 'PresentGravityFlagBitsKHR' values
+--
+-- -   #VUID-VkSurfacePresentScalingCapabilitiesKHR-supportedPresentGravityY-parameter#
+--     If @supportedPresentGravityY@ is not @0@, @supportedPresentGravityY@
+--     /must/ be a valid combination of 'PresentGravityFlagBitsKHR' values
+--
 -- == Structure Chaining
 --
 -- [<https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#fundamentals-validusage-pNext Extends the structure>]
@@ -356,26 +374,14 @@ data SurfacePresentScalingCapabilitiesKHR = SurfacePresentScalingCapabilitiesKHR
   { -- | @supportedPresentScaling@ is a bitmask of 'PresentScalingFlagBitsKHR'
     -- representing the scaling methods supported by the surface, or @0@ if
     -- application-defined scaling is not supported.
-    --
-    -- #VUID-VkSurfacePresentScalingCapabilitiesKHR-supportedPresentScaling-parameter#
-    -- @supportedPresentScaling@ /must/ be a valid combination of
-    -- 'PresentScalingFlagBitsKHR' values
     supportedPresentScaling :: PresentScalingFlagsKHR
   , -- | @supportedPresentGravityX@ is a bitmask of 'PresentGravityFlagBitsKHR'
     -- representing the X-axis pixel gravity supported by the surface, or @0@
     -- if Vulkan-defined pixel gravity is not supported for the X axis.
-    --
-    -- #VUID-VkSurfacePresentScalingCapabilitiesKHR-supportedPresentGravityX-parameter#
-    -- @supportedPresentGravityX@ /must/ be a valid combination of
-    -- 'PresentGravityFlagBitsKHR' values
     supportedPresentGravityX :: PresentGravityFlagsKHR
   , -- | @supportedPresentGravityY@ is a bitmask of 'PresentGravityFlagBitsKHR'
     -- representing the Y-axis pixel gravity supported by the surface, or @0@
     -- if Vulkan-defined pixel gravity is not supported for the Y axis.
-    --
-    -- #VUID-VkSurfacePresentScalingCapabilitiesKHR-supportedPresentGravityY-parameter#
-    -- @supportedPresentGravityY@ /must/ be a valid combination of
-    -- 'PresentGravityFlagBitsKHR' values
     supportedPresentGravityY :: PresentGravityFlagsKHR
   , -- | @minScaledImageExtent@ contains the smallest valid swapchain extent for
     -- the surface on the specified device when one of the scaling methods

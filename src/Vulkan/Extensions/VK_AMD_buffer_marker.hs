@@ -545,8 +545,8 @@ foreign import ccall
 --     @commandBuffer@ /must/ be a valid
 --     'Vulkan.Core10.Handles.CommandBuffer' handle
 --
--- -   #VUID-vkCmdWriteBufferMarker2AMD-stage-parameter# @stage@ /must/ be
---     a valid combination of
+-- -   #VUID-vkCmdWriteBufferMarker2AMD-stage-parameter# If @stage@ is not
+--     @0@, @stage@ /must/ be a valid combination of
 --     'Vulkan.Core13.Enums.PipelineStageFlags2.PipelineStageFlagBits2'
 --     values
 --

@@ -644,7 +644,8 @@ instance Zero PhysicalDeviceCooperativeMatrixPropertiesKHR where
 -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_NV_cooperative_matrix VK_NV_cooperative_matrix>,
 -- 'Vulkan.Extensions.VK_NV_cooperative_matrix2.CooperativeMatrixFlexibleDimensionsPropertiesNV',
 -- 'CooperativeMatrixPropertiesKHR',
--- 'Vulkan.Extensions.VK_NV_cooperative_matrix.CooperativeMatrixPropertiesNV'
+-- 'Vulkan.Extensions.VK_NV_cooperative_matrix.CooperativeMatrixPropertiesNV',
+-- 'Vulkan.Extensions.VK_EXT_cooperative_matrix_maintenance1.PhysicalDeviceCooperativeMatrixInfo2EXT'
 newtype ScopeKHR = ScopeKHR Int32
   deriving newtype (Eq, Ord, Storable, Zero)
 

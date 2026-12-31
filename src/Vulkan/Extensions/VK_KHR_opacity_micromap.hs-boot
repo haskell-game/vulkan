@@ -31,6 +31,8 @@
 --
 --     -   Interacts with VK_EXT_shader_object
 --
+--     -   Interacts with VK_KHR_extended_flags
+--
 --     -   Interacts with VK_KHR_maintenance5
 --
 -- [__SPIR-V Dependencies__]
@@ -134,6 +136,19 @@
 --     'Vulkan.Extensions.VK_KHR_acceleration_structure.AccelerationStructureGeometryTrianglesDataKHR'
 --     to attach a micromap to the geometry of the acceleration structure.
 --
+-- Traversing an acceleration structure that contains opacity micromap data
+-- requires the shader or pipeline to declare that it does so. Traversal
+-- performed by
+-- <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#glossary-pipeline-trace-ray pipeline trace ray>
+-- instructions requires the pipeline to have been created with
+-- 'Vulkan.Core10.Enums.PipelineCreateFlagBits.PIPELINE_CREATE_RAY_TRACING_OPACITY_MICROMAP_BIT_KHR'.
+-- Traversal performed by @OpRayQueryProceedKHR@ instead requires the
+-- shader to declare the @OpacityMicromapIdKHR@ execution mode, added by
+-- @SPV_KHR_opacity_micromap@, with its specialization-constant operand
+-- equal to 'Vulkan.Core10.FundamentalTypes.TRUE'. See
+-- <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#ray-opacity-micromap Ray Opacity Micromap>
+-- for details.
+--
 -- == New Structures
 --
 -- -   'MicromapTriangleKHR'
@@ -227,9 +242,11 @@
 --     -   'Vulkan.Extensions.VK_EXT_shader_object.SHADER_CREATE_OPACITY_MICROMAP_DISALLOW_MIXED_SPECIAL_INDEX_BIT_EXT'
 --
 -- If
--- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_KHR_maintenance5 VK_KHR_maintenance5>
--- or
 -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#versions-1.4 Vulkan Version 1.4>
+-- or
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_KHR_extended_flags VK_KHR_extended_flags>
+-- or
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_KHR_maintenance5 VK_KHR_maintenance5>
 -- is supported:
 --
 -- -   Extending

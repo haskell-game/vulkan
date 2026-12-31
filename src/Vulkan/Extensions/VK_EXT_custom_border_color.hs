@@ -314,6 +314,18 @@ import Vulkan.Core10.Enums.StructureType (StructureType(STRUCTURE_TYPE_SAMPLER_C
 -- 'Vulkan.Core10.Sampler.SamplerCreateInfo'::@borderColor@ and /should/
 -- source it from the first component.
 --
+-- In some cases, implementations /may/ return undefined values instead of
+-- the specified custom border color when used on
+-- 'Vulkan.Core10.Enums.QueueFlagBits.QUEUE_COMPUTE_BIT' queues that do not
+-- also support 'Vulkan.Core10.Enums.QueueFlagBits.QUEUE_GRAPHICS_BIT'.
+-- Undefined: values /may/ also be returned in task shaders.
+--
+-- Tests added in 2026 revealed issues around custom border colors on AMD
+-- in compute-only queues and with task shaders, that were not fixable in
+-- software. While this will be fixed in future hardware, there is no
+-- reasonable workaround for existing hardware. Use of standard border
+-- colors is unaffected.
+--
 -- == Valid Usage
 --
 -- -   #VUID-VkSamplerCustomBorderColorCreateInfoEXT-format-07605# If

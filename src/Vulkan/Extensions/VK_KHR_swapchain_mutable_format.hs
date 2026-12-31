@@ -96,13 +96,13 @@
 -- are created internally in a way equivalent to specifying both
 -- 'Vulkan.Core10.Enums.ImageCreateFlagBits.IMAGE_CREATE_MUTABLE_FORMAT_BIT'
 -- and
--- 'Vulkan.Extensions.VK_KHR_maintenance2.IMAGE_CREATE_EXTENDED_USAGE_BIT_KHR'.
+-- 'Vulkan.Core10.Enums.ImageCreateFlagBits.IMAGE_CREATE_EXTENDED_USAGE_BIT'.
 --
 -- 3) Do we need a separate structure to allow specifying an image format
 -- list for swapchains?
 --
--- __RESOLVED__: No. We simply use the same
--- 'Vulkan.Extensions.VK_KHR_image_format_list.ImageFormatListCreateInfoKHR'
+-- __RESOLVED__: No. We use the
+-- 'Vulkan.Core12.Promoted_From_VK_KHR_image_format_list.ImageFormatListCreateInfo'
 -- structure introduced by @VK_KHR_image_format_list@. The structure is
 -- required to be included in the @pNext@ chain of
 -- 'Vulkan.Extensions.VK_KHR_swapchain.SwapchainCreateInfoKHR' for

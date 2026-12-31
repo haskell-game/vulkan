@@ -34,6 +34,7 @@ module Vulkan.Core13.Enums.FormatFeatureFlags2  ( FormatFeatureFlags2
                                                                         , FORMAT_FEATURE_2_STENCIL_COPY_ON_COMPUTE_QUEUE_BIT_KHR
                                                                         , FORMAT_FEATURE_2_DEPTH_COPY_ON_TRANSFER_QUEUE_BIT_KHR
                                                                         , FORMAT_FEATURE_2_DEPTH_COPY_ON_COMPUTE_QUEUE_BIT_KHR
+                                                                        , FORMAT_FEATURE_2_SAMPLED_IMAGE_FILTER_LINEAR_2D_BIT_IMG
                                                                         , FORMAT_FEATURE_2_COPY_IMAGE_INDIRECT_DST_BIT_KHR
                                                                         , FORMAT_FEATURE_2_TENSOR_DATA_GRAPH_BIT_ARM
                                                                         , FORMAT_FEATURE_2_OPTICAL_FLOW_COST_BIT_NV
@@ -383,6 +384,13 @@ type FormatFeatureFlags2 = FormatFeatureFlagBits2
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkGetPhysicalDeviceVideoFormatPropertiesKHR vkGetPhysicalDeviceVideoFormatPropertiesKHR>
 --     command.
 --
+-- -   'FORMAT_FEATURE_2_SAMPLED_IMAGE_FILTER_LINEAR_2D_BIT_IMG' specifies
+--     that a format supports the behavior required by
+--     'FORMAT_FEATURE_2_SAMPLED_IMAGE_FILTER_LINEAR_BIT' but only for
+--     'Vulkan.Core10.Enums.ImageType.ImageType'
+--     'Vulkan.Core10.Enums.ImageType.IMAGE_TYPE_2D' and
+--     'Vulkan.Core10.Enums.ImageType.IMAGE_TYPE_1D'
+--
 -- The following bits /may/ be set in @bufferFeatures@, specifying that the
 -- features are supported by <VkBuffer.html buffers> or
 -- <VkBufferView.html buffer views> created with the queried
@@ -583,6 +591,9 @@ pattern FORMAT_FEATURE_2_DEPTH_COPY_ON_TRANSFER_QUEUE_BIT_KHR = FormatFeatureFla
 -- No documentation found for Nested "VkFormatFeatureFlagBits2" "VK_FORMAT_FEATURE_2_DEPTH_COPY_ON_COMPUTE_QUEUE_BIT_KHR"
 pattern FORMAT_FEATURE_2_DEPTH_COPY_ON_COMPUTE_QUEUE_BIT_KHR = FormatFeatureFlagBits2 0x0010000000000000
 
+-- No documentation found for Nested "VkFormatFeatureFlagBits2" "VK_FORMAT_FEATURE_2_SAMPLED_IMAGE_FILTER_LINEAR_2D_BIT_IMG"
+pattern FORMAT_FEATURE_2_SAMPLED_IMAGE_FILTER_LINEAR_2D_BIT_IMG = FormatFeatureFlagBits2 0x0000200000000000
+
 -- No documentation found for Nested "VkFormatFeatureFlagBits2" "VK_FORMAT_FEATURE_2_COPY_IMAGE_INDIRECT_DST_BIT_KHR"
 pattern FORMAT_FEATURE_2_COPY_IMAGE_INDIRECT_DST_BIT_KHR = FormatFeatureFlagBits2 0x0800000000000000
 
@@ -779,6 +790,10 @@ showTableFormatFeatureFlagBits2 =
   ,
     ( FORMAT_FEATURE_2_DEPTH_COPY_ON_COMPUTE_QUEUE_BIT_KHR
     , "DEPTH_COPY_ON_COMPUTE_QUEUE_BIT_KHR"
+    )
+  ,
+    ( FORMAT_FEATURE_2_SAMPLED_IMAGE_FILTER_LINEAR_2D_BIT_IMG
+    , "SAMPLED_IMAGE_FILTER_LINEAR_2D_BIT_IMG"
     )
   ,
     ( FORMAT_FEATURE_2_COPY_IMAGE_INDIRECT_DST_BIT_KHR

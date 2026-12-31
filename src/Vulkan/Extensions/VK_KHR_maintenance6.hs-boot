@@ -96,9 +96,8 @@
 --     feature is enabled, every index fetched results in a value of zero.
 --
 -- -   A new property @maxCombinedImageSamplerDescriptorCount@ to indicate
---     the maximum number of descriptors needed for any of the
---     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#formats-requiring-sampler-ycbcr-conversion formats that require a sampler Y′CBCR conversion>
---     supported by the implementation.
+--     the maximum number of descriptors needed for sampled images with
+--     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#samplers-YCbCr-conversion Y′CBCR conversion>.
 --
 -- -   A new property @blockTexelViewCompatibleMultipleLayers@ indicating
 --     whether

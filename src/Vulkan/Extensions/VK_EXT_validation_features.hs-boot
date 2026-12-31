@@ -82,7 +82,11 @@
 --
 -- -   Extending 'Vulkan.Core10.DeviceInitialization.InstanceCreateInfo',
 --     'Vulkan.Core10.Shader.ShaderModuleCreateInfo',
---     'Vulkan.Extensions.VK_EXT_shader_object.ShaderCreateInfoEXT':
+--     'Vulkan.Extensions.VK_EXT_shader_object.ShaderCreateInfoEXT',
+--     'Vulkan.Core10.ComputePipeline.PipelineShaderStageCreateInfo',
+--     'Vulkan.Core10.GraphicsPipeline.GraphicsPipelineCreateInfo',
+--     'Vulkan.Core10.ComputePipeline.ComputePipelineCreateInfo',
+--     'Vulkan.Extensions.VK_KHR_ray_tracing_pipeline.RayTracingPipelineCreateInfoKHR':
 --
 --     -   'ValidationFeaturesEXT'
 --

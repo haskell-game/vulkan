@@ -75,6 +75,7 @@ import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_image_view_min_lod (ImageViewMinL
 import {-# SOURCE #-} Vulkan.Extensions.VK_QCOM_image_processing (ImageViewSampleWeightCreateInfoQCOM)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_image_sliced_view_of_3d (ImageViewSlicedCreateInfoEXT)
 import Vulkan.Core10.Enums.ImageViewType (ImageViewType)
+import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_extended_flags (ImageViewUsage2CreateInfoKHR)
 import {-# SOURCE #-} Vulkan.Core11.Promoted_From_VK_KHR_maintenance2 (ImageViewUsageCreateInfo)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_descriptor_buffer (OpaqueCaptureDescriptorDataCreateInfoEXT)
 import Vulkan.CStruct.Extends (PeekChain)
@@ -397,14 +398,39 @@ instance Zero ComponentMapping where
 -- 'Vulkan.Core10.Enums.ImageAspectFlagBits.IMAGE_ASPECT_COLOR_BIT',
 -- 'Vulkan.Core10.Enums.ImageAspectFlagBits.IMAGE_ASPECT_DEPTH_BIT' or
 -- 'Vulkan.Core10.Enums.ImageAspectFlagBits.IMAGE_ASPECT_STENCIL_BIT' if
--- @format@ is a color, depth-only or stencil-only format, respectively,
--- except if @format@ is a
--- <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#formats-multiplanar multi-planar format>.
+-- @format@ is a color, depth-only or stencil-only format, respectively.
+--
+-- When creating a 'Vulkan.Core10.Handles.ImageView', if @image@ was
+-- created with
+-- 'Vulkan.Core10.Enums.ImageCreateFlagBits.IMAGE_CREATE_MUTABLE_FORMAT_BIT',
+-- and the image @format@ is a
+-- <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#formats-multiplanar multi-planar format>,
+-- then @aspectMask@ /can/ be set to one of the
+-- <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#formats-multiplanar-image-aspect multi-planar aspect>
+-- bits.
+--
+-- When creating a 'Vulkan.Core10.Handles.ImageView', if @image@ was
+-- created with an
+-- <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#memory-external-android-hardware-buffer-external-formats Android hardware buffer external format>,
+-- then @aspectMask@ /must/ equal
+-- 'Vulkan.Core10.Enums.ImageAspectFlagBits.IMAGE_ASPECT_COLOR_BIT'.
+--
 -- If using a depth\/stencil format with both depth and stencil components,
 -- @aspectMask@ /must/ include at least one of
 -- 'Vulkan.Core10.Enums.ImageAspectFlagBits.IMAGE_ASPECT_DEPTH_BIT' and
 -- 'Vulkan.Core10.Enums.ImageAspectFlagBits.IMAGE_ASPECT_STENCIL_BIT', and
 -- /can/ include both.
+--
+-- When creating an image view of a depth\/stencil image to be used as a
+-- <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#descriptors descriptor>
+-- (e.g. for sampling in the shader, or for use as an input attachment),
+-- the @aspectMask@ /must/ only include one bit, which selects whether the
+-- image view is used for depth reads (i.e. using a floating-point sampler
+-- or input attachment in the shader) or stencil reads (i.e. using an
+-- unsigned integer sampler or input attachment in the shader). When an
+-- image view of a depth\/stencil image is used as a depth\/stencil
+-- framebuffer attachment, the @aspectMask@ is ignored and both depth and
+-- stencil image subresources are used.
 --
 -- When the 'ImageSubresourceRange' structure is used to select a subset of
 -- the slices of a 3D image’s mip level in order to create a 2D or 2D array
@@ -420,33 +446,6 @@ instance Zero ComponentMapping where
 -- subresource referenced which includes all the slices of the selected mip
 -- level.
 --
--- When using an image view of a depth\/stencil image to populate a
--- descriptor set (e.g. for sampling in the shader, or for use as an input
--- attachment), the @aspectMask@ /must/ only include one bit, which selects
--- whether the image view is used for depth reads (i.e. using a
--- floating-point sampler or input attachment in the shader) or stencil
--- reads (i.e. using an unsigned integer sampler or input attachment in the
--- shader). When an image view of a depth\/stencil image is used as a
--- depth\/stencil framebuffer attachment, the @aspectMask@ is ignored and
--- both depth and stencil image subresources are used.
---
--- When creating a 'Vulkan.Core10.Handles.ImageView', if
--- <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#samplers-YCbCr-conversion sampler Y′CBCR conversion>
--- is enabled in the sampler, the @aspectMask@ of a @subresourceRange@ used
--- by the 'Vulkan.Core10.Handles.ImageView' /must/ be
--- 'Vulkan.Core10.Enums.ImageAspectFlagBits.IMAGE_ASPECT_COLOR_BIT'.
---
--- When creating a 'Vulkan.Core10.Handles.ImageView', if sampler Y′CBCR
--- conversion is not enabled in the sampler and the image @format@ is
--- <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#formats-multiplanar multi-planar format>,
--- the image /must/ have been created with
--- 'Vulkan.Core10.Enums.ImageCreateFlagBits.IMAGE_CREATE_MUTABLE_FORMAT_BIT',
--- and the @aspectMask@ of the 'Vulkan.Core10.Handles.ImageView'’s
--- @subresourceRange@ /must/ be
--- 'Vulkan.Core10.Enums.ImageAspectFlagBits.IMAGE_ASPECT_PLANE_0_BIT',
--- 'Vulkan.Core10.Enums.ImageAspectFlagBits.IMAGE_ASPECT_PLANE_1_BIT' or
--- 'Vulkan.Core10.Enums.ImageAspectFlagBits.IMAGE_ASPECT_PLANE_2_BIT'.
---
 -- == Valid Usage
 --
 -- -   #VUID-VkImageSubresourceRange-levelCount-01720# If @levelCount@ is
@@ -460,11 +459,9 @@ instance Zero ComponentMapping where
 -- -   #VUID-VkImageSubresourceRange-aspectMask-01670# If @aspectMask@
 --     includes
 --     'Vulkan.Core10.Enums.ImageAspectFlagBits.IMAGE_ASPECT_COLOR_BIT',
---     then it /must/ not include any of
---     'Vulkan.Core10.Enums.ImageAspectFlagBits.IMAGE_ASPECT_PLANE_0_BIT',
---     'Vulkan.Core10.Enums.ImageAspectFlagBits.IMAGE_ASPECT_PLANE_1_BIT',
---     or
---     'Vulkan.Core10.Enums.ImageAspectFlagBits.IMAGE_ASPECT_PLANE_2_BIT'
+--     then it /must/ not include any of the
+--     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#formats-multiplanar-image-aspect multi-planar aspect mask>
+--     bits
 --
 -- -   #VUID-VkImageSubresourceRange-aspectMask-02278# @aspectMask@ /must/
 --     not include @VK_IMAGE_ASPECT_MEMORY_PLANE_i_BIT_EXT@ for any index
@@ -475,9 +472,6 @@ instance Zero ComponentMapping where
 -- -   #VUID-VkImageSubresourceRange-aspectMask-parameter# @aspectMask@
 --     /must/ be a valid combination of
 --     'Vulkan.Core10.Enums.ImageAspectFlagBits.ImageAspectFlagBits' values
---
--- -   #VUID-VkImageSubresourceRange-aspectMask-requiredbitmask#
---     @aspectMask@ /must/ not be @0@
 --
 -- = See Also
 --
@@ -567,13 +561,15 @@ instance Zero ImageSubresourceRange where
 -- 'Vulkan.Core10.Image.ImageCreateInfo' at image creation time. The
 -- implicit @usage@ /can/ be overridden by adding a
 -- 'Vulkan.Core11.Promoted_From_VK_KHR_maintenance2.ImageViewUsageCreateInfo'
+-- or
+-- 'Vulkan.Extensions.VK_KHR_extended_flags.ImageViewUsage2CreateInfoKHR'
 -- structure to the @pNext@ chain, but the view usage /must/ be a subset of
 -- the image usage. If @image@ has a depth-stencil format and was created
 -- with a
 -- 'Vulkan.Core12.Promoted_From_VK_EXT_separate_stencil_usage.ImageStencilUsageCreateInfo'
 -- structure included in the @pNext@ chain of
 -- 'Vulkan.Core10.Image.ImageCreateInfo', the usage is calculated based on
--- the @subresource.aspectMask@ provided:
+-- the @subresourceRange.aspectMask@ provided:
 --
 -- -   If @aspectMask@ includes only
 --     'Vulkan.Core10.Enums.ImageAspectFlagBits.IMAGE_ASPECT_STENCIL_BIT',
@@ -595,44 +591,36 @@ instance Zero ImageSubresourceRange where
 -- 'Vulkan.Extensions.VK_EXT_image_sliced_view_of_3d.ImageViewSlicedCreateInfoEXT'
 -- to the @pNext@ chain.
 --
--- If @image@’s format is
--- <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#formats-multiplanar multi-planar>
--- and @aspectMask@ is one of
--- 'Vulkan.Core10.Enums.ImageAspectFlagBits.IMAGE_ASPECT_PLANE_0_BIT',
--- 'Vulkan.Core10.Enums.ImageAspectFlagBits.IMAGE_ASPECT_PLANE_1_BIT', or
--- 'Vulkan.Core10.Enums.ImageAspectFlagBits.IMAGE_ASPECT_PLANE_2_BIT', the
--- /view format/ is the
--- <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#formats-compatible-planes compatible format for the plane>.
--- Otherwise the /view format/ is the @format@ used to create @image@.
---
--- If @image@ was created with the
--- 'Vulkan.Core10.Enums.ImageCreateFlagBits.IMAGE_CREATE_MUTABLE_FORMAT_BIT'
--- flag, @format@ /can/ be set to a
--- <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#formats-compatibility-classes format that is compatible>
--- with the /view format/. If the image was not created with
+-- If @image@ was not created with
 -- 'Vulkan.Core10.Enums.ImageCreateFlagBits.IMAGE_CREATE_MUTABLE_FORMAT_BIT',
--- @format@ /must/ equal the /view format/.
+-- @format@ /must/ equal the @format@ used to create @image@.
 --
--- When creating a single-plane view of a
--- <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#formats-multiplanar multi-planar image>,
--- @width@ and @height@ /must/ be derived from the multi-planar image’s
--- dimensions in the manner listed for
--- <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#formats-compatible-planes plane compatibility>
--- for the plane.
+-- If @image@ was created with
+-- 'Vulkan.Core10.Enums.ImageCreateFlagBits.IMAGE_CREATE_MUTABLE_FORMAT_BIT',
+-- @format@ /can/ be set to a different format as follows:
+--
+-- -   If @image@ was created with the
+--     'Vulkan.Core10.Enums.ImageCreateFlagBits.IMAGE_CREATE_BLOCK_TEXEL_VIEW_COMPATIBLE_BIT'
+--     flag and @format@ is an uncompressed format, it /must/ be
+--     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#formats-size-compatibility size-compatible>
+--     with the @format@ used to create @image@.
+--
+-- -   If creating a
+--     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#image-views-plane-view single-plane view>,
+--     @format@ /must/ equal one of the
+--     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#image-views-plane-view plane view formats>.
+--
+-- -   If creating a
+--     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#image-views-multi-plane-view multi-plane view>,
+--     @format@ /must/ equal the @format@ used to create @image@.
+--
+-- -   Otherwise, @format@ /must/ be
+--     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#formats-compatibility-classes compatible>
+--     with the @format@ of @image@.
 --
 -- Views of compatible formats will have the same mapping between texel
 -- coordinates and memory locations irrespective of the @format@, with only
 -- the interpretation of the bit pattern changing.
---
--- If @image@ was created with a
--- <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#formats-multiplanar multi-planar format>,
--- and the image view’s @aspectMask@ is one of
--- 'Vulkan.Core10.Enums.ImageAspectFlagBits.IMAGE_ASPECT_PLANE_0_BIT',
--- 'Vulkan.Core10.Enums.ImageAspectFlagBits.IMAGE_ASPECT_PLANE_1_BIT' or
--- 'Vulkan.Core10.Enums.ImageAspectFlagBits.IMAGE_ASPECT_PLANE_2_BIT', the
--- view’s aspect mask is considered to be equivalent to
--- 'Vulkan.Core10.Enums.ImageAspectFlagBits.IMAGE_ASPECT_COLOR_BIT' when
--- used as a framebuffer attachment.
 --
 -- Values intended to be used with one view format /may/ not be exactly
 -- preserved when written or read through a different format. For example,
@@ -643,15 +631,52 @@ instance Zero ImageSubresourceRange where
 -- pattern exactly equal to -2b /may/ be changed to -2b + 1 as described in
 -- <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#fundamentals-fixedfpconv Conversion from Normalized Fixed-Point to Floating-Point>.
 --
--- If @image@ was created with the
--- 'Vulkan.Core10.Enums.ImageCreateFlagBits.IMAGE_CREATE_BLOCK_TEXEL_VIEW_COMPATIBLE_BIT'
--- flag, @format@ /must/ be /compatible/ with the image’s format as
--- described above; or /must/ be an uncompressed format, in which case it
--- /must/ be
--- <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#formats-size-compatibility size-compatible>
--- with the image’s format. In this case, the resulting image view’s texel
--- dimensions equal the dimensions of the selected mip level divided by the
--- compressed texel block size and rounded up.
+-- The texel dimensions of the view are derived as follows:
+--
+-- -   If @image@ was created with the
+--     'Vulkan.Core10.Enums.ImageCreateFlagBits.IMAGE_CREATE_BLOCK_TEXEL_VIEW_COMPATIBLE_BIT'
+--     flag and @format@ is an uncompressed format, the dimensions equal
+--     the dimensions of the selected mip level divided by the compressed
+--     texel block size and rounded up.
+--
+-- -   If creating a
+--     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#image-views-plane-view single-plane view>,
+--     the dimensions equal the
+--     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#image-views-plane-view plane view dimensions>.
+--
+-- -   Otherwise, the dimensions are equal to the dimensions of the
+--     selected mip level as defined in
+--     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#resources-image-mip-level-sizing Image Mip Level Sizing>
+--
+-- If @subresourceRange.aspectMask@ is one of the
+-- <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#formats-multiplanar-image-aspect multi-planar aspect mask>
+-- bits, a single-plane image view will be created. The @image@ of a
+-- single-plane view /must/ have been created with a
+-- <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#formats-multiplanar multi-planar format>
+-- and the
+-- 'Vulkan.Core10.Enums.ImageCreateFlagBits.IMAGE_CREATE_MUTABLE_FORMAT_BIT'
+-- create flag.
+--
+-- The set of /plane view formats/ for the plane is the
+-- <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#formats-compatible-planes compatible plane format>
+-- and the formats
+-- <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#formats-compatibility-classes compatible>
+-- with it.
+--
+-- The /plane view dimensions/ are derived from the dimensions of the
+-- @image@ in the manner listed for
+-- <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#formats-compatible-planes plane compatibility>
+-- for the plane.
+--
+-- The plane view’s aspect mask is considered to be equivalent to
+-- 'Vulkan.Core10.Enums.ImageAspectFlagBits.IMAGE_ASPECT_COLOR_BIT' when
+-- used as a framebuffer attachment.
+--
+-- If the @format@ of the @image@ is a
+-- <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#formats-multiplanar multi-planar format>
+-- and @subresourceRange.aspectMask@ is equal to
+-- 'Vulkan.Core10.Enums.ImageAspectFlagBits.IMAGE_ASPECT_COLOR_BIT', a
+-- multi-plane image view will be created.
 --
 -- The 'ComponentMapping' @components@ member describes a remapping from
 -- components of the image to components of the vector returned by shader
@@ -664,7 +689,8 @@ instance Zero ImageSubresourceRange where
 --
 -- Image views with
 -- <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#formats-requiring-sampler-ycbcr-conversion formats that require YCBCR conversion>
--- or
+-- and @usage@ containing
+-- 'Vulkan.Core10.Enums.ImageUsageFlagBits.IMAGE_USAGE_SAMPLED_BIT' or
 -- <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#memory-external-android-hardware-buffer-external-formats external formats>
 -- /must/ be created with a
 -- 'Vulkan.Core11.Promoted_From_VK_KHR_sampler_ycbcr_conversion.SamplerYcbcrConversionInfo'
@@ -899,6 +925,13 @@ instance Zero ImageSubresourceRange where
 --     /must/ be less than or equal to the @mipLevels@ specified in
 --     'Vulkan.Core10.Image.ImageCreateInfo' when @image@ was created
 --
+-- -   #VUID-VkImageViewCreateInfo-usage-12488# If @usage@ contains
+--     'Vulkan.Core10.Enums.ImageUsageFlagBits.IMAGE_USAGE_FRAGMENT_DENSITY_MAP_BIT_EXT',
+--     then the image view’s
+--     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#resources-image-view-format-features format features>
+--     /must/ contain
+--     'Vulkan.Core13.Enums.FormatFeatureFlags2.FORMAT_FEATURE_2_FRAGMENT_DENSITY_MAP_BIT_EXT'
+--
 -- -   #VUID-VkImageViewCreateInfo-image-02571# If @image@ was created with
 --     the
 --     'Vulkan.Core10.Enums.ImageUsageFlagBits.IMAGE_USAGE_FRAGMENT_DENSITY_MAP_BIT_EXT'
@@ -964,10 +997,12 @@ instance Zero ImageSubresourceRange where
 --     'Vulkan.Core10.Enums.ImageCreateFlagBits.IMAGE_CREATE_MUTABLE_FORMAT_BIT'
 --     flag, but without the
 --     'Vulkan.Core10.Enums.ImageCreateFlagBits.IMAGE_CREATE_BLOCK_TEXEL_VIEW_COMPATIBLE_BIT'
---     flag, and if the @format@ of the @image@ is not a
---     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#formats-multiplanar multi-planar format>,
---     @format@ /must/ be compatible with the @format@ used to create
---     @image@, as defined in
+--     flag, and a
+--     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#image-views-plane-view single-plane view>
+--     and a
+--     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#image-views-multi-plane-view multi-plane view>
+--     is not being created, @format@ /must/ be compatible with the
+--     @format@ used to create @image@, as defined in
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#formats-compatibility-classes Format Compatibility Classes>
 --
 -- -   #VUID-VkImageViewCreateInfo-image-01583# If @image@ was created with
@@ -1002,14 +1037,15 @@ instance Zero ImageSubresourceRange where
 --     is not zero then @format@ /must/ be one of the formats in
 --     'Vulkan.Core12.Promoted_From_VK_KHR_image_format_list.ImageFormatListCreateInfo'::@pViewFormats@
 --
--- -   #VUID-VkImageViewCreateInfo-image-01586# If @image@ was created with
---     the
+-- -   #VUID-VkImageViewCreateInfo-image-12397# If @image@ was not created
+--     with the
 --     'Vulkan.Core10.Enums.ImageCreateFlagBits.IMAGE_CREATE_MUTABLE_FORMAT_BIT'
---     flag, if the @format@ of the @image@ is a
---     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#formats-multiplanar multi-planar format>,
---     and if @subresourceRange.aspectMask@ is one of the
---     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#formats-multiplanar-image-aspect multi-planar aspect mask>
---     bits, then @format@ /must/ be compatible with the
+--     flag @format@ /must/ be identical to the @format@ used to create
+--     @image@
+--
+-- -   #VUID-VkImageViewCreateInfo-image-01586# If creating a
+--     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#image-views-plane-view single-plane view>,
+--     @format@ /must/ be compatible with the
 --     'Vulkan.Core10.Enums.Format.Format' for the plane of the @image@
 --     @format@ indicated by @subresourceRange.aspectMask@, as defined in
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#formats-compatible-planes>
@@ -1019,17 +1055,8 @@ instance Zero ImageSubresourceRange where
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#formats-multiplanar-image-aspect multi-planar aspect mask>
 --     bit
 --
--- -   #VUID-VkImageViewCreateInfo-image-12397# If @image@ was not created
---     with the
---     'Vulkan.Core10.Enums.ImageCreateFlagBits.IMAGE_CREATE_MUTABLE_FORMAT_BIT'
---     flag @format@ /must/ be identical to the @format@ used to create
---     @image@
---
--- -   #VUID-VkImageViewCreateInfo-format-12398# If the @format@ of the
---     @image@ is a
---     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#formats-multiplanar multi-planar format>
---     and @subresourceRange.aspectMask@ is
---     'Vulkan.Core10.Enums.ImageAspectFlagBits.IMAGE_ASPECT_COLOR_BIT',
+-- -   #VUID-VkImageViewCreateInfo-format-12398# If creating a
+--     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#image-views-multi-plane-view multi-plane view>,
 --     @format@ /must/ be identical to the @format@ used to create @image@
 --
 -- -   #VUID-VkImageViewCreateInfo-format-06415# If the image view’s format
@@ -1332,6 +1359,20 @@ instance Zero ImageSubresourceRange where
 --     structure, its @exportObjectType@ member /must/ be
 --     'Vulkan.Extensions.VK_EXT_metal_objects.EXPORT_METAL_OBJECT_TYPE_METAL_TEXTURE_BIT_EXT'
 --
+-- -   #VUID-VkImageViewCreateInfo-usage-12506# If @usage@ contains
+--     'Vulkan.Core10.Enums.ImageUsageFlagBits.IMAGE_USAGE_SAMPLE_WEIGHT_BIT_QCOM',
+--     then the image view’s
+--     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#resources-image-view-format-features format features>
+--     /must/ contain
+--     'Vulkan.Core13.Enums.FormatFeatureFlags2.FORMAT_FEATURE_2_WEIGHT_IMAGE_BIT_QCOM'
+--
+-- -   #VUID-VkImageViewCreateInfo-usage-12507# If @usage@ contains
+--     'Vulkan.Core10.Enums.ImageUsageFlagBits.IMAGE_USAGE_SAMPLE_BLOCK_MATCH_BIT_QCOM',
+--     then the image view’s
+--     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#resources-image-view-format-features format features>
+--     /must/ contain
+--     'Vulkan.Core13.Enums.FormatFeatureFlags2.FORMAT_FEATURE_2_BLOCK_MATCHING_BIT_QCOM'
+--
 -- -   #VUID-VkImageViewCreateInfo-pNext-06944# If the @pNext@ chain
 --     includes
 --     'Vulkan.Extensions.VK_QCOM_image_processing.ImageViewSampleWeightCreateInfoQCOM'
@@ -1438,8 +1479,9 @@ instance Zero ImageSubresourceRange where
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#limits-weightfilter-maxdimension ::maxWeightFilterDimension.height>
 --
 -- -   #VUID-VkImageViewCreateInfo-subresourceRange-09594#
---     @subresourceRange.aspectMask@ /must/ be valid for the @format@ the
---     @image@ was created with
+--     @subresourceRange.aspectMask@ /must/
+--     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#resources-valid-aspect-mask be valid>
+--     for the @format@ the @image@ was created with
 --
 -- -   #VUID-VkImageViewCreateInfo-image-13357# If @image@ was created with
 --     'Vulkan.Core10.Enums.ImageCreateFlagBits.IMAGE_CREATE_ALIAS_SINGLE_LAYER_DESCRIPTOR_BIT_KHR',
@@ -1455,6 +1497,13 @@ instance Zero ImageSubresourceRange where
 --     'Vulkan.Core10.Enums.Format.FORMAT_G12X4_B12X4R12X4_2PLANE_444_UNORM_3PACK16',
 --     or 'Vulkan.Core10.Enums.Format.FORMAT_G16_B16R16_2PLANE_444_UNORM'
 --
+-- -   #VUID-VkImageViewCreateInfo-pNext-12508# The @pNext@ chain /must/
+--     contain at most one of the
+--     'Vulkan.Core11.Promoted_From_VK_KHR_maintenance2.ImageViewUsageCreateInfo'
+--     and
+--     'Vulkan.Extensions.VK_KHR_extended_flags.ImageViewUsage2CreateInfoKHR'
+--     structures
+--
 -- == Valid Usage (Implicit)
 --
 -- -   #VUID-VkImageViewCreateInfo-sType-sType# @sType@ /must/ be
@@ -1468,6 +1517,7 @@ instance Zero ImageSubresourceRange where
 --     'Vulkan.Extensions.VK_EXT_image_view_min_lod.ImageViewMinLodCreateInfoEXT',
 --     'Vulkan.Extensions.VK_QCOM_image_processing.ImageViewSampleWeightCreateInfoQCOM',
 --     'Vulkan.Extensions.VK_EXT_image_sliced_view_of_3d.ImageViewSlicedCreateInfoEXT',
+--     'Vulkan.Extensions.VK_KHR_extended_flags.ImageViewUsage2CreateInfoKHR',
 --     'Vulkan.Core11.Promoted_From_VK_KHR_maintenance2.ImageViewUsageCreateInfo',
 --     'Vulkan.Extensions.VK_EXT_descriptor_buffer.OpaqueCaptureDescriptorDataCreateInfoEXT',
 --     or
@@ -1478,8 +1528,8 @@ instance Zero ImageSubresourceRange where
 --     of structures of type
 --     'Vulkan.Extensions.VK_EXT_metal_objects.ExportMetalObjectCreateInfoEXT'
 --
--- -   #VUID-VkImageViewCreateInfo-flags-parameter# @flags@ /must/ be a
---     valid combination of
+-- -   #VUID-VkImageViewCreateInfo-flags-parameter# If @flags@ is not @0@,
+--     @flags@ /must/ be a valid combination of
 --     'Vulkan.Core10.Enums.ImageViewCreateFlagBits.ImageViewCreateFlagBits'
 --     values
 --
@@ -1552,6 +1602,7 @@ instance Extensible ImageViewCreateInfo where
     | Just Refl <- eqT @e @ImageViewASTCDecodeModeEXT = Just f
     | Just Refl <- eqT @e @SamplerYcbcrConversionInfo = Just f
     | Just Refl <- eqT @e @ImageViewSlicedCreateInfoEXT = Just f
+    | Just Refl <- eqT @e @ImageViewUsage2CreateInfoKHR = Just f
     | Just Refl <- eqT @e @ImageViewUsageCreateInfo = Just f
     | otherwise = Nothing
 

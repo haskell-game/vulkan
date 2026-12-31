@@ -168,14 +168,14 @@ foreign import ccall
 -- 'Vulkan.Core10.Handles.PhysicalDevice'
 acquireDrmDisplayEXT :: forall io
                       . (MonadIO io)
-                     => -- | @physicalDevice@ The physical device the display is on.
+                     => -- | @physicalDevice@ is the physical device the display is on.
                         --
                         -- #VUID-vkAcquireDrmDisplayEXT-physicalDevice-parameter# @physicalDevice@
                         -- /must/ be a valid 'Vulkan.Core10.Handles.PhysicalDevice' handle
                         PhysicalDevice
-                     -> -- | @drmFd@ DRM primary file descriptor.
+                     -> -- | @drmFd@ is the DRM primary file descriptor.
                         ("drmFd" ::: Int32)
-                     -> -- | @display@ The display the caller wishes Vulkan to control.
+                     -> -- | @display@ is the display the caller wishes Vulkan to control.
                         --
                         -- #VUID-vkAcquireDrmDisplayEXT-display-parameter# @display@ /must/ be a
                         -- valid 'Vulkan.Extensions.Handles.DisplayKHR' handle
@@ -209,16 +209,16 @@ foreign import ccall
 -- = Description
 --
 -- If there is no 'Vulkan.Extensions.Handles.DisplayKHR' corresponding to
--- the @connectorId@ on the @physicalDevice@, the returning @display@
--- /must/ be 'Vulkan.Core10.APIConstants.NULL_HANDLE'. The provided @drmFd@
--- /must/ correspond to the one owned by the @physicalDevice@. If not, the
--- error code 'Vulkan.Core10.Enums.Result.ERROR_UNKNOWN' /must/ be
--- returned. Mast⁠er permissions are not required, because the file
--- descriptor is just used for information gathering purposes. The given
--- @connectorId@ /must/ be a resource owned by the provided @drmFd@. If
--- not, the error code 'Vulkan.Core10.Enums.Result.ERROR_UNKNOWN' /must/ be
--- returned. If any error is encountered during the identification of the
--- display, the call /must/ return the error code
+-- the @connectorId@ on the @physicalDevice@, the returned @display@ will
+-- be 'Vulkan.Core10.APIConstants.NULL_HANDLE'. The provided @drmFd@ /must/
+-- correspond to the one owned by the @physicalDevice@. If not, the error
+-- code 'Vulkan.Core10.Enums.Result.ERROR_UNKNOWN' will be returned. Mast⁠er
+-- permissions are not required, because the file descriptor is just used
+-- for information gathering purposes. The given @connectorId@ /must/ be a
+-- resource owned by the provided @drmFd@. If not, the error code
+-- 'Vulkan.Core10.Enums.Result.ERROR_UNKNOWN' will be returned. If any
+-- error is encountered during the identification of the display, the call
+-- /must/ return the error code
 -- 'Vulkan.Core10.Enums.Result.ERROR_INITIALIZATION_FAILED'.
 --
 -- == Return Codes
@@ -244,14 +244,14 @@ foreign import ccall
 -- 'Vulkan.Core10.Handles.PhysicalDevice'
 getDrmDisplayEXT :: forall io
                   . (MonadIO io)
-                 => -- | @physicalDevice@ The physical device to query the display from.
+                 => -- | @physicalDevice@ is the physical device to query the display from.
                     --
                     -- #VUID-vkGetDrmDisplayEXT-physicalDevice-parameter# @physicalDevice@
                     -- /must/ be a valid 'Vulkan.Core10.Handles.PhysicalDevice' handle
                     PhysicalDevice
-                 -> -- | @drmFd@ DRM primary file descriptor.
+                 -> -- | @drmFd@ is the DRM primary file descriptor.
                     ("drmFd" ::: Int32)
-                 -> -- | @connectorId@ Identifier of the specified DRM connector.
+                 -> -- | @connectorId@ is the identifier of the specified DRM connector.
                     ("connectorId" ::: Word32)
                  -> io (DisplayKHR)
 getDrmDisplayEXT physicalDevice drmFd connectorId = liftIO . evalContT $ do

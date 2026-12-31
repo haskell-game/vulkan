@@ -489,6 +489,7 @@ instance Zero Rect2D where
 -- 'Vulkan.Extensions.VK_EXT_blend_operation_advanced.PhysicalDeviceBlendOperationAdvancedFeaturesEXT',
 -- 'Vulkan.Extensions.VK_EXT_blend_operation_advanced.PhysicalDeviceBlendOperationAdvancedPropertiesEXT',
 -- 'Vulkan.Extensions.VK_EXT_border_color_swizzle.PhysicalDeviceBorderColorSwizzleFeaturesEXT',
+-- 'Vulkan.Extensions.VK_VALVE_buffer_device_address_allocation_alignment.PhysicalDeviceBufferDeviceAddressAllocationAlignmentFeaturesVALVE',
 -- 'Vulkan.Core12.Promoted_From_VK_KHR_buffer_device_address.PhysicalDeviceBufferDeviceAddressFeatures',
 -- 'Vulkan.Extensions.VK_EXT_buffer_device_address.PhysicalDeviceBufferDeviceAddressFeaturesEXT',
 -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPhysicalDeviceClusterAccelerationStructureFeaturesNV VkPhysicalDeviceClusterAccelerationStructureFeaturesNV>,
@@ -504,8 +505,10 @@ instance Zero Rect2D where
 -- 'Vulkan.Extensions.VK_EXT_conservative_rasterization.PhysicalDeviceConservativeRasterizationPropertiesEXT',
 -- 'Vulkan.Extensions.VK_NV_cooperative_matrix2.PhysicalDeviceCooperativeMatrix2FeaturesNV',
 -- 'Vulkan.Extensions.VK_QCOM_cooperative_matrix_conversion.PhysicalDeviceCooperativeMatrixConversionFeaturesQCOM',
+-- 'Vulkan.Extensions.VK_NV_cooperative_matrix_decode_vector.PhysicalDeviceCooperativeMatrixDecodeVectorFeaturesNV',
 -- 'Vulkan.Extensions.VK_KHR_cooperative_matrix.PhysicalDeviceCooperativeMatrixFeaturesKHR',
 -- 'Vulkan.Extensions.VK_NV_cooperative_matrix.PhysicalDeviceCooperativeMatrixFeaturesNV',
+-- 'Vulkan.Extensions.VK_EXT_cooperative_matrix_maintenance1.PhysicalDeviceCooperativeMatrixMaintenance1FeaturesEXT',
 -- 'Vulkan.Extensions.VK_NV_cooperative_vector.PhysicalDeviceCooperativeVectorFeaturesNV',
 -- 'Vulkan.Extensions.VK_NV_cooperative_vector.PhysicalDeviceCooperativeVectorPropertiesNV',
 -- 'Vulkan.Extensions.VK_KHR_copy_memory_indirect.PhysicalDeviceCopyMemoryIndirectFeaturesKHR',
@@ -557,6 +560,7 @@ instance Zero Rect2D where
 -- 'Vulkan.Extensions.VK_EXT_extended_dynamic_state3.PhysicalDeviceExtendedDynamicState3FeaturesEXT',
 -- 'Vulkan.Extensions.VK_EXT_extended_dynamic_state3.PhysicalDeviceExtendedDynamicState3PropertiesEXT',
 -- 'Vulkan.Extensions.VK_EXT_extended_dynamic_state.PhysicalDeviceExtendedDynamicStateFeaturesEXT',
+-- 'Vulkan.Extensions.VK_KHR_extended_flags.PhysicalDeviceExtendedFlagsFeaturesKHR',
 -- 'Vulkan.Extensions.VK_NV_extended_sparse_address_space.PhysicalDeviceExtendedSparseAddressSpaceFeaturesNV',
 -- 'Vulkan.Extensions.VK_ANDROID_external_format_resolve.PhysicalDeviceExternalFormatResolveFeaturesANDROID',
 -- 'Vulkan.Extensions.VK_ANDROID_external_format_resolve.PhysicalDeviceExternalFormatResolvePropertiesANDROID',
@@ -599,6 +603,7 @@ instance Zero Rect2D where
 -- 'Vulkan.Extensions.VK_QCOM_image_processing.PhysicalDeviceImageProcessingFeaturesQCOM',
 -- 'Vulkan.Core13.Promoted_From_VK_EXT_image_robustness.PhysicalDeviceImageRobustnessFeatures',
 -- 'Vulkan.Extensions.VK_EXT_image_sliced_view_of_3d.PhysicalDeviceImageSlicedViewOf3DFeaturesEXT',
+-- 'Vulkan.Extensions.VK_EXT_image_tiling_control.PhysicalDeviceImageTilingControlFeaturesEXT',
 -- 'Vulkan.Extensions.VK_EXT_image_view_min_lod.PhysicalDeviceImageViewMinLodFeaturesEXT',
 -- 'Vulkan.Core12.Promoted_From_VK_KHR_imageless_framebuffer.PhysicalDeviceImagelessFramebufferFeatures',
 -- 'Vulkan.Core14.Promoted_From_VK_KHR_index_type_uint8.PhysicalDeviceIndexTypeUint8Features',
@@ -633,6 +638,7 @@ instance Zero Rect2D where
 -- 'Vulkan.Extensions.VK_EXT_mesh_shader.PhysicalDeviceMeshShaderPropertiesEXT',
 -- 'Vulkan.Extensions.VK_EXT_multi_draw.PhysicalDeviceMultiDrawFeaturesEXT',
 -- 'Vulkan.Extensions.VK_EXT_multisampled_render_to_single_sampled.PhysicalDeviceMultisampledRenderToSingleSampledFeaturesEXT',
+-- 'Vulkan.Extensions.VK_EXT_multisampled_render_to_swapchain.PhysicalDeviceMultisampledRenderToSwapchainFeaturesEXT',
 -- 'Vulkan.Core11.Promoted_From_VK_KHR_multiview.PhysicalDeviceMultiviewFeatures',
 -- 'Vulkan.Extensions.VK_NVX_multiview_per_view_attributes.PhysicalDeviceMultiviewPerViewAttributesPropertiesNVX',
 -- 'Vulkan.Extensions.VK_QCOM_multiview_per_view_render_areas.PhysicalDeviceMultiviewPerViewRenderAreasFeaturesQCOM',
@@ -656,7 +662,7 @@ instance Zero Rect2D where
 -- 'Vulkan.Extensions.VK_SEC_pipeline_cache_incremental_mode.PhysicalDevicePipelineCacheIncrementalModeFeaturesSEC',
 -- 'Vulkan.Core13.Promoted_From_VK_EXT_pipeline_creation_cache_control.PhysicalDevicePipelineCreationCacheControlFeatures',
 -- 'Vulkan.Extensions.VK_KHR_pipeline_executable_properties.PhysicalDevicePipelineExecutablePropertiesFeaturesKHR',
--- 'Vulkan.Extensions.VK_EXT_pipeline_library_group_handles.PhysicalDevicePipelineLibraryGroupHandlesFeaturesEXT',
+-- 'Vulkan.Extensions.VK_KHR_pipeline_library_group_handles.PhysicalDevicePipelineLibraryGroupHandlesFeaturesKHR',
 -- 'Vulkan.Extensions.VK_ARM_pipeline_opacity_micromap.PhysicalDevicePipelineOpacityMicromapFeaturesARM',
 -- 'Vulkan.Extensions.VK_EXT_pipeline_properties.PhysicalDevicePipelinePropertiesFeaturesEXT',
 -- 'Vulkan.Core14.Promoted_From_VK_EXT_pipeline_protected_access.PhysicalDevicePipelineProtectedAccessFeatures',
@@ -673,6 +679,7 @@ instance Zero Rect2D where
 -- 'Vulkan.Extensions.VK_EXT_primitive_restart_index.PhysicalDevicePrimitiveRestartIndexFeaturesEXT',
 -- 'Vulkan.Extensions.VK_EXT_primitive_topology_list_restart.PhysicalDevicePrimitiveTopologyListRestartFeaturesEXT',
 -- 'Vulkan.Extensions.VK_EXT_primitives_generated_query.PhysicalDevicePrimitivesGeneratedQueryFeaturesEXT',
+-- 'Vulkan.Extensions.VK_NV_private_data_base_handle.PhysicalDevicePrivateDataBaseHandleFeaturesNV',
 -- 'Vulkan.Core13.Promoted_From_VK_EXT_private_data.PhysicalDevicePrivateDataFeatures',
 -- 'Vulkan.Core11.Originally_Based_On_VK_KHR_protected_memory.PhysicalDeviceProtectedMemoryFeatures',
 -- 'Vulkan.Core11.Originally_Based_On_VK_KHR_protected_memory.PhysicalDeviceProtectedMemoryProperties',
@@ -733,6 +740,7 @@ instance Zero Rect2D where
 -- 'Vulkan.Extensions.VK_VALVE_shader_mixed_float_dot_product.PhysicalDeviceShaderMixedFloatDotProductFeaturesVALVE',
 -- 'Vulkan.Extensions.VK_EXT_shader_module_identifier.PhysicalDeviceShaderModuleIdentifierFeaturesEXT',
 -- 'Vulkan.Extensions.VK_QCOM_shader_multiple_wait_queues.PhysicalDeviceShaderMultipleWaitQueuesFeaturesQCOM',
+-- 'Vulkan.Extensions.VK_EXT_shader_ocp_microscaling_types.PhysicalDeviceShaderOCPMicroscalingTypesFeaturesEXT',
 -- 'Vulkan.Extensions.VK_EXT_shader_object.PhysicalDeviceShaderObjectFeaturesEXT',
 -- 'Vulkan.Extensions.VK_KHR_shader_quad_control.PhysicalDeviceShaderQuadControlFeaturesKHR',
 -- 'Vulkan.Extensions.VK_KHR_shader_relaxed_extended_instruction.PhysicalDeviceShaderRelaxedExtendedInstructionFeaturesKHR',
@@ -780,6 +788,7 @@ instance Zero Rect2D where
 -- 'Vulkan.Extensions.VK_EXT_vertex_input_dynamic_state.PhysicalDeviceVertexInputDynamicStateFeaturesEXT',
 -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPhysicalDeviceVideoDecodeVP9FeaturesKHR VkPhysicalDeviceVideoDecodeVP9FeaturesKHR>,
 -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPhysicalDeviceVideoEncodeAV1FeaturesKHR VkPhysicalDeviceVideoEncodeAV1FeaturesKHR>,
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPhysicalDeviceVideoEncodeFeedback2FeaturesKHR VkPhysicalDeviceVideoEncodeFeedback2FeaturesKHR>,
 -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPhysicalDeviceVideoEncodeIntraRefreshFeaturesKHR VkPhysicalDeviceVideoEncodeIntraRefreshFeaturesKHR>,
 -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPhysicalDeviceVideoEncodeQuantizationMapFeaturesKHR VkPhysicalDeviceVideoEncodeQuantizationMapFeaturesKHR>,
 -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPhysicalDeviceVideoEncodeRgbConversionFeaturesVALVE VkPhysicalDeviceVideoEncodeRgbConversionFeaturesVALVE>,
@@ -899,7 +908,9 @@ instance Zero Rect2D where
 -- 'Vulkan.Core13.Promoted_From_VK_EXT_extended_dynamic_state.cmdSetStencilTestEnable',
 -- 'Vulkan.Extensions.VK_EXT_extended_dynamic_state3.cmdSetViewportWScalingEnableNV',
 -- 'Vulkan.Extensions.VK_KHR_surface.getPhysicalDeviceSurfaceSupportKHR',
+-- 'Vulkan.Extensions.VK_NV_low_latency.getSleepStatusLegacyNV',
 -- 'Vulkan.Extensions.VK_EXT_descriptor_heap.registerCustomBorderColorEXT',
+-- 'Vulkan.Extensions.VK_NV_low_latency.setLatencySleepModeLegacyNV',
 -- 'Vulkan.Extensions.VK_AMD_display_native_hdr.setLocalDimmingAMD',
 -- 'Vulkan.Core10.Fence.waitForFences'
 newtype Bool32 = Bool32 Int32
@@ -963,8 +974,8 @@ type SampleMask = Word32
 -- corresponding @Vk*FlagBits@ that are valid for that type, is used.
 --
 -- Any 'Flags' member or parameter used in the API as an input /must/ be a
--- valid combination of bit flags. A valid combination is either zero or
--- the bitwise OR of valid bit flags.
+-- valid combination of bit flags. A valid combination is the bitwise OR of
+-- valid bit flags.
 --
 -- An individual bit flag is valid for a 'Flags' type if it would be a
 -- <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#fundamentals-validusage-enums valid enumerant>
@@ -1017,6 +1028,7 @@ type SampleMask = Word32
 -- 'Vulkan.Core11.Enums.CommandPoolTrimFlags.CommandPoolTrimFlags',
 -- 'Vulkan.Extensions.VK_KHR_surface.CompositeAlphaFlagsKHR',
 -- 'Vulkan.Extensions.VK_EXT_conditional_rendering.ConditionalRenderingFlagsEXT',
+-- 'Vulkan.Extensions.VK_EXT_cooperative_matrix_maintenance1.CooperativeMatrixFlagsEXT',
 -- 'Vulkan.Core10.Enums.CullModeFlagBits.CullModeFlags',
 -- 'Vulkan.Extensions.VK_ARM_data_graph_optical_flow.DataGraphOpticalFlowCreateFlagsARM',
 -- 'Vulkan.Extensions.VK_ARM_data_graph_optical_flow.DataGraphOpticalFlowExecuteFlagsARM',
@@ -1129,7 +1141,7 @@ type SampleMask = Word32
 -- 'Vulkan.Extensions.VK_KHR_surface_maintenance1.PresentScalingFlagsKHR',
 -- 'Vulkan.Extensions.VK_EXT_present_timing.PresentStageFlagsEXT',
 -- 'Vulkan.Extensions.VK_EXT_present_timing.PresentTimingInfoFlagsEXT',
--- 'Vulkan.Core13.Enums.PrivateDataSlotCreateFlags.PrivateDataSlotCreateFlags',
+-- 'Vulkan.Core13.Enums.PrivateDataSlotCreateFlagBits.PrivateDataSlotCreateFlags',
 -- 'Vulkan.Core10.Enums.QueryControlFlagBits.QueryControlFlags',
 -- 'Vulkan.Core10.Enums.QueryPipelineStatisticFlagBits.QueryPipelineStatisticFlags',
 -- 'Vulkan.Core10.Enums.QueryPoolCreateFlagBits.QueryPoolCreateFlags',
@@ -1195,6 +1207,7 @@ type SampleMask = Word32
 -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkVideoEncodeH265StdFlagsKHR VkVideoEncodeH265StdFlagsKHR>,
 -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkVideoEncodeH265TransformBlockSizeFlagsKHR VkVideoEncodeH265TransformBlockSizeFlagsKHR>,
 -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkVideoEncodeIntraRefreshModeFlagsKHR VkVideoEncodeIntraRefreshModeFlagsKHR>,
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkVideoEncodePerPartitionFeedbackFlagsKHR VkVideoEncodePerPartitionFeedbackFlagsKHR>,
 -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkVideoEncodeRateControlFlagsKHR VkVideoEncodeRateControlFlagsKHR>,
 -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkVideoEncodeRateControlModeFlagsKHR VkVideoEncodeRateControlModeFlagsKHR>,
 -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkVideoEncodeRgbChromaOffsetFlagsVALVE VkVideoEncodeRgbChromaOffsetFlagsVALVE>,
@@ -1230,9 +1243,8 @@ type Flags = Word32
 -- when used with the equivalent @Vk*FlagBits2@ type, where the bits type
 -- is obtained by taking the flag type and replacing the trailing @Flags2@
 -- with @FlagBits2@. For example, a flag value of type
--- 'Vulkan.Extensions.VK_KHR_synchronization2.AccessFlags2KHR' /must/
--- contain only bit flags defined by
--- 'Vulkan.Extensions.VK_KHR_synchronization2.AccessFlagBits2KHR'.
+-- 'Vulkan.Core13.Enums.AccessFlags2.AccessFlags2' /must/ contain only bit
+-- flags defined by 'Vulkan.Core13.Enums.AccessFlags2.AccessFlagBits2'.
 --
 -- Any @Vk*Flags2@ member or parameter returned from a query command or
 -- otherwise output from Vulkan to the application /may/ contain bit flags
@@ -1257,6 +1269,9 @@ type Flags = Word32
 -- 'Vulkan.Extensions.VK_ARM_data_graph.DataGraphPipelineDispatchFlagsARM',
 -- 'Vulkan.Extensions.VK_ARM_data_graph.DataGraphPipelineSessionCreateFlagsARM',
 -- 'Flags', 'Vulkan.Core13.Enums.FormatFeatureFlags2.FormatFeatureFlags2',
+-- 'Vulkan.Extensions.VK_KHR_extended_flags.FormatFeatureFlags4KHR',
+-- 'Vulkan.Extensions.VK_KHR_extended_flags.ImageCreateFlags2KHR',
+-- 'Vulkan.Extensions.VK_KHR_extended_flags.ImageUsageFlags2KHR',
 -- 'Vulkan.Extensions.VK_EXT_memory_decompression.MemoryDecompressionMethodFlagsEXT',
 -- 'Vulkan.Extensions.VK_ARM_scheduling_controls.PhysicalDeviceSchedulingControlsFlagsARM',
 -- 'Vulkan.Core14.Enums.PipelineCreateFlags2.PipelineCreateFlags2',

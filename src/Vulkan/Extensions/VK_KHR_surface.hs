@@ -167,13 +167,14 @@
 -- 'Vulkan.Core10.Handles.Device' (and therefore on enabled extensions and
 -- features) for the queries, Vulkan was released only with the
 -- 'Vulkan.Core10.Handles.PhysicalDevice' versions. Many cases can be
--- resolved by a Valid Usage statement, and\/or by a separate @pNext@ chain
--- version of the query structure specific to a given extension or
--- parameters, via extensible versions of the queries:
--- 'Vulkan.Extensions.VK_EXT_full_screen_exclusive.getPhysicalDeviceSurfacePresentModes2EXT',
--- 'Vulkan.Extensions.VK_KHR_get_surface_capabilities2.getPhysicalDeviceSurfaceCapabilities2KHR',
--- and
--- 'Vulkan.Extensions.VK_KHR_get_surface_capabilities2.getPhysicalDeviceSurfaceFormats2KHR'.
+-- resolved by a Valid Usage statement. The following extensible queries
+-- are also available to allow additional input parameters:
+--
+-- -   'Vulkan.Extensions.VK_EXT_full_screen_exclusive.getPhysicalDeviceSurfacePresentModes2EXT'
+--
+-- -   'Vulkan.Extensions.VK_KHR_get_surface_capabilities2.getPhysicalDeviceSurfaceCapabilities2KHR'
+--
+-- -   'Vulkan.Extensions.VK_KHR_get_surface_capabilities2.getPhysicalDeviceSurfaceFormats2KHR'
 --
 -- 3) Should Vulkan support Xlib or XCB as the API for accessing the X
 -- Window System platform?
@@ -735,8 +736,9 @@ foreign import ccall
 getPhysicalDeviceSurfaceCapabilitiesKHR :: forall io
                                          . (MonadIO io)
                                         => -- | @physicalDevice@ is the physical device that will be associated with the
-                                           -- swapchain to be created, as described for
-                                           -- 'Vulkan.Extensions.VK_KHR_swapchain.createSwapchainKHR'.
+                                           -- swapchain to be created. See
+                                           -- 'Vulkan.Extensions.VK_KHR_swapchain.createSwapchainKHR' for details of
+                                           -- swapchain creation.
                                            PhysicalDevice
                                         -> -- | @surface@ is the surface that will be associated with the swapchain.
                                            SurfaceKHR
@@ -864,8 +866,9 @@ foreign import ccall
 getPhysicalDeviceSurfaceFormatsKHR :: forall io
                                     . (MonadIO io)
                                    => -- | @physicalDevice@ is the physical device that will be associated with the
-                                      -- swapchain to be created, as described for
-                                      -- 'Vulkan.Extensions.VK_KHR_swapchain.createSwapchainKHR'.
+                                      -- swapchain to be created. See
+                                      -- 'Vulkan.Extensions.VK_KHR_swapchain.createSwapchainKHR' for details of
+                                      -- swapchain creation.
                                       PhysicalDevice
                                    -> -- | @surface@ is the surface that will be associated with the swapchain.
                                       SurfaceKHR
@@ -994,8 +997,9 @@ foreign import ccall
 getPhysicalDeviceSurfacePresentModesKHR :: forall io
                                          . (MonadIO io)
                                         => -- | @physicalDevice@ is the physical device that will be associated with the
-                                           -- swapchain to be created, as described for
-                                           -- 'Vulkan.Extensions.VK_KHR_swapchain.createSwapchainKHR'.
+                                           -- swapchain to be created. See
+                                           -- 'Vulkan.Extensions.VK_KHR_swapchain.createSwapchainKHR' for details of
+                                           -- swapchain creation.
                                            PhysicalDevice
                                         -> -- | @surface@ is the surface that will be associated with the swapchain.
                                            SurfaceKHR
@@ -1040,7 +1044,9 @@ pattern COLORSPACE_SRGB_NONLINEAR_KHR = COLOR_SPACE_SRGB_NONLINEAR_KHR
 -- 'PRESENT_MODE_SHARED_DEMAND_REFRESH_KHR' or
 -- 'PRESENT_MODE_SHARED_CONTINUOUS_REFRESH_KHR' presentation mode are
 -- provided by
--- 'Vulkan.Extensions.VK_KHR_shared_presentable_image.SharedPresentSurfaceCapabilitiesKHR'::@sharedPresentSupportedUsageFlags@.
+-- 'Vulkan.Extensions.VK_KHR_extended_flags.SharedPresentSurfaceCapabilities2KHR'
+-- or
+-- 'Vulkan.Extensions.VK_KHR_shared_presentable_image.SharedPresentSurfaceCapabilitiesKHR'.
 --
 -- Formulas such as min(N, @maxImageCount@) are not correct, since
 -- @maxImageCount@ /may/ be zero.

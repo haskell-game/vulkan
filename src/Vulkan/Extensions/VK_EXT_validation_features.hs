@@ -82,7 +82,11 @@
 --
 -- -   Extending 'Vulkan.Core10.DeviceInitialization.InstanceCreateInfo',
 --     'Vulkan.Core10.Shader.ShaderModuleCreateInfo',
---     'Vulkan.Extensions.VK_EXT_shader_object.ShaderCreateInfoEXT':
+--     'Vulkan.Extensions.VK_EXT_shader_object.ShaderCreateInfoEXT',
+--     'Vulkan.Core10.ComputePipeline.PipelineShaderStageCreateInfo',
+--     'Vulkan.Core10.GraphicsPipeline.GraphicsPipelineCreateInfo',
+--     'Vulkan.Core10.ComputePipeline.ComputePipelineCreateInfo',
+--     'Vulkan.Extensions.VK_KHR_ray_tracing_pipeline.RayTracingPipelineCreateInfoKHR':
 --
 --     -   'ValidationFeaturesEXT'
 --
@@ -230,7 +234,15 @@ import Vulkan.Core10.Enums.StructureType (StructureType(STRUCTURE_TYPE_VALIDATIO
 --
 -- [<https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#fundamentals-validusage-pNext Extends the structures>]
 --
+--     -   'Vulkan.Core10.ComputePipeline.ComputePipelineCreateInfo'
+--
+--     -   'Vulkan.Core10.GraphicsPipeline.GraphicsPipelineCreateInfo'
+--
 --     -   'Vulkan.Core10.DeviceInitialization.InstanceCreateInfo'
+--
+--     -   'Vulkan.Core10.ComputePipeline.PipelineShaderStageCreateInfo'
+--
+--     -   'Vulkan.Extensions.VK_KHR_ray_tracing_pipeline.RayTracingPipelineCreateInfoKHR'
 --
 --     -   'Vulkan.Extensions.VK_EXT_shader_object.ShaderCreateInfoEXT'
 --

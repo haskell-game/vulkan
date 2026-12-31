@@ -584,11 +584,15 @@ data PhysicalDeviceDescriptorIndexingProperties = PhysicalDeviceDescriptorIndexi
     -- descriptor sets created with or without the
     -- 'Vulkan.Core10.Enums.DescriptorSetLayoutCreateFlagBits.DESCRIPTOR_SET_LAYOUT_CREATE_UPDATE_AFTER_BIND_POOL_BIT'
     -- bit set. While an application /can/ allocate dynamic uniform buffer
-    -- descriptors from a pool created with the
+    -- descriptors from a pool created with
+    -- 'Vulkan.Core10.Enums.DescriptorPoolCreateFlagBits.DESCRIPTOR_POOL_CREATE_UPDATE_AFTER_BIND_BIT',
+    -- and /can/ include dynamic uniform buffer descriptors in descriptor set
+    -- layouts created with
     -- 'Vulkan.Core10.Enums.DescriptorSetLayoutCreateFlagBits.DESCRIPTOR_SET_LAYOUT_CREATE_UPDATE_AFTER_BIND_POOL_BIT',
     -- bindings for these descriptors /must/ not be present in any descriptor
     -- set layout that includes bindings created with
     -- 'Vulkan.Core12.Enums.DescriptorBindingFlagBits.DESCRIPTOR_BINDING_UPDATE_AFTER_BIND_BIT'.
+    -- Therefore this limit has no practical effect and /may/ be zero.
     maxDescriptorSetUpdateAfterBindUniformBuffersDynamic :: Word32
   , -- | #extension-limits-maxDescriptorSetUpdateAfterBindStorageBuffers#
     -- @maxDescriptorSetUpdateAfterBindStorageBuffers@ is similar to
@@ -603,11 +607,15 @@ data PhysicalDeviceDescriptorIndexingProperties = PhysicalDeviceDescriptorIndexi
     -- descriptor sets created with or without the
     -- 'Vulkan.Core10.Enums.DescriptorSetLayoutCreateFlagBits.DESCRIPTOR_SET_LAYOUT_CREATE_UPDATE_AFTER_BIND_POOL_BIT'
     -- bit set. While an application /can/ allocate dynamic storage buffer
-    -- descriptors from a pool created with the
+    -- descriptors from a pool created with
+    -- 'Vulkan.Core10.Enums.DescriptorPoolCreateFlagBits.DESCRIPTOR_POOL_CREATE_UPDATE_AFTER_BIND_BIT',
+    -- and /can/ include dynamic storage buffer descriptors in descriptor set
+    -- layouts created with
     -- 'Vulkan.Core10.Enums.DescriptorSetLayoutCreateFlagBits.DESCRIPTOR_SET_LAYOUT_CREATE_UPDATE_AFTER_BIND_POOL_BIT',
     -- bindings for these descriptors /must/ not be present in any descriptor
     -- set layout that includes bindings created with
     -- 'Vulkan.Core12.Enums.DescriptorBindingFlagBits.DESCRIPTOR_BINDING_UPDATE_AFTER_BIND_BIT'.
+    -- Therefore this limit has no practical effect and /may/ be zero.
     maxDescriptorSetUpdateAfterBindStorageBuffersDynamic :: Word32
   , -- | #extension-limits-maxDescriptorSetUpdateAfterBindSampledImages#
     -- @maxDescriptorSetUpdateAfterBindSampledImages@ is similar to
@@ -628,7 +636,23 @@ data PhysicalDeviceDescriptorIndexingProperties = PhysicalDeviceDescriptorIndexi
     -- @maxDescriptorSetInputAttachments@ but counts descriptors from
     -- descriptor sets created with or without the
     -- 'Vulkan.Core10.Enums.DescriptorSetLayoutCreateFlagBits.DESCRIPTOR_SET_LAYOUT_CREATE_UPDATE_AFTER_BIND_POOL_BIT'
-    -- bit set.
+    -- bit set. While an application /can/ allocate input attachment
+    -- descriptors from a pool created with
+    -- 'Vulkan.Core10.Enums.DescriptorPoolCreateFlagBits.DESCRIPTOR_POOL_CREATE_UPDATE_AFTER_BIND_BIT',
+    -- and /can/ include dynamic uniform buffer descriptors in descriptor set
+    -- layouts created with
+    -- 'Vulkan.Core10.Enums.DescriptorSetLayoutCreateFlagBits.DESCRIPTOR_SET_LAYOUT_CREATE_UPDATE_AFTER_BIND_POOL_BIT',
+    -- bindings for these descriptors /must/ not be created with
+    -- 'Vulkan.Core12.Enums.DescriptorBindingFlagBits.DESCRIPTOR_BINDING_UPDATE_AFTER_BIND_BIT'.
+    -- Therefore this limit only exists to allow implementations exposing a
+    -- higher limit for input attachment descriptors in a pipeline layout
+    -- including any descriptor set layouts created with
+    -- 'Vulkan.Core10.Enums.DescriptorSetLayoutCreateFlagBits.DESCRIPTOR_SET_LAYOUT_CREATE_UPDATE_AFTER_BIND_POOL_BIT'
+    -- than in a pipeline layout not including any descriptor set layouts
+    -- created with
+    -- 'Vulkan.Core10.Enums.DescriptorSetLayoutCreateFlagBits.DESCRIPTOR_SET_LAYOUT_CREATE_UPDATE_AFTER_BIND_POOL_BIT'
+    -- and /may/ be zero to indicate that only the
+    -- @maxDescriptorSetInputAttachments@ applies.
     maxDescriptorSetUpdateAfterBindInputAttachments :: Word32
   }
   deriving (Typeable, Eq)

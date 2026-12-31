@@ -52,9 +52,9 @@ type MemoryPropertyFlags = MemoryPropertyFlagBits
 --     on the host.
 --
 -- -   'MEMORY_PROPERTY_HOST_CACHED_BIT' bit specifies that memory
---     allocated with this type is cached on the host. Host memory accesses
---     to uncached memory are slower than to cached memory, however
---     uncached memory is always host coherent.
+--     allocated with this type is cached on the host. Host memory read
+--     accesses to uncached memory are slower than to cached memory,
+--     however uncached memory is always host coherent.
 --
 -- -   'MEMORY_PROPERTY_LAZILY_ALLOCATED_BIT' bit specifies that the memory
 --     type only allows device access to the memory. Memory types /must/
@@ -103,6 +103,65 @@ type MemoryPropertyFlags = MemoryPropertyFlagBits
 -- frame) may be slower than it would be for the equivalent cached memory
 -- type. As such, it is generally inadvisable to use device coherent or
 -- device uncached memory except when really needed.
+--
+-- Between the memory types which support
+-- 'MEMORY_PROPERTY_HOST_VISIBLE_BIT' on any particular implementation,
+-- there may be different properties which cater to different memory access
+-- patterns.
+--
+-- 'MEMORY_PROPERTY_HOST_CACHED_BIT' is expected to be used when the host
+-- performs any read or read-modify-write operations on the memory. The
+-- typical scenario for this is when data flows from device to host. A
+-- typical implementation of this is normal @malloc@-like memory.
+--
+-- 'MEMORY_PROPERTY_HOST_COHERENT_BIT' without
+-- 'MEMORY_PROPERTY_HOST_CACHED_BIT' is expected for upload operations
+-- where data flows from host to device, for purposes of initializing
+-- resources or similar. A typical implementation of this memory type is
+-- write-combined memory which avoids polluting caches on the host, but has
+-- severe performance penalties if it is read from. The host is also
+-- expected to write complete cache lines for maximum performance.
+--
+-- Some implementations may not support uncached memory types. The
+-- expectation is that applications will end up using a memory type that
+-- support 'MEMORY_PROPERTY_HOST_COHERENT_BIT' and
+-- 'MEMORY_PROPERTY_HOST_CACHED_BIT' together. Either way, applications are
+-- expected to look for the first memory type which supports
+-- 'MEMORY_PROPERTY_HOST_COHERENT_BIT' and use that. On
+-- 'Vulkan.Core10.Enums.PhysicalDeviceType.PHYSICAL_DEVICE_TYPE_INTEGRATED_GPU'
+-- with a unified memory architecture, 'MEMORY_PROPERTY_DEVICE_LOCAL_BIT'
+-- is less of a concern since all memory is effectively device-local, but
+-- on
+-- 'Vulkan.Core10.Enums.PhysicalDeviceType.PHYSICAL_DEVICE_TYPE_DISCRETE_GPU',
+-- there may be a distinction between a 'MEMORY_PROPERTY_HOST_VISIBLE_BIT'
+-- memory type which is additionally 'MEMORY_PROPERTY_DEVICE_LOCAL_BIT' or
+-- not.
+--
+-- On discrete GPUs, using 'MEMORY_PROPERTY_HOST_VISIBLE_BIT',
+-- 'MEMORY_PROPERTY_HOST_COHERENT_BIT', and
+-- 'MEMORY_PROPERTY_DEVICE_LOCAL_BIT' together is intended for small
+-- uploads to device memory which is optimized for fast device access
+-- without the need to go through a separate copy operation. Also known as
+-- BAR on PCI-e platforms. Peak write performance may be lower than system
+-- memory, and is not recommended for large uploads to the device. Common
+-- use cases for this type may be updating descriptors in a descriptor heap
+-- with
+-- 'Vulkan.Extensions.VK_EXT_descriptor_heap.writeResourceDescriptorsEXT'
+-- and
+-- 'Vulkan.Extensions.VK_EXT_descriptor_heap.writeSamplerDescriptorsEXT',
+-- updating descriptors in a descriptor buffer with
+-- 'Vulkan.Extensions.VK_EXT_descriptor_buffer.getDescriptorEXT', or
+-- writing uniform buffer data.
+--
+-- Some implementations may support host visible types which are
+-- 'MEMORY_PROPERTY_HOST_CACHED_BIT', where some types support
+-- 'MEMORY_PROPERTY_HOST_COHERENT_BIT' alongside CACHED, and some types
+-- which do not support 'MEMORY_PROPERTY_HOST_COHERENT_BIT' in combination
+-- with CACHED. Unless coherency is required by the application’s usage
+-- patterns, the 'MEMORY_PROPERTY_HOST_COHERENT_BIT' supporting type is
+-- likely to be less optimal. If an application only looks for the CACHED
+-- property, it must come before the CACHED | COHERENT memory type in the
+-- memory types list, so this suggestion will be followed by default.
 --
 -- = See Also
 --

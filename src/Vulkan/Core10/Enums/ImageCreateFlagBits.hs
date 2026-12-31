@@ -193,7 +193,7 @@ type ImageCreateFlags = ImageCreateFlagBits
 --
 -- -   'IMAGE_CREATE_MULTISAMPLED_RENDER_TO_SINGLE_SAMPLED_BIT_EXT'
 --     specifies that an image /can/ be used with
---     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#multisampled-render-to-single-sampled multisampled rendering as a single-sampled framebuffer attachment>
+--     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#multisampled-render-to-single-sampled multisampled rendering as a single-sampled render pass attachment>
 --
 -- -   'IMAGE_CREATE_ALIAS_SINGLE_LAYER_DESCRIPTOR_BIT_KHR' specifies that
 --     a single layer image view created from this image can be accessed

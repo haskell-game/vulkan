@@ -1,0 +1,872 @@
+{-# language CPP #-}
+-- | = Name
+--
+-- VK_KHR_extended_flags - device extension
+--
+-- = VK_KHR_extended_flags
+--
+-- [__Name String__]
+--     @VK_KHR_extended_flags@
+--
+-- [__Extension Type__]
+--     Device extension
+--
+-- [__Registered Extension Number__]
+--     669
+--
+-- [__Revision__]
+--     1
+--
+-- [__Ratification Status__]
+--     Ratified
+--
+-- [__Extension and Version Dependencies__]
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_KHR_get_physical_device_properties2 VK_KHR_get_physical_device_properties2>
+--     or
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#versions-1.1 Vulkan Version 1.1>
+--
+-- [__API Interactions__]
+--
+--     -   Interacts with VK_VERSION_1_0
+--
+--     -   Interacts with VK_VERSION_1_2
+--
+--     -   Interacts with VK_VERSION_1_3
+--
+--     -   Interacts with VK_VERSION_1_4
+--
+--     -   Interacts with VK_ARM_pipeline_opacity_micromap
+--
+--     -   Interacts with VK_ARM_tensors
+--
+--     -   Interacts with VK_EXT_attachment_feedback_loop_layout
+--
+--     -   Interacts with VK_EXT_buffer_device_address
+--
+--     -   Interacts with VK_EXT_conditional_rendering
+--
+--     -   Interacts with VK_EXT_descriptor_buffer
+--
+--     -   Interacts with VK_EXT_fragment_density_map
+--
+--     -   Interacts with VK_EXT_fragment_density_map_offset
+--
+--     -   Interacts with VK_EXT_graphics_pipeline_library
+--
+--     -   Interacts with VK_EXT_image_2d_view_of_3d
+--
+--     -   Interacts with VK_EXT_multisampled_render_to_single_sampled
+--
+--     -   Interacts with VK_EXT_opacity_micromap
+--
+--     -   Interacts with VK_EXT_pipeline_creation_cache_control
+--
+--     -   Interacts with VK_EXT_sample_locations
+--
+--     -   Interacts with VK_EXT_separate_stencil_usage
+--
+--     -   Interacts with VK_EXT_transform_feedback
+--
+--     -   Interacts with VK_HUAWEI_invocation_mask
+--
+--     -   Interacts with VK_KHR_acceleration_structure
+--
+--     -   Interacts with VK_KHR_buffer_device_address
+--
+--     -   Interacts with VK_KHR_dynamic_rendering
+--
+--     -   Interacts with VK_KHR_fragment_shading_rate
+--
+--     -   Interacts with VK_KHR_pipeline_executable_properties
+--
+--     -   Interacts with VK_KHR_pipeline_library
+--
+--     -   Interacts with VK_KHR_ray_tracing_pipeline
+--
+--     -   Interacts with VK_KHR_shared_presentable_image
+--
+--     -   Interacts with VK_KHR_video_decode_queue
+--
+--     -   Interacts with VK_KHR_video_encode_quantization_map
+--
+--     -   Interacts with VK_KHR_video_encode_queue
+--
+--     -   Interacts with VK_KHR_video_maintenance1
+--
+--     -   Interacts with VK_NV_corner_sampled_image
+--
+--     -   Interacts with VK_NV_device_generated_commands
+--
+--     -   Interacts with VK_NV_displacement_micromap
+--
+--     -   Interacts with VK_NV_ray_tracing
+--
+--     -   Interacts with VK_NV_ray_tracing_motion_blur
+--
+--     -   Interacts with VK_QCOM_image_processing
+--
+--     -   Interacts with VK_QCOM_tile_memory_heap
+--
+-- [__Contact__]
+--
+--     -   Jon Leech
+--         <https://github.com/KhronosGroup/Vulkan-Docs/issues/new?body=[VK_KHR_extended_flags] @oddhack%0A*Here describe the issue or question you have about the VK_KHR_extended_flags extension* >
+--
+-- [__Extension Proposal__]
+--     <https://github.com/KhronosGroup/Vulkan-Docs/tree/main/proposals/VK_KHR_extended_flags.adoc VK_KHR_extended_flags>
+--
+-- == Other Extension Metadata
+--
+-- [__Last Modified Date__]
+--     2025-12-17
+--
+-- [__IP Status__]
+--     No known IP claims.
+--
+-- [__Contributors__]
+--
+--     -   Andreas Süßenbach, NVIDIA
+--
+--     -   Daniel Koch, NVIDIA
+--
+--     -   Daniel Rakos, RasterGrid
+--
+--     -   Jon Leech, Independent
+--
+--     -   Matthew Netsch, QUALCOMM
+--
+--     -   Noah Fredriks, AMD
+--
+--     -   Spencer Fricke, LunarG
+--
+--     -   Ting Wei, ARM
+--
+--     -   Žiga Markuš, LunarG
+--
+-- == Description
+--
+-- This extension adds a new 'FormatFeatureFlagBits4KHR' format feature
+-- flag type, supporting up to 64 additional flags beyond those defined by
+-- 'Vulkan.Core13.Enums.FormatFeatureFlags2.FormatFeatureFlagBits2'; and a
+-- new 'FormatProperties4KHR' structure to extend
+-- 'Vulkan.Core11.Promoted_From_VK_KHR_get_physical_device_properties2.FormatProperties2'.
+-- The new structure does not replace format feature flag bits specified by
+-- existing commands and structures, unlike
+-- 'Vulkan.Core13.Promoted_From_VK_KHR_format_feature_flags2.FormatProperties3'.
+-- Instead, it adds new flags to the existing APIs. Initially, no new
+-- format flag bits are defined.
+--
+-- This extension also adds a new 'ImageCreateFlagBits2KHR' image create
+-- flag type, supporting up to 32 additional flags, and a new
+-- 'ImageCreateFlags2CreateInfoKHR' structure to extend
+-- 'Vulkan.Core10.Image.ImageCreateInfo' and other commands that specify
+-- image create flag bits. The new structure duplicates image create flag
+-- bits specified by existing commands and structures, while also adding up
+-- to 32 new flags. All the existing
+-- 'Vulkan.Core10.Enums.ImageCreateFlagBits.ImageCreateFlagBits' are given
+-- corresponding 'ImageCreateFlagBits2KHR' bits with the same meaning.
+-- Initially, no new image create flag bits are defined.
+--
+-- This extension also adds a new 'ImageUsageFlagBits2KHR' image usage flag
+-- type, supporting up to 32 additional flags, and a new
+-- 'ImageUsageFlags2CreateInfoKHR' structure to extend
+-- 'Vulkan.Core10.Image.ImageCreateInfo' and other commands that specify
+-- image usage flag bits. The new structure duplicates image usage flag
+-- bits specified by existing commands and structures, while also adding up
+-- to 32 new flags. All the existing
+-- 'Vulkan.Core10.Enums.ImageUsageFlagBits.ImageUsageFlagBits' are given
+-- corresponding 'ImageUsageFlagBits2KHR' bits with the same meaning.
+-- Initially, no new image usage flag bits are defined.
+--
+-- The extension is infrastructure used because the API is running out of
+-- available bits in the
+-- 'Vulkan.Core13.Enums.FormatFeatureFlags2.FormatFeatureFlagBits2' and
+-- 'Vulkan.Core10.Enums.ImageUsageFlagBits.ImageUsageFlagBits' types, and
+-- will soon thereafter run out of bits in
+-- 'Vulkan.Core10.Enums.ImageCreateFlagBits.ImageCreateFlagBits'.
+--
+-- Finally, this extension adds all the same 64-bit flag types first
+-- introduced by
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_KHR_maintenance5 VK_KHR_maintenance5>.
+-- This will allow API variants like Vulkan SC to support the extended
+-- flags without requiring other, unrelated functionality of
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_KHR_maintenance5 VK_KHR_maintenance5>.
+--
+-- == New Structures
+--
+-- -   Extending 'Vulkan.Core10.BufferView.BufferViewCreateInfo',
+--     'Vulkan.Core10.Buffer.BufferCreateInfo',
+--     'Vulkan.Core11.Promoted_From_VK_KHR_external_memory_capabilities.PhysicalDeviceExternalBufferInfo',
+--     'Vulkan.Extensions.VK_EXT_descriptor_buffer.DescriptorBufferBindingInfoEXT':
+--
+--     -   'Vulkan.Extensions.VK_KHR_maintenance5.BufferUsageFlags2CreateInfoKHR'
+--
+-- -   Extending 'Vulkan.Core10.ComputePipeline.ComputePipelineCreateInfo',
+--     'Vulkan.Core10.GraphicsPipeline.GraphicsPipelineCreateInfo',
+--     'Vulkan.Extensions.VK_NV_ray_tracing.RayTracingPipelineCreateInfoNV',
+--     'Vulkan.Extensions.VK_KHR_ray_tracing_pipeline.RayTracingPipelineCreateInfoKHR':
+--
+--     -   'Vulkan.Extensions.VK_KHR_maintenance5.PipelineCreateFlags2CreateInfoKHR'
+--
+-- -   Extending
+--     'Vulkan.Core11.Promoted_From_VK_KHR_get_physical_device_properties2.FormatProperties2':
+--
+--     -   'FormatProperties4KHR'
+--
+-- -   Extending
+--     'Vulkan.Core12.Promoted_From_VK_KHR_imageless_framebuffer.FramebufferAttachmentImageInfo',
+--     'Vulkan.Core10.Image.ImageCreateInfo',
+--     'Vulkan.Core11.Promoted_From_VK_KHR_get_physical_device_properties2.PhysicalDeviceImageFormatInfo2',
+--     'Vulkan.Core11.Promoted_From_VK_KHR_get_physical_device_properties2.PhysicalDeviceSparseImageFormatInfo2',
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPhysicalDeviceVideoFormatInfoKHR VkPhysicalDeviceVideoFormatInfoKHR>,
+--     'Vulkan.Extensions.VK_KHR_get_surface_capabilities2.SurfaceCapabilities2KHR',
+--     'Vulkan.Extensions.VK_KHR_swapchain.SwapchainCreateInfoKHR',
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkVideoFormatPropertiesKHR VkVideoFormatPropertiesKHR>:
+--
+--     -   'ImageUsageFlags2CreateInfoKHR'
+--
+-- -   Extending 'Vulkan.Core10.Image.ImageCreateInfo',
+--     'Vulkan.Core11.Promoted_From_VK_KHR_get_physical_device_properties2.PhysicalDeviceImageFormatInfo2',
+--     'Vulkan.Core12.Promoted_From_VK_KHR_imageless_framebuffer.FramebufferAttachmentImageInfo',
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkVideoFormatPropertiesKHR VkVideoFormatPropertiesKHR>:
+--
+--     -   'ImageCreateFlags2CreateInfoKHR'
+--
+-- -   Extending 'Vulkan.Core10.ImageView.ImageViewCreateInfo':
+--
+--     -   'ImageViewUsage2CreateInfoKHR'
+--
+-- -   Extending
+--     'Vulkan.Core11.Promoted_From_VK_KHR_get_physical_device_properties2.PhysicalDeviceFeatures2',
+--     'Vulkan.Core10.Device.DeviceCreateInfo':
+--
+--     -   'PhysicalDeviceExtendedFlagsFeaturesKHR'
+--
+-- If
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_KHR_shared_presentable_image VK_KHR_shared_presentable_image>
+-- is supported:
+--
+-- -   Extending
+--     'Vulkan.Extensions.VK_KHR_get_surface_capabilities2.SurfaceCapabilities2KHR':
+--
+--     -   'SharedPresentSurfaceCapabilities2KHR'
+--
+-- If
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#versions-1.2 Vulkan Version 1.2>
+-- or
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_EXT_separate_stencil_usage VK_EXT_separate_stencil_usage>
+-- is supported:
+--
+-- -   Extending 'Vulkan.Core10.Image.ImageCreateInfo',
+--     'Vulkan.Core11.Promoted_From_VK_KHR_get_physical_device_properties2.PhysicalDeviceImageFormatInfo2':
+--
+--     -   'ImageStencilUsage2CreateInfoKHR'
+--
+-- == New Enums
+--
+-- -   'Vulkan.Extensions.VK_KHR_maintenance5.BufferUsageFlagBits2KHR'
+--
+-- -   'FormatFeatureFlagBits4KHR'
+--
+-- -   'ImageCreateFlagBits2KHR'
+--
+-- -   'ImageUsageFlagBits2KHR'
+--
+-- -   'Vulkan.Extensions.VK_KHR_maintenance5.PipelineCreateFlagBits2KHR'
+--
+-- == New Bitmasks
+--
+-- -   'Vulkan.Extensions.VK_KHR_maintenance5.BufferUsageFlags2KHR'
+--
+-- -   'FormatFeatureFlags4KHR'
+--
+-- -   'ImageCreateFlags2KHR'
+--
+-- -   'ImageUsageFlags2KHR'
+--
+-- -   'Vulkan.Extensions.VK_KHR_maintenance5.PipelineCreateFlags2KHR'
+--
+-- == New Enum Constants
+--
+-- -   'KHR_EXTENDED_FLAGS_EXTENSION_NAME'
+--
+-- -   'KHR_EXTENDED_FLAGS_SPEC_VERSION'
+--
+-- -   Extending
+--     'Vulkan.Core14.Enums.BufferUsageFlags2.BufferUsageFlagBits2':
+--
+--     -   'Vulkan.Extensions.VK_KHR_maintenance5.BUFFER_USAGE_2_INDEX_BUFFER_BIT_KHR'
+--
+--     -   'Vulkan.Extensions.VK_KHR_maintenance5.BUFFER_USAGE_2_INDIRECT_BUFFER_BIT_KHR'
+--
+--     -   'Vulkan.Extensions.VK_KHR_maintenance5.BUFFER_USAGE_2_STORAGE_BUFFER_BIT_KHR'
+--
+--     -   'Vulkan.Extensions.VK_KHR_maintenance5.BUFFER_USAGE_2_STORAGE_TEXEL_BUFFER_BIT_KHR'
+--
+--     -   'Vulkan.Extensions.VK_KHR_maintenance5.BUFFER_USAGE_2_TRANSFER_DST_BIT_KHR'
+--
+--     -   'Vulkan.Extensions.VK_KHR_maintenance5.BUFFER_USAGE_2_TRANSFER_SRC_BIT_KHR'
+--
+--     -   'Vulkan.Extensions.VK_KHR_maintenance5.BUFFER_USAGE_2_UNIFORM_BUFFER_BIT_KHR'
+--
+--     -   'Vulkan.Extensions.VK_KHR_maintenance5.BUFFER_USAGE_2_UNIFORM_TEXEL_BUFFER_BIT_KHR'
+--
+--     -   'Vulkan.Extensions.VK_KHR_maintenance5.BUFFER_USAGE_2_VERTEX_BUFFER_BIT_KHR'
+--
+-- -   Extending
+--     'Vulkan.Core14.Enums.PipelineCreateFlags2.PipelineCreateFlagBits2':
+--
+--     -   'Vulkan.Extensions.VK_KHR_maintenance5.PIPELINE_CREATE_2_ALLOW_DERIVATIVES_BIT_KHR'
+--
+--     -   'Vulkan.Extensions.VK_KHR_maintenance5.PIPELINE_CREATE_2_DERIVATIVE_BIT_KHR'
+--
+--     -   'Vulkan.Extensions.VK_KHR_maintenance5.PIPELINE_CREATE_2_DISABLE_OPTIMIZATION_BIT_KHR'
+--
+--     -   'Vulkan.Extensions.VK_KHR_maintenance5.PIPELINE_CREATE_2_DISPATCH_BASE_BIT_KHR'
+--
+--     -   'Vulkan.Extensions.VK_KHR_maintenance5.PIPELINE_CREATE_2_VIEW_INDEX_FROM_DEVICE_INDEX_BIT_KHR'
+--
+-- -   Extending 'Vulkan.Core10.Enums.StructureType.StructureType':
+--
+--     -   'Vulkan.Extensions.VK_KHR_maintenance5.STRUCTURE_TYPE_BUFFER_USAGE_FLAGS_2_CREATE_INFO_KHR'
+--
+--     -   'Vulkan.Core10.Enums.StructureType.STRUCTURE_TYPE_FORMAT_PROPERTIES_4_KHR'
+--
+--     -   'Vulkan.Core10.Enums.StructureType.STRUCTURE_TYPE_IMAGE_CREATE_FLAGS_2_CREATE_INFO_KHR'
+--
+--     -   'Vulkan.Core10.Enums.StructureType.STRUCTURE_TYPE_IMAGE_USAGE_FLAGS_2_CREATE_INFO_KHR'
+--
+--     -   'Vulkan.Core10.Enums.StructureType.STRUCTURE_TYPE_IMAGE_VIEW_USAGE_2_CREATE_INFO_KHR'
+--
+--     -   'Vulkan.Core10.Enums.StructureType.STRUCTURE_TYPE_PHYSICAL_DEVICE_EXTENDED_FLAGS_FEATURES_KHR'
+--
+--     -   'Vulkan.Extensions.VK_KHR_maintenance5.STRUCTURE_TYPE_PIPELINE_CREATE_FLAGS_2_CREATE_INFO_KHR'
+--
+-- If
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_KHR_dynamic_rendering VK_KHR_dynamic_rendering>
+-- or
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#versions-1.3 Vulkan Version 1.3>
+-- and
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_EXT_fragment_density_map VK_EXT_fragment_density_map>
+-- is supported:
+--
+-- -   Extending
+--     'Vulkan.Core14.Enums.PipelineCreateFlags2.PipelineCreateFlagBits2':
+--
+--     -   'Vulkan.Core14.Enums.PipelineCreateFlags2.PIPELINE_CREATE_2_RENDERING_FRAGMENT_DENSITY_MAP_ATTACHMENT_BIT_EXT'
+--
+-- If
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_KHR_dynamic_rendering VK_KHR_dynamic_rendering>
+-- or
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#versions-1.3 Vulkan Version 1.3>
+-- and
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_KHR_fragment_shading_rate VK_KHR_fragment_shading_rate>
+-- is supported:
+--
+-- -   Extending
+--     'Vulkan.Core14.Enums.PipelineCreateFlags2.PipelineCreateFlagBits2':
+--
+--     -   'Vulkan.Core14.Enums.PipelineCreateFlags2.PIPELINE_CREATE_2_RENDERING_FRAGMENT_SHADING_RATE_ATTACHMENT_BIT_KHR'
+--
+-- If
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_ARM_pipeline_opacity_micromap VK_ARM_pipeline_opacity_micromap>
+-- is supported:
+--
+-- -   Extending
+--     'Vulkan.Core14.Enums.PipelineCreateFlags2.PipelineCreateFlagBits2':
+--
+--     -   'Vulkan.Core14.Enums.PipelineCreateFlags2.PIPELINE_CREATE_2_DISALLOW_OPACITY_MICROMAP_BIT_ARM'
+--
+-- If
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_ARM_tensors VK_ARM_tensors>
+-- is supported:
+--
+-- -   Extending 'ImageUsageFlagBits2KHR':
+--
+--     -   'IMAGE_USAGE_2_TENSOR_ALIASING_BIT_ARM'
+--
+-- If
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_EXT_attachment_feedback_loop_layout VK_EXT_attachment_feedback_loop_layout>
+-- is supported:
+--
+-- -   Extending 'ImageUsageFlagBits2KHR':
+--
+--     -   'IMAGE_USAGE_2_ATTACHMENT_FEEDBACK_LOOP_BIT_EXT'
+--
+-- -   Extending
+--     'Vulkan.Core14.Enums.PipelineCreateFlags2.PipelineCreateFlagBits2':
+--
+--     -   'Vulkan.Core14.Enums.PipelineCreateFlags2.PIPELINE_CREATE_2_COLOR_ATTACHMENT_FEEDBACK_LOOP_BIT_EXT'
+--
+--     -   'Vulkan.Core14.Enums.PipelineCreateFlags2.PIPELINE_CREATE_2_DEPTH_STENCIL_ATTACHMENT_FEEDBACK_LOOP_BIT_EXT'
+--
+-- If
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_EXT_conditional_rendering VK_EXT_conditional_rendering>
+-- is supported:
+--
+-- -   Extending
+--     'Vulkan.Core14.Enums.BufferUsageFlags2.BufferUsageFlagBits2':
+--
+--     -   'Vulkan.Core14.Enums.BufferUsageFlags2.BUFFER_USAGE_2_CONDITIONAL_RENDERING_BIT_EXT'
+--
+-- If
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_EXT_descriptor_buffer VK_EXT_descriptor_buffer>
+-- is supported:
+--
+-- -   Extending
+--     'Vulkan.Core14.Enums.BufferUsageFlags2.BufferUsageFlagBits2':
+--
+--     -   'Vulkan.Core14.Enums.BufferUsageFlags2.BUFFER_USAGE_2_PUSH_DESCRIPTORS_DESCRIPTOR_BUFFER_BIT_EXT'
+--
+--     -   'Vulkan.Core14.Enums.BufferUsageFlags2.BUFFER_USAGE_2_RESOURCE_DESCRIPTOR_BUFFER_BIT_EXT'
+--
+--     -   'Vulkan.Core14.Enums.BufferUsageFlags2.BUFFER_USAGE_2_SAMPLER_DESCRIPTOR_BUFFER_BIT_EXT'
+--
+-- -   Extending 'ImageCreateFlagBits2KHR':
+--
+--     -   'IMAGE_CREATE_2_DESCRIPTOR_BUFFER_CAPTURE_REPLAY_BIT_EXT'
+--
+-- -   Extending
+--     'Vulkan.Core14.Enums.PipelineCreateFlags2.PipelineCreateFlagBits2':
+--
+--     -   'Vulkan.Core14.Enums.PipelineCreateFlags2.PIPELINE_CREATE_2_DESCRIPTOR_BUFFER_BIT_EXT'
+--
+-- If
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_EXT_fragment_density_map VK_EXT_fragment_density_map>
+-- is supported:
+--
+-- -   Extending 'ImageCreateFlagBits2KHR':
+--
+--     -   'IMAGE_CREATE_2_SUBSAMPLED_BIT_EXT'
+--
+-- -   Extending 'ImageUsageFlagBits2KHR':
+--
+--     -   'IMAGE_USAGE_2_FRAGMENT_DENSITY_MAP_BIT_EXT'
+--
+-- If
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_EXT_fragment_density_map_offset VK_EXT_fragment_density_map_offset>
+-- is supported:
+--
+-- -   Extending 'ImageCreateFlagBits2KHR':
+--
+--     -   'IMAGE_CREATE_2_FRAGMENT_DENSITY_MAP_OFFSET_BIT_EXT'
+--
+-- If
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_EXT_graphics_pipeline_library VK_EXT_graphics_pipeline_library>
+-- is supported:
+--
+-- -   Extending
+--     'Vulkan.Core14.Enums.PipelineCreateFlags2.PipelineCreateFlagBits2':
+--
+--     -   'Vulkan.Core14.Enums.PipelineCreateFlags2.PIPELINE_CREATE_2_LINK_TIME_OPTIMIZATION_BIT_EXT'
+--
+--     -   'Vulkan.Core14.Enums.PipelineCreateFlags2.PIPELINE_CREATE_2_RETAIN_LINK_TIME_OPTIMIZATION_INFO_BIT_EXT'
+--
+-- If
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_EXT_image_2d_view_of_3d VK_EXT_image_2d_view_of_3d>
+-- is supported:
+--
+-- -   Extending 'ImageCreateFlagBits2KHR':
+--
+--     -   'IMAGE_CREATE_2_2D_VIEW_COMPATIBLE_BIT_EXT'
+--
+-- If
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_EXT_multisampled_render_to_single_sampled VK_EXT_multisampled_render_to_single_sampled>
+-- is supported:
+--
+-- -   Extending 'ImageCreateFlagBits2KHR':
+--
+--     -   'IMAGE_CREATE_2_MULTISAMPLED_RENDER_TO_SINGLE_SAMPLED_BIT_EXT'
+--
+-- If
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_EXT_opacity_micromap VK_EXT_opacity_micromap>
+-- is supported:
+--
+-- -   Extending
+--     'Vulkan.Core14.Enums.BufferUsageFlags2.BufferUsageFlagBits2':
+--
+--     -   'Vulkan.Core14.Enums.BufferUsageFlags2.BUFFER_USAGE_2_MICROMAP_BUILD_INPUT_READ_ONLY_BIT_EXT'
+--
+--     -   'Vulkan.Core14.Enums.BufferUsageFlags2.BUFFER_USAGE_2_MICROMAP_STORAGE_BIT_EXT'
+--
+-- -   Extending
+--     'Vulkan.Core14.Enums.PipelineCreateFlags2.PipelineCreateFlagBits2':
+--
+--     -   'PIPELINE_CREATE_2_RAY_TRACING_OPACITY_MICROMAP_BIT_EXT'
+--
+-- If
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_EXT_sample_locations VK_EXT_sample_locations>
+-- is supported:
+--
+-- -   Extending 'ImageCreateFlagBits2KHR':
+--
+--     -   'IMAGE_CREATE_2_SAMPLE_LOCATIONS_COMPATIBLE_DEPTH_BIT_EXT'
+--
+-- If
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_EXT_transform_feedback VK_EXT_transform_feedback>
+-- is supported:
+--
+-- -   Extending
+--     'Vulkan.Core14.Enums.BufferUsageFlags2.BufferUsageFlagBits2':
+--
+--     -   'Vulkan.Core14.Enums.BufferUsageFlags2.BUFFER_USAGE_2_TRANSFORM_FEEDBACK_BUFFER_BIT_EXT'
+--
+--     -   'Vulkan.Core14.Enums.BufferUsageFlags2.BUFFER_USAGE_2_TRANSFORM_FEEDBACK_COUNTER_BUFFER_BIT_EXT'
+--
+-- If
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_HUAWEI_invocation_mask VK_HUAWEI_invocation_mask>
+-- is supported:
+--
+-- -   Extending 'ImageUsageFlagBits2KHR':
+--
+--     -   'IMAGE_USAGE_2_INVOCATION_MASK_BIT_HUAWEI'
+--
+-- If
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_KHR_acceleration_structure VK_KHR_acceleration_structure>
+-- is supported:
+--
+-- -   Extending
+--     'Vulkan.Core14.Enums.BufferUsageFlags2.BufferUsageFlagBits2':
+--
+--     -   'Vulkan.Core14.Enums.BufferUsageFlags2.BUFFER_USAGE_2_ACCELERATION_STRUCTURE_BUILD_INPUT_READ_ONLY_BIT_KHR'
+--
+--     -   'Vulkan.Core14.Enums.BufferUsageFlags2.BUFFER_USAGE_2_ACCELERATION_STRUCTURE_STORAGE_BIT_KHR'
+--
+-- If
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_KHR_fragment_shading_rate VK_KHR_fragment_shading_rate>
+-- is supported:
+--
+-- -   Extending 'ImageUsageFlagBits2KHR':
+--
+--     -   'IMAGE_USAGE_2_FRAGMENT_SHADING_RATE_ATTACHMENT_BIT_KHR'
+--
+-- If
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_KHR_pipeline_executable_properties VK_KHR_pipeline_executable_properties>
+-- is supported:
+--
+-- -   Extending
+--     'Vulkan.Core14.Enums.PipelineCreateFlags2.PipelineCreateFlagBits2':
+--
+--     -   'Vulkan.Core14.Enums.PipelineCreateFlags2.PIPELINE_CREATE_2_CAPTURE_INTERNAL_REPRESENTATIONS_BIT_KHR'
+--
+--     -   'Vulkan.Core14.Enums.PipelineCreateFlags2.PIPELINE_CREATE_2_CAPTURE_STATISTICS_BIT_KHR'
+--
+-- If
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_KHR_pipeline_library VK_KHR_pipeline_library>
+-- is supported:
+--
+-- -   Extending
+--     'Vulkan.Core14.Enums.PipelineCreateFlags2.PipelineCreateFlagBits2':
+--
+--     -   'Vulkan.Core14.Enums.PipelineCreateFlags2.PIPELINE_CREATE_2_LIBRARY_BIT_KHR'
+--
+-- If
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_KHR_ray_tracing_pipeline VK_KHR_ray_tracing_pipeline>
+-- is supported:
+--
+-- -   Extending
+--     'Vulkan.Core14.Enums.BufferUsageFlags2.BufferUsageFlagBits2':
+--
+--     -   'Vulkan.Core14.Enums.BufferUsageFlags2.BUFFER_USAGE_2_SHADER_BINDING_TABLE_BIT_KHR'
+--
+-- -   Extending
+--     'Vulkan.Core14.Enums.PipelineCreateFlags2.PipelineCreateFlagBits2':
+--
+--     -   'Vulkan.Core14.Enums.PipelineCreateFlags2.PIPELINE_CREATE_2_RAY_TRACING_NO_NULL_ANY_HIT_SHADERS_BIT_KHR'
+--
+--     -   'Vulkan.Core14.Enums.PipelineCreateFlags2.PIPELINE_CREATE_2_RAY_TRACING_NO_NULL_CLOSEST_HIT_SHADERS_BIT_KHR'
+--
+--     -   'Vulkan.Core14.Enums.PipelineCreateFlags2.PIPELINE_CREATE_2_RAY_TRACING_NO_NULL_INTERSECTION_SHADERS_BIT_KHR'
+--
+--     -   'Vulkan.Core14.Enums.PipelineCreateFlags2.PIPELINE_CREATE_2_RAY_TRACING_NO_NULL_MISS_SHADERS_BIT_KHR'
+--
+--     -   'Vulkan.Core14.Enums.PipelineCreateFlags2.PIPELINE_CREATE_2_RAY_TRACING_SHADER_GROUP_HANDLE_CAPTURE_REPLAY_BIT_KHR'
+--
+--     -   'Vulkan.Core14.Enums.PipelineCreateFlags2.PIPELINE_CREATE_2_RAY_TRACING_SKIP_AABBS_BIT_KHR'
+--
+--     -   'Vulkan.Core14.Enums.PipelineCreateFlags2.PIPELINE_CREATE_2_RAY_TRACING_SKIP_TRIANGLES_BIT_KHR'
+--
+-- If
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_KHR_shared_presentable_image VK_KHR_shared_presentable_image>
+-- is supported:
+--
+-- -   Extending 'Vulkan.Core10.Enums.StructureType.StructureType':
+--
+--     -   'Vulkan.Core10.Enums.StructureType.STRUCTURE_TYPE_SHARED_PRESENT_SURFACE_CAPABILITIES_2_KHR'
+--
+-- If
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_KHR_video_decode_queue VK_KHR_video_decode_queue>
+-- is supported:
+--
+-- -   Extending
+--     'Vulkan.Core14.Enums.BufferUsageFlags2.BufferUsageFlagBits2':
+--
+--     -   'Vulkan.Core14.Enums.BufferUsageFlags2.BUFFER_USAGE_2_VIDEO_DECODE_DST_BIT_KHR'
+--
+--     -   'Vulkan.Core14.Enums.BufferUsageFlags2.BUFFER_USAGE_2_VIDEO_DECODE_SRC_BIT_KHR'
+--
+-- -   Extending 'ImageUsageFlagBits2KHR':
+--
+--     -   'IMAGE_USAGE_2_VIDEO_DECODE_DPB_BIT_KHR'
+--
+--     -   'IMAGE_USAGE_2_VIDEO_DECODE_DST_BIT_KHR'
+--
+--     -   'IMAGE_USAGE_2_VIDEO_DECODE_SRC_BIT_KHR'
+--
+-- If
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_KHR_video_encode_quantization_map VK_KHR_video_encode_quantization_map>
+-- is supported:
+--
+-- -   Extending 'ImageUsageFlagBits2KHR':
+--
+--     -   'IMAGE_USAGE_2_VIDEO_ENCODE_EMPHASIS_MAP_BIT_KHR'
+--
+--     -   'IMAGE_USAGE_2_VIDEO_ENCODE_QUANTIZATION_DELTA_MAP_BIT_KHR'
+--
+-- If
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_KHR_video_encode_queue VK_KHR_video_encode_queue>
+-- is supported:
+--
+-- -   Extending
+--     'Vulkan.Core14.Enums.BufferUsageFlags2.BufferUsageFlagBits2':
+--
+--     -   'Vulkan.Core14.Enums.BufferUsageFlags2.BUFFER_USAGE_2_VIDEO_ENCODE_DST_BIT_KHR'
+--
+--     -   'Vulkan.Core14.Enums.BufferUsageFlags2.BUFFER_USAGE_2_VIDEO_ENCODE_SRC_BIT_KHR'
+--
+-- -   Extending 'ImageUsageFlagBits2KHR':
+--
+--     -   'IMAGE_USAGE_2_VIDEO_ENCODE_DPB_BIT_KHR'
+--
+--     -   'IMAGE_USAGE_2_VIDEO_ENCODE_DST_BIT_KHR'
+--
+--     -   'IMAGE_USAGE_2_VIDEO_ENCODE_SRC_BIT_KHR'
+--
+-- If
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_KHR_video_maintenance1 VK_KHR_video_maintenance1>
+-- is supported:
+--
+-- -   Extending 'ImageCreateFlagBits2KHR':
+--
+--     -   'IMAGE_CREATE_2_VIDEO_PROFILE_INDEPENDENT_BIT_KHR'
+--
+-- If
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_NV_corner_sampled_image VK_NV_corner_sampled_image>
+-- is supported:
+--
+-- -   Extending 'ImageCreateFlagBits2KHR':
+--
+--     -   'IMAGE_CREATE_2_CORNER_SAMPLED_BIT_NV'
+--
+-- If
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_NV_device_generated_commands VK_NV_device_generated_commands>
+-- is supported:
+--
+-- -   Extending
+--     'Vulkan.Core14.Enums.PipelineCreateFlags2.PipelineCreateFlagBits2':
+--
+--     -   'Vulkan.Core14.Enums.PipelineCreateFlags2.PIPELINE_CREATE_2_INDIRECT_BINDABLE_BIT_NV'
+--
+-- If
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_NV_displacement_micromap VK_NV_displacement_micromap>
+-- is supported:
+--
+-- -   Extending
+--     'Vulkan.Core14.Enums.PipelineCreateFlags2.PipelineCreateFlagBits2':
+--
+--     -   'Vulkan.Core14.Enums.PipelineCreateFlags2.PIPELINE_CREATE_2_RAY_TRACING_DISPLACEMENT_MICROMAP_BIT_NV'
+--
+-- If
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_NV_ray_tracing VK_NV_ray_tracing>
+-- is supported:
+--
+-- -   Extending
+--     'Vulkan.Core14.Enums.PipelineCreateFlags2.PipelineCreateFlagBits2':
+--
+--     -   'Vulkan.Core14.Enums.PipelineCreateFlags2.PIPELINE_CREATE_2_DEFER_COMPILE_BIT_NV'
+--
+-- If
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_NV_ray_tracing_motion_blur VK_NV_ray_tracing_motion_blur>
+-- is supported:
+--
+-- -   Extending
+--     'Vulkan.Core14.Enums.PipelineCreateFlags2.PipelineCreateFlagBits2':
+--
+--     -   'Vulkan.Core14.Enums.PipelineCreateFlags2.PIPELINE_CREATE_2_RAY_TRACING_ALLOW_MOTION_BIT_NV'
+--
+-- If
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_QCOM_image_processing VK_QCOM_image_processing>
+-- is supported:
+--
+-- -   Extending 'ImageUsageFlagBits2KHR':
+--
+--     -   'IMAGE_USAGE_2_SAMPLE_BLOCK_MATCH_BIT_QCOM'
+--
+--     -   'IMAGE_USAGE_2_SAMPLE_WEIGHT_BIT_QCOM'
+--
+-- If
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_QCOM_tile_memory_heap VK_QCOM_tile_memory_heap>
+-- is supported:
+--
+-- -   Extending 'ImageUsageFlagBits2KHR':
+--
+--     -   'IMAGE_USAGE_2_TILE_MEMORY_BIT_QCOM'
+--
+-- If
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#versions-1.0 Vulkan Version 1.0>
+-- is supported:
+--
+-- -   Extending 'ImageCreateFlagBits2KHR':
+--
+--     -   'IMAGE_CREATE_2_2D_ARRAY_COMPATIBLE_BIT_KHR'
+--
+--     -   'IMAGE_CREATE_2_ALIAS_BIT_KHR'
+--
+--     -   'IMAGE_CREATE_2_BLOCK_TEXEL_VIEW_COMPATIBLE_BIT_KHR'
+--
+--     -   'IMAGE_CREATE_2_DISJOINT_BIT_KHR'
+--
+--     -   'IMAGE_CREATE_2_EXTENDED_USAGE_BIT_KHR'
+--
+--     -   'IMAGE_CREATE_2_PROTECTED_BIT_KHR'
+--
+--     -   'IMAGE_CREATE_2_SPLIT_INSTANCE_BIND_REGIONS_BIT_KHR'
+--
+-- If
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#versions-1.2 Vulkan Version 1.2>
+-- or
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_EXT_separate_stencil_usage VK_EXT_separate_stencil_usage>
+-- is supported:
+--
+-- -   Extending 'Vulkan.Core10.Enums.StructureType.StructureType':
+--
+--     -   'Vulkan.Core10.Enums.StructureType.STRUCTURE_TYPE_IMAGE_STENCIL_USAGE_2_CREATE_INFO_KHR'
+--
+-- If
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#versions-1.2 Vulkan Version 1.2>
+-- or
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_KHR_buffer_device_address VK_KHR_buffer_device_address>
+-- or
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_EXT_buffer_device_address VK_EXT_buffer_device_address>
+-- is supported:
+--
+-- -   Extending
+--     'Vulkan.Core14.Enums.BufferUsageFlags2.BufferUsageFlagBits2':
+--
+--     -   'Vulkan.Extensions.VK_KHR_maintenance5.BUFFER_USAGE_2_SHADER_DEVICE_ADDRESS_BIT_KHR'
+--
+-- If
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#versions-1.3 Vulkan Version 1.3>
+-- or
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_EXT_pipeline_creation_cache_control VK_EXT_pipeline_creation_cache_control>
+-- is supported:
+--
+-- -   Extending
+--     'Vulkan.Core14.Enums.PipelineCreateFlags2.PipelineCreateFlagBits2':
+--
+--     -   'Vulkan.Extensions.VK_KHR_maintenance5.PIPELINE_CREATE_2_EARLY_RETURN_ON_FAILURE_BIT_KHR'
+--
+--     -   'Vulkan.Extensions.VK_KHR_maintenance5.PIPELINE_CREATE_2_FAIL_ON_PIPELINE_COMPILE_REQUIRED_BIT_KHR'
+--
+-- If
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#versions-1.4 Vulkan Version 1.4>
+-- is supported:
+--
+-- -   Extending 'ImageUsageFlagBits2KHR':
+--
+--     -   'IMAGE_USAGE_2_HOST_TRANSFER_BIT_KHR'
+--
+-- == Version History
+--
+-- -   Revision 0.1, 2025-12-17 (Jon Leech)
+--
+--     -   Initial draft
+--
+-- -   Revision 0.2, 2026-01-19 (Jon Leech)
+--
+--     -   Add VkImageCreateFlags2KHR and import 64-bit flags types from
+--         VK_KHR_maintenance5.
+--
+-- -   Revision 0.3, 2026-02-14 (Jon Leech)
+--
+--     -   Add a feature structure.
+--
+-- == See Also
+--
+-- No cross-references are available
+--
+-- == Document Notes
+--
+-- For more information, see the
+-- <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#VK_KHR_extended_flags Vulkan Specification>.
+--
+-- This page is a generated document. Fixes and changes should be made to
+-- the generator scripts, not directly.
+module Vulkan.Extensions.VK_KHR_extended_flags  ( FormatProperties4KHR
+                                                , ImageCreateFlags2CreateInfoKHR
+                                                , ImageStencilUsage2CreateInfoKHR
+                                                , ImageUsageFlags2CreateInfoKHR
+                                                , ImageViewUsage2CreateInfoKHR
+                                                , PhysicalDeviceExtendedFlagsFeaturesKHR
+                                                , SharedPresentSurfaceCapabilities2KHR
+                                                ) where
+
+import Vulkan.CStruct (FromCStruct)
+import Vulkan.CStruct (ToCStruct)
+import Data.Kind (Type)
+
+data FormatProperties4KHR
+
+instance ToCStruct FormatProperties4KHR
+instance Show FormatProperties4KHR
+
+instance FromCStruct FormatProperties4KHR
+
+
+data ImageCreateFlags2CreateInfoKHR
+
+instance ToCStruct ImageCreateFlags2CreateInfoKHR
+instance Show ImageCreateFlags2CreateInfoKHR
+
+instance FromCStruct ImageCreateFlags2CreateInfoKHR
+
+
+data ImageStencilUsage2CreateInfoKHR
+
+instance ToCStruct ImageStencilUsage2CreateInfoKHR
+instance Show ImageStencilUsage2CreateInfoKHR
+
+instance FromCStruct ImageStencilUsage2CreateInfoKHR
+
+
+data ImageUsageFlags2CreateInfoKHR
+
+instance ToCStruct ImageUsageFlags2CreateInfoKHR
+instance Show ImageUsageFlags2CreateInfoKHR
+
+instance FromCStruct ImageUsageFlags2CreateInfoKHR
+
+
+data ImageViewUsage2CreateInfoKHR
+
+instance ToCStruct ImageViewUsage2CreateInfoKHR
+instance Show ImageViewUsage2CreateInfoKHR
+
+instance FromCStruct ImageViewUsage2CreateInfoKHR
+
+
+data PhysicalDeviceExtendedFlagsFeaturesKHR
+
+instance ToCStruct PhysicalDeviceExtendedFlagsFeaturesKHR
+instance Show PhysicalDeviceExtendedFlagsFeaturesKHR
+
+instance FromCStruct PhysicalDeviceExtendedFlagsFeaturesKHR
+
+
+data SharedPresentSurfaceCapabilities2KHR
+
+instance ToCStruct SharedPresentSurfaceCapabilities2KHR
+instance Show SharedPresentSurfaceCapabilities2KHR
+
+instance FromCStruct SharedPresentSurfaceCapabilities2KHR
+

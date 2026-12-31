@@ -61,6 +61,8 @@ import GHC.Show (Show(showsPrec))
 --
 -- = Description
 --
+-- __Success Codes__
+--
 -- -   'SUCCESS' Command successfully completed
 --
 -- -   'NOT_READY' A fence or query has not yet completed
@@ -106,6 +108,8 @@ import GHC.Show (Show(showsPrec))
 --     and improperly described as an error code. The name has been
 --     changed, but the old name is retained as an alias for compatibility
 --     with old code.
+--
+-- __Error Codes__
 --
 -- -   'ERROR_OUT_OF_HOST_MEMORY' A host memory allocation has failed.
 --
@@ -282,6 +286,11 @@ import GHC.Show (Show(showsPrec))
 --
 -- Any command returning a 'Result' /may/ return 'ERROR_VALIDATION_FAILED'
 -- if a violation of valid usage is detected.
+--
+-- Unless otherwise noted, if an implementation encounters conflicting
+-- conditions such that both a runtime error and a status success code such
+-- as 'INCOMPLETE' would be returned, reporting of the runtime error
+-- /should/ take precedence.
 --
 -- Performance-critical commands generally do not have return codes. If a
 -- runtime error occurs in such commands, the implementation will defer

@@ -74,16 +74,20 @@ import Vulkan.Core10.Enums.Format (Format)
 import Vulkan.Core10.Enums.Format (Format(..))
 import Vulkan.Core10.DeviceInitialization (FormatProperties)
 import {-# SOURCE #-} Vulkan.Core13.Promoted_From_VK_KHR_format_feature_flags2 (FormatProperties3)
+import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_extended_flags (FormatProperties4KHR)
 import {-# SOURCE #-} Vulkan.Core14.Promoted_From_VK_EXT_host_image_copy (HostImageCopyDevicePerformanceQuery)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_image_compression_control (ImageCompressionControlEXT)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_image_compression_control (ImageCompressionPropertiesEXT)
 import Vulkan.Core10.Enums.ImageCreateFlagBits (ImageCreateFlags)
+import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_extended_flags (ImageCreateFlags2CreateInfoKHR)
 import {-# SOURCE #-} Vulkan.Core12.Promoted_From_VK_KHR_image_format_list (ImageFormatListCreateInfo)
 import Vulkan.Core10.DeviceInitialization (ImageFormatProperties)
+import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_extended_flags (ImageStencilUsage2CreateInfoKHR)
 import {-# SOURCE #-} Vulkan.Core12.Promoted_From_VK_EXT_separate_stencil_usage (ImageStencilUsageCreateInfo)
 import Vulkan.Core10.Enums.ImageTiling (ImageTiling)
 import Vulkan.Core10.Enums.ImageType (ImageType)
 import Vulkan.Core10.Enums.ImageUsageFlagBits (ImageUsageFlags)
+import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_extended_flags (ImageUsageFlags2CreateInfoKHR)
 import Vulkan.Dynamic (InstanceCmds(pVkGetPhysicalDeviceFeatures2))
 import Vulkan.Dynamic (InstanceCmds(pVkGetPhysicalDeviceFormatProperties2))
 import Vulkan.Dynamic (InstanceCmds(pVkGetPhysicalDeviceImageFormatProperties2))
@@ -111,6 +115,8 @@ import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_attachment_feedback_loop_layout (
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_blend_operation_advanced (PhysicalDeviceBlendOperationAdvancedFeaturesEXT)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_blend_operation_advanced (PhysicalDeviceBlendOperationAdvancedPropertiesEXT)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_border_color_swizzle (PhysicalDeviceBorderColorSwizzleFeaturesEXT)
+import {-# SOURCE #-} Vulkan.Extensions.VK_VALVE_buffer_device_address_allocation_alignment (PhysicalDeviceBufferDeviceAddressAllocationAlignmentFeaturesVALVE)
+import {-# SOURCE #-} Vulkan.Extensions.VK_VALVE_buffer_device_address_allocation_alignment (PhysicalDeviceBufferDeviceAddressAllocationAlignmentPropertiesVALVE)
 import {-# SOURCE #-} Vulkan.Core12.Promoted_From_VK_KHR_buffer_device_address (PhysicalDeviceBufferDeviceAddressFeatures)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_buffer_device_address (PhysicalDeviceBufferDeviceAddressFeaturesEXT)
 import {-# SOURCE #-} Vulkan.Extensions.VK_HUAWEI_cluster_culling_shader (PhysicalDeviceClusterCullingShaderFeaturesHUAWEI)
@@ -126,8 +132,10 @@ import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_conservative_rasterization (Physi
 import {-# SOURCE #-} Vulkan.Extensions.VK_NV_cooperative_matrix2 (PhysicalDeviceCooperativeMatrix2FeaturesNV)
 import {-# SOURCE #-} Vulkan.Extensions.VK_NV_cooperative_matrix2 (PhysicalDeviceCooperativeMatrix2PropertiesNV)
 import {-# SOURCE #-} Vulkan.Extensions.VK_QCOM_cooperative_matrix_conversion (PhysicalDeviceCooperativeMatrixConversionFeaturesQCOM)
+import {-# SOURCE #-} Vulkan.Extensions.VK_NV_cooperative_matrix_decode_vector (PhysicalDeviceCooperativeMatrixDecodeVectorFeaturesNV)
 import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_cooperative_matrix (PhysicalDeviceCooperativeMatrixFeaturesKHR)
 import {-# SOURCE #-} Vulkan.Extensions.VK_NV_cooperative_matrix (PhysicalDeviceCooperativeMatrixFeaturesNV)
+import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_cooperative_matrix_maintenance1 (PhysicalDeviceCooperativeMatrixMaintenance1FeaturesEXT)
 import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_cooperative_matrix (PhysicalDeviceCooperativeMatrixPropertiesKHR)
 import {-# SOURCE #-} Vulkan.Extensions.VK_NV_cooperative_matrix (PhysicalDeviceCooperativeMatrixPropertiesNV)
 import {-# SOURCE #-} Vulkan.Extensions.VK_NV_cooperative_vector (PhysicalDeviceCooperativeVectorFeaturesNV)
@@ -190,6 +198,7 @@ import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_extended_dynamic_state2 (Physical
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_extended_dynamic_state3 (PhysicalDeviceExtendedDynamicState3FeaturesEXT)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_extended_dynamic_state3 (PhysicalDeviceExtendedDynamicState3PropertiesEXT)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_extended_dynamic_state (PhysicalDeviceExtendedDynamicStateFeaturesEXT)
+import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_extended_flags (PhysicalDeviceExtendedFlagsFeaturesKHR)
 import {-# SOURCE #-} Vulkan.Extensions.VK_NV_extended_sparse_address_space (PhysicalDeviceExtendedSparseAddressSpaceFeaturesNV)
 import {-# SOURCE #-} Vulkan.Extensions.VK_NV_extended_sparse_address_space (PhysicalDeviceExtendedSparseAddressSpacePropertiesNV)
 import {-# SOURCE #-} Vulkan.Extensions.VK_NV_external_compute_queue (PhysicalDeviceExternalComputeQueuePropertiesNV)
@@ -245,10 +254,12 @@ import {-# SOURCE #-} Vulkan.Extensions.VK_QCOM_image_processing (PhysicalDevice
 import {-# SOURCE #-} Vulkan.Extensions.VK_QCOM_image_processing (PhysicalDeviceImageProcessingPropertiesQCOM)
 import {-# SOURCE #-} Vulkan.Core13.Promoted_From_VK_EXT_image_robustness (PhysicalDeviceImageRobustnessFeatures)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_image_sliced_view_of_3d (PhysicalDeviceImageSlicedViewOf3DFeaturesEXT)
+import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_image_tiling_control (PhysicalDeviceImageTilingControlFeaturesEXT)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_filter_cubic (PhysicalDeviceImageViewImageFormatInfoEXT)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_image_view_min_lod (PhysicalDeviceImageViewMinLodFeaturesEXT)
 import {-# SOURCE #-} Vulkan.Core12.Promoted_From_VK_KHR_imageless_framebuffer (PhysicalDeviceImagelessFramebufferFeatures)
 import {-# SOURCE #-} Vulkan.Core14.Promoted_From_VK_KHR_index_type_uint8 (PhysicalDeviceIndexTypeUint8Features)
+import {-# SOURCE #-} Vulkan.Extensions.VK_INTEL_device_info (PhysicalDeviceInfoPropertiesINTEL)
 import {-# SOURCE #-} Vulkan.Extensions.VK_NV_inherited_viewport_scissor (PhysicalDeviceInheritedViewportScissorFeaturesNV)
 import {-# SOURCE #-} Vulkan.Core13.Promoted_From_VK_EXT_inline_uniform_block (PhysicalDeviceInlineUniformBlockFeatures)
 import {-# SOURCE #-} Vulkan.Core13.Promoted_From_VK_EXT_inline_uniform_block (PhysicalDeviceInlineUniformBlockProperties)
@@ -291,6 +302,7 @@ import {-# SOURCE #-} Vulkan.Extensions.VK_NV_mesh_shader (PhysicalDeviceMeshSha
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_multi_draw (PhysicalDeviceMultiDrawFeaturesEXT)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_multi_draw (PhysicalDeviceMultiDrawPropertiesEXT)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_multisampled_render_to_single_sampled (PhysicalDeviceMultisampledRenderToSingleSampledFeaturesEXT)
+import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_multisampled_render_to_swapchain (PhysicalDeviceMultisampledRenderToSwapchainFeaturesEXT)
 import {-# SOURCE #-} Vulkan.Core11.Promoted_From_VK_KHR_multiview (PhysicalDeviceMultiviewFeatures)
 import {-# SOURCE #-} Vulkan.Extensions.VK_NVX_multiview_per_view_attributes (PhysicalDeviceMultiviewPerViewAttributesPropertiesNVX)
 import {-# SOURCE #-} Vulkan.Extensions.VK_QCOM_multiview_per_view_render_areas (PhysicalDeviceMultiviewPerViewRenderAreasFeaturesQCOM)
@@ -316,7 +328,7 @@ import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_pipeline_binary (PhysicalDevicePi
 import {-# SOURCE #-} Vulkan.Extensions.VK_SEC_pipeline_cache_incremental_mode (PhysicalDevicePipelineCacheIncrementalModeFeaturesSEC)
 import {-# SOURCE #-} Vulkan.Core13.Promoted_From_VK_EXT_pipeline_creation_cache_control (PhysicalDevicePipelineCreationCacheControlFeatures)
 import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_pipeline_executable_properties (PhysicalDevicePipelineExecutablePropertiesFeaturesKHR)
-import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_pipeline_library_group_handles (PhysicalDevicePipelineLibraryGroupHandlesFeaturesEXT)
+import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_pipeline_library_group_handles (PhysicalDevicePipelineLibraryGroupHandlesFeaturesKHR)
 import {-# SOURCE #-} Vulkan.Extensions.VK_ARM_pipeline_opacity_micromap (PhysicalDevicePipelineOpacityMicromapFeaturesARM)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_pipeline_properties (PhysicalDevicePipelinePropertiesFeaturesEXT)
 import {-# SOURCE #-} Vulkan.Core14.Promoted_From_VK_EXT_pipeline_protected_access (PhysicalDevicePipelineProtectedAccessFeatures)
@@ -336,6 +348,7 @@ import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_present_wait (PhysicalDevicePrese
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_primitive_restart_index (PhysicalDevicePrimitiveRestartIndexFeaturesEXT)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_primitive_topology_list_restart (PhysicalDevicePrimitiveTopologyListRestartFeaturesEXT)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_primitives_generated_query (PhysicalDevicePrimitivesGeneratedQueryFeaturesEXT)
+import {-# SOURCE #-} Vulkan.Extensions.VK_NV_private_data_base_handle (PhysicalDevicePrivateDataBaseHandleFeaturesNV)
 import {-# SOURCE #-} Vulkan.Core13.Promoted_From_VK_EXT_private_data (PhysicalDevicePrivateDataFeatures)
 import Vulkan.Core10.DeviceInitialization (PhysicalDeviceProperties)
 import {-# SOURCE #-} Vulkan.Core11.Originally_Based_On_VK_KHR_protected_memory (PhysicalDeviceProtectedMemoryFeatures)
@@ -417,6 +430,7 @@ import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_shader_module_identifier (Physica
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_shader_module_identifier (PhysicalDeviceShaderModuleIdentifierPropertiesEXT)
 import {-# SOURCE #-} Vulkan.Extensions.VK_QCOM_shader_multiple_wait_queues (PhysicalDeviceShaderMultipleWaitQueuesFeaturesQCOM)
 import {-# SOURCE #-} Vulkan.Extensions.VK_QCOM_shader_multiple_wait_queues (PhysicalDeviceShaderMultipleWaitQueuesPropertiesQCOM)
+import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_shader_ocp_microscaling_types (PhysicalDeviceShaderOCPMicroscalingTypesFeaturesEXT)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_shader_object (PhysicalDeviceShaderObjectFeaturesEXT)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_shader_object (PhysicalDeviceShaderObjectPropertiesEXT)
 import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_shader_quad_control (PhysicalDeviceShaderQuadControlFeaturesKHR)
@@ -502,6 +516,7 @@ import Vulkan.Core10.SparseResourceMemoryManagement (SparseImageFormatProperties
 import Vulkan.Core10.Enums.StructureType (StructureType)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_multisampled_render_to_single_sampled (SubpassResolvePerformanceQueryEXT)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_descriptor_heap (SubsampledImageFormatPropertiesEXT)
+import {-# SOURCE #-} Vulkan.Extensions.VK_ARM_tensor_controls (TensorExplicitTilingFormatPropertiesARM)
 import {-# SOURCE #-} Vulkan.Extensions.VK_ARM_tensors (TensorFormatPropertiesARM)
 import {-# SOURCE #-} Vulkan.Extensions.VK_AMD_texture_gather_bias_lod (TextureLODGatherFormatPropertiesAMD)
 import Vulkan.Exception (VulkanException(..))
@@ -971,7 +986,7 @@ foreign import ccall
   unsafe
 #endif
   "dynamic" mkVkGetPhysicalDeviceSparseImageFormatProperties2
-  :: FunPtr (Ptr PhysicalDevice_T -> Ptr PhysicalDeviceSparseImageFormatInfo2 -> Ptr Word32 -> Ptr SparseImageFormatProperties2 -> IO ()) -> Ptr PhysicalDevice_T -> Ptr PhysicalDeviceSparseImageFormatInfo2 -> Ptr Word32 -> Ptr SparseImageFormatProperties2 -> IO ()
+  :: FunPtr (Ptr PhysicalDevice_T -> Ptr (SomeStruct PhysicalDeviceSparseImageFormatInfo2) -> Ptr Word32 -> Ptr SparseImageFormatProperties2 -> IO ()) -> Ptr PhysicalDevice_T -> Ptr (SomeStruct PhysicalDeviceSparseImageFormatInfo2) -> Ptr Word32 -> Ptr SparseImageFormatProperties2 -> IO ()
 
 -- | vkGetPhysicalDeviceSparseImageFormatProperties2 - Retrieve properties of
 -- an image format applied to sparse images
@@ -1008,14 +1023,16 @@ foreign import ccall
 -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_VERSION_1_1 VK_VERSION_1_1>,
 -- 'Vulkan.Core10.Handles.PhysicalDevice',
 -- 'PhysicalDeviceSparseImageFormatInfo2', 'SparseImageFormatProperties2'
-getPhysicalDeviceSparseImageFormatProperties2 :: forall io
-                                               . (MonadIO io)
+getPhysicalDeviceSparseImageFormatProperties2 :: forall a io
+                                               . ( Extendss PhysicalDeviceSparseImageFormatInfo2 a
+                                                 , PokeChain a
+                                                 , MonadIO io )
                                               => -- | @physicalDevice@ is the physical device from which to query the sparse
                                                  -- image format properties.
                                                  PhysicalDevice
                                               -> -- | @pFormatInfo@ is a pointer to a 'PhysicalDeviceSparseImageFormatInfo2'
                                                  -- structure containing input parameters to the command.
-                                                 PhysicalDeviceSparseImageFormatInfo2
+                                                 (PhysicalDeviceSparseImageFormatInfo2 a)
                                               -> io (("properties" ::: Vector SparseImageFormatProperties2))
 getPhysicalDeviceSparseImageFormatProperties2 physicalDevice
                                                 formatInfo = liftIO . evalContT $ do
@@ -1025,10 +1042,11 @@ getPhysicalDeviceSparseImageFormatProperties2 physicalDevice
   let vkGetPhysicalDeviceSparseImageFormatProperties2' = mkVkGetPhysicalDeviceSparseImageFormatProperties2 vkGetPhysicalDeviceSparseImageFormatProperties2Ptr
   let physicalDevice' = physicalDeviceHandle (physicalDevice)
   pFormatInfo <- ContT $ withCStruct (formatInfo)
+  let x9 = forgetExtensions pFormatInfo
   pPPropertyCount <- ContT $ bracket (callocBytes @Word32 4) free
   lift $ traceAroundEvent "vkGetPhysicalDeviceSparseImageFormatProperties2" (vkGetPhysicalDeviceSparseImageFormatProperties2'
                                                                                physicalDevice'
-                                                                               pFormatInfo
+                                                                               x9
                                                                                (pPPropertyCount)
                                                                                (nullPtr))
   pPropertyCount <- lift $ peek @Word32 pPPropertyCount
@@ -1036,7 +1054,7 @@ getPhysicalDeviceSparseImageFormatProperties2 physicalDevice
   _ <- traverse (\i -> ContT $ pokeZeroCStruct (pPProperties `advancePtrBytes` (i * 40) :: Ptr SparseImageFormatProperties2) . ($ ())) [0..(fromIntegral (pPropertyCount)) - 1]
   lift $ traceAroundEvent "vkGetPhysicalDeviceSparseImageFormatProperties2" (vkGetPhysicalDeviceSparseImageFormatProperties2'
                                                                                physicalDevice'
-                                                                               pFormatInfo
+                                                                               x9
                                                                                (pPPropertyCount)
                                                                                ((pPProperties)))
   pPropertyCount' <- lift $ peek @Word32 pPPropertyCount
@@ -1088,6 +1106,10 @@ instance Extensible PhysicalDeviceFeatures2 where
   getNext PhysicalDeviceFeatures2{..} = next
   extends :: forall e b proxy. Typeable e => proxy e -> (Extends PhysicalDeviceFeatures2 e => b) -> Maybe b
   extends _ f
+    | Just Refl <- eqT @e @PhysicalDeviceBufferDeviceAddressAllocationAlignmentFeaturesVALVE = Just f
+    | Just Refl <- eqT @e @PhysicalDeviceCooperativeMatrixMaintenance1FeaturesEXT = Just f
+    | Just Refl <- eqT @e @PhysicalDeviceShaderOCPMicroscalingTypesFeaturesEXT = Just f
+    | Just Refl <- eqT @e @PhysicalDeviceImageTilingControlFeaturesEXT = Just f
     | Just Refl <- eqT @e @PhysicalDeviceDataGraphOpticalFlowFeaturesARM = Just f
     | Just Refl <- eqT @e @PhysicalDeviceShaderAbortFeaturesKHR = Just f
     | Just Refl <- eqT @e @PhysicalDeviceShaderConstantDataFeaturesKHR = Just f
@@ -1121,6 +1143,7 @@ instance Extensible PhysicalDeviceFeatures2 where
     | Just Refl <- eqT @e @PhysicalDeviceDenseGeometryFormatFeaturesAMDX = Just f
     | Just Refl <- eqT @e @PhysicalDeviceVertexAttributeRobustnessFeaturesEXT = Just f
     | Just Refl <- eqT @e @PhysicalDeviceHdrVividFeaturesHUAWEI = Just f
+    | Just Refl <- eqT @e @PhysicalDeviceCooperativeMatrixDecodeVectorFeaturesNV = Just f
     | Just Refl <- eqT @e @PhysicalDeviceCooperativeMatrix2FeaturesNV = Just f
     | Just Refl <- eqT @e @PhysicalDevicePresentModeFifoLatestReadyFeaturesKHR = Just f
     | Just Refl <- eqT @e @PhysicalDeviceShaderReplicatedCompositesFeaturesEXT = Just f
@@ -1169,7 +1192,7 @@ instance Extensible PhysicalDeviceFeatures2 where
     | Just Refl <- eqT @e @PhysicalDeviceDynamicRenderingUnusedAttachmentsFeaturesEXT = Just f
     | Just Refl <- eqT @e @PhysicalDeviceFrameBoundaryFeaturesEXT = Just f
     | Just Refl <- eqT @e @PhysicalDeviceShaderCoreBuiltinsFeaturesARM = Just f
-    | Just Refl <- eqT @e @PhysicalDevicePipelineLibraryGroupHandlesFeaturesEXT = Just f
+    | Just Refl <- eqT @e @PhysicalDevicePipelineLibraryGroupHandlesFeaturesKHR = Just f
     | Just Refl <- eqT @e @PhysicalDeviceFaultFeaturesKHR = Just f
     | Just Refl <- eqT @e @PhysicalDeviceFaultFeaturesEXT = Just f
     | Just Refl <- eqT @e @PhysicalDeviceOpticalFlowFeaturesNV = Just f
@@ -1211,6 +1234,7 @@ instance Extensible PhysicalDeviceFeatures2 where
     | Just Refl <- eqT @e @PhysicalDeviceYcbcr2Plane444FormatsFeaturesEXT = Just f
     | Just Refl <- eqT @e @PhysicalDeviceInheritedViewportScissorFeaturesNV = Just f
     | Just Refl <- eqT @e @PhysicalDevicePipelineProtectedAccessFeatures = Just f
+    | Just Refl <- eqT @e @PhysicalDeviceMultisampledRenderToSwapchainFeaturesEXT = Just f
     | Just Refl <- eqT @e @PhysicalDeviceMultisampledRenderToSingleSampledFeaturesEXT = Just f
     | Just Refl <- eqT @e @PhysicalDeviceLegacyDitheringFeaturesEXT = Just f
     | Just Refl <- eqT @e @PhysicalDevicePrimitivesGeneratedQueryFeaturesEXT = Just f
@@ -1245,6 +1269,7 @@ instance Extensible PhysicalDeviceFeatures2 where
     | Just Refl <- eqT @e @PhysicalDeviceShaderSubgroupUniformControlFlowFeaturesKHR = Just f
     | Just Refl <- eqT @e @PhysicalDeviceZeroInitializeWorkgroupMemoryFeatures = Just f
     | Just Refl <- eqT @e @PhysicalDeviceDiagnosticsConfigFeaturesNV = Just f
+    | Just Refl <- eqT @e @PhysicalDeviceExtendedFlagsFeaturesKHR = Just f
     | Just Refl <- eqT @e @PhysicalDeviceExtendedDynamicState3FeaturesEXT = Just f
     | Just Refl <- eqT @e @PhysicalDeviceExtendedDynamicState2FeaturesEXT = Just f
     | Just Refl <- eqT @e @PhysicalDeviceExtendedDynamicStateFeaturesEXT = Just f
@@ -1342,6 +1367,7 @@ instance Extensible PhysicalDeviceFeatures2 where
     | Just Refl <- eqT @e @PhysicalDevicePresentIdFeaturesKHR = Just f
     | Just Refl <- eqT @e @PhysicalDeviceMultiviewFeatures = Just f
     | Just Refl <- eqT @e @PhysicalDeviceVariablePointersFeatures = Just f
+    | Just Refl <- eqT @e @PhysicalDevicePrivateDataBaseHandleFeaturesNV = Just f
     | Just Refl <- eqT @e @PhysicalDevicePrivateDataFeatures = Just f
     | Just Refl <- eqT @e @PhysicalDeviceDeviceGeneratedCommandsComputeFeaturesNV = Just f
     | Just Refl <- eqT @e @PhysicalDevicePushConstantBankFeaturesNV = Just f
@@ -1399,6 +1425,7 @@ instance es ~ '[] => Zero (PhysicalDeviceFeatures2 es) where
 --     either @NULL@ or a pointer to a valid instance of
 --     'Vulkan.Extensions.VK_KHR_acceleration_structure.PhysicalDeviceAccelerationStructurePropertiesKHR',
 --     'Vulkan.Extensions.VK_EXT_blend_operation_advanced.PhysicalDeviceBlendOperationAdvancedPropertiesEXT',
+--     'Vulkan.Extensions.VK_VALVE_buffer_device_address_allocation_alignment.PhysicalDeviceBufferDeviceAddressAllocationAlignmentPropertiesVALVE',
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPhysicalDeviceClusterAccelerationStructurePropertiesNV VkPhysicalDeviceClusterAccelerationStructurePropertiesNV>,
 --     'Vulkan.Extensions.VK_HUAWEI_cluster_culling_shader.PhysicalDeviceClusterCullingShaderPropertiesHUAWEI',
 --     'Vulkan.Extensions.VK_KHR_compute_shader_derivatives.PhysicalDeviceComputeShaderDerivativesPropertiesKHR',
@@ -1445,6 +1472,7 @@ instance es ~ '[] => Zero (PhysicalDeviceFeatures2 es) where
 --     'Vulkan.Extensions.VK_MESA_image_alignment_control.PhysicalDeviceImageAlignmentControlPropertiesMESA',
 --     'Vulkan.Extensions.VK_QCOM_image_processing2.PhysicalDeviceImageProcessing2PropertiesQCOM',
 --     'Vulkan.Extensions.VK_QCOM_image_processing.PhysicalDeviceImageProcessingPropertiesQCOM',
+--     'Vulkan.Extensions.VK_INTEL_device_info.PhysicalDeviceInfoPropertiesINTEL',
 --     'Vulkan.Core13.Promoted_From_VK_EXT_inline_uniform_block.PhysicalDeviceInlineUniformBlockProperties',
 --     'Vulkan.Extensions.VK_KHR_maintenance7.PhysicalDeviceLayeredApiPropertiesListKHR',
 --     'Vulkan.Extensions.VK_MSFT_layered_driver.PhysicalDeviceLayeredDriverPropertiesMSFT',
@@ -1556,6 +1584,8 @@ instance Extensible PhysicalDeviceProperties2 where
   getNext PhysicalDeviceProperties2{..} = next
   extends :: forall e b proxy. Typeable e => proxy e -> (Extends PhysicalDeviceProperties2 e => b) -> Maybe b
   extends _ f
+    | Just Refl <- eqT @e @PhysicalDeviceInfoPropertiesINTEL = Just f
+    | Just Refl <- eqT @e @PhysicalDeviceBufferDeviceAddressAllocationAlignmentPropertiesVALVE = Just f
     | Just Refl <- eqT @e @PhysicalDeviceShaderAbortPropertiesKHR = Just f
     | Just Refl <- eqT @e @PhysicalDeviceShaderInstrumentationPropertiesARM = Just f
     | Just Refl <- eqT @e @PhysicalDeviceDescriptorHeapTensorPropertiesARM = Just f
@@ -1726,7 +1756,9 @@ instance es ~ '[] => Zero (PhysicalDeviceProperties2 es) where
 --     'Vulkan.Extensions.VK_EXT_image_drm_format_modifier.DrmFormatModifierPropertiesList2EXT',
 --     'Vulkan.Extensions.VK_EXT_image_drm_format_modifier.DrmFormatModifierPropertiesListEXT',
 --     'Vulkan.Core13.Promoted_From_VK_KHR_format_feature_flags2.FormatProperties3',
+--     'Vulkan.Extensions.VK_KHR_extended_flags.FormatProperties4KHR',
 --     'Vulkan.Extensions.VK_EXT_multisampled_render_to_single_sampled.SubpassResolvePerformanceQueryEXT',
+--     'Vulkan.Extensions.VK_ARM_tensor_controls.TensorExplicitTilingFormatPropertiesARM',
 --     or 'Vulkan.Extensions.VK_ARM_tensors.TensorFormatPropertiesARM'
 --
 -- -   #VUID-VkFormatProperties2-sType-unique# The @sType@ value of each
@@ -1761,7 +1793,9 @@ instance Extensible FormatProperties2 where
   extends :: forall e b proxy. Typeable e => proxy e -> (Extends FormatProperties2 e => b) -> Maybe b
   extends _ f
     | Just Refl <- eqT @e @TensorFormatPropertiesARM = Just f
+    | Just Refl <- eqT @e @TensorExplicitTilingFormatPropertiesARM = Just f
     | Just Refl <- eqT @e @DrmFormatModifierPropertiesList2EXT = Just f
+    | Just Refl <- eqT @e @FormatProperties4KHR = Just f
     | Just Refl <- eqT @e @FormatProperties3 = Just f
     | Just Refl <- eqT @e @SubpassResolvePerformanceQueryEXT = Just f
     | Just Refl <- eqT @e @DrmFormatModifierPropertiesListEXT = Just f
@@ -1923,6 +1957,20 @@ instance es ~ '[] => Zero (ImageFormatProperties2 es) where
 -- 'Vulkan.Core10.DeviceInitialization.getPhysicalDeviceImageFormatProperties',
 -- with @sType@ and @pNext@ added for extensibility.
 --
+-- Only create flags representable in
+-- 'Vulkan.Core10.Enums.ImageCreateFlagBits.ImageCreateFlagBits' are
+-- returned in @flags@. If the @pNext@ chain includes a
+-- 'Vulkan.Extensions.VK_KHR_extended_flags.ImageCreateFlags2CreateInfoKHR'
+-- structure, all create flags are returned in
+-- 'Vulkan.Extensions.VK_KHR_extended_flags.ImageCreateFlags2CreateInfoKHR'::@flags@.
+--
+-- Only usage flags representable in
+-- 'Vulkan.Core10.Enums.ImageUsageFlagBits.ImageUsageFlagBits' are returned
+-- in @usage@. If the @pNext@ chain includes a
+-- 'Vulkan.Extensions.VK_KHR_extended_flags.ImageUsageFlags2CreateInfoKHR'
+-- structure, all usage flags are returned in
+-- 'Vulkan.Extensions.VK_KHR_extended_flags.ImageUsageFlags2CreateInfoKHR'::@usage@.
+--
 -- == Valid Usage
 --
 -- -   #VUID-VkPhysicalDeviceImageFormatInfo2-tiling-02249# @tiling@ /must/
@@ -1950,8 +1998,11 @@ instance es ~ '[] => Zero (ImageFormatProperties2 es) where
 --     /must/ be either @NULL@ or a pointer to a valid instance of
 --     'Vulkan.Extensions.VK_ARM_data_graph_optical_flow.DataGraphOpticalFlowImageFormatInfoARM',
 --     'Vulkan.Extensions.VK_EXT_image_compression_control.ImageCompressionControlEXT',
+--     'Vulkan.Extensions.VK_KHR_extended_flags.ImageCreateFlags2CreateInfoKHR',
 --     'Vulkan.Core12.Promoted_From_VK_KHR_image_format_list.ImageFormatListCreateInfo',
+--     'Vulkan.Extensions.VK_KHR_extended_flags.ImageStencilUsage2CreateInfoKHR',
 --     'Vulkan.Core12.Promoted_From_VK_EXT_separate_stencil_usage.ImageStencilUsageCreateInfo',
+--     'Vulkan.Extensions.VK_KHR_extended_flags.ImageUsageFlags2CreateInfoKHR',
 --     'Vulkan.Extensions.VK_NV_optical_flow.OpticalFlowImageFormatInfoNV',
 --     'Vulkan.Core11.Promoted_From_VK_KHR_external_memory_capabilities.PhysicalDeviceExternalImageFormatInfo',
 --     'Vulkan.Extensions.VK_EXT_image_drm_format_modifier.PhysicalDeviceImageDrmFormatModifierInfoEXT',
@@ -1976,11 +2027,8 @@ instance es ~ '[] => Zero (ImageFormatProperties2 es) where
 --     /must/ be a valid combination of
 --     'Vulkan.Core10.Enums.ImageUsageFlagBits.ImageUsageFlagBits' values
 --
--- -   #VUID-VkPhysicalDeviceImageFormatInfo2-usage-requiredbitmask#
---     @usage@ /must/ not be @0@
---
--- -   #VUID-VkPhysicalDeviceImageFormatInfo2-flags-parameter# @flags@
---     /must/ be a valid combination of
+-- -   #VUID-VkPhysicalDeviceImageFormatInfo2-flags-parameter# If @flags@
+--     is not @0@, @flags@ /must/ be a valid combination of
 --     'Vulkan.Core10.Enums.ImageCreateFlagBits.ImageCreateFlagBits' values
 --
 -- = See Also
@@ -2040,10 +2088,13 @@ instance Extensible PhysicalDeviceImageFormatInfo2 where
     | Just Refl <- eqT @e @OpticalFlowImageFormatInfoNV = Just f
     | Just Refl <- eqT @e @ImageCompressionControlEXT = Just f
     | Just Refl <- eqT @e @PhysicalDeviceImageViewImageFormatInfoEXT = Just f
+    | Just Refl <- eqT @e @ImageStencilUsage2CreateInfoKHR = Just f
     | Just Refl <- eqT @e @ImageStencilUsageCreateInfo = Just f
     | Just Refl <- eqT @e @PhysicalDeviceImageDrmFormatModifierInfoEXT = Just f
     | Just Refl <- eqT @e @ImageFormatListCreateInfo = Just f
     | Just Refl <- eqT @e @PhysicalDeviceExternalImageFormatInfo = Just f
+    | Just Refl <- eqT @e @ImageUsageFlags2CreateInfoKHR = Just f
+    | Just Refl <- eqT @e @ImageCreateFlags2CreateInfoKHR = Just f
     | otherwise = Nothing
 
 instance ( Extendss PhysicalDeviceImageFormatInfo2 es
@@ -2327,7 +2378,58 @@ instance Zero SparseImageFormatProperties2 where
 -- | VkPhysicalDeviceSparseImageFormatInfo2 - Structure specifying sparse
 -- image format inputs
 --
+-- = Description
+--
+-- Only usage flags representable in
+-- 'Vulkan.Core10.Enums.ImageUsageFlagBits.ImageUsageFlagBits' are returned
+-- in @usage@. If the @pNext@ chain includes a
+-- 'Vulkan.Extensions.VK_KHR_extended_flags.ImageUsageFlags2CreateInfoKHR'
+-- structure, all usage flags are returned in
+-- 'Vulkan.Extensions.VK_KHR_extended_flags.ImageUsageFlags2CreateInfoKHR'::@usage@.
+--
+-- == Valid Usage
+--
+-- -   #VUID-VkPhysicalDeviceSparseImageFormatInfo2-samples-01095#
+--     @samples@ /must/ be a valid
+--     'Vulkan.Core10.Enums.SampleCountFlagBits.SampleCountFlagBits' value
+--     that is set in
+--     'Vulkan.Core10.DeviceInitialization.ImageFormatProperties'::@sampleCounts@
+--     returned by
+--     'Vulkan.Core10.DeviceInitialization.getPhysicalDeviceImageFormatProperties'
+--     or 'getPhysicalDeviceQueueFamilyProperties2' with @format@, @type@,
+--     @tiling@, and @usage@ equal to those in this command
+--
 -- == Valid Usage (Implicit)
+--
+-- -   #VUID-VkPhysicalDeviceSparseImageFormatInfo2-sType-sType# @sType@
+--     /must/ be
+--     'Vulkan.Core10.Enums.StructureType.STRUCTURE_TYPE_PHYSICAL_DEVICE_SPARSE_IMAGE_FORMAT_INFO_2'
+--
+-- -   #VUID-VkPhysicalDeviceSparseImageFormatInfo2-pNext-pNext# @pNext@
+--     /must/ be @NULL@ or a pointer to a valid instance of
+--     'Vulkan.Extensions.VK_KHR_extended_flags.ImageUsageFlags2CreateInfoKHR'
+--
+-- -   #VUID-VkPhysicalDeviceSparseImageFormatInfo2-sType-unique# The
+--     @sType@ value of each structure in the @pNext@ chain /must/ be
+--     unique
+--
+-- -   #VUID-VkPhysicalDeviceSparseImageFormatInfo2-format-parameter#
+--     @format@ /must/ be a valid 'Vulkan.Core10.Enums.Format.Format' value
+--
+-- -   #VUID-VkPhysicalDeviceSparseImageFormatInfo2-type-parameter# @type@
+--     /must/ be a valid 'Vulkan.Core10.Enums.ImageType.ImageType' value
+--
+-- -   #VUID-VkPhysicalDeviceSparseImageFormatInfo2-samples-parameter#
+--     @samples@ /must/ be a valid
+--     'Vulkan.Core10.Enums.SampleCountFlagBits.SampleCountFlagBits' value
+--
+-- -   #VUID-VkPhysicalDeviceSparseImageFormatInfo2-usage-parameter#
+--     @usage@ /must/ be a valid combination of
+--     'Vulkan.Core10.Enums.ImageUsageFlagBits.ImageUsageFlagBits' values
+--
+-- -   #VUID-VkPhysicalDeviceSparseImageFormatInfo2-tiling-parameter#
+--     @tiling@ /must/ be a valid
+--     'Vulkan.Core10.Enums.ImageTiling.ImageTiling' value
 --
 -- = See Also
 --
@@ -2341,97 +2443,81 @@ instance Zero SparseImageFormatProperties2 where
 -- 'Vulkan.Core10.Enums.StructureType.StructureType',
 -- 'getPhysicalDeviceSparseImageFormatProperties2',
 -- 'getPhysicalDeviceSparseImageFormatProperties2'
-data PhysicalDeviceSparseImageFormatInfo2 = PhysicalDeviceSparseImageFormatInfo2
-  { -- | @format@ is the image format.
-    --
-    -- #VUID-VkPhysicalDeviceSparseImageFormatInfo2-format-parameter# @format@
-    -- /must/ be a valid 'Vulkan.Core10.Enums.Format.Format' value
+data PhysicalDeviceSparseImageFormatInfo2 (es :: [Type]) = PhysicalDeviceSparseImageFormatInfo2
+  { -- | @pNext@ is @NULL@ or a pointer to a structure extending this structure.
+    next :: Chain es
+  , -- | @format@ is the image format.
     format :: Format
   , -- | @type@ is the dimensionality of the image.
-    --
-    -- #VUID-VkPhysicalDeviceSparseImageFormatInfo2-type-parameter# @type@
-    -- /must/ be a valid 'Vulkan.Core10.Enums.ImageType.ImageType' value
     type' :: ImageType
   , -- | @samples@ is a
     -- 'Vulkan.Core10.Enums.SampleCountFlagBits.SampleCountFlagBits' value
     -- specifying the number of samples per texel.
-    --
-    -- #VUID-VkPhysicalDeviceSparseImageFormatInfo2-samples-01095# @samples@
-    -- /must/ be a valid
-    -- 'Vulkan.Core10.Enums.SampleCountFlagBits.SampleCountFlagBits' value that
-    -- is set in
-    -- 'Vulkan.Core10.DeviceInitialization.ImageFormatProperties'::@sampleCounts@
-    -- returned by
-    -- 'Vulkan.Core10.DeviceInitialization.getPhysicalDeviceImageFormatProperties'
-    -- with @format@, @type@, @tiling@, and @usage@ equal to those in this
-    -- command
-    --
-    -- #VUID-VkPhysicalDeviceSparseImageFormatInfo2-samples-parameter#
-    -- @samples@ /must/ be a valid
-    -- 'Vulkan.Core10.Enums.SampleCountFlagBits.SampleCountFlagBits' value
     samples :: SampleCountFlagBits
-  , -- | @usage@ is a bitmask describing the intended usage of the image.
-    --
-    -- #VUID-VkPhysicalDeviceSparseImageFormatInfo2-usage-parameter# @usage@
-    -- /must/ be a valid combination of
-    -- 'Vulkan.Core10.Enums.ImageUsageFlagBits.ImageUsageFlagBits' values
-    --
-    -- #VUID-VkPhysicalDeviceSparseImageFormatInfo2-usage-requiredbitmask#
-    -- @usage@ /must/ not be @0@
+  , -- | @usage@ is a bitmask of
+    -- 'Vulkan.Core10.Enums.ImageUsageFlagBits.ImageUsageFlagBits' describing
+    -- the intended usage of the image.
     usage :: ImageUsageFlags
   , -- | @tiling@ is the tiling arrangement of the texel blocks in memory.
-    --
-    -- #VUID-VkPhysicalDeviceSparseImageFormatInfo2-tiling-parameter# @tiling@
-    -- /must/ be a valid 'Vulkan.Core10.Enums.ImageTiling.ImageTiling' value
     tiling :: ImageTiling
   }
-  deriving (Typeable, Eq)
+  deriving (Typeable)
 #if defined(GENERIC_INSTANCES)
-deriving instance Generic (PhysicalDeviceSparseImageFormatInfo2)
+deriving instance Generic (PhysicalDeviceSparseImageFormatInfo2 (es :: [Type]))
 #endif
-deriving instance Show PhysicalDeviceSparseImageFormatInfo2
+deriving instance Show (Chain es) => Show (PhysicalDeviceSparseImageFormatInfo2 es)
 
-instance ToCStruct PhysicalDeviceSparseImageFormatInfo2 where
+instance Extensible PhysicalDeviceSparseImageFormatInfo2 where
+  extensibleTypeName = "PhysicalDeviceSparseImageFormatInfo2"
+  setNext PhysicalDeviceSparseImageFormatInfo2{..} next' = PhysicalDeviceSparseImageFormatInfo2{next = next', ..}
+  getNext PhysicalDeviceSparseImageFormatInfo2{..} = next
+  extends :: forall e b proxy. Typeable e => proxy e -> (Extends PhysicalDeviceSparseImageFormatInfo2 e => b) -> Maybe b
+  extends _ f
+    | Just Refl <- eqT @e @ImageUsageFlags2CreateInfoKHR = Just f
+    | otherwise = Nothing
+
+instance ( Extendss PhysicalDeviceSparseImageFormatInfo2 es
+         , PokeChain es ) => ToCStruct (PhysicalDeviceSparseImageFormatInfo2 es) where
   withCStruct x f = allocaBytes 40 $ \p -> pokeCStruct p x (f p)
-  pokeCStruct p PhysicalDeviceSparseImageFormatInfo2{..} f = do
-    poke ((p `plusPtr` 0 :: Ptr StructureType)) (STRUCTURE_TYPE_PHYSICAL_DEVICE_SPARSE_IMAGE_FORMAT_INFO_2)
-    poke ((p `plusPtr` 8 :: Ptr (Ptr ()))) (nullPtr)
-    poke ((p `plusPtr` 16 :: Ptr Format)) (format)
-    poke ((p `plusPtr` 20 :: Ptr ImageType)) (type')
-    poke ((p `plusPtr` 24 :: Ptr SampleCountFlagBits)) (samples)
-    poke ((p `plusPtr` 28 :: Ptr ImageUsageFlags)) (usage)
-    poke ((p `plusPtr` 32 :: Ptr ImageTiling)) (tiling)
-    f
+  pokeCStruct p PhysicalDeviceSparseImageFormatInfo2{..} f = evalContT $ do
+    lift $ poke ((p `plusPtr` 0 :: Ptr StructureType)) (STRUCTURE_TYPE_PHYSICAL_DEVICE_SPARSE_IMAGE_FORMAT_INFO_2)
+    pNext'' <- fmap castPtr . ContT $ withChain (next)
+    lift $ poke ((p `plusPtr` 8 :: Ptr (Ptr ()))) pNext''
+    lift $ poke ((p `plusPtr` 16 :: Ptr Format)) (format)
+    lift $ poke ((p `plusPtr` 20 :: Ptr ImageType)) (type')
+    lift $ poke ((p `plusPtr` 24 :: Ptr SampleCountFlagBits)) (samples)
+    lift $ poke ((p `plusPtr` 28 :: Ptr ImageUsageFlags)) (usage)
+    lift $ poke ((p `plusPtr` 32 :: Ptr ImageTiling)) (tiling)
+    lift $ f
   cStructSize = 40
   cStructAlignment = 8
-  pokeZeroCStruct p f = do
-    poke ((p `plusPtr` 0 :: Ptr StructureType)) (STRUCTURE_TYPE_PHYSICAL_DEVICE_SPARSE_IMAGE_FORMAT_INFO_2)
-    poke ((p `plusPtr` 8 :: Ptr (Ptr ()))) (nullPtr)
-    poke ((p `plusPtr` 16 :: Ptr Format)) (zero)
-    poke ((p `plusPtr` 20 :: Ptr ImageType)) (zero)
-    poke ((p `plusPtr` 24 :: Ptr SampleCountFlagBits)) (zero)
-    poke ((p `plusPtr` 28 :: Ptr ImageUsageFlags)) (zero)
-    poke ((p `plusPtr` 32 :: Ptr ImageTiling)) (zero)
-    f
+  pokeZeroCStruct p f = evalContT $ do
+    lift $ poke ((p `plusPtr` 0 :: Ptr StructureType)) (STRUCTURE_TYPE_PHYSICAL_DEVICE_SPARSE_IMAGE_FORMAT_INFO_2)
+    pNext' <- fmap castPtr . ContT $ withZeroChain @es
+    lift $ poke ((p `plusPtr` 8 :: Ptr (Ptr ()))) pNext'
+    lift $ poke ((p `plusPtr` 16 :: Ptr Format)) (zero)
+    lift $ poke ((p `plusPtr` 20 :: Ptr ImageType)) (zero)
+    lift $ poke ((p `plusPtr` 24 :: Ptr SampleCountFlagBits)) (zero)
+    lift $ poke ((p `plusPtr` 28 :: Ptr ImageUsageFlags)) (zero)
+    lift $ poke ((p `plusPtr` 32 :: Ptr ImageTiling)) (zero)
+    lift $ f
 
-instance FromCStruct PhysicalDeviceSparseImageFormatInfo2 where
+instance ( Extendss PhysicalDeviceSparseImageFormatInfo2 es
+         , PeekChain es ) => FromCStruct (PhysicalDeviceSparseImageFormatInfo2 es) where
   peekCStruct p = do
+    pNext <- peek @(Ptr ()) ((p `plusPtr` 8 :: Ptr (Ptr ())))
+    next <- peekChain (castPtr pNext)
     format <- peek @Format ((p `plusPtr` 16 :: Ptr Format))
     type' <- peek @ImageType ((p `plusPtr` 20 :: Ptr ImageType))
     samples <- peek @SampleCountFlagBits ((p `plusPtr` 24 :: Ptr SampleCountFlagBits))
     usage <- peek @ImageUsageFlags ((p `plusPtr` 28 :: Ptr ImageUsageFlags))
     tiling <- peek @ImageTiling ((p `plusPtr` 32 :: Ptr ImageTiling))
     pure $ PhysicalDeviceSparseImageFormatInfo2
-             format type' samples usage tiling
+             next format type' samples usage tiling
 
-instance Storable PhysicalDeviceSparseImageFormatInfo2 where
-  sizeOf ~_ = 40
-  alignment ~_ = 8
-  peek = peekCStruct
-  poke ptr poked = pokeCStruct ptr poked (pure ())
-
-instance Zero PhysicalDeviceSparseImageFormatInfo2 where
+instance es ~ '[] => Zero (PhysicalDeviceSparseImageFormatInfo2 es) where
   zero = PhysicalDeviceSparseImageFormatInfo2
+           ()
            zero
            zero
            zero

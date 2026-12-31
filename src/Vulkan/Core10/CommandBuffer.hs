@@ -336,7 +336,7 @@ foreign import ccall
 --
 -- -   #VUID-vkBeginCommandBuffer-commandBuffer-00049# @commandBuffer@
 --     /must/ not be in the
---     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#commandbuffers-lifecycle recording or pending state>
+--     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#commandbuffers-lifecycle pending state>
 --
 -- -   #VUID-vkBeginCommandBuffer-commandBuffer-00050# If @commandBuffer@
 --     was allocated from a 'Vulkan.Core10.Handles.CommandPool' which did
@@ -597,8 +597,8 @@ foreign import ccall
 -- -   #VUID-vkResetCommandBuffer-commandBuffer-parameter# @commandBuffer@
 --     /must/ be a valid 'Vulkan.Core10.Handles.CommandBuffer' handle
 --
--- -   #VUID-vkResetCommandBuffer-flags-parameter# @flags@ /must/ be a
---     valid combination of
+-- -   #VUID-vkResetCommandBuffer-flags-parameter# If @flags@ is not @0@,
+--     @flags@ /must/ be a valid combination of
 --     'Vulkan.Core10.Enums.CommandBufferResetFlagBits.CommandBufferResetFlagBits'
 --     values
 --
@@ -1050,8 +1050,8 @@ instance es ~ '[] => Zero (CommandBufferInheritanceInfo es) where
 -- -   #VUID-VkCommandBufferBeginInfo-sType-unique# The @sType@ value of
 --     each structure in the @pNext@ chain /must/ be unique
 --
--- -   #VUID-VkCommandBufferBeginInfo-flags-parameter# @flags@ /must/ be a
---     valid combination of
+-- -   #VUID-VkCommandBufferBeginInfo-flags-parameter# If @flags@ is not
+--     @0@, @flags@ /must/ be a valid combination of
 --     'Vulkan.Core10.Enums.CommandBufferUsageFlagBits.CommandBufferUsageFlagBits'
 --     values
 --

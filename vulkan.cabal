@@ -1,6 +1,6 @@
 cabal-version: 2.2
 
--- This file has been generated from package.yaml by hpack version 0.39.1.
+-- This file has been generated from package.yaml by hpack version 0.39.6.
 --
 -- see: https://github.com/sol/hpack
 
@@ -260,7 +260,7 @@ library
       Vulkan.Core13.Enums.FormatFeatureFlags2
       Vulkan.Core13.Enums.PipelineCreationFeedbackFlagBits
       Vulkan.Core13.Enums.PipelineStageFlags2
-      Vulkan.Core13.Enums.PrivateDataSlotCreateFlags
+      Vulkan.Core13.Enums.PrivateDataSlotCreateFlagBits
       Vulkan.Core13.Enums.RenderingFlagBits
       Vulkan.Core13.Enums.SubmitFlagBits
       Vulkan.Core13.Enums.ToolPurposeFlagBits
@@ -357,6 +357,7 @@ library
       Vulkan.Extensions.VK_ARM_shader_core_builtins
       Vulkan.Extensions.VK_ARM_shader_core_properties
       Vulkan.Extensions.VK_ARM_shader_instrumentation
+      Vulkan.Extensions.VK_ARM_tensor_controls
       Vulkan.Extensions.VK_ARM_tensors
       Vulkan.Extensions.VK_EXT_4444_formats
       Vulkan.Extensions.VK_EXT_acquire_drm_display
@@ -371,6 +372,7 @@ library
       Vulkan.Extensions.VK_EXT_color_write_enable
       Vulkan.Extensions.VK_EXT_conditional_rendering
       Vulkan.Extensions.VK_EXT_conservative_rasterization
+      Vulkan.Extensions.VK_EXT_cooperative_matrix_maintenance1
       Vulkan.Extensions.VK_EXT_custom_border_color
       Vulkan.Extensions.VK_EXT_custom_resolve
       Vulkan.Extensions.VK_EXT_debug_marker
@@ -422,6 +424,7 @@ library
       Vulkan.Extensions.VK_EXT_image_drm_format_modifier
       Vulkan.Extensions.VK_EXT_image_robustness
       Vulkan.Extensions.VK_EXT_image_sliced_view_of_3d
+      Vulkan.Extensions.VK_EXT_image_tiling_control
       Vulkan.Extensions.VK_EXT_image_view_min_lod
       Vulkan.Extensions.VK_EXT_index_type_uint8
       Vulkan.Extensions.VK_EXT_inline_uniform_block
@@ -439,6 +442,7 @@ library
       Vulkan.Extensions.VK_EXT_metal_surface
       Vulkan.Extensions.VK_EXT_multi_draw
       Vulkan.Extensions.VK_EXT_multisampled_render_to_single_sampled
+      Vulkan.Extensions.VK_EXT_multisampled_render_to_swapchain
       Vulkan.Extensions.VK_EXT_mutable_descriptor_type
       Vulkan.Extensions.VK_EXT_nested_command_buffer
       Vulkan.Extensions.VK_EXT_non_seamless_cube_map
@@ -478,6 +482,7 @@ library
       Vulkan.Extensions.VK_EXT_shader_long_vector
       Vulkan.Extensions.VK_EXT_shader_module_identifier
       Vulkan.Extensions.VK_EXT_shader_object
+      Vulkan.Extensions.VK_EXT_shader_ocp_microscaling_types
       Vulkan.Extensions.VK_EXT_shader_replicated_composites
       Vulkan.Extensions.VK_EXT_shader_split_barrier
       Vulkan.Extensions.VK_EXT_shader_stencil_export
@@ -522,8 +527,10 @@ library
       Vulkan.Extensions.VK_HUAWEI_invocation_mask
       Vulkan.Extensions.VK_HUAWEI_subpass_shading
       Vulkan.Extensions.VK_IMG_filter_cubic
+      Vulkan.Extensions.VK_IMG_filter_linear_2d
       Vulkan.Extensions.VK_IMG_format_pvrtc
       Vulkan.Extensions.VK_IMG_relaxed_line_rasterization
+      Vulkan.Extensions.VK_INTEL_device_info
       Vulkan.Extensions.VK_INTEL_performance_query
       Vulkan.Extensions.VK_INTEL_shader_integer_functions2
       Vulkan.Extensions.VK_KHR_16bit_storage
@@ -553,6 +560,7 @@ library
       Vulkan.Extensions.VK_KHR_driver_properties
       Vulkan.Extensions.VK_KHR_dynamic_rendering
       Vulkan.Extensions.VK_KHR_dynamic_rendering_local_read
+      Vulkan.Extensions.VK_KHR_extended_flags
       Vulkan.Extensions.VK_KHR_external_fence
       Vulkan.Extensions.VK_KHR_external_fence_capabilities
       Vulkan.Extensions.VK_KHR_external_fence_fd
@@ -598,6 +606,7 @@ library
       Vulkan.Extensions.VK_KHR_pipeline_binary
       Vulkan.Extensions.VK_KHR_pipeline_executable_properties
       Vulkan.Extensions.VK_KHR_pipeline_library
+      Vulkan.Extensions.VK_KHR_pipeline_library_group_handles
       Vulkan.Extensions.VK_KHR_portability_enumeration
       Vulkan.Extensions.VK_KHR_portability_subset
       Vulkan.Extensions.VK_KHR_present_id
@@ -672,6 +681,7 @@ library
       Vulkan.Extensions.VK_NV_compute_shader_derivatives
       Vulkan.Extensions.VK_NV_cooperative_matrix
       Vulkan.Extensions.VK_NV_cooperative_matrix2
+      Vulkan.Extensions.VK_NV_cooperative_matrix_decode_vector
       Vulkan.Extensions.VK_NV_cooperative_vector
       Vulkan.Extensions.VK_NV_copy_memory_indirect
       Vulkan.Extensions.VK_NV_corner_sampled_image
@@ -709,6 +719,7 @@ library
       Vulkan.Extensions.VK_NV_per_stage_descriptor_set
       Vulkan.Extensions.VK_NV_present_barrier
       Vulkan.Extensions.VK_NV_present_metering
+      Vulkan.Extensions.VK_NV_private_data_base_handle
       Vulkan.Extensions.VK_NV_push_constant_bank
       Vulkan.Extensions.VK_NV_raw_access_chains
       Vulkan.Extensions.VK_NV_ray_tracing
@@ -756,6 +767,7 @@ library
       Vulkan.Extensions.VK_SEC_amigo_profiling
       Vulkan.Extensions.VK_SEC_pipeline_cache_incremental_mode
       Vulkan.Extensions.VK_SEC_throttle_hint
+      Vulkan.Extensions.VK_VALVE_buffer_device_address_allocation_alignment
       Vulkan.Extensions.VK_VALVE_descriptor_set_host_mapping
       Vulkan.Extensions.VK_VALVE_fragment_density_map_layered
       Vulkan.Extensions.VK_VALVE_mutable_descriptor_type

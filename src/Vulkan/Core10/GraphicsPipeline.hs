@@ -198,6 +198,7 @@ import Vulkan.Core10.FundamentalTypes (SampleMask)
 import Vulkan.CStruct.Extends (SomeStruct)
 import Vulkan.Core10.Enums.StencilOp (StencilOp)
 import Vulkan.Core10.Enums.StructureType (StructureType)
+import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_validation_features (ValidationFeaturesEXT)
 import Vulkan.Core10.Enums.VertexInputRate (VertexInputRate)
 import Vulkan.Exception (VulkanException(..))
 import Vulkan.Core10.Enums.StructureType (StructureType(STRUCTURE_TYPE_GRAPHICS_PIPELINE_CREATE_INFO))
@@ -1484,8 +1485,8 @@ instance es ~ '[] => Zero (PipelineViewportStateCreateInfo es) where
 --     @polygonMode@ /must/ be a valid
 --     'Vulkan.Core10.Enums.PolygonMode.PolygonMode' value
 --
--- -   #VUID-VkPipelineRasterizationStateCreateInfo-cullMode-parameter#
---     @cullMode@ /must/ be a valid combination of
+-- -   #VUID-VkPipelineRasterizationStateCreateInfo-cullMode-parameter# If
+--     @cullMode@ is not @0@, @cullMode@ /must/ be a valid combination of
 --     'Vulkan.Core10.Enums.CullModeFlagBits.CullModeFlagBits' values
 --
 -- -   #VUID-VkPipelineRasterizationStateCreateInfo-frontFace-parameter#
@@ -2005,7 +2006,8 @@ instance es ~ '[] => Zero (PipelineMultisampleStateCreateInfo es) where
 --     'Vulkan.Core10.Enums.BlendOp.BlendOp' value
 --
 -- -   #VUID-VkPipelineColorBlendAttachmentState-colorWriteMask-parameter#
---     @colorWriteMask@ /must/ be a valid combination of
+--     If @colorWriteMask@ is not @0@, @colorWriteMask@ /must/ be a valid
+--     combination of
 --     'Vulkan.Core10.Enums.ColorComponentFlagBits.ColorComponentFlagBits'
 --     values
 --
@@ -2168,8 +2170,8 @@ instance Zero PipelineColorBlendAttachmentState where
 -- -   #VUID-VkPipelineColorBlendStateCreateInfo-sType-unique# The @sType@
 --     value of each structure in the @pNext@ chain /must/ be unique
 --
--- -   #VUID-VkPipelineColorBlendStateCreateInfo-flags-parameter# @flags@
---     /must/ be a valid combination of
+-- -   #VUID-VkPipelineColorBlendStateCreateInfo-flags-parameter# If
+--     @flags@ is not @0@, @flags@ /must/ be a valid combination of
 --     'Vulkan.Core10.Enums.PipelineColorBlendStateCreateFlagBits.PipelineColorBlendStateCreateFlagBits'
 --     values
 --
@@ -2566,8 +2568,8 @@ instance Zero StencilOpState where
 -- -   #VUID-VkPipelineDepthStencilStateCreateInfo-pNext-pNext# @pNext@
 --     /must/ be @NULL@
 --
--- -   #VUID-VkPipelineDepthStencilStateCreateInfo-flags-parameter# @flags@
---     /must/ be a valid combination of
+-- -   #VUID-VkPipelineDepthStencilStateCreateInfo-flags-parameter# If
+--     @flags@ is not @0@, @flags@ /must/ be a valid combination of
 --     'Vulkan.Core10.Enums.PipelineDepthStencilStateCreateFlagBits.PipelineDepthStencilStateCreateFlagBits'
 --     values
 --
@@ -4483,6 +4485,11 @@ instance Zero PipelineDepthStencilStateCreateInfo where
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#pipelines-graphics-subsets-fragment-output fragment output interface state>,
 --     @renderPass@ /must/ not be 'Vulkan.Core10.APIConstants.NULL_HANDLE'
 --
+-- -   #VUID-VkGraphicsPipelineCreateInfo-pNext-12427# If
+--     'Vulkan.Core13.Promoted_From_VK_KHR_dynamic_rendering.PipelineRenderingCreateInfo'
+--     is included in the @pNext@ chain, then @renderPass@ /must/ be
+--     'Vulkan.Core10.APIConstants.NULL_HANDLE'
+--
 -- -   #VUID-VkGraphicsPipelineCreateInfo-multiview-06577# If the
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#features-multiview multiview>
 --     feature is not enabled, the pipeline requires
@@ -4670,8 +4677,9 @@ instance Zero PipelineDepthStencilStateCreateInfo where
 --     valid 'PipelineColorBlendStateCreateInfo' structure
 --
 -- -   #VUID-VkGraphicsPipelineCreateInfo-renderPass-06055# If @renderPass@
---     is 'Vulkan.Core10.APIConstants.NULL_HANDLE', @pColorBlendState@ is
---     not dynamic, and the pipeline is being created with
+--     is 'Vulkan.Core10.APIConstants.NULL_HANDLE', the @attachmentCount@
+--     member of @pColorBlendState@ is not ignored, and the pipeline is
+--     being created with
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#pipelines-graphics-subsets-fragment-output fragment output interface state>,
 --     @pColorBlendState->attachmentCount@ /must/ be equal to
 --     'Vulkan.Core13.Promoted_From_VK_KHR_dynamic_rendering.PipelineRenderingCreateInfo'::@colorAttachmentCount@
@@ -6223,8 +6231,9 @@ instance Zero PipelineDepthStencilStateCreateInfo where
 --     @pColorBlendState->pAttachments@ /must/ either include all of
 --     'Vulkan.Core10.Enums.ColorComponentFlagBits.COLOR_COMPONENT_R_BIT',
 --     'Vulkan.Core10.Enums.ColorComponentFlagBits.COLOR_COMPONENT_G_BIT',
---     and
 --     'Vulkan.Core10.Enums.ColorComponentFlagBits.COLOR_COMPONENT_B_BIT',
+--     and
+--     'Vulkan.Core10.Enums.ColorComponentFlagBits.COLOR_COMPONENT_A_BIT',
 --     or none of them
 --
 -- -   #VUID-VkGraphicsPipelineCreateInfo-externalFormatResolve-09301# If
@@ -6485,8 +6494,9 @@ instance Zero PipelineDepthStencilStateCreateInfo where
 --     'Vulkan.Extensions.VK_NV_representative_fragment_test.PipelineRepresentativeFragmentTestStateCreateInfoNV',
 --     'Vulkan.Core14.Promoted_From_VK_EXT_pipeline_robustness.PipelineRobustnessCreateInfo',
 --     'Vulkan.Core14.Promoted_From_VK_KHR_dynamic_rendering_local_read.RenderingAttachmentLocationInfo',
+--     'Vulkan.Core14.Promoted_From_VK_KHR_dynamic_rendering_local_read.RenderingInputAttachmentIndexInfo',
 --     or
---     'Vulkan.Core14.Promoted_From_VK_KHR_dynamic_rendering_local_read.RenderingInputAttachmentIndexInfo'
+--     'Vulkan.Extensions.VK_EXT_validation_features.ValidationFeaturesEXT'
 --
 -- -   #VUID-VkGraphicsPipelineCreateInfo-sType-unique# The @sType@ value
 --     of each structure in the @pNext@ chain /must/ be unique
@@ -6690,6 +6700,7 @@ instance Extensible GraphicsPipelineCreateInfo where
     | Just Refl <- eqT @e @ExternalFormatANDROID = Just f
     | Just Refl <- eqT @e @PipelineDiscardRectangleStateCreateInfoEXT = Just f
     | Just Refl <- eqT @e @GraphicsPipelineShaderGroupsCreateInfoNV = Just f
+    | Just Refl <- eqT @e @ValidationFeaturesEXT = Just f
     | Just Refl <- eqT @e @PipelineBinaryInfoKHR = Just f
     | Just Refl <- eqT @e @PipelineCreateFlags2CreateInfo = Just f
     | otherwise = Nothing

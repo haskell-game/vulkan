@@ -2412,7 +2412,7 @@ instance Zero CopyDescriptorSet where
 -- -   #VUID-VkDescriptorSetLayoutBinding-flags-09466# If
 --     'DescriptorSetLayoutCreateInfo'::@flags@ contains
 --     'Vulkan.Core10.Enums.DescriptorSetLayoutCreateFlagBits.DESCRIPTOR_SET_LAYOUT_CREATE_PER_STAGE_BIT_NV',
---     and @descriptorCount@ is not @0@, then @stageFlags@ /must/ be a
+--     and @descriptorCount@ is not @0@, then @stageFlags@ /must/ be 0 or a
 --     valid combination of
 --     'Vulkan.Core10.Enums.ShaderStageFlagBits.SHADER_STAGE_VERTEX_BIT',
 --     'Vulkan.Core10.Enums.ShaderStageFlagBits.SHADER_STAGE_TESSELLATION_CONTROL_BIT',
@@ -2708,8 +2708,8 @@ instance Zero DescriptorSetLayoutBinding where
 -- -   #VUID-VkDescriptorSetLayoutCreateInfo-sType-unique# The @sType@
 --     value of each structure in the @pNext@ chain /must/ be unique
 --
--- -   #VUID-VkDescriptorSetLayoutCreateInfo-flags-parameter# @flags@
---     /must/ be a valid combination of
+-- -   #VUID-VkDescriptorSetLayoutCreateInfo-flags-parameter# If @flags@ is
+--     not @0@, @flags@ /must/ be a valid combination of
 --     'Vulkan.Core10.Enums.DescriptorSetLayoutCreateFlagBits.DescriptorSetLayoutCreateFlagBits'
 --     values
 --
@@ -2799,17 +2799,22 @@ instance es ~ '[] => Zero (DescriptorSetLayoutCreateInfo es) where
 -- = Description
 --
 -- When creating a descriptor pool that will contain descriptors for
--- combined image samplers of
--- <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#formats-multiplanar multi-planar formats>,
+-- combined image samplers with
+-- <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#samplers-YCbCr-conversion Y′CBCR conversion>,
 -- an application needs to account for non-trivial descriptor consumption
 -- when choosing the @descriptorCount@ value, as indicated by
 -- 'Vulkan.Core11.Promoted_From_VK_KHR_sampler_ycbcr_conversion.SamplerYcbcrConversionImageFormatProperties'::@combinedImageSamplerDescriptorCount@.
 --
--- For simplicity the application /can/ use the
+-- For simplicity, the application /can/ use the
 -- 'Vulkan.Core14.Promoted_From_VK_KHR_maintenance6.PhysicalDeviceMaintenance6Properties'::@maxCombinedImageSamplerDescriptorCount@
--- property, which is sized to accommodate any and all
--- <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#formats-requiring-sampler-ycbcr-conversion formats that require a sampler Y′CBCR conversion>
--- supported by the implementation.
+-- property to conservatively size the @descriptorCount@ value instead of
+-- querying @combinedImageSamplerDescriptorCount@ for each format.
+--
+-- Applications /must/ use @maxCombinedImageSamplerDescriptorCount@ to size
+-- the @descriptorCount@ value for image samplers with an
+-- <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#memory-external-android-hardware-buffer-external-formats Android external format>
+-- as it is not possible to query @combinedImageSamplerDescriptorCount@ for
+-- those formats.
 --
 -- == Valid Usage
 --
@@ -3034,8 +3039,8 @@ instance Zero DescriptorPoolSize where
 -- -   #VUID-VkDescriptorPoolCreateInfo-sType-unique# The @sType@ value of
 --     each structure in the @pNext@ chain /must/ be unique
 --
--- -   #VUID-VkDescriptorPoolCreateInfo-flags-parameter# @flags@ /must/ be
---     a valid combination of
+-- -   #VUID-VkDescriptorPoolCreateInfo-flags-parameter# If @flags@ is not
+--     @0@, @flags@ /must/ be a valid combination of
 --     'Vulkan.Core10.Enums.DescriptorPoolCreateFlagBits.DescriptorPoolCreateFlagBits'
 --     values
 --

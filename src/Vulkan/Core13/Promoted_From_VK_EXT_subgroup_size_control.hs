@@ -297,9 +297,8 @@ instance Zero PhysicalDeviceSubgroupSizeControlProperties where
 -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_VERSION_1_3 VK_VERSION_1_3>,
 -- 'Vulkan.Core10.Enums.StructureType.StructureType'
 data PipelineShaderStageRequiredSubgroupSizeCreateInfo = PipelineShaderStageRequiredSubgroupSizeCreateInfo
-  { -- | #pipelines-required-subgroup-size# @requiredSubgroupSize@ is an unsigned
-    -- integer value specifying the required subgroup size for the newly
-    -- created pipeline shader stage.
+  { -- | @requiredSubgroupSize@ is an unsigned integer value specifying the
+    -- required subgroup size for the newly created pipeline shader stage.
     --
     -- #VUID-VkPipelineShaderStageRequiredSubgroupSizeCreateInfo-requiredSubgroupSize-02760#
     -- @requiredSubgroupSize@ /must/ be a power-of-two integer

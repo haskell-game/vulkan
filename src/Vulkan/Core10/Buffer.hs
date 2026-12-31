@@ -58,6 +58,7 @@ import Vulkan.Core10.Handles (Buffer)
 import Vulkan.Core10.Handles (Buffer(..))
 import {-# SOURCE #-} Vulkan.Extensions.VK_FUCHSIA_buffer_collection (BufferCollectionBufferCreateInfoFUCHSIA)
 import Vulkan.Core10.Enums.BufferCreateFlagBits (BufferCreateFlags)
+import {-# SOURCE #-} Vulkan.Extensions.VK_VALVE_buffer_device_address_allocation_alignment (BufferDeviceAddressAlignmentAllocateInfoVALVE)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_buffer_device_address (BufferDeviceAddressCreateInfoEXT)
 import {-# SOURCE #-} Vulkan.Core12.Promoted_From_VK_KHR_buffer_device_address (BufferOpaqueCaptureAddressCreateInfo)
 import Vulkan.Core10.Enums.BufferUsageFlagBits (BufferUsageFlags)
@@ -350,13 +351,25 @@ destroyBuffer device buffer allocator = liftIO . evalContT $ do
 --
 -- = Description
 --
--- @usage@ defines the effective usage flags for the buffer. If the @pNext@
--- chain includes a
+-- @usage@ defines the
+-- <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#fundamentals-effective-flags effective usage flags>
+-- for the buffer. If the @pNext@ chain includes a
 -- 'Vulkan.Core14.Promoted_From_VK_KHR_maintenance5.BufferUsageFlags2CreateInfo'
--- structure,
--- 'Vulkan.Core14.Promoted_From_VK_KHR_maintenance5.BufferUsageFlags2CreateInfo'::@usage@
--- from that structure is used as the effective usage instead of @usage@
--- from this structure.
+-- structure, @usage@ is ignored, and the effective usage flags are defined
+-- by
+-- 'Vulkan.Core14.Promoted_From_VK_KHR_maintenance5.BufferUsageFlags2CreateInfo'::@usage@.
+--
+-- If
+-- 'Vulkan.Extensions.VK_VALVE_buffer_device_address_allocation_alignment.BufferDeviceAddressAlignmentAllocateInfoVALVE'
+-- is included in the @pNext@ chain, and a sparse buffer is being created,
+-- the alignment for buffer device addresses /can/ be controlled. For
+-- non-sparse buffers, alignment requirements are specified at device
+-- memory allocation time in 'Vulkan.Core10.Memory.allocateMemory' instead.
+-- For implementations which allocate buffer device addresses regardless at
+-- buffer create time, the implementation is expected to allocate buffer
+-- device addresses with alignment equal to
+-- <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#limits-maxBufferDeviceAddressAllocationAlignment maxBufferDeviceAddressAllocationAlignment>,
+-- effectively ignoring any application-requested alignment.
 --
 -- == Valid Usage
 --
@@ -597,21 +610,16 @@ destroyBuffer device buffer allocator = liftIO . evalContT $ do
 --
 -- -   #VUID-VkBufferCreateInfo-usage-10763# If @usage@ includes
 --     'Vulkan.Core10.Enums.BufferUsageFlagBits.BUFFER_USAGE_TILE_MEMORY_BIT_QCOM',
---     then @flags@ /must/ not contain any of the following bits
---
---     -   'Vulkan.Core10.Enums.BufferCreateFlagBits.BUFFER_CREATE_SPARSE_BINDING_BIT'
---
---     -   'Vulkan.Core10.Enums.BufferCreateFlagBits.BUFFER_CREATE_SPARSE_RESIDENCY_BIT'
---
---     -   'Vulkan.Core10.Enums.BufferCreateFlagBits.BUFFER_CREATE_SPARSE_ALIASED_BIT'
---
---     -   'Vulkan.Core10.Enums.BufferCreateFlagBits.BUFFER_CREATE_PROTECTED_BIT'
---
---     -   'Vulkan.Core10.Enums.BufferCreateFlagBits.BUFFER_CREATE_DEVICE_ADDRESS_CAPTURE_REPLAY_BIT'
---
---     -   'Vulkan.Core10.Enums.BufferCreateFlagBits.BUFFER_CREATE_DESCRIPTOR_BUFFER_CAPTURE_REPLAY_BIT_EXT'
---
---     -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkBufferCreateFlagBits VK_BUFFER_CREATE_VIDEO_PROFILE_INDEPENDENT_BIT_KHR>
+--     then @flags@ /must/ not contain any of the
+--     'Vulkan.Core10.Enums.BufferCreateFlagBits.BUFFER_CREATE_DEVICE_ADDRESS_CAPTURE_REPLAY_BIT',
+--     'Vulkan.Core10.Enums.BufferCreateFlagBits.BUFFER_CREATE_DESCRIPTOR_BUFFER_CAPTURE_REPLAY_BIT_EXT',
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkBufferCreateFlagBits VK_BUFFER_CREATE_VIDEO_PROFILE_INDEPENDENT_BIT_KHR>,
+--     'Vulkan.Core10.Enums.BufferCreateFlagBits.BUFFER_CREATE_SPARSE_BINDING_BIT',
+--     'Vulkan.Core10.Enums.BufferCreateFlagBits.BUFFER_CREATE_SPARSE_RESIDENCY_BIT',
+--     'Vulkan.Core10.Enums.BufferCreateFlagBits.BUFFER_CREATE_SPARSE_ALIASED_BIT',
+--     or
+--     'Vulkan.Core10.Enums.BufferCreateFlagBits.BUFFER_CREATE_PROTECTED_BIT'
+--     flags
 --
 -- -   #VUID-VkBufferCreateInfo-usage-10764# If @usage@ includes
 --     'Vulkan.Core10.Enums.BufferUsageFlagBits.BUFFER_USAGE_TILE_MEMORY_BIT_QCOM',
@@ -637,7 +645,7 @@ destroyBuffer device buffer allocator = liftIO . evalContT $ do
 -- -   #VUID-VkBufferCreateInfo-flags-09641# If @flags@ includes
 --     'Vulkan.Core10.Enums.BufferCreateFlagBits.BUFFER_CREATE_PROTECTED_BIT',
 --     then the
---     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#resources-effective-buffer-usage effective usage>
+--     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#resources-effective-buffer-usage effective usage flags>
 --     /must/ not contain bits other than
 --
 --     -   'Vulkan.Core10.Enums.BufferUsageFlagBits.BUFFER_USAGE_TRANSFER_SRC_BIT'
@@ -663,8 +671,8 @@ destroyBuffer device buffer allocator = liftIO . evalContT $ do
 -- -   #VUID-VkBufferCreateInfo-flags-11277# If the
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#limits-protectedDescriptorHeaps protectedDescriptorHeaps>
 --     property is not supported and the
---     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#resources-effective-buffer-usage effective usage>
---     includes the
+--     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#resources-effective-buffer-usage effective usage flags>
+--     include the
 --     'Vulkan.Core14.Enums.BufferUsageFlags2.BUFFER_USAGE_2_DESCRIPTOR_HEAP_BIT_EXT'
 --     flag, @flags@ /must/ not include the
 --     'Vulkan.Core10.Enums.BufferCreateFlagBits.BUFFER_CREATE_PROTECTED_BIT'
@@ -673,8 +681,8 @@ destroyBuffer device buffer allocator = liftIO . evalContT $ do
 -- -   #VUID-VkBufferCreateInfo-flags-11279# If the
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#limits-sparseDescriptorHeaps sparseDescriptorHeaps>
 --     property is not supported and the
---     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#resources-effective-buffer-usage effective usage>
---     includes the
+--     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#resources-effective-buffer-usage effective usage flags>
+--     include the
 --     'Vulkan.Core14.Enums.BufferUsageFlags2.BUFFER_USAGE_2_DESCRIPTOR_HEAP_BIT_EXT'
 --     flag, @flags@ /must/ not include any of the
 --     'Vulkan.Core10.Enums.BufferCreateFlagBits.BUFFER_CREATE_SPARSE_BINDING_BIT',
@@ -682,6 +690,24 @@ destroyBuffer device buffer allocator = liftIO . evalContT $ do
 --     or
 --     'Vulkan.Core10.Enums.BufferCreateFlagBits.BUFFER_CREATE_SPARSE_ALIASED_BIT'
 --     flags
+--
+-- -   #VUID-VkBufferCreateInfo-flags-12515# If @flags@ does not include
+--     'Vulkan.Core10.Enums.BufferCreateFlagBits.BUFFER_CREATE_SPARSE_BINDING_BIT',
+--     'Vulkan.Extensions.VK_VALVE_buffer_device_address_allocation_alignment.BufferDeviceAddressAlignmentAllocateInfoVALVE'::@alignment@
+--     /must/ be 0
+--
+-- -   #VUID-VkBufferCreateInfo-alignment-12516# If
+--     'Vulkan.Extensions.VK_VALVE_buffer_device_address_allocation_alignment.BufferDeviceAddressAlignmentAllocateInfoVALVE'::@alignment@
+--     is not 0, the
+--     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#resources-effective-buffer-usage effective usage flags>
+--     /must/ include
+--     'Vulkan.Core14.Enums.BufferUsageFlags2.BUFFER_USAGE_2_SHADER_DEVICE_ADDRESS_BIT'
+--
+-- -   #VUID-VkBufferCreateInfo-alignment-12517# If
+--     'Vulkan.Extensions.VK_VALVE_buffer_device_address_allocation_alignment.BufferDeviceAddressAlignmentAllocateInfoVALVE'::@alignment@
+--     is not 0,
+--     'Vulkan.Core12.Promoted_From_VK_KHR_buffer_device_address.BufferOpaqueCaptureAddressCreateInfo'::@opaqueCaptureAddress@
+--     /must/ be 0
 --
 -- == Valid Usage (Implicit)
 --
@@ -692,6 +718,7 @@ destroyBuffer device buffer allocator = liftIO . evalContT $ do
 --     structure (including this one) in the @pNext@ chain /must/ be either
 --     @NULL@ or a pointer to a valid instance of
 --     'Vulkan.Extensions.VK_FUCHSIA_buffer_collection.BufferCollectionBufferCreateInfoFUCHSIA',
+--     'Vulkan.Extensions.VK_VALVE_buffer_device_address_allocation_alignment.BufferDeviceAddressAlignmentAllocateInfoVALVE',
 --     'Vulkan.Extensions.VK_EXT_buffer_device_address.BufferDeviceAddressCreateInfoEXT',
 --     'Vulkan.Core12.Promoted_From_VK_KHR_buffer_device_address.BufferOpaqueCaptureAddressCreateInfo',
 --     'Vulkan.Core14.Promoted_From_VK_KHR_maintenance5.BufferUsageFlags2CreateInfo',
@@ -704,8 +731,8 @@ destroyBuffer device buffer allocator = liftIO . evalContT $ do
 -- -   #VUID-VkBufferCreateInfo-sType-unique# The @sType@ value of each
 --     structure in the @pNext@ chain /must/ be unique
 --
--- -   #VUID-VkBufferCreateInfo-flags-parameter# @flags@ /must/ be a valid
---     combination of
+-- -   #VUID-VkBufferCreateInfo-flags-parameter# If @flags@ is not @0@,
+--     @flags@ /must/ be a valid combination of
 --     'Vulkan.Core10.Enums.BufferCreateFlagBits.BufferCreateFlagBits'
 --     values
 --
@@ -756,6 +783,7 @@ instance Extensible BufferCreateInfo where
   getNext BufferCreateInfo{..} = next
   extends :: forall e b proxy. Typeable e => proxy e -> (Extends BufferCreateInfo e => b) -> Maybe b
   extends _ f
+    | Just Refl <- eqT @e @BufferDeviceAddressAlignmentAllocateInfoVALVE = Just f
     | Just Refl <- eqT @e @BufferCollectionBufferCreateInfoFUCHSIA = Just f
     | Just Refl <- eqT @e @OpaqueCaptureDescriptorDataCreateInfoEXT = Just f
     | Just Refl <- eqT @e @BufferDeviceAddressCreateInfoEXT = Just f

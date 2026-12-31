@@ -1,0 +1,164 @@
+{-# language CPP #-}
+-- | = Name
+--
+-- VK_EXT_shader_ocp_microscaling_types - device extension
+--
+-- = VK_EXT_shader_ocp_microscaling_types
+--
+-- [__Name String__]
+--     @VK_EXT_shader_ocp_microscaling_types@
+--
+-- [__Extension Type__]
+--     Device extension
+--
+-- [__Registered Extension Number__]
+--     673
+--
+-- [__Revision__]
+--     1
+--
+-- [__Ratification Status__]
+--     Ratified
+--
+-- [__Extension and Version Dependencies__]
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_KHR_get_physical_device_properties2 VK_KHR_get_physical_device_properties2>
+--     or
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#versions-1.1 Vulkan Version 1.1>
+--
+-- [__API Interactions__]
+--
+--     -   Interacts with VK_KHR_cooperative_matrix
+--
+-- [__SPIR-V Dependencies__]
+--
+--     -   <https://htmlpreview.github.io/?https://github.com/KhronosGroup/SPIRV-Registry/blob/master/extensions/EXT/SPV_EXT_ocp_microscaling_types.html SPV_EXT_ocp_microscaling_types>
+--
+-- [__Contact__]
+--
+--     -   Kevin Petit
+--         <https://github.com/KhronosGroup/Vulkan-Docs/issues/new?body=[VK_EXT_shader_ocp_microscaling_types] @kpet%0A*Here describe the issue or question you have about the VK_EXT_shader_ocp_microscaling_types extension* >
+--
+-- [__Extension Proposal__]
+--     <https://github.com/KhronosGroup/Vulkan-Docs/tree/main/proposals/VK_EXT_shader_ocp_microscaling_types.adoc VK_EXT_shader_ocp_microscaling_types>
+--
+-- == Other Extension Metadata
+--
+-- [__Last Modified Date__]
+--     2026-04-29
+--
+-- [__IP Status__]
+--     No known IP claims.
+--
+-- [__Contributors__]
+--
+--     -   Kévin Petit, Arm Ltd.
+--
+--     -   Vikram Tarikere, Imagination Technologies
+--
+--     -   Jeff Bolz, NVIDIA
+--
+--     -   Craig Graham, Samsung
+--
+-- == Description
+--
+-- This extension enables support for the floating-point data types defined
+-- in the Open Compute Project (OCP) Microscaling Formats specification.
+--
+-- == New Structures
+--
+-- -   Extending
+--     'Vulkan.Core11.Promoted_From_VK_KHR_get_physical_device_properties2.PhysicalDeviceFeatures2',
+--     'Vulkan.Core10.Device.DeviceCreateInfo':
+--
+--     -   'PhysicalDeviceShaderOCPMicroscalingTypesFeaturesEXT'
+--
+-- == New Enum Constants
+--
+-- -   'EXT_SHADER_OCP_MICROSCALING_TYPES_EXTENSION_NAME'
+--
+-- -   'EXT_SHADER_OCP_MICROSCALING_TYPES_SPEC_VERSION'
+--
+-- -   Extending 'Vulkan.Core10.Enums.StructureType.StructureType':
+--
+--     -   'Vulkan.Core10.Enums.StructureType.STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_OCP_MICROSCALING_TYPES_FEATURES_EXT'
+--
+-- If
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_KHR_cooperative_matrix VK_KHR_cooperative_matrix>
+-- is supported:
+--
+-- -   Extending
+--     'Vulkan.Extensions.VK_NV_cooperative_vector.ComponentTypeKHR':
+--
+--     -   'Vulkan.Extensions.VK_NV_cooperative_vector.COMPONENT_TYPE_FLOAT4_E2M1_EXT'
+--
+--     -   'Vulkan.Extensions.VK_NV_cooperative_vector.COMPONENT_TYPE_FLOAT6_E2M3_EXT'
+--
+--     -   'Vulkan.Extensions.VK_NV_cooperative_vector.COMPONENT_TYPE_FLOAT6_E3M2_EXT'
+--
+--     -   'Vulkan.Extensions.VK_NV_cooperative_vector.COMPONENT_TYPE_FLOAT8_UNSIGNED_E8M0_EXT'
+--
+--     -   'Vulkan.Extensions.VK_NV_cooperative_vector.COMPONENT_TYPE_MXINT8_EXT'
+--
+-- == New SPIR-V Capabilities
+--
+-- -   <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#spirvenv-capabilities-table-Float4EXT Float4EXT>
+--
+-- -   <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#spirvenv-capabilities-table-Float6EXT Float6EXT>
+--
+-- -   <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#spirvenv-capabilities-table-Float8UnsignedE8M0EXT Float8UnsignedE8M0EXT>
+--
+-- -   <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#spirvenv-capabilities-table-MXInt8EXT MXInt8EXT>
+--
+-- -   <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#spirvenv-capabilities-table-BitcastExtractEXT BitcastExtractEXT>
+--
+-- == Issues
+--
+-- 1) How does this extension add support for microscaling?
+--
+-- __RESOLVED__: It does not directly do so. This extension just introduces
+-- basic support for the data types used for microscaling but it does not
+-- add any support for microscaled tensors or operations on microscaled
+-- data. Reading miscroscaled data and converting it to other formats such
+-- as FP16 or FP32 can be implemented in shaders with the new types
+-- provided by this extension but these new types cannot for example be
+-- used directly in matrix multiplication operations.
+--
+-- 2) What conversions to\/from the newly-added types should be supported?
+--
+-- __RESOLVED__: This extension will only add conversions from the
+-- newly-added types to a restricted list of existing larger floating-point
+-- types. Conversions from existing types to the newly-added types would
+-- require complex logic and are not expected to be as useful. Conversions
+-- between integer types and the newly-added types are not expected to be
+-- generally useful either.
+--
+-- == Version History
+--
+-- -   Revision 1, 2026-04-29 (Kévin Petit)
+--
+--     -   Initial draft
+--
+-- == See Also
+--
+-- No cross-references are available
+--
+-- == Document Notes
+--
+-- For more information, see the
+-- <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#VK_EXT_shader_ocp_microscaling_types Vulkan Specification>.
+--
+-- This page is a generated document. Fixes and changes should be made to
+-- the generator scripts, not directly.
+module Vulkan.Extensions.VK_EXT_shader_ocp_microscaling_types  (PhysicalDeviceShaderOCPMicroscalingTypesFeaturesEXT) where
+
+import Vulkan.CStruct (FromCStruct)
+import Vulkan.CStruct (ToCStruct)
+import Data.Kind (Type)
+
+data PhysicalDeviceShaderOCPMicroscalingTypesFeaturesEXT
+
+instance ToCStruct PhysicalDeviceShaderOCPMicroscalingTypesFeaturesEXT
+instance Show PhysicalDeviceShaderOCPMicroscalingTypesFeaturesEXT
+
+instance FromCStruct PhysicalDeviceShaderOCPMicroscalingTypesFeaturesEXT
+

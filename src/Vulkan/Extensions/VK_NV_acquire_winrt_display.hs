@@ -276,12 +276,12 @@ foreign import ccall
 -- 'Vulkan.Core10.Handles.PhysicalDevice'
 acquireWinrtDisplayNV :: forall io
                        . (MonadIO io)
-                      => -- | @physicalDevice@ The physical device the display is on.
+                      => -- | @physicalDevice@ is the physical device the display is on.
                          --
                          -- #VUID-vkAcquireWinrtDisplayNV-physicalDevice-parameter# @physicalDevice@
                          -- /must/ be a valid 'Vulkan.Core10.Handles.PhysicalDevice' handle
                          PhysicalDevice
-                      -> -- | @display@ The display the caller wishes to control in Vulkan.
+                      -> -- | @display@ is the display the caller wishes to control in Vulkan.
                          --
                          -- #VUID-vkAcquireWinrtDisplayNV-display-parameter# @display@ /must/ be a
                          -- valid 'Vulkan.Extensions.Handles.DisplayKHR' handle
@@ -343,13 +343,13 @@ foreign import ccall
 -- 'Vulkan.Core10.Handles.PhysicalDevice'
 getWinrtDisplayNV :: forall io
                    . (MonadIO io)
-                  => -- | @physicalDevice@ The physical device on which to query the display
+                  => -- | @physicalDevice@ is the physical device on which to query the display
                      -- handle.
                      --
                      -- #VUID-vkGetWinrtDisplayNV-physicalDevice-parameter# @physicalDevice@
                      -- /must/ be a valid 'Vulkan.Core10.Handles.PhysicalDevice' handle
                      PhysicalDevice
-                  -> -- | @deviceRelativeId@ The value of the
+                  -> -- | @deviceRelativeId@ is the value of the
                      -- <https://docs.microsoft.com/en-us/uwp/api/windows.devices.display.core.displaytarget.adapterrelativeid “AdapterRelativeId”>
                      -- property of a
                      -- <https://docs.microsoft.com/en-us/uwp/api/windows.devices.display.core.displaytarget “DisplayTarget”>

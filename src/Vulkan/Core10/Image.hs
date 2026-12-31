@@ -81,16 +81,20 @@ import Vulkan.Core10.Handles (Image(..))
 import {-# SOURCE #-} Vulkan.Extensions.VK_MESA_image_alignment_control (ImageAlignmentControlCreateInfoMESA)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_image_compression_control (ImageCompressionControlEXT)
 import Vulkan.Core10.Enums.ImageCreateFlagBits (ImageCreateFlags)
+import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_extended_flags (ImageCreateFlags2CreateInfoKHR)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_image_drm_format_modifier (ImageDrmFormatModifierExplicitCreateInfoEXT)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_image_drm_format_modifier (ImageDrmFormatModifierListCreateInfoEXT)
 import {-# SOURCE #-} Vulkan.Core12.Promoted_From_VK_KHR_image_format_list (ImageFormatListCreateInfo)
 import Vulkan.Core10.Enums.ImageLayout (ImageLayout)
+import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_extended_flags (ImageStencilUsage2CreateInfoKHR)
 import {-# SOURCE #-} Vulkan.Core12.Promoted_From_VK_EXT_separate_stencil_usage (ImageStencilUsageCreateInfo)
 import Vulkan.Core10.SparseResourceMemoryManagement (ImageSubresource)
 import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_swapchain (ImageSwapchainCreateInfoKHR)
 import Vulkan.Core10.Enums.ImageTiling (ImageTiling)
+import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_image_tiling_control (ImageTilingControlCreateInfoEXT)
 import Vulkan.Core10.Enums.ImageType (ImageType)
 import Vulkan.Core10.Enums.ImageUsageFlagBits (ImageUsageFlags)
+import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_extended_flags (ImageUsageFlags2CreateInfoKHR)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_metal_objects (ImportMetalIOSurfaceInfoEXT)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_metal_objects (ImportMetalTextureInfoEXT)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_descriptor_heap (OpaqueCaptureDataCreateInfoEXT)
@@ -511,6 +515,22 @@ getImageSubresourceLayout device image subresource = liftIO . evalContT $ do
 --
 -- = Description
 --
+-- @flags@ defines the
+-- <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#fundamentals-effective-flags effective create flags>
+-- for the image. If the @pNext@ chain includes a
+-- 'Vulkan.Extensions.VK_KHR_extended_flags.ImageCreateFlags2CreateInfoKHR'
+-- structure, @flags@ is ignored, and the effective create flags are
+-- defined by
+-- 'Vulkan.Extensions.VK_KHR_extended_flags.ImageCreateFlags2CreateInfoKHR'::@flags@.
+--
+-- @usage@ defines the
+-- <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#fundamentals-effective-flags effective usage flags>
+-- for the image. If the @pNext@ chain includes a
+-- 'Vulkan.Extensions.VK_KHR_extended_flags.ImageUsageFlags2CreateInfoKHR'
+-- structure, @usage@ is ignored, and the effective usage flags are defined
+-- by
+-- 'Vulkan.Extensions.VK_KHR_extended_flags.ImageUsageFlags2CreateInfoKHR'::@usage@.
+--
 -- Images created with @tiling@ equal to
 -- 'Vulkan.Core10.Enums.ImageTiling.IMAGE_TILING_LINEAR' have further
 -- restrictions on their limits and capabilities compared to images created
@@ -707,11 +727,7 @@ getImageSubresourceLayout device image subresource = liftIO . evalContT $ do
 --         the @pNext@ chain includes a
 --         'Vulkan.Extensions.VK_ANDROID_external_memory_android_hardware_buffer.ExternalFormatANDROID'
 --         structure with non-zero @externalFormat@, then
---         @imageCreateFormatFeatures@ is the value of
---         'Vulkan.Extensions.VK_ANDROID_external_memory_android_hardware_buffer.AndroidHardwareBufferFormatPropertiesANDROID'::@formatFeatures@
---         obtained by
---         'Vulkan.Extensions.VK_ANDROID_external_memory_android_hardware_buffer.getAndroidHardwareBufferPropertiesANDROID'
---         with a matching @externalFormat@ value.
+--         @imageCreateFormatFeatures@ is empty.
 --
 --     -   If @tiling@ is
 --         'Vulkan.Core10.Enums.ImageTiling.IMAGE_TILING_OPTIMAL', and if
@@ -1322,9 +1338,14 @@ getImageSubresourceLayout device image subresource = liftIO . evalContT $ do
 --     'Vulkan.Core10.Enums.ImageCreateFlagBits.IMAGE_CREATE_MUTABLE_FORMAT_BIT'
 --
 -- -   #VUID-VkImageCreateInfo-initialLayout-00993# @initialLayout@ /must/
---     be 'Vulkan.Core10.Enums.ImageLayout.IMAGE_LAYOUT_UNDEFINED' or
---     'Vulkan.Core10.Enums.ImageLayout.IMAGE_LAYOUT_ZERO_INITIALIZED_EXT'
+--     be 'Vulkan.Core10.Enums.ImageLayout.IMAGE_LAYOUT_UNDEFINED',
+--     'Vulkan.Core10.Enums.ImageLayout.IMAGE_LAYOUT_ZERO_INITIALIZED_EXT',
 --     or 'Vulkan.Core10.Enums.ImageLayout.IMAGE_LAYOUT_PREINITIALIZED'
+--
+-- -   #VUID-VkImageCreateInfo-initialLayout-12478# If @initialLayout@ is
+--     'Vulkan.Core10.Enums.ImageLayout.IMAGE_LAYOUT_PREINITIALIZED',
+--     @tiling@ /must/ be
+--     'Vulkan.Core10.Enums.ImageTiling.IMAGE_TILING_LINEAR'
 --
 -- -   #VUID-VkImageCreateInfo-pNext-01443# If the @pNext@ chain includes a
 --     'Vulkan.Core11.Promoted_From_VK_KHR_external_memory.ExternalMemoryImageCreateInfo'
@@ -1947,6 +1968,11 @@ getImageSubresourceLayout device image subresource = liftIO . evalContT $ do
 --     'Vulkan.Core10.Enums.ImageUsageFlagBits.IMAGE_USAGE_TENSOR_ALIASING_BIT_ARM'
 --     /must/ not be set in @usage@
 --
+-- -   #VUID-VkImageCreateInfo-pNext-12503# If the @pNext@ chain includes a
+--     'Vulkan.Extensions.VK_ANDROID_external_memory_android_hardware_buffer.ExternalFormatANDROID'
+--     structure with non-zero @externalFormat@, @usage@ /must/ not include
+--     'Vulkan.Core10.Enums.ImageUsageFlagBits.IMAGE_USAGE_TENSOR_ALIASING_BIT_ARM'
+--
 -- -   #VUID-VkImageCreateInfo-flags-13355# If @flags@ contains
 --     'Vulkan.Core10.Enums.ImageCreateFlagBits.IMAGE_CREATE_ALIAS_SINGLE_LAYER_DESCRIPTOR_BIT_KHR',
 --     the
@@ -1981,6 +2007,18 @@ getImageSubresourceLayout device image subresource = liftIO . evalContT $ do
 --     /must/ be equal to
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#limits-imageCaptureReplayOpaqueDataSize imageCaptureReplayOpaqueDataSize>
 --
+-- -   #VUID-VkImageCreateInfo-pNext-12480# If the @pNext@ chain includes a
+--     'Vulkan.Extensions.VK_EXT_image_tiling_control.ImageTilingControlCreateInfoEXT'
+--     structure, then the @pNext@ chain /must/ not include a
+--     'Vulkan.Extensions.VK_EXT_image_drm_format_modifier.ImageDrmFormatModifierExplicitCreateInfoEXT'
+--     structure
+--
+-- -   #VUID-VkImageCreateInfo-pNext-12442# @pNext@ /must/ contain at most
+--     one of the structures
+--     'Vulkan.Core12.Promoted_From_VK_EXT_separate_stencil_usage.ImageStencilUsageCreateInfo'
+--     and
+--     'Vulkan.Extensions.VK_KHR_extended_flags.ImageStencilUsage2CreateInfoKHR'
+--
 -- == Valid Usage (Implicit)
 --
 -- -   #VUID-VkImageCreateInfo-sType-sType# @sType@ /must/ be
@@ -2000,11 +2038,15 @@ getImageSubresourceLayout device image subresource = liftIO . evalContT $ do
 --     'Vulkan.Extensions.VK_NV_external_memory.ExternalMemoryImageCreateInfoNV',
 --     'Vulkan.Extensions.VK_MESA_image_alignment_control.ImageAlignmentControlCreateInfoMESA',
 --     'Vulkan.Extensions.VK_EXT_image_compression_control.ImageCompressionControlEXT',
+--     'Vulkan.Extensions.VK_KHR_extended_flags.ImageCreateFlags2CreateInfoKHR',
 --     'Vulkan.Extensions.VK_EXT_image_drm_format_modifier.ImageDrmFormatModifierExplicitCreateInfoEXT',
 --     'Vulkan.Extensions.VK_EXT_image_drm_format_modifier.ImageDrmFormatModifierListCreateInfoEXT',
 --     'Vulkan.Core12.Promoted_From_VK_KHR_image_format_list.ImageFormatListCreateInfo',
+--     'Vulkan.Extensions.VK_KHR_extended_flags.ImageStencilUsage2CreateInfoKHR',
 --     'Vulkan.Core12.Promoted_From_VK_EXT_separate_stencil_usage.ImageStencilUsageCreateInfo',
 --     'Vulkan.Extensions.VK_KHR_swapchain.ImageSwapchainCreateInfoKHR',
+--     'Vulkan.Extensions.VK_EXT_image_tiling_control.ImageTilingControlCreateInfoEXT',
+--     'Vulkan.Extensions.VK_KHR_extended_flags.ImageUsageFlags2CreateInfoKHR',
 --     'Vulkan.Extensions.VK_EXT_metal_objects.ImportMetalIOSurfaceInfoEXT',
 --     'Vulkan.Extensions.VK_EXT_metal_objects.ImportMetalTextureInfoEXT',
 --     'Vulkan.Extensions.VK_EXT_descriptor_heap.OpaqueCaptureDataCreateInfoEXT',
@@ -2020,8 +2062,8 @@ getImageSubresourceLayout device image subresource = liftIO . evalContT $ do
 --     or
 --     'Vulkan.Extensions.VK_EXT_metal_objects.ImportMetalTextureInfoEXT'
 --
--- -   #VUID-VkImageCreateInfo-flags-parameter# @flags@ /must/ be a valid
---     combination of
+-- -   #VUID-VkImageCreateInfo-flags-parameter# If @flags@ is not @0@,
+--     @flags@ /must/ be a valid combination of
 --     'Vulkan.Core10.Enums.ImageCreateFlagBits.ImageCreateFlagBits' values
 --
 -- -   #VUID-VkImageCreateInfo-imageType-parameter# @imageType@ /must/ be a
@@ -2040,9 +2082,6 @@ getImageSubresourceLayout device image subresource = liftIO . evalContT $ do
 -- -   #VUID-VkImageCreateInfo-usage-parameter# @usage@ /must/ be a valid
 --     combination of
 --     'Vulkan.Core10.Enums.ImageUsageFlagBits.ImageUsageFlagBits' values
---
--- -   #VUID-VkImageCreateInfo-usage-requiredbitmask# @usage@ /must/ not be
---     @0@
 --
 -- -   #VUID-VkImageCreateInfo-sharingMode-parameter# @sharingMode@ /must/
 --     be a valid 'Vulkan.Core10.Enums.SharingMode.SharingMode' value
@@ -2127,6 +2166,7 @@ instance Extensible ImageCreateInfo where
   getNext ImageCreateInfo{..} = next
   extends :: forall e b proxy. Typeable e => proxy e -> (Extends ImageCreateInfo e => b) -> Maybe b
   extends _ f
+    | Just Refl <- eqT @e @ImageTilingControlCreateInfoEXT = Just f
     | Just Refl <- eqT @e @DataGraphOpticalFlowImageFormatInfoARM = Just f
     | Just Refl <- eqT @e @OpaqueCaptureDataCreateInfoEXT = Just f
     | Just Refl <- eqT @e @ImageAlignmentControlCreateInfoMESA = Just f
@@ -2138,6 +2178,7 @@ instance Extensible ImageCreateInfo where
     | Just Refl <- eqT @e @ImageCompressionControlEXT = Just f
     | Just Refl <- eqT @e @BufferCollectionImageCreateInfoFUCHSIA = Just f
     | Just Refl <- eqT @e @OpaqueCaptureDescriptorDataCreateInfoEXT = Just f
+    | Just Refl <- eqT @e @ImageStencilUsage2CreateInfoKHR = Just f
     | Just Refl <- eqT @e @ImageStencilUsageCreateInfo = Just f
     | Just Refl <- eqT @e @ImageDrmFormatModifierExplicitCreateInfoEXT = Just f
     | Just Refl <- eqT @e @ImageDrmFormatModifierListCreateInfoEXT = Just f
@@ -2147,6 +2188,8 @@ instance Extensible ImageCreateInfo where
     | Just Refl <- eqT @e @ExternalMemoryImageCreateInfo = Just f
     | Just Refl <- eqT @e @ExternalMemoryImageCreateInfoNV = Just f
     | Just Refl <- eqT @e @DedicatedAllocationImageCreateInfoNV = Just f
+    | Just Refl <- eqT @e @ImageUsageFlags2CreateInfoKHR = Just f
+    | Just Refl <- eqT @e @ImageCreateFlags2CreateInfoKHR = Just f
     | otherwise = Nothing
 
 instance ( Extendss ImageCreateInfo es

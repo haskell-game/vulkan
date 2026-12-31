@@ -316,10 +316,9 @@ instance Zero DeviceBufferMemoryRequirements where
 --     'Vulkan.Extensions.VK_KHR_swapchain.ImageSwapchainCreateInfoKHR'
 --     structure
 --
--- -   #VUID-VkDeviceImageMemoryRequirements-pCreateInfo-06776# The
---     @pCreateInfo->pNext@ chain /must/ not contain a
---     'Vulkan.Extensions.VK_EXT_image_drm_format_modifier.ImageDrmFormatModifierExplicitCreateInfoEXT'
---     structure
+-- -   #VUID-VkDeviceImageMemoryRequirements-pCreateInfo-12489#
+--     @pCreateInfo->tiling@ /must/ not be
+--     'Vulkan.Core10.Enums.ImageTiling.IMAGE_TILING_DRM_FORMAT_MODIFIER_EXT'
 --
 -- -   #VUID-VkDeviceImageMemoryRequirements-pNext-06996# Applications also
 --     /must/ not call 'getDeviceImageMemoryRequirements' with a
@@ -350,22 +349,10 @@ instance Zero DeviceBufferMemoryRequirements where
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#formats-multiplanar-image-aspect multi-planar aspect mask>
 --     bit
 --
--- -   #VUID-VkDeviceImageMemoryRequirements-pCreateInfo-06420# If
---     @pCreateInfo->tiling@ is
---     'Vulkan.Core10.Enums.ImageTiling.IMAGE_TILING_DRM_FORMAT_MODIFIER_EXT',
---     then @planeAspect@ /must/ be a single valid /memory plane/ for the
---     image (that is, @aspectMask@ /must/ specify a plane index that is
---     less than the
---     'Vulkan.Extensions.VK_EXT_image_drm_format_modifier.DrmFormatModifierPropertiesEXT'::@drmFormatModifierPlaneCount@
---     associated with the image’s @format@ and
---     'Vulkan.Extensions.VK_EXT_image_drm_format_modifier.ImageDrmFormatModifierPropertiesEXT'::@drmFormatModifier@)
---
 -- -   #VUID-VkDeviceImageMemoryRequirements-planeAspect-12399# If
---     @planeAspect@ is not 0, @pCreateInfo->tiling@ is not
---     'Vulkan.Core10.Enums.ImageTiling.IMAGE_TILING_DRM_FORMAT_MODIFIER_EXT',
---     and @pCreateInfo->flags@ does not have
+--     @planeAspect@ is not 0 and @pCreateInfo->flags@ does not have
 --     'Vulkan.Core10.Enums.ImageCreateFlagBits.IMAGE_CREATE_DISJOINT_BIT'
---     set, @planeAspect@ must be a valid
+--     set, then @planeAspect@ must be a valid
 --     'Vulkan.Core10.Enums.ImageAspectFlagBits.ImageAspectFlagBits' value
 --
 -- == Valid Usage (Implicit)

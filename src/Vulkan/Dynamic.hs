@@ -106,6 +106,7 @@ import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_conditional_rendering (Conditiona
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_conservative_rasterization (ConservativeRasterizationModeEXT)
 import {-# SOURCE #-} Vulkan.Extensions.VK_NV_cooperative_vector (ConvertCooperativeVectorMatrixInfoNV)
 import {-# SOURCE #-} Vulkan.Extensions.VK_NV_cooperative_matrix2 (CooperativeMatrixFlexibleDimensionsPropertiesNV)
+import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_cooperative_matrix_maintenance1 (CooperativeMatrixProperties2EXT)
 import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_cooperative_matrix (CooperativeMatrixPropertiesKHR)
 import {-# SOURCE #-} Vulkan.Extensions.VK_NV_cooperative_matrix (CooperativeMatrixPropertiesNV)
 import {-# SOURCE #-} Vulkan.Extensions.VK_NV_cooperative_vector (CooperativeVectorPropertiesNV)
@@ -388,6 +389,7 @@ import {-# SOURCE #-} Vulkan.Extensions.VK_INTEL_performance_query (PerformanceO
 import {-# SOURCE #-} Vulkan.Extensions.VK_INTEL_performance_query (PerformanceParameterTypeINTEL)
 import {-# SOURCE #-} Vulkan.Extensions.VK_INTEL_performance_query (PerformanceStreamMarkerInfoINTEL)
 import {-# SOURCE #-} Vulkan.Extensions.VK_INTEL_performance_query (PerformanceValueINTEL)
+import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_cooperative_matrix_maintenance1 (PhysicalDeviceCooperativeMatrixInfo2EXT)
 import {-# SOURCE #-} Vulkan.Core11.Promoted_From_VK_KHR_external_memory_capabilities (PhysicalDeviceExternalBufferInfo)
 import {-# SOURCE #-} Vulkan.Core11.Promoted_From_VK_KHR_external_fence_capabilities (PhysicalDeviceExternalFenceInfo)
 import {-# SOURCE #-} Vulkan.Core11.Promoted_From_VK_KHR_external_semaphore_capabilities (PhysicalDeviceExternalSemaphoreInfo)
@@ -619,7 +621,7 @@ data InstanceCmds = InstanceCmds
   , pVkGetPhysicalDeviceImageFormatProperties2 :: FunPtr (Ptr PhysicalDevice_T -> ("pImageFormatInfo" ::: Ptr (SomeStruct PhysicalDeviceImageFormatInfo2)) -> ("pImageFormatProperties" ::: Ptr (SomeStruct ImageFormatProperties2)) -> IO Result)
   , pVkGetPhysicalDeviceQueueFamilyProperties2 :: FunPtr (Ptr PhysicalDevice_T -> ("pQueueFamilyPropertyCount" ::: Ptr Word32) -> ("pQueueFamilyProperties" ::: Ptr (SomeStruct QueueFamilyProperties2)) -> IO ())
   , pVkGetPhysicalDeviceMemoryProperties2 :: FunPtr (Ptr PhysicalDevice_T -> ("pMemoryProperties" ::: Ptr (SomeStruct PhysicalDeviceMemoryProperties2)) -> IO ())
-  , pVkGetPhysicalDeviceSparseImageFormatProperties2 :: FunPtr (Ptr PhysicalDevice_T -> ("pFormatInfo" ::: Ptr PhysicalDeviceSparseImageFormatInfo2) -> ("pPropertyCount" ::: Ptr Word32) -> ("pProperties" ::: Ptr SparseImageFormatProperties2) -> IO ())
+  , pVkGetPhysicalDeviceSparseImageFormatProperties2 :: FunPtr (Ptr PhysicalDevice_T -> ("pFormatInfo" ::: Ptr (SomeStruct PhysicalDeviceSparseImageFormatInfo2)) -> ("pPropertyCount" ::: Ptr Word32) -> ("pProperties" ::: Ptr SparseImageFormatProperties2) -> IO ())
   , pVkGetPhysicalDeviceExternalBufferProperties :: FunPtr (Ptr PhysicalDevice_T -> ("pExternalBufferInfo" ::: Ptr (SomeStruct PhysicalDeviceExternalBufferInfo)) -> ("pExternalBufferProperties" ::: Ptr ExternalBufferProperties) -> IO ())
   , pVkGetPhysicalDeviceExternalSemaphoreProperties :: FunPtr (Ptr PhysicalDevice_T -> ("pExternalSemaphoreInfo" ::: Ptr (SomeStruct PhysicalDeviceExternalSemaphoreInfo)) -> ("pExternalSemaphoreProperties" ::: Ptr ExternalSemaphoreProperties) -> IO ())
   , pVkGetPhysicalDeviceExternalFenceProperties :: FunPtr (Ptr PhysicalDevice_T -> ("pExternalFenceInfo" ::: Ptr PhysicalDeviceExternalFenceInfo) -> ("pExternalFenceProperties" ::: Ptr ExternalFenceProperties) -> IO ())
@@ -657,6 +659,7 @@ data InstanceCmds = InstanceCmds
   , pVkGetDrmDisplayEXT :: FunPtr (Ptr PhysicalDevice_T -> ("drmFd" ::: Int32) -> ("connectorId" ::: Word32) -> Ptr DisplayKHR -> IO Result)
   , pVkGetPhysicalDeviceOpticalFlowImageFormatsNV :: FunPtr (Ptr PhysicalDevice_T -> ("pOpticalFlowImageFormatInfo" ::: Ptr OpticalFlowImageFormatInfoNV) -> ("pFormatCount" ::: Ptr Word32) -> ("pImageFormatProperties" ::: Ptr OpticalFlowImageFormatPropertiesNV) -> IO Result)
   , pVkGetPhysicalDeviceCooperativeMatrixPropertiesKHR :: FunPtr (Ptr PhysicalDevice_T -> ("pPropertyCount" ::: Ptr Word32) -> ("pProperties" ::: Ptr CooperativeMatrixPropertiesKHR) -> IO Result)
+  , pVkGetPhysicalDeviceCooperativeMatrixProperties2EXT :: FunPtr (Ptr PhysicalDevice_T -> ("pCooperativeMatrixInfo" ::: Ptr PhysicalDeviceCooperativeMatrixInfo2EXT) -> ("pPropertyCount" ::: Ptr Word32) -> ("pProperties" ::: Ptr CooperativeMatrixProperties2EXT) -> IO Result)
   , pVkGetPhysicalDeviceCooperativeMatrixFlexibleDimensionsPropertiesNV :: FunPtr (Ptr PhysicalDevice_T -> ("pPropertyCount" ::: Ptr Word32) -> ("pProperties" ::: Ptr CooperativeMatrixFlexibleDimensionsPropertiesNV) -> IO Result)
   , pVkGetPhysicalDeviceCooperativeVectorPropertiesNV :: FunPtr (Ptr PhysicalDevice_T -> ("pPropertyCount" ::: Ptr Word32) -> ("pProperties" ::: Ptr CooperativeVectorPropertiesNV) -> IO Result)
   , pVkEnumeratePhysicalDeviceShaderInstrumentationMetricsARM :: FunPtr (Ptr PhysicalDevice_T -> ("pDescriptionCount" ::: Ptr Word32) -> ("pDescriptions" ::: Ptr ShaderInstrumentationMetricDescriptionARM) -> IO Result)
@@ -768,7 +771,7 @@ instance Zero InstanceCmds where
     nullFunPtr
     nullFunPtr
     nullFunPtr
-    nullFunPtr nullFunPtr nullFunPtr
+    nullFunPtr nullFunPtr nullFunPtr nullFunPtr
 
 -- | A version of 'getInstanceProcAddr' which can be called
 -- with a null pointer for the instance.
@@ -889,6 +892,7 @@ initInstanceCmds handle = do
   vkGetDrmDisplayEXT <- getInstanceProcAddr' handle (Ptr "vkGetDrmDisplayEXT"#)
   vkGetPhysicalDeviceOpticalFlowImageFormatsNV <- getInstanceProcAddr' handle (Ptr "vkGetPhysicalDeviceOpticalFlowImageFormatsNV"#)
   vkGetPhysicalDeviceCooperativeMatrixPropertiesKHR <- getInstanceProcAddr' handle (Ptr "vkGetPhysicalDeviceCooperativeMatrixPropertiesKHR"#)
+  vkGetPhysicalDeviceCooperativeMatrixProperties2EXT <- getInstanceProcAddr' handle (Ptr "vkGetPhysicalDeviceCooperativeMatrixProperties2EXT"#)
   vkGetPhysicalDeviceCooperativeMatrixFlexibleDimensionsPropertiesNV <- getInstanceProcAddr' handle (Ptr "vkGetPhysicalDeviceCooperativeMatrixFlexibleDimensionsPropertiesNV"#)
   vkGetPhysicalDeviceCooperativeVectorPropertiesNV <- getInstanceProcAddr' handle (Ptr "vkGetPhysicalDeviceCooperativeVectorPropertiesNV"#)
   vkEnumeratePhysicalDeviceShaderInstrumentationMetricsARM <- getInstanceProcAddr' handle (Ptr "vkEnumeratePhysicalDeviceShaderInstrumentationMetricsARM"#)
@@ -950,7 +954,7 @@ initInstanceCmds handle = do
     (castFunPtr @_ @(Ptr PhysicalDevice_T -> ("pImageFormatInfo" ::: Ptr (SomeStruct PhysicalDeviceImageFormatInfo2)) -> ("pImageFormatProperties" ::: Ptr (SomeStruct ImageFormatProperties2)) -> IO Result) vkGetPhysicalDeviceImageFormatProperties2)
     (castFunPtr @_ @(Ptr PhysicalDevice_T -> ("pQueueFamilyPropertyCount" ::: Ptr Word32) -> ("pQueueFamilyProperties" ::: Ptr (SomeStruct QueueFamilyProperties2)) -> IO ()) vkGetPhysicalDeviceQueueFamilyProperties2)
     (castFunPtr @_ @(Ptr PhysicalDevice_T -> ("pMemoryProperties" ::: Ptr (SomeStruct PhysicalDeviceMemoryProperties2)) -> IO ()) vkGetPhysicalDeviceMemoryProperties2)
-    (castFunPtr @_ @(Ptr PhysicalDevice_T -> ("pFormatInfo" ::: Ptr PhysicalDeviceSparseImageFormatInfo2) -> ("pPropertyCount" ::: Ptr Word32) -> ("pProperties" ::: Ptr SparseImageFormatProperties2) -> IO ()) vkGetPhysicalDeviceSparseImageFormatProperties2)
+    (castFunPtr @_ @(Ptr PhysicalDevice_T -> ("pFormatInfo" ::: Ptr (SomeStruct PhysicalDeviceSparseImageFormatInfo2)) -> ("pPropertyCount" ::: Ptr Word32) -> ("pProperties" ::: Ptr SparseImageFormatProperties2) -> IO ()) vkGetPhysicalDeviceSparseImageFormatProperties2)
     (castFunPtr @_ @(Ptr PhysicalDevice_T -> ("pExternalBufferInfo" ::: Ptr (SomeStruct PhysicalDeviceExternalBufferInfo)) -> ("pExternalBufferProperties" ::: Ptr ExternalBufferProperties) -> IO ()) vkGetPhysicalDeviceExternalBufferProperties)
     (castFunPtr @_ @(Ptr PhysicalDevice_T -> ("pExternalSemaphoreInfo" ::: Ptr (SomeStruct PhysicalDeviceExternalSemaphoreInfo)) -> ("pExternalSemaphoreProperties" ::: Ptr ExternalSemaphoreProperties) -> IO ()) vkGetPhysicalDeviceExternalSemaphoreProperties)
     (castFunPtr @_ @(Ptr PhysicalDevice_T -> ("pExternalFenceInfo" ::: Ptr PhysicalDeviceExternalFenceInfo) -> ("pExternalFenceProperties" ::: Ptr ExternalFenceProperties) -> IO ()) vkGetPhysicalDeviceExternalFenceProperties)
@@ -988,6 +992,7 @@ initInstanceCmds handle = do
     (castFunPtr @_ @(Ptr PhysicalDevice_T -> ("drmFd" ::: Int32) -> ("connectorId" ::: Word32) -> Ptr DisplayKHR -> IO Result) vkGetDrmDisplayEXT)
     (castFunPtr @_ @(Ptr PhysicalDevice_T -> ("pOpticalFlowImageFormatInfo" ::: Ptr OpticalFlowImageFormatInfoNV) -> ("pFormatCount" ::: Ptr Word32) -> ("pImageFormatProperties" ::: Ptr OpticalFlowImageFormatPropertiesNV) -> IO Result) vkGetPhysicalDeviceOpticalFlowImageFormatsNV)
     (castFunPtr @_ @(Ptr PhysicalDevice_T -> ("pPropertyCount" ::: Ptr Word32) -> ("pProperties" ::: Ptr CooperativeMatrixPropertiesKHR) -> IO Result) vkGetPhysicalDeviceCooperativeMatrixPropertiesKHR)
+    (castFunPtr @_ @(Ptr PhysicalDevice_T -> ("pCooperativeMatrixInfo" ::: Ptr PhysicalDeviceCooperativeMatrixInfo2EXT) -> ("pPropertyCount" ::: Ptr Word32) -> ("pProperties" ::: Ptr CooperativeMatrixProperties2EXT) -> IO Result) vkGetPhysicalDeviceCooperativeMatrixProperties2EXT)
     (castFunPtr @_ @(Ptr PhysicalDevice_T -> ("pPropertyCount" ::: Ptr Word32) -> ("pProperties" ::: Ptr CooperativeMatrixFlexibleDimensionsPropertiesNV) -> IO Result) vkGetPhysicalDeviceCooperativeMatrixFlexibleDimensionsPropertiesNV)
     (castFunPtr @_ @(Ptr PhysicalDevice_T -> ("pPropertyCount" ::: Ptr Word32) -> ("pProperties" ::: Ptr CooperativeVectorPropertiesNV) -> IO Result) vkGetPhysicalDeviceCooperativeVectorPropertiesNV)
     (castFunPtr @_ @(Ptr PhysicalDevice_T -> ("pDescriptionCount" ::: Ptr Word32) -> ("pDescriptions" ::: Ptr ShaderInstrumentationMetricDescriptionARM) -> IO Result) vkEnumeratePhysicalDeviceShaderInstrumentationMetricsARM)
@@ -1529,6 +1534,13 @@ data DeviceCmds = DeviceCmds
   , pVkSetLatencyMarkerNV :: FunPtr (Ptr Device_T -> SwapchainKHR -> ("pLatencyMarkerInfo" ::: Ptr SetLatencyMarkerInfoNV) -> IO ())
   , pVkGetLatencyTimingsNV :: FunPtr (Ptr Device_T -> SwapchainKHR -> ("pLatencyMarkerInfo" ::: Ptr GetLatencyMarkerInfoNV) -> IO ())
   , pVkQueueNotifyOutOfBandNV :: FunPtr (Ptr Queue_T -> ("pQueueTypeInfo" ::: Ptr OutOfBandQueueTypeInfoNV) -> IO ())
+  , pVkSetLatencySleepModeLegacyNV :: FunPtr (Ptr Device_T -> ("lowLatencyMode" ::: Bool32) -> ("lowLatencyBoost" ::: Bool32) -> ("minimumIntervalUs" ::: Word32) -> IO ())
+  , pVkLatencySleepLegacyNV :: FunPtr (Ptr Device_T -> ("signalSemaphore" ::: Semaphore) -> ("value" ::: Word64) -> IO ())
+  , pVkSetLatencyMarkerLegacyNV :: FunPtr (Ptr Device_T -> ("frameID" ::: Word64) -> ("marker" ::: Word32) -> IO ())
+  , pVkGetLatencyTimingsLegacyNV :: FunPtr (Ptr Device_T -> ("pTimings" ::: Ptr ()) -> IO ())
+  , pVkQueueNotifyOutOfBandLegacyNV :: FunPtr (Ptr Queue_T -> ("queueType" ::: Word32) -> IO ())
+  , pVkGetSleepStatusLegacyNV :: FunPtr (Ptr Device_T -> ("pLowLatencyMode" ::: Ptr Bool32) -> IO ())
+  , pVkShutdownLatencyDeviceLegacyNV :: FunPtr (Ptr Device_T -> IO ())
   , pVkCmdSetRenderingAttachmentLocations :: FunPtr (Ptr CommandBuffer_T -> ("pLocationInfo" ::: Ptr RenderingAttachmentLocationInfo) -> IO ())
   , pVkCmdSetRenderingInputAttachmentIndices :: FunPtr (Ptr CommandBuffer_T -> ("pInputAttachmentIndexInfo" ::: Ptr RenderingInputAttachmentIndexInfo) -> IO ())
   , pVkCmdSetDepthClampRangeEXT :: FunPtr (Ptr CommandBuffer_T -> DepthClampModeEXT -> ("pDepthClampRange" ::: Ptr DepthClampRangeEXT) -> IO ())
@@ -2207,7 +2219,15 @@ instance Zero DeviceCmds where
     nullFunPtr
     nullFunPtr
     nullFunPtr
-    nullFunPtr nullFunPtr
+    nullFunPtr
+    nullFunPtr
+    nullFunPtr
+    nullFunPtr
+    nullFunPtr
+    nullFunPtr
+    nullFunPtr
+    nullFunPtr
+    nullFunPtr
 
 foreign import ccall
 #if !defined(SAFE_FOREIGN_CALLS)
@@ -2847,6 +2867,13 @@ initDeviceCmds instanceCmds handle = do
   vkSetLatencyMarkerNV <- getDeviceProcAddr' handle (Ptr "vkSetLatencyMarkerNV"#)
   vkGetLatencyTimingsNV <- getDeviceProcAddr' handle (Ptr "vkGetLatencyTimingsNV"#)
   vkQueueNotifyOutOfBandNV <- getDeviceProcAddr' handle (Ptr "vkQueueNotifyOutOfBandNV"#)
+  vkSetLatencySleepModeLegacyNV <- getDeviceProcAddr' handle (Ptr "vkSetLatencySleepModeLegacyNV"#)
+  vkLatencySleepLegacyNV <- getDeviceProcAddr' handle (Ptr "vkLatencySleepLegacyNV"#)
+  vkSetLatencyMarkerLegacyNV <- getDeviceProcAddr' handle (Ptr "vkSetLatencyMarkerLegacyNV"#)
+  vkGetLatencyTimingsLegacyNV <- getDeviceProcAddr' handle (Ptr "vkGetLatencyTimingsLegacyNV"#)
+  vkQueueNotifyOutOfBandLegacyNV <- getDeviceProcAddr' handle (Ptr "vkQueueNotifyOutOfBandLegacyNV"#)
+  vkGetSleepStatusLegacyNV <- getDeviceProcAddr' handle (Ptr "vkGetSleepStatusLegacyNV"#)
+  vkShutdownLatencyDeviceLegacyNV <- getDeviceProcAddr' handle (Ptr "vkShutdownLatencyDeviceLegacyNV"#)
   vkCmdSetRenderingAttachmentLocations <- getFirstDeviceProcAddr [ (Ptr "vkCmdSetRenderingAttachmentLocationsKHR"#)
                                                                  , (Ptr "vkCmdSetRenderingAttachmentLocations"#) ]
   vkCmdSetRenderingInputAttachmentIndices <- getFirstDeviceProcAddr [ (Ptr "vkCmdSetRenderingInputAttachmentIndicesKHR"#)
@@ -3451,6 +3478,13 @@ initDeviceCmds instanceCmds handle = do
     (castFunPtr @_ @(Ptr Device_T -> SwapchainKHR -> ("pLatencyMarkerInfo" ::: Ptr SetLatencyMarkerInfoNV) -> IO ()) vkSetLatencyMarkerNV)
     (castFunPtr @_ @(Ptr Device_T -> SwapchainKHR -> ("pLatencyMarkerInfo" ::: Ptr GetLatencyMarkerInfoNV) -> IO ()) vkGetLatencyTimingsNV)
     (castFunPtr @_ @(Ptr Queue_T -> ("pQueueTypeInfo" ::: Ptr OutOfBandQueueTypeInfoNV) -> IO ()) vkQueueNotifyOutOfBandNV)
+    (castFunPtr @_ @(Ptr Device_T -> ("lowLatencyMode" ::: Bool32) -> ("lowLatencyBoost" ::: Bool32) -> ("minimumIntervalUs" ::: Word32) -> IO ()) vkSetLatencySleepModeLegacyNV)
+    (castFunPtr @_ @(Ptr Device_T -> ("signalSemaphore" ::: Semaphore) -> ("value" ::: Word64) -> IO ()) vkLatencySleepLegacyNV)
+    (castFunPtr @_ @(Ptr Device_T -> ("frameID" ::: Word64) -> ("marker" ::: Word32) -> IO ()) vkSetLatencyMarkerLegacyNV)
+    (castFunPtr @_ @(Ptr Device_T -> ("pTimings" ::: Ptr ()) -> IO ()) vkGetLatencyTimingsLegacyNV)
+    (castFunPtr @_ @(Ptr Queue_T -> ("queueType" ::: Word32) -> IO ()) vkQueueNotifyOutOfBandLegacyNV)
+    (castFunPtr @_ @(Ptr Device_T -> ("pLowLatencyMode" ::: Ptr Bool32) -> IO ()) vkGetSleepStatusLegacyNV)
+    (castFunPtr @_ @(Ptr Device_T -> IO ()) vkShutdownLatencyDeviceLegacyNV)
     (castFunPtr @_ @(Ptr CommandBuffer_T -> ("pLocationInfo" ::: Ptr RenderingAttachmentLocationInfo) -> IO ()) vkCmdSetRenderingAttachmentLocations)
     (castFunPtr @_ @(Ptr CommandBuffer_T -> ("pInputAttachmentIndexInfo" ::: Ptr RenderingInputAttachmentIndexInfo) -> IO ()) vkCmdSetRenderingInputAttachmentIndices)
     (castFunPtr @_ @(Ptr CommandBuffer_T -> DepthClampModeEXT -> ("pDepthClampRange" ::: Ptr DepthClampRangeEXT) -> IO ()) vkCmdSetDepthClampRangeEXT)

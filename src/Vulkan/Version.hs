@@ -19,11 +19,11 @@ import Data.Bits ((.|.))
 import Data.Word (Word32)
 
 pattern HEADER_VERSION :: Word32
-pattern HEADER_VERSION = 351
+pattern HEADER_VERSION = 363
 
 
 pattern HEADER_VERSION_COMPLETE :: Word32
-pattern HEADER_VERSION_COMPLETE = MAKE_API_VERSION 1 4 351
+pattern HEADER_VERSION_COMPLETE = MAKE_API_VERSION 1 4 363
 
 
 pattern MAKE_API_VERSION :: Word32 -> Word32 -> Word32 -> Word32

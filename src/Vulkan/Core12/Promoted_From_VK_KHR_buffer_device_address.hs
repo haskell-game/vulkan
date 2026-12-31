@@ -170,9 +170,66 @@ foreign import ccall
 -- the return value will be the same address that was returned at capture
 -- time.
 --
--- The returned address /must/ satisfy the alignment requirement specified
--- by 'Vulkan.Core10.MemoryManagement.MemoryRequirements'::@alignment@ for
--- the buffer in 'BufferDeviceAddressInfo'::@buffer@.
+-- The returned address /must/ satisfy alignment requirements if certain
+-- conditions are met, outlined below. The required alignment /must/ be
+-- observed for either the returned address of the buffer, or, if the
+-- buffer was created without
+-- 'Vulkan.Core10.Enums.BufferCreateFlagBits.BUFFER_CREATE_SPARSE_BINDING_BIT',
+-- the returned address of the buffer minus
+-- 'Vulkan.Core11.Promoted_From_VK_KHR_bind_memory2.BindBufferMemoryInfo'::@memoryOffset@
+-- or equivalent 'Vulkan.Core10.MemoryManagement.bindBufferMemory' offset.
+-- The required alignment is the maximum of the following values:
+--
+-- -   The value of
+--     'Vulkan.Core10.MemoryManagement.MemoryRequirements'::@alignment@
+--     queried via
+--     'Vulkan.Core10.MemoryManagement.getBufferMemoryRequirements' for
+--     @pInfo->buffer@
+--
+-- -   <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#limits-minStorageBufferOffsetAlignment minStorageBufferOffsetAlignment>
+--     if @pInfo->buffer@ was created with
+--     'Vulkan.Core14.Enums.BufferUsageFlags2.BUFFER_USAGE_2_STORAGE_BUFFER_BIT'
+--
+-- -   <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#limits-minUniformBufferOffsetAlignment minUniformBufferOffsetAlignment>
+--     if @pInfo->buffer@ was created with
+--     'Vulkan.Core14.Enums.BufferUsageFlags2.BUFFER_USAGE_2_UNIFORM_BUFFER_BIT'
+--
+-- -   <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#limits-minTexelBufferOffsetAlignment minTexelBufferOffsetAlignment>
+--     if @pInfo->buffer@ was created with
+--     'Vulkan.Core14.Enums.BufferUsageFlags2.BUFFER_USAGE_2_STORAGE_TEXEL_BUFFER_BIT'
+--     or
+--     'Vulkan.Core14.Enums.BufferUsageFlags2.BUFFER_USAGE_2_UNIFORM_TEXEL_BUFFER_BIT'
+--
+-- -   <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#limits-resourceHeapAlignment resourceHeapAlignment>
+--     if @pInfo->buffer@ was created with
+--     'Vulkan.Core14.Enums.BufferUsageFlags2.BUFFER_USAGE_2_DESCRIPTOR_HEAP_BIT_EXT'
+--
+-- -   <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#limits-samplerHeapAlignment samplerHeapAlignment>
+--     if @pInfo->buffer@ was created with
+--     'Vulkan.Core14.Enums.BufferUsageFlags2.BUFFER_USAGE_2_DESCRIPTOR_HEAP_BIT_EXT'
+--
+-- -   <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#limits-descriptorBufferOffsetAlignment descriptorBufferOffsetAlignment>
+--     if @pInfo->buffer@ was created with
+--     'Vulkan.Core14.Enums.BufferUsageFlags2.BUFFER_USAGE_2_SAMPLER_DESCRIPTOR_BUFFER_BIT_EXT'
+--     or
+--     'Vulkan.Core14.Enums.BufferUsageFlags2.BUFFER_USAGE_2_RESOURCE_DESCRIPTOR_BUFFER_BIT_EXT'
+--
+-- -   'Vulkan.Extensions.VK_VALVE_buffer_device_address_allocation_alignment.BufferDeviceAddressAlignmentAllocateInfoVALVE'::@alignment@
+--     if @pInfo->buffer@ was created without
+--     'Vulkan.Core10.Enums.BufferCreateFlagBits.BUFFER_CREATE_SPARSE_BINDING_BIT'
+--     and the bound 'Vulkan.Core10.Handles.DeviceMemory' was created with
+--     specified non-zero alignment of
+--     'Vulkan.Extensions.VK_VALVE_buffer_device_address_allocation_alignment.BufferDeviceAddressAlignmentAllocateInfoVALVE'::@alignment@
+--
+-- -   'Vulkan.Extensions.VK_VALVE_buffer_device_address_allocation_alignment.BufferDeviceAddressAlignmentAllocateInfoVALVE'::@alignment@
+--     if @pInfo->buffer@ was created with
+--     'Vulkan.Core10.Enums.BufferCreateFlagBits.BUFFER_CREATE_SPARSE_BINDING_BIT',
+--     and the buffer was created with non-zero
+--     'Vulkan.Extensions.VK_VALVE_buffer_device_address_allocation_alignment.BufferDeviceAddressAlignmentAllocateInfoVALVE'::@alignment@
+--
+-- -   256, if @pInfo->buffer@ was created with
+--     'Vulkan.Core14.Enums.BufferUsageFlags2.BUFFER_USAGE_2_ACCELERATION_STRUCTURE_STORAGE_BIT_KHR',
+--     and @VK_KHR_device_address_commands@ is supported
 --
 -- If multiple 'Vulkan.Core10.Handles.Buffer' objects are bound to
 -- overlapping ranges of 'Vulkan.Core10.Handles.DeviceMemory',

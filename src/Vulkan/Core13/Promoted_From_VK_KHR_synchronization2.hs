@@ -493,13 +493,16 @@ foreign import ccall
 --     'Vulkan.Core13.Enums.PipelineStageFlags2.PIPELINE_STAGE_2_HOST_BIT'
 --
 -- -   #VUID-vkCmdResetEvent2-event-03831# There /must/ be an execution
---     dependency between 'cmdResetEvent2' and the execution of any
---     'Vulkan.Core10.CommandBufferBuilding.cmdWaitEvents' that includes
---     @event@ in its @pEvents@ parameter
+--     dependency between 'cmdResetEvent2' and the execution of any earlier
+--     'Vulkan.Core10.CommandBufferBuilding.cmdWaitEvents' in
+--     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#synchronization-submission-order submission order>
+--     that includes @event@ in its @pEvents@ parameter
 --
 -- -   #VUID-vkCmdResetEvent2-event-03832# There /must/ be an execution
---     dependency between 'cmdResetEvent2' and the execution of any
---     'cmdWaitEvents2' that includes @event@ in its @pEvents@ parameter
+--     dependency between 'cmdResetEvent2' and the execution of any earlier
+--     'cmdWaitEvents2' in
+--     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#synchronization-submission-order submission order>
+--     that includes @event@ in its @pEvents@ parameter
 --
 -- -   #VUID-vkCmdResetEvent2-commandBuffer-03833# @commandBuffer@’s
 --     current device mask /must/ include exactly one physical device
@@ -512,8 +515,8 @@ foreign import ccall
 -- -   #VUID-vkCmdResetEvent2-event-parameter# @event@ /must/ be a valid
 --     'Vulkan.Core10.Handles.Event' handle
 --
--- -   #VUID-vkCmdResetEvent2-stageMask-parameter# @stageMask@ /must/ be a
---     valid combination of
+-- -   #VUID-vkCmdResetEvent2-stageMask-parameter# If @stageMask@ is not
+--     @0@, @stageMask@ /must/ be a valid combination of
 --     'Vulkan.Core13.Enums.PipelineStageFlags2.PipelineStageFlagBits2'
 --     values
 --
@@ -1676,8 +1679,8 @@ foreign import ccall
 -- -   #VUID-vkCmdWriteTimestamp2-commandBuffer-parameter# @commandBuffer@
 --     /must/ be a valid 'Vulkan.Core10.Handles.CommandBuffer' handle
 --
--- -   #VUID-vkCmdWriteTimestamp2-stage-parameter# @stage@ /must/ be a
---     valid combination of
+-- -   #VUID-vkCmdWriteTimestamp2-stage-parameter# If @stage@ is not @0@,
+--     @stage@ /must/ be a valid combination of
 --     'Vulkan.Core13.Enums.PipelineStageFlags2.PipelineStageFlagBits2'
 --     values
 --
@@ -2728,22 +2731,22 @@ cmdWriteTimestamp2 commandBuffer stage queryPool query = liftIO $ do
 -- -   #VUID-VkMemoryBarrier2-sType-sType# @sType@ /must/ be
 --     'Vulkan.Core10.Enums.StructureType.STRUCTURE_TYPE_MEMORY_BARRIER_2'
 --
--- -   #VUID-VkMemoryBarrier2-srcStageMask-parameter# @srcStageMask@ /must/
---     be a valid combination of
+-- -   #VUID-VkMemoryBarrier2-srcStageMask-parameter# If @srcStageMask@ is
+--     not @0@, @srcStageMask@ /must/ be a valid combination of
 --     'Vulkan.Core13.Enums.PipelineStageFlags2.PipelineStageFlagBits2'
 --     values
 --
--- -   #VUID-VkMemoryBarrier2-srcAccessMask-parameter# @srcAccessMask@
---     /must/ be a valid combination of
+-- -   #VUID-VkMemoryBarrier2-srcAccessMask-parameter# If @srcAccessMask@
+--     is not @0@, @srcAccessMask@ /must/ be a valid combination of
 --     'Vulkan.Core13.Enums.AccessFlags2.AccessFlagBits2' values
 --
--- -   #VUID-VkMemoryBarrier2-dstStageMask-parameter# @dstStageMask@ /must/
---     be a valid combination of
+-- -   #VUID-VkMemoryBarrier2-dstStageMask-parameter# If @dstStageMask@ is
+--     not @0@, @dstStageMask@ /must/ be a valid combination of
 --     'Vulkan.Core13.Enums.PipelineStageFlags2.PipelineStageFlagBits2'
 --     values
 --
--- -   #VUID-VkMemoryBarrier2-dstAccessMask-parameter# @dstAccessMask@
---     /must/ be a valid combination of
+-- -   #VUID-VkMemoryBarrier2-dstAccessMask-parameter# If @dstAccessMask@
+--     is not @0@, @dstAccessMask@ /must/ be a valid combination of
 --     'Vulkan.Core13.Enums.AccessFlags2.AccessFlagBits2' values
 --
 -- == Structure Chaining
@@ -4356,23 +4359,27 @@ instance Zero MemoryBarrier2 where
 -- -   #VUID-VkImageMemoryBarrier2-sType-unique# The @sType@ value of each
 --     structure in the @pNext@ chain /must/ be unique
 --
--- -   #VUID-VkImageMemoryBarrier2-srcStageMask-parameter# @srcStageMask@
---     /must/ be a valid combination of
+-- -   #VUID-VkImageMemoryBarrier2-srcStageMask-parameter# If
+--     @srcStageMask@ is not @0@, @srcStageMask@ /must/ be a valid
+--     combination of
 --     'Vulkan.Core13.Enums.PipelineStageFlags2.PipelineStageFlagBits2'
 --     values
 --
--- -   #VUID-VkImageMemoryBarrier2-srcAccessMask-parameter# @srcAccessMask@
---     /must/ be a valid combination of
---     'Vulkan.Core13.Enums.AccessFlags2.AccessFlagBits2' values
+-- -   #VUID-VkImageMemoryBarrier2-srcAccessMask-parameter# If
+--     @srcAccessMask@ is not @0@, @srcAccessMask@ /must/ be a valid
+--     combination of 'Vulkan.Core13.Enums.AccessFlags2.AccessFlagBits2'
+--     values
 --
--- -   #VUID-VkImageMemoryBarrier2-dstStageMask-parameter# @dstStageMask@
---     /must/ be a valid combination of
+-- -   #VUID-VkImageMemoryBarrier2-dstStageMask-parameter# If
+--     @dstStageMask@ is not @0@, @dstStageMask@ /must/ be a valid
+--     combination of
 --     'Vulkan.Core13.Enums.PipelineStageFlags2.PipelineStageFlagBits2'
 --     values
 --
--- -   #VUID-VkImageMemoryBarrier2-dstAccessMask-parameter# @dstAccessMask@
---     /must/ be a valid combination of
---     'Vulkan.Core13.Enums.AccessFlags2.AccessFlagBits2' values
+-- -   #VUID-VkImageMemoryBarrier2-dstAccessMask-parameter# If
+--     @dstAccessMask@ is not @0@, @dstAccessMask@ /must/ be a valid
+--     combination of 'Vulkan.Core13.Enums.AccessFlags2.AccessFlagBits2'
+--     values
 --
 -- -   #VUID-VkImageMemoryBarrier2-oldLayout-parameter# @oldLayout@ /must/
 --     be a valid 'Vulkan.Core10.Enums.ImageLayout.ImageLayout' value
@@ -5607,23 +5614,27 @@ instance es ~ '[] => Zero (ImageMemoryBarrier2 es) where
 -- -   #VUID-VkBufferMemoryBarrier2-sType-unique# The @sType@ value of each
 --     structure in the @pNext@ chain /must/ be unique
 --
--- -   #VUID-VkBufferMemoryBarrier2-srcStageMask-parameter# @srcStageMask@
---     /must/ be a valid combination of
+-- -   #VUID-VkBufferMemoryBarrier2-srcStageMask-parameter# If
+--     @srcStageMask@ is not @0@, @srcStageMask@ /must/ be a valid
+--     combination of
 --     'Vulkan.Core13.Enums.PipelineStageFlags2.PipelineStageFlagBits2'
 --     values
 --
--- -   #VUID-VkBufferMemoryBarrier2-srcAccessMask-parameter#
---     @srcAccessMask@ /must/ be a valid combination of
---     'Vulkan.Core13.Enums.AccessFlags2.AccessFlagBits2' values
+-- -   #VUID-VkBufferMemoryBarrier2-srcAccessMask-parameter# If
+--     @srcAccessMask@ is not @0@, @srcAccessMask@ /must/ be a valid
+--     combination of 'Vulkan.Core13.Enums.AccessFlags2.AccessFlagBits2'
+--     values
 --
--- -   #VUID-VkBufferMemoryBarrier2-dstStageMask-parameter# @dstStageMask@
---     /must/ be a valid combination of
+-- -   #VUID-VkBufferMemoryBarrier2-dstStageMask-parameter# If
+--     @dstStageMask@ is not @0@, @dstStageMask@ /must/ be a valid
+--     combination of
 --     'Vulkan.Core13.Enums.PipelineStageFlags2.PipelineStageFlagBits2'
 --     values
 --
--- -   #VUID-VkBufferMemoryBarrier2-dstAccessMask-parameter#
---     @dstAccessMask@ /must/ be a valid combination of
---     'Vulkan.Core13.Enums.AccessFlags2.AccessFlagBits2' values
+-- -   #VUID-VkBufferMemoryBarrier2-dstAccessMask-parameter# If
+--     @dstAccessMask@ is not @0@, @dstAccessMask@ /must/ be a valid
+--     combination of 'Vulkan.Core13.Enums.AccessFlags2.AccessFlagBits2'
+--     values
 --
 -- -   #VUID-VkBufferMemoryBarrier2-buffer-parameter# @buffer@ /must/ be a
 --     valid 'Vulkan.Core10.Handles.Buffer' handle
@@ -5810,8 +5821,9 @@ instance es ~ '[] => Zero (BufferMemoryBarrier2 es) where
 -- -   #VUID-VkDependencyInfo-sType-unique# The @sType@ value of each
 --     structure in the @pNext@ chain /must/ be unique
 --
--- -   #VUID-VkDependencyInfo-dependencyFlags-parameter# @dependencyFlags@
---     /must/ be a valid combination of
+-- -   #VUID-VkDependencyInfo-dependencyFlags-parameter# If
+--     @dependencyFlags@ is not @0@, @dependencyFlags@ /must/ be a valid
+--     combination of
 --     'Vulkan.Core10.Enums.DependencyFlagBits.DependencyFlagBits' values
 --
 -- -   #VUID-VkDependencyInfo-pMemoryBarriers-parameter# If
@@ -6045,8 +6057,8 @@ instance es ~ '[] => Zero (DependencyInfo es) where
 -- -   #VUID-VkSemaphoreSubmitInfo-semaphore-parameter# @semaphore@ /must/
 --     be a valid 'Vulkan.Core10.Handles.Semaphore' handle
 --
--- -   #VUID-VkSemaphoreSubmitInfo-stageMask-parameter# @stageMask@ /must/
---     be a valid combination of
+-- -   #VUID-VkSemaphoreSubmitInfo-stageMask-parameter# If @stageMask@ is
+--     not @0@, @stageMask@ /must/ be a valid combination of
 --     'Vulkan.Core13.Enums.PipelineStageFlags2.PipelineStageFlagBits2'
 --     values
 --
@@ -6368,9 +6380,9 @@ instance es ~ '[] => Zero (CommandBufferSubmitInfo es) where
 -- -   #VUID-VkSubmitInfo2-sType-unique# The @sType@ value of each
 --     structure in the @pNext@ chain /must/ be unique
 --
--- -   #VUID-VkSubmitInfo2-flags-parameter# @flags@ /must/ be a valid
---     combination of 'Vulkan.Core13.Enums.SubmitFlagBits.SubmitFlagBits'
---     values
+-- -   #VUID-VkSubmitInfo2-flags-parameter# If @flags@ is not @0@, @flags@
+--     /must/ be a valid combination of
+--     'Vulkan.Core13.Enums.SubmitFlagBits.SubmitFlagBits' values
 --
 -- -   #VUID-VkSubmitInfo2-pWaitSemaphoreInfos-parameter# If
 --     @waitSemaphoreInfoCount@ is not @0@, @pWaitSemaphoreInfos@ /must/ be

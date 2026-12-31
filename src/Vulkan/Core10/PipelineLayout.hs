@@ -255,9 +255,6 @@ data PushConstantRange = PushConstantRange
     -- #VUID-VkPushConstantRange-stageFlags-parameter# @stageFlags@ /must/ be a
     -- valid combination of
     -- 'Vulkan.Core10.Enums.ShaderStageFlagBits.ShaderStageFlagBits' values
-    --
-    -- #VUID-VkPushConstantRange-stageFlags-requiredbitmask# @stageFlags@
-    -- /must/ not be @0@
     stageFlags :: ShaderStageFlags
   , -- | @offset@ and @size@ are the start offset and size, respectively,
     -- consumed by the range. Both @offset@ and @size@ are in units of bytes
@@ -406,78 +403,78 @@ instance Zero PushConstantRange where
 --     @pSetLayouts@, /must/ be less than or equal to
 --     'Vulkan.Core13.Promoted_From_VK_EXT_inline_uniform_block.PhysicalDeviceInlineUniformBlockProperties'::@maxPerStageDescriptorInlineUniformBlocks@
 --
--- -   #VUID-VkPipelineLayoutCreateInfo-descriptorType-03022# If the
---     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#features-descriptorBindingSampledImageUpdateAfterBind descriptorBindingSampledImageUpdateAfterBind>
---     feature is supported on the device, the total number of descriptors
---     with a @descriptorType@ of
+-- -   #VUID-VkPipelineLayoutCreateInfo-descriptorType-03022# The total
+--     number of descriptors with a @descriptorType@ of
 --     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_SAMPLER' and
 --     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER'
 --     accessible to any given shader stage across all elements of
---     @pSetLayouts@ /must/ be less than or equal to
---     'Vulkan.Core12.Promoted_From_VK_EXT_descriptor_indexing.PhysicalDeviceDescriptorIndexingProperties'::@maxPerStageDescriptorUpdateAfterBindSamplers@
+--     @pSetLayouts@ /must/ be less than or equal to the maximum of
+--     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#limits-maxPerStageDescriptorSamplers ::maxPerStageDescriptorSamplers>
+--     and
+--     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#limits-maxPerStageDescriptorUpdateAfterBindSamplers ::maxPerStageDescriptorUpdateAfterBindSamplers>
 --
--- -   #VUID-VkPipelineLayoutCreateInfo-descriptorType-03023# If the
---     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#features-descriptorBindingUniformBufferUpdateAfterBind descriptorBindingUniformBufferUpdateAfterBind>
---     feature is supported on the device, the total number of descriptors
---     with a @descriptorType@ of
+-- -   #VUID-VkPipelineLayoutCreateInfo-descriptorType-03023# The total
+--     number of descriptors with a @descriptorType@ of
 --     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_UNIFORM_BUFFER'
 --     and
 --     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_UNIFORM_BUFFER_DYNAMIC'
 --     accessible to any given shader stage across all elements of
---     @pSetLayouts@ /must/ be less than or equal to
---     'Vulkan.Core12.Promoted_From_VK_EXT_descriptor_indexing.PhysicalDeviceDescriptorIndexingProperties'::@maxPerStageDescriptorUpdateAfterBindUniformBuffers@
+--     @pSetLayouts@ /must/ be less than or equal to the maximum of
+--     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#limits-maxPerStageDescriptorUniformBuffers ::maxPerStageDescriptorUniformBuffers>
+--     and
+--     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#limits-maxPerStageDescriptorUpdateAfterBindUniformBuffers ::maxPerStageDescriptorUpdateAfterBindUniformBuffers>
 --
--- -   #VUID-VkPipelineLayoutCreateInfo-descriptorType-03024# If the
---     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#features-descriptorBindingStorageBufferUpdateAfterBind descriptorBindingStorageBufferUpdateAfterBind>
---     feature is supported on the device, the total number of descriptors
---     with a @descriptorType@ of
+-- -   #VUID-VkPipelineLayoutCreateInfo-descriptorType-03024# The total
+--     number of descriptors with a @descriptorType@ of
 --     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_STORAGE_BUFFER'
 --     and
 --     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_STORAGE_BUFFER_DYNAMIC'
 --     accessible to any given shader stage across all elements of
---     @pSetLayouts@ /must/ be less than or equal to
---     'Vulkan.Core12.Promoted_From_VK_EXT_descriptor_indexing.PhysicalDeviceDescriptorIndexingProperties'::@maxPerStageDescriptorUpdateAfterBindStorageBuffers@
+--     @pSetLayouts@ /must/ be less than or equal to the maximum of
+--     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#limits-maxPerStageDescriptorStorageBuffers ::maxPerStageDescriptorStorageBuffers>
+--     and
+--     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#limits-maxPerStageDescriptorUpdateAfterBindStorageBuffers ::maxPerStageDescriptorUpdateAfterBindStorageBuffers>
 --
--- -   #VUID-VkPipelineLayoutCreateInfo-descriptorType-03025# If the
---     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#features-descriptorBindingSampledImageUpdateAfterBind descriptorBindingSampledImageUpdateAfterBind>
---     feature is supported on the device, the total number of descriptors
---     with a @descriptorType@ of
+-- -   #VUID-VkPipelineLayoutCreateInfo-descriptorType-03025# The total
+--     number of descriptors with a @descriptorType@ of
 --     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER',
 --     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_SAMPLED_IMAGE',
 --     and
 --     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_UNIFORM_TEXEL_BUFFER'
 --     accessible to any given shader stage across all elements of
---     @pSetLayouts@ /must/ be less than or equal to
---     'Vulkan.Core12.Promoted_From_VK_EXT_descriptor_indexing.PhysicalDeviceDescriptorIndexingProperties'::@maxPerStageDescriptorUpdateAfterBindSampledImages@
+--     @pSetLayouts@ /must/ be less than or equal to the maximum of
+--     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#limits-maxPerStageDescriptorSampledImages ::maxPerStageDescriptorSampledImages>
+--     and
+--     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#limits-maxPerStageDescriptorUpdateAfterBindSampledImages ::maxPerStageDescriptorUpdateAfterBindSampledImages>
 --
--- -   #VUID-VkPipelineLayoutCreateInfo-descriptorType-03026# If the
---     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#features-descriptorBindingStorageImageUpdateAfterBind descriptorBindingStorageImageUpdateAfterBind>
---     feature is supported on the device, the total number of descriptors
---     with a @descriptorType@ of
+-- -   #VUID-VkPipelineLayoutCreateInfo-descriptorType-03026# The total
+--     number of descriptors with a @descriptorType@ of
 --     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_STORAGE_IMAGE',
 --     and
 --     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_STORAGE_TEXEL_BUFFER'
 --     accessible to any given shader stage across all elements of
---     @pSetLayouts@ /must/ be less than or equal to
---     'Vulkan.Core12.Promoted_From_VK_EXT_descriptor_indexing.PhysicalDeviceDescriptorIndexingProperties'::@maxPerStageDescriptorUpdateAfterBindStorageImages@
+--     @pSetLayouts@ /must/ be less than or equal to the maximum of
+--     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#limits-maxPerStageDescriptorStorageImages ::maxPerStageDescriptorStorageImages>
+--     and
+--     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#limits-maxPerStageDescriptorUpdateAfterBindStorageImages ::maxPerStageDescriptorUpdateAfterBindStorageImages>
 --
--- -   #VUID-VkPipelineLayoutCreateInfo-descriptorType-03027# If any
---     element of @pSetLayouts@ is created with the
---     'Vulkan.Core10.Enums.DescriptorSetLayoutCreateFlagBits.DESCRIPTOR_SET_LAYOUT_CREATE_UPDATE_AFTER_BIND_POOL_BIT'
---     bit set, the total number of descriptors with a @descriptorType@ of
+-- -   #VUID-VkPipelineLayoutCreateInfo-descriptorType-03027# The total
+--     number of descriptors with a @descriptorType@ of
 --     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_INPUT_ATTACHMENT'
 --     accessible to any given shader stage across all elements of
---     @pSetLayouts@ /must/ be less than or equal to
---     'Vulkan.Core12.Promoted_From_VK_EXT_descriptor_indexing.PhysicalDeviceDescriptorIndexingProperties'::@maxPerStageDescriptorUpdateAfterBindInputAttachments@
+--     @pSetLayouts@ /must/ be less than or equal to the maximum of
+--     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#limits-maxPerStageDescriptorInputAttachments ::maxPerStageDescriptorInputAttachments>
+--     and
+--     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#limits-maxPerStageDescriptorUpdateAfterBindInputAttachments ::maxPerStageDescriptorUpdateAfterBindInputAttachments>
 --
--- -   #VUID-VkPipelineLayoutCreateInfo-descriptorType-02215# If the
---     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#features-descriptorBindingInlineUniformBlockUpdateAfterBind descriptorBindingInlineUniformBlockUpdateAfterBind>
---     feature is supported on the device, the total number of bindings
---     with a @descriptorType@ of
+-- -   #VUID-VkPipelineLayoutCreateInfo-descriptorType-02215# The total
+--     number of bindings with a @descriptorType@ of
 --     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_INLINE_UNIFORM_BLOCK'
 --     accessible to any given shader stage across all elements of
---     @pSetLayouts@ /must/ be less than or equal to
---     'Vulkan.Core13.Promoted_From_VK_EXT_inline_uniform_block.PhysicalDeviceInlineUniformBlockProperties'::@maxPerStageDescriptorUpdateAfterBindInlineUniformBlocks@
+--     @pSetLayouts@ /must/ be less than or equal to the maximum of
+--     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#limits-maxPerStageDescriptorInlineUniformBlocks ::maxPerStageDescriptorInlineUniformBlocks>
+--     and
+--     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#limits-maxPerStageDescriptorUpdateAfterBindInlineUniformBlocks ::maxPerStageDescriptorUpdateAfterBindInlineUniformBlocks>
 --
 -- -   #VUID-VkPipelineLayoutCreateInfo-descriptorType-03028# The total
 --     number of descriptors in descriptor set layouts created without the
@@ -562,17 +559,15 @@ instance Zero PushConstantRange where
 --     @pSetLayouts@ /must/ be less than or equal to
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#limits-maxDescriptorSetTotalBuffersDynamic ::maxDescriptorSetTotalBuffersDynamic>
 --
--- -   #VUID-VkPipelineLayoutCreateInfo-pSetLayouts-10006# If either the
---     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#features-descriptorBindingStorageBufferUpdateAfterBind descriptorBindingStorageBufferUpdateAfterBind>
---     or
---     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#features-descriptorBindingUniformBufferUpdateAfterBind descriptorBindingUniformBufferUpdateAfterBind>
---     feature is supported on the device, the total number of descriptors
---     of the type
+-- -   #VUID-VkPipelineLayoutCreateInfo-pSetLayouts-10006# The total number
+--     of descriptors of the type
 --     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_UNIFORM_BUFFER_DYNAMIC'
 --     or
 --     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_STORAGE_BUFFER_DYNAMIC'
 --     accessible across all shader stages and across all elements of
---     @pSetLayouts@ /must/ be less than or equal to
+--     @pSetLayouts@ /must/ be less than or equal to the maximum of
+--     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#limits-maxDescriptorSetTotalBuffersDynamic ::maxDescriptorSetTotalBuffersDynamic>
+--     and
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#limits-maxDescriptorSetUpdateAfterBindTotalBuffersDynamic ::maxDescriptorSetUpdateAfterBindTotalBuffersDynamic>
 --
 -- -   #VUID-VkPipelineLayoutCreateInfo-descriptorType-03033# The total
@@ -616,114 +611,114 @@ instance Zero PushConstantRange where
 --     @pSetLayouts@ /must/ be less than or equal to
 --     'Vulkan.Core13.Promoted_From_VK_EXT_inline_uniform_block.PhysicalDeviceInlineUniformBlockProperties'::@maxDescriptorSetInlineUniformBlocks@
 --
--- -   #VUID-VkPipelineLayoutCreateInfo-pSetLayouts-03036# If the
---     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#features-descriptorBindingSampledImageUpdateAfterBind descriptorBindingSampledImageUpdateAfterBind>
---     feature is supported on the device, the total number of descriptors
---     of the type
+-- -   #VUID-VkPipelineLayoutCreateInfo-pSetLayouts-03036# The total number
+--     of descriptors of the type
 --     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_SAMPLER' and
 --     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER'
 --     accessible across all shader stages and across all elements of
---     @pSetLayouts@ /must/ be less than or equal to
---     'Vulkan.Core12.Promoted_From_VK_EXT_descriptor_indexing.PhysicalDeviceDescriptorIndexingProperties'::@maxDescriptorSetUpdateAfterBindSamplers@
+--     @pSetLayouts@ /must/ be less than or equal to the maximum of
+--     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#limits-maxDescriptorSetSamplers ::maxDescriptorSetSamplers>
+--     and
+--     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#limits-maxDescriptorSetUpdateAfterBindSamplers ::maxDescriptorSetUpdateAfterBindSamplers>
 --
--- -   #VUID-VkPipelineLayoutCreateInfo-pSetLayouts-03037# If the
---     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#features-descriptorBindingUniformBufferUpdateAfterBind descriptorBindingUniformBufferUpdateAfterBind>
---     feature is supported on the device, the total number of descriptors
---     of the type
+-- -   #VUID-VkPipelineLayoutCreateInfo-pSetLayouts-03037# The total number
+--     of descriptors of the type
 --     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_UNIFORM_BUFFER'
 --     accessible across all shader stages and across all elements of
---     @pSetLayouts@ /must/ be less than or equal to
---     'Vulkan.Core12.Promoted_From_VK_EXT_descriptor_indexing.PhysicalDeviceDescriptorIndexingProperties'::@maxDescriptorSetUpdateAfterBindUniformBuffers@
+--     @pSetLayouts@ /must/ be less than or equal to the maximum of
+--     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#limits-maxDescriptorSetUniformBuffers ::maxDescriptorSetUniformBuffers>
+--     and
+--     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#limits-maxDescriptorSetUpdateAfterBindUniformBuffers ::maxDescriptorSetUpdateAfterBindUniformBuffers>
 --
 -- -   #VUID-VkPipelineLayoutCreateInfo-pSetLayouts-03038# If the
---     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#features-descriptorBindingUniformBufferUpdateAfterBind descriptorBindingUniformBufferUpdateAfterBind>
---     feature is supported on the device, and if the
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#features-maintenance7 maintenance7>
 --     feature is not enabled, the total number of descriptors of the type
 --     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_UNIFORM_BUFFER_DYNAMIC'
 --     accessible across all shader stages and across all elements of
---     @pSetLayouts@ /must/ be less than or equal to
---     'Vulkan.Core10.DeviceInitialization.PhysicalDeviceLimits'::@maxDescriptorSetUpdateAfterBindUniformBuffersDynamic@
+--     @pSetLayouts@ /must/ be less than or equal to the maximum of
+--     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#limits-maxDescriptorSetUniformBuffersDynamic ::maxDescriptorSetUniformBuffersDynamic>
+--     and
+--     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#limits-maxDescriptorSetUpdateAfterBindUniformBuffersDynamic ::maxDescriptorSetUpdateAfterBindUniformBuffersDynamic>
 --
 -- -   #VUID-VkPipelineLayoutCreateInfo-maintenance7-10007# If the
---     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#features-descriptorBindingUniformBufferUpdateAfterBind descriptorBindingUniformBufferUpdateAfterBind>
---     feature is supported on the device, and the
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#features-maintenance7 maintenance7>
 --     feature is enabled, the total number of descriptors of the type
 --     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_UNIFORM_BUFFER_DYNAMIC'
 --     accessible across all shader stages and across all elements of
---     @pSetLayouts@ /must/ be less than or equal to
+--     @pSetLayouts@ /must/ be less than or equal to the maximum of
+--     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#limits-maxDescriptorSetTotalUniformBuffersDynamic ::maxDescriptorSetTotalUniformBuffersDynamic>
+--     and
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#limits-maxDescriptorSetUpdateAfterBindTotalUniformBuffersDynamic ::maxDescriptorSetUpdateAfterBindTotalUniformBuffersDynamic>
 --
--- -   #VUID-VkPipelineLayoutCreateInfo-pSetLayouts-03039# If the
---     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#features-descriptorBindingStorageBufferUpdateAfterBind descriptorBindingStorageBufferUpdateAfterBind>
---     feature is supported on the device, the total number of descriptors
---     of the type
+-- -   #VUID-VkPipelineLayoutCreateInfo-pSetLayouts-03039# The total number
+--     of descriptors of the type
 --     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_STORAGE_BUFFER'
 --     accessible across all shader stages and across all elements of
---     @pSetLayouts@ /must/ be less than or equal to
---     'Vulkan.Core12.Promoted_From_VK_EXT_descriptor_indexing.PhysicalDeviceDescriptorIndexingProperties'::@maxDescriptorSetUpdateAfterBindStorageBuffers@
+--     @pSetLayouts@ /must/ be less than or equal to the maximum of
+--     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#limits-maxDescriptorSetStorageBuffers ::maxDescriptorSetStorageBuffers>
+--     and
+--     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#limits-maxDescriptorSetUpdateAfterBindStorageBuffers ::maxDescriptorSetUpdateAfterBindStorageBuffers>
 --
 -- -   #VUID-VkPipelineLayoutCreateInfo-pSetLayouts-03040# If the
---     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#features-descriptorBindingStorageBufferUpdateAfterBind descriptorBindingStorageBufferUpdateAfterBind>
---     feature is supported on the device, and if the
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#features-maintenance7 maintenance7>
 --     feature is not enabled, the total number of descriptors of the type
 --     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_STORAGE_BUFFER_DYNAMIC'
 --     accessible across all shader stages and across all elements of
---     @pSetLayouts@ /must/ be less than or equal to
---     'Vulkan.Core10.DeviceInitialization.PhysicalDeviceLimits'::@maxDescriptorSetUpdateAfterBindStorageBuffersDynamic@
+--     @pSetLayouts@ /must/ be less than or equal to the maximum of
+--     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#limits-maxDescriptorSetStorageBuffersDynamic ::maxDescriptorSetStorageBuffersDynamic>
+--     and
+--     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#limits-maxDescriptorSetUpdateAfterBindStorageBuffersDynamic ::maxDescriptorSetUpdateAfterBindStorageBuffersDynamic>
 --
 -- -   #VUID-VkPipelineLayoutCreateInfo-maintenance7-10008# If the
---     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#features-descriptorBindingStorageBufferUpdateAfterBind descriptorBindingStorageBufferUpdateAfterBind>
---     feature is supported on the device, and if the
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#features-maintenance7 maintenance7>
 --     feature is enabled, the total number of descriptors of the type
 --     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_STORAGE_BUFFER_DYNAMIC'
 --     accessible across all shader stages and across all elements of
---     @pSetLayouts@ /must/ be less than or equal to
+--     @pSetLayouts@ /must/ be less than or equal to the maximum of
+--     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#limits-maxDescriptorSetTotalStorageBuffersDynamic ::maxDescriptorSetTotalStorageBuffersDynamic>
+--     and
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#limits-maxDescriptorSetUpdateAfterBindTotalStorageBuffersDynamic ::maxDescriptorSetUpdateAfterBindTotalStorageBuffersDynamic>
 --
--- -   #VUID-VkPipelineLayoutCreateInfo-pSetLayouts-03041# If the
---     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#features-descriptorBindingSampledImageUpdateAfterBind descriptorBindingSampledImageUpdateAfterBind>
---     feature is supported on the device, the total number of descriptors
---     of the type
+-- -   #VUID-VkPipelineLayoutCreateInfo-pSetLayouts-03041# The total number
+--     of descriptors of the type
 --     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER',
 --     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_SAMPLED_IMAGE',
 --     and
 --     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_UNIFORM_TEXEL_BUFFER'
 --     accessible across all shader stages and across all elements of
---     @pSetLayouts@ /must/ be less than or equal to
---     'Vulkan.Core12.Promoted_From_VK_EXT_descriptor_indexing.PhysicalDeviceDescriptorIndexingProperties'::@maxDescriptorSetUpdateAfterBindSampledImages@
+--     @pSetLayouts@ /must/ be less than or equal to the maximum of
+--     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#limits-maxDescriptorSetSampledImages ::maxDescriptorSetSampledImages>
+--     and
+--     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#limits-maxDescriptorSetUpdateAfterBindSampledImages ::maxDescriptorSetUpdateAfterBindSampledImages>
 --
--- -   #VUID-VkPipelineLayoutCreateInfo-pSetLayouts-03042# If the
---     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#features-descriptorBindingStorageImageUpdateAfterBind descriptorBindingStorageImageUpdateAfterBind>
---     feature is supported on the device, the total number of descriptors
---     of the type
+-- -   #VUID-VkPipelineLayoutCreateInfo-pSetLayouts-03042# The total number
+--     of descriptors of the type
 --     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_STORAGE_IMAGE',
 --     and
 --     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_STORAGE_TEXEL_BUFFER'
 --     accessible across all shader stages and across all elements of
---     @pSetLayouts@ /must/ be less than or equal to
---     'Vulkan.Core12.Promoted_From_VK_EXT_descriptor_indexing.PhysicalDeviceDescriptorIndexingProperties'::@maxDescriptorSetUpdateAfterBindStorageImages@
+--     @pSetLayouts@ /must/ be less than or equal to the maximum of
+--     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#limits-maxDescriptorSetStorageImages ::maxDescriptorSetStorageImages>
+--     and
+--     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#limits-maxDescriptorSetUpdateAfterBindStorageImages ::maxDescriptorSetUpdateAfterBindStorageImages>
 --
--- -   #VUID-VkPipelineLayoutCreateInfo-pSetLayouts-03043# If any element
---     of @pSetLayouts@ is created with the
---     'Vulkan.Core10.Enums.DescriptorSetLayoutCreateFlagBits.DESCRIPTOR_SET_LAYOUT_CREATE_UPDATE_AFTER_BIND_POOL_BIT'
---     bit set, the total number of descriptors of the type
+-- -   #VUID-VkPipelineLayoutCreateInfo-pSetLayouts-03043# The total number
+--     of descriptors of the type
 --     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_INPUT_ATTACHMENT'
 --     accessible across all shader stages and across all elements of
---     @pSetLayouts@ /must/ be less than or equal to
---     'Vulkan.Core12.Promoted_From_VK_EXT_descriptor_indexing.PhysicalDeviceDescriptorIndexingProperties'::@maxDescriptorSetUpdateAfterBindInputAttachments@
+--     @pSetLayouts@ /must/ be less than or equal to the maximum of
+--     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#limits-maxDescriptorSetInputAttachments ::maxDescriptorSetInputAttachments>
+--     and
+--     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#limits-maxDescriptorSetUpdateAfterBindInputAttachments ::maxDescriptorSetUpdateAfterBindInputAttachments>
 --
--- -   #VUID-VkPipelineLayoutCreateInfo-descriptorType-02217# If the
---     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#features-descriptorBindingInlineUniformBlockUpdateAfterBind descriptorBindingInlineUniformBlockUpdateAfterBind>
---     feature is supported on the device, the total number of bindings
---     with a @descriptorType@ of
+-- -   #VUID-VkPipelineLayoutCreateInfo-descriptorType-02217# The total
+--     number of bindings with a @descriptorType@ of
 --     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_INLINE_UNIFORM_BLOCK'
 --     accessible across all shader stages and across all elements of
---     @pSetLayouts@ /must/ be less than or equal to
---     'Vulkan.Core13.Promoted_From_VK_EXT_inline_uniform_block.PhysicalDeviceInlineUniformBlockProperties'::@maxDescriptorSetUpdateAfterBindInlineUniformBlocks@
+--     @pSetLayouts@ /must/ be less than or equal to the maximum of
+--     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#limits-maxDescriptorSetInlineUniformBlocks ::maxDescriptorSetInlineUniformBlocks>
+--     and
+--     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#limits-maxDescriptorSetUpdateAfterBindInlineUniformBlocks ::maxDescriptorSetUpdateAfterBindInlineUniformBlocks>
 --
 -- -   #VUID-VkPipelineLayoutCreateInfo-descriptorType-06531# The total
 --     number of descriptors with a @descriptorType@ of
@@ -749,14 +744,16 @@ instance Zero PushConstantRange where
 --     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_ACCELERATION_STRUCTURE_KHR'
 --     accessible to any given shader stage across all elements of
 --     @pSetLayouts@ /must/ be less than or equal to
---     'Vulkan.Extensions.VK_KHR_acceleration_structure.PhysicalDeviceAccelerationStructurePropertiesKHR'::@maxPerStageDescriptorAccelerationStructures@
+--     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#limits-maxPerStageDescriptorAccelerationStructures ::maxPerStageDescriptorAccelerationStructures>
 --
 -- -   #VUID-VkPipelineLayoutCreateInfo-descriptorType-03572# The total
 --     number of bindings with a @descriptorType@ of
 --     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_ACCELERATION_STRUCTURE_KHR'
 --     accessible to any given shader stage across all elements of
---     @pSetLayouts@ /must/ be less than or equal to
---     'Vulkan.Extensions.VK_KHR_acceleration_structure.PhysicalDeviceAccelerationStructurePropertiesKHR'::@maxPerStageDescriptorUpdateAfterBindAccelerationStructures@
+--     @pSetLayouts@ /must/ be less than or equal to the maximum of
+--     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#limits-maxPerStageDescriptorAccelerationStructures ::maxPerStageDescriptorAccelerationStructures>
+--     and
+--     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#limits-maxPerStageDescriptorUpdateAfterBindAccelerationStructures ::maxPerStageDescriptorUpdateAfterBindAccelerationStructures>
 --
 -- -   #VUID-VkPipelineLayoutCreateInfo-descriptorType-03573# The total
 --     number of bindings in descriptor set layouts created without the
@@ -765,14 +762,16 @@ instance Zero PushConstantRange where
 --     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_ACCELERATION_STRUCTURE_KHR'
 --     accessible across all shader stages and across all elements of
 --     @pSetLayouts@ /must/ be less than or equal to
---     'Vulkan.Extensions.VK_KHR_acceleration_structure.PhysicalDeviceAccelerationStructurePropertiesKHR'::@maxDescriptorSetAccelerationStructures@
+--     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#limits-maxDescriptorSetAccelerationStructures ::maxDescriptorSetAccelerationStructures>
 --
 -- -   #VUID-VkPipelineLayoutCreateInfo-descriptorType-03574# The total
 --     number of bindings with a @descriptorType@ of
 --     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_ACCELERATION_STRUCTURE_KHR'
 --     accessible across all shader stages and across all elements of
---     @pSetLayouts@ /must/ be less than or equal to
---     'Vulkan.Extensions.VK_KHR_acceleration_structure.PhysicalDeviceAccelerationStructurePropertiesKHR'::@maxDescriptorSetUpdateAfterBindAccelerationStructures@
+--     @pSetLayouts@ /must/ be less than or equal to the maximum of
+--     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#limits-maxDescriptorSetAccelerationStructures ::maxDescriptorSetAccelerationStructures>
+--     and
+--     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#limits-maxDescriptorSetUpdateAfterBindAccelerationStructures ::maxDescriptorSetUpdateAfterBindAccelerationStructures>
 --
 -- -   #VUID-VkPipelineLayoutCreateInfo-descriptorType-02381# The total
 --     number of bindings with a @descriptorType@ of
@@ -825,21 +824,25 @@ instance Zero PushConstantRange where
 --     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_TENSOR_ARM'
 --     accessible across all shader stages and across all elements of
 --     @pSetLayouts@ /must/ be less than or equal to
---     'Vulkan.Extensions.VK_ARM_tensors.PhysicalDeviceTensorPropertiesARM'::@maxDescriptorSetStorageTensors@
+--     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#limits-maxDescriptorSetStorageTensors ::maxDescriptorSetStorageTensors>
 --
 -- -   #VUID-VkPipelineLayoutCreateInfo-pSetLayouts-09878# The total number
 --     of descriptors of the type
 --     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_TENSOR_ARM'
 --     accessible across all shader stages and across all elements of
---     @pSetLayouts@ /must/ be less than or equal to
---     'Vulkan.Extensions.VK_ARM_tensors.PhysicalDeviceTensorPropertiesARM'::@maxDescriptorSetUpdateAfterBindStorageTensors@
+--     @pSetLayouts@ /must/ be less than or equal to the maximum of
+--     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#limits-maxDescriptorSetStorageTensors ::maxDescriptorSetStorageTensors>
+--     and
+--     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#limits-maxDescriptorSetUpdateAfterBindStorageTensors ::maxDescriptorSetUpdateAfterBindStorageTensors>
 --
 -- -   #VUID-VkPipelineLayoutCreateInfo-descriptorType-09879# The total
 --     number of descriptors with a @descriptorType@ of
 --     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_TENSOR_ARM'
 --     accessible to any given shader stage across all elements of
---     @pSetLayouts@ /must/ be less than or equal to
---     'Vulkan.Extensions.VK_ARM_tensors.PhysicalDeviceTensorPropertiesARM'::@maxPerStageDescriptorUpdateAfterBindStorageTensors@
+--     @pSetLayouts@ /must/ be less than or equal to the maximum of
+--     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#limits-maxPerStageDescriptorSetStorageTensors ::maxPerStageDescriptorSetStorageTensors>
+--     and
+--     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#limits-maxPerStageDescriptorUpdateAfterBindStorageTensors ::maxPerStageDescriptorUpdateAfterBindStorageTensors>
 --
 -- -   #VUID-VkPipelineLayoutCreateInfo-flags-13352# If @flags@ has
 --     'Vulkan.Core10.Enums.PipelineLayoutCreateFlagBits.PIPELINE_LAYOUT_CREATE_NO_TASK_SHADER_BIT_KHR'
@@ -852,8 +855,8 @@ instance Zero PushConstantRange where
 -- -   #VUID-VkPipelineLayoutCreateInfo-sType-sType# @sType@ /must/ be
 --     'Vulkan.Core10.Enums.StructureType.STRUCTURE_TYPE_PIPELINE_LAYOUT_CREATE_INFO'
 --
--- -   #VUID-VkPipelineLayoutCreateInfo-flags-parameter# @flags@ /must/ be
---     a valid combination of
+-- -   #VUID-VkPipelineLayoutCreateInfo-flags-parameter# If @flags@ is not
+--     @0@, @flags@ /must/ be a valid combination of
 --     'Vulkan.Core10.Enums.PipelineLayoutCreateFlagBits.PipelineLayoutCreateFlagBits'
 --     values
 --

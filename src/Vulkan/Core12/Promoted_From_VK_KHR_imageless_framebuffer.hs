@@ -9,7 +9,9 @@ module Vulkan.Core12.Promoted_From_VK_KHR_imageless_framebuffer  ( PhysicalDevic
                                                                  , FramebufferCreateFlags
                                                                  ) where
 
+import Data.Typeable (eqT)
 import Foreign.Marshal.Alloc (allocaBytes)
+import GHC.Ptr (castPtr)
 import Foreign.Ptr (nullPtr)
 import Foreign.Ptr (plusPtr)
 import Control.Monad.Trans.Class (lift)
@@ -22,6 +24,7 @@ import Vulkan.CStruct (FromCStruct(..))
 import Vulkan.CStruct (ToCStruct)
 import Vulkan.CStruct (ToCStruct(..))
 import Vulkan.Zero (Zero(..))
+import Data.Type.Equality ((:~:)(Refl))
 import Data.Typeable (Typeable)
 import Foreign.Storable (Storable)
 import Foreign.Storable (Storable(peek))
@@ -36,11 +39,25 @@ import Data.Vector (Vector)
 import Vulkan.CStruct.Utils (advancePtrBytes)
 import Vulkan.Core10.FundamentalTypes (bool32ToBool)
 import Vulkan.Core10.FundamentalTypes (boolToBool32)
+import Vulkan.CStruct.Extends (forgetExtensions)
+import Vulkan.CStruct.Extends (peekSomeCStruct)
+import Vulkan.CStruct.Extends (pokeSomeCStruct)
 import Vulkan.Core10.FundamentalTypes (Bool32)
+import Vulkan.CStruct.Extends (Chain)
+import Vulkan.CStruct.Extends (Extends)
+import Vulkan.CStruct.Extends (Extendss)
+import Vulkan.CStruct.Extends (Extensible(..))
 import Vulkan.Core10.Enums.Format (Format)
 import Vulkan.Core10.Enums.ImageCreateFlagBits (ImageCreateFlags)
+import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_extended_flags (ImageCreateFlags2CreateInfoKHR)
 import Vulkan.Core10.Enums.ImageUsageFlagBits (ImageUsageFlags)
+import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_extended_flags (ImageUsageFlags2CreateInfoKHR)
 import Vulkan.Core10.Handles (ImageView)
+import Vulkan.CStruct.Extends (PeekChain)
+import Vulkan.CStruct.Extends (PeekChain(..))
+import Vulkan.CStruct.Extends (PokeChain)
+import Vulkan.CStruct.Extends (PokeChain(..))
+import Vulkan.CStruct.Extends (SomeStruct)
 import Vulkan.Core10.Enums.StructureType (StructureType)
 import Vulkan.Core10.Enums.StructureType (StructureType(STRUCTURE_TYPE_FRAMEBUFFER_ATTACHMENTS_CREATE_INFO))
 import Vulkan.Core10.Enums.StructureType (StructureType(STRUCTURE_TYPE_FRAMEBUFFER_ATTACHMENT_IMAGE_INFO))
@@ -161,7 +178,7 @@ data FramebufferAttachmentsCreateInfo = FramebufferAttachmentsCreateInfo
     -- 'FramebufferAttachmentImageInfo' structures, each structure describing a
     -- number of parameters of the corresponding attachment in a render pass
     -- instance.
-    attachmentImageInfos :: Vector FramebufferAttachmentImageInfo }
+    attachmentImageInfos :: Vector (SomeStruct FramebufferAttachmentImageInfo) }
   deriving (Typeable)
 #if defined(GENERIC_INSTANCES)
 deriving instance Generic (FramebufferAttachmentsCreateInfo)
@@ -174,9 +191,9 @@ instance ToCStruct FramebufferAttachmentsCreateInfo where
     lift $ poke ((p `plusPtr` 0 :: Ptr StructureType)) (STRUCTURE_TYPE_FRAMEBUFFER_ATTACHMENTS_CREATE_INFO)
     lift $ poke ((p `plusPtr` 8 :: Ptr (Ptr ()))) (nullPtr)
     lift $ poke ((p `plusPtr` 16 :: Ptr Word32)) ((fromIntegral (Data.Vector.length $ (attachmentImageInfos)) :: Word32))
-    pPAttachmentImageInfos' <- ContT $ allocaBytes @FramebufferAttachmentImageInfo ((Data.Vector.length (attachmentImageInfos)) * 48)
-    Data.Vector.imapM_ (\i e -> ContT $ pokeCStruct (pPAttachmentImageInfos' `plusPtr` (48 * (i)) :: Ptr FramebufferAttachmentImageInfo) (e) . ($ ())) (attachmentImageInfos)
-    lift $ poke ((p `plusPtr` 24 :: Ptr (Ptr FramebufferAttachmentImageInfo))) (pPAttachmentImageInfos')
+    pPAttachmentImageInfos' <- ContT $ allocaBytes @(FramebufferAttachmentImageInfo _) ((Data.Vector.length (attachmentImageInfos)) * 48)
+    Data.Vector.imapM_ (\i e -> ContT $ pokeSomeCStruct (forgetExtensions (pPAttachmentImageInfos' `plusPtr` (48 * (i)) :: Ptr (FramebufferAttachmentImageInfo _))) (e) . ($ ())) (attachmentImageInfos)
+    lift $ poke ((p `plusPtr` 24 :: Ptr (Ptr (FramebufferAttachmentImageInfo _)))) (pPAttachmentImageInfos')
     lift $ f
   cStructSize = 32
   cStructAlignment = 8
@@ -188,8 +205,8 @@ instance ToCStruct FramebufferAttachmentsCreateInfo where
 instance FromCStruct FramebufferAttachmentsCreateInfo where
   peekCStruct p = do
     attachmentImageInfoCount <- peek @Word32 ((p `plusPtr` 16 :: Ptr Word32))
-    pAttachmentImageInfos <- peek @(Ptr FramebufferAttachmentImageInfo) ((p `plusPtr` 24 :: Ptr (Ptr FramebufferAttachmentImageInfo)))
-    pAttachmentImageInfos' <- generateM (fromIntegral attachmentImageInfoCount) (\i -> peekCStruct @FramebufferAttachmentImageInfo ((pAttachmentImageInfos `advancePtrBytes` (48 * (i)) :: Ptr FramebufferAttachmentImageInfo)))
+    pAttachmentImageInfos <- peek @(Ptr (FramebufferAttachmentImageInfo _)) ((p `plusPtr` 24 :: Ptr (Ptr (FramebufferAttachmentImageInfo _))))
+    pAttachmentImageInfos' <- generateM (fromIntegral attachmentImageInfoCount) (\i -> peekSomeCStruct (forgetExtensions ((pAttachmentImageInfos `advancePtrBytes` (48 * (i)) :: Ptr (FramebufferAttachmentImageInfo _)))))
     pure $ FramebufferAttachmentsCreateInfo
              pAttachmentImageInfos'
 
@@ -202,6 +219,22 @@ instance Zero FramebufferAttachmentsCreateInfo where
 -- image that will be used with a framebuffer
 --
 -- = Description
+--
+-- @flags@ defines the
+-- <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#fundamentals-effective-flags effective create flags>
+-- for the image. If the @pNext@ chain includes a
+-- 'Vulkan.Extensions.VK_KHR_extended_flags.ImageCreateFlags2CreateInfoKHR'
+-- structure, @flags@ is ignored, and the effective create flags are
+-- defined by
+-- 'Vulkan.Extensions.VK_KHR_extended_flags.ImageCreateFlags2CreateInfoKHR'::@flags@.
+--
+-- @usage@ defines the
+-- <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#fundamentals-effective-flags effective usage flags>
+-- for the image. If the @pNext@ chain includes a
+-- 'Vulkan.Extensions.VK_KHR_extended_flags.ImageUsageFlags2CreateInfoKHR'
+-- structure, @usage@ is ignored, and the effective usage flags are defined
+-- by
+-- 'Vulkan.Extensions.VK_KHR_extended_flags.ImageUsageFlags2CreateInfoKHR'::@flags@.
 --
 -- Images that /can/ be used with the framebuffer when beginning a render
 -- pass, as specified by 'RenderPassAttachmentBeginInfo', /must/ be created
@@ -221,19 +254,23 @@ instance Zero FramebufferAttachmentsCreateInfo where
 --     be
 --     'Vulkan.Core10.Enums.StructureType.STRUCTURE_TYPE_FRAMEBUFFER_ATTACHMENT_IMAGE_INFO'
 --
--- -   #VUID-VkFramebufferAttachmentImageInfo-pNext-pNext# @pNext@ /must/
---     be @NULL@
+-- -   #VUID-VkFramebufferAttachmentImageInfo-pNext-pNext# Each @pNext@
+--     member of any structure (including this one) in the @pNext@ chain
+--     /must/ be either @NULL@ or a pointer to a valid instance of
+--     'Vulkan.Extensions.VK_KHR_extended_flags.ImageCreateFlags2CreateInfoKHR'
+--     or
+--     'Vulkan.Extensions.VK_KHR_extended_flags.ImageUsageFlags2CreateInfoKHR'
 --
--- -   #VUID-VkFramebufferAttachmentImageInfo-flags-parameter# @flags@
---     /must/ be a valid combination of
+-- -   #VUID-VkFramebufferAttachmentImageInfo-sType-unique# The @sType@
+--     value of each structure in the @pNext@ chain /must/ be unique
+--
+-- -   #VUID-VkFramebufferAttachmentImageInfo-flags-parameter# If @flags@
+--     is not @0@, @flags@ /must/ be a valid combination of
 --     'Vulkan.Core10.Enums.ImageCreateFlagBits.ImageCreateFlagBits' values
 --
 -- -   #VUID-VkFramebufferAttachmentImageInfo-usage-parameter# @usage@
 --     /must/ be a valid combination of
 --     'Vulkan.Core10.Enums.ImageUsageFlagBits.ImageUsageFlagBits' values
---
--- -   #VUID-VkFramebufferAttachmentImageInfo-usage-requiredbitmask#
---     @usage@ /must/ not be @0@
 --
 -- -   #VUID-VkFramebufferAttachmentImageInfo-pViewFormats-parameter# If
 --     @viewFormatCount@ is not @0@, @pViewFormats@ /must/ be a valid
@@ -248,8 +285,10 @@ instance Zero FramebufferAttachmentsCreateInfo where
 -- 'Vulkan.Core10.Enums.ImageCreateFlagBits.ImageCreateFlags',
 -- 'Vulkan.Core10.Enums.ImageUsageFlagBits.ImageUsageFlags',
 -- 'Vulkan.Core10.Enums.StructureType.StructureType'
-data FramebufferAttachmentImageInfo = FramebufferAttachmentImageInfo
-  { -- | @flags@ is a bitmask of
+data FramebufferAttachmentImageInfo (es :: [Type]) = FramebufferAttachmentImageInfo
+  { -- | @pNext@ is @NULL@ or a pointer to a structure extending this structure.
+    next :: Chain es
+  , -- | @flags@ is a bitmask of
     -- 'Vulkan.Core10.Enums.ImageCreateFlagBits.ImageCreateFlagBits', matching
     -- the value of 'Vulkan.Core10.Image.ImageCreateInfo'::@flags@ used to
     -- create an image that will be used with this framebuffer.
@@ -276,15 +315,27 @@ data FramebufferAttachmentImageInfo = FramebufferAttachmentImageInfo
   }
   deriving (Typeable)
 #if defined(GENERIC_INSTANCES)
-deriving instance Generic (FramebufferAttachmentImageInfo)
+deriving instance Generic (FramebufferAttachmentImageInfo (es :: [Type]))
 #endif
-deriving instance Show FramebufferAttachmentImageInfo
+deriving instance Show (Chain es) => Show (FramebufferAttachmentImageInfo es)
 
-instance ToCStruct FramebufferAttachmentImageInfo where
+instance Extensible FramebufferAttachmentImageInfo where
+  extensibleTypeName = "FramebufferAttachmentImageInfo"
+  setNext FramebufferAttachmentImageInfo{..} next' = FramebufferAttachmentImageInfo{next = next', ..}
+  getNext FramebufferAttachmentImageInfo{..} = next
+  extends :: forall e b proxy. Typeable e => proxy e -> (Extends FramebufferAttachmentImageInfo e => b) -> Maybe b
+  extends _ f
+    | Just Refl <- eqT @e @ImageUsageFlags2CreateInfoKHR = Just f
+    | Just Refl <- eqT @e @ImageCreateFlags2CreateInfoKHR = Just f
+    | otherwise = Nothing
+
+instance ( Extendss FramebufferAttachmentImageInfo es
+         , PokeChain es ) => ToCStruct (FramebufferAttachmentImageInfo es) where
   withCStruct x f = allocaBytes 48 $ \p -> pokeCStruct p x (f p)
   pokeCStruct p FramebufferAttachmentImageInfo{..} f = evalContT $ do
     lift $ poke ((p `plusPtr` 0 :: Ptr StructureType)) (STRUCTURE_TYPE_FRAMEBUFFER_ATTACHMENT_IMAGE_INFO)
-    lift $ poke ((p `plusPtr` 8 :: Ptr (Ptr ()))) (nullPtr)
+    pNext'' <- fmap castPtr . ContT $ withChain (next)
+    lift $ poke ((p `plusPtr` 8 :: Ptr (Ptr ()))) pNext''
     lift $ poke ((p `plusPtr` 16 :: Ptr ImageCreateFlags)) (flags)
     lift $ poke ((p `plusPtr` 20 :: Ptr ImageUsageFlags)) (usage)
     lift $ poke ((p `plusPtr` 24 :: Ptr Word32)) (width)
@@ -297,17 +348,21 @@ instance ToCStruct FramebufferAttachmentImageInfo where
     lift $ f
   cStructSize = 48
   cStructAlignment = 8
-  pokeZeroCStruct p f = do
-    poke ((p `plusPtr` 0 :: Ptr StructureType)) (STRUCTURE_TYPE_FRAMEBUFFER_ATTACHMENT_IMAGE_INFO)
-    poke ((p `plusPtr` 8 :: Ptr (Ptr ()))) (nullPtr)
-    poke ((p `plusPtr` 20 :: Ptr ImageUsageFlags)) (zero)
-    poke ((p `plusPtr` 24 :: Ptr Word32)) (zero)
-    poke ((p `plusPtr` 28 :: Ptr Word32)) (zero)
-    poke ((p `plusPtr` 32 :: Ptr Word32)) (zero)
-    f
+  pokeZeroCStruct p f = evalContT $ do
+    lift $ poke ((p `plusPtr` 0 :: Ptr StructureType)) (STRUCTURE_TYPE_FRAMEBUFFER_ATTACHMENT_IMAGE_INFO)
+    pNext' <- fmap castPtr . ContT $ withZeroChain @es
+    lift $ poke ((p `plusPtr` 8 :: Ptr (Ptr ()))) pNext'
+    lift $ poke ((p `plusPtr` 20 :: Ptr ImageUsageFlags)) (zero)
+    lift $ poke ((p `plusPtr` 24 :: Ptr Word32)) (zero)
+    lift $ poke ((p `plusPtr` 28 :: Ptr Word32)) (zero)
+    lift $ poke ((p `plusPtr` 32 :: Ptr Word32)) (zero)
+    lift $ f
 
-instance FromCStruct FramebufferAttachmentImageInfo where
+instance ( Extendss FramebufferAttachmentImageInfo es
+         , PeekChain es ) => FromCStruct (FramebufferAttachmentImageInfo es) where
   peekCStruct p = do
+    pNext <- peek @(Ptr ()) ((p `plusPtr` 8 :: Ptr (Ptr ())))
+    next <- peekChain (castPtr pNext)
     flags <- peek @ImageCreateFlags ((p `plusPtr` 16 :: Ptr ImageCreateFlags))
     usage <- peek @ImageUsageFlags ((p `plusPtr` 20 :: Ptr ImageUsageFlags))
     width <- peek @Word32 ((p `plusPtr` 24 :: Ptr Word32))
@@ -317,10 +372,11 @@ instance FromCStruct FramebufferAttachmentImageInfo where
     pViewFormats <- peek @(Ptr Format) ((p `plusPtr` 40 :: Ptr (Ptr Format)))
     pViewFormats' <- generateM (fromIntegral viewFormatCount) (\i -> peek @Format ((pViewFormats `advancePtrBytes` (4 * (i)) :: Ptr Format)))
     pure $ FramebufferAttachmentImageInfo
-             flags usage width height layerCount pViewFormats'
+             next flags usage width height layerCount pViewFormats'
 
-instance Zero FramebufferAttachmentImageInfo where
+instance es ~ '[] => Zero (FramebufferAttachmentImageInfo es) where
   zero = FramebufferAttachmentImageInfo
+           ()
            zero
            zero
            zero

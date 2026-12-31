@@ -959,6 +959,56 @@ instance Zero PhysicalDeviceSamplerYcbcrConversionFeatures where
 -- | VkSamplerYcbcrConversionImageFormatProperties - Structure specifying
 -- combined image sampler descriptor count for multi-planar images
 --
+-- = Description
+--
+-- @combinedImageSamplerDescriptorCount@ is a number between 1 and the
+-- number of planes in the format.
+--
+-- The size an image descriptor with a 'SamplerYcbcrConversionInfo'
+-- structure consumes in the resource heap is multiplied by the
+-- @combinedImageSamplerDescriptorCount@ of its format. These images are
+-- sampled with embedded samplers and therefore do not consume space in the
+-- sampler heap.
+--
+-- For descriptor buffers or descriptor sets, each combined image sampler
+-- descriptor binding with a layout that includes at least one immutable
+-- Y′CBCR conversion sampler will internally use a number of descriptors
+-- equal to the maximum @combinedImageSamplerDescriptorCount@ of the
+-- formats of all the immutable Y′CBCR conversion samplers in that binding.
+--
+-- This expanded number of descriptors will be consumed from the descriptor
+-- pool when a descriptor set is allocated, and counts towards the
+-- @maxDescriptorSetSamplers@, @maxDescriptorSetSampledImages@,
+-- @maxPerStageDescriptorSamplers@, and
+-- @maxPerStageDescriptorSampledImages@ limits.
+--
+-- All descriptors in a binding use the same expanded number of descriptors
+-- to allow implementations to use a uniform stride for dynamic indexing.
+--
+-- For example, consider a descriptor set layout binding with two immutable
+-- Y′CBCR samplers with formats that have
+-- 'SamplerYcbcrConversionImageFormatProperties'::@combinedImageSamplerDescriptorCount@
+-- values of @2@ and @3@ respectively. The maximum
+-- @combinedImageSamplerDescriptorCount@ for this binding layout is
+-- therefore @3@.
+--
+-- If there are @3@ descriptors in a descriptor set binding with this
+-- layout, including one descriptor without an immutable Y′CBCR sampler,
+-- the binding will consume @9@ combined image sampler descriptors from the
+-- descriptor pool.
+--
+-- For descriptor heaps, the application explicitly maps the descriptor
+-- binding to a heap offset with
+-- 'Vulkan.Extensions.VK_EXT_descriptor_heap.DescriptorSetAndBindingMappingEXT'
+-- and /should/ make similar calculations as it /must/ offset each element
+-- in the binding correctly.
+--
+-- Instead of querying all the potential formats that an application might
+-- use, it /can/ use
+-- 'Vulkan.Core14.Promoted_From_VK_KHR_maintenance6.PhysicalDeviceMaintenance6Properties'::@maxCombinedImageSamplerDescriptorCount@
+-- property to determine the maximum @combinedImageSamplerDescriptorCount@
+-- for all formats the implementation supports.
+--
 -- == Structure Chaining
 --
 -- [<https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#fundamentals-validusage-pNext Extends the structure>]
@@ -971,8 +1021,10 @@ instance Zero PhysicalDeviceSamplerYcbcrConversionFeatures where
 -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_VERSION_1_1 VK_VERSION_1_1>,
 -- 'Vulkan.Core10.Enums.StructureType.StructureType'
 data SamplerYcbcrConversionImageFormatProperties = SamplerYcbcrConversionImageFormatProperties
-  { -- | @combinedImageSamplerDescriptorCount@ is the number of combined image
-    -- sampler descriptors that the implementation uses to access the format.
+  { -- | @combinedImageSamplerDescriptorCount@ is the number of
+    -- <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#descriptors descriptors>
+    -- that the implementation uses to access a sampled image with
+    -- <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#samplers-YCbCr-conversion Y′CBCR conversion>
     combinedImageSamplerDescriptorCount :: Word32 }
   deriving (Typeable, Eq)
 #if defined(GENERIC_INSTANCES)

@@ -558,10 +558,9 @@ data PhysicalDeviceMaintenance6Features = PhysicalDeviceMaintenance6Features
     --     @1@.
     --
     -- -   'PhysicalDeviceMaintenance6Properties'::@maxCombinedImageSamplerDescriptorCount@
-    --     property which indicates the maximum descriptor size required for
-    --     any
-    --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#formats-requiring-sampler-ycbcr-conversion format that requires a sampler Y′CBCR conversion>
-    --     supported by the implementation.
+    --     property which indicates the maximum number of descriptors required
+    --     for sampled images with
+    --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#samplers-YCbCr-conversion Y′CBCR conversion>.
     --
     -- -   A
     --     'PhysicalDeviceMaintenance6Properties'::@fragmentShadingRateClampCombinerInputs@
@@ -638,10 +637,8 @@ data PhysicalDeviceMaintenance6Properties = PhysicalDeviceMaintenance6Properties
     -- where the @layerCount@ member of @subresourceRange@ is greater than @1@.
     blockTexelViewCompatibleMultipleLayers :: Bool
   , -- | @maxCombinedImageSamplerDescriptorCount@ is the maximum number of
-    -- combined image sampler descriptors that the implementation uses to
-    -- access any of the
-    -- <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#formats-requiring-sampler-ycbcr-conversion formats that require a sampler Y′CBCR conversion>
-    -- supported by the implementation.
+    -- descriptors that the implementation uses for sampled images with
+    -- <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#samplers-YCbCr-conversion Y′CBCR conversion>.
     maxCombinedImageSamplerDescriptorCount :: Word32
   , -- | @fragmentShadingRateClampCombinerInputs@ is a boolean value indicating
     -- that an implementation clamps the inputs to
@@ -904,9 +901,6 @@ instance Zero BindMemoryStatus where
 --     /must/ be a valid combination of
 --     'Vulkan.Core10.Enums.ShaderStageFlagBits.ShaderStageFlagBits' values
 --
--- -   #VUID-VkBindDescriptorSetsInfo-stageFlags-requiredbitmask#
---     @stageFlags@ /must/ not be @0@
---
 -- -   #VUID-VkBindDescriptorSetsInfo-layout-parameter# If @layout@ is not
 --     'Vulkan.Core10.APIConstants.NULL_HANDLE', @layout@ /must/ be a valid
 --     'Vulkan.Core10.Handles.PipelineLayout' handle
@@ -1119,9 +1113,6 @@ instance es ~ '[] => Zero (BindDescriptorSetsInfo es) where
 --     be a valid combination of
 --     'Vulkan.Core10.Enums.ShaderStageFlagBits.ShaderStageFlagBits' values
 --
--- -   #VUID-VkPushConstantsInfo-stageFlags-requiredbitmask# @stageFlags@
---     /must/ not be @0@
---
 -- -   #VUID-VkPushConstantsInfo-pValues-parameter# @pValues@ /must/ be a
 --     valid pointer to an array of @size@ bytes
 --
@@ -1291,9 +1282,6 @@ instance es ~ '[] => Zero (PushConstantsInfo es) where
 -- -   #VUID-VkPushDescriptorSetInfo-stageFlags-parameter# @stageFlags@
 --     /must/ be a valid combination of
 --     'Vulkan.Core10.Enums.ShaderStageFlagBits.ShaderStageFlagBits' values
---
--- -   #VUID-VkPushDescriptorSetInfo-stageFlags-requiredbitmask#
---     @stageFlags@ /must/ not be @0@
 --
 -- -   #VUID-VkPushDescriptorSetInfo-layout-parameter# If @layout@ is not
 --     'Vulkan.Core10.APIConstants.NULL_HANDLE', @layout@ /must/ be a valid

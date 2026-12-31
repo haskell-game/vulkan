@@ -888,9 +888,6 @@ data DataGraphOpticalFlowImageFormatInfoARM = DataGraphOpticalFlowImageFormatInf
     -- #VUID-VkDataGraphOpticalFlowImageFormatInfoARM-usage-parameter# @usage@
     -- /must/ be a valid combination of
     -- 'DataGraphOpticalFlowImageUsageFlagBitsARM' values
-    --
-    -- #VUID-VkDataGraphOpticalFlowImageFormatInfoARM-usage-requiredbitmask#
-    -- @usage@ /must/ not be @0@
     usage :: DataGraphOpticalFlowImageUsageFlagsARM }
   deriving (Typeable, Eq)
 #if defined(GENERIC_INSTANCES)
@@ -1174,7 +1171,7 @@ instance Zero DataGraphPipelineSingleNodeCreateInfoARM where
 --     valid 'DataGraphOpticalFlowPerformanceLevelARM' value
 --
 -- -   #VUID-VkDataGraphPipelineOpticalFlowCreateInfoARM-flags-parameter#
---     @flags@ /must/ be a valid combination of
+--     If @flags@ is not @0@, @flags@ /must/ be a valid combination of
 --     'DataGraphOpticalFlowCreateFlagBitsARM' values
 --
 -- == Structure Chaining
@@ -1312,6 +1309,25 @@ instance Zero DataGraphPipelineOpticalFlowCreateInfoARM where
 -- | VkDataGraphPipelineOpticalFlowDispatchInfoARM - Structure specifying
 -- parameters of a optical flow vector calculation
 --
+-- == Valid Usage
+--
+-- -   #VUID-VkDataGraphPipelineOpticalFlowDispatchInfoARM-meanFlowL1NormHint-09976#
+--     @meanFlowL1NormHint@, when different from 0, /must/ be less than or
+--     equal to the maximum of the width or height of the input image
+--     provided at pipeline creation time via
+--     'DataGraphPipelineOpticalFlowCreateInfoARM'::@width@ or
+--     'DataGraphPipelineOpticalFlowCreateInfoARM'::@height@, respectively
+--
+-- == Valid Usage (Implicit)
+--
+-- -   #VUID-VkDataGraphPipelineOpticalFlowDispatchInfoARM-sType-sType#
+--     @sType@ /must/ be
+--     'Vulkan.Core10.Enums.StructureType.STRUCTURE_TYPE_DATA_GRAPH_PIPELINE_OPTICAL_FLOW_DISPATCH_INFO_ARM'
+--
+-- -   #VUID-VkDataGraphPipelineOpticalFlowDispatchInfoARM-flags-parameter#
+--     If @flags@ is not @0@, @flags@ /must/ be a valid combination of
+--     'DataGraphOpticalFlowExecuteFlagBitsARM' values
+--
 -- == Structure Chaining
 --
 -- [<https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#fundamentals-validusage-pNext Extends the structure>]
@@ -1326,10 +1342,6 @@ instance Zero DataGraphPipelineOpticalFlowCreateInfoARM where
 data DataGraphPipelineOpticalFlowDispatchInfoARM = DataGraphPipelineOpticalFlowDispatchInfoARM
   { -- | @flags@ are the 'DataGraphOpticalFlowExecuteFlagsARM' used for this
     -- command.
-    --
-    -- #VUID-VkDataGraphPipelineOpticalFlowDispatchInfoARM-flags-parameter#
-    -- @flags@ /must/ be a valid combination of
-    -- 'DataGraphOpticalFlowExecuteFlagBitsARM' values
     flags :: DataGraphOpticalFlowExecuteFlagsARM
   , -- | @meanFlowL1NormHint@ is an integer used to hint to the implementation
     -- that the mean L1 norm of flow vectors is expected to be centered around
@@ -1338,13 +1350,6 @@ data DataGraphPipelineOpticalFlowDispatchInfoARM = DataGraphPipelineOpticalFlowD
     -- values may result in different flow vectors and will affect the cost of
     -- computing the flow vectors. A value of 0 means that the application does
     -- not wish to provide a hint.
-    --
-    -- #VUID-VkDataGraphPipelineOpticalFlowDispatchInfoARM-meanFlowL1NormHint-09976#
-    -- @meanFlowL1NormHint@, when different from 0, /must/ be less than or
-    -- equal to the maximum of the width or height of the input image provided
-    -- at pipeline creation time via
-    -- 'DataGraphPipelineOpticalFlowCreateInfoARM'::@width@ or
-    -- 'DataGraphPipelineOpticalFlowCreateInfoARM'::@height@, respectively
     meanFlowL1NormHint :: Word32
   }
   deriving (Typeable, Eq)

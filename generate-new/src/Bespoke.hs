@@ -100,6 +100,7 @@ forceDisabledExtensions =
   , "VK_KHR_video_maintenance2"
   , "VK_KHR_video_decode_vp9"
   , "VK_KHR_video_encode_intra_refresh"
+  , "VK_KHR_video_encode_feedback2"
   , "VK_VALVE_video_encode_rgb_conversion"
     -- C parser can't handle members where type name == member name
   , "VK_SEC_ubm_surface"
@@ -193,6 +194,7 @@ bespokeSchemes spec =
          , micromapUsageCounts
          , cuLaunchSchemes
          , inOutCountWithoutOptionalAttr
+         , callerSizedBuffers
          ]
       <> openXRSchemes
 
@@ -207,6 +209,13 @@ inOutCountWithoutOptionalAttr = BespokeScheme $ \case
     p | "pFaultCounts" <- name p
       , Ptr NonConst t@(TypeName "uint32_t") <- type' p
       -> Just $ InOutCount (Normal t)
+    _ -> Nothing
+  _ -> const Nothing
+
+callerSizedBuffers :: BespokeScheme
+callerSizedBuffers = BespokeScheme $ \case
+  "vkGetShaderInstrumentationValuesARM" -> \case
+    p | "pMetricBlockCount" <- name p -> Just $ Preserve (type' p)
     _ -> Nothing
   _ -> const Nothing
 
@@ -302,7 +311,7 @@ wsiScheme = BespokeScheme $ const $ \case
 dualPurposeBytestrings :: BespokeScheme
 dualPurposeBytestrings = BespokeScheme $ \case
   c
-    | c `elem` ["vkGetPipelineCacheData", "vkGetValidationCacheDataEXT"] -> \case
+    | c `elem` ["vkGetPipelineCacheData", "vkGetValidationCacheDataEXT", "vkGetGpaSessionResultsAMD"] -> \case
       a | (Ptr NonConst Void) <- type' a, "pData" <- name a ->
         Just (Returned ByteString)
       _ -> Nothing

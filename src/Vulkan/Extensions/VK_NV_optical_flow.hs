@@ -1215,9 +1215,6 @@ data OpticalFlowImageFormatInfoNV = OpticalFlowImageFormatInfoNV
     --
     -- #VUID-VkOpticalFlowImageFormatInfoNV-usage-parameter# @usage@ /must/ be
     -- a valid combination of 'OpticalFlowUsageFlagBitsNV' values
-    --
-    -- #VUID-VkOpticalFlowImageFormatInfoNV-usage-requiredbitmask# @usage@
-    -- /must/ not be @0@
     usage :: OpticalFlowUsageFlagsNV }
   deriving (Typeable, Eq)
 #if defined(GENERIC_INSTANCES)
@@ -1410,19 +1407,16 @@ instance Zero OpticalFlowImageFormatPropertiesNV where
 --     @outputGridSize@ /must/ be a valid combination of
 --     'OpticalFlowGridSizeFlagBitsNV' values
 --
--- -   #VUID-VkOpticalFlowSessionCreateInfoNV-outputGridSize-requiredbitmask#
---     @outputGridSize@ /must/ not be @0@
---
--- -   #VUID-VkOpticalFlowSessionCreateInfoNV-hintGridSize-parameter#
---     @hintGridSize@ /must/ be a valid combination of
---     'OpticalFlowGridSizeFlagBitsNV' values
+-- -   #VUID-VkOpticalFlowSessionCreateInfoNV-hintGridSize-parameter# If
+--     @hintGridSize@ is not @0@, @hintGridSize@ /must/ be a valid
+--     combination of 'OpticalFlowGridSizeFlagBitsNV' values
 --
 -- -   #VUID-VkOpticalFlowSessionCreateInfoNV-performanceLevel-parameter#
 --     If @performanceLevel@ is not @0@, @performanceLevel@ /must/ be a
 --     valid 'OpticalFlowPerformanceLevelNV' value
 --
--- -   #VUID-VkOpticalFlowSessionCreateInfoNV-flags-parameter# @flags@
---     /must/ be a valid combination of
+-- -   #VUID-VkOpticalFlowSessionCreateInfoNV-flags-parameter# If @flags@
+--     is not @0@, @flags@ /must/ be a valid combination of
 --     'OpticalFlowSessionCreateFlagBitsNV' values
 --
 -- = See Also
@@ -1649,8 +1643,9 @@ instance Zero OpticalFlowSessionCreatePrivateDataInfoNV where
 -- -   #VUID-VkOpticalFlowExecuteInfoNV-pNext-pNext# @pNext@ /must/ be
 --     @NULL@
 --
--- -   #VUID-VkOpticalFlowExecuteInfoNV-flags-parameter# @flags@ /must/ be
---     a valid combination of 'OpticalFlowExecuteFlagBitsNV' values
+-- -   #VUID-VkOpticalFlowExecuteInfoNV-flags-parameter# If @flags@ is not
+--     @0@, @flags@ /must/ be a valid combination of
+--     'OpticalFlowExecuteFlagBitsNV' values
 --
 -- -   #VUID-VkOpticalFlowExecuteInfoNV-pRegions-parameter# If
 --     @regionCount@ is not @0@, @pRegions@ /must/ be a valid pointer to an

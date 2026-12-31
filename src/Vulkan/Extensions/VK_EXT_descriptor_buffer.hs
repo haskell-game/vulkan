@@ -793,10 +793,25 @@ foreign import ccall
 --     and @pDescriptorInfo->data.pCombinedImageSampler@ has an @imageView@
 --     member that was created with a
 --     'Vulkan.Core11.Promoted_From_VK_KHR_sampler_ycbcr_conversion.SamplerYcbcrConversionInfo'
---     structure in its @pNext@ chain, @dataSize@ /must/ equal the size of
+--     structure without an
+--     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#memory-external-android-hardware-buffer-external-formats Android external format>
+--     in its @pNext@ chain, @dataSize@ /must/ equal the size of
 --     'PhysicalDeviceDescriptorBufferPropertiesEXT'::@combinedImageSamplerDescriptorSize@
 --     times
 --     'Vulkan.Core11.Promoted_From_VK_KHR_sampler_ycbcr_conversion.SamplerYcbcrConversionImageFormatProperties'::@combinedImageSamplerDescriptorCount@
+--
+-- -   #VUID-vkGetDescriptorEXT-pDescriptorInfo-12521# If
+--     @pDescriptorInfo->type@ is
+--     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER'
+--     and @pDescriptorInfo->data.pCombinedImageSampler@ has an @imageView@
+--     member that was created with a
+--     'Vulkan.Core11.Promoted_From_VK_KHR_sampler_ycbcr_conversion.SamplerYcbcrConversionInfo'
+--     structure with an
+--     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#memory-external-android-hardware-buffer-external-formats Android external format>
+--     in its @pNext@ chain, @dataSize@ /must/ equal the size of
+--     'PhysicalDeviceDescriptorBufferPropertiesEXT'::@combinedImageSamplerDescriptorSize@
+--     times
+--     'Vulkan.Core14.Promoted_From_VK_KHR_maintenance6.PhysicalDeviceMaintenance6Properties'::@maxCombinedImageSamplerDescriptorCount@
 --
 -- -   #VUID-vkGetDescriptorEXT-pDescriptorInfo-09507# If
 --     @pDescriptorInfo->type@ is
@@ -3025,6 +3040,20 @@ instance Zero DescriptorBufferBindingPushDescriptorBufferHandleEXT where
 --     alignment requirement as determined by
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#limits-minTexelBufferOffsetAlignment minTexelBufferOffsetAlignment>
 --
+-- -   #VUID-VkDescriptorGetInfoEXT-type-12492# If @type@ is
+--     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_UNIFORM_BUFFER'
+--     and @pUniformBuffer->address@ is not 0, @pUniformBuffer->range@
+--     /must/ be less than or equal to
+--     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#limits-maxUniformBufferRange maxUniformBufferRange>
+--
+-- -   #VUID-VkDescriptorGetInfoEXT-type-12493# If @type@ is
+--     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_STORAGE_BUFFER',
+--     the
+--     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#features-shader64BitIndexing shader64BitIndexing>
+--     feature is not enabled, and @pUniformBuffer->address@ is not 0,
+--     @pStorageBuffer->range@ /must/ be less than or equal to
+--     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#limits-maxStorageBufferRange maxStorageBufferRange>
+--
 -- == Valid Usage (Implicit)
 --
 -- -   #VUID-VkDescriptorGetInfoEXT-sType-sType# @sType@ /must/ be
@@ -3449,6 +3478,17 @@ instance Zero SamplerCaptureDescriptorDataInfoEXT where
 --     @accelerationStructure@ /must/ be
 --     'Vulkan.Core10.APIConstants.NULL_HANDLE'
 --
+-- -   #VUID-VkAccelerationStructureCaptureDescriptorDataInfoEXT-None-12430#
+--     If the
+--     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#features-accelerationStructure accelerationStructure>
+--     feature is not enabled, @accelerationStructure@ /must/ be
+--     'Vulkan.Core10.APIConstants.NULL_HANDLE'
+--
+-- -   #VUID-VkAccelerationStructureCaptureDescriptorDataInfoEXT-accelerationStructureNV-12431#
+--     If the @VK_NV_ray_tracing extension@ is not enabled, then
+--     @accelerationStructureNV@ /must/ be
+--     'Vulkan.Core10.APIConstants.NULL_HANDLE'
+--
 -- == Valid Usage (Implicit)
 --
 -- -   #VUID-VkAccelerationStructureCaptureDescriptorDataInfoEXT-sType-sType#
@@ -3542,16 +3582,15 @@ instance Zero AccelerationStructureCaptureDescriptorDataInfoEXT where
 --
 -- During replay, opaque descriptor capture data /can/ be specified by
 -- adding a 'OpaqueCaptureDescriptorDataCreateInfoEXT' structure to the
--- relevant @pNext@ chain of a 'Vulkan.Core10.Buffer.BufferCreateInfo',
--- 'Vulkan.Core10.Image.ImageCreateInfo',
--- 'Vulkan.Core10.ImageView.ImageViewCreateInfo',
--- 'Vulkan.Core10.Sampler.SamplerCreateInfo',
+-- relevant @pNext@ chain of a
+-- 'Vulkan.Extensions.VK_KHR_acceleration_structure.AccelerationStructureCreateInfoKHR',
+-- 'Vulkan.Extensions.VK_NV_ray_tracing.AccelerationStructureCreateInfoNV',
 -- 'Vulkan.Extensions.VK_ARM_tensors.TensorCreateInfoARM',
 -- 'Vulkan.Extensions.VK_ARM_tensors.TensorViewCreateInfoARM',
--- 'Vulkan.Extensions.VK_NV_ray_tracing.AccelerationStructureCreateInfoNV'
--- or
--- 'Vulkan.Extensions.VK_KHR_acceleration_structure.AccelerationStructureCreateInfoKHR'
--- structure.
+-- 'Vulkan.Core10.Buffer.BufferCreateInfo',
+-- 'Vulkan.Core10.Image.ImageCreateInfo',
+-- 'Vulkan.Core10.ImageView.ImageViewCreateInfo', or
+-- 'Vulkan.Core10.Sampler.SamplerCreateInfo' structure.
 --
 -- When providing opaque capture data for an image, if the @pNext@ chain of
 -- 'Vulkan.Core10.Image.ImageCreateInfo' or

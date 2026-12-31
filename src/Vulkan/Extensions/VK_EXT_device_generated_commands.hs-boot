@@ -27,7 +27,10 @@
 --             
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#versions-1.2 Vulkan Version 1.2>
 --          and
---         
+--             
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_KHR_extended_flags VK_KHR_extended_flags>
+--              or
+--             
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_KHR_maintenance5 VK_KHR_maintenance5>
 --     or
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#versions-1.3 Vulkan Version 1.3>
@@ -57,8 +60,9 @@
 --         @VK_KHR_buffer_device_address@ or Vulkan 1.2 for the ability to
 --         bind vertex and index buffers on the device.
 --
---     -   This extension requires @VK_KHR_maintenance5@ for the ability to
---         use VkPipelineCreateFlags2KHR.
+--     -   This extension requires @VK_KHR_extended_flags@ or
+--         @VK_KHR_maintenance5@ for the ability to use
+--         VkPipelineCreateFlags2KHR.
 --
 --     -   This extension interacts with @VK_NV_mesh_shader@. If the latter
 --         extension is not supported, remove the command tokens to

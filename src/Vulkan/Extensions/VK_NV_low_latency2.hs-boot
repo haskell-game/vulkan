@@ -15,7 +15,7 @@
 --     506
 --
 -- [__Revision__]
---     2
+--     3
 --
 -- [__Ratification Status__]
 --     Not ratified
@@ -41,7 +41,7 @@
 -- == Other Extension Metadata
 --
 -- [__Last Modified Date__]
---     2023-09-25
+--     2026-08-12
 --
 -- [__Contributors__]
 --
@@ -54,6 +54,8 @@
 --     -   James Jones, NVIDIA
 --
 --     -   Eric Sullivan, NVIDIA
+--
+--     -   Will Campbell, NVIDIA
 --
 -- == New Commands
 --
@@ -150,6 +152,17 @@
 -- Low Latency 2 does not support device groups.
 --
 -- == Version History
+--
+-- -   Revision 3, 2026-04-20 (Will Campbell)
+--
+--     -   Clarify frame attribution behavior. The details clarified in
+--         this revision describe behavior consistent with implementations
+--         advertising older revisions of this extension, with one
+--         exception: explicit submission attribution via
+--         'LatencySubmissionPresentIdNV' is only respected by
+--         implementations advertising revision 3 or higher. Applications
+--         should verify that the implementation advertises at least
+--         revision 3 before relying on this behavior.
 --
 -- -   Revision 2, 2023-11-15 (Charles Hansen)
 --

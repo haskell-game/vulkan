@@ -405,8 +405,8 @@ importSemaphoreFdKHR device importSemaphoreFdInfo = liftIO . evalContT $ do
 -- -   #VUID-VkImportSemaphoreFdInfoKHR-semaphore-parameter# @semaphore@
 --     /must/ be a valid 'Vulkan.Core10.Handles.Semaphore' handle
 --
--- -   #VUID-VkImportSemaphoreFdInfoKHR-flags-parameter# @flags@ /must/ be
---     a valid combination of
+-- -   #VUID-VkImportSemaphoreFdInfoKHR-flags-parameter# If @flags@ is not
+--     @0@, @flags@ /must/ be a valid combination of
 --     'Vulkan.Core11.Enums.SemaphoreImportFlagBits.SemaphoreImportFlagBits'
 --     values
 --

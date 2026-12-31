@@ -467,8 +467,8 @@ importSemaphoreWin32HandleKHR device
 --     @semaphore@ /must/ be a valid 'Vulkan.Core10.Handles.Semaphore'
 --     handle
 --
--- -   #VUID-VkImportSemaphoreWin32HandleInfoKHR-flags-parameter# @flags@
---     /must/ be a valid combination of
+-- -   #VUID-VkImportSemaphoreWin32HandleInfoKHR-flags-parameter# If
+--     @flags@ is not @0@, @flags@ /must/ be a valid combination of
 --     'Vulkan.Core11.Enums.SemaphoreImportFlagBits.SemaphoreImportFlagBits'
 --     values
 --

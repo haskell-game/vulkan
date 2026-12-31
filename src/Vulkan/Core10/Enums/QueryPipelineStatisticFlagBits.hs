@@ -94,7 +94,12 @@ type QueryPipelineStatisticFlags = QueryPipelineStatisticFlagBits
 --     satisfy the following conditions:
 --
 --     -   If at least one vertex of the input primitive lies inside the
---         clipping volume, the counter is incremented by one or more.
+--         clipping volume, and either the primitive is not rasterized
+--         according to the
+--         <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#primsrast-polygons-basic Basic Polygon Rasterization>
+--         rules, or at least one sample point for a fragment lies within
+--         the rasterized triangle according to those rules, the counter is
+--         incremented by one or more.
 --
 --     -   Otherwise, the counter is incremented by zero or more.
 --

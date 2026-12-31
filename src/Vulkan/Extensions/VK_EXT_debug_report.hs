@@ -681,9 +681,6 @@ foreign import ccall
 -- -   #VUID-vkDebugReportMessageEXT-flags-parameter# @flags@ /must/ be a
 --     valid combination of 'DebugReportFlagBitsEXT' values
 --
--- -   #VUID-vkDebugReportMessageEXT-flags-requiredbitmask# @flags@ /must/
---     not be @0@
---
 -- -   #VUID-vkDebugReportMessageEXT-objectType-parameter# @objectType@
 --     /must/ be a valid 'DebugReportObjectTypeEXT' value
 --
@@ -789,6 +786,19 @@ pattern DEBUG_REPORT_OBJECT_TYPE_VALIDATION_CACHE_EXT = DEBUG_REPORT_OBJECT_TYPE
 -- A callback may be called from multiple threads simultaneously (if the
 -- application is making Vulkan calls from multiple threads).
 --
+-- == Valid Usage (Implicit)
+--
+-- -   #VUID-VkDebugReportCallbackCreateInfoEXT-sType-sType# @sType@ /must/
+--     be
+--     'Vulkan.Core10.Enums.StructureType.STRUCTURE_TYPE_DEBUG_REPORT_CALLBACK_CREATE_INFO_EXT'
+--
+-- -   #VUID-VkDebugReportCallbackCreateInfoEXT-flags-parameter# If @flags@
+--     is not @0@, @flags@ /must/ be a valid combination of
+--     'DebugReportFlagBitsEXT' values
+--
+-- -   #VUID-VkDebugReportCallbackCreateInfoEXT-pfnCallback-parameter#
+--     @pfnCallback@ /must/ be a valid 'PFN_vkDebugReportCallbackEXT' value
+--
 -- == Structure Chaining
 --
 -- [<https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#fundamentals-validusage-pNext Extends the structure>]
@@ -805,14 +815,8 @@ pattern DEBUG_REPORT_OBJECT_TYPE_VALIDATION_CACHE_EXT = DEBUG_REPORT_OBJECT_TYPE
 data DebugReportCallbackCreateInfoEXT = DebugReportCallbackCreateInfoEXT
   { -- | @flags@ is a bitmask of 'DebugReportFlagBitsEXT' specifying which
     -- event(s) will cause this callback to be called.
-    --
-    -- #VUID-VkDebugReportCallbackCreateInfoEXT-flags-parameter# @flags@ /must/
-    -- be a valid combination of 'DebugReportFlagBitsEXT' values
     flags :: DebugReportFlagsEXT
   , -- | @pfnCallback@ is the application callback function to call.
-    --
-    -- #VUID-VkDebugReportCallbackCreateInfoEXT-pfnCallback-parameter#
-    -- @pfnCallback@ /must/ be a valid 'PFN_vkDebugReportCallbackEXT' value
     pfnCallback :: PFN_vkDebugReportCallbackEXT
   , -- | @pUserData@ is NULL or an application-defined user data pointer to be
     -- passed to the callback.

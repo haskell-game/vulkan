@@ -471,9 +471,9 @@ cmdEndConditionalRenderingEXT commandBuffer = liftIO $ do
 -- -   #VUID-VkConditionalRenderingBeginInfoEXT-buffer-parameter# @buffer@
 --     /must/ be a valid 'Vulkan.Core10.Handles.Buffer' handle
 --
--- -   #VUID-VkConditionalRenderingBeginInfoEXT-flags-parameter# @flags@
---     /must/ be a valid combination of 'ConditionalRenderingFlagBitsEXT'
---     values
+-- -   #VUID-VkConditionalRenderingBeginInfoEXT-flags-parameter# If @flags@
+--     is not @0@, @flags@ /must/ be a valid combination of
+--     'ConditionalRenderingFlagBitsEXT' values
 --
 -- = See Also
 --

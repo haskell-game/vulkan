@@ -129,7 +129,11 @@ parseSpec bs = do
           <$> parseFuncPointers enabledTypes
         typeAliases      <- V.filter ((`V.notElem` disabledTypeAliasNames) . aName)
           <$> parseTypeAliases ["handle", "enum", "bitmask", "struct"] enabledTypes
-        unsizedStructs <- V.filter ((`V.notElem` disabledTypeNames) . sName)
+        let withoutDisabledExtends s = s
+              { sExtends = V.filter (`V.notElem` disabledTypeNames) (sExtends s)
+              }
+        unsizedStructs <- V.map withoutDisabledExtends
+          .   V.filter ((`V.notElem` disabledTypeNames) . sName)
           <$> parseStructs typeAliases enabledTypes
         unsizedUnions <- V.filter ((`V.notElem` disabledTypeNames) . sName)
           <$> parseUnions typeAliases enabledTypes
@@ -1365,8 +1369,6 @@ isForbidden n =
     -- https://github.com/KhronosGroup/Vulkan-Docs/pull/1556
     , "VkSemaphoreCreateFlagBits"
     , "VkShaderModuleCreateFlagBits"
-    , "VkPrivateDataSlotCreateFlagBits"
-    , "VkPrivateDataSlotCreateFlagBitsEXT"
     , "VkImageFormatConstraintsFlagBitsFUCHSIA"
     -- VulkanSC
     -- , "PFN_vkFaultCallbackFunction"

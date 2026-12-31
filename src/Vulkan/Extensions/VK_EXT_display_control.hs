@@ -756,8 +756,9 @@ instance Zero DisplayEventInfoEXT where
 -- -   #VUID-VkSwapchainCounterCreateInfoEXT-sType-sType# @sType@ /must/ be
 --     'Vulkan.Core10.Enums.StructureType.STRUCTURE_TYPE_SWAPCHAIN_COUNTER_CREATE_INFO_EXT'
 --
--- -   #VUID-VkSwapchainCounterCreateInfoEXT-surfaceCounters-parameter#
---     @surfaceCounters@ /must/ be a valid combination of
+-- -   #VUID-VkSwapchainCounterCreateInfoEXT-surfaceCounters-parameter# If
+--     @surfaceCounters@ is not @0@, @surfaceCounters@ /must/ be a valid
+--     combination of
 --     'Vulkan.Extensions.VK_EXT_display_surface_counter.SurfaceCounterFlagBitsEXT'
 --     values
 --

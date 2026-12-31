@@ -622,8 +622,8 @@ waitForFencesSafe = waitForFencesSafeOrUnsafe mkVkWaitForFencesSafe
 -- -   #VUID-VkFenceCreateInfo-sType-unique# The @sType@ value of each
 --     structure in the @pNext@ chain /must/ be unique
 --
--- -   #VUID-VkFenceCreateInfo-flags-parameter# @flags@ /must/ be a valid
---     combination of
+-- -   #VUID-VkFenceCreateInfo-flags-parameter# If @flags@ is not @0@,
+--     @flags@ /must/ be a valid combination of
 --     'Vulkan.Core10.Enums.FenceCreateFlagBits.FenceCreateFlagBits' values
 --
 -- = See Also

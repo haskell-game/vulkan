@@ -313,8 +313,8 @@ foreign import ccall
 -- -   #VUID-vkResetCommandPool-commandPool-parameter# @commandPool@ /must/
 --     be a valid 'Vulkan.Core10.Handles.CommandPool' handle
 --
--- -   #VUID-vkResetCommandPool-flags-parameter# @flags@ /must/ be a valid
---     combination of
+-- -   #VUID-vkResetCommandPool-flags-parameter# If @flags@ is not @0@,
+--     @flags@ /must/ be a valid combination of
 --     'Vulkan.Core10.Enums.CommandPoolResetFlagBits.CommandPoolResetFlagBits'
 --     values
 --
@@ -425,8 +425,8 @@ resetCommandPool device commandPool flags = liftIO $ do
 -- -   #VUID-VkCommandPoolCreateInfo-sType-unique# The @sType@ value of
 --     each structure in the @pNext@ chain /must/ be unique
 --
--- -   #VUID-VkCommandPoolCreateInfo-flags-parameter# @flags@ /must/ be a
---     valid combination of
+-- -   #VUID-VkCommandPoolCreateInfo-flags-parameter# If @flags@ is not
+--     @0@, @flags@ /must/ be a valid combination of
 --     'Vulkan.Core10.Enums.CommandPoolCreateFlagBits.CommandPoolCreateFlagBits'
 --     values
 --

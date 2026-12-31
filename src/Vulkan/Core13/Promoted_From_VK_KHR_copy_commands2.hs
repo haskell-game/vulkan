@@ -118,10 +118,7 @@ foreign import ccall
 --
 -- Each source region specified by @pCopyBufferInfo->pRegions@ is copied
 -- from the source buffer to the destination region of the destination
--- buffer. If any of the specified regions in @pCopyBufferInfo->srcBuffer@
--- overlaps in memory with any of the specified regions in
--- @pCopyBufferInfo->dstBuffer@, values read from those overlapping regions
--- are undefined.
+-- buffer.
 --
 -- == Valid Usage
 --
@@ -325,6 +322,17 @@ foreign import ccall
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#resources-image-format-features format features>
 --     of @dstImage@ /must/ contain
 --     'Vulkan.Core13.Enums.FormatFeatureFlags2.FORMAT_FEATURE_2_STENCIL_COPY_ON_TRANSFER_QUEUE_BIT_KHR'
+--
+-- -   #VUID-vkCmdCopyImage2-commandBuffer-12449# If the queue family used
+--     to create the 'Vulkan.Core10.Handles.CommandPool' which
+--     @commandBuffer@ was allocated from does not support
+--     'Vulkan.Core10.Enums.QueueFlagBits.QUEUE_GRAPHICS_BIT' and
+--     @srcSubresource.aspectMask@ or @dstSubresource.aspectMask@ of any
+--     element of @pCopyImageInfo->pRegions@ contain
+--     'Vulkan.Core10.Enums.ImageAspectFlagBits.IMAGE_ASPECT_DEPTH_BIT' or
+--     'Vulkan.Core10.Enums.ImageAspectFlagBits.IMAGE_ASPECT_STENCIL_BIT',
+--     then both @srcImage@ and @dstImage@ /must/ have a sample count equal
+--     to 'Vulkan.Core10.Enums.SampleCountFlagBits.SAMPLE_COUNT_1_BIT'
 --
 -- -   #VUID-vkCmdCopyImage2-commandBuffer-10218# If the queue family used
 --     to create the 'Vulkan.Core10.Handles.CommandPool' which
@@ -1748,9 +1756,13 @@ instance Zero ImageResolve2 where
 --     element of @pRegions@ /must/ be less than or equal to the size of
 --     @dstBuffer@ minus @dstOffset@
 --
--- -   #VUID-VkCopyBufferInfo2-pRegions-00117# The union of the source
---     regions, and the union of the destination regions, specified by the
---     elements of @pRegions@, /must/ not overlap in memory
+-- -   #VUID-VkCopyBufferInfo2-pRegions-00117# Each memory location
+--     accessed by this command /must/ not be accessed by both a source
+--     region and a destination region
+--
+-- -   #VUID-VkCopyBufferInfo2-pRegions-12482# Each memory location
+--     accessed by this command /must/ not be accessed by more than one
+--     destination region
 --
 -- -   #VUID-VkCopyBufferInfo2-srcBuffer-00118# @srcBuffer@ /must/ have
 --     been created with the
@@ -1859,9 +1871,16 @@ instance Zero CopyBufferInfo2 where
 --
 -- == Valid Usage
 --
--- -   #VUID-VkCopyImageInfo2-pRegions-00124# The union of all source
---     regions, and the union of all destination regions, specified by the
---     elements of @pRegions@, /must/ not overlap in memory
+-- -   #VUID-VkCopyImageInfo2-pRegions-00124# Each memory location accessed
+--     by this command /must/ not be accessed by both a source region and a
+--     destination region, as specified by @pRegions@ and accessed
+--     according to
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#copies-images-addressing Copy Image Addressing>
+--
+-- -   #VUID-VkCopyImageInfo2-pRegions-12484# Each memory location accessed
+--     by this command /must/ not be accessed by more than one destination
+--     region, as specified by @pRegions@ and accessed according to
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#copies-images-addressing Copy Image Addressing>
 --
 -- -   #VUID-VkCopyImageInfo2-srcImage-01995# The
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#resources-image-format-features format features>
@@ -2497,9 +2516,10 @@ instance Zero CopyImageInfo2 where
 --     created with a signed integer 'Vulkan.Core10.Enums.Format.Format'
 --
 -- -   #VUID-VkBlitImageInfo2-srcImage-00230# If either of @srcImage@ or
---     @dstImage@ was created with an unsigned integer
+--     @dstImage@ was created with an unsigned integer color
 --     'Vulkan.Core10.Enums.Format.Format', the other /must/ also have been
---     created with an unsigned integer 'Vulkan.Core10.Enums.Format.Format'
+--     created with an unsigned integer color
+--     'Vulkan.Core10.Enums.Format.Format'
 --
 -- -   #VUID-VkBlitImageInfo2-srcImage-00231# If either of @srcImage@ or
 --     @dstImage@ was created with a depth\/stencil format, the other
@@ -2663,6 +2683,15 @@ instance Zero CopyImageInfo2 where
 --     'Vulkan.Core10.Enums.ImageType.IMAGE_TYPE_2D', then for each element
 --     of @pRegions@, @dstOffsets@[0].z /must/ be @0@ and @dstOffsets@[1].z
 --     /must/ be @1@
+--
+-- -   #VUID-VkBlitImageInfo2-dstOffsets-12518# @dstOffsets@[0].x /must/
+--     not be equal to @dstOffsets@[1].x
+--
+-- -   #VUID-VkBlitImageInfo2-dstOffsets-12519# @dstOffsets@[0].y /must/
+--     not be equal to @dstOffsets@[1].y
+--
+-- -   #VUID-VkBlitImageInfo2-dstOffsets-12520# @dstOffsets@[0].z /must/
+--     not be equal to @dstOffsets@[1].z
 --
 -- -   #VUID-VkBlitImageInfo2-pRegions-04561# If any element of @pRegions@
 --     contains
@@ -2876,9 +2905,17 @@ instance es ~ '[] => Zero (BlitImageInfo2 es) where
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#copies-buffers-images-addressing Buffer and Image Addressing>,
 --     for each element of @pRegions@
 --
--- -   #VUID-VkCopyBufferToImageInfo2-pRegions-00173# The union of all
---     source regions, and the union of all destination regions, specified
---     by the elements of @pRegions@, /must/ not overlap in memory
+-- -   #VUID-VkCopyBufferToImageInfo2-pRegions-00173# Each memory location
+--     accessed by this command /must/ not be accessed by both a source
+--     region and a destination region, as specified in @pRegions@ and
+--     accessed according to
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#copies-buffers-images-addressing Buffer and Image Addressing>
+--
+-- -   #VUID-VkCopyBufferToImageInfo2-pRegions-12483# Each memory location
+--     accessed by this command /must/ not be accessed by more than one
+--     destination region, as specified by @pRegions@ and accessed
+--     according to
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#copies-buffers-images-addressing Buffer and Image Addressing>
 --
 -- -   #VUID-VkCopyBufferToImageInfo2-srcBuffer-00174# @srcBuffer@ /must/
 --     have been created with the
@@ -3309,9 +3346,17 @@ instance Zero CopyBufferToImageInfo2 where
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#copies-buffers-images-addressing Buffer and Image Addressing>,
 --     for each element of @pRegions@
 --
--- -   #VUID-VkCopyImageToBufferInfo2-pRegions-00184# The union of all
---     source regions, and the union of all destination regions, specified
---     by the elements of @pRegions@, /must/ not overlap in memory
+-- -   #VUID-VkCopyImageToBufferInfo2-pRegions-00184# Each memory location
+--     accessed by this command /must/ not be accessed by both a source
+--     region and a destination region, as specified in @pRegions@ and
+--     accessed according to
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#copies-buffers-images-addressing Buffer and Image Addressing>
+--
+-- -   #VUID-VkCopyImageToBufferInfo2-pRegions-12485# Each memory location
+--     accessed by this command /must/ not be accessed by more than one
+--     destination region, as specified by @pRegions@ and accessed
+--     according to
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#copies-buffers-images-addressing Buffer and Image Addressing>
 --
 -- -   #VUID-VkCopyImageToBufferInfo2-srcImage-00186# @srcImage@ /must/
 --     have been created with the
@@ -4001,7 +4046,7 @@ instance Zero CopyImageToBufferInfo2 where
 -- -   #VUID-VkResolveImageInfo2-srcImage-10991# If @srcImage@ has a
 --     depth-stencil format, and both a depth aspect and stencil aspect is
 --     referenced by @pRegions@, and
---     'Vulkan.Core12.Promoted_From_VK_KHR_depth_stencil_resolve.PhysicalDeviceDepthStencilResolveProperties'::@indepdendentResolve@
+--     'Vulkan.Core12.Promoted_From_VK_KHR_depth_stencil_resolve.PhysicalDeviceDepthStencilResolveProperties'::@independentResolve@
 --     is 'Vulkan.Core10.FundamentalTypes.FALSE',
 --     'Vulkan.Extensions.VK_KHR_maintenance10.ResolveImageModeInfoKHR'::@resolveMode@
 --     /must/ be equal to
@@ -4010,7 +4055,7 @@ instance Zero CopyImageToBufferInfo2 where
 -- -   #VUID-VkResolveImageInfo2-srcImage-10992# If @srcImage@ has a
 --     depth-stencil format containing both a depth aspect and stencil
 --     aspect, and
---     'Vulkan.Core12.Promoted_From_VK_KHR_depth_stencil_resolve.PhysicalDeviceDepthStencilResolveProperties'::@indepdendentResolveNone@
+--     'Vulkan.Core12.Promoted_From_VK_KHR_depth_stencil_resolve.PhysicalDeviceDepthStencilResolveProperties'::@independentResolveNone@
 --     is 'Vulkan.Core10.FundamentalTypes.FALSE', every element of
 --     @pRegions@ /must/ contain both depth and stencil aspects
 --

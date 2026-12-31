@@ -43,6 +43,29 @@ import Vulkan.Core10.APIConstants (pattern QUEUE_FAMILY_EXTERNAL)
 -- @handleTypes@ field must be included in the creation parameters for an
 -- image that will be bound to memory that is either exported or imported.
 --
+-- = Description
+--
+-- -   @sType@ is a 'Vulkan.Core10.Enums.StructureType.StructureType' value
+--     identifying this structure.
+--
+-- -   @pNext@ is @NULL@ or a pointer to a structure extending this
+--     structure.
+--
+-- -   @handleTypes@ is zero or a bitmask of
+--     'Vulkan.Core11.Enums.ExternalMemoryHandleTypeFlagBits.ExternalMemoryHandleTypeFlagBits'
+--     specifying one or more external memory handle types.
+--
+-- == Valid Usage (Implicit)
+--
+-- -   #VUID-VkExternalMemoryImageCreateInfo-sType-sType# @sType@ /must/ be
+--     'Vulkan.Core10.Enums.StructureType.STRUCTURE_TYPE_EXTERNAL_MEMORY_IMAGE_CREATE_INFO'
+--
+-- -   #VUID-VkExternalMemoryImageCreateInfo-handleTypes-parameter# If
+--     @handleTypes@ is not @0@, @handleTypes@ /must/ be a valid
+--     combination of
+--     'Vulkan.Core11.Enums.ExternalMemoryHandleTypeFlagBits.ExternalMemoryHandleTypeFlagBits'
+--     values
+--
 -- == Structure Chaining
 --
 -- [<https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#fundamentals-validusage-pNext Extends the structure>]
@@ -56,14 +79,7 @@ import Vulkan.Core10.APIConstants (pattern QUEUE_FAMILY_EXTERNAL)
 -- 'Vulkan.Core11.Enums.ExternalMemoryHandleTypeFlagBits.ExternalMemoryHandleTypeFlags',
 -- 'Vulkan.Core10.Enums.StructureType.StructureType'
 data ExternalMemoryImageCreateInfo = ExternalMemoryImageCreateInfo
-  { -- | @handleTypes@ is zero or a bitmask of
-    -- 'Vulkan.Core11.Enums.ExternalMemoryHandleTypeFlagBits.ExternalMemoryHandleTypeFlagBits'
-    -- specifying one or more external memory handle types.
-    --
-    -- #VUID-VkExternalMemoryImageCreateInfo-handleTypes-parameter#
-    -- @handleTypes@ /must/ be a valid combination of
-    -- 'Vulkan.Core11.Enums.ExternalMemoryHandleTypeFlagBits.ExternalMemoryHandleTypeFlagBits'
-    -- values
+  { -- No documentation found for Nested "VkExternalMemoryImageCreateInfo" "handleTypes"
     handleTypes :: ExternalMemoryHandleTypeFlags }
   deriving (Typeable, Eq)
 #if defined(GENERIC_INSTANCES)
@@ -111,6 +127,30 @@ instance Zero ExternalMemoryImageCreateInfo where
 -- @handleTypes@ field must be included in the creation parameters for a
 -- buffer that will be bound to memory that is either exported or imported.
 --
+-- = Description
+--
+-- -   @sType@ is a 'Vulkan.Core10.Enums.StructureType.StructureType' value
+--     identifying this structure.
+--
+-- -   @pNext@ is @NULL@ or a pointer to a structure extending this
+--     structure.
+--
+-- -   @handleTypes@ is zero or a bitmask of
+--     'Vulkan.Core11.Enums.ExternalMemoryHandleTypeFlagBits.ExternalMemoryHandleTypeFlagBits'
+--     specifying one or more external memory handle types.
+--
+-- == Valid Usage (Implicit)
+--
+-- -   #VUID-VkExternalMemoryBufferCreateInfo-sType-sType# @sType@ /must/
+--     be
+--     'Vulkan.Core10.Enums.StructureType.STRUCTURE_TYPE_EXTERNAL_MEMORY_BUFFER_CREATE_INFO'
+--
+-- -   #VUID-VkExternalMemoryBufferCreateInfo-handleTypes-parameter# If
+--     @handleTypes@ is not @0@, @handleTypes@ /must/ be a valid
+--     combination of
+--     'Vulkan.Core11.Enums.ExternalMemoryHandleTypeFlagBits.ExternalMemoryHandleTypeFlagBits'
+--     values
+--
 -- == Structure Chaining
 --
 -- [<https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#fundamentals-validusage-pNext Extends the structure>]
@@ -124,14 +164,7 @@ instance Zero ExternalMemoryImageCreateInfo where
 -- 'Vulkan.Core11.Enums.ExternalMemoryHandleTypeFlagBits.ExternalMemoryHandleTypeFlags',
 -- 'Vulkan.Core10.Enums.StructureType.StructureType'
 data ExternalMemoryBufferCreateInfo = ExternalMemoryBufferCreateInfo
-  { -- | @handleTypes@ is zero or a bitmask of
-    -- 'Vulkan.Core11.Enums.ExternalMemoryHandleTypeFlagBits.ExternalMemoryHandleTypeFlagBits'
-    -- specifying one or more external memory handle types.
-    --
-    -- #VUID-VkExternalMemoryBufferCreateInfo-handleTypes-parameter#
-    -- @handleTypes@ /must/ be a valid combination of
-    -- 'Vulkan.Core11.Enums.ExternalMemoryHandleTypeFlagBits.ExternalMemoryHandleTypeFlagBits'
-    -- values
+  { -- No documentation found for Nested "VkExternalMemoryBufferCreateInfo" "handleTypes"
     handleTypes :: ExternalMemoryHandleTypeFlags }
   deriving (Typeable, Eq)
 #if defined(GENERIC_INSTANCES)
@@ -187,8 +220,9 @@ instance Zero ExternalMemoryBufferCreateInfo where
 -- -   #VUID-VkExportMemoryAllocateInfo-sType-sType# @sType@ /must/ be
 --     'Vulkan.Core10.Enums.StructureType.STRUCTURE_TYPE_EXPORT_MEMORY_ALLOCATE_INFO'
 --
--- -   #VUID-VkExportMemoryAllocateInfo-handleTypes-parameter#
---     @handleTypes@ /must/ be a valid combination of
+-- -   #VUID-VkExportMemoryAllocateInfo-handleTypes-parameter# If
+--     @handleTypes@ is not @0@, @handleTypes@ /must/ be a valid
+--     combination of
 --     'Vulkan.Core11.Enums.ExternalMemoryHandleTypeFlagBits.ExternalMemoryHandleTypeFlagBits'
 --     values
 --

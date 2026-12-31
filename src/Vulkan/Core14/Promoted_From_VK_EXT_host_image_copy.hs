@@ -697,12 +697,7 @@ instance Zero PhysicalDeviceHostImageCopyProperties where
 -- -   #VUID-VkMemoryToImageCopy-pHostPointer-09061# @pHostPointer@ /must/
 --     point to memory that is large enough to contain all memory locations
 --     that are accessed according to
---     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#copies-buffers-images-addressing Buffer and Image Addressing>,
---     for each element of @pRegions@
---
--- -   #VUID-VkMemoryToImageCopy-pRegions-09062# The union of all source
---     regions, and the union of all destination regions, specified by the
---     elements of @pRegions@, /must/ not overlap in memory
+--     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#copies-buffers-images-addressing Buffer and Image Addressing>
 --
 -- -   #VUID-VkMemoryToImageCopy-memoryRowLength-09101# @memoryRowLength@
 --     /must/ be @0@, or greater than or equal to the @width@ member of
@@ -850,12 +845,7 @@ instance Zero MemoryToImageCopy where
 -- -   #VUID-VkImageToMemoryCopy-pHostPointer-09066# @pHostPointer@ /must/
 --     point to memory that is large enough to contain all memory locations
 --     that are accessed according to
---     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#copies-buffers-images-addressing Buffer and Image Addressing>,
---     for each element of @pRegions@
---
--- -   #VUID-VkImageToMemoryCopy-pRegions-09067# The union of all source
---     regions, and the union of all destination regions, specified by the
---     elements of @pRegions@, /must/ not overlap in memory
+--     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#copies-buffers-images-addressing Buffer and Image Addressing>
 --
 -- -   #VUID-VkImageToMemoryCopy-memoryRowLength-09101# @memoryRowLength@
 --     /must/ be @0@, or greater than or equal to the @width@ member of
@@ -1271,6 +1261,18 @@ instance Zero ImageToMemoryCopy where
 --     and then multiplied by the texel block size of @dstImage@ /must/ be
 --     less than or equal to 231-1
 --
+-- -   #VUID-VkCopyMemoryToImageInfo-pRegions-09062# Each memory location
+--     accessed by this command /must/ not be accessed in both a source
+--     region and a destination region, as specified in @pRegions@ and
+--     accessed according to
+--     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#copies-buffers-images-addressing Buffer and Image Addressing>
+--
+-- -   #VUID-VkCopyMemoryToImageInfo-pRegions-12474# Each memory location
+--     accessed by this command /must/ not be accessed in more than one
+--     destination region, as specified by @pRegions@ and accessed
+--     according to
+--     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#copies-buffers-images-addressing Buffer and Image Addressing>
+--
 -- -   #VUID-VkCopyMemoryToImageInfo-dstImageLayout-09059# @dstImageLayout@
 --     /must/ specify the current layout of the image subresources of
 --     @dstImage@ specified in @pRegions@
@@ -1291,8 +1293,8 @@ instance Zero ImageToMemoryCopy where
 --
 -- -   #VUID-VkCopyMemoryToImageInfo-pNext-pNext# @pNext@ /must/ be @NULL@
 --
--- -   #VUID-VkCopyMemoryToImageInfo-flags-parameter# @flags@ /must/ be a
---     valid combination of
+-- -   #VUID-VkCopyMemoryToImageInfo-flags-parameter# If @flags@ is not
+--     @0@, @flags@ /must/ be a valid combination of
 --     'Vulkan.Core14.Enums.HostImageCopyFlagBits.HostImageCopyFlagBits'
 --     values
 --
@@ -1664,6 +1666,18 @@ instance Zero CopyMemoryToImageInfo where
 --     and then multiplied by the texel block size of @srcImage@ /must/ be
 --     less than or equal to 231-1
 --
+-- -   #VUID-VkImageToMemoryCopy-pRegions-09067# Each memory location
+--     accessed by this command /must/ not be accessed in both a source
+--     region and a destination region, as specified in @pRegions@ and
+--     accessed according to
+--     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#copies-buffers-images-addressing Buffer and Image Addressing>
+--
+-- -   #VUID-VkCopyImageToMemoryInfo-pRegions-12475# Each memory location
+--     accessed by this command /must/ not be accessed in more than one
+--     destination region, as specified by @pRegions@ and accessed
+--     according to
+--     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#copies-buffers-images-addressing Buffer and Image Addressing>
+--
 -- -   #VUID-VkCopyImageToMemoryInfo-srcImageLayout-09064# @srcImageLayout@
 --     /must/ specify the current layout of the image subresources of
 --     @srcImage@ specified in @pRegions@
@@ -1684,8 +1698,8 @@ instance Zero CopyMemoryToImageInfo where
 --
 -- -   #VUID-VkCopyImageToMemoryInfo-pNext-pNext# @pNext@ /must/ be @NULL@
 --
--- -   #VUID-VkCopyImageToMemoryInfo-flags-parameter# @flags@ /must/ be a
---     valid combination of
+-- -   #VUID-VkCopyImageToMemoryInfo-flags-parameter# If @flags@ is not
+--     @0@, @flags@ /must/ be a valid combination of
 --     'Vulkan.Core14.Enums.HostImageCopyFlagBits.HostImageCopyFlagBits'
 --     values
 --
@@ -1789,6 +1803,18 @@ instance Zero CopyImageToMemoryInfo where
 -- -   #VUID-VkCopyImageToImageInfo-srcImage-09069# @srcImage@ and
 --     @dstImage@ /must/ have been created with identical image creation
 --     parameters
+--
+-- -   #VUID-VkCopyImageToImageInfo-pRegions-12476# Each memory location
+--     accessed by this command /must/ not be accessed by both a source
+--     region and a destination region, as specified by @pRegions@ and
+--     accessed according to
+--     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#copies-images-addressing Copy Image Addressing>
+--
+-- -   #VUID-VkCopyImageToImageInfo-pRegions-12477# Each memory location
+--     accessed by this command /must/ not be accessed by more than one
+--     destination region, as specified by @pRegions@ and accessed
+--     according to
+--     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#copies-images-addressing Copy Image Addressing>
 --
 -- -   #VUID-VkCopyImageToImageInfo-srcImage-09109# If @srcImage@ is sparse
 --     then all memory ranges accessed by the copy command /must/ be bound
@@ -2299,8 +2325,8 @@ instance Zero CopyImageToMemoryInfo where
 --
 -- -   #VUID-VkCopyImageToImageInfo-pNext-pNext# @pNext@ /must/ be @NULL@
 --
--- -   #VUID-VkCopyImageToImageInfo-flags-parameter# @flags@ /must/ be a
---     valid combination of
+-- -   #VUID-VkCopyImageToImageInfo-flags-parameter# If @flags@ is not @0@,
+--     @flags@ /must/ be a valid combination of
 --     'Vulkan.Core14.Enums.HostImageCopyFlagBits.HostImageCopyFlagBits'
 --     values
 --

@@ -10,11 +10,8 @@ module Vulkan.Core14.Enums.BufferUsageFlags2  ( BufferUsageFlags2
                                                                     , BUFFER_USAGE_2_INDEX_BUFFER_BIT
                                                                     , BUFFER_USAGE_2_VERTEX_BUFFER_BIT
                                                                     , BUFFER_USAGE_2_INDIRECT_BUFFER_BIT
-                                                                    , BUFFER_USAGE_2_PREPROCESS_BUFFER_BIT_EXT
-                                                                    , BUFFER_USAGE_2_MEMORY_DECOMPRESSION_BIT_EXT
-                                                                    , BUFFER_USAGE_2_TILE_MEMORY_BIT_QCOM
-                                                                    , BUFFER_USAGE_2_DATA_GRAPH_FOREIGN_DESCRIPTOR_BIT_ARM
-                                                                    , BUFFER_USAGE_2_COMPRESSED_DATA_DGF1_BIT_AMDX
+                                                                    , BUFFER_USAGE_2_MICROMAP_STORAGE_BIT_EXT
+                                                                    , BUFFER_USAGE_2_MICROMAP_BUILD_INPUT_READ_ONLY_BIT_EXT
                                                                     , BUFFER_USAGE_2_PUSH_DESCRIPTORS_DESCRIPTOR_BUFFER_BIT_EXT
                                                                     , BUFFER_USAGE_2_RESOURCE_DESCRIPTOR_BUFFER_BIT_EXT
                                                                     , BUFFER_USAGE_2_SAMPLER_DESCRIPTOR_BUFFER_BIT_EXT
@@ -28,8 +25,11 @@ module Vulkan.Core14.Enums.BufferUsageFlags2  ( BufferUsageFlags2
                                                                     , BUFFER_USAGE_2_TRANSFORM_FEEDBACK_BUFFER_BIT_EXT
                                                                     , BUFFER_USAGE_2_SHADER_BINDING_TABLE_BIT_KHR
                                                                     , BUFFER_USAGE_2_CONDITIONAL_RENDERING_BIT_EXT
-                                                                    , BUFFER_USAGE_2_MICROMAP_STORAGE_BIT_EXT
-                                                                    , BUFFER_USAGE_2_MICROMAP_BUILD_INPUT_READ_ONLY_BIT_EXT
+                                                                    , BUFFER_USAGE_2_PREPROCESS_BUFFER_BIT_EXT
+                                                                    , BUFFER_USAGE_2_MEMORY_DECOMPRESSION_BIT_EXT
+                                                                    , BUFFER_USAGE_2_TILE_MEMORY_BIT_QCOM
+                                                                    , BUFFER_USAGE_2_DATA_GRAPH_FOREIGN_DESCRIPTOR_BIT_ARM
+                                                                    , BUFFER_USAGE_2_COMPRESSED_DATA_DGF1_BIT_AMDX
                                                                     , BUFFER_USAGE_2_DESCRIPTOR_HEAP_BIT_EXT
                                                                     , BUFFER_USAGE_2_EXECUTION_GRAPH_SCRATCH_BIT_AMDX
                                                                     , BUFFER_USAGE_2_SHADER_DEVICE_ADDRESS_BIT
@@ -231,6 +231,7 @@ type BufferUsageFlags2 = BufferUsageFlagBits2
 --
 -- = See Also
 --
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_KHR_extended_flags VK_KHR_extended_flags>,
 -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_KHR_maintenance5 VK_KHR_maintenance5>,
 -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_VERSION_1_4 VK_VERSION_1_4>,
 -- 'BufferUsageFlags2'
@@ -264,20 +265,11 @@ pattern BUFFER_USAGE_2_VERTEX_BUFFER_BIT = BufferUsageFlagBits2 0x00000000000000
 -- No documentation found for Nested "VkBufferUsageFlagBits2" "VK_BUFFER_USAGE_2_INDIRECT_BUFFER_BIT"
 pattern BUFFER_USAGE_2_INDIRECT_BUFFER_BIT = BufferUsageFlagBits2 0x0000000000000100
 
--- No documentation found for Nested "VkBufferUsageFlagBits2" "VK_BUFFER_USAGE_2_PREPROCESS_BUFFER_BIT_EXT"
-pattern BUFFER_USAGE_2_PREPROCESS_BUFFER_BIT_EXT = BufferUsageFlagBits2 0x0000000080000000
+-- No documentation found for Nested "VkBufferUsageFlagBits2" "VK_BUFFER_USAGE_2_MICROMAP_STORAGE_BIT_EXT"
+pattern BUFFER_USAGE_2_MICROMAP_STORAGE_BIT_EXT = BufferUsageFlagBits2 0x0000000001000000
 
--- No documentation found for Nested "VkBufferUsageFlagBits2" "VK_BUFFER_USAGE_2_MEMORY_DECOMPRESSION_BIT_EXT"
-pattern BUFFER_USAGE_2_MEMORY_DECOMPRESSION_BIT_EXT = BufferUsageFlagBits2 0x0000000100000000
-
--- No documentation found for Nested "VkBufferUsageFlagBits2" "VK_BUFFER_USAGE_2_TILE_MEMORY_BIT_QCOM"
-pattern BUFFER_USAGE_2_TILE_MEMORY_BIT_QCOM = BufferUsageFlagBits2 0x0000000008000000
-
--- No documentation found for Nested "VkBufferUsageFlagBits2" "VK_BUFFER_USAGE_2_DATA_GRAPH_FOREIGN_DESCRIPTOR_BIT_ARM"
-pattern BUFFER_USAGE_2_DATA_GRAPH_FOREIGN_DESCRIPTOR_BIT_ARM = BufferUsageFlagBits2 0x0000000020000000
-
--- No documentation found for Nested "VkBufferUsageFlagBits2" "VK_BUFFER_USAGE_2_COMPRESSED_DATA_DGF1_BIT_AMDX"
-pattern BUFFER_USAGE_2_COMPRESSED_DATA_DGF1_BIT_AMDX = BufferUsageFlagBits2 0x0000000200000000
+-- No documentation found for Nested "VkBufferUsageFlagBits2" "VK_BUFFER_USAGE_2_MICROMAP_BUILD_INPUT_READ_ONLY_BIT_EXT"
+pattern BUFFER_USAGE_2_MICROMAP_BUILD_INPUT_READ_ONLY_BIT_EXT = BufferUsageFlagBits2 0x0000000000800000
 
 -- No documentation found for Nested "VkBufferUsageFlagBits2" "VK_BUFFER_USAGE_2_PUSH_DESCRIPTORS_DESCRIPTOR_BUFFER_BIT_EXT"
 pattern BUFFER_USAGE_2_PUSH_DESCRIPTORS_DESCRIPTOR_BUFFER_BIT_EXT = BufferUsageFlagBits2 0x0000000004000000
@@ -318,11 +310,20 @@ pattern BUFFER_USAGE_2_SHADER_BINDING_TABLE_BIT_KHR = BufferUsageFlagBits2 0x000
 -- No documentation found for Nested "VkBufferUsageFlagBits2" "VK_BUFFER_USAGE_2_CONDITIONAL_RENDERING_BIT_EXT"
 pattern BUFFER_USAGE_2_CONDITIONAL_RENDERING_BIT_EXT = BufferUsageFlagBits2 0x0000000000000200
 
--- No documentation found for Nested "VkBufferUsageFlagBits2" "VK_BUFFER_USAGE_2_MICROMAP_STORAGE_BIT_EXT"
-pattern BUFFER_USAGE_2_MICROMAP_STORAGE_BIT_EXT = BufferUsageFlagBits2 0x0000000001000000
+-- No documentation found for Nested "VkBufferUsageFlagBits2" "VK_BUFFER_USAGE_2_PREPROCESS_BUFFER_BIT_EXT"
+pattern BUFFER_USAGE_2_PREPROCESS_BUFFER_BIT_EXT = BufferUsageFlagBits2 0x0000000080000000
 
--- No documentation found for Nested "VkBufferUsageFlagBits2" "VK_BUFFER_USAGE_2_MICROMAP_BUILD_INPUT_READ_ONLY_BIT_EXT"
-pattern BUFFER_USAGE_2_MICROMAP_BUILD_INPUT_READ_ONLY_BIT_EXT = BufferUsageFlagBits2 0x0000000000800000
+-- No documentation found for Nested "VkBufferUsageFlagBits2" "VK_BUFFER_USAGE_2_MEMORY_DECOMPRESSION_BIT_EXT"
+pattern BUFFER_USAGE_2_MEMORY_DECOMPRESSION_BIT_EXT = BufferUsageFlagBits2 0x0000000100000000
+
+-- No documentation found for Nested "VkBufferUsageFlagBits2" "VK_BUFFER_USAGE_2_TILE_MEMORY_BIT_QCOM"
+pattern BUFFER_USAGE_2_TILE_MEMORY_BIT_QCOM = BufferUsageFlagBits2 0x0000000008000000
+
+-- No documentation found for Nested "VkBufferUsageFlagBits2" "VK_BUFFER_USAGE_2_DATA_GRAPH_FOREIGN_DESCRIPTOR_BIT_ARM"
+pattern BUFFER_USAGE_2_DATA_GRAPH_FOREIGN_DESCRIPTOR_BIT_ARM = BufferUsageFlagBits2 0x0000000020000000
+
+-- No documentation found for Nested "VkBufferUsageFlagBits2" "VK_BUFFER_USAGE_2_COMPRESSED_DATA_DGF1_BIT_AMDX"
+pattern BUFFER_USAGE_2_COMPRESSED_DATA_DGF1_BIT_AMDX = BufferUsageFlagBits2 0x0000000200000000
 
 -- No documentation found for Nested "VkBufferUsageFlagBits2" "VK_BUFFER_USAGE_2_DESCRIPTOR_HEAP_BIT_EXT"
 pattern BUFFER_USAGE_2_DESCRIPTOR_HEAP_BIT_EXT = BufferUsageFlagBits2 0x0000000010000000
@@ -378,24 +379,12 @@ showTableBufferUsageFlagBits2 =
     , "INDIRECT_BUFFER_BIT"
     )
   ,
-    ( BUFFER_USAGE_2_PREPROCESS_BUFFER_BIT_EXT
-    , "PREPROCESS_BUFFER_BIT_EXT"
+    ( BUFFER_USAGE_2_MICROMAP_STORAGE_BIT_EXT
+    , "MICROMAP_STORAGE_BIT_EXT"
     )
   ,
-    ( BUFFER_USAGE_2_MEMORY_DECOMPRESSION_BIT_EXT
-    , "MEMORY_DECOMPRESSION_BIT_EXT"
-    )
-  ,
-    ( BUFFER_USAGE_2_TILE_MEMORY_BIT_QCOM
-    , "TILE_MEMORY_BIT_QCOM"
-    )
-  ,
-    ( BUFFER_USAGE_2_DATA_GRAPH_FOREIGN_DESCRIPTOR_BIT_ARM
-    , "DATA_GRAPH_FOREIGN_DESCRIPTOR_BIT_ARM"
-    )
-  ,
-    ( BUFFER_USAGE_2_COMPRESSED_DATA_DGF1_BIT_AMDX
-    , "COMPRESSED_DATA_DGF1_BIT_AMDX"
+    ( BUFFER_USAGE_2_MICROMAP_BUILD_INPUT_READ_ONLY_BIT_EXT
+    , "MICROMAP_BUILD_INPUT_READ_ONLY_BIT_EXT"
     )
   ,
     ( BUFFER_USAGE_2_PUSH_DESCRIPTORS_DESCRIPTOR_BUFFER_BIT_EXT
@@ -450,12 +439,24 @@ showTableBufferUsageFlagBits2 =
     , "CONDITIONAL_RENDERING_BIT_EXT"
     )
   ,
-    ( BUFFER_USAGE_2_MICROMAP_STORAGE_BIT_EXT
-    , "MICROMAP_STORAGE_BIT_EXT"
+    ( BUFFER_USAGE_2_PREPROCESS_BUFFER_BIT_EXT
+    , "PREPROCESS_BUFFER_BIT_EXT"
     )
   ,
-    ( BUFFER_USAGE_2_MICROMAP_BUILD_INPUT_READ_ONLY_BIT_EXT
-    , "MICROMAP_BUILD_INPUT_READ_ONLY_BIT_EXT"
+    ( BUFFER_USAGE_2_MEMORY_DECOMPRESSION_BIT_EXT
+    , "MEMORY_DECOMPRESSION_BIT_EXT"
+    )
+  ,
+    ( BUFFER_USAGE_2_TILE_MEMORY_BIT_QCOM
+    , "TILE_MEMORY_BIT_QCOM"
+    )
+  ,
+    ( BUFFER_USAGE_2_DATA_GRAPH_FOREIGN_DESCRIPTOR_BIT_ARM
+    , "DATA_GRAPH_FOREIGN_DESCRIPTOR_BIT_ARM"
+    )
+  ,
+    ( BUFFER_USAGE_2_COMPRESSED_DATA_DGF1_BIT_AMDX
+    , "COMPRESSED_DATA_DGF1_BIT_AMDX"
     )
   ,
     ( BUFFER_USAGE_2_DESCRIPTOR_HEAP_BIT_EXT

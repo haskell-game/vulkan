@@ -38,11 +38,8 @@ import Vulkan.Core10.Enums.StructureType (StructureType(..))
 -- aspect of a depth\/stencil format image. When this structure is included
 -- in the @pNext@ chain of 'Vulkan.Core10.Image.ImageCreateInfo', the
 -- stencil aspect of the image /must/ only be used as specified by
--- @stencilUsage@. When this structure is not included in the @pNext@ chain
--- of 'Vulkan.Core10.Image.ImageCreateInfo', the stencil aspect of an image
--- /must/ only be used as specified by
--- 'Vulkan.Core10.Image.ImageCreateInfo'::@usage@. Use of other aspects of
--- an image are unaffected by this structure.
+-- @stencilUsage@. Use of other aspects of an image are unaffected by this
+-- structure.
 --
 -- This structure /can/ also be included in the @pNext@ chain of
 -- 'Vulkan.Core11.Promoted_From_VK_KHR_get_physical_device_properties2.PhysicalDeviceImageFormatInfo2'
@@ -73,9 +70,6 @@ import Vulkan.Core10.Enums.StructureType (StructureType(..))
 -- -   #VUID-VkImageStencilUsageCreateInfo-stencilUsage-parameter#
 --     @stencilUsage@ /must/ be a valid combination of
 --     'Vulkan.Core10.Enums.ImageUsageFlagBits.ImageUsageFlagBits' values
---
--- -   #VUID-VkImageStencilUsageCreateInfo-stencilUsage-requiredbitmask#
---     @stencilUsage@ /must/ not be @0@
 --
 -- == Structure Chaining
 --

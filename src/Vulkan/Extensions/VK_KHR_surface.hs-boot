@@ -167,13 +167,14 @@
 -- 'Vulkan.Core10.Handles.Device' (and therefore on enabled extensions and
 -- features) for the queries, Vulkan was released only with the
 -- 'Vulkan.Core10.Handles.PhysicalDevice' versions. Many cases can be
--- resolved by a Valid Usage statement, and\/or by a separate @pNext@ chain
--- version of the query structure specific to a given extension or
--- parameters, via extensible versions of the queries:
--- 'Vulkan.Extensions.VK_EXT_full_screen_exclusive.getPhysicalDeviceSurfacePresentModes2EXT',
--- 'Vulkan.Extensions.VK_KHR_get_surface_capabilities2.getPhysicalDeviceSurfaceCapabilities2KHR',
--- and
--- 'Vulkan.Extensions.VK_KHR_get_surface_capabilities2.getPhysicalDeviceSurfaceFormats2KHR'.
+-- resolved by a Valid Usage statement. The following extensible queries
+-- are also available to allow additional input parameters:
+--
+-- -   'Vulkan.Extensions.VK_EXT_full_screen_exclusive.getPhysicalDeviceSurfacePresentModes2EXT'
+--
+-- -   'Vulkan.Extensions.VK_KHR_get_surface_capabilities2.getPhysicalDeviceSurfaceCapabilities2KHR'
+--
+-- -   'Vulkan.Extensions.VK_KHR_get_surface_capabilities2.getPhysicalDeviceSurfaceFormats2KHR'
 --
 -- 3) Should Vulkan support Xlib or XCB as the API for accessing the X
 -- Window System platform?

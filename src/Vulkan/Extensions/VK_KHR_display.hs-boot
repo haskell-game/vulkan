@@ -332,9 +332,9 @@
 --     -   Replaced all functions with a single vkGetDisplayInfoKHR
 --         function to better match the rest of the API.
 --
---     -   Made the display, display mode, and overlay objects be first
---         class objects, not subclasses of VkBaseObject as they do not
---         support the common functions anyways.
+--     -   Made the display, display mode, and overlay objects be top level
+--         objects, not subclasses of VkBaseObject as they do not support
+--         the common functions anyways.
 --
 --     -   Renamed *Info structures to *Properties.
 --

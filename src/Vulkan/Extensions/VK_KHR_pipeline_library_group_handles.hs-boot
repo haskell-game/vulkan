@@ -1,18 +1,18 @@
 {-# language CPP #-}
 -- | = Name
 --
--- VK_EXT_pipeline_library_group_handles - device extension
+-- VK_KHR_pipeline_library_group_handles - device extension
 --
--- = VK_EXT_pipeline_library_group_handles
+-- = VK_KHR_pipeline_library_group_handles
 --
 -- [__Name String__]
---     @VK_EXT_pipeline_library_group_handles@
+--     @VK_KHR_pipeline_library_group_handles@
 --
 -- [__Extension Type__]
 --     Device extension
 --
 -- [__Registered Extension Number__]
---     499
+--     651
 --
 -- [__Revision__]
 --     1
@@ -27,16 +27,16 @@
 --
 -- [__Contact__]
 --
---     -   Hans-Kristian Arntzen
---         <https://github.com/KhronosGroup/Vulkan-Docs/issues/new?body=[VK_EXT_pipeline_library_group_handles] @HansKristian-Work%0A*Here describe the issue or question you have about the VK_EXT_pipeline_library_group_handles extension* >
+--     -   Stu Smith
+--         <https://github.com/KhronosGroup/Vulkan-Docs/issues/new?body=[VK_KHR_pipeline_library_group_handles] @stu-s%0A*Here describe the issue or question you have about the VK_KHR_pipeline_library_group_handles extension* >
 --
 -- [__Extension Proposal__]
---     <https://github.com/KhronosGroup/Vulkan-Docs/tree/main/proposals/VK_EXT_pipeline_library_group_handles.adoc VK_EXT_pipeline_library_group_handles>
+--     <https://github.com/KhronosGroup/Vulkan-Docs/tree/main/proposals/VK_KHR_pipeline_library_group_handles.adoc VK_KHR_pipeline_library_group_handles>
 --
 -- == Other Extension Metadata
 --
 -- [__Last Modified Date__]
---     2023-01-25
+--     2026-03-09
 --
 -- [__IP Status__]
 --     No known IP claims.
@@ -45,7 +45,7 @@
 --
 --     -   Hans-Kristian Arntzen, Valve
 --
---     -   Stuart Smith, AMD
+--     -   Stu Smith, AMD
 --
 --     -   Ricardo Garcia, Igalia
 --
@@ -56,6 +56,9 @@
 --     -   Daniel Koch, NVIDIA
 --
 -- == Description
+--
+-- This extension is based on the @VK_EXT_pipeline_library_group_handles@
+-- extension.
 --
 -- When using pipeline libraries in ray tracing pipelines, a library might
 -- get linked into different pipelines in an incremental way. An
@@ -84,21 +87,21 @@
 --     'Vulkan.Core11.Promoted_From_VK_KHR_get_physical_device_properties2.PhysicalDeviceFeatures2',
 --     'Vulkan.Core10.Device.DeviceCreateInfo':
 --
---     -   'PhysicalDevicePipelineLibraryGroupHandlesFeaturesEXT'
+--     -   'PhysicalDevicePipelineLibraryGroupHandlesFeaturesKHR'
 --
 -- == New Enum Constants
 --
--- -   'EXT_PIPELINE_LIBRARY_GROUP_HANDLES_EXTENSION_NAME'
+-- -   'KHR_PIPELINE_LIBRARY_GROUP_HANDLES_EXTENSION_NAME'
 --
--- -   'EXT_PIPELINE_LIBRARY_GROUP_HANDLES_SPEC_VERSION'
+-- -   'KHR_PIPELINE_LIBRARY_GROUP_HANDLES_SPEC_VERSION'
 --
 -- -   Extending 'Vulkan.Core10.Enums.StructureType.StructureType':
 --
---     -   'Vulkan.Core10.Enums.StructureType.STRUCTURE_TYPE_PHYSICAL_DEVICE_PIPELINE_LIBRARY_GROUP_HANDLES_FEATURES_EXT'
+--     -   'Vulkan.Core10.Enums.StructureType.STRUCTURE_TYPE_PHYSICAL_DEVICE_PIPELINE_LIBRARY_GROUP_HANDLES_FEATURES_KHR'
 --
 -- == Version History
 --
--- -   Revision 1, 2023-01-25 (Hans-Kristian Arntzen)
+-- -   Revision 1, 2026-03-09 (Stu Smith)
 --
 --     -   Initial draft
 --
@@ -109,20 +112,20 @@
 -- == Document Notes
 --
 -- For more information, see the
--- <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#VK_EXT_pipeline_library_group_handles Vulkan Specification>.
+-- <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#VK_KHR_pipeline_library_group_handles Vulkan Specification>.
 --
 -- This page is a generated document. Fixes and changes should be made to
 -- the generator scripts, not directly.
-module Vulkan.Extensions.VK_EXT_pipeline_library_group_handles  (PhysicalDevicePipelineLibraryGroupHandlesFeaturesEXT) where
+module Vulkan.Extensions.VK_KHR_pipeline_library_group_handles  (PhysicalDevicePipelineLibraryGroupHandlesFeaturesKHR) where
 
 import Vulkan.CStruct (FromCStruct)
 import Vulkan.CStruct (ToCStruct)
 import Data.Kind (Type)
 
-data PhysicalDevicePipelineLibraryGroupHandlesFeaturesEXT
+data PhysicalDevicePipelineLibraryGroupHandlesFeaturesKHR
 
-instance ToCStruct PhysicalDevicePipelineLibraryGroupHandlesFeaturesEXT
-instance Show PhysicalDevicePipelineLibraryGroupHandlesFeaturesEXT
+instance ToCStruct PhysicalDevicePipelineLibraryGroupHandlesFeaturesKHR
+instance Show PhysicalDevicePipelineLibraryGroupHandlesFeaturesKHR
 
-instance FromCStruct PhysicalDevicePipelineLibraryGroupHandlesFeaturesEXT
+instance FromCStruct PhysicalDevicePipelineLibraryGroupHandlesFeaturesKHR
 

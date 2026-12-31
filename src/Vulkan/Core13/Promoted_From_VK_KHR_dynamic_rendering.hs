@@ -745,11 +745,12 @@ instance Zero PipelineRenderingCreateInfo where
 --     @pColorAttachments@ with either its @resolveMode@ member set to
 --     'Vulkan.Core12.Enums.ResolveModeFlagBits.RESOLVE_MODE_EXTERNAL_FORMAT_DOWNSAMPLE_BIT_ANDROID',
 --     or its @imageView@ member not
---     'Vulkan.Core10.APIConstants.NULL_HANDLE', and its @resolveMode@
---     member not set to
---     'Vulkan.Core12.Enums.ResolveModeFlagBits.RESOLVE_MODE_NONE', the
---     @resolveImageView@ member of that element of @pColorAttachments@
---     /must/ have been created with the
+--     'Vulkan.Core10.APIConstants.NULL_HANDLE', its @resolveMode@ member
+--     not set to
+--     'Vulkan.Core12.Enums.ResolveModeFlagBits.RESOLVE_MODE_NONE', and
+--     @resolveImageView@ is not 'Vulkan.Core10.APIConstants.NULL_HANDLE',
+--     then the @resolveImageView@ member of that element of
+--     @pColorAttachments@ /must/ have been created with the
 --     'Vulkan.Core10.Enums.ImageUsageFlagBits.IMAGE_USAGE_COLOR_ATTACHMENT_BIT'
 --     usage flag set
 --
@@ -767,8 +768,10 @@ instance Zero PipelineRenderingCreateInfo where
 --     usage flag set
 --
 -- -   #VUID-VkRenderingInfo-pDepthAttachment-09477# If @pDepthAttachment@
---     is not @NULL@ and @pDepthAttachment->resolveMode@ is not
---     'Vulkan.Core12.Enums.ResolveModeFlagBits.RESOLVE_MODE_NONE',
+--     is not @NULL@, @pDepthAttachment->resolveMode@ is not
+--     'Vulkan.Core12.Enums.ResolveModeFlagBits.RESOLVE_MODE_NONE', and
+--     @pDepthAttachment->resolveImageView@ is not
+--     'Vulkan.Core10.APIConstants.NULL_HANDLE', then
 --     @pDepthAttachment->resolveImageView@ /must/ have been created with
 --     the
 --     'Vulkan.Core10.Enums.ImageUsageFlagBits.IMAGE_USAGE_DEPTH_STENCIL_ATTACHMENT_BIT'
@@ -790,9 +793,11 @@ instance Zero PipelineRenderingCreateInfo where
 --     usage flag set
 --
 -- -   #VUID-VkRenderingInfo-pStencilAttachment-09478# If
---     @pStencilAttachment@ is not @NULL@ and
+--     @pStencilAttachment@ is not @NULL@,
 --     @pStencilAttachment->resolveMode@ is not
---     'Vulkan.Core12.Enums.ResolveModeFlagBits.RESOLVE_MODE_NONE',
+--     'Vulkan.Core12.Enums.ResolveModeFlagBits.RESOLVE_MODE_NONE', and
+--     @pStencilAttachment->resolveImageView@ is not
+--     'Vulkan.Core10.APIConstants.NULL_HANDLE', then
 --     @pStencilAttachment->resolveImageView@ /must/ have been created with
 --     the
 --     'Vulkan.Core10.Enums.ImageUsageFlagBits.IMAGE_USAGE_DEPTH_STENCIL_ATTACHMENT_BIT'
@@ -1321,11 +1326,12 @@ instance Zero PipelineRenderingCreateInfo where
 --     @pColorAttachments@ with either its @resolveMode@ member set to
 --     'Vulkan.Core12.Enums.ResolveModeFlagBits.RESOLVE_MODE_EXTERNAL_FORMAT_DOWNSAMPLE_BIT_ANDROID',
 --     or its @imageView@ member not set to
---     'Vulkan.Core10.APIConstants.NULL_HANDLE' and its @resolveMode@
---     member not set to
---     'Vulkan.Core12.Enums.ResolveModeFlagBits.RESOLVE_MODE_NONE', the
---     @resolveImageView@ member of that element of @pColorAttachments@
---     /must/ have been created with the
+--     'Vulkan.Core10.APIConstants.NULL_HANDLE', its @resolveMode@ member
+--     not set to
+--     'Vulkan.Core12.Enums.ResolveModeFlagBits.RESOLVE_MODE_NONE', and
+--     @resolveImageView@ is not 'Vulkan.Core10.APIConstants.NULL_HANDLE',
+--     then the @resolveImageView@ member of that element of
+--     @pColorAttachments@ /must/ have been created with the
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#resources-image-views-identity-mappings identity swizzle>
 --
 -- -   #VUID-VkRenderingInfo-pDepthAttachment-09481# If @pDepthAttachment@
@@ -1336,9 +1342,11 @@ instance Zero PipelineRenderingCreateInfo where
 --
 -- -   #VUID-VkRenderingInfo-pDepthAttachment-09482# If @pDepthAttachment@
 --     is not @NULL@, @pDepthAttachment->imageView@ is not
---     'Vulkan.Core10.APIConstants.NULL_HANDLE', and
+--     'Vulkan.Core10.APIConstants.NULL_HANDLE',
 --     @pDepthAttachment->resolveMode@ is not
---     'Vulkan.Core12.Enums.ResolveModeFlagBits.RESOLVE_MODE_NONE',
+--     'Vulkan.Core12.Enums.ResolveModeFlagBits.RESOLVE_MODE_NONE', and
+--     @pDepthAttachment->resolveImageView@ is not
+--     'Vulkan.Core10.APIConstants.NULL_HANDLE',
 --     @pDepthAttachment->resolveImageView@ /must/ have been created with
 --     the
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#resources-image-views-identity-mappings identity swizzle>
@@ -1352,9 +1360,11 @@ instance Zero PipelineRenderingCreateInfo where
 --
 -- -   #VUID-VkRenderingInfo-pStencilAttachment-09484# If
 --     @pStencilAttachment@ is not @NULL@, @pStencilAttachment->imageView@
---     is not 'Vulkan.Core10.APIConstants.NULL_HANDLE', and
+--     is not 'Vulkan.Core10.APIConstants.NULL_HANDLE',
 --     @pStencilAttachment->resolveMode@ is not
---     'Vulkan.Core12.Enums.ResolveModeFlagBits.RESOLVE_MODE_NONE',
+--     'Vulkan.Core12.Enums.ResolveModeFlagBits.RESOLVE_MODE_NONE', and
+--     @pStencilAttachment->resolveImageView@ is not
+--     'Vulkan.Core10.APIConstants.NULL_HANDLE',
 --     @pStencilAttachment->resolveImageView@ /must/ have been created with
 --     the
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#resources-image-views-identity-mappings identity swizzle>
@@ -1414,8 +1424,8 @@ instance Zero PipelineRenderingCreateInfo where
 -- -   #VUID-VkRenderingInfo-sType-unique# The @sType@ value of each
 --     structure in the @pNext@ chain /must/ be unique
 --
--- -   #VUID-VkRenderingInfo-flags-parameter# @flags@ /must/ be a valid
---     combination of
+-- -   #VUID-VkRenderingInfo-flags-parameter# If @flags@ is not @0@,
+--     @flags@ /must/ be a valid combination of
 --     'Vulkan.Core13.Enums.RenderingFlagBits.RenderingFlagBits' values
 --
 -- -   #VUID-VkRenderingInfo-pColorAttachments-parameter# If
@@ -1557,8 +1567,16 @@ instance es ~ '[] => Zero (RenderingInfo es) where
 -- If @resolveMode@ is
 -- 'Vulkan.Core12.Enums.ResolveModeFlagBits.RESOLVE_MODE_NONE', then
 -- @resolveImageView@ is ignored. If @resolveMode@ is not
--- 'Vulkan.Core12.Enums.ResolveModeFlagBits.RESOLVE_MODE_NONE', and
--- @resolveImageView@ is not 'Vulkan.Core10.APIConstants.NULL_HANDLE', a
+-- 'Vulkan.Core12.Enums.ResolveModeFlagBits.RESOLVE_MODE_NONE',
+-- <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#multisampled-render-to-single-sampled multisampled rendering to single-sampled attachments>
+-- is enabled, and @imageView@ has a sample count of
+-- 'Vulkan.Core10.Enums.SampleCountFlagBits.SAMPLE_COUNT_1_BIT',
+-- @resolveImageView@ /must/ be 'Vulkan.Core10.APIConstants.NULL_HANDLE'.
+-- Otherwise, @resolveImageView@ /must/ not be
+-- 'Vulkan.Core10.APIConstants.NULL_HANDLE'.
+--
+-- If @resolveMode@ is not
+-- 'Vulkan.Core12.Enums.ResolveModeFlagBits.RESOLVE_MODE_NONE', a
 -- <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#renderpass-resolve-operations render pass multisample resolve operation>
 -- is defined for the attachment subresource. If @resolveMode@ is
 -- 'Vulkan.Core12.Enums.ResolveModeFlagBits.RESOLVE_MODE_EXTERNAL_FORMAT_DOWNSAMPLE_BIT_ANDROID',
@@ -1629,6 +1647,8 @@ instance es ~ '[] => Zero (RenderingInfo es) where
 --     'Vulkan.Core12.Enums.ResolveModeFlagBits.RESOLVE_MODE_NONE' or
 --     'Vulkan.Core12.Enums.ResolveModeFlagBits.RESOLVE_MODE_CUSTOM_BIT_EXT'
 --     or
+--     'Vulkan.Core12.Enums.ResolveModeFlagBits.RESOLVE_MODE_EXTERNAL_FORMAT_DOWNSAMPLE_BIT_ANDROID'
+--     or
 --     'Vulkan.Core12.Enums.ResolveModeFlagBits.RESOLVE_MODE_AVERAGE_BIT'
 --
 -- -   #VUID-VkRenderingAttachmentInfo-imageView-06130# If @imageView@ is
@@ -1636,6 +1656,8 @@ instance es ~ '[] => Zero (RenderingInfo es) where
 --     color format, @resolveMode@ /must/ be
 --     'Vulkan.Core12.Enums.ResolveModeFlagBits.RESOLVE_MODE_NONE' or
 --     'Vulkan.Core12.Enums.ResolveModeFlagBits.RESOLVE_MODE_CUSTOM_BIT_EXT'
+--     or
+--     'Vulkan.Core12.Enums.ResolveModeFlagBits.RESOLVE_MODE_EXTERNAL_FORMAT_DOWNSAMPLE_BIT_ANDROID'
 --     or
 --     'Vulkan.Core12.Enums.ResolveModeFlagBits.RESOLVE_MODE_SAMPLE_ZERO_BIT'
 --
@@ -1646,6 +1668,9 @@ instance es ~ '[] => Zero (RenderingInfo es) where
 --
 --     -   @resolveMode@ is not
 --         'Vulkan.Core12.Enums.ResolveModeFlagBits.RESOLVE_MODE_NONE'
+--
+--     -   @resolveMode@ is not
+--         'Vulkan.Core12.Enums.ResolveModeFlagBits.RESOLVE_MODE_EXTERNAL_FORMAT_DOWNSAMPLE_BIT_ANDROID'
 --
 --     -   the @pNext@ chain of 'RenderingInfo' does not include a
 --         'Vulkan.Extensions.VK_EXT_multisampled_render_to_single_sampled.MultisampledRenderToSingleSampledInfoEXT'
@@ -1696,6 +1721,9 @@ instance es ~ '[] => Zero (RenderingInfo es) where
 --         structure with the @multisampledRenderToSingleSampledEnable@
 --         field equal to 'Vulkan.Core10.FundamentalTypes.TRUE'
 --
+--     -   @storeOp@ is
+--         'Vulkan.Core10.Enums.AttachmentStoreOp.ATTACHMENT_STORE_OP_STORE'
+--
 --     then @resolveMode@ /must/ not be
 --     'Vulkan.Core12.Enums.ResolveModeFlagBits.RESOLVE_MODE_NONE'
 --
@@ -1706,12 +1734,23 @@ instance es ~ '[] => Zero (RenderingInfo es) where
 --     @resolveImageView@ /must/ have a sample count of
 --     'Vulkan.Core10.Enums.SampleCountFlagBits.SAMPLE_COUNT_1_BIT'
 --
--- -   #VUID-VkRenderingAttachmentInfo-imageView-06865# If @imageView@ is
---     not 'Vulkan.Core10.APIConstants.NULL_HANDLE', @resolveImageView@ is
---     not 'Vulkan.Core10.APIConstants.NULL_HANDLE', and @resolveMode@ is
---     neither
---     'Vulkan.Core12.Enums.ResolveModeFlagBits.RESOLVE_MODE_CUSTOM_BIT_EXT'
---     nor 'Vulkan.Core12.Enums.ResolveModeFlagBits.RESOLVE_MODE_NONE',
+-- -   #VUID-VkRenderingAttachmentInfo-imageView-06865# If all of the
+--     following are true:
+--
+--     -   @imageView@ is not 'Vulkan.Core10.APIConstants.NULL_HANDLE'
+--
+--     -   @resolveImageView@ is not
+--         'Vulkan.Core10.APIConstants.NULL_HANDLE'
+--
+--     -   @resolveMode@ is not
+--         'Vulkan.Core12.Enums.ResolveModeFlagBits.RESOLVE_MODE_NONE'
+--
+--     -   @resolveMode@ is not
+--         'Vulkan.Core12.Enums.ResolveModeFlagBits.RESOLVE_MODE_CUSTOM_BIT_EXT'
+--
+--     -   @resolveMode@ is not
+--         'Vulkan.Core12.Enums.ResolveModeFlagBits.RESOLVE_MODE_EXTERNAL_FORMAT_DOWNSAMPLE_BIT_ANDROID'
+--
 --     @imageView@ and @resolveImageView@ /must/ have the same
 --     'Vulkan.Core10.Enums.Format.Format'
 --
@@ -1724,9 +1763,8 @@ instance es ~ '[] => Zero (RenderingInfo es) where
 --     'Vulkan.Core10.Enums.ImageLayout.IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL',
 --     or 'Vulkan.Core10.Enums.ImageLayout.IMAGE_LAYOUT_PREINITIALIZED'
 --
--- -   #VUID-VkRenderingAttachmentInfo-imageView-06136# If @imageView@ is
---     not 'Vulkan.Core10.APIConstants.NULL_HANDLE' and @resolveMode@ is
---     not 'Vulkan.Core12.Enums.ResolveModeFlagBits.RESOLVE_MODE_NONE',
+-- -   #VUID-VkRenderingAttachmentInfo-imageView-06136# If
+--     @resolveImageView@ is not 'Vulkan.Core10.APIConstants.NULL_HANDLE',
 --     @resolveImageLayout@ /must/ not be
 --     'Vulkan.Core10.Enums.ImageLayout.IMAGE_LAYOUT_UNDEFINED',
 --     'Vulkan.Core10.Enums.ImageLayout.IMAGE_LAYOUT_DEPTH_STENCIL_READ_ONLY_OPTIMAL',
@@ -1736,9 +1774,8 @@ instance es ~ '[] => Zero (RenderingInfo es) where
 --     'Vulkan.Core10.Enums.ImageLayout.IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL',
 --     or 'Vulkan.Core10.Enums.ImageLayout.IMAGE_LAYOUT_PREINITIALIZED'
 --
--- -   #VUID-VkRenderingAttachmentInfo-imageView-06137# If @imageView@ is
---     not 'Vulkan.Core10.APIConstants.NULL_HANDLE' and @resolveMode@ is
---     not 'Vulkan.Core12.Enums.ResolveModeFlagBits.RESOLVE_MODE_NONE',
+-- -   #VUID-VkRenderingAttachmentInfo-imageView-06137# If
+--     @resolveImageView@ is not 'Vulkan.Core10.APIConstants.NULL_HANDLE',
 --     @resolveImageLayout@ /must/ not be
 --     'Vulkan.Core10.Enums.ImageLayout.IMAGE_LAYOUT_DEPTH_READ_ONLY_OPTIMAL'
 --     or
@@ -1749,9 +1786,8 @@ instance es ~ '[] => Zero (RenderingInfo es) where
 --     not be
 --     'Vulkan.Extensions.VK_NV_shading_rate_image.IMAGE_LAYOUT_SHADING_RATE_OPTIMAL_NV'
 --
--- -   #VUID-VkRenderingAttachmentInfo-imageView-06139# If @imageView@ is
---     not 'Vulkan.Core10.APIConstants.NULL_HANDLE' and @resolveMode@ is
---     not 'Vulkan.Core12.Enums.ResolveModeFlagBits.RESOLVE_MODE_NONE',
+-- -   #VUID-VkRenderingAttachmentInfo-imageView-06139# If
+--     @resolveImageView@ is not 'Vulkan.Core10.APIConstants.NULL_HANDLE',
 --     @resolveImageLayout@ /must/ not be
 --     'Vulkan.Extensions.VK_NV_shading_rate_image.IMAGE_LAYOUT_SHADING_RATE_OPTIMAL_NV'
 --
@@ -1760,15 +1796,13 @@ instance es ~ '[] => Zero (RenderingInfo es) where
 --     not be
 --     'Vulkan.Core10.Enums.ImageLayout.IMAGE_LAYOUT_FRAGMENT_DENSITY_MAP_OPTIMAL_EXT'
 --
--- -   #VUID-VkRenderingAttachmentInfo-imageView-06141# If @imageView@ is
---     not 'Vulkan.Core10.APIConstants.NULL_HANDLE' and @resolveMode@ is
---     not 'Vulkan.Core12.Enums.ResolveModeFlagBits.RESOLVE_MODE_NONE',
+-- -   #VUID-VkRenderingAttachmentInfo-imageView-06141# If
+--     @resolveImageView@ is not 'Vulkan.Core10.APIConstants.NULL_HANDLE',
 --     @resolveImageLayout@ /must/ not be
 --     'Vulkan.Core10.Enums.ImageLayout.IMAGE_LAYOUT_FRAGMENT_DENSITY_MAP_OPTIMAL_EXT'
 --
--- -   #VUID-VkRenderingAttachmentInfo-imageView-06142# If @imageView@ is
---     not 'Vulkan.Core10.APIConstants.NULL_HANDLE' and @resolveMode@ is
---     not 'Vulkan.Core12.Enums.ResolveModeFlagBits.RESOLVE_MODE_NONE',
+-- -   #VUID-VkRenderingAttachmentInfo-imageView-06142# If
+--     @resolveImageView@ is not 'Vulkan.Core10.APIConstants.NULL_HANDLE',
 --     @resolveImageLayout@ /must/ not be
 --     'Vulkan.Extensions.VK_KHR_synchronization2.IMAGE_LAYOUT_READ_ONLY_OPTIMAL_KHR'
 --
@@ -1777,9 +1811,8 @@ instance es ~ '[] => Zero (RenderingInfo es) where
 --     not be
 --     'Vulkan.Core10.Enums.ImageLayout.IMAGE_LAYOUT_FRAGMENT_SHADING_RATE_ATTACHMENT_OPTIMAL_KHR'
 --
--- -   #VUID-VkRenderingAttachmentInfo-imageView-06144# If @imageView@ is
---     not 'Vulkan.Core10.APIConstants.NULL_HANDLE' and @resolveMode@ is
---     not 'Vulkan.Core12.Enums.ResolveModeFlagBits.RESOLVE_MODE_NONE',
+-- -   #VUID-VkRenderingAttachmentInfo-imageView-06144# If
+--     @resolveImageView@ is not 'Vulkan.Core10.APIConstants.NULL_HANDLE',
 --     @resolveImageLayout@ /must/ not be
 --     'Vulkan.Core10.Enums.ImageLayout.IMAGE_LAYOUT_FRAGMENT_SHADING_RATE_ATTACHMENT_OPTIMAL_KHR'
 --
@@ -1801,9 +1834,8 @@ instance es ~ '[] => Zero (RenderingInfo es) where
 --     not be
 --     'Vulkan.Core10.Enums.ImageLayout.IMAGE_LAYOUT_PRESENT_SRC_KHR'
 --
--- -   #VUID-VkRenderingAttachmentInfo-imageView-06146# If @imageView@ is
---     not 'Vulkan.Core10.APIConstants.NULL_HANDLE' and @resolveMode@ is
---     not 'Vulkan.Core12.Enums.ResolveModeFlagBits.RESOLVE_MODE_NONE',
+-- -   #VUID-VkRenderingAttachmentInfo-imageView-06146# If
+--     @resolveImageView@ is not 'Vulkan.Core10.APIConstants.NULL_HANDLE',
 --     @resolveImageLayout@ /must/ not be
 --     'Vulkan.Core10.Enums.ImageLayout.IMAGE_LAYOUT_PRESENT_SRC_KHR'
 --
@@ -1904,6 +1936,26 @@ instance es ~ '[] => Zero (RenderingInfo es) where
 --     @imageView@ /must/ have an image that was created with the
 --     'Vulkan.Core10.Enums.ImageUsageFlagBits.IMAGE_USAGE_INPUT_ATTACHMENT_BIT'
 --     usage flag set
+--
+-- -   #VUID-VkRenderingAttachmentInfo-imageView-12470# If @imageView@ is
+--     not 'Vulkan.Core10.APIConstants.NULL_HANDLE', it /must/ have been
+--     created with a
+--     'Vulkan.Core10.ImageView.ImageViewCreateInfo'::@viewType@ not equal
+--     to 'Vulkan.Core10.Enums.ImageViewType.IMAGE_VIEW_TYPE_3D'
+--
+-- -   #VUID-VkRenderingAttachmentInfo-resolveImageView-12471# If
+--     @resolveImageView@ is not 'Vulkan.Core10.APIConstants.NULL_HANDLE',
+--     it /must/ have been created with a
+--     'Vulkan.Core10.ImageView.ImageViewCreateInfo'::@viewType@ not equal
+--     to 'Vulkan.Core10.Enums.ImageViewType.IMAGE_VIEW_TYPE_3D'
+--
+-- -   #VUID-VkRenderingAttachmentInfo-imageView-12486# If @imageView@ is
+--     not 'Vulkan.Core10.APIConstants.NULL_HANDLE' it /must/ only specify
+--     a single mip level
+--
+-- -   #VUID-VkRenderingAttachmentInfo-resolveImageView-12487# If
+--     @resolveImageView@ is not 'Vulkan.Core10.APIConstants.NULL_HANDLE'
+--     it /must/ only specify a single mip level
 --
 -- == Valid Usage (Implicit)
 --
@@ -2242,8 +2294,8 @@ instance Zero PhysicalDeviceDynamicRenderingFeatures where
 --     /must/ be
 --     'Vulkan.Core10.Enums.StructureType.STRUCTURE_TYPE_COMMAND_BUFFER_INHERITANCE_RENDERING_INFO'
 --
--- -   #VUID-VkCommandBufferInheritanceRenderingInfo-flags-parameter#
---     @flags@ /must/ be a valid combination of
+-- -   #VUID-VkCommandBufferInheritanceRenderingInfo-flags-parameter# If
+--     @flags@ is not @0@, @flags@ /must/ be a valid combination of
 --     'Vulkan.Core13.Enums.RenderingFlagBits.RenderingFlagBits' values
 --
 -- -   #VUID-VkCommandBufferInheritanceRenderingInfo-pColorAttachmentFormats-parameter#

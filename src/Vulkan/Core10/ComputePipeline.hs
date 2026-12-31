@@ -116,6 +116,7 @@ import Vulkan.CStruct.Extends (SomeStruct)
 import Vulkan.CStruct.Extends (SomeStruct(..))
 import Vulkan.Core10.Enums.StructureType (StructureType)
 import {-# SOURCE #-} Vulkan.Extensions.VK_HUAWEI_subpass_shading (SubpassShadingPipelineCreateInfoHUAWEI)
+import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_validation_features (ValidationFeaturesEXT)
 import Vulkan.Exception (VulkanException(..))
 import Vulkan.Core10.Enums.StructureType (StructureType(STRUCTURE_TYPE_COMPUTE_PIPELINE_CREATE_INFO))
 import Vulkan.Core10.Enums.StructureType (StructureType(STRUCTURE_TYPE_PIPELINE_SHADER_STAGE_CREATE_INFO))
@@ -630,9 +631,20 @@ instance Zero SpecializationInfo where
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#descriptorheaps-bindings descriptor mapping>
 --     using
 --     'Vulkan.Extensions.VK_EXT_descriptor_heap.DESCRIPTOR_MAPPING_SOURCE_PUSH_DATA_EXT',
---     the mapped structure /must/ not be larger than the sum of
---     @pushDataOffset@ used in the mapping and
+--     the mapped structure /must/ not be larger than
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#limits-maxPushDataSize maxPushDataSize>
+--     minus the @pushDataOffset@ used in the mapping
+--
+-- -   #VUID-VkPipelineShaderStageCreateInfo-pNext-12454# If the @pNext@
+--     chain specifies a
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#descriptorheaps-bindings descriptor mapping>
+--     using
+--     'Vulkan.Extensions.VK_EXT_descriptor_heap.DESCRIPTOR_MAPPING_SOURCE_HEAP_WITH_SHADER_RECORD_INDEX_EXT',
+--     'Vulkan.Extensions.VK_EXT_descriptor_heap.DESCRIPTOR_MAPPING_SOURCE_SHADER_RECORD_DATA_EXT',
+--     or
+--     'Vulkan.Extensions.VK_EXT_descriptor_heap.DESCRIPTOR_MAPPING_SOURCE_SHADER_RECORD_ADDRESS_EXT',
+--     and there is a variable in the shader that matches the mapping, the
+--     @stage@ /must/ be a ray tracing stage
 --
 -- -   #VUID-VkPipelineShaderStageCreateInfo-pNext-11317# If the @pNext@
 --     chain specifies a
@@ -647,9 +659,10 @@ instance Zero SpecializationInfo where
 --     chain specifies a
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#descriptorheaps-bindings descriptor mapping>
 --     using
---     'Vulkan.Extensions.VK_EXT_descriptor_heap.DESCRIPTOR_MAPPING_SOURCE_SHADER_RECORD_ADDRESS_EXT'
---     or
+--     'Vulkan.Extensions.VK_EXT_descriptor_heap.DESCRIPTOR_MAPPING_SOURCE_SHADER_RECORD_ADDRESS_EXT',
 --     'Vulkan.Extensions.VK_EXT_descriptor_heap.DESCRIPTOR_MAPPING_SOURCE_PUSH_ADDRESS_EXT',
+--     or
+--     'Vulkan.Extensions.VK_EXT_descriptor_heap.DESCRIPTOR_MAPPING_SOURCE_INDIRECT_ADDRESS_EXT'
 --     the mapped resource in the shader /must/ be one of:
 --
 --     -   A variable with a structure type decorated with @Block@ in the
@@ -726,26 +739,6 @@ instance Zero SpecializationInfo where
 -- -   #VUID-VkPipelineShaderStageCreateInfo-pName-00707# @pName@ /must/ be
 --     the name of an @OpEntryPoint@ in @module@ with an execution model
 --     that matches @stage@
---
--- -   #VUID-VkPipelineShaderStageCreateInfo-maxClipDistances-00708# If the
---     identified entry point includes any variable in its interface that
---     is declared with the @ClipDistance@ @BuiltIn@ decoration, that
---     variable /must/ not have an array size greater than
---     'Vulkan.Core10.DeviceInitialization.PhysicalDeviceLimits'::@maxClipDistances@
---
--- -   #VUID-VkPipelineShaderStageCreateInfo-maxCullDistances-00709# If the
---     identified entry point includes any variable in its interface that
---     is declared with the @CullDistance@ @BuiltIn@ decoration, that
---     variable /must/ not have an array size greater than
---     'Vulkan.Core10.DeviceInitialization.PhysicalDeviceLimits'::@maxCullDistances@
---
--- -   #VUID-VkPipelineShaderStageCreateInfo-maxCombinedClipAndCullDistances-00710#
---     If the identified entry point includes variables in its interface
---     that are declared with the @ClipDistance@ @BuiltIn@ decoration and
---     variables in its interface that are declared with the @CullDistance@
---     @BuiltIn@ decoration, those variables /must/ not have array sizes
---     which sum to more than
---     'Vulkan.Core10.DeviceInitialization.PhysicalDeviceLimits'::@maxCombinedClipAndCullDistances@
 --
 -- -   #VUID-VkPipelineShaderStageCreateInfo-maxSampleMaskWords-00711# If
 --     the identified entry point includes any variable in its interface
@@ -961,14 +954,16 @@ instance Zero SpecializationInfo where
 --     'Vulkan.Extensions.VK_AMDX_shader_enqueue.PipelineShaderStageNodeCreateInfoAMDX',
 --     'Vulkan.Core13.Promoted_From_VK_EXT_subgroup_size_control.PipelineShaderStageRequiredSubgroupSizeCreateInfo',
 --     'Vulkan.Extensions.VK_EXT_descriptor_heap.ShaderDescriptorSetAndBindingMappingInfoEXT',
---     'Vulkan.Core10.Shader.ShaderModuleCreateInfo', or
---     'Vulkan.Extensions.VK_EXT_validation_cache.ShaderModuleValidationCacheCreateInfoEXT'
+--     'Vulkan.Core10.Shader.ShaderModuleCreateInfo',
+--     'Vulkan.Extensions.VK_EXT_validation_cache.ShaderModuleValidationCacheCreateInfoEXT',
+--     or
+--     'Vulkan.Extensions.VK_EXT_validation_features.ValidationFeaturesEXT'
 --
 -- -   #VUID-VkPipelineShaderStageCreateInfo-sType-unique# The @sType@
 --     value of each structure in the @pNext@ chain /must/ be unique
 --
--- -   #VUID-VkPipelineShaderStageCreateInfo-flags-parameter# @flags@
---     /must/ be a valid combination of
+-- -   #VUID-VkPipelineShaderStageCreateInfo-flags-parameter# If @flags@ is
+--     not @0@, @flags@ /must/ be a valid combination of
 --     'Vulkan.Core10.Enums.PipelineShaderStageCreateFlagBits.PipelineShaderStageCreateFlagBits'
 --     values
 --
@@ -1044,6 +1039,7 @@ instance Extensible PipelineShaderStageCreateInfo where
     | Just Refl <- eqT @e @PipelineShaderStageRequiredSubgroupSizeCreateInfo = Just f
     | Just Refl <- eqT @e @DebugUtilsObjectNameInfoEXT = Just f
     | Just Refl <- eqT @e @ShaderModuleValidationCacheCreateInfoEXT = Just f
+    | Just Refl <- eqT @e @ValidationFeaturesEXT = Just f
     | Just Refl <- eqT @e @(ShaderModuleCreateInfo '[]) = Just f
     | otherwise = Nothing
 
@@ -1346,8 +1342,9 @@ instance es ~ '[] => Zero (PipelineShaderStageCreateInfo es) where
 --     'Vulkan.Core14.Promoted_From_VK_KHR_maintenance5.PipelineCreateFlags2CreateInfo',
 --     'Vulkan.Core13.Promoted_From_VK_EXT_pipeline_creation_feedback.PipelineCreationFeedbackCreateInfo',
 --     'Vulkan.Core14.Promoted_From_VK_EXT_pipeline_robustness.PipelineRobustnessCreateInfo',
+--     'Vulkan.Extensions.VK_HUAWEI_subpass_shading.SubpassShadingPipelineCreateInfoHUAWEI',
 --     or
---     'Vulkan.Extensions.VK_HUAWEI_subpass_shading.SubpassShadingPipelineCreateInfoHUAWEI'
+--     'Vulkan.Extensions.VK_EXT_validation_features.ValidationFeaturesEXT'
 --
 -- -   #VUID-VkComputePipelineCreateInfo-sType-unique# The @sType@ value of
 --     each structure in the @pNext@ chain /must/ be unique
@@ -1413,6 +1410,7 @@ instance Extensible ComputePipelineCreateInfo where
     | Just Refl <- eqT @e @PipelineCompilerControlCreateInfoAMD = Just f
     | Just Refl <- eqT @e @SubpassShadingPipelineCreateInfoHUAWEI = Just f
     | Just Refl <- eqT @e @PipelineCreationFeedbackCreateInfo = Just f
+    | Just Refl <- eqT @e @ValidationFeaturesEXT = Just f
     | Just Refl <- eqT @e @PipelineBinaryInfoKHR = Just f
     | Just Refl <- eqT @e @PipelineCreateFlags2CreateInfo = Just f
     | Just Refl <- eqT @e @ComputePipelineIndirectBufferInfoNV = Just f

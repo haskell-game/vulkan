@@ -323,9 +323,7 @@ data PhysicalDeviceVertexAttributeDivisorFeatures = PhysicalDeviceVertexAttribut
     vertexAttributeInstanceRateDivisor :: Bool
   , -- | #extension-features-vertexAttributeInstanceRateZeroDivisor#
     -- @vertexAttributeInstanceRateZeroDivisor@ specifies whether a zero value
-    -- for
-    -- 'Vulkan.Extensions.VK_EXT_vertex_attribute_divisor.VertexInputBindingDivisorDescriptionEXT'::@divisor@
-    -- is supported.
+    -- for 'VertexInputBindingDivisorDescription'::@divisor@ is supported.
     vertexAttributeInstanceRateZeroDivisor :: Bool
   }
   deriving (Typeable, Eq)

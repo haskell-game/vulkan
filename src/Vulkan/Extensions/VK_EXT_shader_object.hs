@@ -38,6 +38,8 @@
 --
 --     -   Interacts with VK_VERSION_1_3
 --
+--     -   Interacts with VK_VERSION_1_4
+--
 --     -   Interacts with VK_EXT_blend_operation_advanced
 --
 --     -   Interacts with VK_EXT_conservative_rasterization
@@ -65,6 +67,8 @@
 --     -   Interacts with VK_KHR_device_group
 --
 --     -   Interacts with VK_KHR_fragment_shading_rate
+--
+--     -   Interacts with VK_KHR_line_rasterization
 --
 --     -   Interacts with VK_NV_clip_space_w_scaling
 --
@@ -273,14 +277,6 @@
 -- -   'Vulkan.Extensions.VK_EXT_extended_dynamic_state3.cmdSetDepthClipEnableEXT'
 --
 -- If
--- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_EXT_line_rasterization VK_EXT_line_rasterization>
--- is supported:
---
--- -   'Vulkan.Extensions.VK_EXT_extended_dynamic_state3.cmdSetLineRasterizationModeEXT'
---
--- -   'Vulkan.Extensions.VK_EXT_extended_dynamic_state3.cmdSetLineStippleEnableEXT'
---
--- If
 -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_EXT_provoking_vertex VK_EXT_provoking_vertex>
 -- is supported:
 --
@@ -345,6 +341,18 @@
 -- is supported:
 --
 -- -   'Vulkan.Extensions.VK_EXT_extended_dynamic_state3.cmdSetViewportSwizzleNV'
+--
+-- If
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#versions-1.4 Vulkan Version 1.4>
+-- or
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_KHR_line_rasterization VK_KHR_line_rasterization>
+-- or
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_EXT_line_rasterization VK_EXT_line_rasterization>
+-- is supported:
+--
+-- -   'Vulkan.Extensions.VK_EXT_extended_dynamic_state3.cmdSetLineRasterizationModeEXT'
+--
+-- -   'Vulkan.Extensions.VK_EXT_extended_dynamic_state3.cmdSetLineStippleEnableEXT'
 --
 -- == New Structures
 --
@@ -2066,9 +2074,20 @@ instance Zero PhysicalDeviceShaderObjectPropertiesEXT where
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#descriptorheaps-bindings descriptor mapping>
 --     using
 --     'Vulkan.Extensions.VK_EXT_descriptor_heap.DESCRIPTOR_MAPPING_SOURCE_PUSH_DATA_EXT',
---     the mapped structure /must/ not be larger than the sum of
---     @pushDataOffset@ used in the mapping and
+--     the mapped structure /must/ not be larger than
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#limits-maxPushDataSize maxPushDataSize>
+--     minus the @pushDataOffset@ used in the mapping
+--
+-- -   #VUID-VkShaderCreateInfoEXT-pNext-12454# If the @pNext@ chain
+--     specifies a
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#descriptorheaps-bindings descriptor mapping>
+--     using
+--     'Vulkan.Extensions.VK_EXT_descriptor_heap.DESCRIPTOR_MAPPING_SOURCE_HEAP_WITH_SHADER_RECORD_INDEX_EXT',
+--     'Vulkan.Extensions.VK_EXT_descriptor_heap.DESCRIPTOR_MAPPING_SOURCE_SHADER_RECORD_DATA_EXT',
+--     or
+--     'Vulkan.Extensions.VK_EXT_descriptor_heap.DESCRIPTOR_MAPPING_SOURCE_SHADER_RECORD_ADDRESS_EXT',
+--     and there is a variable in the shader that matches the mapping, the
+--     @stage@ /must/ be a ray tracing stage
 --
 -- -   #VUID-VkShaderCreateInfoEXT-pNext-11317# If the @pNext@ chain
 --     specifies a
@@ -2083,9 +2102,10 @@ instance Zero PhysicalDeviceShaderObjectPropertiesEXT where
 --     specifies a
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#descriptorheaps-bindings descriptor mapping>
 --     using
---     'Vulkan.Extensions.VK_EXT_descriptor_heap.DESCRIPTOR_MAPPING_SOURCE_SHADER_RECORD_ADDRESS_EXT'
---     or
+--     'Vulkan.Extensions.VK_EXT_descriptor_heap.DESCRIPTOR_MAPPING_SOURCE_SHADER_RECORD_ADDRESS_EXT',
 --     'Vulkan.Extensions.VK_EXT_descriptor_heap.DESCRIPTOR_MAPPING_SOURCE_PUSH_ADDRESS_EXT',
+--     or
+--     'Vulkan.Extensions.VK_EXT_descriptor_heap.DESCRIPTOR_MAPPING_SOURCE_INDIRECT_ADDRESS_EXT'
 --     the mapped resource in the shader /must/ be one of:
 --
 --     -   A variable with a structure type decorated with @Block@ in the
@@ -2309,28 +2329,6 @@ instance Zero PhysicalDeviceShaderObjectPropertiesEXT where
 -- -   #VUID-VkShaderCreateInfoEXT-pCode-08493# If @codeType@ is
 --     'SHADER_CODE_TYPE_SPIRV_EXT', @pCode@ /must/ be aligned to @4@ bytes
 --
--- -   #VUID-VkShaderCreateInfoEXT-pCode-08448# If @codeType@ is
---     'SHADER_CODE_TYPE_SPIRV_EXT', and the identified entry point
---     includes any variable in its interface that is declared with the
---     @ClipDistance@ @BuiltIn@ decoration, that variable /must/ not have
---     an array size greater than
---     'Vulkan.Core10.DeviceInitialization.PhysicalDeviceLimits'::@maxClipDistances@
---
--- -   #VUID-VkShaderCreateInfoEXT-pCode-08449# If @codeType@ is
---     'SHADER_CODE_TYPE_SPIRV_EXT', and the identified entry point
---     includes any variable in its interface that is declared with the
---     @CullDistance@ @BuiltIn@ decoration, that variable /must/ not have
---     an array size greater than
---     'Vulkan.Core10.DeviceInitialization.PhysicalDeviceLimits'::@maxCullDistances@
---
--- -   #VUID-VkShaderCreateInfoEXT-pCode-08450# If @codeType@ is
---     'SHADER_CODE_TYPE_SPIRV_EXT', and the identified entry point
---     includes variables in its interface that are declared with the
---     @ClipDistance@ @BuiltIn@ decoration and variables in its interface
---     that are declared with the @CullDistance@ @BuiltIn@ decoration,
---     those variables /must/ not have array sizes which sum to more than
---     'Vulkan.Core10.DeviceInitialization.PhysicalDeviceLimits'::@maxCombinedClipAndCullDistances@
---
 -- -   #VUID-VkShaderCreateInfoEXT-pCode-08451# If @codeType@ is
 --     'SHADER_CODE_TYPE_SPIRV_EXT', and the identified entry point
 --     includes any variable in its interface that is declared with the
@@ -2459,6 +2457,15 @@ instance Zero PhysicalDeviceShaderObjectPropertiesEXT where
 --     @setLayoutCount@ 'Vulkan.Core10.Handles.DescriptorSetLayout' or
 --     'Vulkan.Core10.APIConstants.NULL_HANDLE' handles
 --
+-- -   #VUID-VkShaderCreateInfoEXT-stage-12428# If @stage@ is
+--     'Vulkan.Core10.Enums.ShaderStageFlagBits.SHADER_STAGE_COMPUTE_BIT',
+--     then @flags@ /must/ not include
+--     'SHADER_CREATE_INDEPENDENT_SETS_BIT_KHR'
+--
+-- -   #VUID-VkShaderCreateInfoEXT-flags-12490# If @flags@ includes
+--     'SHADER_CREATE_DESCRIPTOR_HEAP_BIT_EXT', it /must/ not include
+--     'SHADER_CREATE_INDEPENDENT_SETS_BIT_KHR'
+--
 -- -   #VUID-VkShaderCreateInfoEXT-codeType-10386# If @codeType@ is
 --     'SHADER_CODE_TYPE_SPIRV_EXT', @flags@ does not include
 --     'SHADER_CREATE_DESCRIPTOR_HEAP_BIT_EXT' and a
@@ -2500,6 +2507,15 @@ instance Zero PhysicalDeviceShaderObjectPropertiesEXT where
 --     decoration /must/ have a mapping declared in
 --     'Vulkan.Extensions.VK_EXT_descriptor_heap.ShaderDescriptorSetAndBindingMappingInfoEXT'::@pMappings@
 --
+-- -   #VUID-VkShaderCreateInfoEXT-stage-12445# @stage@ /must/ not contain
+--     'Vulkan.Core10.Enums.ShaderStageFlagBits.SHADER_STAGE_RAYGEN_BIT_KHR',
+--     'Vulkan.Core10.Enums.ShaderStageFlagBits.SHADER_STAGE_ANY_HIT_BIT_KHR',
+--     'Vulkan.Core10.Enums.ShaderStageFlagBits.SHADER_STAGE_CLOSEST_HIT_BIT_KHR',
+--     'Vulkan.Core10.Enums.ShaderStageFlagBits.SHADER_STAGE_MISS_BIT_KHR',
+--     'Vulkan.Core10.Enums.ShaderStageFlagBits.SHADER_STAGE_INTERSECTION_BIT_KHR',
+--     or
+--     'Vulkan.Core10.Enums.ShaderStageFlagBits.SHADER_STAGE_CALLABLE_BIT_KHR'
+--
 -- == Valid Usage (Implicit)
 --
 -- -   #VUID-VkShaderCreateInfoEXT-sType-sType# @sType@ /must/ be
@@ -2517,15 +2533,16 @@ instance Zero PhysicalDeviceShaderObjectPropertiesEXT where
 -- -   #VUID-VkShaderCreateInfoEXT-sType-unique# The @sType@ value of each
 --     structure in the @pNext@ chain /must/ be unique
 --
--- -   #VUID-VkShaderCreateInfoEXT-flags-parameter# @flags@ /must/ be a
---     valid combination of 'ShaderCreateFlagBitsEXT' values
+-- -   #VUID-VkShaderCreateInfoEXT-flags-parameter# If @flags@ is not @0@,
+--     @flags@ /must/ be a valid combination of 'ShaderCreateFlagBitsEXT'
+--     values
 --
 -- -   #VUID-VkShaderCreateInfoEXT-stage-parameter# @stage@ /must/ be a
 --     valid 'Vulkan.Core10.Enums.ShaderStageFlagBits.ShaderStageFlagBits'
 --     value
 --
--- -   #VUID-VkShaderCreateInfoEXT-nextStage-parameter# @nextStage@ /must/
---     be a valid combination of
+-- -   #VUID-VkShaderCreateInfoEXT-nextStage-parameter# If @nextStage@ is
+--     not @0@, @nextStage@ /must/ be a valid combination of
 --     'Vulkan.Core10.Enums.ShaderStageFlagBits.ShaderStageFlagBits' values
 --
 -- -   #VUID-VkShaderCreateInfoEXT-codeType-parameter# @codeType@ /must/ be

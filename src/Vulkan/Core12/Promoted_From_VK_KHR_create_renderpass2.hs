@@ -1129,8 +1129,8 @@ cmdEndRenderPass2 commandBuffer subpassEndInfo = liftIO . evalContT $ do
 -- -   #VUID-VkAttachmentDescription2-sType-unique# The @sType@ value of
 --     each structure in the @pNext@ chain /must/ be unique
 --
--- -   #VUID-VkAttachmentDescription2-flags-parameter# @flags@ /must/ be a
---     valid combination of
+-- -   #VUID-VkAttachmentDescription2-flags-parameter# If @flags@ is not
+--     @0@, @flags@ /must/ be a valid combination of
 --     'Vulkan.Core10.Enums.AttachmentDescriptionFlagBits.AttachmentDescriptionFlagBits'
 --     values
 --
@@ -2006,8 +2006,8 @@ instance es ~ '[] => Zero (AttachmentReference2 es) where
 -- -   #VUID-VkSubpassDescription2-sType-unique# The @sType@ value of each
 --     structure in the @pNext@ chain /must/ be unique
 --
--- -   #VUID-VkSubpassDescription2-flags-parameter# @flags@ /must/ be a
---     valid combination of
+-- -   #VUID-VkSubpassDescription2-flags-parameter# If @flags@ is not @0@,
+--     @flags@ /must/ be a valid combination of
 --     'Vulkan.Core10.Enums.SubpassDescriptionFlagBits.SubpassDescriptionFlagBits'
 --     values
 --
@@ -2413,26 +2413,29 @@ instance es ~ '[] => Zero (SubpassDescription2 es) where
 -- -   #VUID-VkSubpassDependency2-sType-unique# The @sType@ value of each
 --     structure in the @pNext@ chain /must/ be unique
 --
--- -   #VUID-VkSubpassDependency2-srcStageMask-parameter# @srcStageMask@
---     /must/ be a valid combination of
+-- -   #VUID-VkSubpassDependency2-srcStageMask-parameter# If @srcStageMask@
+--     is not @0@, @srcStageMask@ /must/ be a valid combination of
 --     'Vulkan.Core10.Enums.PipelineStageFlagBits.PipelineStageFlagBits'
 --     values
 --
--- -   #VUID-VkSubpassDependency2-dstStageMask-parameter# @dstStageMask@
---     /must/ be a valid combination of
+-- -   #VUID-VkSubpassDependency2-dstStageMask-parameter# If @dstStageMask@
+--     is not @0@, @dstStageMask@ /must/ be a valid combination of
 --     'Vulkan.Core10.Enums.PipelineStageFlagBits.PipelineStageFlagBits'
 --     values
 --
--- -   #VUID-VkSubpassDependency2-srcAccessMask-parameter# @srcAccessMask@
---     /must/ be a valid combination of
---     'Vulkan.Core10.Enums.AccessFlagBits.AccessFlagBits' values
+-- -   #VUID-VkSubpassDependency2-srcAccessMask-parameter# If
+--     @srcAccessMask@ is not @0@, @srcAccessMask@ /must/ be a valid
+--     combination of 'Vulkan.Core10.Enums.AccessFlagBits.AccessFlagBits'
+--     values
 --
--- -   #VUID-VkSubpassDependency2-dstAccessMask-parameter# @dstAccessMask@
---     /must/ be a valid combination of
---     'Vulkan.Core10.Enums.AccessFlagBits.AccessFlagBits' values
+-- -   #VUID-VkSubpassDependency2-dstAccessMask-parameter# If
+--     @dstAccessMask@ is not @0@, @dstAccessMask@ /must/ be a valid
+--     combination of 'Vulkan.Core10.Enums.AccessFlagBits.AccessFlagBits'
+--     values
 --
--- -   #VUID-VkSubpassDependency2-dependencyFlags-parameter#
---     @dependencyFlags@ /must/ be a valid combination of
+-- -   #VUID-VkSubpassDependency2-dependencyFlags-parameter# If
+--     @dependencyFlags@ is not @0@, @dependencyFlags@ /must/ be a valid
+--     combination of
 --     'Vulkan.Core10.Enums.DependencyFlagBits.DependencyFlagBits' values
 --
 -- = See Also
@@ -2820,8 +2823,8 @@ instance es ~ '[] => Zero (SubpassDependency2 es) where
 -- -   #VUID-VkRenderPassCreateInfo2-sType-unique# The @sType@ value of
 --     each structure in the @pNext@ chain /must/ be unique
 --
--- -   #VUID-VkRenderPassCreateInfo2-flags-parameter# @flags@ /must/ be a
---     valid combination of
+-- -   #VUID-VkRenderPassCreateInfo2-flags-parameter# If @flags@ is not
+--     @0@, @flags@ /must/ be a valid combination of
 --     'Vulkan.Core10.Enums.RenderPassCreateFlagBits.RenderPassCreateFlagBits'
 --     values
 --

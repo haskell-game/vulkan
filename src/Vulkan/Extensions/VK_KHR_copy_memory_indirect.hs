@@ -257,8 +257,7 @@ foreign import ccall
 --
 -- Each region specified in the memory referenced by
 -- @pCopyMemoryIndirectInfo->copyAddressRange@ is copied from the source
--- region to the specified destination region. The results are undefined if
--- any of the source and destination regions overlap in memory.
+-- region to the specified destination region.
 --
 -- == Valid Usage
 --
@@ -378,8 +377,7 @@ foreign import ccall
 -- @pImageSubresources->baseArrayLayer@ and
 -- @pImageSubresources->layerCount@ respectively as @imageOffset@ and
 -- @imageExtent@ from 'CopyMemoryToImageIndirectCommandKHR' are only
--- available at device execution time. The results are undefined if any of
--- the source and destination regions overlap in memory.
+-- available at device execution time.
 --
 -- == Valid Usage
 --
@@ -614,10 +612,11 @@ instance Zero CopyMemoryIndirectCommandKHR where
 --     /must/ be less than or equal to @copyAddressRange.size@ \/
 --     @copyAddressRange.stride@
 --
--- -   #VUID-VkCopyMemoryIndirectInfoKHR-copyAddressRange-10945# Any of the
---     source or destination memory regions specified in @copyAddressRange@
---     /must/ not overlap with any of the specified destination memory
---     regions
+-- -   #VUID-VkCopyMemoryIndirectInfoKHR-copyAddressRange-10945# Each
+--     memory location accessed by this command /must/ not be accessed by
+--     both a source region and a destination region, and /must/ not be
+--     accessed by more than one destination region, as specified in
+--     @copyAddressRange@
 --
 -- -   #VUID-VkCopyMemoryIndirectInfoKHR-copyAddressRange-12210#
 --     @copyAddressRange@ /must/ be a device address range allocated to the
@@ -633,13 +632,13 @@ instance Zero CopyMemoryIndirectCommandKHR where
 -- -   #VUID-VkCopyMemoryIndirectInfoKHR-pNext-pNext# @pNext@ /must/ be
 --     @NULL@
 --
--- -   #VUID-VkCopyMemoryIndirectInfoKHR-srcCopyFlags-parameter#
---     @srcCopyFlags@ /must/ be a valid combination of
---     'AddressCopyFlagBitsKHR' values
+-- -   #VUID-VkCopyMemoryIndirectInfoKHR-srcCopyFlags-parameter# If
+--     @srcCopyFlags@ is not @0@, @srcCopyFlags@ /must/ be a valid
+--     combination of 'AddressCopyFlagBitsKHR' values
 --
--- -   #VUID-VkCopyMemoryIndirectInfoKHR-dstCopyFlags-parameter#
---     @dstCopyFlags@ /must/ be a valid combination of
---     'AddressCopyFlagBitsKHR' values
+-- -   #VUID-VkCopyMemoryIndirectInfoKHR-dstCopyFlags-parameter# If
+--     @dstCopyFlags@ is not @0@, @dstCopyFlags@ /must/ be a valid
+--     combination of 'AddressCopyFlagBitsKHR' values
 --
 -- = See Also
 --
@@ -747,14 +746,14 @@ instance Zero CopyMemoryIndirectInfoKHR where
 --     and /can/ be @0@
 --
 -- -   #VUID-VkCopyMemoryToImageIndirectCommandKHR-srcAddress-10968# The
---     memory region starting at @srcAddress@ and described by
---     @bufferRowLength@ and @bufferImageHeight@ /must/ not exceed the
---     bounds of the memory allocation backing memory at @srcAddress@
+--     memory allocation backing @srcAddress@ /must/ be large enough to
+--     contain all locations that are accessed according to
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#copies-buffers-images-addressing Buffer and Image Addressing>
 --
 -- -   #VUID-VkCopyMemoryToImageIndirectCommandKHR-imageOffset-10969# The
---     @imageOffset@ and @imageExtent@ members of each region /must/
---     respect the image transfer granularity requirements of
---     @commandBuffer@’s command pool’s queue family, as described in
+--     @imageOffset@ and @imageExtent@ region /must/ respect the image
+--     transfer granularity requirements of @commandBuffer@’s command
+--     pool’s queue family, as described in
 --     'Vulkan.Core10.DeviceInitialization.QueueFamilyProperties'
 --
 -- -   #VUID-VkCopyMemoryToImageIndirectCommandKHR-imageOffset-10970# For
@@ -1028,11 +1027,12 @@ instance Zero CopyMemoryToImageIndirectCommandKHR where
 --     features of @dstImage@ /must/ contain
 --     'Vulkan.Core10.Enums.FormatFeatureFlagBits.FORMAT_FEATURE_TRANSFER_DST_BIT'
 --
--- -   #VUID-VkCopyMemoryToImageIndirectInfoKHR-copyAddressRange-10975# Any
---     of the source or destination memory regions specified in
---     @copyAddressRange@ /must/ not overlap with any of the specified
---     destination memory regions at the time this command is executed on
---     device
+-- -   #VUID-VkCopyMemoryToImageIndirectInfoKHR-copyAddressRange-10975#
+--     Each memory location accessed by this command /must/ not be accessed
+--     by both a source region and a destination region, and /must/ not be
+--     accessed by more than one destination region, as specified in
+--     @copyAddressRange@ and accessed according to
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#copies-buffers-images-addressing Buffer and Image Addressing>
 --
 -- == Valid Usage (Implicit)
 --
@@ -1043,9 +1043,9 @@ instance Zero CopyMemoryToImageIndirectCommandKHR where
 -- -   #VUID-VkCopyMemoryToImageIndirectInfoKHR-pNext-pNext# @pNext@ /must/
 --     be @NULL@
 --
--- -   #VUID-VkCopyMemoryToImageIndirectInfoKHR-srcCopyFlags-parameter#
---     @srcCopyFlags@ /must/ be a valid combination of
---     'AddressCopyFlagBitsKHR' values
+-- -   #VUID-VkCopyMemoryToImageIndirectInfoKHR-srcCopyFlags-parameter# If
+--     @srcCopyFlags@ is not @0@, @srcCopyFlags@ /must/ be a valid
+--     combination of 'AddressCopyFlagBitsKHR' values
 --
 -- -   #VUID-VkCopyMemoryToImageIndirectInfoKHR-dstImage-parameter#
 --     @dstImage@ /must/ be a valid 'Vulkan.Core10.Handles.Image' handle

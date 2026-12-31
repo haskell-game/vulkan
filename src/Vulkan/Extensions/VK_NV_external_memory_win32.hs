@@ -401,9 +401,6 @@ getMemoryWin32HandleNV :: forall io
                           -- be a valid combination of
                           -- 'Vulkan.Extensions.VK_NV_external_memory_capabilities.ExternalMemoryHandleTypeFlagBitsNV'
                           -- values
-                          --
-                          -- #VUID-vkGetMemoryWin32HandleNV-handleType-requiredbitmask# @handleType@
-                          -- /must/ not be @0@
                           ExternalMemoryHandleTypeFlagsNV
                        -> io (HANDLE)
 getMemoryWin32HandleNV device memory handleType = liftIO . evalContT $ do
@@ -430,6 +427,25 @@ getMemoryWin32HandleNV device memory handleType = liftIO . evalContT $ do
 -- If @handleType@ is @0@, this structure is ignored by consumers of the
 -- 'Vulkan.Core10.Memory.MemoryAllocateInfo' structure it is chained from.
 --
+-- == Valid Usage
+--
+-- -   #VUID-VkImportMemoryWin32HandleInfoNV-handleType-01327# @handleType@
+--     /must/ not have more than one bit set
+--
+-- -   #VUID-VkImportMemoryWin32HandleInfoNV-handle-01328# @handle@ /must/
+--     be a valid handle to memory, obtained as specified by @handleType@
+--
+-- == Valid Usage (Implicit)
+--
+-- -   #VUID-VkImportMemoryWin32HandleInfoNV-sType-sType# @sType@ /must/ be
+--     'Vulkan.Core10.Enums.StructureType.STRUCTURE_TYPE_IMPORT_MEMORY_WIN32_HANDLE_INFO_NV'
+--
+-- -   #VUID-VkImportMemoryWin32HandleInfoNV-handleType-parameter# If
+--     @handleType@ is not @0@, @handleType@ /must/ be a valid combination
+--     of
+--     'Vulkan.Extensions.VK_NV_external_memory_capabilities.ExternalMemoryHandleTypeFlagBitsNV'
+--     values
+--
 -- == Structure Chaining
 --
 -- [<https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#fundamentals-validusage-pNext Extends the structure>]
@@ -445,19 +461,8 @@ data ImportMemoryWin32HandleInfoNV = ImportMemoryWin32HandleInfoNV
   { -- | @handleType@ is @0@ or a
     -- 'Vulkan.Extensions.VK_NV_external_memory_capabilities.ExternalMemoryHandleTypeFlagBitsNV'
     -- value specifying the type of memory handle in @handle@.
-    --
-    -- #VUID-VkImportMemoryWin32HandleInfoNV-handleType-01327# @handleType@
-    -- /must/ not have more than one bit set
-    --
-    -- #VUID-VkImportMemoryWin32HandleInfoNV-handleType-parameter# @handleType@
-    -- /must/ be a valid combination of
-    -- 'Vulkan.Extensions.VK_NV_external_memory_capabilities.ExternalMemoryHandleTypeFlagBitsNV'
-    -- values
     handleType :: ExternalMemoryHandleTypeFlagsNV
   , -- | @handle@ is a Windows 'HANDLE' referring to the memory.
-    --
-    -- #VUID-VkImportMemoryWin32HandleInfoNV-handle-01328# @handle@ /must/ be a
-    -- valid handle to memory, obtained as specified by @handleType@
     handle :: HANDLE
   }
   deriving (Typeable, Eq)

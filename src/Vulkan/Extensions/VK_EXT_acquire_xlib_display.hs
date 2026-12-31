@@ -208,17 +208,17 @@ foreign import ccall
 -- 'Vulkan.Core10.Handles.PhysicalDevice'
 acquireXlibDisplayEXT :: forall io
                        . (MonadIO io)
-                      => -- | @physicalDevice@ The physical device the display is on.
+                      => -- | @physicalDevice@ is the physical device the display is on.
                          --
                          -- #VUID-vkAcquireXlibDisplayEXT-physicalDevice-parameter# @physicalDevice@
                          -- /must/ be a valid 'Vulkan.Core10.Handles.PhysicalDevice' handle
                          PhysicalDevice
-                      -> -- | @dpy@ A connection to the X11 server that currently owns @display@.
+                      -> -- | @dpy@ is a connection to the X11 server that currently owns @display@.
                          --
                          -- #VUID-vkAcquireXlibDisplayEXT-dpy-parameter# @dpy@ /must/ be a valid
                          -- pointer to a 'Vulkan.Extensions.VK_KHR_xlib_surface.Display' value
                          ("dpy" ::: Ptr Display)
-                      -> -- | @display@ The display the caller wishes to control in Vulkan.
+                      -> -- | @display@ is the display the caller wishes to control in Vulkan.
                          --
                          -- #VUID-vkAcquireXlibDisplayEXT-display-parameter# @display@ /must/ be a
                          -- valid 'Vulkan.Extensions.Handles.DisplayKHR' handle
@@ -253,7 +253,7 @@ foreign import ccall
 --
 -- If there is no 'Vulkan.Extensions.Handles.DisplayKHR' corresponding to
 -- @rrOutput@ on @physicalDevice@, 'Vulkan.Core10.APIConstants.NULL_HANDLE'
--- /must/ be returned in @pDisplay@.
+-- will be returned in @pDisplay@.
 --
 -- == Return Codes
 --
@@ -276,18 +276,19 @@ foreign import ccall
 -- 'Vulkan.Core10.Handles.PhysicalDevice'
 getRandROutputDisplayEXT :: forall io
                           . (MonadIO io)
-                         => -- | @physicalDevice@ The physical device to query the display handle on.
+                         => -- | @physicalDevice@ is the physical device to query the display handle on.
                             --
                             -- #VUID-vkGetRandROutputDisplayEXT-physicalDevice-parameter#
                             -- @physicalDevice@ /must/ be a valid
                             -- 'Vulkan.Core10.Handles.PhysicalDevice' handle
                             PhysicalDevice
-                         -> -- | @dpy@ A connection to the X11 server from which @rrOutput@ was queried.
+                         -> -- | @dpy@ is a connection to the X11 server from which @rrOutput@ was
+                            -- queried.
                             --
                             -- #VUID-vkGetRandROutputDisplayEXT-dpy-parameter# @dpy@ /must/ be a valid
                             -- pointer to a 'Vulkan.Extensions.VK_KHR_xlib_surface.Display' value
                             ("dpy" ::: Ptr Display)
-                         -> -- | @rrOutput@ An X11 RandR output ID.
+                         -> -- | @rrOutput@ is an X11 RandR output ID.
                             RROutput
                          -> io (DisplayKHR)
 getRandROutputDisplayEXT physicalDevice dpy rrOutput = liftIO . evalContT $ do

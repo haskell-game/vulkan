@@ -1936,8 +1936,7 @@ foreign import ccall
 -- -   #VUID-vkCmdTraceRaysNV-cubicRangeClamp-09212# If the
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#features-cubicRangeClamp cubicRangeClamp>
 --     feature is not enabled, then any 'Vulkan.Core10.Handles.ImageView'
---     being sampled with 'Vulkan.Core10.Enums.Filter.FILTER_CUBIC_EXT' as
---     a result of this command /must/ not have a
+--     being sampled as a result of this command /must/ not have a
 --     'Vulkan.Core12.Promoted_From_VK_EXT_sampler_filter_minmax.SamplerReductionModeCreateInfo'::@reductionMode@
 --     equal to
 --     'Vulkan.Core12.Enums.SamplerReductionMode.SAMPLER_REDUCTION_MODE_WEIGHTED_AVERAGE_RANGECLAMP_QCOM'
@@ -2051,18 +2050,7 @@ foreign import ccall
 -- -   #VUID-vkCmdTraceRaysNV-None-08116# Descriptors in bound descriptor
 --     buffers, specified via
 --     'Vulkan.Extensions.VK_EXT_descriptor_buffer.cmdSetDescriptorBufferOffsetsEXT',
---     /must/ be valid if they are dynamically used by the
---     'Vulkan.Core10.Handles.Pipeline' bound to the pipeline bind point
---     used by this command and the bound 'Vulkan.Core10.Handles.Pipeline'
---     was created with
---     'Vulkan.Core10.Enums.PipelineCreateFlagBits.PIPELINE_CREATE_DESCRIPTOR_BUFFER_BIT_EXT'
---
--- -   #VUID-vkCmdTraceRaysNV-None-08604# Descriptors in bound descriptor
---     buffers, specified via
---     'Vulkan.Extensions.VK_EXT_descriptor_buffer.cmdSetDescriptorBufferOffsetsEXT',
---     /must/ be valid if they are dynamically used by any
---     'Vulkan.Extensions.Handles.ShaderEXT' bound to a stage corresponding
---     to the pipeline bind point used by this command
+--     /must/ be valid if they are dynamically accessed
 --
 -- -   #VUID-vkCmdTraceRaysNV-None-08117# If the descriptors used by the
 --     'Vulkan.Core10.Handles.Pipeline' bound to the pipeline bind point
@@ -2075,10 +2063,7 @@ foreign import ccall
 -- -   #VUID-vkCmdTraceRaysNV-None-08119# If a descriptor is dynamically
 --     used with a 'Vulkan.Core10.Handles.Pipeline' created with
 --     'Vulkan.Core10.Enums.PipelineCreateFlagBits.PIPELINE_CREATE_DESCRIPTOR_BUFFER_BIT_EXT',
---     the descriptor memory /must/ be resident
---
--- -   #VUID-vkCmdTraceRaysNV-None-08605# If a descriptor is dynamically
---     used with a 'Vulkan.Extensions.Handles.ShaderEXT' created with a
+--     or a 'Vulkan.Extensions.Handles.ShaderEXT' created with a
 --     'Vulkan.Core10.Handles.DescriptorSetLayout' that was created with
 --     'Vulkan.Core10.Enums.DescriptorSetLayoutCreateFlagBits.DESCRIPTOR_SET_LAYOUT_CREATE_DESCRIPTOR_BUFFER_BIT_EXT',
 --     the descriptor memory /must/ be resident
@@ -2328,8 +2313,8 @@ foreign import ccall
 --     instruction uses a 'Vulkan.Core10.Handles.Sampler' as a result of
 --     this command, and the
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#features-blockMatchExtendedClampToEdge blockMatchExtendedClampToEdge>
---     is not enabled, the /input/ sampler /must/ not have been created
---     with either @addressModeU@ or @addressModeV@ equal to
+--     feature is not enabled, the /input/ sampler /must/ not have been
+--     created with either @addressModeU@ or @addressModeV@ equal to
 --     'Vulkan.Core10.Enums.SamplerAddressMode.SAMPLER_ADDRESS_MODE_CLAMP_TO_EDGE'
 --
 -- -   #VUID-vkCmdTraceRaysNV-addressModeU-12422# If a
@@ -2358,9 +2343,8 @@ foreign import ccall
 --     identified by that descriptor /must/ be in the image layout
 --     identified when the descriptor was written
 --
--- -   #VUID-vkCmdTraceRaysNV-micromap-11636# If a
---     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_ACCELERATION_STRUCTURE_KHR'
---     descriptor is accessed as a result of this command through an
+-- -   #VUID-vkCmdTraceRaysNV-micromap-11636# If an acceleration structure
+--     is accessed as a result of this command through an
 --     @OpRayQueryProceedKHR@ operation , the @VK_EXT_opacity_micromap@
 --     extension is not enabled, and the acceleration structure is built
 --     using geometry with a
@@ -2370,21 +2354,19 @@ foreign import ccall
 --     specialization constant operand equal to
 --     'Vulkan.Core10.FundamentalTypes.TRUE'
 --
--- -   #VUID-vkCmdTraceRaysNV-micromap-11637# If a
---     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_ACCELERATION_STRUCTURE_KHR'
---     descriptor is accessed as a result of this command and the
---     acceleration structure was constructed through deserialization, all
---     micromap arrays referenced by the acceleration structure that were
---     not replaced by an acceleration structure update command /must/ have
+-- -   #VUID-vkCmdTraceRaysNV-micromap-11637# If an acceleration structure
+--     is accessed as a result of this command and the acceleration
+--     structure was constructed through deserialization, all micromap
+--     arrays referenced by the acceleration structure that were not
+--     replaced by an acceleration structure update command /must/ have
 --     been deserialized using the serialized data of the corresponding
 --     micromaps used to originally build the acceleration structure prior
 --     to the execution of this command on the device
 --
--- -   #VUID-vkCmdTraceRaysNV-micromap-11638# If a
---     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_ACCELERATION_STRUCTURE_KHR'
---     descriptor is accessed as a result of this command and the
---     acceleration structure is built using geometry with an @indexBuffer@
---     containing both
+-- -   #VUID-vkCmdTraceRaysNV-micromap-11638# If an acceleration structure
+--     is accessed as a result of this command and the acceleration
+--     structure is built using geometry with an @indexBuffer@ containing
+--     both
 --     'Vulkan.Extensions.VK_KHR_opacity_micromap.OpacityMicromapSpecialIndexKHR'
 --     values and indices into an associated micromap array, any
 --     'Vulkan.Core10.Handles.Pipeline' bound to the pipeline bind point
@@ -2392,11 +2374,10 @@ foreign import ccall
 --     includes
 --     'Vulkan.Core14.Enums.PipelineCreateFlags2.PIPELINE_CREATE_2_OPACITY_MICROMAP_DISALLOW_MIXED_SPECIAL_INDEX_BIT_KHR'
 --
--- -   #VUID-vkCmdTraceRaysNV-micromap-11639# If a
---     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_ACCELERATION_STRUCTURE_KHR'
---     descriptor is accessed as a result of this command and the
---     acceleration structure is built using geometry with an @indexBuffer@
---     containing both
+-- -   #VUID-vkCmdTraceRaysNV-micromap-11639# If an acceleration structure
+--     is accessed as a result of this command and the acceleration
+--     structure is built using geometry with an @indexBuffer@ containing
+--     both
 --     'Vulkan.Extensions.VK_KHR_opacity_micromap.OpacityMicromapSpecialIndexKHR'
 --     values and indices into an associated micromap array, any
 --     'Vulkan.Extensions.Handles.ShaderEXT' that accessed the descriptor
@@ -2454,6 +2435,43 @@ foreign import ccall
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#spirvenv-tensor-formats compatible>
 --     with the 'Vulkan.Core10.Enums.Format.Format' of the
 --     'Vulkan.Extensions.Handles.TensorViewARM' used for the access
+--
+-- -   #VUID-vkCmdTraceRaysNV-OpTensorReadARM-12462# If a
+--     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_TENSOR_ARM'
+--     descriptor is accessed as a result of this command, using
+--     @OpTensorReadARM@ or @OpTensorWriteARM@, and the underlying
+--     'Vulkan.Extensions.Handles.TensorARM' object was created with a
+--     'Vulkan.Extensions.VK_ARM_tensors.TENSOR_TILING_BRICK_16_WIDE_ARM',
+--     'Vulkan.Extensions.VK_ARM_tensors.TENSOR_TILING_BRICK_8_WIDE_ARM',
+--     'Vulkan.Extensions.VK_ARM_tensors.TENSOR_TILING_BRICK_4_WIDE_ARM',
+--     'Vulkan.Extensions.VK_ARM_tensors.TENSOR_TILING_BLOCK_U_INTERLEAVED_ARM',
+--     or
+--     'Vulkan.Extensions.VK_ARM_tensors.TENSOR_TILING_BLOCK_U_INTERLEAVED_64K_ARM'
+--     'Vulkan.Extensions.VK_ARM_tensors.TensorTilingARM', and the object
+--     read or written is an array, then the innermost coordinate provided
+--     to @OpTensorReadARM@ or @OpTensorWriteARM@ via the @Coordinates@
+--     operand /must/ be a multiple of the largest power of 2 that is less
+--     than or equal to the number of components of the array
+--
+-- -   #VUID-vkCmdTraceRaysNV-pNext-12463# If a
+--     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_TENSOR_ARM'
+--     descriptor is accessed as a result of this command and the
+--     corresponding 'Vulkan.Extensions.Handles.TensorARM' object was
+--     created with a
+--     'Vulkan.Extensions.VK_ARM_tensor_controls.TensorRollingBackingCreateInfoARM'
+--     structure in the @pNext@ chain of
+--     'Vulkan.Extensions.VK_ARM_tensors.TensorCreateInfoARM', then the
+--     number of elements accessed with one @OpTensorReadARM@ or
+--     @OpTensorWriteARM@, /must/ be less than or equal to the number of
+--     elements available from the starting coordinate in the rolling
+--     backing along the innermost dimension, defined as
+--     @wraps@[@dimensionCount@ - 1] - InnermostCoordinate %
+--     @wraps@[@dimensionCount@ - 1] where InnermostCoordinate is the last
+--     component of the coordinates array provided via the @Coordinates@
+--     operand
+--
+-- -   #VUID-vkCmdTraceRaysNV-None-12472# Descriptors dynamically accessed
+--     in bound descriptor heaps /must/ be valid
 --
 -- -   #VUID-vkCmdTraceRaysNV-None-11297# If a pipeline is bound to the
 --     pipeline bind point used by this command, or shader is bound to a
@@ -2717,8 +2735,9 @@ foreign import ccall
 --     using
 --     'Vulkan.Extensions.VK_EXT_descriptor_heap.DESCRIPTOR_MAPPING_SOURCE_PUSH_ADDRESS_EXT',
 --     'Vulkan.Extensions.VK_EXT_descriptor_heap.DESCRIPTOR_MAPPING_SOURCE_SHADER_RECORD_ADDRESS_EXT',
---     or
 --     'Vulkan.Extensions.VK_EXT_descriptor_heap.DESCRIPTOR_MAPPING_SOURCE_INDIRECT_ADDRESS_EXT',
+--     or
+--     'Vulkan.Extensions.VK_EXT_descriptor_heap.DESCRIPTOR_MAPPING_SOURCE_RESOURCE_HEAP_DATA_EXT'
 --     and a shader accesses a uniform buffer using that mapping, the
 --     address that the uniform buffer is mapped to /must/ be aligned to
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#limits-minUniformBufferOffsetAlignment minUniformBufferOffsetAlignment>
@@ -4475,7 +4494,30 @@ instance Zero GeometryDataNV where
 -- | VkGeometryNV - Structure specifying a geometry in a bottom-level
 -- acceleration structure
 --
+-- == Valid Usage
+--
+-- -   #VUID-VkGeometryNV-geometryType-03503# @geometryType@ /must/ be
+--     'GEOMETRY_TYPE_TRIANGLES_NV' or 'GEOMETRY_TYPE_AABBS_NV'
+--
 -- == Valid Usage (Implicit)
+--
+-- -   #VUID-VkGeometryNV-sType-sType# @sType@ /must/ be
+--     'Vulkan.Core10.Enums.StructureType.STRUCTURE_TYPE_GEOMETRY_NV'
+--
+-- -   #VUID-VkGeometryNV-pNext-pNext# @pNext@ /must/ be @NULL@
+--
+-- -   #VUID-VkGeometryNV-geometryType-parameter# @geometryType@ /must/ be
+--     a valid
+--     'Vulkan.Extensions.VK_KHR_acceleration_structure.GeometryTypeKHR'
+--     value
+--
+-- -   #VUID-VkGeometryNV-geometry-parameter# @geometry@ /must/ be a valid
+--     'GeometryDataNV' structure
+--
+-- -   #VUID-VkGeometryNV-flags-parameter# If @flags@ is not @0@, @flags@
+--     /must/ be a valid combination of
+--     'Vulkan.Extensions.VK_KHR_acceleration_structure.GeometryFlagBitsKHR'
+--     values
 --
 -- = See Also
 --
@@ -4488,27 +4530,12 @@ data GeometryNV = GeometryNV
   { -- | @geometryType@ specifies the
     -- 'Vulkan.Extensions.VK_KHR_acceleration_structure.GeometryTypeKHR' which
     -- this geometry refers to.
-    --
-    -- #VUID-VkGeometryNV-geometryType-03503# @geometryType@ /must/ be
-    -- 'GEOMETRY_TYPE_TRIANGLES_NV' or 'GEOMETRY_TYPE_AABBS_NV'
-    --
-    -- #VUID-VkGeometryNV-geometryType-parameter# @geometryType@ /must/ be a
-    -- valid 'Vulkan.Extensions.VK_KHR_acceleration_structure.GeometryTypeKHR'
-    -- value
     geometryType :: GeometryTypeKHR
   , -- | @geometry@ contains the geometry data as described in 'GeometryDataNV'.
-    --
-    -- #VUID-VkGeometryNV-geometry-parameter# @geometry@ /must/ be a valid
-    -- 'GeometryDataNV' structure
     geometry :: GeometryDataNV
   , -- | @flags@ has
     -- 'Vulkan.Extensions.VK_KHR_acceleration_structure.GeometryFlagBitsKHR'
     -- describing options for this geometry.
-    --
-    -- #VUID-VkGeometryNV-flags-parameter# @flags@ /must/ be a valid
-    -- combination of
-    -- 'Vulkan.Extensions.VK_KHR_acceleration_structure.GeometryFlagBitsKHR'
-    -- values
     flags :: GeometryFlagsKHR
   }
   deriving (Typeable)
@@ -4621,8 +4648,8 @@ instance Zero GeometryNV where
 -- -   #VUID-VkAccelerationStructureInfoNV-type-parameter# @type@ /must/ be
 --     a valid 'AccelerationStructureTypeNV' value
 --
--- -   #VUID-VkAccelerationStructureInfoNV-flags-parameter# @flags@ /must/
---     be a valid combination of
+-- -   #VUID-VkAccelerationStructureInfoNV-flags-parameter# If @flags@ is
+--     not @0@, @flags@ /must/ be a valid combination of
 --     'Vulkan.Extensions.VK_KHR_acceleration_structure.BuildAccelerationStructureFlagBitsKHR'
 --     values
 --

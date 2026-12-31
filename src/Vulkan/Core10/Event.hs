@@ -561,8 +561,8 @@ resetEvent device event = liftIO $ do
 --     of structures of type
 --     'Vulkan.Extensions.VK_EXT_metal_objects.ExportMetalObjectCreateInfoEXT'
 --
--- -   #VUID-VkEventCreateInfo-flags-parameter# @flags@ /must/ be a valid
---     combination of
+-- -   #VUID-VkEventCreateInfo-flags-parameter# If @flags@ is not @0@,
+--     @flags@ /must/ be a valid combination of
 --     'Vulkan.Core10.Enums.EventCreateFlagBits.EventCreateFlagBits' values
 --
 -- = See Also

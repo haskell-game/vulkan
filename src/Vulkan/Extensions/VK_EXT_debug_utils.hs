@@ -1508,9 +1508,6 @@ foreign import ccall
 --     @messageTypes@ /must/ be a valid combination of
 --     'DebugUtilsMessageTypeFlagBitsEXT' values
 --
--- -   #VUID-vkSubmitDebugUtilsMessageEXT-messageTypes-requiredbitmask#
---     @messageTypes@ /must/ not be @0@
---
 -- -   #VUID-vkSubmitDebugUtilsMessageEXT-pCallbackData-parameter#
 --     @pCallbackData@ /must/ be a valid pointer to a valid
 --     'DebugUtilsMessengerCallbackDataEXT' structure
@@ -1947,9 +1944,6 @@ data DebugUtilsMessengerCreateInfoEXT = DebugUtilsMessengerCreateInfoEXT
     -- #VUID-VkDebugUtilsMessengerCreateInfoEXT-messageSeverity-parameter#
     -- @messageSeverity@ /must/ be a valid combination of
     -- 'DebugUtilsMessageSeverityFlagBitsEXT' values
-    --
-    -- #VUID-VkDebugUtilsMessengerCreateInfoEXT-messageSeverity-requiredbitmask#
-    -- @messageSeverity@ /must/ not be @0@
     messageSeverity :: DebugUtilsMessageSeverityFlagsEXT
   , -- | @messageType@ is a bitmask of 'DebugUtilsMessageTypeFlagBitsEXT'
     -- specifying which type of event(s) will cause this callback to be called.
@@ -1957,9 +1951,6 @@ data DebugUtilsMessengerCreateInfoEXT = DebugUtilsMessengerCreateInfoEXT
     -- #VUID-VkDebugUtilsMessengerCreateInfoEXT-messageType-parameter#
     -- @messageType@ /must/ be a valid combination of
     -- 'DebugUtilsMessageTypeFlagBitsEXT' values
-    --
-    -- #VUID-VkDebugUtilsMessengerCreateInfoEXT-messageType-requiredbitmask#
-    -- @messageType@ /must/ not be @0@
     messageType :: DebugUtilsMessageTypeFlagsEXT
   , -- | @pfnUserCallback@ is the application callback function to call.
     --

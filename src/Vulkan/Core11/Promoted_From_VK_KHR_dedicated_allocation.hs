@@ -121,6 +121,15 @@ import Vulkan.Core10.Enums.StructureType (StructureType(..))
 --     in
 --     'Vulkan.Extensions.VK_ARM_tensors.ExternalTensorPropertiesARM'::@externalMemoryProperties.externalMemoryFeatures@.
 --
+-- -   @requiresDedicatedAllocation@ will be
+--     'Vulkan.Core10.FundamentalTypes.TRUE' if the
+--     'Vulkan.Extensions.VK_ARM_tensors.TensorDescriptionARM'::@tiling@
+--     provided via the
+--     'Vulkan.Extensions.VK_ARM_tensors.TensorCreateInfoARM' structure for
+--     the call to 'Vulkan.Extensions.VK_ARM_tensors.createTensorARM' used
+--     to create the tensor being queried was
+--     'Vulkan.Extensions.VK_ARM_tensors.TENSOR_TILING_BLOCK_U_INTERLEAVED_64K_ARM'.
+--
 -- -   @requiresDedicatedAllocation@ will otherwise be
 --     'Vulkan.Core10.FundamentalTypes.FALSE'.
 --

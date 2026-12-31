@@ -1220,9 +1220,6 @@ foreign import ccall
 --     /must/ be a valid combination of
 --     'Vulkan.Core10.Enums.StencilFaceFlagBits.StencilFaceFlagBits' values
 --
--- -   #VUID-vkCmdSetStencilCompareMask-faceMask-requiredbitmask#
---     @faceMask@ /must/ not be @0@
---
 -- -   #VUID-vkCmdSetStencilCompareMask-commandBuffer-recording#
 --     @commandBuffer@ /must/ be in the
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#commandbuffers-lifecycle recording state>
@@ -1323,9 +1320,6 @@ foreign import ccall
 --     be a valid combination of
 --     'Vulkan.Core10.Enums.StencilFaceFlagBits.StencilFaceFlagBits' values
 --
--- -   #VUID-vkCmdSetStencilWriteMask-faceMask-requiredbitmask# @faceMask@
---     /must/ not be @0@
---
 -- -   #VUID-vkCmdSetStencilWriteMask-commandBuffer-recording#
 --     @commandBuffer@ /must/ be in the
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#commandbuffers-lifecycle recording state>
@@ -1424,9 +1418,6 @@ foreign import ccall
 -- -   #VUID-vkCmdSetStencilReference-faceMask-parameter# @faceMask@ /must/
 --     be a valid combination of
 --     'Vulkan.Core10.Enums.StencilFaceFlagBits.StencilFaceFlagBits' values
---
--- -   #VUID-vkCmdSetStencilReference-faceMask-requiredbitmask# @faceMask@
---     /must/ not be @0@
 --
 -- -   #VUID-vkCmdSetStencilReference-commandBuffer-recording#
 --     @commandBuffer@ /must/ be in the
@@ -2308,8 +2299,7 @@ foreign import ccall
 -- -   #VUID-vkCmdDraw-cubicRangeClamp-09212# If the
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#features-cubicRangeClamp cubicRangeClamp>
 --     feature is not enabled, then any 'Vulkan.Core10.Handles.ImageView'
---     being sampled with 'Vulkan.Core10.Enums.Filter.FILTER_CUBIC_EXT' as
---     a result of this command /must/ not have a
+--     being sampled as a result of this command /must/ not have a
 --     'Vulkan.Core12.Promoted_From_VK_EXT_sampler_filter_minmax.SamplerReductionModeCreateInfo'::@reductionMode@
 --     equal to
 --     'Vulkan.Core12.Enums.SamplerReductionMode.SAMPLER_REDUCTION_MODE_WEIGHTED_AVERAGE_RANGECLAMP_QCOM'
@@ -2420,18 +2410,7 @@ foreign import ccall
 -- -   #VUID-vkCmdDraw-None-08116# Descriptors in bound descriptor buffers,
 --     specified via
 --     'Vulkan.Extensions.VK_EXT_descriptor_buffer.cmdSetDescriptorBufferOffsetsEXT',
---     /must/ be valid if they are dynamically used by the
---     'Vulkan.Core10.Handles.Pipeline' bound to the pipeline bind point
---     used by this command and the bound 'Vulkan.Core10.Handles.Pipeline'
---     was created with
---     'Vulkan.Core10.Enums.PipelineCreateFlagBits.PIPELINE_CREATE_DESCRIPTOR_BUFFER_BIT_EXT'
---
--- -   #VUID-vkCmdDraw-None-08604# Descriptors in bound descriptor buffers,
---     specified via
---     'Vulkan.Extensions.VK_EXT_descriptor_buffer.cmdSetDescriptorBufferOffsetsEXT',
---     /must/ be valid if they are dynamically used by any
---     'Vulkan.Extensions.Handles.ShaderEXT' bound to a stage corresponding
---     to the pipeline bind point used by this command
+--     /must/ be valid if they are dynamically accessed
 --
 -- -   #VUID-vkCmdDraw-None-08117# If the descriptors used by the
 --     'Vulkan.Core10.Handles.Pipeline' bound to the pipeline bind point
@@ -2444,10 +2423,7 @@ foreign import ccall
 -- -   #VUID-vkCmdDraw-None-08119# If a descriptor is dynamically used with
 --     a 'Vulkan.Core10.Handles.Pipeline' created with
 --     'Vulkan.Core10.Enums.PipelineCreateFlagBits.PIPELINE_CREATE_DESCRIPTOR_BUFFER_BIT_EXT',
---     the descriptor memory /must/ be resident
---
--- -   #VUID-vkCmdDraw-None-08605# If a descriptor is dynamically used with
---     a 'Vulkan.Extensions.Handles.ShaderEXT' created with a
+--     or a 'Vulkan.Extensions.Handles.ShaderEXT' created with a
 --     'Vulkan.Core10.Handles.DescriptorSetLayout' that was created with
 --     'Vulkan.Core10.Enums.DescriptorSetLayoutCreateFlagBits.DESCRIPTOR_SET_LAYOUT_CREATE_DESCRIPTOR_BUFFER_BIT_EXT',
 --     the descriptor memory /must/ be resident
@@ -2695,8 +2671,8 @@ foreign import ccall
 --     instruction uses a 'Vulkan.Core10.Handles.Sampler' as a result of
 --     this command, and the
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#features-blockMatchExtendedClampToEdge blockMatchExtendedClampToEdge>
---     is not enabled, the /input/ sampler /must/ not have been created
---     with either @addressModeU@ or @addressModeV@ equal to
+--     feature is not enabled, the /input/ sampler /must/ not have been
+--     created with either @addressModeU@ or @addressModeV@ equal to
 --     'Vulkan.Core10.Enums.SamplerAddressMode.SAMPLER_ADDRESS_MODE_CLAMP_TO_EDGE'
 --
 -- -   #VUID-vkCmdDraw-addressModeU-12422# If a
@@ -2725,9 +2701,8 @@ foreign import ccall
 --     identified by that descriptor /must/ be in the image layout
 --     identified when the descriptor was written
 --
--- -   #VUID-vkCmdDraw-micromap-11636# If a
---     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_ACCELERATION_STRUCTURE_KHR'
---     descriptor is accessed as a result of this command through an
+-- -   #VUID-vkCmdDraw-micromap-11636# If an acceleration structure is
+--     accessed as a result of this command through an
 --     @OpRayQueryProceedKHR@ operation , the @VK_EXT_opacity_micromap@
 --     extension is not enabled, and the acceleration structure is built
 --     using geometry with a
@@ -2737,21 +2712,18 @@ foreign import ccall
 --     specialization constant operand equal to
 --     'Vulkan.Core10.FundamentalTypes.TRUE'
 --
--- -   #VUID-vkCmdDraw-micromap-11637# If a
---     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_ACCELERATION_STRUCTURE_KHR'
---     descriptor is accessed as a result of this command and the
---     acceleration structure was constructed through deserialization, all
---     micromap arrays referenced by the acceleration structure that were
---     not replaced by an acceleration structure update command /must/ have
---     been deserialized using the serialized data of the corresponding
+-- -   #VUID-vkCmdDraw-micromap-11637# If an acceleration structure is
+--     accessed as a result of this command and the acceleration structure
+--     was constructed through deserialization, all micromap arrays
+--     referenced by the acceleration structure that were not replaced by
+--     an acceleration structure update command /must/ have been
+--     deserialized using the serialized data of the corresponding
 --     micromaps used to originally build the acceleration structure prior
 --     to the execution of this command on the device
 --
--- -   #VUID-vkCmdDraw-micromap-11638# If a
---     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_ACCELERATION_STRUCTURE_KHR'
---     descriptor is accessed as a result of this command and the
---     acceleration structure is built using geometry with an @indexBuffer@
---     containing both
+-- -   #VUID-vkCmdDraw-micromap-11638# If an acceleration structure is
+--     accessed as a result of this command and the acceleration structure
+--     is built using geometry with an @indexBuffer@ containing both
 --     'Vulkan.Extensions.VK_KHR_opacity_micromap.OpacityMicromapSpecialIndexKHR'
 --     values and indices into an associated micromap array, any
 --     'Vulkan.Core10.Handles.Pipeline' bound to the pipeline bind point
@@ -2759,11 +2731,9 @@ foreign import ccall
 --     includes
 --     'Vulkan.Core14.Enums.PipelineCreateFlags2.PIPELINE_CREATE_2_OPACITY_MICROMAP_DISALLOW_MIXED_SPECIAL_INDEX_BIT_KHR'
 --
--- -   #VUID-vkCmdDraw-micromap-11639# If a
---     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_ACCELERATION_STRUCTURE_KHR'
---     descriptor is accessed as a result of this command and the
---     acceleration structure is built using geometry with an @indexBuffer@
---     containing both
+-- -   #VUID-vkCmdDraw-micromap-11639# If an acceleration structure is
+--     accessed as a result of this command and the acceleration structure
+--     is built using geometry with an @indexBuffer@ containing both
 --     'Vulkan.Extensions.VK_KHR_opacity_micromap.OpacityMicromapSpecialIndexKHR'
 --     values and indices into an associated micromap array, any
 --     'Vulkan.Extensions.Handles.ShaderEXT' that accessed the descriptor
@@ -2820,6 +2790,43 @@ foreign import ccall
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#spirvenv-tensor-formats compatible>
 --     with the 'Vulkan.Core10.Enums.Format.Format' of the
 --     'Vulkan.Extensions.Handles.TensorViewARM' used for the access
+--
+-- -   #VUID-vkCmdDraw-OpTensorReadARM-12462# If a
+--     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_TENSOR_ARM'
+--     descriptor is accessed as a result of this command, using
+--     @OpTensorReadARM@ or @OpTensorWriteARM@, and the underlying
+--     'Vulkan.Extensions.Handles.TensorARM' object was created with a
+--     'Vulkan.Extensions.VK_ARM_tensors.TENSOR_TILING_BRICK_16_WIDE_ARM',
+--     'Vulkan.Extensions.VK_ARM_tensors.TENSOR_TILING_BRICK_8_WIDE_ARM',
+--     'Vulkan.Extensions.VK_ARM_tensors.TENSOR_TILING_BRICK_4_WIDE_ARM',
+--     'Vulkan.Extensions.VK_ARM_tensors.TENSOR_TILING_BLOCK_U_INTERLEAVED_ARM',
+--     or
+--     'Vulkan.Extensions.VK_ARM_tensors.TENSOR_TILING_BLOCK_U_INTERLEAVED_64K_ARM'
+--     'Vulkan.Extensions.VK_ARM_tensors.TensorTilingARM', and the object
+--     read or written is an array, then the innermost coordinate provided
+--     to @OpTensorReadARM@ or @OpTensorWriteARM@ via the @Coordinates@
+--     operand /must/ be a multiple of the largest power of 2 that is less
+--     than or equal to the number of components of the array
+--
+-- -   #VUID-vkCmdDraw-pNext-12463# If a
+--     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_TENSOR_ARM'
+--     descriptor is accessed as a result of this command and the
+--     corresponding 'Vulkan.Extensions.Handles.TensorARM' object was
+--     created with a
+--     'Vulkan.Extensions.VK_ARM_tensor_controls.TensorRollingBackingCreateInfoARM'
+--     structure in the @pNext@ chain of
+--     'Vulkan.Extensions.VK_ARM_tensors.TensorCreateInfoARM', then the
+--     number of elements accessed with one @OpTensorReadARM@ or
+--     @OpTensorWriteARM@, /must/ be less than or equal to the number of
+--     elements available from the starting coordinate in the rolling
+--     backing along the innermost dimension, defined as
+--     @wraps@[@dimensionCount@ - 1] - InnermostCoordinate %
+--     @wraps@[@dimensionCount@ - 1] where InnermostCoordinate is the last
+--     component of the coordinates array provided via the @Coordinates@
+--     operand
+--
+-- -   #VUID-vkCmdDraw-None-12472# Descriptors dynamically accessed in
+--     bound descriptor heaps /must/ be valid
 --
 -- -   #VUID-vkCmdDraw-None-11297# If a pipeline is bound to the pipeline
 --     bind point used by this command, or shader is bound to a shader
@@ -3083,8 +3090,9 @@ foreign import ccall
 --     using
 --     'Vulkan.Extensions.VK_EXT_descriptor_heap.DESCRIPTOR_MAPPING_SOURCE_PUSH_ADDRESS_EXT',
 --     'Vulkan.Extensions.VK_EXT_descriptor_heap.DESCRIPTOR_MAPPING_SOURCE_SHADER_RECORD_ADDRESS_EXT',
---     or
 --     'Vulkan.Extensions.VK_EXT_descriptor_heap.DESCRIPTOR_MAPPING_SOURCE_INDIRECT_ADDRESS_EXT',
+--     or
+--     'Vulkan.Extensions.VK_EXT_descriptor_heap.DESCRIPTOR_MAPPING_SOURCE_RESOURCE_HEAP_DATA_EXT'
 --     and a shader accesses a uniform buffer using that mapping, the
 --     address that the uniform buffer is mapped to /must/ be aligned to
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#limits-minUniformBufferOffsetAlignment minUniformBufferOffsetAlignment>
@@ -3332,8 +3340,8 @@ foreign import ccall
 --     of @rasterizerDiscardEnable@ is
 --     'Vulkan.Core10.FundamentalTypes.FALSE', and the
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#drawing-rasterization-input-topology effective rasterization input topology>
---     is in line topology class, then 'cmdSetLineWidth' /must/ have been
---     called and not subsequently
+--     is in the line topology class, then 'cmdSetLineWidth' /must/ have
+--     been called and not subsequently
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#dynamic-state-lifetime invalidated>
 --     in the current command buffer prior to this drawing command
 --
@@ -3726,10 +3734,11 @@ foreign import ccall
 --     the last call to
 --     'Vulkan.Core13.Promoted_From_VK_EXT_extended_dynamic_state.cmdSetViewportWithCount'
 --
--- -   #VUID-vkCmdDraw-VkPipelineVieportCreateInfo-04141# If the bound
+-- -   #VUID-vkCmdDraw-VkPipelineViewportCreateInfo-04141# If the bound
 --     graphics pipeline state was created with the
 --     'Vulkan.Core10.Enums.DynamicState.DYNAMIC_STATE_VIEWPORT_WITH_COUNT'
---     dynamic state enabled and a
+--     dynamic state enabled, VK_DYNAMIC_STATE_VIEWPORT_SWIZZLE_NV not
+--     enabled, and a
 --     'Vulkan.Extensions.VK_NV_viewport_swizzle.PipelineViewportSwizzleStateCreateInfoNV'
 --     structure chained from
 --     'Vulkan.Core10.GraphicsPipeline.PipelineViewportStateCreateInfo',
@@ -3739,7 +3748,7 @@ foreign import ccall
 --     to
 --     'Vulkan.Core13.Promoted_From_VK_EXT_extended_dynamic_state.cmdSetViewportWithCount'
 --
--- -   #VUID-vkCmdDraw-VkPipelineVieportCreateInfo-04142# If the bound
+-- -   #VUID-vkCmdDraw-VkPipelineViewportCreateInfo-04142# If the bound
 --     graphics pipeline state was created with the
 --     'Vulkan.Core10.Enums.DynamicState.DYNAMIC_STATE_VIEWPORT_WITH_COUNT'
 --     dynamic state enabled and a
@@ -3884,60 +3893,6 @@ foreign import ccall
 --     begun with
 --     'Vulkan.Core13.Promoted_From_VK_KHR_dynamic_rendering.cmdBeginRendering'
 --
--- -   #VUID-vkCmdDraw-imageView-06172# If the current render pass instance
---     was begun with
---     'Vulkan.Core13.Promoted_From_VK_KHR_dynamic_rendering.cmdBeginRendering',
---     the @imageView@ member of @pDepthAttachment@ is not
---     'Vulkan.Core10.APIConstants.NULL_HANDLE', and the @layout@ member of
---     @pDepthAttachment@ is
---     'Vulkan.Core10.Enums.ImageLayout.IMAGE_LAYOUT_DEPTH_STENCIL_READ_ONLY_OPTIMAL',
---     this command /must/ not write any values to the depth attachment
---
--- -   #VUID-vkCmdDraw-imageView-06173# If the current render pass instance
---     was begun with
---     'Vulkan.Core13.Promoted_From_VK_KHR_dynamic_rendering.cmdBeginRendering',
---     the @imageView@ member of @pStencilAttachment@ is not
---     'Vulkan.Core10.APIConstants.NULL_HANDLE', and the @layout@ member of
---     @pStencilAttachment@ is
---     'Vulkan.Core10.Enums.ImageLayout.IMAGE_LAYOUT_DEPTH_STENCIL_READ_ONLY_OPTIMAL',
---     this command /must/ not write any values to the stencil attachment
---
--- -   #VUID-vkCmdDraw-imageView-06174# If the current render pass instance
---     was begun with
---     'Vulkan.Core13.Promoted_From_VK_KHR_dynamic_rendering.cmdBeginRendering',
---     the @imageView@ member of @pDepthAttachment@ is not
---     'Vulkan.Core10.APIConstants.NULL_HANDLE', and the @layout@ member of
---     @pDepthAttachment@ is
---     'Vulkan.Core10.Enums.ImageLayout.IMAGE_LAYOUT_DEPTH_READ_ONLY_STENCIL_ATTACHMENT_OPTIMAL',
---     this command /must/ not write any values to the depth attachment
---
--- -   #VUID-vkCmdDraw-imageView-06175# If the current render pass instance
---     was begun with
---     'Vulkan.Core13.Promoted_From_VK_KHR_dynamic_rendering.cmdBeginRendering',
---     the @imageView@ member of @pStencilAttachment@ is not
---     'Vulkan.Core10.APIConstants.NULL_HANDLE', and the @layout@ member of
---     @pStencilAttachment@ is
---     'Vulkan.Core10.Enums.ImageLayout.IMAGE_LAYOUT_DEPTH_ATTACHMENT_STENCIL_READ_ONLY_OPTIMAL',
---     this command /must/ not write any values to the stencil attachment
---
--- -   #VUID-vkCmdDraw-imageView-06176# If the current render pass instance
---     was begun with
---     'Vulkan.Core13.Promoted_From_VK_KHR_dynamic_rendering.cmdBeginRendering',
---     the @imageView@ member of @pDepthAttachment@ is not
---     'Vulkan.Core10.APIConstants.NULL_HANDLE', and the @layout@ member of
---     @pDepthAttachment@ is
---     'Vulkan.Core10.Enums.ImageLayout.IMAGE_LAYOUT_DEPTH_READ_ONLY_OPTIMAL',
---     this command /must/ not write any values to the depth attachment
---
--- -   #VUID-vkCmdDraw-imageView-06177# If the current render pass instance
---     was begun with
---     'Vulkan.Core13.Promoted_From_VK_KHR_dynamic_rendering.cmdBeginRendering',
---     the @imageView@ member of @pStencilAttachment@ is not
---     'Vulkan.Core10.APIConstants.NULL_HANDLE', and the @layout@ member of
---     @pStencilAttachment@ is
---     'Vulkan.Core10.Enums.ImageLayout.IMAGE_LAYOUT_STENCIL_READ_ONLY_OPTIMAL',
---     this command /must/ not write any values to the stencil attachment
---
 -- -   #VUID-vkCmdDraw-viewMask-06178# If the current render pass instance
 --     was begun with
 --     'Vulkan.Core13.Promoted_From_VK_KHR_dynamic_rendering.cmdBeginRendering',
@@ -4043,92 +3998,59 @@ foreign import ccall
 --     'Vulkan.Extensions.VK_ANDROID_external_memory_android_hardware_buffer.ExternalFormatANDROID'::@externalFormat@
 --     value used to create the bound graphics pipeline
 --
--- -   #VUID-vkCmdDraw-None-09364# If the current render pass instance was
---     begun with
---     'Vulkan.Core13.Promoted_From_VK_KHR_dynamic_rendering.cmdBeginRendering',
---     there is no shader object bound to any graphics stage, and the bound
---     graphics pipeline was created with a non-zero
---     'Vulkan.Extensions.VK_ANDROID_external_memory_android_hardware_buffer.ExternalFormatANDROID'::@externalFormat@
---     value and with the
+-- -   #VUID-vkCmdDraw-None-09364# If a shader object is bound to any
+--     graphics stage or a graphics pipeline is bound which was created
+--     with the
 --     'Vulkan.Core10.Enums.DynamicState.DYNAMIC_STATE_COLOR_BLEND_ENABLE_EXT'
---     dynamic state enabled, then
+--     dynamic state enabled, the current render pass instance was begun
+--     with
+--     'Vulkan.Core13.Promoted_From_VK_KHR_dynamic_rendering.cmdBeginRendering',
+--     and it includes a color attachment that uses the
+--     'Vulkan.Core12.Enums.ResolveModeFlagBits.RESOLVE_MODE_EXTERNAL_FORMAT_DOWNSAMPLE_BIT_ANDROID'
+--     resolve mode, then the last call to
 --     'Vulkan.Extensions.VK_EXT_extended_dynamic_state3.cmdSetColorBlendEnableEXT'
 --     /must/ have set the blend enable to
 --     'Vulkan.Core10.FundamentalTypes.FALSE' prior to this drawing command
 --
--- -   #VUID-vkCmdDraw-None-09365# If the current render pass instance was
---     begun with
---     'Vulkan.Core13.Promoted_From_VK_KHR_dynamic_rendering.cmdBeginRendering',
---     there is no shader object bound to any graphics stage, and the bound
---     graphics pipeline was created with a non-zero
---     'Vulkan.Extensions.VK_ANDROID_external_memory_android_hardware_buffer.ExternalFormatANDROID'::@externalFormat@
---     value and with the
+-- -   #VUID-vkCmdDraw-None-09365# If a shader object is bound to any
+--     graphics stage or a graphics pipeline is bound which was created
+--     with the
 --     'Vulkan.Core10.Enums.DynamicState.DYNAMIC_STATE_RASTERIZATION_SAMPLES_EXT'
---     dynamic state enabled, then
+--     dynamic state enabled, the current render pass instance was begun
+--     with
+--     'Vulkan.Core13.Promoted_From_VK_KHR_dynamic_rendering.cmdBeginRendering',
+--     and it includes a color attachment that uses the
+--     'Vulkan.Core12.Enums.ResolveModeFlagBits.RESOLVE_MODE_EXTERNAL_FORMAT_DOWNSAMPLE_BIT_ANDROID'
+--     resolve mode, then the last call to
 --     'Vulkan.Extensions.VK_EXT_extended_dynamic_state3.cmdSetRasterizationSamplesEXT'
 --     /must/ have set @rasterizationSamples@ to
 --     'Vulkan.Core10.Enums.SampleCountFlagBits.SAMPLE_COUNT_1_BIT' prior
 --     to this drawing command
 --
--- -   #VUID-vkCmdDraw-None-09366# If there is a shader object bound to any
---     graphics stage, and the current render pass includes a color
---     attachment that uses the
---     'Vulkan.Core12.Enums.ResolveModeFlagBits.RESOLVE_MODE_EXTERNAL_FORMAT_DOWNSAMPLE_BIT_ANDROID'
---     resolve mode, then
---     'Vulkan.Extensions.VK_EXT_extended_dynamic_state3.cmdSetColorBlendEnableEXT'
---     /must/ have set blend enable to
---     'Vulkan.Core10.FundamentalTypes.FALSE' prior to this drawing command
---
--- -   #VUID-vkCmdDraw-rasterizationSamples-09367# If there is a shader
---     object bound to any graphics stage, and the current render pass
---     includes a color attachment that uses the
---     'Vulkan.Core12.Enums.ResolveModeFlagBits.RESOLVE_MODE_EXTERNAL_FORMAT_DOWNSAMPLE_BIT_ANDROID'
---     resolve mode, then
---     'Vulkan.Extensions.VK_EXT_extended_dynamic_state3.cmdSetRasterizationSamplesEXT'
---     /must/ have set @rasterizationSamples@ to
---     'Vulkan.Core10.Enums.SampleCountFlagBits.SAMPLE_COUNT_1_BIT' prior
---     to this drawing command
---
--- -   #VUID-vkCmdDraw-None-09368# If the current render pass instance was
---     begun with
---     'Vulkan.Core13.Promoted_From_VK_KHR_dynamic_rendering.cmdBeginRendering',
---     there is no shader object bound to any graphics stage, and the bound
---     graphics pipeline was created with a non-zero
---     'Vulkan.Extensions.VK_ANDROID_external_memory_android_hardware_buffer.ExternalFormatANDROID'::@externalFormat@
---     value and with the
+-- -   #VUID-vkCmdDraw-None-09368# If a shader object is bound to any
+--     graphics stage or a graphics pipeline is bound which was created
+--     with the
 --     'Vulkan.Core10.Enums.DynamicState.DYNAMIC_STATE_FRAGMENT_SHADING_RATE_KHR'
---     dynamic state enabled, then
+--     dynamic state enabled, the current render pass instance was begun
+--     with
+--     'Vulkan.Core13.Promoted_From_VK_KHR_dynamic_rendering.cmdBeginRendering',
+--     and it includes a color attachment that uses the
+--     'Vulkan.Core12.Enums.ResolveModeFlagBits.RESOLVE_MODE_EXTERNAL_FORMAT_DOWNSAMPLE_BIT_ANDROID'
+--     resolve mode, then the last call to
 --     'Vulkan.Extensions.VK_KHR_fragment_shading_rate.cmdSetFragmentShadingRateKHR'
 --     /must/ have set @pFragmentSize->width@ to @1@ prior to this drawing
 --     command
 --
--- -   #VUID-vkCmdDraw-None-09369# If the current render pass instance was
---     begun with
---     'Vulkan.Core13.Promoted_From_VK_KHR_dynamic_rendering.cmdBeginRendering',
---     there is no shader object bound to any graphics stage, and the bound
---     graphics pipeline was created with a non-zero
---     'Vulkan.Extensions.VK_ANDROID_external_memory_android_hardware_buffer.ExternalFormatANDROID'::@externalFormat@
---     value and with the
+-- -   #VUID-vkCmdDraw-None-09369# If a shader object is bound to any
+--     graphics stage or a graphics pipeline is bound which was created
+--     with the
 --     'Vulkan.Core10.Enums.DynamicState.DYNAMIC_STATE_FRAGMENT_SHADING_RATE_KHR'
---     dynamic state enabled, then
---     'Vulkan.Extensions.VK_KHR_fragment_shading_rate.cmdSetFragmentShadingRateKHR'
---     /must/ have set @pFragmentSize->height@ to @1@ prior to this drawing
---     command
---
--- -   #VUID-vkCmdDraw-pFragmentSize-09370# If there is a shader object
---     bound to any graphics stage, and the current render pass includes a
---     color attachment that uses the
+--     dynamic state enabled, the current render pass instance was begun
+--     with
+--     'Vulkan.Core13.Promoted_From_VK_KHR_dynamic_rendering.cmdBeginRendering',
+--     and it includes a color attachment that uses the
 --     'Vulkan.Core12.Enums.ResolveModeFlagBits.RESOLVE_MODE_EXTERNAL_FORMAT_DOWNSAMPLE_BIT_ANDROID'
---     resolve mode, then
---     'Vulkan.Extensions.VK_KHR_fragment_shading_rate.cmdSetFragmentShadingRateKHR'
---     /must/ have set @pFragmentSize->width@ to @1@ prior to this drawing
---     command
---
--- -   #VUID-vkCmdDraw-pFragmentSize-09371# If there is a shader object
---     bound to any graphics stage, and the current render pass includes a
---     color attachment that uses the
---     'Vulkan.Core12.Enums.ResolveModeFlagBits.RESOLVE_MODE_EXTERNAL_FORMAT_DOWNSAMPLE_BIT_ANDROID'
---     resolve mode, then
+--     resolve mode, then the last call to
 --     'Vulkan.Extensions.VK_KHR_fragment_shading_rate.cmdSetFragmentShadingRateKHR'
 --     /must/ have set @pFragmentSize->height@ to @1@ prior to this drawing
 --     command
@@ -4794,7 +4716,7 @@ foreign import ccall
 --     of @rasterizerDiscardEnable@ is
 --     'Vulkan.Core10.FundamentalTypes.FALSE', and the
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#drawing-rasterization-input-topology effective rasterization input topology>
---     is in line or point topology class, then the
+--     is in the line or point topology class, then the
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#dynamic-state-current-value current value>
 --     of @conservativeRasterizationMode@ /must/ be
 --     'Vulkan.Extensions.VK_EXT_conservative_rasterization.CONSERVATIVE_RASTERIZATION_MODE_DISABLED_EXT'
@@ -4837,7 +4759,7 @@ foreign import ccall
 --     of @rasterizerDiscardEnable@ is
 --     'Vulkan.Core10.FundamentalTypes.FALSE', and the
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#drawing-rasterization-input-topology effective rasterization input topology>
---     is in line topology class, then
+--     is in the line topology class, then
 --     'Vulkan.Extensions.VK_EXT_extended_dynamic_state3.cmdSetLineRasterizationModeEXT'
 --     /must/ have been called and not subsequently
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#dynamic-state-lifetime invalidated>
@@ -4851,12 +4773,12 @@ foreign import ccall
 --     features are enabled, and a shader object is bound to any graphics
 --     stage or a graphics pipeline is bound which was created with the
 --     'Vulkan.Core10.Enums.DynamicState.DYNAMIC_STATE_LINE_STIPPLE_ENABLE_EXT'
---     dynamic state enabled, the
+--     dynamic state enabled, and the
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#dynamic-state-current-value current value>
 --     of @rasterizerDiscardEnable@ is
 --     'Vulkan.Core10.FundamentalTypes.FALSE', and the
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#drawing-rasterization-input-topology effective rasterization input topology>
---     is in line topology class, then
+--     is in the line topology class, then
 --     'Vulkan.Extensions.VK_EXT_extended_dynamic_state3.cmdSetLineStippleEnableEXT'
 --     /must/ have been called and not subsequently
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#dynamic-state-lifetime invalidated>
@@ -4888,8 +4810,8 @@ foreign import ccall
 --     'Vulkan.Core10.Enums.DynamicState.DYNAMIC_STATE_LINE_RASTERIZATION_MODE_EXT'
 --     dynamic state enabled, the
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#drawing-rasterization-input-topology effective rasterization input topology>
---     is in line topology class, and the current @lineRasterizationMode@
---     is
+--     is in the line topology class, and the current
+--     @lineRasterizationMode@ is
 --     'Vulkan.Core14.Enums.LineRasterizationMode.LINE_RASTERIZATION_MODE_BRESENHAM'
 --     or
 --     'Vulkan.Core14.Enums.LineRasterizationMode.LINE_RASTERIZATION_MODE_RECTANGULAR_SMOOTH',
@@ -5095,9 +5017,9 @@ foreign import ccall
 --     'Vulkan.Core10.GraphicsPipeline.PipelineMultisampleStateCreateInfo'::@rasterizationSamples@
 --     parameter used to create the bound graphics pipeline
 --
--- -   #VUID-vkCmdDraw-samples-07473# If the bound graphics pipeline state
---     was created with the
---     'Vulkan.Core10.Enums.DynamicState.DYNAMIC_STATE_SAMPLE_MASK_EXT'
+-- -   #VUID-vkCmdDraw-samples-07473# If a shader object is bound to any
+--     graphics stage or the bound graphics pipeline state was created with
+--     the 'Vulkan.Core10.Enums.DynamicState.DYNAMIC_STATE_SAMPLE_MASK_EXT'
 --     state and
 --     'Vulkan.Core10.Enums.DynamicState.DYNAMIC_STATE_RASTERIZATION_SAMPLES_EXT'
 --     states enabled, then the @samples@ parameter in the last call to
@@ -5221,7 +5143,9 @@ foreign import ccall
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#features-primitivesGeneratedQueryWithNonZeroStreams primitivesGeneratedQueryWithNonZeroStreams>
 --     feature is not enabled and the
 --     'Vulkan.Core10.Enums.QueryType.QUERY_TYPE_PRIMITIVES_GENERATED_EXT'
---     query is active, and the bound graphics pipeline was created with
+--     query is active, a shader object is bound to the
+--     'Vulkan.Core10.Enums.ShaderStageFlagBits.SHADER_STAGE_GEOMETRY_BIT'
+--     stage or a graphics pipeline is bound was created with
 --     'Vulkan.Core10.Enums.DynamicState.DYNAMIC_STATE_RASTERIZATION_STREAM_EXT'
 --     state enabled, the last call to
 --     'Vulkan.Extensions.VK_EXT_extended_dynamic_state3.cmdSetRasterizationStreamEXT'
@@ -5242,8 +5166,9 @@ foreign import ccall
 --     'Vulkan.Core10.GraphicsPipeline.PipelineMultisampleStateCreateInfo'
 --     structure the bound graphics pipeline has been created with
 --
--- -   #VUID-vkCmdDraw-sampleLocationsPerPixel-07483# If the bound graphics
---     pipeline state was created with the
+-- -   #VUID-vkCmdDraw-sampleLocationsPerPixel-07483# If a shader object is
+--     bound to any graphics stage or the bound graphics pipeline state was
+--     created with the
 --     'Vulkan.Core10.Enums.DynamicState.DYNAMIC_STATE_SAMPLE_LOCATIONS_EXT'
 --     state enabled and the
 --     'Vulkan.Core10.Enums.DynamicState.DYNAMIC_STATE_RASTERIZATION_SAMPLES_EXT'
@@ -5438,18 +5363,6 @@ foreign import ccall
 --     counts for the color and depth\/stencil attachments (if the subpass
 --     has them) /must/ be a valid combination returned by
 --     'Vulkan.Extensions.VK_NV_coverage_reduction_mode.getPhysicalDeviceSupportedFramebufferMixedSamplesCombinationsNV'
---
--- -   #VUID-vkCmdDraw-viewportCount-07492# If the bound graphics pipeline
---     state was created with the
---     'Vulkan.Core10.Enums.DynamicState.DYNAMIC_STATE_VIEWPORT_WITH_COUNT'
---     dynamic state enabled, but not the
---     'Vulkan.Core10.Enums.DynamicState.DYNAMIC_STATE_VIEWPORT_SWIZZLE_NV'
---     dynamic state enabled, then the bound graphics pipeline /must/ have
---     been created with
---     'Vulkan.Extensions.VK_NV_viewport_swizzle.PipelineViewportSwizzleStateCreateInfoNV'::@viewportCount@
---     greater or equal to the @viewportCount@ parameter in the last call
---     to
---     'Vulkan.Core13.Promoted_From_VK_EXT_extended_dynamic_state.cmdSetViewportWithCount'
 --
 -- -   #VUID-vkCmdDraw-viewportCount-07493# If the bound graphics pipeline
 --     state was created with the
@@ -5698,25 +5611,27 @@ foreign import ccall
 --     and a fragment shader is bound, it /must/ not declare the
 --     @DepthReplacing@ or @StencilRefReplacingEXT@ execution modes
 --
--- -   #VUID-vkCmdDraw-pDynamicStates-08715# If the bound graphics pipeline
---     state includes a fragment shader stage, was created with
+-- -   #VUID-vkCmdDraw-pDynamicStates-08715# If a shader object is bound to
+--     the
+--     'Vulkan.Core10.Enums.ShaderStageFlagBits.SHADER_STAGE_FRAGMENT_BIT'
+--     stage or a graphics pipeline is bound which was created with the
 --     'Vulkan.Core10.Enums.DynamicState.DYNAMIC_STATE_DEPTH_WRITE_ENABLE'
---     set in
---     'Vulkan.Core10.GraphicsPipeline.PipelineDynamicStateCreateInfo'::@pDynamicStates@,
---     and the fragment shader declares the @EarlyFragmentTests@ execution
---     mode and uses @OpDepthAttachmentReadEXT@, the @depthWriteEnable@
---     parameter in the last call to
+--     dynamic state enabled, and the fragment shader declares the
+--     @EarlyFragmentTests@ execution mode and uses
+--     @OpDepthAttachmentReadEXT@, the @depthWriteEnable@ parameter in the
+--     last call to
 --     'Vulkan.Core13.Promoted_From_VK_EXT_extended_dynamic_state.cmdSetDepthWriteEnable'
 --     /must/ be 'Vulkan.Core10.FundamentalTypes.FALSE'
 --
--- -   #VUID-vkCmdDraw-pDynamicStates-08716# If the bound graphics pipeline
---     state includes a fragment shader stage, was created with
+-- -   #VUID-vkCmdDraw-pDynamicStates-08716# If a shader object is bound to
+--     the
+--     'Vulkan.Core10.Enums.ShaderStageFlagBits.SHADER_STAGE_FRAGMENT_BIT'
+--     stage or a graphics pipeline is bound which was created with the
 --     'Vulkan.Core10.Enums.DynamicState.DYNAMIC_STATE_STENCIL_WRITE_MASK'
---     set in
---     'Vulkan.Core10.GraphicsPipeline.PipelineDynamicStateCreateInfo'::@pDynamicStates@,
---     and the fragment shader declares the @EarlyFragmentTests@ execution
---     mode and uses @OpStencilAttachmentReadEXT@, the @writeMask@
---     parameter in the last call to 'cmdSetStencilWriteMask' /must/ be @0@
+--     dynamic state enabled, and the fragment shader declares the
+--     @EarlyFragmentTests@ execution mode and uses
+--     @OpStencilAttachmentReadEXT@, the @writeMask@ parameter in the last
+--     call to 'cmdSetStencilWriteMask' /must/ be @0@
 --
 -- -   #VUID-vkCmdDraw-None-09116# If a shader object is bound to any
 --     graphics stage or the bound graphics pipeline was created with
@@ -5728,8 +5643,9 @@ foreign import ccall
 --     /must/ either include all of
 --     'Vulkan.Core10.Enums.ColorComponentFlagBits.COLOR_COMPONENT_R_BIT',
 --     'Vulkan.Core10.Enums.ColorComponentFlagBits.COLOR_COMPONENT_G_BIT',
---     and
 --     'Vulkan.Core10.Enums.ColorComponentFlagBits.COLOR_COMPONENT_B_BIT',
+--     and
+--     'Vulkan.Core10.Enums.ColorComponentFlagBits.COLOR_COMPONENT_A_BIT',
 --     or none of them
 --
 -- -   #VUID-vkCmdDraw-maxFragmentDualSrcAttachments-09239# If
@@ -5755,29 +5671,39 @@ foreign import ccall
 -- -   #VUID-vkCmdDraw-None-09549# If the current render pass was begun
 --     with
 --     'Vulkan.Core13.Promoted_From_VK_KHR_dynamic_rendering.cmdBeginRendering',
---     and there is no shader object bound to any graphics stage, the value
---     of each element of
+--     and there is no shader object bound to any graphics stage, for each
+--     element of
 --     'Vulkan.Core14.Promoted_From_VK_KHR_dynamic_rendering_local_read.RenderingInputAttachmentIndexInfo'::@pColorAttachmentInputIndices@
---     in the bound pipeline /must/ match the value for the corresponding
---     index set currently in the current render pass instance
+--     in the bound pipeline, if either @pColorAttachmentInputIndices@[i]
+--     or the value for the corresponding index set currently in the
+--     current render pass instance is
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#shaders-staticuse statically used>
+--     in the bound pipeline in an @InputAttachmentIndex@ decoration, the
+--     two values /must/ much
 --
 -- -   #VUID-vkCmdDraw-None-10927# If the current render pass was begun
 --     with
 --     'Vulkan.Core13.Promoted_From_VK_KHR_dynamic_rendering.cmdBeginRendering',
---     and there is no shader object bound to any graphics stage, the value
---     of
+--     and there is no shader object bound to any graphics stage, if either
+--     the value of
 --     'Vulkan.Core14.Promoted_From_VK_KHR_dynamic_rendering_local_read.RenderingInputAttachmentIndexInfo'::@pDepthInputAttachmentIndex@
---     in the bound pipeline /must/ match the value set currently in the
---     current render pass instance
+--     in the bound pipeline or the corresponding value set currently in
+--     the current render pass instance is
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#shaders-staticuse statically used>
+--     in the bound pipeline in an @InputAttachmentIndex@ decoration, the
+--     two values /must/ match
 --
 -- -   #VUID-vkCmdDraw-None-10928# If the current render pass was begun
 --     with
 --     'Vulkan.Core13.Promoted_From_VK_KHR_dynamic_rendering.cmdBeginRendering',
---     and there is no shader object bound to any graphics stage, the value
---     of
+--     and there is no shader object bound to any graphics stage, if either
+--     the value of
 --     'Vulkan.Core14.Promoted_From_VK_KHR_dynamic_rendering_local_read.RenderingInputAttachmentIndexInfo'::@pStencilInputAttachmentIndex@
---     in the bound pipeline /must/ match the value set currently in the
---     current render pass instance
+--     in the bound pipeline or the corresponding value set currently in
+--     the current render pass instance is
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#shaders-staticuse statically used>
+--     in the bound pipeline in an @InputAttachmentIndex@ decoration, the
+--     two values /must/ match
 --
 -- -   #VUID-vkCmdDraw-None-09642# If the current render pass was begun
 --     with
@@ -6080,8 +6006,18 @@ foreign import ccall
 -- -   #VUID-vkCmdDraw-flags-13362# If there are any shader objects bound
 --     that were created with @flags@ that includes the
 --     'Vulkan.Extensions.VK_EXT_shader_object.SHADER_CREATE_INDEPENDENT_SETS_BIT_KHR'
---     bit, then the pipeline layout of the bound descriptor sets /must/
---     have been created with
+--     bit, with a @setLayoutCount@ not equal to 0, and with @pSetLayouts@
+--     not equal to @NULL@, then the pipeline layout of the bound
+--     descriptor sets /must/ have been created with
+--     'Vulkan.Core10.Enums.PipelineLayoutCreateFlagBits.PIPELINE_LAYOUT_CREATE_INDEPENDENT_SETS_BIT_EXT'
+--     set
+--
+-- -   #VUID-vkCmdDraw-flags-12491# If there are any shader objects bound
+--     that were created with @flags@ that includes the
+--     'Vulkan.Extensions.VK_EXT_shader_object.SHADER_CREATE_INDEPENDENT_SETS_BIT_KHR'
+--     bit, with a @pushConstantRangeCount@ not equal to 0, and with
+--     @pPushConstantRanges@ not equal to @NULL@, then the pipeline layout
+--     of the bound push constants /must/ have been created with
 --     'Vulkan.Core10.Enums.PipelineLayoutCreateFlagBits.PIPELINE_LAYOUT_CREATE_INDEPENDENT_SETS_BIT_EXT'
 --     set
 --
@@ -6104,25 +6040,6 @@ foreign import ccall
 --     'Vulkan.Core10.Enums.ShaderStageFlagBits.SHADER_STAGE_TASK_BIT_EXT'
 --     or
 --     'Vulkan.Core10.Enums.ShaderStageFlagBits.SHADER_STAGE_MESH_BIT_EXT'
---
--- -   #VUID-vkCmdDraw-flags-13364# If there are any shader objects bound
---     that were created with @flags@ that includes both the
---     'Vulkan.Extensions.VK_EXT_shader_object.SHADER_CREATE_INDEPENDENT_SETS_BIT_KHR'
---     and
---     'Vulkan.Extensions.VK_EXT_shader_object.SHADER_CREATE_NO_TASK_SHADER_BIT_EXT'
---     bits, the pipeline layout of the bound descriptor sets /must/ have
---     been created with
---     'Vulkan.Core10.Enums.PipelineLayoutCreateFlagBits.PIPELINE_LAYOUT_CREATE_NO_TASK_SHADER_BIT_KHR'
---     set
---
--- -   #VUID-vkCmdDraw-flags-13365# If there are any shader objects bound
---     that were created with @flags@ that includes both the
---     'Vulkan.Extensions.VK_EXT_shader_object.SHADER_CREATE_INDEPENDENT_SETS_BIT_KHR'
---     and
---     'Vulkan.Extensions.VK_EXT_shader_object.SHADER_CREATE_NO_TASK_SHADER_BIT_EXT'
---     bits, there /must/ be no shader object bound to the
---     'Vulkan.Core10.Enums.ShaderStageFlagBits.SHADER_STAGE_TASK_BIT_EXT'
---     stage
 --
 -- -   #VUID-vkCmdDraw-commandBuffer-02712# If @commandBuffer@ is a
 --     protected command buffer and
@@ -6768,8 +6685,7 @@ foreign import ccall
 -- -   #VUID-vkCmdDrawIndexed-cubicRangeClamp-09212# If the
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#features-cubicRangeClamp cubicRangeClamp>
 --     feature is not enabled, then any 'Vulkan.Core10.Handles.ImageView'
---     being sampled with 'Vulkan.Core10.Enums.Filter.FILTER_CUBIC_EXT' as
---     a result of this command /must/ not have a
+--     being sampled as a result of this command /must/ not have a
 --     'Vulkan.Core12.Promoted_From_VK_EXT_sampler_filter_minmax.SamplerReductionModeCreateInfo'::@reductionMode@
 --     equal to
 --     'Vulkan.Core12.Enums.SamplerReductionMode.SAMPLER_REDUCTION_MODE_WEIGHTED_AVERAGE_RANGECLAMP_QCOM'
@@ -6880,18 +6796,7 @@ foreign import ccall
 -- -   #VUID-vkCmdDrawIndexed-None-08116# Descriptors in bound descriptor
 --     buffers, specified via
 --     'Vulkan.Extensions.VK_EXT_descriptor_buffer.cmdSetDescriptorBufferOffsetsEXT',
---     /must/ be valid if they are dynamically used by the
---     'Vulkan.Core10.Handles.Pipeline' bound to the pipeline bind point
---     used by this command and the bound 'Vulkan.Core10.Handles.Pipeline'
---     was created with
---     'Vulkan.Core10.Enums.PipelineCreateFlagBits.PIPELINE_CREATE_DESCRIPTOR_BUFFER_BIT_EXT'
---
--- -   #VUID-vkCmdDrawIndexed-None-08604# Descriptors in bound descriptor
---     buffers, specified via
---     'Vulkan.Extensions.VK_EXT_descriptor_buffer.cmdSetDescriptorBufferOffsetsEXT',
---     /must/ be valid if they are dynamically used by any
---     'Vulkan.Extensions.Handles.ShaderEXT' bound to a stage corresponding
---     to the pipeline bind point used by this command
+--     /must/ be valid if they are dynamically accessed
 --
 -- -   #VUID-vkCmdDrawIndexed-None-08117# If the descriptors used by the
 --     'Vulkan.Core10.Handles.Pipeline' bound to the pipeline bind point
@@ -6904,10 +6809,7 @@ foreign import ccall
 -- -   #VUID-vkCmdDrawIndexed-None-08119# If a descriptor is dynamically
 --     used with a 'Vulkan.Core10.Handles.Pipeline' created with
 --     'Vulkan.Core10.Enums.PipelineCreateFlagBits.PIPELINE_CREATE_DESCRIPTOR_BUFFER_BIT_EXT',
---     the descriptor memory /must/ be resident
---
--- -   #VUID-vkCmdDrawIndexed-None-08605# If a descriptor is dynamically
---     used with a 'Vulkan.Extensions.Handles.ShaderEXT' created with a
+--     or a 'Vulkan.Extensions.Handles.ShaderEXT' created with a
 --     'Vulkan.Core10.Handles.DescriptorSetLayout' that was created with
 --     'Vulkan.Core10.Enums.DescriptorSetLayoutCreateFlagBits.DESCRIPTOR_SET_LAYOUT_CREATE_DESCRIPTOR_BUFFER_BIT_EXT',
 --     the descriptor memory /must/ be resident
@@ -7157,8 +7059,8 @@ foreign import ccall
 --     instruction uses a 'Vulkan.Core10.Handles.Sampler' as a result of
 --     this command, and the
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#features-blockMatchExtendedClampToEdge blockMatchExtendedClampToEdge>
---     is not enabled, the /input/ sampler /must/ not have been created
---     with either @addressModeU@ or @addressModeV@ equal to
+--     feature is not enabled, the /input/ sampler /must/ not have been
+--     created with either @addressModeU@ or @addressModeV@ equal to
 --     'Vulkan.Core10.Enums.SamplerAddressMode.SAMPLER_ADDRESS_MODE_CLAMP_TO_EDGE'
 --
 -- -   #VUID-vkCmdDrawIndexed-addressModeU-12422# If a
@@ -7187,9 +7089,8 @@ foreign import ccall
 --     identified by that descriptor /must/ be in the image layout
 --     identified when the descriptor was written
 --
--- -   #VUID-vkCmdDrawIndexed-micromap-11636# If a
---     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_ACCELERATION_STRUCTURE_KHR'
---     descriptor is accessed as a result of this command through an
+-- -   #VUID-vkCmdDrawIndexed-micromap-11636# If an acceleration structure
+--     is accessed as a result of this command through an
 --     @OpRayQueryProceedKHR@ operation , the @VK_EXT_opacity_micromap@
 --     extension is not enabled, and the acceleration structure is built
 --     using geometry with a
@@ -7199,21 +7100,19 @@ foreign import ccall
 --     specialization constant operand equal to
 --     'Vulkan.Core10.FundamentalTypes.TRUE'
 --
--- -   #VUID-vkCmdDrawIndexed-micromap-11637# If a
---     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_ACCELERATION_STRUCTURE_KHR'
---     descriptor is accessed as a result of this command and the
---     acceleration structure was constructed through deserialization, all
---     micromap arrays referenced by the acceleration structure that were
---     not replaced by an acceleration structure update command /must/ have
+-- -   #VUID-vkCmdDrawIndexed-micromap-11637# If an acceleration structure
+--     is accessed as a result of this command and the acceleration
+--     structure was constructed through deserialization, all micromap
+--     arrays referenced by the acceleration structure that were not
+--     replaced by an acceleration structure update command /must/ have
 --     been deserialized using the serialized data of the corresponding
 --     micromaps used to originally build the acceleration structure prior
 --     to the execution of this command on the device
 --
--- -   #VUID-vkCmdDrawIndexed-micromap-11638# If a
---     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_ACCELERATION_STRUCTURE_KHR'
---     descriptor is accessed as a result of this command and the
---     acceleration structure is built using geometry with an @indexBuffer@
---     containing both
+-- -   #VUID-vkCmdDrawIndexed-micromap-11638# If an acceleration structure
+--     is accessed as a result of this command and the acceleration
+--     structure is built using geometry with an @indexBuffer@ containing
+--     both
 --     'Vulkan.Extensions.VK_KHR_opacity_micromap.OpacityMicromapSpecialIndexKHR'
 --     values and indices into an associated micromap array, any
 --     'Vulkan.Core10.Handles.Pipeline' bound to the pipeline bind point
@@ -7221,11 +7120,10 @@ foreign import ccall
 --     includes
 --     'Vulkan.Core14.Enums.PipelineCreateFlags2.PIPELINE_CREATE_2_OPACITY_MICROMAP_DISALLOW_MIXED_SPECIAL_INDEX_BIT_KHR'
 --
--- -   #VUID-vkCmdDrawIndexed-micromap-11639# If a
---     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_ACCELERATION_STRUCTURE_KHR'
---     descriptor is accessed as a result of this command and the
---     acceleration structure is built using geometry with an @indexBuffer@
---     containing both
+-- -   #VUID-vkCmdDrawIndexed-micromap-11639# If an acceleration structure
+--     is accessed as a result of this command and the acceleration
+--     structure is built using geometry with an @indexBuffer@ containing
+--     both
 --     'Vulkan.Extensions.VK_KHR_opacity_micromap.OpacityMicromapSpecialIndexKHR'
 --     values and indices into an associated micromap array, any
 --     'Vulkan.Extensions.Handles.ShaderEXT' that accessed the descriptor
@@ -7283,6 +7181,43 @@ foreign import ccall
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#spirvenv-tensor-formats compatible>
 --     with the 'Vulkan.Core10.Enums.Format.Format' of the
 --     'Vulkan.Extensions.Handles.TensorViewARM' used for the access
+--
+-- -   #VUID-vkCmdDrawIndexed-OpTensorReadARM-12462# If a
+--     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_TENSOR_ARM'
+--     descriptor is accessed as a result of this command, using
+--     @OpTensorReadARM@ or @OpTensorWriteARM@, and the underlying
+--     'Vulkan.Extensions.Handles.TensorARM' object was created with a
+--     'Vulkan.Extensions.VK_ARM_tensors.TENSOR_TILING_BRICK_16_WIDE_ARM',
+--     'Vulkan.Extensions.VK_ARM_tensors.TENSOR_TILING_BRICK_8_WIDE_ARM',
+--     'Vulkan.Extensions.VK_ARM_tensors.TENSOR_TILING_BRICK_4_WIDE_ARM',
+--     'Vulkan.Extensions.VK_ARM_tensors.TENSOR_TILING_BLOCK_U_INTERLEAVED_ARM',
+--     or
+--     'Vulkan.Extensions.VK_ARM_tensors.TENSOR_TILING_BLOCK_U_INTERLEAVED_64K_ARM'
+--     'Vulkan.Extensions.VK_ARM_tensors.TensorTilingARM', and the object
+--     read or written is an array, then the innermost coordinate provided
+--     to @OpTensorReadARM@ or @OpTensorWriteARM@ via the @Coordinates@
+--     operand /must/ be a multiple of the largest power of 2 that is less
+--     than or equal to the number of components of the array
+--
+-- -   #VUID-vkCmdDrawIndexed-pNext-12463# If a
+--     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_TENSOR_ARM'
+--     descriptor is accessed as a result of this command and the
+--     corresponding 'Vulkan.Extensions.Handles.TensorARM' object was
+--     created with a
+--     'Vulkan.Extensions.VK_ARM_tensor_controls.TensorRollingBackingCreateInfoARM'
+--     structure in the @pNext@ chain of
+--     'Vulkan.Extensions.VK_ARM_tensors.TensorCreateInfoARM', then the
+--     number of elements accessed with one @OpTensorReadARM@ or
+--     @OpTensorWriteARM@, /must/ be less than or equal to the number of
+--     elements available from the starting coordinate in the rolling
+--     backing along the innermost dimension, defined as
+--     @wraps@[@dimensionCount@ - 1] - InnermostCoordinate %
+--     @wraps@[@dimensionCount@ - 1] where InnermostCoordinate is the last
+--     component of the coordinates array provided via the @Coordinates@
+--     operand
+--
+-- -   #VUID-vkCmdDrawIndexed-None-12472# Descriptors dynamically accessed
+--     in bound descriptor heaps /must/ be valid
 --
 -- -   #VUID-vkCmdDrawIndexed-None-11297# If a pipeline is bound to the
 --     pipeline bind point used by this command, or shader is bound to a
@@ -7546,8 +7481,9 @@ foreign import ccall
 --     using
 --     'Vulkan.Extensions.VK_EXT_descriptor_heap.DESCRIPTOR_MAPPING_SOURCE_PUSH_ADDRESS_EXT',
 --     'Vulkan.Extensions.VK_EXT_descriptor_heap.DESCRIPTOR_MAPPING_SOURCE_SHADER_RECORD_ADDRESS_EXT',
---     or
 --     'Vulkan.Extensions.VK_EXT_descriptor_heap.DESCRIPTOR_MAPPING_SOURCE_INDIRECT_ADDRESS_EXT',
+--     or
+--     'Vulkan.Extensions.VK_EXT_descriptor_heap.DESCRIPTOR_MAPPING_SOURCE_RESOURCE_HEAP_DATA_EXT'
 --     and a shader accesses a uniform buffer using that mapping, the
 --     address that the uniform buffer is mapped to /must/ be aligned to
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#limits-minUniformBufferOffsetAlignment minUniformBufferOffsetAlignment>
@@ -7799,8 +7735,8 @@ foreign import ccall
 --     of @rasterizerDiscardEnable@ is
 --     'Vulkan.Core10.FundamentalTypes.FALSE', and the
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#drawing-rasterization-input-topology effective rasterization input topology>
---     is in line topology class, then 'cmdSetLineWidth' /must/ have been
---     called and not subsequently
+--     is in the line topology class, then 'cmdSetLineWidth' /must/ have
+--     been called and not subsequently
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#dynamic-state-lifetime invalidated>
 --     in the current command buffer prior to this drawing command
 --
@@ -8195,10 +8131,11 @@ foreign import ccall
 --     the last call to
 --     'Vulkan.Core13.Promoted_From_VK_EXT_extended_dynamic_state.cmdSetViewportWithCount'
 --
--- -   #VUID-vkCmdDrawIndexed-VkPipelineVieportCreateInfo-04141# If the
+-- -   #VUID-vkCmdDrawIndexed-VkPipelineViewportCreateInfo-04141# If the
 --     bound graphics pipeline state was created with the
 --     'Vulkan.Core10.Enums.DynamicState.DYNAMIC_STATE_VIEWPORT_WITH_COUNT'
---     dynamic state enabled and a
+--     dynamic state enabled, VK_DYNAMIC_STATE_VIEWPORT_SWIZZLE_NV not
+--     enabled, and a
 --     'Vulkan.Extensions.VK_NV_viewport_swizzle.PipelineViewportSwizzleStateCreateInfoNV'
 --     structure chained from
 --     'Vulkan.Core10.GraphicsPipeline.PipelineViewportStateCreateInfo',
@@ -8208,7 +8145,7 @@ foreign import ccall
 --     to
 --     'Vulkan.Core13.Promoted_From_VK_EXT_extended_dynamic_state.cmdSetViewportWithCount'
 --
--- -   #VUID-vkCmdDrawIndexed-VkPipelineVieportCreateInfo-04142# If the
+-- -   #VUID-vkCmdDrawIndexed-VkPipelineViewportCreateInfo-04142# If the
 --     bound graphics pipeline state was created with the
 --     'Vulkan.Core10.Enums.DynamicState.DYNAMIC_STATE_VIEWPORT_WITH_COUNT'
 --     dynamic state enabled and a
@@ -8354,60 +8291,6 @@ foreign import ccall
 --     been begun with
 --     'Vulkan.Core13.Promoted_From_VK_KHR_dynamic_rendering.cmdBeginRendering'
 --
--- -   #VUID-vkCmdDrawIndexed-imageView-06172# If the current render pass
---     instance was begun with
---     'Vulkan.Core13.Promoted_From_VK_KHR_dynamic_rendering.cmdBeginRendering',
---     the @imageView@ member of @pDepthAttachment@ is not
---     'Vulkan.Core10.APIConstants.NULL_HANDLE', and the @layout@ member of
---     @pDepthAttachment@ is
---     'Vulkan.Core10.Enums.ImageLayout.IMAGE_LAYOUT_DEPTH_STENCIL_READ_ONLY_OPTIMAL',
---     this command /must/ not write any values to the depth attachment
---
--- -   #VUID-vkCmdDrawIndexed-imageView-06173# If the current render pass
---     instance was begun with
---     'Vulkan.Core13.Promoted_From_VK_KHR_dynamic_rendering.cmdBeginRendering',
---     the @imageView@ member of @pStencilAttachment@ is not
---     'Vulkan.Core10.APIConstants.NULL_HANDLE', and the @layout@ member of
---     @pStencilAttachment@ is
---     'Vulkan.Core10.Enums.ImageLayout.IMAGE_LAYOUT_DEPTH_STENCIL_READ_ONLY_OPTIMAL',
---     this command /must/ not write any values to the stencil attachment
---
--- -   #VUID-vkCmdDrawIndexed-imageView-06174# If the current render pass
---     instance was begun with
---     'Vulkan.Core13.Promoted_From_VK_KHR_dynamic_rendering.cmdBeginRendering',
---     the @imageView@ member of @pDepthAttachment@ is not
---     'Vulkan.Core10.APIConstants.NULL_HANDLE', and the @layout@ member of
---     @pDepthAttachment@ is
---     'Vulkan.Core10.Enums.ImageLayout.IMAGE_LAYOUT_DEPTH_READ_ONLY_STENCIL_ATTACHMENT_OPTIMAL',
---     this command /must/ not write any values to the depth attachment
---
--- -   #VUID-vkCmdDrawIndexed-imageView-06175# If the current render pass
---     instance was begun with
---     'Vulkan.Core13.Promoted_From_VK_KHR_dynamic_rendering.cmdBeginRendering',
---     the @imageView@ member of @pStencilAttachment@ is not
---     'Vulkan.Core10.APIConstants.NULL_HANDLE', and the @layout@ member of
---     @pStencilAttachment@ is
---     'Vulkan.Core10.Enums.ImageLayout.IMAGE_LAYOUT_DEPTH_ATTACHMENT_STENCIL_READ_ONLY_OPTIMAL',
---     this command /must/ not write any values to the stencil attachment
---
--- -   #VUID-vkCmdDrawIndexed-imageView-06176# If the current render pass
---     instance was begun with
---     'Vulkan.Core13.Promoted_From_VK_KHR_dynamic_rendering.cmdBeginRendering',
---     the @imageView@ member of @pDepthAttachment@ is not
---     'Vulkan.Core10.APIConstants.NULL_HANDLE', and the @layout@ member of
---     @pDepthAttachment@ is
---     'Vulkan.Core10.Enums.ImageLayout.IMAGE_LAYOUT_DEPTH_READ_ONLY_OPTIMAL',
---     this command /must/ not write any values to the depth attachment
---
--- -   #VUID-vkCmdDrawIndexed-imageView-06177# If the current render pass
---     instance was begun with
---     'Vulkan.Core13.Promoted_From_VK_KHR_dynamic_rendering.cmdBeginRendering',
---     the @imageView@ member of @pStencilAttachment@ is not
---     'Vulkan.Core10.APIConstants.NULL_HANDLE', and the @layout@ member of
---     @pStencilAttachment@ is
---     'Vulkan.Core10.Enums.ImageLayout.IMAGE_LAYOUT_STENCIL_READ_ONLY_OPTIMAL',
---     this command /must/ not write any values to the stencil attachment
---
 -- -   #VUID-vkCmdDrawIndexed-viewMask-06178# If the current render pass
 --     instance was begun with
 --     'Vulkan.Core13.Promoted_From_VK_KHR_dynamic_rendering.cmdBeginRendering',
@@ -8517,92 +8400,59 @@ foreign import ccall
 --     'Vulkan.Extensions.VK_ANDROID_external_memory_android_hardware_buffer.ExternalFormatANDROID'::@externalFormat@
 --     value used to create the bound graphics pipeline
 --
--- -   #VUID-vkCmdDrawIndexed-None-09364# If the current render pass
---     instance was begun with
---     'Vulkan.Core13.Promoted_From_VK_KHR_dynamic_rendering.cmdBeginRendering',
---     there is no shader object bound to any graphics stage, and the bound
---     graphics pipeline was created with a non-zero
---     'Vulkan.Extensions.VK_ANDROID_external_memory_android_hardware_buffer.ExternalFormatANDROID'::@externalFormat@
---     value and with the
+-- -   #VUID-vkCmdDrawIndexed-None-09364# If a shader object is bound to
+--     any graphics stage or a graphics pipeline is bound which was created
+--     with the
 --     'Vulkan.Core10.Enums.DynamicState.DYNAMIC_STATE_COLOR_BLEND_ENABLE_EXT'
---     dynamic state enabled, then
+--     dynamic state enabled, the current render pass instance was begun
+--     with
+--     'Vulkan.Core13.Promoted_From_VK_KHR_dynamic_rendering.cmdBeginRendering',
+--     and it includes a color attachment that uses the
+--     'Vulkan.Core12.Enums.ResolveModeFlagBits.RESOLVE_MODE_EXTERNAL_FORMAT_DOWNSAMPLE_BIT_ANDROID'
+--     resolve mode, then the last call to
 --     'Vulkan.Extensions.VK_EXT_extended_dynamic_state3.cmdSetColorBlendEnableEXT'
 --     /must/ have set the blend enable to
 --     'Vulkan.Core10.FundamentalTypes.FALSE' prior to this drawing command
 --
--- -   #VUID-vkCmdDrawIndexed-None-09365# If the current render pass
---     instance was begun with
---     'Vulkan.Core13.Promoted_From_VK_KHR_dynamic_rendering.cmdBeginRendering',
---     there is no shader object bound to any graphics stage, and the bound
---     graphics pipeline was created with a non-zero
---     'Vulkan.Extensions.VK_ANDROID_external_memory_android_hardware_buffer.ExternalFormatANDROID'::@externalFormat@
---     value and with the
+-- -   #VUID-vkCmdDrawIndexed-None-09365# If a shader object is bound to
+--     any graphics stage or a graphics pipeline is bound which was created
+--     with the
 --     'Vulkan.Core10.Enums.DynamicState.DYNAMIC_STATE_RASTERIZATION_SAMPLES_EXT'
---     dynamic state enabled, then
+--     dynamic state enabled, the current render pass instance was begun
+--     with
+--     'Vulkan.Core13.Promoted_From_VK_KHR_dynamic_rendering.cmdBeginRendering',
+--     and it includes a color attachment that uses the
+--     'Vulkan.Core12.Enums.ResolveModeFlagBits.RESOLVE_MODE_EXTERNAL_FORMAT_DOWNSAMPLE_BIT_ANDROID'
+--     resolve mode, then the last call to
 --     'Vulkan.Extensions.VK_EXT_extended_dynamic_state3.cmdSetRasterizationSamplesEXT'
 --     /must/ have set @rasterizationSamples@ to
 --     'Vulkan.Core10.Enums.SampleCountFlagBits.SAMPLE_COUNT_1_BIT' prior
 --     to this drawing command
 --
--- -   #VUID-vkCmdDrawIndexed-None-09366# If there is a shader object bound
---     to any graphics stage, and the current render pass includes a color
---     attachment that uses the
---     'Vulkan.Core12.Enums.ResolveModeFlagBits.RESOLVE_MODE_EXTERNAL_FORMAT_DOWNSAMPLE_BIT_ANDROID'
---     resolve mode, then
---     'Vulkan.Extensions.VK_EXT_extended_dynamic_state3.cmdSetColorBlendEnableEXT'
---     /must/ have set blend enable to
---     'Vulkan.Core10.FundamentalTypes.FALSE' prior to this drawing command
---
--- -   #VUID-vkCmdDrawIndexed-rasterizationSamples-09367# If there is a
---     shader object bound to any graphics stage, and the current render
---     pass includes a color attachment that uses the
---     'Vulkan.Core12.Enums.ResolveModeFlagBits.RESOLVE_MODE_EXTERNAL_FORMAT_DOWNSAMPLE_BIT_ANDROID'
---     resolve mode, then
---     'Vulkan.Extensions.VK_EXT_extended_dynamic_state3.cmdSetRasterizationSamplesEXT'
---     /must/ have set @rasterizationSamples@ to
---     'Vulkan.Core10.Enums.SampleCountFlagBits.SAMPLE_COUNT_1_BIT' prior
---     to this drawing command
---
--- -   #VUID-vkCmdDrawIndexed-None-09368# If the current render pass
---     instance was begun with
---     'Vulkan.Core13.Promoted_From_VK_KHR_dynamic_rendering.cmdBeginRendering',
---     there is no shader object bound to any graphics stage, and the bound
---     graphics pipeline was created with a non-zero
---     'Vulkan.Extensions.VK_ANDROID_external_memory_android_hardware_buffer.ExternalFormatANDROID'::@externalFormat@
---     value and with the
+-- -   #VUID-vkCmdDrawIndexed-None-09368# If a shader object is bound to
+--     any graphics stage or a graphics pipeline is bound which was created
+--     with the
 --     'Vulkan.Core10.Enums.DynamicState.DYNAMIC_STATE_FRAGMENT_SHADING_RATE_KHR'
---     dynamic state enabled, then
+--     dynamic state enabled, the current render pass instance was begun
+--     with
+--     'Vulkan.Core13.Promoted_From_VK_KHR_dynamic_rendering.cmdBeginRendering',
+--     and it includes a color attachment that uses the
+--     'Vulkan.Core12.Enums.ResolveModeFlagBits.RESOLVE_MODE_EXTERNAL_FORMAT_DOWNSAMPLE_BIT_ANDROID'
+--     resolve mode, then the last call to
 --     'Vulkan.Extensions.VK_KHR_fragment_shading_rate.cmdSetFragmentShadingRateKHR'
 --     /must/ have set @pFragmentSize->width@ to @1@ prior to this drawing
 --     command
 --
--- -   #VUID-vkCmdDrawIndexed-None-09369# If the current render pass
---     instance was begun with
---     'Vulkan.Core13.Promoted_From_VK_KHR_dynamic_rendering.cmdBeginRendering',
---     there is no shader object bound to any graphics stage, and the bound
---     graphics pipeline was created with a non-zero
---     'Vulkan.Extensions.VK_ANDROID_external_memory_android_hardware_buffer.ExternalFormatANDROID'::@externalFormat@
---     value and with the
+-- -   #VUID-vkCmdDrawIndexed-None-09369# If a shader object is bound to
+--     any graphics stage or a graphics pipeline is bound which was created
+--     with the
 --     'Vulkan.Core10.Enums.DynamicState.DYNAMIC_STATE_FRAGMENT_SHADING_RATE_KHR'
---     dynamic state enabled, then
---     'Vulkan.Extensions.VK_KHR_fragment_shading_rate.cmdSetFragmentShadingRateKHR'
---     /must/ have set @pFragmentSize->height@ to @1@ prior to this drawing
---     command
---
--- -   #VUID-vkCmdDrawIndexed-pFragmentSize-09370# If there is a shader
---     object bound to any graphics stage, and the current render pass
---     includes a color attachment that uses the
+--     dynamic state enabled, the current render pass instance was begun
+--     with
+--     'Vulkan.Core13.Promoted_From_VK_KHR_dynamic_rendering.cmdBeginRendering',
+--     and it includes a color attachment that uses the
 --     'Vulkan.Core12.Enums.ResolveModeFlagBits.RESOLVE_MODE_EXTERNAL_FORMAT_DOWNSAMPLE_BIT_ANDROID'
---     resolve mode, then
---     'Vulkan.Extensions.VK_KHR_fragment_shading_rate.cmdSetFragmentShadingRateKHR'
---     /must/ have set @pFragmentSize->width@ to @1@ prior to this drawing
---     command
---
--- -   #VUID-vkCmdDrawIndexed-pFragmentSize-09371# If there is a shader
---     object bound to any graphics stage, and the current render pass
---     includes a color attachment that uses the
---     'Vulkan.Core12.Enums.ResolveModeFlagBits.RESOLVE_MODE_EXTERNAL_FORMAT_DOWNSAMPLE_BIT_ANDROID'
---     resolve mode, then
+--     resolve mode, then the last call to
 --     'Vulkan.Extensions.VK_KHR_fragment_shading_rate.cmdSetFragmentShadingRateKHR'
 --     /must/ have set @pFragmentSize->height@ to @1@ prior to this drawing
 --     command
@@ -9272,7 +9122,7 @@ foreign import ccall
 --     of @rasterizerDiscardEnable@ is
 --     'Vulkan.Core10.FundamentalTypes.FALSE', and the
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#drawing-rasterization-input-topology effective rasterization input topology>
---     is in line or point topology class, then the
+--     is in the line or point topology class, then the
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#dynamic-state-current-value current value>
 --     of @conservativeRasterizationMode@ /must/ be
 --     'Vulkan.Extensions.VK_EXT_conservative_rasterization.CONSERVATIVE_RASTERIZATION_MODE_DISABLED_EXT'
@@ -9315,7 +9165,7 @@ foreign import ccall
 --     of @rasterizerDiscardEnable@ is
 --     'Vulkan.Core10.FundamentalTypes.FALSE', and the
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#drawing-rasterization-input-topology effective rasterization input topology>
---     is in line topology class, then
+--     is in the line topology class, then
 --     'Vulkan.Extensions.VK_EXT_extended_dynamic_state3.cmdSetLineRasterizationModeEXT'
 --     /must/ have been called and not subsequently
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#dynamic-state-lifetime invalidated>
@@ -9329,12 +9179,12 @@ foreign import ccall
 --     features are enabled, and a shader object is bound to any graphics
 --     stage or a graphics pipeline is bound which was created with the
 --     'Vulkan.Core10.Enums.DynamicState.DYNAMIC_STATE_LINE_STIPPLE_ENABLE_EXT'
---     dynamic state enabled, the
+--     dynamic state enabled, and the
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#dynamic-state-current-value current value>
 --     of @rasterizerDiscardEnable@ is
 --     'Vulkan.Core10.FundamentalTypes.FALSE', and the
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#drawing-rasterization-input-topology effective rasterization input topology>
---     is in line topology class, then
+--     is in the line topology class, then
 --     'Vulkan.Extensions.VK_EXT_extended_dynamic_state3.cmdSetLineStippleEnableEXT'
 --     /must/ have been called and not subsequently
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#dynamic-state-lifetime invalidated>
@@ -9366,8 +9216,8 @@ foreign import ccall
 --     'Vulkan.Core10.Enums.DynamicState.DYNAMIC_STATE_LINE_RASTERIZATION_MODE_EXT'
 --     dynamic state enabled, the
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#drawing-rasterization-input-topology effective rasterization input topology>
---     is in line topology class, and the current @lineRasterizationMode@
---     is
+--     is in the line topology class, and the current
+--     @lineRasterizationMode@ is
 --     'Vulkan.Core14.Enums.LineRasterizationMode.LINE_RASTERIZATION_MODE_BRESENHAM'
 --     or
 --     'Vulkan.Core14.Enums.LineRasterizationMode.LINE_RASTERIZATION_MODE_RECTANGULAR_SMOOTH',
@@ -9577,8 +9427,9 @@ foreign import ccall
 --     'Vulkan.Core10.GraphicsPipeline.PipelineMultisampleStateCreateInfo'::@rasterizationSamples@
 --     parameter used to create the bound graphics pipeline
 --
--- -   #VUID-vkCmdDrawIndexed-samples-07473# If the bound graphics pipeline
---     state was created with the
+-- -   #VUID-vkCmdDrawIndexed-samples-07473# If a shader object is bound to
+--     any graphics stage or the bound graphics pipeline state was created
+--     with the
 --     'Vulkan.Core10.Enums.DynamicState.DYNAMIC_STATE_SAMPLE_MASK_EXT'
 --     state and
 --     'Vulkan.Core10.Enums.DynamicState.DYNAMIC_STATE_RASTERIZATION_SAMPLES_EXT'
@@ -9704,7 +9555,9 @@ foreign import ccall
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#features-primitivesGeneratedQueryWithNonZeroStreams primitivesGeneratedQueryWithNonZeroStreams>
 --     feature is not enabled and the
 --     'Vulkan.Core10.Enums.QueryType.QUERY_TYPE_PRIMITIVES_GENERATED_EXT'
---     query is active, and the bound graphics pipeline was created with
+--     query is active, a shader object is bound to the
+--     'Vulkan.Core10.Enums.ShaderStageFlagBits.SHADER_STAGE_GEOMETRY_BIT'
+--     stage or a graphics pipeline is bound was created with
 --     'Vulkan.Core10.Enums.DynamicState.DYNAMIC_STATE_RASTERIZATION_STREAM_EXT'
 --     state enabled, the last call to
 --     'Vulkan.Extensions.VK_EXT_extended_dynamic_state3.cmdSetRasterizationStreamEXT'
@@ -9725,8 +9578,9 @@ foreign import ccall
 --     'Vulkan.Core10.GraphicsPipeline.PipelineMultisampleStateCreateInfo'
 --     structure the bound graphics pipeline has been created with
 --
--- -   #VUID-vkCmdDrawIndexed-sampleLocationsPerPixel-07483# If the bound
---     graphics pipeline state was created with the
+-- -   #VUID-vkCmdDrawIndexed-sampleLocationsPerPixel-07483# If a shader
+--     object is bound to any graphics stage or the bound graphics pipeline
+--     state was created with the
 --     'Vulkan.Core10.Enums.DynamicState.DYNAMIC_STATE_SAMPLE_LOCATIONS_EXT'
 --     state enabled and the
 --     'Vulkan.Core10.Enums.DynamicState.DYNAMIC_STATE_RASTERIZATION_SAMPLES_EXT'
@@ -9921,18 +9775,6 @@ foreign import ccall
 --     counts for the color and depth\/stencil attachments (if the subpass
 --     has them) /must/ be a valid combination returned by
 --     'Vulkan.Extensions.VK_NV_coverage_reduction_mode.getPhysicalDeviceSupportedFramebufferMixedSamplesCombinationsNV'
---
--- -   #VUID-vkCmdDrawIndexed-viewportCount-07492# If the bound graphics
---     pipeline state was created with the
---     'Vulkan.Core10.Enums.DynamicState.DYNAMIC_STATE_VIEWPORT_WITH_COUNT'
---     dynamic state enabled, but not the
---     'Vulkan.Core10.Enums.DynamicState.DYNAMIC_STATE_VIEWPORT_SWIZZLE_NV'
---     dynamic state enabled, then the bound graphics pipeline /must/ have
---     been created with
---     'Vulkan.Extensions.VK_NV_viewport_swizzle.PipelineViewportSwizzleStateCreateInfoNV'::@viewportCount@
---     greater or equal to the @viewportCount@ parameter in the last call
---     to
---     'Vulkan.Core13.Promoted_From_VK_EXT_extended_dynamic_state.cmdSetViewportWithCount'
 --
 -- -   #VUID-vkCmdDrawIndexed-viewportCount-07493# If the bound graphics
 --     pipeline state was created with the
@@ -10185,25 +10027,27 @@ foreign import ccall
 --     and a fragment shader is bound, it /must/ not declare the
 --     @DepthReplacing@ or @StencilRefReplacingEXT@ execution modes
 --
--- -   #VUID-vkCmdDrawIndexed-pDynamicStates-08715# If the bound graphics
---     pipeline state includes a fragment shader stage, was created with
+-- -   #VUID-vkCmdDrawIndexed-pDynamicStates-08715# If a shader object is
+--     bound to the
+--     'Vulkan.Core10.Enums.ShaderStageFlagBits.SHADER_STAGE_FRAGMENT_BIT'
+--     stage or a graphics pipeline is bound which was created with the
 --     'Vulkan.Core10.Enums.DynamicState.DYNAMIC_STATE_DEPTH_WRITE_ENABLE'
---     set in
---     'Vulkan.Core10.GraphicsPipeline.PipelineDynamicStateCreateInfo'::@pDynamicStates@,
---     and the fragment shader declares the @EarlyFragmentTests@ execution
---     mode and uses @OpDepthAttachmentReadEXT@, the @depthWriteEnable@
---     parameter in the last call to
+--     dynamic state enabled, and the fragment shader declares the
+--     @EarlyFragmentTests@ execution mode and uses
+--     @OpDepthAttachmentReadEXT@, the @depthWriteEnable@ parameter in the
+--     last call to
 --     'Vulkan.Core13.Promoted_From_VK_EXT_extended_dynamic_state.cmdSetDepthWriteEnable'
 --     /must/ be 'Vulkan.Core10.FundamentalTypes.FALSE'
 --
--- -   #VUID-vkCmdDrawIndexed-pDynamicStates-08716# If the bound graphics
---     pipeline state includes a fragment shader stage, was created with
+-- -   #VUID-vkCmdDrawIndexed-pDynamicStates-08716# If a shader object is
+--     bound to the
+--     'Vulkan.Core10.Enums.ShaderStageFlagBits.SHADER_STAGE_FRAGMENT_BIT'
+--     stage or a graphics pipeline is bound which was created with the
 --     'Vulkan.Core10.Enums.DynamicState.DYNAMIC_STATE_STENCIL_WRITE_MASK'
---     set in
---     'Vulkan.Core10.GraphicsPipeline.PipelineDynamicStateCreateInfo'::@pDynamicStates@,
---     and the fragment shader declares the @EarlyFragmentTests@ execution
---     mode and uses @OpStencilAttachmentReadEXT@, the @writeMask@
---     parameter in the last call to 'cmdSetStencilWriteMask' /must/ be @0@
+--     dynamic state enabled, and the fragment shader declares the
+--     @EarlyFragmentTests@ execution mode and uses
+--     @OpStencilAttachmentReadEXT@, the @writeMask@ parameter in the last
+--     call to 'cmdSetStencilWriteMask' /must/ be @0@
 --
 -- -   #VUID-vkCmdDrawIndexed-None-09116# If a shader object is bound to
 --     any graphics stage or the bound graphics pipeline was created with
@@ -10215,8 +10059,9 @@ foreign import ccall
 --     /must/ either include all of
 --     'Vulkan.Core10.Enums.ColorComponentFlagBits.COLOR_COMPONENT_R_BIT',
 --     'Vulkan.Core10.Enums.ColorComponentFlagBits.COLOR_COMPONENT_G_BIT',
---     and
 --     'Vulkan.Core10.Enums.ColorComponentFlagBits.COLOR_COMPONENT_B_BIT',
+--     and
+--     'Vulkan.Core10.Enums.ColorComponentFlagBits.COLOR_COMPONENT_A_BIT',
 --     or none of them
 --
 -- -   #VUID-vkCmdDrawIndexed-maxFragmentDualSrcAttachments-09239# If
@@ -10242,29 +10087,39 @@ foreign import ccall
 -- -   #VUID-vkCmdDrawIndexed-None-09549# If the current render pass was
 --     begun with
 --     'Vulkan.Core13.Promoted_From_VK_KHR_dynamic_rendering.cmdBeginRendering',
---     and there is no shader object bound to any graphics stage, the value
---     of each element of
+--     and there is no shader object bound to any graphics stage, for each
+--     element of
 --     'Vulkan.Core14.Promoted_From_VK_KHR_dynamic_rendering_local_read.RenderingInputAttachmentIndexInfo'::@pColorAttachmentInputIndices@
---     in the bound pipeline /must/ match the value for the corresponding
---     index set currently in the current render pass instance
+--     in the bound pipeline, if either @pColorAttachmentInputIndices@[i]
+--     or the value for the corresponding index set currently in the
+--     current render pass instance is
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#shaders-staticuse statically used>
+--     in the bound pipeline in an @InputAttachmentIndex@ decoration, the
+--     two values /must/ much
 --
 -- -   #VUID-vkCmdDrawIndexed-None-10927# If the current render pass was
 --     begun with
 --     'Vulkan.Core13.Promoted_From_VK_KHR_dynamic_rendering.cmdBeginRendering',
---     and there is no shader object bound to any graphics stage, the value
---     of
+--     and there is no shader object bound to any graphics stage, if either
+--     the value of
 --     'Vulkan.Core14.Promoted_From_VK_KHR_dynamic_rendering_local_read.RenderingInputAttachmentIndexInfo'::@pDepthInputAttachmentIndex@
---     in the bound pipeline /must/ match the value set currently in the
---     current render pass instance
+--     in the bound pipeline or the corresponding value set currently in
+--     the current render pass instance is
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#shaders-staticuse statically used>
+--     in the bound pipeline in an @InputAttachmentIndex@ decoration, the
+--     two values /must/ match
 --
 -- -   #VUID-vkCmdDrawIndexed-None-10928# If the current render pass was
 --     begun with
 --     'Vulkan.Core13.Promoted_From_VK_KHR_dynamic_rendering.cmdBeginRendering',
---     and there is no shader object bound to any graphics stage, the value
---     of
+--     and there is no shader object bound to any graphics stage, if either
+--     the value of
 --     'Vulkan.Core14.Promoted_From_VK_KHR_dynamic_rendering_local_read.RenderingInputAttachmentIndexInfo'::@pStencilInputAttachmentIndex@
---     in the bound pipeline /must/ match the value set currently in the
---     current render pass instance
+--     in the bound pipeline or the corresponding value set currently in
+--     the current render pass instance is
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#shaders-staticuse statically used>
+--     in the bound pipeline in an @InputAttachmentIndex@ decoration, the
+--     two values /must/ match
 --
 -- -   #VUID-vkCmdDrawIndexed-None-09642# If the current render pass was
 --     begun with
@@ -10570,8 +10425,18 @@ foreign import ccall
 -- -   #VUID-vkCmdDrawIndexed-flags-13362# If there are any shader objects
 --     bound that were created with @flags@ that includes the
 --     'Vulkan.Extensions.VK_EXT_shader_object.SHADER_CREATE_INDEPENDENT_SETS_BIT_KHR'
---     bit, then the pipeline layout of the bound descriptor sets /must/
---     have been created with
+--     bit, with a @setLayoutCount@ not equal to 0, and with @pSetLayouts@
+--     not equal to @NULL@, then the pipeline layout of the bound
+--     descriptor sets /must/ have been created with
+--     'Vulkan.Core10.Enums.PipelineLayoutCreateFlagBits.PIPELINE_LAYOUT_CREATE_INDEPENDENT_SETS_BIT_EXT'
+--     set
+--
+-- -   #VUID-vkCmdDrawIndexed-flags-12491# If there are any shader objects
+--     bound that were created with @flags@ that includes the
+--     'Vulkan.Extensions.VK_EXT_shader_object.SHADER_CREATE_INDEPENDENT_SETS_BIT_KHR'
+--     bit, with a @pushConstantRangeCount@ not equal to 0, and with
+--     @pPushConstantRanges@ not equal to @NULL@, then the pipeline layout
+--     of the bound push constants /must/ have been created with
 --     'Vulkan.Core10.Enums.PipelineLayoutCreateFlagBits.PIPELINE_LAYOUT_CREATE_INDEPENDENT_SETS_BIT_EXT'
 --     set
 --
@@ -10594,25 +10459,6 @@ foreign import ccall
 --     'Vulkan.Core10.Enums.ShaderStageFlagBits.SHADER_STAGE_TASK_BIT_EXT'
 --     or
 --     'Vulkan.Core10.Enums.ShaderStageFlagBits.SHADER_STAGE_MESH_BIT_EXT'
---
--- -   #VUID-vkCmdDrawIndexed-flags-13364# If there are any shader objects
---     bound that were created with @flags@ that includes both the
---     'Vulkan.Extensions.VK_EXT_shader_object.SHADER_CREATE_INDEPENDENT_SETS_BIT_KHR'
---     and
---     'Vulkan.Extensions.VK_EXT_shader_object.SHADER_CREATE_NO_TASK_SHADER_BIT_EXT'
---     bits, the pipeline layout of the bound descriptor sets /must/ have
---     been created with
---     'Vulkan.Core10.Enums.PipelineLayoutCreateFlagBits.PIPELINE_LAYOUT_CREATE_NO_TASK_SHADER_BIT_KHR'
---     set
---
--- -   #VUID-vkCmdDrawIndexed-flags-13365# If there are any shader objects
---     bound that were created with @flags@ that includes both the
---     'Vulkan.Extensions.VK_EXT_shader_object.SHADER_CREATE_INDEPENDENT_SETS_BIT_KHR'
---     and
---     'Vulkan.Extensions.VK_EXT_shader_object.SHADER_CREATE_NO_TASK_SHADER_BIT_EXT'
---     bits, there /must/ be no shader object bound to the
---     'Vulkan.Core10.Enums.ShaderStageFlagBits.SHADER_STAGE_TASK_BIT_EXT'
---     stage
 --
 -- -   #VUID-vkCmdDrawIndexed-commandBuffer-02712# If @commandBuffer@ is a
 --     protected command buffer and
@@ -11270,8 +11116,7 @@ foreign import ccall
 -- -   #VUID-vkCmdDrawIndirect-cubicRangeClamp-09212# If the
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#features-cubicRangeClamp cubicRangeClamp>
 --     feature is not enabled, then any 'Vulkan.Core10.Handles.ImageView'
---     being sampled with 'Vulkan.Core10.Enums.Filter.FILTER_CUBIC_EXT' as
---     a result of this command /must/ not have a
+--     being sampled as a result of this command /must/ not have a
 --     'Vulkan.Core12.Promoted_From_VK_EXT_sampler_filter_minmax.SamplerReductionModeCreateInfo'::@reductionMode@
 --     equal to
 --     'Vulkan.Core12.Enums.SamplerReductionMode.SAMPLER_REDUCTION_MODE_WEIGHTED_AVERAGE_RANGECLAMP_QCOM'
@@ -11382,18 +11227,7 @@ foreign import ccall
 -- -   #VUID-vkCmdDrawIndirect-None-08116# Descriptors in bound descriptor
 --     buffers, specified via
 --     'Vulkan.Extensions.VK_EXT_descriptor_buffer.cmdSetDescriptorBufferOffsetsEXT',
---     /must/ be valid if they are dynamically used by the
---     'Vulkan.Core10.Handles.Pipeline' bound to the pipeline bind point
---     used by this command and the bound 'Vulkan.Core10.Handles.Pipeline'
---     was created with
---     'Vulkan.Core10.Enums.PipelineCreateFlagBits.PIPELINE_CREATE_DESCRIPTOR_BUFFER_BIT_EXT'
---
--- -   #VUID-vkCmdDrawIndirect-None-08604# Descriptors in bound descriptor
---     buffers, specified via
---     'Vulkan.Extensions.VK_EXT_descriptor_buffer.cmdSetDescriptorBufferOffsetsEXT',
---     /must/ be valid if they are dynamically used by any
---     'Vulkan.Extensions.Handles.ShaderEXT' bound to a stage corresponding
---     to the pipeline bind point used by this command
+--     /must/ be valid if they are dynamically accessed
 --
 -- -   #VUID-vkCmdDrawIndirect-None-08117# If the descriptors used by the
 --     'Vulkan.Core10.Handles.Pipeline' bound to the pipeline bind point
@@ -11406,10 +11240,7 @@ foreign import ccall
 -- -   #VUID-vkCmdDrawIndirect-None-08119# If a descriptor is dynamically
 --     used with a 'Vulkan.Core10.Handles.Pipeline' created with
 --     'Vulkan.Core10.Enums.PipelineCreateFlagBits.PIPELINE_CREATE_DESCRIPTOR_BUFFER_BIT_EXT',
---     the descriptor memory /must/ be resident
---
--- -   #VUID-vkCmdDrawIndirect-None-08605# If a descriptor is dynamically
---     used with a 'Vulkan.Extensions.Handles.ShaderEXT' created with a
+--     or a 'Vulkan.Extensions.Handles.ShaderEXT' created with a
 --     'Vulkan.Core10.Handles.DescriptorSetLayout' that was created with
 --     'Vulkan.Core10.Enums.DescriptorSetLayoutCreateFlagBits.DESCRIPTOR_SET_LAYOUT_CREATE_DESCRIPTOR_BUFFER_BIT_EXT',
 --     the descriptor memory /must/ be resident
@@ -11659,8 +11490,8 @@ foreign import ccall
 --     instruction uses a 'Vulkan.Core10.Handles.Sampler' as a result of
 --     this command, and the
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#features-blockMatchExtendedClampToEdge blockMatchExtendedClampToEdge>
---     is not enabled, the /input/ sampler /must/ not have been created
---     with either @addressModeU@ or @addressModeV@ equal to
+--     feature is not enabled, the /input/ sampler /must/ not have been
+--     created with either @addressModeU@ or @addressModeV@ equal to
 --     'Vulkan.Core10.Enums.SamplerAddressMode.SAMPLER_ADDRESS_MODE_CLAMP_TO_EDGE'
 --
 -- -   #VUID-vkCmdDrawIndirect-addressModeU-12422# If a
@@ -11689,9 +11520,8 @@ foreign import ccall
 --     identified by that descriptor /must/ be in the image layout
 --     identified when the descriptor was written
 --
--- -   #VUID-vkCmdDrawIndirect-micromap-11636# If a
---     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_ACCELERATION_STRUCTURE_KHR'
---     descriptor is accessed as a result of this command through an
+-- -   #VUID-vkCmdDrawIndirect-micromap-11636# If an acceleration structure
+--     is accessed as a result of this command through an
 --     @OpRayQueryProceedKHR@ operation , the @VK_EXT_opacity_micromap@
 --     extension is not enabled, and the acceleration structure is built
 --     using geometry with a
@@ -11701,21 +11531,19 @@ foreign import ccall
 --     specialization constant operand equal to
 --     'Vulkan.Core10.FundamentalTypes.TRUE'
 --
--- -   #VUID-vkCmdDrawIndirect-micromap-11637# If a
---     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_ACCELERATION_STRUCTURE_KHR'
---     descriptor is accessed as a result of this command and the
---     acceleration structure was constructed through deserialization, all
---     micromap arrays referenced by the acceleration structure that were
---     not replaced by an acceleration structure update command /must/ have
+-- -   #VUID-vkCmdDrawIndirect-micromap-11637# If an acceleration structure
+--     is accessed as a result of this command and the acceleration
+--     structure was constructed through deserialization, all micromap
+--     arrays referenced by the acceleration structure that were not
+--     replaced by an acceleration structure update command /must/ have
 --     been deserialized using the serialized data of the corresponding
 --     micromaps used to originally build the acceleration structure prior
 --     to the execution of this command on the device
 --
--- -   #VUID-vkCmdDrawIndirect-micromap-11638# If a
---     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_ACCELERATION_STRUCTURE_KHR'
---     descriptor is accessed as a result of this command and the
---     acceleration structure is built using geometry with an @indexBuffer@
---     containing both
+-- -   #VUID-vkCmdDrawIndirect-micromap-11638# If an acceleration structure
+--     is accessed as a result of this command and the acceleration
+--     structure is built using geometry with an @indexBuffer@ containing
+--     both
 --     'Vulkan.Extensions.VK_KHR_opacity_micromap.OpacityMicromapSpecialIndexKHR'
 --     values and indices into an associated micromap array, any
 --     'Vulkan.Core10.Handles.Pipeline' bound to the pipeline bind point
@@ -11723,11 +11551,10 @@ foreign import ccall
 --     includes
 --     'Vulkan.Core14.Enums.PipelineCreateFlags2.PIPELINE_CREATE_2_OPACITY_MICROMAP_DISALLOW_MIXED_SPECIAL_INDEX_BIT_KHR'
 --
--- -   #VUID-vkCmdDrawIndirect-micromap-11639# If a
---     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_ACCELERATION_STRUCTURE_KHR'
---     descriptor is accessed as a result of this command and the
---     acceleration structure is built using geometry with an @indexBuffer@
---     containing both
+-- -   #VUID-vkCmdDrawIndirect-micromap-11639# If an acceleration structure
+--     is accessed as a result of this command and the acceleration
+--     structure is built using geometry with an @indexBuffer@ containing
+--     both
 --     'Vulkan.Extensions.VK_KHR_opacity_micromap.OpacityMicromapSpecialIndexKHR'
 --     values and indices into an associated micromap array, any
 --     'Vulkan.Extensions.Handles.ShaderEXT' that accessed the descriptor
@@ -11786,6 +11613,43 @@ foreign import ccall
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#spirvenv-tensor-formats compatible>
 --     with the 'Vulkan.Core10.Enums.Format.Format' of the
 --     'Vulkan.Extensions.Handles.TensorViewARM' used for the access
+--
+-- -   #VUID-vkCmdDrawIndirect-OpTensorReadARM-12462# If a
+--     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_TENSOR_ARM'
+--     descriptor is accessed as a result of this command, using
+--     @OpTensorReadARM@ or @OpTensorWriteARM@, and the underlying
+--     'Vulkan.Extensions.Handles.TensorARM' object was created with a
+--     'Vulkan.Extensions.VK_ARM_tensors.TENSOR_TILING_BRICK_16_WIDE_ARM',
+--     'Vulkan.Extensions.VK_ARM_tensors.TENSOR_TILING_BRICK_8_WIDE_ARM',
+--     'Vulkan.Extensions.VK_ARM_tensors.TENSOR_TILING_BRICK_4_WIDE_ARM',
+--     'Vulkan.Extensions.VK_ARM_tensors.TENSOR_TILING_BLOCK_U_INTERLEAVED_ARM',
+--     or
+--     'Vulkan.Extensions.VK_ARM_tensors.TENSOR_TILING_BLOCK_U_INTERLEAVED_64K_ARM'
+--     'Vulkan.Extensions.VK_ARM_tensors.TensorTilingARM', and the object
+--     read or written is an array, then the innermost coordinate provided
+--     to @OpTensorReadARM@ or @OpTensorWriteARM@ via the @Coordinates@
+--     operand /must/ be a multiple of the largest power of 2 that is less
+--     than or equal to the number of components of the array
+--
+-- -   #VUID-vkCmdDrawIndirect-pNext-12463# If a
+--     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_TENSOR_ARM'
+--     descriptor is accessed as a result of this command and the
+--     corresponding 'Vulkan.Extensions.Handles.TensorARM' object was
+--     created with a
+--     'Vulkan.Extensions.VK_ARM_tensor_controls.TensorRollingBackingCreateInfoARM'
+--     structure in the @pNext@ chain of
+--     'Vulkan.Extensions.VK_ARM_tensors.TensorCreateInfoARM', then the
+--     number of elements accessed with one @OpTensorReadARM@ or
+--     @OpTensorWriteARM@, /must/ be less than or equal to the number of
+--     elements available from the starting coordinate in the rolling
+--     backing along the innermost dimension, defined as
+--     @wraps@[@dimensionCount@ - 1] - InnermostCoordinate %
+--     @wraps@[@dimensionCount@ - 1] where InnermostCoordinate is the last
+--     component of the coordinates array provided via the @Coordinates@
+--     operand
+--
+-- -   #VUID-vkCmdDrawIndirect-None-12472# Descriptors dynamically accessed
+--     in bound descriptor heaps /must/ be valid
 --
 -- -   #VUID-vkCmdDrawIndirect-None-11297# If a pipeline is bound to the
 --     pipeline bind point used by this command, or shader is bound to a
@@ -12049,8 +11913,9 @@ foreign import ccall
 --     using
 --     'Vulkan.Extensions.VK_EXT_descriptor_heap.DESCRIPTOR_MAPPING_SOURCE_PUSH_ADDRESS_EXT',
 --     'Vulkan.Extensions.VK_EXT_descriptor_heap.DESCRIPTOR_MAPPING_SOURCE_SHADER_RECORD_ADDRESS_EXT',
---     or
 --     'Vulkan.Extensions.VK_EXT_descriptor_heap.DESCRIPTOR_MAPPING_SOURCE_INDIRECT_ADDRESS_EXT',
+--     or
+--     'Vulkan.Extensions.VK_EXT_descriptor_heap.DESCRIPTOR_MAPPING_SOURCE_RESOURCE_HEAP_DATA_EXT'
 --     and a shader accesses a uniform buffer using that mapping, the
 --     address that the uniform buffer is mapped to /must/ be aligned to
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#limits-minUniformBufferOffsetAlignment minUniformBufferOffsetAlignment>
@@ -12303,8 +12168,8 @@ foreign import ccall
 --     of @rasterizerDiscardEnable@ is
 --     'Vulkan.Core10.FundamentalTypes.FALSE', and the
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#drawing-rasterization-input-topology effective rasterization input topology>
---     is in line topology class, then 'cmdSetLineWidth' /must/ have been
---     called and not subsequently
+--     is in the line topology class, then 'cmdSetLineWidth' /must/ have
+--     been called and not subsequently
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#dynamic-state-lifetime invalidated>
 --     in the current command buffer prior to this drawing command
 --
@@ -12699,10 +12564,11 @@ foreign import ccall
 --     the last call to
 --     'Vulkan.Core13.Promoted_From_VK_EXT_extended_dynamic_state.cmdSetViewportWithCount'
 --
--- -   #VUID-vkCmdDrawIndirect-VkPipelineVieportCreateInfo-04141# If the
+-- -   #VUID-vkCmdDrawIndirect-VkPipelineViewportCreateInfo-04141# If the
 --     bound graphics pipeline state was created with the
 --     'Vulkan.Core10.Enums.DynamicState.DYNAMIC_STATE_VIEWPORT_WITH_COUNT'
---     dynamic state enabled and a
+--     dynamic state enabled, VK_DYNAMIC_STATE_VIEWPORT_SWIZZLE_NV not
+--     enabled, and a
 --     'Vulkan.Extensions.VK_NV_viewport_swizzle.PipelineViewportSwizzleStateCreateInfoNV'
 --     structure chained from
 --     'Vulkan.Core10.GraphicsPipeline.PipelineViewportStateCreateInfo',
@@ -12712,7 +12578,7 @@ foreign import ccall
 --     to
 --     'Vulkan.Core13.Promoted_From_VK_EXT_extended_dynamic_state.cmdSetViewportWithCount'
 --
--- -   #VUID-vkCmdDrawIndirect-VkPipelineVieportCreateInfo-04142# If the
+-- -   #VUID-vkCmdDrawIndirect-VkPipelineViewportCreateInfo-04142# If the
 --     bound graphics pipeline state was created with the
 --     'Vulkan.Core10.Enums.DynamicState.DYNAMIC_STATE_VIEWPORT_WITH_COUNT'
 --     dynamic state enabled and a
@@ -12858,60 +12724,6 @@ foreign import ccall
 --     been begun with
 --     'Vulkan.Core13.Promoted_From_VK_KHR_dynamic_rendering.cmdBeginRendering'
 --
--- -   #VUID-vkCmdDrawIndirect-imageView-06172# If the current render pass
---     instance was begun with
---     'Vulkan.Core13.Promoted_From_VK_KHR_dynamic_rendering.cmdBeginRendering',
---     the @imageView@ member of @pDepthAttachment@ is not
---     'Vulkan.Core10.APIConstants.NULL_HANDLE', and the @layout@ member of
---     @pDepthAttachment@ is
---     'Vulkan.Core10.Enums.ImageLayout.IMAGE_LAYOUT_DEPTH_STENCIL_READ_ONLY_OPTIMAL',
---     this command /must/ not write any values to the depth attachment
---
--- -   #VUID-vkCmdDrawIndirect-imageView-06173# If the current render pass
---     instance was begun with
---     'Vulkan.Core13.Promoted_From_VK_KHR_dynamic_rendering.cmdBeginRendering',
---     the @imageView@ member of @pStencilAttachment@ is not
---     'Vulkan.Core10.APIConstants.NULL_HANDLE', and the @layout@ member of
---     @pStencilAttachment@ is
---     'Vulkan.Core10.Enums.ImageLayout.IMAGE_LAYOUT_DEPTH_STENCIL_READ_ONLY_OPTIMAL',
---     this command /must/ not write any values to the stencil attachment
---
--- -   #VUID-vkCmdDrawIndirect-imageView-06174# If the current render pass
---     instance was begun with
---     'Vulkan.Core13.Promoted_From_VK_KHR_dynamic_rendering.cmdBeginRendering',
---     the @imageView@ member of @pDepthAttachment@ is not
---     'Vulkan.Core10.APIConstants.NULL_HANDLE', and the @layout@ member of
---     @pDepthAttachment@ is
---     'Vulkan.Core10.Enums.ImageLayout.IMAGE_LAYOUT_DEPTH_READ_ONLY_STENCIL_ATTACHMENT_OPTIMAL',
---     this command /must/ not write any values to the depth attachment
---
--- -   #VUID-vkCmdDrawIndirect-imageView-06175# If the current render pass
---     instance was begun with
---     'Vulkan.Core13.Promoted_From_VK_KHR_dynamic_rendering.cmdBeginRendering',
---     the @imageView@ member of @pStencilAttachment@ is not
---     'Vulkan.Core10.APIConstants.NULL_HANDLE', and the @layout@ member of
---     @pStencilAttachment@ is
---     'Vulkan.Core10.Enums.ImageLayout.IMAGE_LAYOUT_DEPTH_ATTACHMENT_STENCIL_READ_ONLY_OPTIMAL',
---     this command /must/ not write any values to the stencil attachment
---
--- -   #VUID-vkCmdDrawIndirect-imageView-06176# If the current render pass
---     instance was begun with
---     'Vulkan.Core13.Promoted_From_VK_KHR_dynamic_rendering.cmdBeginRendering',
---     the @imageView@ member of @pDepthAttachment@ is not
---     'Vulkan.Core10.APIConstants.NULL_HANDLE', and the @layout@ member of
---     @pDepthAttachment@ is
---     'Vulkan.Core10.Enums.ImageLayout.IMAGE_LAYOUT_DEPTH_READ_ONLY_OPTIMAL',
---     this command /must/ not write any values to the depth attachment
---
--- -   #VUID-vkCmdDrawIndirect-imageView-06177# If the current render pass
---     instance was begun with
---     'Vulkan.Core13.Promoted_From_VK_KHR_dynamic_rendering.cmdBeginRendering',
---     the @imageView@ member of @pStencilAttachment@ is not
---     'Vulkan.Core10.APIConstants.NULL_HANDLE', and the @layout@ member of
---     @pStencilAttachment@ is
---     'Vulkan.Core10.Enums.ImageLayout.IMAGE_LAYOUT_STENCIL_READ_ONLY_OPTIMAL',
---     this command /must/ not write any values to the stencil attachment
---
 -- -   #VUID-vkCmdDrawIndirect-viewMask-06178# If the current render pass
 --     instance was begun with
 --     'Vulkan.Core13.Promoted_From_VK_KHR_dynamic_rendering.cmdBeginRendering',
@@ -13021,92 +12833,59 @@ foreign import ccall
 --     'Vulkan.Extensions.VK_ANDROID_external_memory_android_hardware_buffer.ExternalFormatANDROID'::@externalFormat@
 --     value used to create the bound graphics pipeline
 --
--- -   #VUID-vkCmdDrawIndirect-None-09364# If the current render pass
---     instance was begun with
---     'Vulkan.Core13.Promoted_From_VK_KHR_dynamic_rendering.cmdBeginRendering',
---     there is no shader object bound to any graphics stage, and the bound
---     graphics pipeline was created with a non-zero
---     'Vulkan.Extensions.VK_ANDROID_external_memory_android_hardware_buffer.ExternalFormatANDROID'::@externalFormat@
---     value and with the
+-- -   #VUID-vkCmdDrawIndirect-None-09364# If a shader object is bound to
+--     any graphics stage or a graphics pipeline is bound which was created
+--     with the
 --     'Vulkan.Core10.Enums.DynamicState.DYNAMIC_STATE_COLOR_BLEND_ENABLE_EXT'
---     dynamic state enabled, then
+--     dynamic state enabled, the current render pass instance was begun
+--     with
+--     'Vulkan.Core13.Promoted_From_VK_KHR_dynamic_rendering.cmdBeginRendering',
+--     and it includes a color attachment that uses the
+--     'Vulkan.Core12.Enums.ResolveModeFlagBits.RESOLVE_MODE_EXTERNAL_FORMAT_DOWNSAMPLE_BIT_ANDROID'
+--     resolve mode, then the last call to
 --     'Vulkan.Extensions.VK_EXT_extended_dynamic_state3.cmdSetColorBlendEnableEXT'
 --     /must/ have set the blend enable to
 --     'Vulkan.Core10.FundamentalTypes.FALSE' prior to this drawing command
 --
--- -   #VUID-vkCmdDrawIndirect-None-09365# If the current render pass
---     instance was begun with
---     'Vulkan.Core13.Promoted_From_VK_KHR_dynamic_rendering.cmdBeginRendering',
---     there is no shader object bound to any graphics stage, and the bound
---     graphics pipeline was created with a non-zero
---     'Vulkan.Extensions.VK_ANDROID_external_memory_android_hardware_buffer.ExternalFormatANDROID'::@externalFormat@
---     value and with the
+-- -   #VUID-vkCmdDrawIndirect-None-09365# If a shader object is bound to
+--     any graphics stage or a graphics pipeline is bound which was created
+--     with the
 --     'Vulkan.Core10.Enums.DynamicState.DYNAMIC_STATE_RASTERIZATION_SAMPLES_EXT'
---     dynamic state enabled, then
+--     dynamic state enabled, the current render pass instance was begun
+--     with
+--     'Vulkan.Core13.Promoted_From_VK_KHR_dynamic_rendering.cmdBeginRendering',
+--     and it includes a color attachment that uses the
+--     'Vulkan.Core12.Enums.ResolveModeFlagBits.RESOLVE_MODE_EXTERNAL_FORMAT_DOWNSAMPLE_BIT_ANDROID'
+--     resolve mode, then the last call to
 --     'Vulkan.Extensions.VK_EXT_extended_dynamic_state3.cmdSetRasterizationSamplesEXT'
 --     /must/ have set @rasterizationSamples@ to
 --     'Vulkan.Core10.Enums.SampleCountFlagBits.SAMPLE_COUNT_1_BIT' prior
 --     to this drawing command
 --
--- -   #VUID-vkCmdDrawIndirect-None-09366# If there is a shader object
---     bound to any graphics stage, and the current render pass includes a
---     color attachment that uses the
---     'Vulkan.Core12.Enums.ResolveModeFlagBits.RESOLVE_MODE_EXTERNAL_FORMAT_DOWNSAMPLE_BIT_ANDROID'
---     resolve mode, then
---     'Vulkan.Extensions.VK_EXT_extended_dynamic_state3.cmdSetColorBlendEnableEXT'
---     /must/ have set blend enable to
---     'Vulkan.Core10.FundamentalTypes.FALSE' prior to this drawing command
---
--- -   #VUID-vkCmdDrawIndirect-rasterizationSamples-09367# If there is a
---     shader object bound to any graphics stage, and the current render
---     pass includes a color attachment that uses the
---     'Vulkan.Core12.Enums.ResolveModeFlagBits.RESOLVE_MODE_EXTERNAL_FORMAT_DOWNSAMPLE_BIT_ANDROID'
---     resolve mode, then
---     'Vulkan.Extensions.VK_EXT_extended_dynamic_state3.cmdSetRasterizationSamplesEXT'
---     /must/ have set @rasterizationSamples@ to
---     'Vulkan.Core10.Enums.SampleCountFlagBits.SAMPLE_COUNT_1_BIT' prior
---     to this drawing command
---
--- -   #VUID-vkCmdDrawIndirect-None-09368# If the current render pass
---     instance was begun with
---     'Vulkan.Core13.Promoted_From_VK_KHR_dynamic_rendering.cmdBeginRendering',
---     there is no shader object bound to any graphics stage, and the bound
---     graphics pipeline was created with a non-zero
---     'Vulkan.Extensions.VK_ANDROID_external_memory_android_hardware_buffer.ExternalFormatANDROID'::@externalFormat@
---     value and with the
+-- -   #VUID-vkCmdDrawIndirect-None-09368# If a shader object is bound to
+--     any graphics stage or a graphics pipeline is bound which was created
+--     with the
 --     'Vulkan.Core10.Enums.DynamicState.DYNAMIC_STATE_FRAGMENT_SHADING_RATE_KHR'
---     dynamic state enabled, then
+--     dynamic state enabled, the current render pass instance was begun
+--     with
+--     'Vulkan.Core13.Promoted_From_VK_KHR_dynamic_rendering.cmdBeginRendering',
+--     and it includes a color attachment that uses the
+--     'Vulkan.Core12.Enums.ResolveModeFlagBits.RESOLVE_MODE_EXTERNAL_FORMAT_DOWNSAMPLE_BIT_ANDROID'
+--     resolve mode, then the last call to
 --     'Vulkan.Extensions.VK_KHR_fragment_shading_rate.cmdSetFragmentShadingRateKHR'
 --     /must/ have set @pFragmentSize->width@ to @1@ prior to this drawing
 --     command
 --
--- -   #VUID-vkCmdDrawIndirect-None-09369# If the current render pass
---     instance was begun with
---     'Vulkan.Core13.Promoted_From_VK_KHR_dynamic_rendering.cmdBeginRendering',
---     there is no shader object bound to any graphics stage, and the bound
---     graphics pipeline was created with a non-zero
---     'Vulkan.Extensions.VK_ANDROID_external_memory_android_hardware_buffer.ExternalFormatANDROID'::@externalFormat@
---     value and with the
+-- -   #VUID-vkCmdDrawIndirect-None-09369# If a shader object is bound to
+--     any graphics stage or a graphics pipeline is bound which was created
+--     with the
 --     'Vulkan.Core10.Enums.DynamicState.DYNAMIC_STATE_FRAGMENT_SHADING_RATE_KHR'
---     dynamic state enabled, then
---     'Vulkan.Extensions.VK_KHR_fragment_shading_rate.cmdSetFragmentShadingRateKHR'
---     /must/ have set @pFragmentSize->height@ to @1@ prior to this drawing
---     command
---
--- -   #VUID-vkCmdDrawIndirect-pFragmentSize-09370# If there is a shader
---     object bound to any graphics stage, and the current render pass
---     includes a color attachment that uses the
+--     dynamic state enabled, the current render pass instance was begun
+--     with
+--     'Vulkan.Core13.Promoted_From_VK_KHR_dynamic_rendering.cmdBeginRendering',
+--     and it includes a color attachment that uses the
 --     'Vulkan.Core12.Enums.ResolveModeFlagBits.RESOLVE_MODE_EXTERNAL_FORMAT_DOWNSAMPLE_BIT_ANDROID'
---     resolve mode, then
---     'Vulkan.Extensions.VK_KHR_fragment_shading_rate.cmdSetFragmentShadingRateKHR'
---     /must/ have set @pFragmentSize->width@ to @1@ prior to this drawing
---     command
---
--- -   #VUID-vkCmdDrawIndirect-pFragmentSize-09371# If there is a shader
---     object bound to any graphics stage, and the current render pass
---     includes a color attachment that uses the
---     'Vulkan.Core12.Enums.ResolveModeFlagBits.RESOLVE_MODE_EXTERNAL_FORMAT_DOWNSAMPLE_BIT_ANDROID'
---     resolve mode, then
+--     resolve mode, then the last call to
 --     'Vulkan.Extensions.VK_KHR_fragment_shading_rate.cmdSetFragmentShadingRateKHR'
 --     /must/ have set @pFragmentSize->height@ to @1@ prior to this drawing
 --     command
@@ -13776,7 +13555,7 @@ foreign import ccall
 --     of @rasterizerDiscardEnable@ is
 --     'Vulkan.Core10.FundamentalTypes.FALSE', and the
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#drawing-rasterization-input-topology effective rasterization input topology>
---     is in line or point topology class, then the
+--     is in the line or point topology class, then the
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#dynamic-state-current-value current value>
 --     of @conservativeRasterizationMode@ /must/ be
 --     'Vulkan.Extensions.VK_EXT_conservative_rasterization.CONSERVATIVE_RASTERIZATION_MODE_DISABLED_EXT'
@@ -13819,7 +13598,7 @@ foreign import ccall
 --     of @rasterizerDiscardEnable@ is
 --     'Vulkan.Core10.FundamentalTypes.FALSE', and the
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#drawing-rasterization-input-topology effective rasterization input topology>
---     is in line topology class, then
+--     is in the line topology class, then
 --     'Vulkan.Extensions.VK_EXT_extended_dynamic_state3.cmdSetLineRasterizationModeEXT'
 --     /must/ have been called and not subsequently
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#dynamic-state-lifetime invalidated>
@@ -13833,12 +13612,12 @@ foreign import ccall
 --     features are enabled, and a shader object is bound to any graphics
 --     stage or a graphics pipeline is bound which was created with the
 --     'Vulkan.Core10.Enums.DynamicState.DYNAMIC_STATE_LINE_STIPPLE_ENABLE_EXT'
---     dynamic state enabled, the
+--     dynamic state enabled, and the
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#dynamic-state-current-value current value>
 --     of @rasterizerDiscardEnable@ is
 --     'Vulkan.Core10.FundamentalTypes.FALSE', and the
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#drawing-rasterization-input-topology effective rasterization input topology>
---     is in line topology class, then
+--     is in the line topology class, then
 --     'Vulkan.Extensions.VK_EXT_extended_dynamic_state3.cmdSetLineStippleEnableEXT'
 --     /must/ have been called and not subsequently
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#dynamic-state-lifetime invalidated>
@@ -13870,8 +13649,8 @@ foreign import ccall
 --     'Vulkan.Core10.Enums.DynamicState.DYNAMIC_STATE_LINE_RASTERIZATION_MODE_EXT'
 --     dynamic state enabled, the
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#drawing-rasterization-input-topology effective rasterization input topology>
---     is in line topology class, and the current @lineRasterizationMode@
---     is
+--     is in the line topology class, and the current
+--     @lineRasterizationMode@ is
 --     'Vulkan.Core14.Enums.LineRasterizationMode.LINE_RASTERIZATION_MODE_BRESENHAM'
 --     or
 --     'Vulkan.Core14.Enums.LineRasterizationMode.LINE_RASTERIZATION_MODE_RECTANGULAR_SMOOTH',
@@ -14081,8 +13860,9 @@ foreign import ccall
 --     'Vulkan.Core10.GraphicsPipeline.PipelineMultisampleStateCreateInfo'::@rasterizationSamples@
 --     parameter used to create the bound graphics pipeline
 --
--- -   #VUID-vkCmdDrawIndirect-samples-07473# If the bound graphics
---     pipeline state was created with the
+-- -   #VUID-vkCmdDrawIndirect-samples-07473# If a shader object is bound
+--     to any graphics stage or the bound graphics pipeline state was
+--     created with the
 --     'Vulkan.Core10.Enums.DynamicState.DYNAMIC_STATE_SAMPLE_MASK_EXT'
 --     state and
 --     'Vulkan.Core10.Enums.DynamicState.DYNAMIC_STATE_RASTERIZATION_SAMPLES_EXT'
@@ -14208,7 +13988,9 @@ foreign import ccall
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#features-primitivesGeneratedQueryWithNonZeroStreams primitivesGeneratedQueryWithNonZeroStreams>
 --     feature is not enabled and the
 --     'Vulkan.Core10.Enums.QueryType.QUERY_TYPE_PRIMITIVES_GENERATED_EXT'
---     query is active, and the bound graphics pipeline was created with
+--     query is active, a shader object is bound to the
+--     'Vulkan.Core10.Enums.ShaderStageFlagBits.SHADER_STAGE_GEOMETRY_BIT'
+--     stage or a graphics pipeline is bound was created with
 --     'Vulkan.Core10.Enums.DynamicState.DYNAMIC_STATE_RASTERIZATION_STREAM_EXT'
 --     state enabled, the last call to
 --     'Vulkan.Extensions.VK_EXT_extended_dynamic_state3.cmdSetRasterizationStreamEXT'
@@ -14229,8 +14011,9 @@ foreign import ccall
 --     'Vulkan.Core10.GraphicsPipeline.PipelineMultisampleStateCreateInfo'
 --     structure the bound graphics pipeline has been created with
 --
--- -   #VUID-vkCmdDrawIndirect-sampleLocationsPerPixel-07483# If the bound
---     graphics pipeline state was created with the
+-- -   #VUID-vkCmdDrawIndirect-sampleLocationsPerPixel-07483# If a shader
+--     object is bound to any graphics stage or the bound graphics pipeline
+--     state was created with the
 --     'Vulkan.Core10.Enums.DynamicState.DYNAMIC_STATE_SAMPLE_LOCATIONS_EXT'
 --     state enabled and the
 --     'Vulkan.Core10.Enums.DynamicState.DYNAMIC_STATE_RASTERIZATION_SAMPLES_EXT'
@@ -14425,18 +14208,6 @@ foreign import ccall
 --     counts for the color and depth\/stencil attachments (if the subpass
 --     has them) /must/ be a valid combination returned by
 --     'Vulkan.Extensions.VK_NV_coverage_reduction_mode.getPhysicalDeviceSupportedFramebufferMixedSamplesCombinationsNV'
---
--- -   #VUID-vkCmdDrawIndirect-viewportCount-07492# If the bound graphics
---     pipeline state was created with the
---     'Vulkan.Core10.Enums.DynamicState.DYNAMIC_STATE_VIEWPORT_WITH_COUNT'
---     dynamic state enabled, but not the
---     'Vulkan.Core10.Enums.DynamicState.DYNAMIC_STATE_VIEWPORT_SWIZZLE_NV'
---     dynamic state enabled, then the bound graphics pipeline /must/ have
---     been created with
---     'Vulkan.Extensions.VK_NV_viewport_swizzle.PipelineViewportSwizzleStateCreateInfoNV'::@viewportCount@
---     greater or equal to the @viewportCount@ parameter in the last call
---     to
---     'Vulkan.Core13.Promoted_From_VK_EXT_extended_dynamic_state.cmdSetViewportWithCount'
 --
 -- -   #VUID-vkCmdDrawIndirect-viewportCount-07493# If the bound graphics
 --     pipeline state was created with the
@@ -14690,25 +14461,27 @@ foreign import ccall
 --     and a fragment shader is bound, it /must/ not declare the
 --     @DepthReplacing@ or @StencilRefReplacingEXT@ execution modes
 --
--- -   #VUID-vkCmdDrawIndirect-pDynamicStates-08715# If the bound graphics
---     pipeline state includes a fragment shader stage, was created with
+-- -   #VUID-vkCmdDrawIndirect-pDynamicStates-08715# If a shader object is
+--     bound to the
+--     'Vulkan.Core10.Enums.ShaderStageFlagBits.SHADER_STAGE_FRAGMENT_BIT'
+--     stage or a graphics pipeline is bound which was created with the
 --     'Vulkan.Core10.Enums.DynamicState.DYNAMIC_STATE_DEPTH_WRITE_ENABLE'
---     set in
---     'Vulkan.Core10.GraphicsPipeline.PipelineDynamicStateCreateInfo'::@pDynamicStates@,
---     and the fragment shader declares the @EarlyFragmentTests@ execution
---     mode and uses @OpDepthAttachmentReadEXT@, the @depthWriteEnable@
---     parameter in the last call to
+--     dynamic state enabled, and the fragment shader declares the
+--     @EarlyFragmentTests@ execution mode and uses
+--     @OpDepthAttachmentReadEXT@, the @depthWriteEnable@ parameter in the
+--     last call to
 --     'Vulkan.Core13.Promoted_From_VK_EXT_extended_dynamic_state.cmdSetDepthWriteEnable'
 --     /must/ be 'Vulkan.Core10.FundamentalTypes.FALSE'
 --
--- -   #VUID-vkCmdDrawIndirect-pDynamicStates-08716# If the bound graphics
---     pipeline state includes a fragment shader stage, was created with
+-- -   #VUID-vkCmdDrawIndirect-pDynamicStates-08716# If a shader object is
+--     bound to the
+--     'Vulkan.Core10.Enums.ShaderStageFlagBits.SHADER_STAGE_FRAGMENT_BIT'
+--     stage or a graphics pipeline is bound which was created with the
 --     'Vulkan.Core10.Enums.DynamicState.DYNAMIC_STATE_STENCIL_WRITE_MASK'
---     set in
---     'Vulkan.Core10.GraphicsPipeline.PipelineDynamicStateCreateInfo'::@pDynamicStates@,
---     and the fragment shader declares the @EarlyFragmentTests@ execution
---     mode and uses @OpStencilAttachmentReadEXT@, the @writeMask@
---     parameter in the last call to 'cmdSetStencilWriteMask' /must/ be @0@
+--     dynamic state enabled, and the fragment shader declares the
+--     @EarlyFragmentTests@ execution mode and uses
+--     @OpStencilAttachmentReadEXT@, the @writeMask@ parameter in the last
+--     call to 'cmdSetStencilWriteMask' /must/ be @0@
 --
 -- -   #VUID-vkCmdDrawIndirect-None-09116# If a shader object is bound to
 --     any graphics stage or the bound graphics pipeline was created with
@@ -14720,8 +14493,9 @@ foreign import ccall
 --     /must/ either include all of
 --     'Vulkan.Core10.Enums.ColorComponentFlagBits.COLOR_COMPONENT_R_BIT',
 --     'Vulkan.Core10.Enums.ColorComponentFlagBits.COLOR_COMPONENT_G_BIT',
---     and
 --     'Vulkan.Core10.Enums.ColorComponentFlagBits.COLOR_COMPONENT_B_BIT',
+--     and
+--     'Vulkan.Core10.Enums.ColorComponentFlagBits.COLOR_COMPONENT_A_BIT',
 --     or none of them
 --
 -- -   #VUID-vkCmdDrawIndirect-maxFragmentDualSrcAttachments-09239# If
@@ -14747,29 +14521,39 @@ foreign import ccall
 -- -   #VUID-vkCmdDrawIndirect-None-09549# If the current render pass was
 --     begun with
 --     'Vulkan.Core13.Promoted_From_VK_KHR_dynamic_rendering.cmdBeginRendering',
---     and there is no shader object bound to any graphics stage, the value
---     of each element of
+--     and there is no shader object bound to any graphics stage, for each
+--     element of
 --     'Vulkan.Core14.Promoted_From_VK_KHR_dynamic_rendering_local_read.RenderingInputAttachmentIndexInfo'::@pColorAttachmentInputIndices@
---     in the bound pipeline /must/ match the value for the corresponding
---     index set currently in the current render pass instance
+--     in the bound pipeline, if either @pColorAttachmentInputIndices@[i]
+--     or the value for the corresponding index set currently in the
+--     current render pass instance is
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#shaders-staticuse statically used>
+--     in the bound pipeline in an @InputAttachmentIndex@ decoration, the
+--     two values /must/ much
 --
 -- -   #VUID-vkCmdDrawIndirect-None-10927# If the current render pass was
 --     begun with
 --     'Vulkan.Core13.Promoted_From_VK_KHR_dynamic_rendering.cmdBeginRendering',
---     and there is no shader object bound to any graphics stage, the value
---     of
+--     and there is no shader object bound to any graphics stage, if either
+--     the value of
 --     'Vulkan.Core14.Promoted_From_VK_KHR_dynamic_rendering_local_read.RenderingInputAttachmentIndexInfo'::@pDepthInputAttachmentIndex@
---     in the bound pipeline /must/ match the value set currently in the
---     current render pass instance
+--     in the bound pipeline or the corresponding value set currently in
+--     the current render pass instance is
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#shaders-staticuse statically used>
+--     in the bound pipeline in an @InputAttachmentIndex@ decoration, the
+--     two values /must/ match
 --
 -- -   #VUID-vkCmdDrawIndirect-None-10928# If the current render pass was
 --     begun with
 --     'Vulkan.Core13.Promoted_From_VK_KHR_dynamic_rendering.cmdBeginRendering',
---     and there is no shader object bound to any graphics stage, the value
---     of
+--     and there is no shader object bound to any graphics stage, if either
+--     the value of
 --     'Vulkan.Core14.Promoted_From_VK_KHR_dynamic_rendering_local_read.RenderingInputAttachmentIndexInfo'::@pStencilInputAttachmentIndex@
---     in the bound pipeline /must/ match the value set currently in the
---     current render pass instance
+--     in the bound pipeline or the corresponding value set currently in
+--     the current render pass instance is
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#shaders-staticuse statically used>
+--     in the bound pipeline in an @InputAttachmentIndex@ decoration, the
+--     two values /must/ match
 --
 -- -   #VUID-vkCmdDrawIndirect-None-09642# If the current render pass was
 --     begun with
@@ -15075,8 +14859,18 @@ foreign import ccall
 -- -   #VUID-vkCmdDrawIndirect-flags-13362# If there are any shader objects
 --     bound that were created with @flags@ that includes the
 --     'Vulkan.Extensions.VK_EXT_shader_object.SHADER_CREATE_INDEPENDENT_SETS_BIT_KHR'
---     bit, then the pipeline layout of the bound descriptor sets /must/
---     have been created with
+--     bit, with a @setLayoutCount@ not equal to 0, and with @pSetLayouts@
+--     not equal to @NULL@, then the pipeline layout of the bound
+--     descriptor sets /must/ have been created with
+--     'Vulkan.Core10.Enums.PipelineLayoutCreateFlagBits.PIPELINE_LAYOUT_CREATE_INDEPENDENT_SETS_BIT_EXT'
+--     set
+--
+-- -   #VUID-vkCmdDrawIndirect-flags-12491# If there are any shader objects
+--     bound that were created with @flags@ that includes the
+--     'Vulkan.Extensions.VK_EXT_shader_object.SHADER_CREATE_INDEPENDENT_SETS_BIT_KHR'
+--     bit, with a @pushConstantRangeCount@ not equal to 0, and with
+--     @pPushConstantRanges@ not equal to @NULL@, then the pipeline layout
+--     of the bound push constants /must/ have been created with
 --     'Vulkan.Core10.Enums.PipelineLayoutCreateFlagBits.PIPELINE_LAYOUT_CREATE_INDEPENDENT_SETS_BIT_EXT'
 --     set
 --
@@ -15099,25 +14893,6 @@ foreign import ccall
 --     'Vulkan.Core10.Enums.ShaderStageFlagBits.SHADER_STAGE_TASK_BIT_EXT'
 --     or
 --     'Vulkan.Core10.Enums.ShaderStageFlagBits.SHADER_STAGE_MESH_BIT_EXT'
---
--- -   #VUID-vkCmdDrawIndirect-flags-13364# If there are any shader objects
---     bound that were created with @flags@ that includes both the
---     'Vulkan.Extensions.VK_EXT_shader_object.SHADER_CREATE_INDEPENDENT_SETS_BIT_KHR'
---     and
---     'Vulkan.Extensions.VK_EXT_shader_object.SHADER_CREATE_NO_TASK_SHADER_BIT_EXT'
---     bits, the pipeline layout of the bound descriptor sets /must/ have
---     been created with
---     'Vulkan.Core10.Enums.PipelineLayoutCreateFlagBits.PIPELINE_LAYOUT_CREATE_NO_TASK_SHADER_BIT_KHR'
---     set
---
--- -   #VUID-vkCmdDrawIndirect-flags-13365# If there are any shader objects
---     bound that were created with @flags@ that includes both the
---     'Vulkan.Extensions.VK_EXT_shader_object.SHADER_CREATE_INDEPENDENT_SETS_BIT_KHR'
---     and
---     'Vulkan.Extensions.VK_EXT_shader_object.SHADER_CREATE_NO_TASK_SHADER_BIT_EXT'
---     bits, there /must/ be no shader object bound to the
---     'Vulkan.Core10.Enums.ShaderStageFlagBits.SHADER_STAGE_TASK_BIT_EXT'
---     stage
 --
 -- -   #VUID-vkCmdDrawIndirect-None-04007# All vertex input bindings
 --     accessed via vertex input variables declared in the vertex shader
@@ -15747,8 +15522,7 @@ foreign import ccall
 -- -   #VUID-vkCmdDrawIndexedIndirect-cubicRangeClamp-09212# If the
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#features-cubicRangeClamp cubicRangeClamp>
 --     feature is not enabled, then any 'Vulkan.Core10.Handles.ImageView'
---     being sampled with 'Vulkan.Core10.Enums.Filter.FILTER_CUBIC_EXT' as
---     a result of this command /must/ not have a
+--     being sampled as a result of this command /must/ not have a
 --     'Vulkan.Core12.Promoted_From_VK_EXT_sampler_filter_minmax.SamplerReductionModeCreateInfo'::@reductionMode@
 --     equal to
 --     'Vulkan.Core12.Enums.SamplerReductionMode.SAMPLER_REDUCTION_MODE_WEIGHTED_AVERAGE_RANGECLAMP_QCOM'
@@ -15859,18 +15633,7 @@ foreign import ccall
 -- -   #VUID-vkCmdDrawIndexedIndirect-None-08116# Descriptors in bound
 --     descriptor buffers, specified via
 --     'Vulkan.Extensions.VK_EXT_descriptor_buffer.cmdSetDescriptorBufferOffsetsEXT',
---     /must/ be valid if they are dynamically used by the
---     'Vulkan.Core10.Handles.Pipeline' bound to the pipeline bind point
---     used by this command and the bound 'Vulkan.Core10.Handles.Pipeline'
---     was created with
---     'Vulkan.Core10.Enums.PipelineCreateFlagBits.PIPELINE_CREATE_DESCRIPTOR_BUFFER_BIT_EXT'
---
--- -   #VUID-vkCmdDrawIndexedIndirect-None-08604# Descriptors in bound
---     descriptor buffers, specified via
---     'Vulkan.Extensions.VK_EXT_descriptor_buffer.cmdSetDescriptorBufferOffsetsEXT',
---     /must/ be valid if they are dynamically used by any
---     'Vulkan.Extensions.Handles.ShaderEXT' bound to a stage corresponding
---     to the pipeline bind point used by this command
+--     /must/ be valid if they are dynamically accessed
 --
 -- -   #VUID-vkCmdDrawIndexedIndirect-None-08117# If the descriptors used
 --     by the 'Vulkan.Core10.Handles.Pipeline' bound to the pipeline bind
@@ -15884,12 +15647,8 @@ foreign import ccall
 --     dynamically used with a 'Vulkan.Core10.Handles.Pipeline' created
 --     with
 --     'Vulkan.Core10.Enums.PipelineCreateFlagBits.PIPELINE_CREATE_DESCRIPTOR_BUFFER_BIT_EXT',
---     the descriptor memory /must/ be resident
---
--- -   #VUID-vkCmdDrawIndexedIndirect-None-08605# If a descriptor is
---     dynamically used with a 'Vulkan.Extensions.Handles.ShaderEXT'
---     created with a 'Vulkan.Core10.Handles.DescriptorSetLayout' that was
---     created with
+--     or a 'Vulkan.Extensions.Handles.ShaderEXT' created with a
+--     'Vulkan.Core10.Handles.DescriptorSetLayout' that was created with
 --     'Vulkan.Core10.Enums.DescriptorSetLayoutCreateFlagBits.DESCRIPTOR_SET_LAYOUT_CREATE_DESCRIPTOR_BUFFER_BIT_EXT',
 --     the descriptor memory /must/ be resident
 --
@@ -16138,8 +15897,8 @@ foreign import ccall
 --     instruction uses a 'Vulkan.Core10.Handles.Sampler' as a result of
 --     this command, and the
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#features-blockMatchExtendedClampToEdge blockMatchExtendedClampToEdge>
---     is not enabled, the /input/ sampler /must/ not have been created
---     with either @addressModeU@ or @addressModeV@ equal to
+--     feature is not enabled, the /input/ sampler /must/ not have been
+--     created with either @addressModeU@ or @addressModeV@ equal to
 --     'Vulkan.Core10.Enums.SamplerAddressMode.SAMPLER_ADDRESS_MODE_CLAMP_TO_EDGE'
 --
 -- -   #VUID-vkCmdDrawIndexedIndirect-addressModeU-12422# If a
@@ -16168,9 +15927,8 @@ foreign import ccall
 --     identified by that descriptor /must/ be in the image layout
 --     identified when the descriptor was written
 --
--- -   #VUID-vkCmdDrawIndexedIndirect-micromap-11636# If a
---     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_ACCELERATION_STRUCTURE_KHR'
---     descriptor is accessed as a result of this command through an
+-- -   #VUID-vkCmdDrawIndexedIndirect-micromap-11636# If an acceleration
+--     structure is accessed as a result of this command through an
 --     @OpRayQueryProceedKHR@ operation , the @VK_EXT_opacity_micromap@
 --     extension is not enabled, and the acceleration structure is built
 --     using geometry with a
@@ -16180,9 +15938,8 @@ foreign import ccall
 --     specialization constant operand equal to
 --     'Vulkan.Core10.FundamentalTypes.TRUE'
 --
--- -   #VUID-vkCmdDrawIndexedIndirect-micromap-11637# If a
---     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_ACCELERATION_STRUCTURE_KHR'
---     descriptor is accessed as a result of this command and the
+-- -   #VUID-vkCmdDrawIndexedIndirect-micromap-11637# If an acceleration
+--     structure is accessed as a result of this command and the
 --     acceleration structure was constructed through deserialization, all
 --     micromap arrays referenced by the acceleration structure that were
 --     not replaced by an acceleration structure update command /must/ have
@@ -16190,9 +15947,8 @@ foreign import ccall
 --     micromaps used to originally build the acceleration structure prior
 --     to the execution of this command on the device
 --
--- -   #VUID-vkCmdDrawIndexedIndirect-micromap-11638# If a
---     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_ACCELERATION_STRUCTURE_KHR'
---     descriptor is accessed as a result of this command and the
+-- -   #VUID-vkCmdDrawIndexedIndirect-micromap-11638# If an acceleration
+--     structure is accessed as a result of this command and the
 --     acceleration structure is built using geometry with an @indexBuffer@
 --     containing both
 --     'Vulkan.Extensions.VK_KHR_opacity_micromap.OpacityMicromapSpecialIndexKHR'
@@ -16202,9 +15958,8 @@ foreign import ccall
 --     includes
 --     'Vulkan.Core14.Enums.PipelineCreateFlags2.PIPELINE_CREATE_2_OPACITY_MICROMAP_DISALLOW_MIXED_SPECIAL_INDEX_BIT_KHR'
 --
--- -   #VUID-vkCmdDrawIndexedIndirect-micromap-11639# If a
---     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_ACCELERATION_STRUCTURE_KHR'
---     descriptor is accessed as a result of this command and the
+-- -   #VUID-vkCmdDrawIndexedIndirect-micromap-11639# If an acceleration
+--     structure is accessed as a result of this command and the
 --     acceleration structure is built using geometry with an @indexBuffer@
 --     containing both
 --     'Vulkan.Extensions.VK_KHR_opacity_micromap.OpacityMicromapSpecialIndexKHR'
@@ -16265,6 +16020,43 @@ foreign import ccall
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#spirvenv-tensor-formats compatible>
 --     with the 'Vulkan.Core10.Enums.Format.Format' of the
 --     'Vulkan.Extensions.Handles.TensorViewARM' used for the access
+--
+-- -   #VUID-vkCmdDrawIndexedIndirect-OpTensorReadARM-12462# If a
+--     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_TENSOR_ARM'
+--     descriptor is accessed as a result of this command, using
+--     @OpTensorReadARM@ or @OpTensorWriteARM@, and the underlying
+--     'Vulkan.Extensions.Handles.TensorARM' object was created with a
+--     'Vulkan.Extensions.VK_ARM_tensors.TENSOR_TILING_BRICK_16_WIDE_ARM',
+--     'Vulkan.Extensions.VK_ARM_tensors.TENSOR_TILING_BRICK_8_WIDE_ARM',
+--     'Vulkan.Extensions.VK_ARM_tensors.TENSOR_TILING_BRICK_4_WIDE_ARM',
+--     'Vulkan.Extensions.VK_ARM_tensors.TENSOR_TILING_BLOCK_U_INTERLEAVED_ARM',
+--     or
+--     'Vulkan.Extensions.VK_ARM_tensors.TENSOR_TILING_BLOCK_U_INTERLEAVED_64K_ARM'
+--     'Vulkan.Extensions.VK_ARM_tensors.TensorTilingARM', and the object
+--     read or written is an array, then the innermost coordinate provided
+--     to @OpTensorReadARM@ or @OpTensorWriteARM@ via the @Coordinates@
+--     operand /must/ be a multiple of the largest power of 2 that is less
+--     than or equal to the number of components of the array
+--
+-- -   #VUID-vkCmdDrawIndexedIndirect-pNext-12463# If a
+--     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_TENSOR_ARM'
+--     descriptor is accessed as a result of this command and the
+--     corresponding 'Vulkan.Extensions.Handles.TensorARM' object was
+--     created with a
+--     'Vulkan.Extensions.VK_ARM_tensor_controls.TensorRollingBackingCreateInfoARM'
+--     structure in the @pNext@ chain of
+--     'Vulkan.Extensions.VK_ARM_tensors.TensorCreateInfoARM', then the
+--     number of elements accessed with one @OpTensorReadARM@ or
+--     @OpTensorWriteARM@, /must/ be less than or equal to the number of
+--     elements available from the starting coordinate in the rolling
+--     backing along the innermost dimension, defined as
+--     @wraps@[@dimensionCount@ - 1] - InnermostCoordinate %
+--     @wraps@[@dimensionCount@ - 1] where InnermostCoordinate is the last
+--     component of the coordinates array provided via the @Coordinates@
+--     operand
+--
+-- -   #VUID-vkCmdDrawIndexedIndirect-None-12472# Descriptors dynamically
+--     accessed in bound descriptor heaps /must/ be valid
 --
 -- -   #VUID-vkCmdDrawIndexedIndirect-None-11297# If a pipeline is bound to
 --     the pipeline bind point used by this command, or shader is bound to
@@ -16528,8 +16320,9 @@ foreign import ccall
 --     using
 --     'Vulkan.Extensions.VK_EXT_descriptor_heap.DESCRIPTOR_MAPPING_SOURCE_PUSH_ADDRESS_EXT',
 --     'Vulkan.Extensions.VK_EXT_descriptor_heap.DESCRIPTOR_MAPPING_SOURCE_SHADER_RECORD_ADDRESS_EXT',
---     or
 --     'Vulkan.Extensions.VK_EXT_descriptor_heap.DESCRIPTOR_MAPPING_SOURCE_INDIRECT_ADDRESS_EXT',
+--     or
+--     'Vulkan.Extensions.VK_EXT_descriptor_heap.DESCRIPTOR_MAPPING_SOURCE_RESOURCE_HEAP_DATA_EXT'
 --     and a shader accesses a uniform buffer using that mapping, the
 --     address that the uniform buffer is mapped to /must/ be aligned to
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#limits-minUniformBufferOffsetAlignment minUniformBufferOffsetAlignment>
@@ -16786,8 +16579,8 @@ foreign import ccall
 --     of @rasterizerDiscardEnable@ is
 --     'Vulkan.Core10.FundamentalTypes.FALSE', and the
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#drawing-rasterization-input-topology effective rasterization input topology>
---     is in line topology class, then 'cmdSetLineWidth' /must/ have been
---     called and not subsequently
+--     is in the line topology class, then 'cmdSetLineWidth' /must/ have
+--     been called and not subsequently
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#dynamic-state-lifetime invalidated>
 --     in the current command buffer prior to this drawing command
 --
@@ -17188,10 +16981,11 @@ foreign import ccall
 --     the last call to
 --     'Vulkan.Core13.Promoted_From_VK_EXT_extended_dynamic_state.cmdSetViewportWithCount'
 --
--- -   #VUID-vkCmdDrawIndexedIndirect-VkPipelineVieportCreateInfo-04141# If
---     the bound graphics pipeline state was created with the
+-- -   #VUID-vkCmdDrawIndexedIndirect-VkPipelineViewportCreateInfo-04141#
+--     If the bound graphics pipeline state was created with the
 --     'Vulkan.Core10.Enums.DynamicState.DYNAMIC_STATE_VIEWPORT_WITH_COUNT'
---     dynamic state enabled and a
+--     dynamic state enabled, VK_DYNAMIC_STATE_VIEWPORT_SWIZZLE_NV not
+--     enabled, and a
 --     'Vulkan.Extensions.VK_NV_viewport_swizzle.PipelineViewportSwizzleStateCreateInfoNV'
 --     structure chained from
 --     'Vulkan.Core10.GraphicsPipeline.PipelineViewportStateCreateInfo',
@@ -17201,8 +16995,8 @@ foreign import ccall
 --     to
 --     'Vulkan.Core13.Promoted_From_VK_EXT_extended_dynamic_state.cmdSetViewportWithCount'
 --
--- -   #VUID-vkCmdDrawIndexedIndirect-VkPipelineVieportCreateInfo-04142# If
---     the bound graphics pipeline state was created with the
+-- -   #VUID-vkCmdDrawIndexedIndirect-VkPipelineViewportCreateInfo-04142#
+--     If the bound graphics pipeline state was created with the
 --     'Vulkan.Core10.Enums.DynamicState.DYNAMIC_STATE_VIEWPORT_WITH_COUNT'
 --     dynamic state enabled and a
 --     'Vulkan.Extensions.VK_NV_scissor_exclusive.PipelineViewportExclusiveScissorStateCreateInfoNV'
@@ -17347,60 +17141,6 @@ foreign import ccall
 --     have been begun with
 --     'Vulkan.Core13.Promoted_From_VK_KHR_dynamic_rendering.cmdBeginRendering'
 --
--- -   #VUID-vkCmdDrawIndexedIndirect-imageView-06172# If the current
---     render pass instance was begun with
---     'Vulkan.Core13.Promoted_From_VK_KHR_dynamic_rendering.cmdBeginRendering',
---     the @imageView@ member of @pDepthAttachment@ is not
---     'Vulkan.Core10.APIConstants.NULL_HANDLE', and the @layout@ member of
---     @pDepthAttachment@ is
---     'Vulkan.Core10.Enums.ImageLayout.IMAGE_LAYOUT_DEPTH_STENCIL_READ_ONLY_OPTIMAL',
---     this command /must/ not write any values to the depth attachment
---
--- -   #VUID-vkCmdDrawIndexedIndirect-imageView-06173# If the current
---     render pass instance was begun with
---     'Vulkan.Core13.Promoted_From_VK_KHR_dynamic_rendering.cmdBeginRendering',
---     the @imageView@ member of @pStencilAttachment@ is not
---     'Vulkan.Core10.APIConstants.NULL_HANDLE', and the @layout@ member of
---     @pStencilAttachment@ is
---     'Vulkan.Core10.Enums.ImageLayout.IMAGE_LAYOUT_DEPTH_STENCIL_READ_ONLY_OPTIMAL',
---     this command /must/ not write any values to the stencil attachment
---
--- -   #VUID-vkCmdDrawIndexedIndirect-imageView-06174# If the current
---     render pass instance was begun with
---     'Vulkan.Core13.Promoted_From_VK_KHR_dynamic_rendering.cmdBeginRendering',
---     the @imageView@ member of @pDepthAttachment@ is not
---     'Vulkan.Core10.APIConstants.NULL_HANDLE', and the @layout@ member of
---     @pDepthAttachment@ is
---     'Vulkan.Core10.Enums.ImageLayout.IMAGE_LAYOUT_DEPTH_READ_ONLY_STENCIL_ATTACHMENT_OPTIMAL',
---     this command /must/ not write any values to the depth attachment
---
--- -   #VUID-vkCmdDrawIndexedIndirect-imageView-06175# If the current
---     render pass instance was begun with
---     'Vulkan.Core13.Promoted_From_VK_KHR_dynamic_rendering.cmdBeginRendering',
---     the @imageView@ member of @pStencilAttachment@ is not
---     'Vulkan.Core10.APIConstants.NULL_HANDLE', and the @layout@ member of
---     @pStencilAttachment@ is
---     'Vulkan.Core10.Enums.ImageLayout.IMAGE_LAYOUT_DEPTH_ATTACHMENT_STENCIL_READ_ONLY_OPTIMAL',
---     this command /must/ not write any values to the stencil attachment
---
--- -   #VUID-vkCmdDrawIndexedIndirect-imageView-06176# If the current
---     render pass instance was begun with
---     'Vulkan.Core13.Promoted_From_VK_KHR_dynamic_rendering.cmdBeginRendering',
---     the @imageView@ member of @pDepthAttachment@ is not
---     'Vulkan.Core10.APIConstants.NULL_HANDLE', and the @layout@ member of
---     @pDepthAttachment@ is
---     'Vulkan.Core10.Enums.ImageLayout.IMAGE_LAYOUT_DEPTH_READ_ONLY_OPTIMAL',
---     this command /must/ not write any values to the depth attachment
---
--- -   #VUID-vkCmdDrawIndexedIndirect-imageView-06177# If the current
---     render pass instance was begun with
---     'Vulkan.Core13.Promoted_From_VK_KHR_dynamic_rendering.cmdBeginRendering',
---     the @imageView@ member of @pStencilAttachment@ is not
---     'Vulkan.Core10.APIConstants.NULL_HANDLE', and the @layout@ member of
---     @pStencilAttachment@ is
---     'Vulkan.Core10.Enums.ImageLayout.IMAGE_LAYOUT_STENCIL_READ_ONLY_OPTIMAL',
---     this command /must/ not write any values to the stencil attachment
---
 -- -   #VUID-vkCmdDrawIndexedIndirect-viewMask-06178# If the current render
 --     pass instance was begun with
 --     'Vulkan.Core13.Promoted_From_VK_KHR_dynamic_rendering.cmdBeginRendering',
@@ -17510,92 +17250,59 @@ foreign import ccall
 --     'Vulkan.Extensions.VK_ANDROID_external_memory_android_hardware_buffer.ExternalFormatANDROID'::@externalFormat@
 --     value used to create the bound graphics pipeline
 --
--- -   #VUID-vkCmdDrawIndexedIndirect-None-09364# If the current render
---     pass instance was begun with
---     'Vulkan.Core13.Promoted_From_VK_KHR_dynamic_rendering.cmdBeginRendering',
---     there is no shader object bound to any graphics stage, and the bound
---     graphics pipeline was created with a non-zero
---     'Vulkan.Extensions.VK_ANDROID_external_memory_android_hardware_buffer.ExternalFormatANDROID'::@externalFormat@
---     value and with the
+-- -   #VUID-vkCmdDrawIndexedIndirect-None-09364# If a shader object is
+--     bound to any graphics stage or a graphics pipeline is bound which
+--     was created with the
 --     'Vulkan.Core10.Enums.DynamicState.DYNAMIC_STATE_COLOR_BLEND_ENABLE_EXT'
---     dynamic state enabled, then
+--     dynamic state enabled, the current render pass instance was begun
+--     with
+--     'Vulkan.Core13.Promoted_From_VK_KHR_dynamic_rendering.cmdBeginRendering',
+--     and it includes a color attachment that uses the
+--     'Vulkan.Core12.Enums.ResolveModeFlagBits.RESOLVE_MODE_EXTERNAL_FORMAT_DOWNSAMPLE_BIT_ANDROID'
+--     resolve mode, then the last call to
 --     'Vulkan.Extensions.VK_EXT_extended_dynamic_state3.cmdSetColorBlendEnableEXT'
 --     /must/ have set the blend enable to
 --     'Vulkan.Core10.FundamentalTypes.FALSE' prior to this drawing command
 --
--- -   #VUID-vkCmdDrawIndexedIndirect-None-09365# If the current render
---     pass instance was begun with
---     'Vulkan.Core13.Promoted_From_VK_KHR_dynamic_rendering.cmdBeginRendering',
---     there is no shader object bound to any graphics stage, and the bound
---     graphics pipeline was created with a non-zero
---     'Vulkan.Extensions.VK_ANDROID_external_memory_android_hardware_buffer.ExternalFormatANDROID'::@externalFormat@
---     value and with the
+-- -   #VUID-vkCmdDrawIndexedIndirect-None-09365# If a shader object is
+--     bound to any graphics stage or a graphics pipeline is bound which
+--     was created with the
 --     'Vulkan.Core10.Enums.DynamicState.DYNAMIC_STATE_RASTERIZATION_SAMPLES_EXT'
---     dynamic state enabled, then
+--     dynamic state enabled, the current render pass instance was begun
+--     with
+--     'Vulkan.Core13.Promoted_From_VK_KHR_dynamic_rendering.cmdBeginRendering',
+--     and it includes a color attachment that uses the
+--     'Vulkan.Core12.Enums.ResolveModeFlagBits.RESOLVE_MODE_EXTERNAL_FORMAT_DOWNSAMPLE_BIT_ANDROID'
+--     resolve mode, then the last call to
 --     'Vulkan.Extensions.VK_EXT_extended_dynamic_state3.cmdSetRasterizationSamplesEXT'
 --     /must/ have set @rasterizationSamples@ to
 --     'Vulkan.Core10.Enums.SampleCountFlagBits.SAMPLE_COUNT_1_BIT' prior
 --     to this drawing command
 --
--- -   #VUID-vkCmdDrawIndexedIndirect-None-09366# If there is a shader
---     object bound to any graphics stage, and the current render pass
---     includes a color attachment that uses the
---     'Vulkan.Core12.Enums.ResolveModeFlagBits.RESOLVE_MODE_EXTERNAL_FORMAT_DOWNSAMPLE_BIT_ANDROID'
---     resolve mode, then
---     'Vulkan.Extensions.VK_EXT_extended_dynamic_state3.cmdSetColorBlendEnableEXT'
---     /must/ have set blend enable to
---     'Vulkan.Core10.FundamentalTypes.FALSE' prior to this drawing command
---
--- -   #VUID-vkCmdDrawIndexedIndirect-rasterizationSamples-09367# If there
---     is a shader object bound to any graphics stage, and the current
---     render pass includes a color attachment that uses the
---     'Vulkan.Core12.Enums.ResolveModeFlagBits.RESOLVE_MODE_EXTERNAL_FORMAT_DOWNSAMPLE_BIT_ANDROID'
---     resolve mode, then
---     'Vulkan.Extensions.VK_EXT_extended_dynamic_state3.cmdSetRasterizationSamplesEXT'
---     /must/ have set @rasterizationSamples@ to
---     'Vulkan.Core10.Enums.SampleCountFlagBits.SAMPLE_COUNT_1_BIT' prior
---     to this drawing command
---
--- -   #VUID-vkCmdDrawIndexedIndirect-None-09368# If the current render
---     pass instance was begun with
---     'Vulkan.Core13.Promoted_From_VK_KHR_dynamic_rendering.cmdBeginRendering',
---     there is no shader object bound to any graphics stage, and the bound
---     graphics pipeline was created with a non-zero
---     'Vulkan.Extensions.VK_ANDROID_external_memory_android_hardware_buffer.ExternalFormatANDROID'::@externalFormat@
---     value and with the
+-- -   #VUID-vkCmdDrawIndexedIndirect-None-09368# If a shader object is
+--     bound to any graphics stage or a graphics pipeline is bound which
+--     was created with the
 --     'Vulkan.Core10.Enums.DynamicState.DYNAMIC_STATE_FRAGMENT_SHADING_RATE_KHR'
---     dynamic state enabled, then
+--     dynamic state enabled, the current render pass instance was begun
+--     with
+--     'Vulkan.Core13.Promoted_From_VK_KHR_dynamic_rendering.cmdBeginRendering',
+--     and it includes a color attachment that uses the
+--     'Vulkan.Core12.Enums.ResolveModeFlagBits.RESOLVE_MODE_EXTERNAL_FORMAT_DOWNSAMPLE_BIT_ANDROID'
+--     resolve mode, then the last call to
 --     'Vulkan.Extensions.VK_KHR_fragment_shading_rate.cmdSetFragmentShadingRateKHR'
 --     /must/ have set @pFragmentSize->width@ to @1@ prior to this drawing
 --     command
 --
--- -   #VUID-vkCmdDrawIndexedIndirect-None-09369# If the current render
---     pass instance was begun with
---     'Vulkan.Core13.Promoted_From_VK_KHR_dynamic_rendering.cmdBeginRendering',
---     there is no shader object bound to any graphics stage, and the bound
---     graphics pipeline was created with a non-zero
---     'Vulkan.Extensions.VK_ANDROID_external_memory_android_hardware_buffer.ExternalFormatANDROID'::@externalFormat@
---     value and with the
+-- -   #VUID-vkCmdDrawIndexedIndirect-None-09369# If a shader object is
+--     bound to any graphics stage or a graphics pipeline is bound which
+--     was created with the
 --     'Vulkan.Core10.Enums.DynamicState.DYNAMIC_STATE_FRAGMENT_SHADING_RATE_KHR'
---     dynamic state enabled, then
---     'Vulkan.Extensions.VK_KHR_fragment_shading_rate.cmdSetFragmentShadingRateKHR'
---     /must/ have set @pFragmentSize->height@ to @1@ prior to this drawing
---     command
---
--- -   #VUID-vkCmdDrawIndexedIndirect-pFragmentSize-09370# If there is a
---     shader object bound to any graphics stage, and the current render
---     pass includes a color attachment that uses the
+--     dynamic state enabled, the current render pass instance was begun
+--     with
+--     'Vulkan.Core13.Promoted_From_VK_KHR_dynamic_rendering.cmdBeginRendering',
+--     and it includes a color attachment that uses the
 --     'Vulkan.Core12.Enums.ResolveModeFlagBits.RESOLVE_MODE_EXTERNAL_FORMAT_DOWNSAMPLE_BIT_ANDROID'
---     resolve mode, then
---     'Vulkan.Extensions.VK_KHR_fragment_shading_rate.cmdSetFragmentShadingRateKHR'
---     /must/ have set @pFragmentSize->width@ to @1@ prior to this drawing
---     command
---
--- -   #VUID-vkCmdDrawIndexedIndirect-pFragmentSize-09371# If there is a
---     shader object bound to any graphics stage, and the current render
---     pass includes a color attachment that uses the
---     'Vulkan.Core12.Enums.ResolveModeFlagBits.RESOLVE_MODE_EXTERNAL_FORMAT_DOWNSAMPLE_BIT_ANDROID'
---     resolve mode, then
+--     resolve mode, then the last call to
 --     'Vulkan.Extensions.VK_KHR_fragment_shading_rate.cmdSetFragmentShadingRateKHR'
 --     /must/ have set @pFragmentSize->height@ to @1@ prior to this drawing
 --     command
@@ -18266,7 +17973,7 @@ foreign import ccall
 --     of @rasterizerDiscardEnable@ is
 --     'Vulkan.Core10.FundamentalTypes.FALSE', and the
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#drawing-rasterization-input-topology effective rasterization input topology>
---     is in line or point topology class, then the
+--     is in the line or point topology class, then the
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#dynamic-state-current-value current value>
 --     of @conservativeRasterizationMode@ /must/ be
 --     'Vulkan.Extensions.VK_EXT_conservative_rasterization.CONSERVATIVE_RASTERIZATION_MODE_DISABLED_EXT'
@@ -18310,7 +18017,7 @@ foreign import ccall
 --     of @rasterizerDiscardEnable@ is
 --     'Vulkan.Core10.FundamentalTypes.FALSE', and the
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#drawing-rasterization-input-topology effective rasterization input topology>
---     is in line topology class, then
+--     is in the line topology class, then
 --     'Vulkan.Extensions.VK_EXT_extended_dynamic_state3.cmdSetLineRasterizationModeEXT'
 --     /must/ have been called and not subsequently
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#dynamic-state-lifetime invalidated>
@@ -18324,12 +18031,12 @@ foreign import ccall
 --     features are enabled, and a shader object is bound to any graphics
 --     stage or a graphics pipeline is bound which was created with the
 --     'Vulkan.Core10.Enums.DynamicState.DYNAMIC_STATE_LINE_STIPPLE_ENABLE_EXT'
---     dynamic state enabled, the
+--     dynamic state enabled, and the
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#dynamic-state-current-value current value>
 --     of @rasterizerDiscardEnable@ is
 --     'Vulkan.Core10.FundamentalTypes.FALSE', and the
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#drawing-rasterization-input-topology effective rasterization input topology>
---     is in line topology class, then
+--     is in the line topology class, then
 --     'Vulkan.Extensions.VK_EXT_extended_dynamic_state3.cmdSetLineStippleEnableEXT'
 --     /must/ have been called and not subsequently
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#dynamic-state-lifetime invalidated>
@@ -18361,8 +18068,8 @@ foreign import ccall
 --     'Vulkan.Core10.Enums.DynamicState.DYNAMIC_STATE_LINE_RASTERIZATION_MODE_EXT'
 --     dynamic state enabled, the
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#drawing-rasterization-input-topology effective rasterization input topology>
---     is in line topology class, and the current @lineRasterizationMode@
---     is
+--     is in the line topology class, and the current
+--     @lineRasterizationMode@ is
 --     'Vulkan.Core14.Enums.LineRasterizationMode.LINE_RASTERIZATION_MODE_BRESENHAM'
 --     or
 --     'Vulkan.Core14.Enums.LineRasterizationMode.LINE_RASTERIZATION_MODE_RECTANGULAR_SMOOTH',
@@ -18574,8 +18281,9 @@ foreign import ccall
 --     'Vulkan.Core10.GraphicsPipeline.PipelineMultisampleStateCreateInfo'::@rasterizationSamples@
 --     parameter used to create the bound graphics pipeline
 --
--- -   #VUID-vkCmdDrawIndexedIndirect-samples-07473# If the bound graphics
---     pipeline state was created with the
+-- -   #VUID-vkCmdDrawIndexedIndirect-samples-07473# If a shader object is
+--     bound to any graphics stage or the bound graphics pipeline state was
+--     created with the
 --     'Vulkan.Core10.Enums.DynamicState.DYNAMIC_STATE_SAMPLE_MASK_EXT'
 --     state and
 --     'Vulkan.Core10.Enums.DynamicState.DYNAMIC_STATE_RASTERIZATION_SAMPLES_EXT'
@@ -18701,7 +18409,9 @@ foreign import ccall
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#features-primitivesGeneratedQueryWithNonZeroStreams primitivesGeneratedQueryWithNonZeroStreams>
 --     feature is not enabled and the
 --     'Vulkan.Core10.Enums.QueryType.QUERY_TYPE_PRIMITIVES_GENERATED_EXT'
---     query is active, and the bound graphics pipeline was created with
+--     query is active, a shader object is bound to the
+--     'Vulkan.Core10.Enums.ShaderStageFlagBits.SHADER_STAGE_GEOMETRY_BIT'
+--     stage or a graphics pipeline is bound was created with
 --     'Vulkan.Core10.Enums.DynamicState.DYNAMIC_STATE_RASTERIZATION_STREAM_EXT'
 --     state enabled, the last call to
 --     'Vulkan.Extensions.VK_EXT_extended_dynamic_state3.cmdSetRasterizationStreamEXT'
@@ -18722,8 +18432,9 @@ foreign import ccall
 --     'Vulkan.Core10.GraphicsPipeline.PipelineMultisampleStateCreateInfo'
 --     structure the bound graphics pipeline has been created with
 --
--- -   #VUID-vkCmdDrawIndexedIndirect-sampleLocationsPerPixel-07483# If the
---     bound graphics pipeline state was created with the
+-- -   #VUID-vkCmdDrawIndexedIndirect-sampleLocationsPerPixel-07483# If a
+--     shader object is bound to any graphics stage or the bound graphics
+--     pipeline state was created with the
 --     'Vulkan.Core10.Enums.DynamicState.DYNAMIC_STATE_SAMPLE_LOCATIONS_EXT'
 --     state enabled and the
 --     'Vulkan.Core10.Enums.DynamicState.DYNAMIC_STATE_RASTERIZATION_SAMPLES_EXT'
@@ -18918,18 +18629,6 @@ foreign import ccall
 --     counts for the color and depth\/stencil attachments (if the subpass
 --     has them) /must/ be a valid combination returned by
 --     'Vulkan.Extensions.VK_NV_coverage_reduction_mode.getPhysicalDeviceSupportedFramebufferMixedSamplesCombinationsNV'
---
--- -   #VUID-vkCmdDrawIndexedIndirect-viewportCount-07492# If the bound
---     graphics pipeline state was created with the
---     'Vulkan.Core10.Enums.DynamicState.DYNAMIC_STATE_VIEWPORT_WITH_COUNT'
---     dynamic state enabled, but not the
---     'Vulkan.Core10.Enums.DynamicState.DYNAMIC_STATE_VIEWPORT_SWIZZLE_NV'
---     dynamic state enabled, then the bound graphics pipeline /must/ have
---     been created with
---     'Vulkan.Extensions.VK_NV_viewport_swizzle.PipelineViewportSwizzleStateCreateInfoNV'::@viewportCount@
---     greater or equal to the @viewportCount@ parameter in the last call
---     to
---     'Vulkan.Core13.Promoted_From_VK_EXT_extended_dynamic_state.cmdSetViewportWithCount'
 --
 -- -   #VUID-vkCmdDrawIndexedIndirect-viewportCount-07493# If the bound
 --     graphics pipeline state was created with the
@@ -19185,27 +18884,27 @@ foreign import ccall
 --     and a fragment shader is bound, it /must/ not declare the
 --     @DepthReplacing@ or @StencilRefReplacingEXT@ execution modes
 --
--- -   #VUID-vkCmdDrawIndexedIndirect-pDynamicStates-08715# If the bound
---     graphics pipeline state includes a fragment shader stage, was
---     created with
+-- -   #VUID-vkCmdDrawIndexedIndirect-pDynamicStates-08715# If a shader
+--     object is bound to the
+--     'Vulkan.Core10.Enums.ShaderStageFlagBits.SHADER_STAGE_FRAGMENT_BIT'
+--     stage or a graphics pipeline is bound which was created with the
 --     'Vulkan.Core10.Enums.DynamicState.DYNAMIC_STATE_DEPTH_WRITE_ENABLE'
---     set in
---     'Vulkan.Core10.GraphicsPipeline.PipelineDynamicStateCreateInfo'::@pDynamicStates@,
---     and the fragment shader declares the @EarlyFragmentTests@ execution
---     mode and uses @OpDepthAttachmentReadEXT@, the @depthWriteEnable@
---     parameter in the last call to
+--     dynamic state enabled, and the fragment shader declares the
+--     @EarlyFragmentTests@ execution mode and uses
+--     @OpDepthAttachmentReadEXT@, the @depthWriteEnable@ parameter in the
+--     last call to
 --     'Vulkan.Core13.Promoted_From_VK_EXT_extended_dynamic_state.cmdSetDepthWriteEnable'
 --     /must/ be 'Vulkan.Core10.FundamentalTypes.FALSE'
 --
--- -   #VUID-vkCmdDrawIndexedIndirect-pDynamicStates-08716# If the bound
---     graphics pipeline state includes a fragment shader stage, was
---     created with
+-- -   #VUID-vkCmdDrawIndexedIndirect-pDynamicStates-08716# If a shader
+--     object is bound to the
+--     'Vulkan.Core10.Enums.ShaderStageFlagBits.SHADER_STAGE_FRAGMENT_BIT'
+--     stage or a graphics pipeline is bound which was created with the
 --     'Vulkan.Core10.Enums.DynamicState.DYNAMIC_STATE_STENCIL_WRITE_MASK'
---     set in
---     'Vulkan.Core10.GraphicsPipeline.PipelineDynamicStateCreateInfo'::@pDynamicStates@,
---     and the fragment shader declares the @EarlyFragmentTests@ execution
---     mode and uses @OpStencilAttachmentReadEXT@, the @writeMask@
---     parameter in the last call to 'cmdSetStencilWriteMask' /must/ be @0@
+--     dynamic state enabled, and the fragment shader declares the
+--     @EarlyFragmentTests@ execution mode and uses
+--     @OpStencilAttachmentReadEXT@, the @writeMask@ parameter in the last
+--     call to 'cmdSetStencilWriteMask' /must/ be @0@
 --
 -- -   #VUID-vkCmdDrawIndexedIndirect-None-09116# If a shader object is
 --     bound to any graphics stage or the bound graphics pipeline was
@@ -19218,8 +18917,9 @@ foreign import ccall
 --     /must/ either include all of
 --     'Vulkan.Core10.Enums.ColorComponentFlagBits.COLOR_COMPONENT_R_BIT',
 --     'Vulkan.Core10.Enums.ColorComponentFlagBits.COLOR_COMPONENT_G_BIT',
---     and
 --     'Vulkan.Core10.Enums.ColorComponentFlagBits.COLOR_COMPONENT_B_BIT',
+--     and
+--     'Vulkan.Core10.Enums.ColorComponentFlagBits.COLOR_COMPONENT_A_BIT',
 --     or none of them
 --
 -- -   #VUID-vkCmdDrawIndexedIndirect-maxFragmentDualSrcAttachments-09239#
@@ -19246,29 +18946,39 @@ foreign import ccall
 -- -   #VUID-vkCmdDrawIndexedIndirect-None-09549# If the current render
 --     pass was begun with
 --     'Vulkan.Core13.Promoted_From_VK_KHR_dynamic_rendering.cmdBeginRendering',
---     and there is no shader object bound to any graphics stage, the value
---     of each element of
+--     and there is no shader object bound to any graphics stage, for each
+--     element of
 --     'Vulkan.Core14.Promoted_From_VK_KHR_dynamic_rendering_local_read.RenderingInputAttachmentIndexInfo'::@pColorAttachmentInputIndices@
---     in the bound pipeline /must/ match the value for the corresponding
---     index set currently in the current render pass instance
+--     in the bound pipeline, if either @pColorAttachmentInputIndices@[i]
+--     or the value for the corresponding index set currently in the
+--     current render pass instance is
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#shaders-staticuse statically used>
+--     in the bound pipeline in an @InputAttachmentIndex@ decoration, the
+--     two values /must/ much
 --
 -- -   #VUID-vkCmdDrawIndexedIndirect-None-10927# If the current render
 --     pass was begun with
 --     'Vulkan.Core13.Promoted_From_VK_KHR_dynamic_rendering.cmdBeginRendering',
---     and there is no shader object bound to any graphics stage, the value
---     of
+--     and there is no shader object bound to any graphics stage, if either
+--     the value of
 --     'Vulkan.Core14.Promoted_From_VK_KHR_dynamic_rendering_local_read.RenderingInputAttachmentIndexInfo'::@pDepthInputAttachmentIndex@
---     in the bound pipeline /must/ match the value set currently in the
---     current render pass instance
+--     in the bound pipeline or the corresponding value set currently in
+--     the current render pass instance is
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#shaders-staticuse statically used>
+--     in the bound pipeline in an @InputAttachmentIndex@ decoration, the
+--     two values /must/ match
 --
 -- -   #VUID-vkCmdDrawIndexedIndirect-None-10928# If the current render
 --     pass was begun with
 --     'Vulkan.Core13.Promoted_From_VK_KHR_dynamic_rendering.cmdBeginRendering',
---     and there is no shader object bound to any graphics stage, the value
---     of
+--     and there is no shader object bound to any graphics stage, if either
+--     the value of
 --     'Vulkan.Core14.Promoted_From_VK_KHR_dynamic_rendering_local_read.RenderingInputAttachmentIndexInfo'::@pStencilInputAttachmentIndex@
---     in the bound pipeline /must/ match the value set currently in the
---     current render pass instance
+--     in the bound pipeline or the corresponding value set currently in
+--     the current render pass instance is
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#shaders-staticuse statically used>
+--     in the bound pipeline in an @InputAttachmentIndex@ decoration, the
+--     two values /must/ match
 --
 -- -   #VUID-vkCmdDrawIndexedIndirect-None-09642# If the current render
 --     pass was begun with
@@ -19576,8 +19286,18 @@ foreign import ccall
 -- -   #VUID-vkCmdDrawIndexedIndirect-flags-13362# If there are any shader
 --     objects bound that were created with @flags@ that includes the
 --     'Vulkan.Extensions.VK_EXT_shader_object.SHADER_CREATE_INDEPENDENT_SETS_BIT_KHR'
---     bit, then the pipeline layout of the bound descriptor sets /must/
---     have been created with
+--     bit, with a @setLayoutCount@ not equal to 0, and with @pSetLayouts@
+--     not equal to @NULL@, then the pipeline layout of the bound
+--     descriptor sets /must/ have been created with
+--     'Vulkan.Core10.Enums.PipelineLayoutCreateFlagBits.PIPELINE_LAYOUT_CREATE_INDEPENDENT_SETS_BIT_EXT'
+--     set
+--
+-- -   #VUID-vkCmdDrawIndexedIndirect-flags-12491# If there are any shader
+--     objects bound that were created with @flags@ that includes the
+--     'Vulkan.Extensions.VK_EXT_shader_object.SHADER_CREATE_INDEPENDENT_SETS_BIT_KHR'
+--     bit, with a @pushConstantRangeCount@ not equal to 0, and with
+--     @pPushConstantRanges@ not equal to @NULL@, then the pipeline layout
+--     of the bound push constants /must/ have been created with
 --     'Vulkan.Core10.Enums.PipelineLayoutCreateFlagBits.PIPELINE_LAYOUT_CREATE_INDEPENDENT_SETS_BIT_EXT'
 --     set
 --
@@ -19600,25 +19320,6 @@ foreign import ccall
 --     'Vulkan.Core10.Enums.ShaderStageFlagBits.SHADER_STAGE_TASK_BIT_EXT'
 --     or
 --     'Vulkan.Core10.Enums.ShaderStageFlagBits.SHADER_STAGE_MESH_BIT_EXT'
---
--- -   #VUID-vkCmdDrawIndexedIndirect-flags-13364# If there are any shader
---     objects bound that were created with @flags@ that includes both the
---     'Vulkan.Extensions.VK_EXT_shader_object.SHADER_CREATE_INDEPENDENT_SETS_BIT_KHR'
---     and
---     'Vulkan.Extensions.VK_EXT_shader_object.SHADER_CREATE_NO_TASK_SHADER_BIT_EXT'
---     bits, the pipeline layout of the bound descriptor sets /must/ have
---     been created with
---     'Vulkan.Core10.Enums.PipelineLayoutCreateFlagBits.PIPELINE_LAYOUT_CREATE_NO_TASK_SHADER_BIT_KHR'
---     set
---
--- -   #VUID-vkCmdDrawIndexedIndirect-flags-13365# If there are any shader
---     objects bound that were created with @flags@ that includes both the
---     'Vulkan.Extensions.VK_EXT_shader_object.SHADER_CREATE_INDEPENDENT_SETS_BIT_KHR'
---     and
---     'Vulkan.Extensions.VK_EXT_shader_object.SHADER_CREATE_NO_TASK_SHADER_BIT_EXT'
---     bits, there /must/ be no shader object bound to the
---     'Vulkan.Core10.Enums.ShaderStageFlagBits.SHADER_STAGE_TASK_BIT_EXT'
---     stage
 --
 -- -   #VUID-vkCmdDrawIndexedIndirect-None-04007# All vertex input bindings
 --     accessed via vertex input variables declared in the vertex shader
@@ -20255,8 +19956,7 @@ foreign import ccall
 -- -   #VUID-vkCmdDispatch-cubicRangeClamp-09212# If the
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#features-cubicRangeClamp cubicRangeClamp>
 --     feature is not enabled, then any 'Vulkan.Core10.Handles.ImageView'
---     being sampled with 'Vulkan.Core10.Enums.Filter.FILTER_CUBIC_EXT' as
---     a result of this command /must/ not have a
+--     being sampled as a result of this command /must/ not have a
 --     'Vulkan.Core12.Promoted_From_VK_EXT_sampler_filter_minmax.SamplerReductionModeCreateInfo'::@reductionMode@
 --     equal to
 --     'Vulkan.Core12.Enums.SamplerReductionMode.SAMPLER_REDUCTION_MODE_WEIGHTED_AVERAGE_RANGECLAMP_QCOM'
@@ -20367,18 +20067,7 @@ foreign import ccall
 -- -   #VUID-vkCmdDispatch-None-08116# Descriptors in bound descriptor
 --     buffers, specified via
 --     'Vulkan.Extensions.VK_EXT_descriptor_buffer.cmdSetDescriptorBufferOffsetsEXT',
---     /must/ be valid if they are dynamically used by the
---     'Vulkan.Core10.Handles.Pipeline' bound to the pipeline bind point
---     used by this command and the bound 'Vulkan.Core10.Handles.Pipeline'
---     was created with
---     'Vulkan.Core10.Enums.PipelineCreateFlagBits.PIPELINE_CREATE_DESCRIPTOR_BUFFER_BIT_EXT'
---
--- -   #VUID-vkCmdDispatch-None-08604# Descriptors in bound descriptor
---     buffers, specified via
---     'Vulkan.Extensions.VK_EXT_descriptor_buffer.cmdSetDescriptorBufferOffsetsEXT',
---     /must/ be valid if they are dynamically used by any
---     'Vulkan.Extensions.Handles.ShaderEXT' bound to a stage corresponding
---     to the pipeline bind point used by this command
+--     /must/ be valid if they are dynamically accessed
 --
 -- -   #VUID-vkCmdDispatch-None-08117# If the descriptors used by the
 --     'Vulkan.Core10.Handles.Pipeline' bound to the pipeline bind point
@@ -20391,10 +20080,7 @@ foreign import ccall
 -- -   #VUID-vkCmdDispatch-None-08119# If a descriptor is dynamically used
 --     with a 'Vulkan.Core10.Handles.Pipeline' created with
 --     'Vulkan.Core10.Enums.PipelineCreateFlagBits.PIPELINE_CREATE_DESCRIPTOR_BUFFER_BIT_EXT',
---     the descriptor memory /must/ be resident
---
--- -   #VUID-vkCmdDispatch-None-08605# If a descriptor is dynamically used
---     with a 'Vulkan.Extensions.Handles.ShaderEXT' created with a
+--     or a 'Vulkan.Extensions.Handles.ShaderEXT' created with a
 --     'Vulkan.Core10.Handles.DescriptorSetLayout' that was created with
 --     'Vulkan.Core10.Enums.DescriptorSetLayoutCreateFlagBits.DESCRIPTOR_SET_LAYOUT_CREATE_DESCRIPTOR_BUFFER_BIT_EXT',
 --     the descriptor memory /must/ be resident
@@ -20643,8 +20329,8 @@ foreign import ccall
 --     instruction uses a 'Vulkan.Core10.Handles.Sampler' as a result of
 --     this command, and the
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#features-blockMatchExtendedClampToEdge blockMatchExtendedClampToEdge>
---     is not enabled, the /input/ sampler /must/ not have been created
---     with either @addressModeU@ or @addressModeV@ equal to
+--     feature is not enabled, the /input/ sampler /must/ not have been
+--     created with either @addressModeU@ or @addressModeV@ equal to
 --     'Vulkan.Core10.Enums.SamplerAddressMode.SAMPLER_ADDRESS_MODE_CLAMP_TO_EDGE'
 --
 -- -   #VUID-vkCmdDispatch-addressModeU-12422# If a
@@ -20673,9 +20359,8 @@ foreign import ccall
 --     identified by that descriptor /must/ be in the image layout
 --     identified when the descriptor was written
 --
--- -   #VUID-vkCmdDispatch-micromap-11636# If a
---     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_ACCELERATION_STRUCTURE_KHR'
---     descriptor is accessed as a result of this command through an
+-- -   #VUID-vkCmdDispatch-micromap-11636# If an acceleration structure is
+--     accessed as a result of this command through an
 --     @OpRayQueryProceedKHR@ operation , the @VK_EXT_opacity_micromap@
 --     extension is not enabled, and the acceleration structure is built
 --     using geometry with a
@@ -20685,21 +20370,18 @@ foreign import ccall
 --     specialization constant operand equal to
 --     'Vulkan.Core10.FundamentalTypes.TRUE'
 --
--- -   #VUID-vkCmdDispatch-micromap-11637# If a
---     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_ACCELERATION_STRUCTURE_KHR'
---     descriptor is accessed as a result of this command and the
---     acceleration structure was constructed through deserialization, all
---     micromap arrays referenced by the acceleration structure that were
---     not replaced by an acceleration structure update command /must/ have
---     been deserialized using the serialized data of the corresponding
+-- -   #VUID-vkCmdDispatch-micromap-11637# If an acceleration structure is
+--     accessed as a result of this command and the acceleration structure
+--     was constructed through deserialization, all micromap arrays
+--     referenced by the acceleration structure that were not replaced by
+--     an acceleration structure update command /must/ have been
+--     deserialized using the serialized data of the corresponding
 --     micromaps used to originally build the acceleration structure prior
 --     to the execution of this command on the device
 --
--- -   #VUID-vkCmdDispatch-micromap-11638# If a
---     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_ACCELERATION_STRUCTURE_KHR'
---     descriptor is accessed as a result of this command and the
---     acceleration structure is built using geometry with an @indexBuffer@
---     containing both
+-- -   #VUID-vkCmdDispatch-micromap-11638# If an acceleration structure is
+--     accessed as a result of this command and the acceleration structure
+--     is built using geometry with an @indexBuffer@ containing both
 --     'Vulkan.Extensions.VK_KHR_opacity_micromap.OpacityMicromapSpecialIndexKHR'
 --     values and indices into an associated micromap array, any
 --     'Vulkan.Core10.Handles.Pipeline' bound to the pipeline bind point
@@ -20707,11 +20389,9 @@ foreign import ccall
 --     includes
 --     'Vulkan.Core14.Enums.PipelineCreateFlags2.PIPELINE_CREATE_2_OPACITY_MICROMAP_DISALLOW_MIXED_SPECIAL_INDEX_BIT_KHR'
 --
--- -   #VUID-vkCmdDispatch-micromap-11639# If a
---     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_ACCELERATION_STRUCTURE_KHR'
---     descriptor is accessed as a result of this command and the
---     acceleration structure is built using geometry with an @indexBuffer@
---     containing both
+-- -   #VUID-vkCmdDispatch-micromap-11639# If an acceleration structure is
+--     accessed as a result of this command and the acceleration structure
+--     is built using geometry with an @indexBuffer@ containing both
 --     'Vulkan.Extensions.VK_KHR_opacity_micromap.OpacityMicromapSpecialIndexKHR'
 --     values and indices into an associated micromap array, any
 --     'Vulkan.Extensions.Handles.ShaderEXT' that accessed the descriptor
@@ -20768,6 +20448,43 @@ foreign import ccall
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#spirvenv-tensor-formats compatible>
 --     with the 'Vulkan.Core10.Enums.Format.Format' of the
 --     'Vulkan.Extensions.Handles.TensorViewARM' used for the access
+--
+-- -   #VUID-vkCmdDispatch-OpTensorReadARM-12462# If a
+--     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_TENSOR_ARM'
+--     descriptor is accessed as a result of this command, using
+--     @OpTensorReadARM@ or @OpTensorWriteARM@, and the underlying
+--     'Vulkan.Extensions.Handles.TensorARM' object was created with a
+--     'Vulkan.Extensions.VK_ARM_tensors.TENSOR_TILING_BRICK_16_WIDE_ARM',
+--     'Vulkan.Extensions.VK_ARM_tensors.TENSOR_TILING_BRICK_8_WIDE_ARM',
+--     'Vulkan.Extensions.VK_ARM_tensors.TENSOR_TILING_BRICK_4_WIDE_ARM',
+--     'Vulkan.Extensions.VK_ARM_tensors.TENSOR_TILING_BLOCK_U_INTERLEAVED_ARM',
+--     or
+--     'Vulkan.Extensions.VK_ARM_tensors.TENSOR_TILING_BLOCK_U_INTERLEAVED_64K_ARM'
+--     'Vulkan.Extensions.VK_ARM_tensors.TensorTilingARM', and the object
+--     read or written is an array, then the innermost coordinate provided
+--     to @OpTensorReadARM@ or @OpTensorWriteARM@ via the @Coordinates@
+--     operand /must/ be a multiple of the largest power of 2 that is less
+--     than or equal to the number of components of the array
+--
+-- -   #VUID-vkCmdDispatch-pNext-12463# If a
+--     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_TENSOR_ARM'
+--     descriptor is accessed as a result of this command and the
+--     corresponding 'Vulkan.Extensions.Handles.TensorARM' object was
+--     created with a
+--     'Vulkan.Extensions.VK_ARM_tensor_controls.TensorRollingBackingCreateInfoARM'
+--     structure in the @pNext@ chain of
+--     'Vulkan.Extensions.VK_ARM_tensors.TensorCreateInfoARM', then the
+--     number of elements accessed with one @OpTensorReadARM@ or
+--     @OpTensorWriteARM@, /must/ be less than or equal to the number of
+--     elements available from the starting coordinate in the rolling
+--     backing along the innermost dimension, defined as
+--     @wraps@[@dimensionCount@ - 1] - InnermostCoordinate %
+--     @wraps@[@dimensionCount@ - 1] where InnermostCoordinate is the last
+--     component of the coordinates array provided via the @Coordinates@
+--     operand
+--
+-- -   #VUID-vkCmdDispatch-None-12472# Descriptors dynamically accessed in
+--     bound descriptor heaps /must/ be valid
 --
 -- -   #VUID-vkCmdDispatch-None-11297# If a pipeline is bound to the
 --     pipeline bind point used by this command, or shader is bound to a
@@ -21031,8 +20748,9 @@ foreign import ccall
 --     using
 --     'Vulkan.Extensions.VK_EXT_descriptor_heap.DESCRIPTOR_MAPPING_SOURCE_PUSH_ADDRESS_EXT',
 --     'Vulkan.Extensions.VK_EXT_descriptor_heap.DESCRIPTOR_MAPPING_SOURCE_SHADER_RECORD_ADDRESS_EXT',
---     or
 --     'Vulkan.Extensions.VK_EXT_descriptor_heap.DESCRIPTOR_MAPPING_SOURCE_INDIRECT_ADDRESS_EXT',
+--     or
+--     'Vulkan.Extensions.VK_EXT_descriptor_heap.DESCRIPTOR_MAPPING_SOURCE_RESOURCE_HEAP_DATA_EXT'
 --     and a shader accesses a uniform buffer using that mapping, the
 --     address that the uniform buffer is mapped to /must/ be aligned to
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#limits-minUniformBufferOffsetAlignment minUniformBufferOffsetAlignment>
@@ -21447,8 +21165,7 @@ foreign import ccall
 -- -   #VUID-vkCmdDispatchIndirect-cubicRangeClamp-09212# If the
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#features-cubicRangeClamp cubicRangeClamp>
 --     feature is not enabled, then any 'Vulkan.Core10.Handles.ImageView'
---     being sampled with 'Vulkan.Core10.Enums.Filter.FILTER_CUBIC_EXT' as
---     a result of this command /must/ not have a
+--     being sampled as a result of this command /must/ not have a
 --     'Vulkan.Core12.Promoted_From_VK_EXT_sampler_filter_minmax.SamplerReductionModeCreateInfo'::@reductionMode@
 --     equal to
 --     'Vulkan.Core12.Enums.SamplerReductionMode.SAMPLER_REDUCTION_MODE_WEIGHTED_AVERAGE_RANGECLAMP_QCOM'
@@ -21559,18 +21276,7 @@ foreign import ccall
 -- -   #VUID-vkCmdDispatchIndirect-None-08116# Descriptors in bound
 --     descriptor buffers, specified via
 --     'Vulkan.Extensions.VK_EXT_descriptor_buffer.cmdSetDescriptorBufferOffsetsEXT',
---     /must/ be valid if they are dynamically used by the
---     'Vulkan.Core10.Handles.Pipeline' bound to the pipeline bind point
---     used by this command and the bound 'Vulkan.Core10.Handles.Pipeline'
---     was created with
---     'Vulkan.Core10.Enums.PipelineCreateFlagBits.PIPELINE_CREATE_DESCRIPTOR_BUFFER_BIT_EXT'
---
--- -   #VUID-vkCmdDispatchIndirect-None-08604# Descriptors in bound
---     descriptor buffers, specified via
---     'Vulkan.Extensions.VK_EXT_descriptor_buffer.cmdSetDescriptorBufferOffsetsEXT',
---     /must/ be valid if they are dynamically used by any
---     'Vulkan.Extensions.Handles.ShaderEXT' bound to a stage corresponding
---     to the pipeline bind point used by this command
+--     /must/ be valid if they are dynamically accessed
 --
 -- -   #VUID-vkCmdDispatchIndirect-None-08117# If the descriptors used by
 --     the 'Vulkan.Core10.Handles.Pipeline' bound to the pipeline bind
@@ -21584,12 +21290,8 @@ foreign import ccall
 --     dynamically used with a 'Vulkan.Core10.Handles.Pipeline' created
 --     with
 --     'Vulkan.Core10.Enums.PipelineCreateFlagBits.PIPELINE_CREATE_DESCRIPTOR_BUFFER_BIT_EXT',
---     the descriptor memory /must/ be resident
---
--- -   #VUID-vkCmdDispatchIndirect-None-08605# If a descriptor is
---     dynamically used with a 'Vulkan.Extensions.Handles.ShaderEXT'
---     created with a 'Vulkan.Core10.Handles.DescriptorSetLayout' that was
---     created with
+--     or a 'Vulkan.Extensions.Handles.ShaderEXT' created with a
+--     'Vulkan.Core10.Handles.DescriptorSetLayout' that was created with
 --     'Vulkan.Core10.Enums.DescriptorSetLayoutCreateFlagBits.DESCRIPTOR_SET_LAYOUT_CREATE_DESCRIPTOR_BUFFER_BIT_EXT',
 --     the descriptor memory /must/ be resident
 --
@@ -21838,8 +21540,8 @@ foreign import ccall
 --     instruction uses a 'Vulkan.Core10.Handles.Sampler' as a result of
 --     this command, and the
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#features-blockMatchExtendedClampToEdge blockMatchExtendedClampToEdge>
---     is not enabled, the /input/ sampler /must/ not have been created
---     with either @addressModeU@ or @addressModeV@ equal to
+--     feature is not enabled, the /input/ sampler /must/ not have been
+--     created with either @addressModeU@ or @addressModeV@ equal to
 --     'Vulkan.Core10.Enums.SamplerAddressMode.SAMPLER_ADDRESS_MODE_CLAMP_TO_EDGE'
 --
 -- -   #VUID-vkCmdDispatchIndirect-addressModeU-12422# If a
@@ -21868,9 +21570,8 @@ foreign import ccall
 --     identified by that descriptor /must/ be in the image layout
 --     identified when the descriptor was written
 --
--- -   #VUID-vkCmdDispatchIndirect-micromap-11636# If a
---     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_ACCELERATION_STRUCTURE_KHR'
---     descriptor is accessed as a result of this command through an
+-- -   #VUID-vkCmdDispatchIndirect-micromap-11636# If an acceleration
+--     structure is accessed as a result of this command through an
 --     @OpRayQueryProceedKHR@ operation , the @VK_EXT_opacity_micromap@
 --     extension is not enabled, and the acceleration structure is built
 --     using geometry with a
@@ -21880,9 +21581,8 @@ foreign import ccall
 --     specialization constant operand equal to
 --     'Vulkan.Core10.FundamentalTypes.TRUE'
 --
--- -   #VUID-vkCmdDispatchIndirect-micromap-11637# If a
---     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_ACCELERATION_STRUCTURE_KHR'
---     descriptor is accessed as a result of this command and the
+-- -   #VUID-vkCmdDispatchIndirect-micromap-11637# If an acceleration
+--     structure is accessed as a result of this command and the
 --     acceleration structure was constructed through deserialization, all
 --     micromap arrays referenced by the acceleration structure that were
 --     not replaced by an acceleration structure update command /must/ have
@@ -21890,9 +21590,8 @@ foreign import ccall
 --     micromaps used to originally build the acceleration structure prior
 --     to the execution of this command on the device
 --
--- -   #VUID-vkCmdDispatchIndirect-micromap-11638# If a
---     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_ACCELERATION_STRUCTURE_KHR'
---     descriptor is accessed as a result of this command and the
+-- -   #VUID-vkCmdDispatchIndirect-micromap-11638# If an acceleration
+--     structure is accessed as a result of this command and the
 --     acceleration structure is built using geometry with an @indexBuffer@
 --     containing both
 --     'Vulkan.Extensions.VK_KHR_opacity_micromap.OpacityMicromapSpecialIndexKHR'
@@ -21902,9 +21601,8 @@ foreign import ccall
 --     includes
 --     'Vulkan.Core14.Enums.PipelineCreateFlags2.PIPELINE_CREATE_2_OPACITY_MICROMAP_DISALLOW_MIXED_SPECIAL_INDEX_BIT_KHR'
 --
--- -   #VUID-vkCmdDispatchIndirect-micromap-11639# If a
---     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_ACCELERATION_STRUCTURE_KHR'
---     descriptor is accessed as a result of this command and the
+-- -   #VUID-vkCmdDispatchIndirect-micromap-11639# If an acceleration
+--     structure is accessed as a result of this command and the
 --     acceleration structure is built using geometry with an @indexBuffer@
 --     containing both
 --     'Vulkan.Extensions.VK_KHR_opacity_micromap.OpacityMicromapSpecialIndexKHR'
@@ -21965,6 +21663,43 @@ foreign import ccall
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#spirvenv-tensor-formats compatible>
 --     with the 'Vulkan.Core10.Enums.Format.Format' of the
 --     'Vulkan.Extensions.Handles.TensorViewARM' used for the access
+--
+-- -   #VUID-vkCmdDispatchIndirect-OpTensorReadARM-12462# If a
+--     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_TENSOR_ARM'
+--     descriptor is accessed as a result of this command, using
+--     @OpTensorReadARM@ or @OpTensorWriteARM@, and the underlying
+--     'Vulkan.Extensions.Handles.TensorARM' object was created with a
+--     'Vulkan.Extensions.VK_ARM_tensors.TENSOR_TILING_BRICK_16_WIDE_ARM',
+--     'Vulkan.Extensions.VK_ARM_tensors.TENSOR_TILING_BRICK_8_WIDE_ARM',
+--     'Vulkan.Extensions.VK_ARM_tensors.TENSOR_TILING_BRICK_4_WIDE_ARM',
+--     'Vulkan.Extensions.VK_ARM_tensors.TENSOR_TILING_BLOCK_U_INTERLEAVED_ARM',
+--     or
+--     'Vulkan.Extensions.VK_ARM_tensors.TENSOR_TILING_BLOCK_U_INTERLEAVED_64K_ARM'
+--     'Vulkan.Extensions.VK_ARM_tensors.TensorTilingARM', and the object
+--     read or written is an array, then the innermost coordinate provided
+--     to @OpTensorReadARM@ or @OpTensorWriteARM@ via the @Coordinates@
+--     operand /must/ be a multiple of the largest power of 2 that is less
+--     than or equal to the number of components of the array
+--
+-- -   #VUID-vkCmdDispatchIndirect-pNext-12463# If a
+--     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_TENSOR_ARM'
+--     descriptor is accessed as a result of this command and the
+--     corresponding 'Vulkan.Extensions.Handles.TensorARM' object was
+--     created with a
+--     'Vulkan.Extensions.VK_ARM_tensor_controls.TensorRollingBackingCreateInfoARM'
+--     structure in the @pNext@ chain of
+--     'Vulkan.Extensions.VK_ARM_tensors.TensorCreateInfoARM', then the
+--     number of elements accessed with one @OpTensorReadARM@ or
+--     @OpTensorWriteARM@, /must/ be less than or equal to the number of
+--     elements available from the starting coordinate in the rolling
+--     backing along the innermost dimension, defined as
+--     @wraps@[@dimensionCount@ - 1] - InnermostCoordinate %
+--     @wraps@[@dimensionCount@ - 1] where InnermostCoordinate is the last
+--     component of the coordinates array provided via the @Coordinates@
+--     operand
+--
+-- -   #VUID-vkCmdDispatchIndirect-None-12472# Descriptors dynamically
+--     accessed in bound descriptor heaps /must/ be valid
 --
 -- -   #VUID-vkCmdDispatchIndirect-None-11297# If a pipeline is bound to
 --     the pipeline bind point used by this command, or shader is bound to
@@ -22228,8 +21963,9 @@ foreign import ccall
 --     using
 --     'Vulkan.Extensions.VK_EXT_descriptor_heap.DESCRIPTOR_MAPPING_SOURCE_PUSH_ADDRESS_EXT',
 --     'Vulkan.Extensions.VK_EXT_descriptor_heap.DESCRIPTOR_MAPPING_SOURCE_SHADER_RECORD_ADDRESS_EXT',
---     or
 --     'Vulkan.Extensions.VK_EXT_descriptor_heap.DESCRIPTOR_MAPPING_SOURCE_INDIRECT_ADDRESS_EXT',
+--     or
+--     'Vulkan.Extensions.VK_EXT_descriptor_heap.DESCRIPTOR_MAPPING_SOURCE_RESOURCE_HEAP_DATA_EXT'
 --     and a shader accesses a uniform buffer using that mapping, the
 --     address that the uniform buffer is mapped to /must/ be aligned to
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#limits-minUniformBufferOffsetAlignment minUniformBufferOffsetAlignment>
@@ -22470,10 +22206,7 @@ foreign import ccall
 -- = Description
 --
 -- Each source region specified by @pRegions@ is copied from the source
--- buffer to the destination region of the destination buffer. If any of
--- the specified regions in @srcBuffer@ overlaps in memory with any of the
--- specified regions in @dstBuffer@, values read from those overlapping
--- regions are undefined.
+-- buffer to the destination region of the destination buffer.
 --
 -- == Valid Usage
 --
@@ -22508,9 +22241,13 @@ foreign import ccall
 --     of @pRegions@ /must/ be less than or equal to the size of
 --     @dstBuffer@ minus @dstOffset@
 --
--- -   #VUID-vkCmdCopyBuffer-pRegions-00117# The union of the source
---     regions, and the union of the destination regions, specified by the
---     elements of @pRegions@, /must/ not overlap in memory
+-- -   #VUID-vkCmdCopyBuffer-pRegions-00117# Each memory location accessed
+--     by this command /must/ not be accessed by both a source region and a
+--     destination region
+--
+-- -   #VUID-vkCmdCopyBuffer-pRegions-12482# Each memory location accessed
+--     by this command /must/ not be accessed by more than one destination
+--     region
 --
 -- -   #VUID-vkCmdCopyBuffer-srcBuffer-00118# @srcBuffer@ /must/ have been
 --     created with the
@@ -22645,13 +22382,42 @@ foreign import ccall
 -- = Description
 --
 -- Each source region specified by @pRegions@ is copied from the source
--- image to the destination region of the destination image. If any of the
--- specified regions in @srcImage@ overlaps in memory with any of the
--- specified regions in @dstImage@, values read from those overlapping
--- regions are undefined. If any region accesses a depth aspect in
--- @dstImage@ and the @VK_EXT_depth_range_unrestricted@ extension is not
--- enabled, values copied from @srcImage@ outside of the range [0,1] will
--- be written as undefined values to the destination image.
+-- image to the destination region of the destination image.
+--
+-- If any region accesses a depth aspect in @dstImage@ and the
+-- @VK_EXT_depth_range_unrestricted@ extension is not enabled, values
+-- copied from @srcImage@ outside of the range [0,1] will be written as
+-- undefined values to the destination image.
+--
+-- Copy regions for each image /must/ be aligned to a multiple of the texel
+-- block extent in each dimension, except at the edges of the image, where
+-- region extents /must/ match the edge of the image.
+--
+-- The texels in the images are accessed as follows.
+--
+-- Texels at each coordinate (x,y,z,layer) in a image subresource are
+-- accessed, where:
+--
+-- -   x is in the range [offset.x, offset.x + extent.width),
+--
+-- -   y is in the range [offset.y, offset.y + extent.height),
+--
+-- -   z is in the range [offset.z, offset.z + extent.depth),
+--
+-- -   layer is in the range [subresource.baseArrayLayer,
+--     subresource.baseArrayLayer + subresource.layerCount)
+--
+-- where for @srcImage@, /offset/, /extent/, and /subresource/ are
+-- @srcOffset@, @extent@, and @srcSubresource@ for each region,
+-- respectively.
+--
+-- For @dstImage@, /offset/, /extent/ , and /subresource/ are @dstOffset@,
+-- @extent@, and @dstSubresource@ for each region, respectively, where
+-- @dstOffset@ and @extent@ are first
+-- <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#formats-size-compatibility size-adjusted>
+-- if the format of the destination image has a different
+-- <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#formats-compatibility-classes block extent>
+-- than the format of the source image (e.g. one is a compressed format).
 --
 -- <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#formats-multiplanar Multi-planar images>
 -- /can/ only be copied on a per-plane basis, and the subresources used in
@@ -22660,16 +22426,6 @@ foreign import ccall
 -- copying planes of multi-planar images, the format considered is the
 -- <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#formats-compatible-planes compatible format for that plane>,
 -- rather than the format of the multi-planar image.
---
--- If the format of the destination image has a different
--- <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#formats-compatibility-classes block extent>
--- than the source image (e.g. one is a compressed format), the offset and
--- extent for each of the regions specified is
--- <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#formats-size-compatibility scaled according to the block extents of each format>
--- to match in size. Copy regions for each image /must/ be aligned to a
--- multiple of the texel block extent in each dimension, except at the
--- edges of the image, where region extents /must/ match the edge of the
--- image.
 --
 -- Image data /can/ be copied between images with different image types. If
 -- one image is 'Vulkan.Core10.Enums.ImageType.IMAGE_TYPE_3D' and the other
@@ -22681,6 +22437,26 @@ foreign import ccall
 -- feature is enabled, all other combinations are allowed and function as
 -- if 1D images are 2D images with a height of 1. Otherwise, other
 -- combinations of image types are disallowed.
+--
+-- The memory locations accessed by the source and destination images
+-- overlap if they
+-- <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#resources-memory-aliasing alias each other>,
+-- both @srcSubresource@ and @dstSubresource@ overlap the aliased range,
+-- and any of the following are true:
+--
+-- -   Their contents are not able to be interpreted in consistent ways
+--
+-- -   If the aliased regions are /host-accessible/, their accessed regions
+--     defined above overlap, where the memory locations accessed by the
+--     texels of a
+--     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#glossary-linear-resource linear image>
+--     is according to its 'Vulkan.Core10.Image.SubresourceLayout'
+--
+-- -   Otherwise, their accessed texel ranges share any of the same texel
+--     coordinates
+--
+-- The memory locations of an image overlap if those two ranges share any
+-- of the same texel coordinates in the same image aspects.
 --
 -- == Valid Usage
 --
@@ -22773,6 +22549,17 @@ foreign import ccall
 --     of @dstImage@ /must/ contain
 --     'Vulkan.Core13.Enums.FormatFeatureFlags2.FORMAT_FEATURE_2_STENCIL_COPY_ON_TRANSFER_QUEUE_BIT_KHR'
 --
+-- -   #VUID-vkCmdCopyImage-commandBuffer-12449# If the queue family used
+--     to create the 'Vulkan.Core10.Handles.CommandPool' which
+--     @commandBuffer@ was allocated from does not support
+--     'Vulkan.Core10.Enums.QueueFlagBits.QUEUE_GRAPHICS_BIT' and
+--     @srcSubresource.aspectMask@ or @dstSubresource.aspectMask@ of any
+--     element of @pRegions@ contain
+--     'Vulkan.Core10.Enums.ImageAspectFlagBits.IMAGE_ASPECT_DEPTH_BIT' or
+--     'Vulkan.Core10.Enums.ImageAspectFlagBits.IMAGE_ASPECT_STENCIL_BIT',
+--     then both @srcImage@ and @dstImage@ /must/ have a sample count equal
+--     to 'Vulkan.Core10.Enums.SampleCountFlagBits.SAMPLE_COUNT_1_BIT'
+--
 -- -   #VUID-vkCmdCopyImage-commandBuffer-10218# If the queue family used
 --     to create the 'Vulkan.Core10.Handles.CommandPool' which
 --     @commandBuffer@ was allocated from does not support
@@ -22847,9 +22634,16 @@ foreign import ccall
 --     of @srcImage@ /must/ contain
 --     'Vulkan.Core13.Enums.FormatFeatureFlags2.FORMAT_FEATURE_2_STENCIL_COPY_ON_TRANSFER_QUEUE_BIT_KHR'
 --
--- -   #VUID-vkCmdCopyImage-pRegions-00124# The union of all source
---     regions, and the union of all destination regions, specified by the
---     elements of @pRegions@, /must/ not overlap in memory
+-- -   #VUID-vkCmdCopyImage-pRegions-00124# Each memory location accessed
+--     by this command /must/ not be accessed by both a source region and a
+--     destination region, as specified by @pRegions@ and accessed
+--     according to
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#copies-images-addressing Copy Image Addressing>
+--
+-- -   #VUID-vkCmdCopyImage-pRegions-12484# Each memory location accessed
+--     by this command /must/ not be accessed by more than one destination
+--     region, as specified by @pRegions@ and accessed according to
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#copies-images-addressing Copy Image Addressing>
 --
 -- -   #VUID-vkCmdCopyImage-srcImage-01995# The
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#resources-image-format-features format features>
@@ -23500,11 +23294,27 @@ foreign import ccall
 -- Implementations /must/ clamp at the edge of the source image, and /may/
 -- additionally clamp to the edge of the source region.
 --
+-- The destination offsets form a box which contains all texels which are
+-- written. A component in @dstOffsets@[1] /can/ be smaller than the
+-- corresponding component in @dstOffsets@[0] and forms the same box as
+-- swapped @dstOffsets@. A destination texel exists if the half-texel
+-- coordinates ubase, vbase and wbase are all contained inside the region.
+--
 -- Due to allowable rounding errors in the generation of the source texture
 -- coordinates, it is not always possible to guarantee exactly which source
 -- texels will be sampled for a given blit. As rounding errors are
 -- implementation-dependent, the exact results of a blitting operation are
 -- also implementation-dependent.
+--
+-- While blitting with equal destination coordinates is not permitted,
+-- blitting with source coordinates being equal is. However, the resulting
+-- coordinate is integer and will approximately land in-between texels when
+-- sampled, which may produce unexpected results. Especially for nearest
+-- filtering, allowed imprecision in generation of the source coordinate
+-- may end up sampling an unexpected texel due to rounding errors if the
+-- coordinate is off by one ULP. Implementations are not required to
+-- implement the formula above exactly as written. E.g., varying
+-- interpolation in a fragment shader may be used.
 --
 -- Blits are done layer by layer starting with the @baseArrayLayer@ member
 -- of @srcSubresource@ for the source and @dstSubresource@ for the
@@ -23636,9 +23446,10 @@ foreign import ccall
 --     created with a signed integer 'Vulkan.Core10.Enums.Format.Format'
 --
 -- -   #VUID-vkCmdBlitImage-srcImage-00230# If either of @srcImage@ or
---     @dstImage@ was created with an unsigned integer
+--     @dstImage@ was created with an unsigned integer color
 --     'Vulkan.Core10.Enums.Format.Format', the other /must/ also have been
---     created with an unsigned integer 'Vulkan.Core10.Enums.Format.Format'
+--     created with an unsigned integer color
+--     'Vulkan.Core10.Enums.Format.Format'
 --
 -- -   #VUID-vkCmdBlitImage-srcImage-00231# If either of @srcImage@ or
 --     @dstImage@ was created with a depth\/stencil format, the other
@@ -23803,6 +23614,15 @@ foreign import ccall
 --     of @pRegions@, @dstOffsets@[0].z /must/ be @0@ and @dstOffsets@[1].z
 --     /must/ be @1@
 --
+-- -   #VUID-vkCmdBlitImage-dstOffsets-12518# @dstOffsets@[0].x /must/ not
+--     be equal to @dstOffsets@[1].x
+--
+-- -   #VUID-vkCmdBlitImage-dstOffsets-12519# @dstOffsets@[0].y /must/ not
+--     be equal to @dstOffsets@[1].y
+--
+-- -   #VUID-vkCmdBlitImage-dstOffsets-12520# @dstOffsets@[0].z /must/ not
+--     be equal to @dstOffsets@[1].z
+--
 -- == Valid Usage (Implicit)
 --
 -- -   #VUID-vkCmdBlitImage-commandBuffer-parameter# @commandBuffer@ /must/
@@ -23945,13 +23765,10 @@ foreign import ccall
 -- buffer to the destination region of the destination image according to
 -- the
 -- <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#copies-buffers-images-addressing addressing calculations>
--- for each resource. If any of the specified regions in @srcBuffer@
--- overlaps in memory with any of the specified regions in @dstImage@,
--- values read from those overlapping regions are undefined. If any region
--- accesses a depth aspect in @dstImage@ and the
--- @VK_EXT_depth_range_unrestricted@ extension is not enabled, values
--- copied from @srcBuffer@ outside of the range [0,1] will be written as
--- undefined values to the destination image.
+-- for each resource. If any region accesses a depth aspect in @dstImage@
+-- and the @VK_EXT_depth_range_unrestricted@ extension is not enabled,
+-- values copied from @srcBuffer@ outside of the range [0,1] will be
+-- written as undefined values to the destination image.
 --
 -- Copy regions for the image /must/ be aligned to a multiple of the texel
 -- block extent in each dimension, except at the edges of the image, where
@@ -24098,9 +23915,17 @@ foreign import ccall
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#copies-buffers-images-addressing Buffer and Image Addressing>,
 --     for each element of @pRegions@
 --
--- -   #VUID-vkCmdCopyBufferToImage-pRegions-00173# The union of all source
---     regions, and the union of all destination regions, specified by the
---     elements of @pRegions@, /must/ not overlap in memory
+-- -   #VUID-vkCmdCopyBufferToImage-pRegions-00173# Each memory location
+--     accessed by this command /must/ not be accessed by both a source
+--     region and a destination region, as specified in @pRegions@ and
+--     accessed according to
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#copies-buffers-images-addressing Buffer and Image Addressing>
+--
+-- -   #VUID-vkCmdCopyBufferToImage-pRegions-12483# Each memory location
+--     accessed by this command /must/ not be accessed by more than one
+--     destination region, as specified by @pRegions@ and accessed
+--     according to
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#copies-buffers-images-addressing Buffer and Image Addressing>
 --
 -- -   #VUID-vkCmdCopyBufferToImage-srcBuffer-00174# @srcBuffer@ /must/
 --     have been created with the
@@ -24479,9 +24304,7 @@ foreign import ccall
 -- image to the destination region of the destination buffer according to
 -- the
 -- <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#copies-buffers-images-addressing addressing calculations>
--- for each resource. If any of the specified regions in @srcImage@
--- overlaps in memory with any of the specified regions in @dstBuffer@,
--- values read from those overlapping regions are undefined.
+-- for each resource.
 --
 -- Copy regions for the image /must/ be aligned to a multiple of the texel
 -- block extent in each dimension, except at the edges of the image, where
@@ -24628,9 +24451,17 @@ foreign import ccall
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#copies-buffers-images-addressing Buffer and Image Addressing>,
 --     for each element of @pRegions@
 --
--- -   #VUID-vkCmdCopyImageToBuffer-pRegions-00184# The union of all source
---     regions, and the union of all destination regions, specified by the
---     elements of @pRegions@, /must/ not overlap in memory
+-- -   #VUID-vkCmdCopyImageToBuffer-pRegions-00184# Each memory location
+--     accessed by this command /must/ not be accessed by both a source
+--     region and a destination region, as specified in @pRegions@ and
+--     accessed according to
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#copies-buffers-images-addressing Buffer and Image Addressing>
+--
+-- -   #VUID-vkCmdCopyImageToBuffer-pRegions-12485# Each memory location
+--     accessed by this command /must/ not be accessed by more than one
+--     destination region, as specified by @pRegions@ and accessed
+--     according to
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#copies-buffers-images-addressing Buffer and Image Addressing>
 --
 -- -   #VUID-vkCmdCopyImageToBuffer-srcImage-00186# @srcImage@ /must/ have
 --     been created with the
@@ -26497,8 +26328,8 @@ foreign import ccall
 -- -   #VUID-vkCmdSetEvent-event-parameter# @event@ /must/ be a valid
 --     'Vulkan.Core10.Handles.Event' handle
 --
--- -   #VUID-vkCmdSetEvent-stageMask-parameter# @stageMask@ /must/ be a
---     valid combination of
+-- -   #VUID-vkCmdSetEvent-stageMask-parameter# If @stageMask@ is not @0@,
+--     @stageMask@ /must/ be a valid combination of
 --     'Vulkan.Core10.Enums.PipelineStageFlagBits.PipelineStageFlagBits'
 --     values
 --
@@ -26670,12 +26501,16 @@ foreign import ccall
 --     'Vulkan.Core10.Enums.PipelineStageFlagBits.PIPELINE_STAGE_HOST_BIT'
 --
 -- -   #VUID-vkCmdResetEvent-event-03834# There /must/ be an execution
---     dependency between 'cmdResetEvent' and the execution of any
---     'cmdWaitEvents' that includes @event@ in its @pEvents@ parameter
+--     dependency between 'cmdResetEvent' and the execution of any earlier
+--     'cmdWaitEvents' in
+--     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#synchronization-submission-order submission order>
+--     that includes @event@ in its @pEvents@ parameter
 --
 -- -   #VUID-vkCmdResetEvent-event-03835# There /must/ be an execution
---     dependency between 'cmdResetEvent' and the execution of any
+--     dependency between 'cmdResetEvent' and the execution of any earlier
 --     'Vulkan.Core13.Promoted_From_VK_KHR_synchronization2.cmdWaitEvents2'
+--     in
+--     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#synchronization-submission-order submission order>
 --     that includes @event@ in its @pEvents@ parameter
 --
 -- -   #VUID-vkCmdResetEvent-commandBuffer-01157# @commandBuffer@’s current
@@ -26689,8 +26524,8 @@ foreign import ccall
 -- -   #VUID-vkCmdResetEvent-event-parameter# @event@ /must/ be a valid
 --     'Vulkan.Core10.Handles.Event' handle
 --
--- -   #VUID-vkCmdResetEvent-stageMask-parameter# @stageMask@ /must/ be a
---     valid combination of
+-- -   #VUID-vkCmdResetEvent-stageMask-parameter# If @stageMask@ is not
+--     @0@, @stageMask@ /must/ be a valid combination of
 --     'Vulkan.Core10.Enums.PipelineStageFlagBits.PipelineStageFlagBits'
 --     values
 --
@@ -27194,13 +27029,13 @@ cmdWaitEventsSafeOrUnsafe mkVkCmdWaitEvents commandBuffer
 --     pointer to an array of @eventCount@ valid
 --     'Vulkan.Core10.Handles.Event' handles
 --
--- -   #VUID-vkCmdWaitEvents-srcStageMask-parameter# @srcStageMask@ /must/
---     be a valid combination of
+-- -   #VUID-vkCmdWaitEvents-srcStageMask-parameter# If @srcStageMask@ is
+--     not @0@, @srcStageMask@ /must/ be a valid combination of
 --     'Vulkan.Core10.Enums.PipelineStageFlagBits.PipelineStageFlagBits'
 --     values
 --
--- -   #VUID-vkCmdWaitEvents-dstStageMask-parameter# @dstStageMask@ /must/
---     be a valid combination of
+-- -   #VUID-vkCmdWaitEvents-dstStageMask-parameter# If @dstStageMask@ is
+--     not @0@, @dstStageMask@ /must/ be a valid combination of
 --     'Vulkan.Core10.Enums.PipelineStageFlagBits.PipelineStageFlagBits'
 --     values
 --
@@ -27795,18 +27630,19 @@ foreign import ccall
 -- -   #VUID-vkCmdPipelineBarrier-commandBuffer-parameter# @commandBuffer@
 --     /must/ be a valid 'Vulkan.Core10.Handles.CommandBuffer' handle
 --
--- -   #VUID-vkCmdPipelineBarrier-srcStageMask-parameter# @srcStageMask@
---     /must/ be a valid combination of
+-- -   #VUID-vkCmdPipelineBarrier-srcStageMask-parameter# If @srcStageMask@
+--     is not @0@, @srcStageMask@ /must/ be a valid combination of
 --     'Vulkan.Core10.Enums.PipelineStageFlagBits.PipelineStageFlagBits'
 --     values
 --
--- -   #VUID-vkCmdPipelineBarrier-dstStageMask-parameter# @dstStageMask@
---     /must/ be a valid combination of
+-- -   #VUID-vkCmdPipelineBarrier-dstStageMask-parameter# If @dstStageMask@
+--     is not @0@, @dstStageMask@ /must/ be a valid combination of
 --     'Vulkan.Core10.Enums.PipelineStageFlagBits.PipelineStageFlagBits'
 --     values
 --
--- -   #VUID-vkCmdPipelineBarrier-dependencyFlags-parameter#
---     @dependencyFlags@ /must/ be a valid combination of
+-- -   #VUID-vkCmdPipelineBarrier-dependencyFlags-parameter# If
+--     @dependencyFlags@ is not @0@, @dependencyFlags@ /must/ be a valid
+--     combination of
 --     'Vulkan.Core10.Enums.DependencyFlagBits.DependencyFlagBits' values
 --
 -- -   #VUID-vkCmdPipelineBarrier-pMemoryBarriers-parameter# If
@@ -28247,8 +28083,8 @@ foreign import ccall
 -- -   #VUID-vkCmdBeginQuery-queryPool-parameter# @queryPool@ /must/ be a
 --     valid 'Vulkan.Core10.Handles.QueryPool' handle
 --
--- -   #VUID-vkCmdBeginQuery-flags-parameter# @flags@ /must/ be a valid
---     combination of
+-- -   #VUID-vkCmdBeginQuery-flags-parameter# If @flags@ is not @0@,
+--     @flags@ /must/ be a valid combination of
 --     'Vulkan.Core10.Enums.QueryControlFlagBits.QueryControlFlagBits'
 --     values
 --
@@ -29157,8 +28993,8 @@ foreign import ccall
 -- -   #VUID-vkCmdCopyQueryPoolResults-dstBuffer-parameter# @dstBuffer@
 --     /must/ be a valid 'Vulkan.Core10.Handles.Buffer' handle
 --
--- -   #VUID-vkCmdCopyQueryPoolResults-flags-parameter# @flags@ /must/ be a
---     valid combination of
+-- -   #VUID-vkCmdCopyQueryPoolResults-flags-parameter# If @flags@ is not
+--     @0@, @flags@ /must/ be a valid combination of
 --     'Vulkan.Core10.Enums.QueryResultFlagBits.QueryResultFlagBits' values
 --
 -- -   #VUID-vkCmdCopyQueryPoolResults-commandBuffer-recording#
@@ -29347,9 +29183,6 @@ foreign import ccall
 -- -   #VUID-vkCmdPushConstants-stageFlags-parameter# @stageFlags@ /must/
 --     be a valid combination of
 --     'Vulkan.Core10.Enums.ShaderStageFlagBits.ShaderStageFlagBits' values
---
--- -   #VUID-vkCmdPushConstants-stageFlags-requiredbitmask# @stageFlags@
---     /must/ not be @0@
 --
 -- -   #VUID-vkCmdPushConstants-pValues-parameter# @pValues@ /must/ be a
 --     valid pointer to an array of @size@ bytes
@@ -31043,9 +30876,6 @@ instance Zero ClearRect where
 --     /must/ be a valid combination of
 --     'Vulkan.Core10.Enums.ImageAspectFlagBits.ImageAspectFlagBits' values
 --
--- -   #VUID-VkImageSubresourceLayers-aspectMask-requiredbitmask#
---     @aspectMask@ /must/ not be @0@
---
 -- = See Also
 --
 -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_VERSION_1_0 VK_VERSION_1_0>,
@@ -31144,6 +30974,19 @@ instance Zero ImageSubresourceLayers where
 --
 -- == Valid Usage (Implicit)
 --
+-- -   #VUID-VkMemoryBarrier-sType-sType# @sType@ /must/ be
+--     'Vulkan.Core10.Enums.StructureType.STRUCTURE_TYPE_MEMORY_BARRIER'
+--
+-- -   #VUID-VkMemoryBarrier-pNext-pNext# @pNext@ /must/ be @NULL@
+--
+-- -   #VUID-VkMemoryBarrier-srcAccessMask-parameter# If @srcAccessMask@ is
+--     not @0@, @srcAccessMask@ /must/ be a valid combination of
+--     'Vulkan.Core10.Enums.AccessFlagBits.AccessFlagBits' values
+--
+-- -   #VUID-VkMemoryBarrier-dstAccessMask-parameter# If @dstAccessMask@ is
+--     not @0@, @dstAccessMask@ /must/ be a valid combination of
+--     'Vulkan.Core10.Enums.AccessFlagBits.AccessFlagBits' values
+--
 -- = See Also
 --
 -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_VERSION_1_0 VK_VERSION_1_0>,
@@ -31154,18 +30997,10 @@ data MemoryBarrier = MemoryBarrier
   { -- | @srcAccessMask@ is a bitmask of
     -- 'Vulkan.Core10.Enums.AccessFlagBits.AccessFlagBits' specifying a
     -- <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#synchronization-access-masks source access mask>.
-    --
-    -- #VUID-VkMemoryBarrier-srcAccessMask-parameter# @srcAccessMask@ /must/ be
-    -- a valid combination of
-    -- 'Vulkan.Core10.Enums.AccessFlagBits.AccessFlagBits' values
     srcAccessMask :: AccessFlags
   , -- | @dstAccessMask@ is a bitmask of
     -- 'Vulkan.Core10.Enums.AccessFlagBits.AccessFlagBits' specifying a
     -- <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#synchronization-access-masks destination access mask>.
-    --
-    -- #VUID-VkMemoryBarrier-dstAccessMask-parameter# @dstAccessMask@ /must/ be
-    -- a valid combination of
-    -- 'Vulkan.Core10.Enums.AccessFlagBits.AccessFlagBits' values
     dstAccessMask :: AccessFlags
   }
   deriving (Typeable, Eq)
@@ -33270,9 +33105,6 @@ instance Zero ClearDepthStencilValue where
 -- -   #VUID-VkClearAttachment-aspectMask-parameter# @aspectMask@ /must/ be
 --     a valid combination of
 --     'Vulkan.Core10.Enums.ImageAspectFlagBits.ImageAspectFlagBits' values
---
--- -   #VUID-VkClearAttachment-aspectMask-requiredbitmask# @aspectMask@
---     /must/ not be @0@
 --
 -- = See Also
 --

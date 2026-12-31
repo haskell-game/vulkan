@@ -931,17 +931,20 @@ instance Zero SwapchainPresentModeInfoKHR where
 --     'Vulkan.Core10.Enums.StructureType.STRUCTURE_TYPE_SWAPCHAIN_PRESENT_SCALING_CREATE_INFO_KHR'
 --
 -- -   #VUID-VkSwapchainPresentScalingCreateInfoKHR-scalingBehavior-parameter#
---     @scalingBehavior@ /must/ be a valid combination of
+--     If @scalingBehavior@ is not @0@, @scalingBehavior@ /must/ be a valid
+--     combination of
 --     'Vulkan.Extensions.VK_KHR_surface_maintenance1.PresentScalingFlagBitsKHR'
 --     values
 --
 -- -   #VUID-VkSwapchainPresentScalingCreateInfoKHR-presentGravityX-parameter#
---     @presentGravityX@ /must/ be a valid combination of
+--     If @presentGravityX@ is not @0@, @presentGravityX@ /must/ be a valid
+--     combination of
 --     'Vulkan.Extensions.VK_KHR_surface_maintenance1.PresentGravityFlagBitsKHR'
 --     values
 --
 -- -   #VUID-VkSwapchainPresentScalingCreateInfoKHR-presentGravityY-parameter#
---     @presentGravityY@ /must/ be a valid combination of
+--     If @presentGravityY@ is not @0@, @presentGravityY@ /must/ be a valid
+--     combination of
 --     'Vulkan.Extensions.VK_KHR_surface_maintenance1.PresentGravityFlagBitsKHR'
 --     values
 --

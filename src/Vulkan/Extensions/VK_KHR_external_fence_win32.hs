@@ -394,8 +394,8 @@ importFenceWin32HandleKHR device
 -- -   #VUID-VkImportFenceWin32HandleInfoKHR-fence-parameter# @fence@
 --     /must/ be a valid 'Vulkan.Core10.Handles.Fence' handle
 --
--- -   #VUID-VkImportFenceWin32HandleInfoKHR-flags-parameter# @flags@
---     /must/ be a valid combination of
+-- -   #VUID-VkImportFenceWin32HandleInfoKHR-flags-parameter# If @flags@ is
+--     not @0@, @flags@ /must/ be a valid combination of
 --     'Vulkan.Core11.Enums.FenceImportFlagBits.FenceImportFlagBits' values
 --
 -- == Host Synchronization

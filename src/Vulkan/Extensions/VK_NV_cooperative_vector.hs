@@ -199,6 +199,11 @@ module Vulkan.Extensions.VK_NV_cooperative_vector  ( getPhysicalDeviceCooperativ
                                                                      , COMPONENT_TYPE_UINT16_KHR
                                                                      , COMPONENT_TYPE_UINT32_KHR
                                                                      , COMPONENT_TYPE_UINT64_KHR
+                                                                     , COMPONENT_TYPE_MXINT8_EXT
+                                                                     , COMPONENT_TYPE_FLOAT8_UNSIGNED_E8M0_EXT
+                                                                     , COMPONENT_TYPE_FLOAT4_E2M1_EXT
+                                                                     , COMPONENT_TYPE_FLOAT6_E3M2_EXT
+                                                                     , COMPONENT_TYPE_FLOAT6_E2M3_EXT
                                                                      , COMPONENT_TYPE_FLOAT8_E5M2_EXT
                                                                      , COMPONENT_TYPE_FLOAT8_E4M3_EXT
                                                                      , COMPONENT_TYPE_UINT8_PACKED_NV
@@ -1212,6 +1217,21 @@ instance Zero ConvertCooperativeVectorMatrixInfoNV where
 -- -   'COMPONENT_TYPE_FLOAT8_E5M2_EXT' corresponds to SPIR-V @OpTypeFloat@
 --     8 Float8E5M2EXT.
 --
+-- -   'COMPONENT_TYPE_FLOAT6_E2M3_EXT' corresponds to SPIR-V @OpTypeFloat@
+--     6 Float6E2M3EXT.
+--
+-- -   'COMPONENT_TYPE_FLOAT6_E3M2_EXT' corresponds to SPIR-V @OpTypeFloat@
+--     6 Float6E3M2EXT.
+--
+-- -   'COMPONENT_TYPE_FLOAT4_E2M1_EXT' corresponds to SPIR-V @OpTypeFloat@
+--     4 Float4E2M1EXT.
+--
+-- -   'COMPONENT_TYPE_FLOAT8_UNSIGNED_E8M0_EXT' corresponds to SPIR-V
+--     @OpTypeFloat@ 8 Float8UnsignedE8M0EXT.
+--
+-- -   'COMPONENT_TYPE_MXINT8_EXT' corresponds to SPIR-V @OpTypeFloat@ 8
+--     MXInt8EXT.
+--
 -- = See Also
 --
 -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_KHR_cooperative_matrix VK_KHR_cooperative_matrix>,
@@ -1219,6 +1239,7 @@ instance Zero ConvertCooperativeVectorMatrixInfoNV where
 -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_NV_cooperative_vector VK_NV_cooperative_vector>,
 -- 'ConvertCooperativeVectorMatrixInfoNV',
 -- 'Vulkan.Extensions.VK_NV_cooperative_matrix2.CooperativeMatrixFlexibleDimensionsPropertiesNV',
+-- 'Vulkan.Extensions.VK_EXT_cooperative_matrix_maintenance1.CooperativeMatrixProperties2EXT',
 -- 'Vulkan.Extensions.VK_KHR_cooperative_matrix.CooperativeMatrixPropertiesKHR',
 -- 'Vulkan.Extensions.VK_NV_cooperative_matrix.CooperativeMatrixPropertiesNV',
 -- 'CooperativeVectorPropertiesNV'
@@ -1258,6 +1279,21 @@ pattern COMPONENT_TYPE_UINT32_KHR = ComponentTypeKHR 9
 -- No documentation found for Nested "VkComponentTypeKHR" "VK_COMPONENT_TYPE_UINT64_KHR"
 pattern COMPONENT_TYPE_UINT64_KHR = ComponentTypeKHR 10
 
+-- No documentation found for Nested "VkComponentTypeKHR" "VK_COMPONENT_TYPE_MXINT8_EXT"
+pattern COMPONENT_TYPE_MXINT8_EXT = ComponentTypeKHR 1000672004
+
+-- No documentation found for Nested "VkComponentTypeKHR" "VK_COMPONENT_TYPE_FLOAT8_UNSIGNED_E8M0_EXT"
+pattern COMPONENT_TYPE_FLOAT8_UNSIGNED_E8M0_EXT = ComponentTypeKHR 1000672003
+
+-- No documentation found for Nested "VkComponentTypeKHR" "VK_COMPONENT_TYPE_FLOAT4_E2M1_EXT"
+pattern COMPONENT_TYPE_FLOAT4_E2M1_EXT = ComponentTypeKHR 1000672002
+
+-- No documentation found for Nested "VkComponentTypeKHR" "VK_COMPONENT_TYPE_FLOAT6_E3M2_EXT"
+pattern COMPONENT_TYPE_FLOAT6_E3M2_EXT = ComponentTypeKHR 1000672001
+
+-- No documentation found for Nested "VkComponentTypeKHR" "VK_COMPONENT_TYPE_FLOAT6_E2M3_EXT"
+pattern COMPONENT_TYPE_FLOAT6_E2M3_EXT = ComponentTypeKHR 1000672000
+
 -- No documentation found for Nested "VkComponentTypeKHR" "VK_COMPONENT_TYPE_FLOAT8_E5M2_EXT"
 pattern COMPONENT_TYPE_FLOAT8_E5M2_EXT = ComponentTypeKHR 1000491003
 
@@ -1285,6 +1321,11 @@ pattern COMPONENT_TYPE_BFLOAT16_KHR = ComponentTypeKHR 1000141000
   , COMPONENT_TYPE_UINT16_KHR
   , COMPONENT_TYPE_UINT32_KHR
   , COMPONENT_TYPE_UINT64_KHR
+  , COMPONENT_TYPE_MXINT8_EXT
+  , COMPONENT_TYPE_FLOAT8_UNSIGNED_E8M0_EXT
+  , COMPONENT_TYPE_FLOAT4_E2M1_EXT
+  , COMPONENT_TYPE_FLOAT6_E3M2_EXT
+  , COMPONENT_TYPE_FLOAT6_E2M3_EXT
   , COMPONENT_TYPE_FLOAT8_E5M2_EXT
   , COMPONENT_TYPE_FLOAT8_E4M3_EXT
   , COMPONENT_TYPE_UINT8_PACKED_NV
@@ -1312,6 +1353,23 @@ showTableComponentTypeKHR =
   , (COMPONENT_TYPE_UINT16_KHR, "UINT16_KHR")
   , (COMPONENT_TYPE_UINT32_KHR, "UINT32_KHR")
   , (COMPONENT_TYPE_UINT64_KHR, "UINT64_KHR")
+  , (COMPONENT_TYPE_MXINT8_EXT, "MXINT8_EXT")
+  ,
+    ( COMPONENT_TYPE_FLOAT8_UNSIGNED_E8M0_EXT
+    , "FLOAT8_UNSIGNED_E8M0_EXT"
+    )
+  ,
+    ( COMPONENT_TYPE_FLOAT4_E2M1_EXT
+    , "FLOAT4_E2M1_EXT"
+    )
+  ,
+    ( COMPONENT_TYPE_FLOAT6_E3M2_EXT
+    , "FLOAT6_E3M2_EXT"
+    )
+  ,
+    ( COMPONENT_TYPE_FLOAT6_E2M3_EXT
+    , "FLOAT6_E2M3_EXT"
+    )
   ,
     ( COMPONENT_TYPE_FLOAT8_E5M2_EXT
     , "FLOAT8_E5M2_EXT"

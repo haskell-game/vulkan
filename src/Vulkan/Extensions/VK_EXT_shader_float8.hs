@@ -160,7 +160,7 @@ import Vulkan.Core10.Enums.StructureType (StructureType)
 import Vulkan.Core10.Enums.StructureType (StructureType(STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_FLOAT8_FEATURES_EXT))
 import Vulkan.Extensions.VK_NV_cooperative_vector (ComponentTypeKHR(..))
 -- | VkPhysicalDeviceShaderFloat8FeaturesEXT - Structure describing float8
--- features that can be supported by the implementation
+-- features that can be supported by an implementation
 --
 -- = Members
 --
