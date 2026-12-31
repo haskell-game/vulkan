@@ -192,18 +192,17 @@ renderBracket paramName b@Bracket {..} =
             bInnerTypes
           pure $ case ts of
             [x] -> x
-            _   -> foldl' (:@) (TupleT (length ts)) ts
+            _   -> tupleType ts
         let
           noDestructorResource = not (any isResource bDestroyArguments)
           noResource           = null bInnerTypes && noDestructorResource
           ioVar                = VarT (mkName "io")
           rVar                 = VarT (mkName "r")
-          mkTuple ts = foldl' (:@) (TupleT (length ts)) ts
           rTy = case bDestroyReturnTypes of
             [] -> rVar
             ts -> case bBracketType of
               BracketCPS     -> rVar
-              BracketBookend -> mkTuple (ts <> [rVar])
+              BracketBookend -> tupleType (ts <> [rVar])
           userParamType = case bBracketType of
             BracketCPS -> if noResource
               then ioVar :@ innerHsType ~> (ioVar :@ ConT ''()) ~> rVar
@@ -216,7 +215,7 @@ renderBracket paramName b@Bracket {..} =
                 _ ->
                   ioVar
                     :@ innerHsType
-                    ~> (innerHsType ~> ioVar :@ mkTuple bDestroyReturnTypes)
+                    ~> (innerHsType ~> ioVar :@ tupleType bDestroyReturnTypes)
                     ~> rVar
             BracketBookend ->
               if noResource then ioVar :@ rVar else innerHsType ~> ioVar :@ rVar

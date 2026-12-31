@@ -123,6 +123,7 @@ structVariables = \case
   ConT   _                -> pure mempty
   VarT   _                -> pure mempty
   TupleT _                -> pure mempty
+  ParensT t               -> structVariables t
   t -> throw $ "Unhandled Type constructor in structVariables: " <> show t
 
 ----------------------------------------------------------------
@@ -1117,7 +1118,7 @@ commandHaskellType includeInOutCountTypes m@MarshaledCommand {..} = do
           $  (negativeArgConstraints =<< negativeArgs)
           <> (positiveArgConstraints =<< positiveArgs)
           <> [ConT ''MonadIO :@ VarT ioVar]
-      chtResult = VarT ioVar :@ foldl' (:@) (TupleT (length results)) results
+      chtResult = VarT ioVar :@ tupleType (toList results)
   pure CommandHaskellType { .. }
 
 positiveArgConstraints :: ConstrainedVar -> [Type]

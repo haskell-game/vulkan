@@ -1,6 +1,5 @@
 module Khronos.Utils where
 
-import           Data.Text
 import qualified Data.Text                     as T
 import           Data.Version
 import           Error

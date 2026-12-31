@@ -71,7 +71,7 @@ schemeTypeNegative' toHs s = do
       fmap (\t -> ConT ''Either :@ ConT ''Word32 :@ (ConT ''V.Vector :@ t))
         <$> schemeTypeNegative' toHs e
     Tupled n e ->
-      fmap (foldl' (:@) (TupleT (fromIntegral n)) . replicate (fromIntegral n))
+      fmap (tupleType . replicate (fromIntegral n))
         <$> schemeTypeNegative' toHs e
     WrappedStruct n ->
       pure . Just $ ConT (typeName (TyConName "SomeStruct")) :@ ConT
