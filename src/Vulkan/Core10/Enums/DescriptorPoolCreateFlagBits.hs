@@ -2,8 +2,6 @@
 -- No documentation found for Chapter "DescriptorPoolCreateFlagBits"
 module Vulkan.Core10.Enums.DescriptorPoolCreateFlagBits  ( DescriptorPoolCreateFlags
                                                          , DescriptorPoolCreateFlagBits( DESCRIPTOR_POOL_CREATE_FREE_DESCRIPTOR_SET_BIT
-                                                                                       , DESCRIPTOR_POOL_CREATE_ALLOW_OVERALLOCATION_POOLS_BIT_NV
-                                                                                       , DESCRIPTOR_POOL_CREATE_ALLOW_OVERALLOCATION_SETS_BIT_NV
                                                                                        , DESCRIPTOR_POOL_CREATE_HOST_ONLY_BIT_EXT
                                                                                        , DESCRIPTOR_POOL_CREATE_UPDATE_AFTER_BIND_BIT
                                                                                        , ..
@@ -62,17 +60,17 @@ type DescriptorPoolCreateFlags = DescriptorPoolCreateFlagBits
 --     threads, though the same descriptor /must/ not be updated
 --     concurrently by two threads.
 --
--- -   'DESCRIPTOR_POOL_CREATE_ALLOW_OVERALLOCATION_SETS_BIT_NV' specifies
---     that the implementation should allow the application to allocate
---     more than
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDescriptorPoolCreateFlagBits VK_DESCRIPTOR_POOL_CREATE_ALLOW_OVERALLOCATION_SETS_BIT_NV>
+--     specifies that the implementation should allow the application to
+--     allocate more than
 --     'Vulkan.Core10.DescriptorSet.DescriptorPoolCreateInfo'::@maxSets@
 --     descriptor set objects from the descriptor pool as available
 --     resources allow. The implementation /may/ use the @maxSets@ value to
 --     allocate the initial available sets, but using zero is permitted.
 --
--- -   'DESCRIPTOR_POOL_CREATE_ALLOW_OVERALLOCATION_POOLS_BIT_NV' specifies
---     that the implementation should allow the application to allocate
---     more descriptors from the pool than was specified by the
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDescriptorPoolCreateFlagBits VK_DESCRIPTOR_POOL_CREATE_ALLOW_OVERALLOCATION_POOLS_BIT_NV>
+--     specifies that the implementation should allow the application to
+--     allocate more descriptors from the pool than was specified by the
 --     'Vulkan.Core10.DescriptorSet.DescriptorPoolSize'::@descriptorCount@
 --     for any descriptor type as specified by
 --     'Vulkan.Core10.DescriptorSet.DescriptorPoolCreateInfo'::@poolSizeCount@
@@ -94,12 +92,6 @@ newtype DescriptorPoolCreateFlagBits = DescriptorPoolCreateFlagBits Flags
 -- No documentation found for Nested "VkDescriptorPoolCreateFlagBits" "VK_DESCRIPTOR_POOL_CREATE_FREE_DESCRIPTOR_SET_BIT"
 pattern DESCRIPTOR_POOL_CREATE_FREE_DESCRIPTOR_SET_BIT = DescriptorPoolCreateFlagBits 0x00000001
 
--- No documentation found for Nested "VkDescriptorPoolCreateFlagBits" "VK_DESCRIPTOR_POOL_CREATE_ALLOW_OVERALLOCATION_POOLS_BIT_NV"
-pattern DESCRIPTOR_POOL_CREATE_ALLOW_OVERALLOCATION_POOLS_BIT_NV = DescriptorPoolCreateFlagBits 0x00000010
-
--- No documentation found for Nested "VkDescriptorPoolCreateFlagBits" "VK_DESCRIPTOR_POOL_CREATE_ALLOW_OVERALLOCATION_SETS_BIT_NV"
-pattern DESCRIPTOR_POOL_CREATE_ALLOW_OVERALLOCATION_SETS_BIT_NV = DescriptorPoolCreateFlagBits 0x00000008
-
 -- No documentation found for Nested "VkDescriptorPoolCreateFlagBits" "VK_DESCRIPTOR_POOL_CREATE_HOST_ONLY_BIT_EXT"
 pattern DESCRIPTOR_POOL_CREATE_HOST_ONLY_BIT_EXT = DescriptorPoolCreateFlagBits 0x00000004
 
@@ -117,14 +109,6 @@ showTableDescriptorPoolCreateFlagBits =
   [
     ( DESCRIPTOR_POOL_CREATE_FREE_DESCRIPTOR_SET_BIT
     , "FREE_DESCRIPTOR_SET_BIT"
-    )
-  ,
-    ( DESCRIPTOR_POOL_CREATE_ALLOW_OVERALLOCATION_POOLS_BIT_NV
-    , "ALLOW_OVERALLOCATION_POOLS_BIT_NV"
-    )
-  ,
-    ( DESCRIPTOR_POOL_CREATE_ALLOW_OVERALLOCATION_SETS_BIT_NV
-    , "ALLOW_OVERALLOCATION_SETS_BIT_NV"
     )
   ,
     ( DESCRIPTOR_POOL_CREATE_HOST_ONLY_BIT_EXT

@@ -3,7 +3,6 @@
 module Vulkan.Core10.Enums.PolygonMode  (PolygonMode( POLYGON_MODE_FILL
                                                     , POLYGON_MODE_LINE
                                                     , POLYGON_MODE_POINT
-                                                    , POLYGON_MODE_FILL_RECTANGLE_NV
                                                     , ..
                                                     )) where
 
@@ -29,24 +28,27 @@ import GHC.Show (Show(showsPrec))
 -- -   'POLYGON_MODE_FILL' specifies that polygons are rendered using the
 --     polygon rasterization rules in this section.
 --
--- -   'POLYGON_MODE_FILL_RECTANGLE_NV' specifies that polygons are
---     rendered using polygon rasterization rules, modified to consider a
---     sample within the primitive if the sample location is inside the
---     axis-aligned bounding box of the triangle after projection. Note
---     that the barycentric weights used in attribute interpolation /can/
---     extend outside the range [0,1] when these primitives are shaded.
---     Special treatment is given to a sample position on the boundary edge
---     of the bounding box. In such a case, if two rectangles lie on either
---     side of a common edge (with identical endpoints) on which a sample
---     position lies, then exactly one of the triangles /must/ produce a
---     fragment that covers that sample during rasterization.
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPolygonMode VK_POLYGON_MODE_FILL_RECTANGLE_NV>
+--     specifies that polygons are rendered using polygon rasterization
+--     rules, modified to consider a sample within the primitive if the
+--     sample location is inside the axis-aligned bounding box of the
+--     triangle after projection. Note that the barycentric weights used in
+--     attribute interpolation /can/ extend outside the range [0,1] when
+--     these primitives are shaded. Special treatment is given to a sample
+--     position on the boundary edge of the bounding box. In such a case,
+--     if two rectangles lie on either side of a common edge (with
+--     identical endpoints) on which a sample position lies, then exactly
+--     one of the triangles /must/ produce a fragment that covers that
+--     sample during rasterization.
 --
---     Polygons rendered in 'POLYGON_MODE_FILL_RECTANGLE_NV' mode /may/ be
---     clipped by the frustum or by user clip planes. If clipping is
---     applied, the triangle is culled rather than clipped.
+--     Polygons rendered in
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPolygonMode VK_POLYGON_MODE_FILL_RECTANGLE_NV>
+--     mode /may/ be clipped by the frustum or by user clip planes. If
+--     clipping is applied, the triangle is culled rather than clipped.
 --
 --     Area calculation and facingness are determined for
---     'POLYGON_MODE_FILL_RECTANGLE_NV' mode using the triangle’s vertices.
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPolygonMode VK_POLYGON_MODE_FILL_RECTANGLE_NV>
+--     mode using the triangle’s vertices.
 --
 -- These modes affect only the final rasterization of polygons: in
 -- particular, a polygon’s vertices are shaded and the polygon is clipped
@@ -83,14 +85,10 @@ pattern POLYGON_MODE_LINE = PolygonMode 1
 -- No documentation found for Nested "VkPolygonMode" "VK_POLYGON_MODE_POINT"
 pattern POLYGON_MODE_POINT = PolygonMode 2
 
--- No documentation found for Nested "VkPolygonMode" "VK_POLYGON_MODE_FILL_RECTANGLE_NV"
-pattern POLYGON_MODE_FILL_RECTANGLE_NV = PolygonMode 1000153000
-
 {-# COMPLETE
   POLYGON_MODE_FILL
   , POLYGON_MODE_LINE
-  , POLYGON_MODE_POINT
-  , POLYGON_MODE_FILL_RECTANGLE_NV ::
+  , POLYGON_MODE_POINT ::
     PolygonMode
   #-}
 
@@ -105,7 +103,6 @@ showTablePolygonMode =
   [ (POLYGON_MODE_FILL, "FILL")
   , (POLYGON_MODE_LINE, "LINE")
   , (POLYGON_MODE_POINT, "POINT")
-  , (POLYGON_MODE_FILL_RECTANGLE_NV, "FILL_RECTANGLE_NV")
   ]
 
 instance Show PolygonMode where

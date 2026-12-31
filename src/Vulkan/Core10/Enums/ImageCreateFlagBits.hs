@@ -14,7 +14,6 @@ module Vulkan.Core10.Enums.ImageCreateFlagBits  ( pattern IMAGE_CREATE_SPLIT_INS
                                                                      , IMAGE_CREATE_SUBSAMPLED_BIT_EXT
                                                                      , IMAGE_CREATE_SAMPLE_LOCATIONS_COMPATIBLE_DEPTH_BIT_EXT
                                                                      , IMAGE_CREATE_DESCRIPTOR_HEAP_CAPTURE_REPLAY_BIT_EXT
-                                                                     , IMAGE_CREATE_CORNER_SAMPLED_BIT_NV
                                                                      , IMAGE_CREATE_DISJOINT_BIT
                                                                      , IMAGE_CREATE_PROTECTED_BIT
                                                                      , IMAGE_CREATE_EXTENDED_USAGE_BIT
@@ -128,7 +127,7 @@ type ImageCreateFlags = ImageCreateFlagBits
 --     If the @pNext@ chain includes a
 --     'Vulkan.Core11.Promoted_From_VK_KHR_external_memory.ExternalMemoryImageCreateInfo'
 --     or
---     'Vulkan.Extensions.VK_NV_external_memory.ExternalMemoryImageCreateInfoNV'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkExternalMemoryImageCreateInfoNV VkExternalMemoryImageCreateInfoNV>
 --     structure whose @handleTypes@ member is not @0@, it is as if
 --     'IMAGE_CREATE_ALIAS_BIT' is set.
 --
@@ -137,7 +136,8 @@ type ImageCreateFlags = ImageCreateFlagBits
 --     with custom sample locations when used as a depth\/stencil
 --     attachment.
 --
--- -   'IMAGE_CREATE_CORNER_SAMPLED_BIT_NV' specifies that the image is a
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImageCreateFlagBits VK_IMAGE_CREATE_CORNER_SAMPLED_BIT_NV>
+--     specifies that the image is a
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#resources-images-corner-sampled corner-sampled image>.
 --
 -- -   'IMAGE_CREATE_SUBSAMPLED_BIT_EXT' specifies that an image /can/ be
@@ -306,9 +306,6 @@ pattern IMAGE_CREATE_SAMPLE_LOCATIONS_COMPATIBLE_DEPTH_BIT_EXT = ImageCreateFlag
 -- No documentation found for Nested "VkImageCreateFlagBits" "VK_IMAGE_CREATE_DESCRIPTOR_HEAP_CAPTURE_REPLAY_BIT_EXT"
 pattern IMAGE_CREATE_DESCRIPTOR_HEAP_CAPTURE_REPLAY_BIT_EXT = ImageCreateFlagBits 0x00010000
 
--- No documentation found for Nested "VkImageCreateFlagBits" "VK_IMAGE_CREATE_CORNER_SAMPLED_BIT_NV"
-pattern IMAGE_CREATE_CORNER_SAMPLED_BIT_NV = ImageCreateFlagBits 0x00002000
-
 -- No documentation found for Nested "VkImageCreateFlagBits" "VK_IMAGE_CREATE_DISJOINT_BIT"
 pattern IMAGE_CREATE_DISJOINT_BIT = ImageCreateFlagBits 0x00000200
 
@@ -385,10 +382,6 @@ showTableImageCreateFlagBits =
   ,
     ( IMAGE_CREATE_DESCRIPTOR_HEAP_CAPTURE_REPLAY_BIT_EXT
     , "DESCRIPTOR_HEAP_CAPTURE_REPLAY_BIT_EXT"
-    )
-  ,
-    ( IMAGE_CREATE_CORNER_SAMPLED_BIT_NV
-    , "CORNER_SAMPLED_BIT_NV"
     )
   , (IMAGE_CREATE_DISJOINT_BIT, "DISJOINT_BIT")
   , (IMAGE_CREATE_PROTECTED_BIT, "PROTECTED_BIT")

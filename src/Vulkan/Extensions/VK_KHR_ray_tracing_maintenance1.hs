@@ -450,13 +450,13 @@ foreign import ccall
 --     being sampled as a result of this command /must/ not have a
 --     'Vulkan.Core12.Promoted_From_VK_EXT_sampler_filter_minmax.SamplerReductionModeCreateInfo'::@reductionMode@
 --     equal to
---     'Vulkan.Core12.Enums.SamplerReductionMode.SAMPLER_REDUCTION_MODE_WEIGHTED_AVERAGE_RANGECLAMP_QCOM'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkSamplerReductionModeEXT VK_SAMPLER_REDUCTION_MODE_WEIGHTED_AVERAGE_RANGECLAMP_QCOM>
 --
 -- -   #VUID-vkCmdTraceRaysIndirect2KHR-reductionMode-09213# Any
 --     'Vulkan.Core10.Handles.ImageView' being sampled with a
 --     'Vulkan.Core12.Promoted_From_VK_EXT_sampler_filter_minmax.SamplerReductionModeCreateInfo'::@reductionMode@
 --     equal to
---     'Vulkan.Core12.Enums.SamplerReductionMode.SAMPLER_REDUCTION_MODE_WEIGHTED_AVERAGE_RANGECLAMP_QCOM'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkSamplerReductionModeEXT VK_SAMPLER_REDUCTION_MODE_WEIGHTED_AVERAGE_RANGECLAMP_QCOM>
 --     as a result of this command /must/ sample with
 --     'Vulkan.Core10.Enums.Filter.FILTER_CUBIC_EXT'
 --
@@ -466,14 +466,14 @@ foreign import ccall
 --     feature is not enabled, then any 'Vulkan.Core10.Handles.ImageView'
 --     being sampled with 'Vulkan.Core10.Enums.Filter.FILTER_CUBIC_EXT' as
 --     a result of this command /must/ have
---     'Vulkan.Extensions.VK_QCOM_filter_cubic_weights.SamplerCubicWeightsCreateInfoQCOM'::@cubicWeights@
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkSamplerCubicWeightsCreateInfoQCOM VkSamplerCubicWeightsCreateInfoQCOM>::@cubicWeights@
 --     equal to
---     'Vulkan.Extensions.VK_QCOM_filter_cubic_weights.CUBIC_FILTER_WEIGHTS_CATMULL_ROM_QCOM'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkCubicFilterWeightsQCOM VK_CUBIC_FILTER_WEIGHTS_CATMULL_ROM_QCOM>
 --
 -- -   #VUID-vkCmdTraceRaysIndirect2KHR-flags-02696# Any
 --     'Vulkan.Core10.Handles.Image' created with a
 --     'Vulkan.Core10.Image.ImageCreateInfo'::@flags@ containing
---     'Vulkan.Core10.Enums.ImageCreateFlagBits.IMAGE_CREATE_CORNER_SAMPLED_BIT_NV'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImageCreateFlagBits VK_IMAGE_CREATE_CORNER_SAMPLED_BIT_NV>
 --     sampled as a result of this command /must/ only be sampled using a
 --     'Vulkan.Core10.Enums.SamplerAddressMode.SamplerAddressMode' of
 --     'Vulkan.Core10.Enums.SamplerAddressMode.SAMPLER_ADDRESS_MODE_CLAMP_TO_EDGE'
@@ -731,7 +731,7 @@ foreign import ccall
 --     the image view’s
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#resources-image-view-format-features format features>
 --     /must/ contain
---     'Vulkan.Core13.Enums.FormatFeatureFlags2.FORMAT_FEATURE_2_WEIGHT_SAMPLED_IMAGE_BIT_QCOM'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkFormatFeatureFlagBits2KHR VK_FORMAT_FEATURE_2_WEIGHT_SAMPLED_IMAGE_BIT_QCOM>
 --
 -- -   #VUID-vkCmdTraceRaysIndirect2KHR-OpImageSampleWeightedQCOM-06972# If
 --     @OpImageSampleWeightedQCOM@ uses a 'Vulkan.Core10.Handles.ImageView'
@@ -739,7 +739,7 @@ foreign import ccall
 --     view’s
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#resources-image-view-format-features format features>
 --     /must/ contain
---     'Vulkan.Core13.Enums.FormatFeatureFlags2.FORMAT_FEATURE_2_WEIGHT_IMAGE_BIT_QCOM'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkFormatFeatureFlagBits2KHR VK_FORMAT_FEATURE_2_WEIGHT_IMAGE_BIT_QCOM>
 --
 -- -   #VUID-vkCmdTraceRaysIndirect2KHR-OpImageBoxFilterQCOM-06973# If
 --     @OpImageBoxFilterQCOM@ is used to sample a
@@ -747,7 +747,7 @@ foreign import ccall
 --     the image view’s
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#resources-image-view-format-features format features>
 --     /must/ contain
---     'Vulkan.Core13.Enums.FormatFeatureFlags2.FORMAT_FEATURE_2_BOX_FILTER_SAMPLED_BIT_QCOM'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkFormatFeatureFlagBits2KHR VK_FORMAT_FEATURE_2_BOX_FILTER_SAMPLED_BIT_QCOM>
 --
 -- -   #VUID-vkCmdTraceRaysIndirect2KHR-OpImageBlockMatchSSDQCOM-06974# If
 --     @OpImageBlockMatchSSDQCOM@ is used to read from an
@@ -755,9 +755,9 @@ foreign import ccall
 --     the image view’s
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#resources-image-view-format-features format features>
 --     /must/ contain
---     'Vulkan.Core13.Enums.FormatFeatureFlags2.FORMAT_FEATURE_2_BLOCK_MATCHING_BIT_QCOM'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkFormatFeatureFlagBits2KHR VK_FORMAT_FEATURE_2_BLOCK_MATCHING_BIT_QCOM>
 --     or
---     'Vulkan.Core13.Enums.FormatFeatureFlags2.FORMAT_FEATURE_2_BLOCK_MATCHING_SXD_BIT_QCOM'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkFormatFeatureFlagBits2KHR VK_FORMAT_FEATURE_2_BLOCK_MATCHING_SXD_BIT_QCOM>
 --
 -- -   #VUID-vkCmdTraceRaysIndirect2KHR-OpImageBlockMatchSADQCOM-12420# If
 --     @OpImageBlockMatchSADQCOM@ is used to read from an
@@ -765,9 +765,9 @@ foreign import ccall
 --     the image view’s
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#resources-image-view-format-features format features>
 --     /must/ contain
---     'Vulkan.Core13.Enums.FormatFeatureFlags2.FORMAT_FEATURE_2_BLOCK_MATCHING_BIT_QCOM'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkFormatFeatureFlagBits2KHR VK_FORMAT_FEATURE_2_BLOCK_MATCHING_BIT_QCOM>
 --     or
---     'Vulkan.Core13.Enums.FormatFeatureFlags2.FORMAT_FEATURE_2_BLOCK_MATCHING_SXD_BIT_QCOM'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkFormatFeatureFlagBits2KHR VK_FORMAT_FEATURE_2_BLOCK_MATCHING_SXD_BIT_QCOM>
 --
 -- -   #VUID-vkCmdTraceRaysIndirect2KHR-OpImageBlockMatchSADQCOM-06976# If
 --     @OpImageBlockMatchSADQCOM@ or OpImageBlockMatchSSDQCOM is used to
@@ -786,7 +786,7 @@ foreign import ccall
 --     @OpImageBlockMatchSSDQCOM@, or @OpImageBlockMatchSADQCOM@ uses a
 --     'Vulkan.Core10.Handles.Sampler' as a result of this command, then
 --     the sampler /must/ have been created with
---     'Vulkan.Core10.Enums.SamplerCreateFlagBits.SAMPLER_CREATE_IMAGE_PROCESSING_BIT_QCOM'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkSamplerCreateFlagBits VK_SAMPLER_CREATE_IMAGE_PROCESSING_BIT_QCOM>
 --
 -- -   #VUID-vkCmdTraceRaysIndirect2KHR-OpImageSampleWeightedQCOM-06978# If
 --     any command other than @OpImageSampleWeightedQCOM@,
@@ -796,7 +796,7 @@ foreign import ccall
 --     @OpImageBlockMatchSADQCOM@ uses a 'Vulkan.Core10.Handles.Sampler' as
 --     a result of this command, then the sampler /must/ not have been
 --     created with
---     'Vulkan.Core10.Enums.SamplerCreateFlagBits.SAMPLER_CREATE_IMAGE_PROCESSING_BIT_QCOM'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkSamplerCreateFlagBits VK_SAMPLER_CREATE_IMAGE_PROCESSING_BIT_QCOM>
 --
 -- -   #VUID-vkCmdTraceRaysIndirect2KHR-OpImageBlockMatchWindow-09215# If a
 --     @OpImageBlockMatchWindow*QCOM@ or @OpImageBlockMatchGather*QCOM@
@@ -805,7 +805,7 @@ foreign import ccall
 --     the image view’s
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#resources-image-view-format-features format features>
 --     /must/ contain
---     'Vulkan.Core13.Enums.FormatFeatureFlags2.FORMAT_FEATURE_2_BLOCK_MATCHING_BIT_QCOM'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkFormatFeatureFlagBits2KHR VK_FORMAT_FEATURE_2_BLOCK_MATCHING_BIT_QCOM>
 --
 -- -   #VUID-vkCmdTraceRaysIndirect2KHR-OpImageBlockMatchWindow-09216# If a
 --     @OpImageBlockMatchWindow*QCOM@ or @OpImageBlockMatchGather*QCOM@
@@ -848,8 +848,8 @@ foreign import ccall
 --
 -- -   #VUID-vkCmdTraceRaysIndirect2KHR-None-09600# If a descriptor with
 --     type equal to any of
---     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_SAMPLE_WEIGHT_IMAGE_QCOM',
---     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_BLOCK_MATCH_IMAGE_QCOM',
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDescriptorType VK_DESCRIPTOR_TYPE_SAMPLE_WEIGHT_IMAGE_QCOM>,
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDescriptorType VK_DESCRIPTOR_TYPE_BLOCK_MATCH_IMAGE_QCOM>,
 --     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_SAMPLED_IMAGE',
 --     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_STORAGE_IMAGE',
 --     or
@@ -902,7 +902,7 @@ foreign import ccall
 -- -   #VUID-vkCmdTraceRaysIndirect2KHR-commandBuffer-10746# The
 --     'Vulkan.Core10.Handles.DeviceMemory' object allocated from a
 --     'Vulkan.Core10.DeviceInitialization.MemoryHeap' with the
---     'Vulkan.Core10.Enums.MemoryHeapFlagBits.MEMORY_HEAP_TILE_MEMORY_BIT_QCOM'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkMemoryHeapFlagBits VK_MEMORY_HEAP_TILE_MEMORY_BIT_QCOM>
 --     property that is bound to a resource accessed as a result of this
 --     command /must/ be the active
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#memory-bind-tile-memory bound tile memory object>
@@ -927,57 +927,59 @@ foreign import ccall
 --     layout
 --
 -- -   #VUID-vkCmdTraceRaysIndirect2KHR-pDescription-09900# If a
---     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_TENSOR_ARM'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDescriptorType VK_DESCRIPTOR_TYPE_TENSOR_ARM>
 --     descriptor is accessed as a result of this command, then the
 --     underlying 'Vulkan.Extensions.Handles.TensorARM' object /must/ have
 --     been created with the
---     'Vulkan.Extensions.VK_ARM_tensors.TENSOR_USAGE_SHADER_BIT_ARM' usage
---     flag set
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkTensorUsageFlagBitsARM VK_TENSOR_USAGE_SHADER_BIT_ARM>
+--     usage flag set
 --
 -- -   #VUID-vkCmdTraceRaysIndirect2KHR-dimensionCount-09905# If a
---     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_TENSOR_ARM'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDescriptorType VK_DESCRIPTOR_TYPE_TENSOR_ARM>
 --     descriptor is accessed as a result of this command, then the @Rank@
 --     of the @OpTypeTensorARM@ of the tensor resource variable /must/ be
 --     equal to the @dimensionCount@ provided via
---     'Vulkan.Extensions.VK_ARM_tensors.TensorCreateInfoARM'::@pDescription@
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkTensorCreateInfoARM VkTensorCreateInfoARM>::@pDescription@
 --     when creating the underlying 'Vulkan.Extensions.Handles.TensorARM'
 --     object
 --
 -- -   #VUID-vkCmdTraceRaysIndirect2KHR-OpTypeTensorARM-09906# If a
---     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_TENSOR_ARM'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDescriptorType VK_DESCRIPTOR_TYPE_TENSOR_ARM>
 --     descriptor is accessed as a result of this command, then the element
 --     type of the @OpTypeTensorARM@ of the tensor resource variable /must/
 --     be
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#spirvenv-tensor-formats compatible>
 --     with the 'Vulkan.Core10.Enums.Format.Format' of the
---     'Vulkan.Extensions.Handles.TensorViewARM' used for the access
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkTensorViewARM VkTensorViewARM>
+--     used for the access
 --
 -- -   #VUID-vkCmdTraceRaysIndirect2KHR-OpTensorReadARM-12462# If a
---     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_TENSOR_ARM'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDescriptorType VK_DESCRIPTOR_TYPE_TENSOR_ARM>
 --     descriptor is accessed as a result of this command, using
 --     @OpTensorReadARM@ or @OpTensorWriteARM@, and the underlying
 --     'Vulkan.Extensions.Handles.TensorARM' object was created with a
---     'Vulkan.Extensions.VK_ARM_tensors.TENSOR_TILING_BRICK_16_WIDE_ARM',
---     'Vulkan.Extensions.VK_ARM_tensors.TENSOR_TILING_BRICK_8_WIDE_ARM',
---     'Vulkan.Extensions.VK_ARM_tensors.TENSOR_TILING_BRICK_4_WIDE_ARM',
---     'Vulkan.Extensions.VK_ARM_tensors.TENSOR_TILING_BLOCK_U_INTERLEAVED_ARM',
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkTensorTilingARM VK_TENSOR_TILING_BRICK_16_WIDE_ARM>,
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkTensorTilingARM VK_TENSOR_TILING_BRICK_8_WIDE_ARM>,
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkTensorTilingARM VK_TENSOR_TILING_BRICK_4_WIDE_ARM>,
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkTensorTilingARM VK_TENSOR_TILING_BLOCK_U_INTERLEAVED_ARM>,
 --     or
---     'Vulkan.Extensions.VK_ARM_tensors.TENSOR_TILING_BLOCK_U_INTERLEAVED_64K_ARM'
---     'Vulkan.Extensions.VK_ARM_tensors.TensorTilingARM', and the object
---     read or written is an array, then the innermost coordinate provided
---     to @OpTensorReadARM@ or @OpTensorWriteARM@ via the @Coordinates@
---     operand /must/ be a multiple of the largest power of 2 that is less
---     than or equal to the number of components of the array
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkTensorTilingARM VK_TENSOR_TILING_BLOCK_U_INTERLEAVED_64K_ARM>
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkTensorTilingARM VkTensorTilingARM>,
+--     and the object read or written is an array, then the innermost
+--     coordinate provided to @OpTensorReadARM@ or @OpTensorWriteARM@ via
+--     the @Coordinates@ operand /must/ be a multiple of the largest power
+--     of 2 that is less than or equal to the number of components of the
+--     array
 --
 -- -   #VUID-vkCmdTraceRaysIndirect2KHR-pNext-12463# If a
---     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_TENSOR_ARM'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDescriptorType VK_DESCRIPTOR_TYPE_TENSOR_ARM>
 --     descriptor is accessed as a result of this command and the
 --     corresponding 'Vulkan.Extensions.Handles.TensorARM' object was
 --     created with a
---     'Vulkan.Extensions.VK_ARM_tensor_controls.TensorRollingBackingCreateInfoARM'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkTensorRollingBackingCreateInfoARM VkTensorRollingBackingCreateInfoARM>
 --     structure in the @pNext@ chain of
---     'Vulkan.Extensions.VK_ARM_tensors.TensorCreateInfoARM', then the
---     number of elements accessed with one @OpTensorReadARM@ or
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkTensorCreateInfoARM VkTensorCreateInfoARM>,
+--     then the number of elements accessed with one @OpTensorReadARM@ or
 --     @OpTensorWriteARM@, /must/ be less than or equal to the number of
 --     elements available from the starting coordinate in the rolling
 --     backing along the innermost dimension, defined as
@@ -1302,7 +1304,7 @@ foreign import ccall
 --     'Vulkan.Extensions.VK_KHR_acceleration_structure.getAccelerationStructureDeviceAddressKHR'
 --     or handle retrieved from a
 --     'Vulkan.Extensions.Handles.AccelerationStructureNV' object via
---     'Vulkan.Extensions.VK_NV_ray_tracing.getAccelerationStructureHandleNV'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkGetAccelerationStructureHandleNV vkGetAccelerationStructureHandleNV>
 --
 -- -   #VUID-vkCmdTraceRaysIndirect2KHR-index-11450# If a shader uses a
 --     sampler descriptor to sample an image as a result of this command,
@@ -1412,8 +1414,8 @@ foreign import ccall
 --
 -- -   #VUID-vkCmdTraceRaysIndirect2KHR-rayTracingMotionBlurPipelineTraceRaysIndirect-04951#
 --     If the bound ray tracing pipeline was created with
---     'Vulkan.Core10.Enums.PipelineCreateFlagBits.PIPELINE_CREATE_RAY_TRACING_ALLOW_MOTION_BIT_NV'
---     'Vulkan.Extensions.VK_NV_ray_tracing_motion_blur.PhysicalDeviceRayTracingMotionBlurFeaturesNV'::@rayTracingMotionBlurPipelineTraceRaysIndirect@
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPipelineCreateFlagBits VK_PIPELINE_CREATE_RAY_TRACING_ALLOW_MOTION_BIT_NV>
+--     @VkPhysicalDeviceRayTracingMotionBlurFeaturesNV@::@rayTracingMotionBlurPipelineTraceRaysIndirect@
 --     feature /must/ be enabled
 --
 -- == Valid Usage (Implicit)

@@ -78,7 +78,6 @@ import Vulkan.Core10.Handles (PipelineLayout)
 import {-# SOURCE #-} Vulkan.Core10.PipelineLayout (PipelineLayoutCreateInfo)
 import Vulkan.CStruct.Extends (PokeChain)
 import Vulkan.CStruct.Extends (PokeChain(..))
-import {-# SOURCE #-} Vulkan.Extensions.VK_NV_push_constant_bank (PushConstantBankInfoNV)
 import Vulkan.Core10.Enums.Result (Result)
 import Vulkan.Core10.Enums.ShaderStageFlagBits (ShaderStageFlags)
 import Vulkan.CStruct.Extends (SomeStruct)
@@ -849,13 +848,13 @@ instance Zero BindMemoryStatus where
 --     of @pDescriptorSets@ was allocated from a descriptor pool created
 --     with a 'Vulkan.Core10.DescriptorSet.DescriptorPoolCreateInfo'
 --     structure that had a
---     'Vulkan.Extensions.VK_ARM_data_graph.DataGraphProcessingEngineCreateInfoARM'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDataGraphProcessingEngineCreateInfoARM VkDataGraphProcessingEngineCreateInfoARM>
 --     structure specifying foreign data processing engines in its @pNext@
 --     chain, then the command pool from which @commandBuffer@ was
 --     allocated /must/ have been created with a
 --     'Vulkan.Core10.CommandPool.CommandPoolCreateInfo' structure that had
 --     a
---     'Vulkan.Extensions.VK_ARM_data_graph.DataGraphProcessingEngineCreateInfoARM'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDataGraphProcessingEngineCreateInfoARM VkDataGraphProcessingEngineCreateInfoARM>
 --     structure in its @pNext@ chain specifying a superset of all the
 --     foreign data processing engines specified when creating the
 --     descriptor pools from which the elements of @pDescriptorSets@ were
@@ -866,13 +865,13 @@ instance Zero BindMemoryStatus where
 --     created with a
 --     'Vulkan.Core10.DescriptorSet.DescriptorPoolCreateInfo' structure
 --     that had a
---     'Vulkan.Extensions.VK_ARM_data_graph.DataGraphProcessingEngineCreateInfoARM'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDataGraphProcessingEngineCreateInfoARM VkDataGraphProcessingEngineCreateInfoARM>
 --     structure specifying foreign data processing engines in its @pNext@
 --     chain, then the command pool from which @commandBuffer@ was
 --     allocated /must/ not have been created with a
 --     'Vulkan.Core10.CommandPool.CommandPoolCreateInfo' structure that had
 --     a
---     'Vulkan.Extensions.VK_ARM_data_graph.DataGraphProcessingEngineCreateInfoARM'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDataGraphProcessingEngineCreateInfoARM VkDataGraphProcessingEngineCreateInfoARM>
 --     structure in its @pNext@ chain
 --
 -- -   #VUID-VkBindDescriptorSetsInfo-None-09495# If the
@@ -1100,7 +1099,7 @@ instance es ~ '[] => Zero (BindDescriptorSetsInfo es) where
 --     structure (including this one) in the @pNext@ chain /must/ be either
 --     @NULL@ or a pointer to a valid instance of
 --     'Vulkan.Core10.PipelineLayout.PipelineLayoutCreateInfo' or
---     'Vulkan.Extensions.VK_NV_push_constant_bank.PushConstantBankInfoNV'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPushConstantBankInfoNV VkPushConstantBankInfoNV>
 --
 -- -   #VUID-VkPushConstantsInfo-sType-unique# The @sType@ value of each
 --     structure in the @pNext@ chain /must/ be unique
@@ -1165,7 +1164,6 @@ instance Extensible PushConstantsInfo where
   getNext PushConstantsInfo{..} = next
   extends :: forall e b proxy. Typeable e => proxy e -> (Extends PushConstantsInfo e => b) -> Maybe b
   extends _ f
-    | Just Refl <- eqT @e @PushConstantBankInfoNV = Just f
     | Just Refl <- eqT @e @PipelineLayoutCreateInfo = Just f
     | otherwise = Nothing
 

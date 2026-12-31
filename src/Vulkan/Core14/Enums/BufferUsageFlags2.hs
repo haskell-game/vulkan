@@ -10,8 +10,8 @@ module Vulkan.Core14.Enums.BufferUsageFlags2  ( BufferUsageFlags2
                                                                     , BUFFER_USAGE_2_INDEX_BUFFER_BIT
                                                                     , BUFFER_USAGE_2_VERTEX_BUFFER_BIT
                                                                     , BUFFER_USAGE_2_INDIRECT_BUFFER_BIT
-                                                                    , BUFFER_USAGE_2_MICROMAP_STORAGE_BIT_EXT
-                                                                    , BUFFER_USAGE_2_MICROMAP_BUILD_INPUT_READ_ONLY_BIT_EXT
+                                                                    , BUFFER_USAGE_2_PREPROCESS_BUFFER_BIT_EXT
+                                                                    , BUFFER_USAGE_2_MEMORY_DECOMPRESSION_BIT_EXT
                                                                     , BUFFER_USAGE_2_PUSH_DESCRIPTORS_DESCRIPTOR_BUFFER_BIT_EXT
                                                                     , BUFFER_USAGE_2_RESOURCE_DESCRIPTOR_BUFFER_BIT_EXT
                                                                     , BUFFER_USAGE_2_SAMPLER_DESCRIPTOR_BUFFER_BIT_EXT
@@ -25,13 +25,9 @@ module Vulkan.Core14.Enums.BufferUsageFlags2  ( BufferUsageFlags2
                                                                     , BUFFER_USAGE_2_TRANSFORM_FEEDBACK_BUFFER_BIT_EXT
                                                                     , BUFFER_USAGE_2_SHADER_BINDING_TABLE_BIT_KHR
                                                                     , BUFFER_USAGE_2_CONDITIONAL_RENDERING_BIT_EXT
-                                                                    , BUFFER_USAGE_2_PREPROCESS_BUFFER_BIT_EXT
-                                                                    , BUFFER_USAGE_2_MEMORY_DECOMPRESSION_BIT_EXT
-                                                                    , BUFFER_USAGE_2_TILE_MEMORY_BIT_QCOM
-                                                                    , BUFFER_USAGE_2_DATA_GRAPH_FOREIGN_DESCRIPTOR_BIT_ARM
-                                                                    , BUFFER_USAGE_2_COMPRESSED_DATA_DGF1_BIT_AMDX
+                                                                    , BUFFER_USAGE_2_MICROMAP_STORAGE_BIT_EXT
+                                                                    , BUFFER_USAGE_2_MICROMAP_BUILD_INPUT_READ_ONLY_BIT_EXT
                                                                     , BUFFER_USAGE_2_DESCRIPTOR_HEAP_BIT_EXT
-                                                                    , BUFFER_USAGE_2_EXECUTION_GRAPH_SCRATCH_BIT_AMDX
                                                                     , BUFFER_USAGE_2_SHADER_DEVICE_ADDRESS_BIT
                                                                     , ..
                                                                     )
@@ -102,19 +98,18 @@ type BufferUsageFlags2 = BufferUsageFlagBits2
 --     suitable for passing as the @buffer@ parameter to
 --     'Vulkan.Core10.CommandBufferBuilding.cmdDrawIndirect',
 --     'Vulkan.Core10.CommandBufferBuilding.cmdDrawIndexedIndirect',
---     'Vulkan.Extensions.VK_NV_mesh_shader.cmdDrawMeshTasksIndirectNV',
---     'Vulkan.Extensions.VK_NV_mesh_shader.cmdDrawMeshTasksIndirectCountNV',
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkCmdDrawMeshTasksIndirectNV vkCmdDrawMeshTasksIndirectNV>,
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkCmdDrawMeshTasksIndirectCountNV vkCmdDrawMeshTasksIndirectCountNV>,
 --     'Vulkan.Extensions.VK_EXT_mesh_shader.cmdDrawMeshTasksIndirectEXT',
 --     'Vulkan.Extensions.VK_EXT_mesh_shader.cmdDrawMeshTasksIndirectCountEXT',
---     'Vulkan.Extensions.VK_HUAWEI_cluster_culling_shader.cmdDrawClusterIndirectHUAWEI',
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkCmdDrawClusterIndirectHUAWEI vkCmdDrawClusterIndirectHUAWEI>,
 --     or 'Vulkan.Core10.CommandBufferBuilding.cmdDispatchIndirect'. It is
 --     also suitable for passing as the @buffer@ member of
---     'Vulkan.Extensions.VK_NV_device_generated_commands.IndirectCommandsStreamNV',
---     or @sequencesCountBuffer@ or @sequencesIndexBuffer@ or
---     @preprocessedBuffer@ member of
---     'Vulkan.Extensions.VK_NV_device_generated_commands.GeneratedCommandsInfoNV'.
---     It is also suitable for passing as the underlying buffer of either
---     the @preprocessAddress@ or @sequenceCountAddress@ members of
+--     @VkIndirectCommandsStreamNV@, or @sequencesCountBuffer@ or
+--     @sequencesIndexBuffer@ or @preprocessedBuffer@ member of
+--     @VkGeneratedCommandsInfoNV@. It is also suitable for passing as the
+--     underlying buffer of either the @preprocessAddress@ or
+--     @sequenceCountAddress@ members of
 --     'Vulkan.Extensions.VK_EXT_device_generated_commands.GeneratedCommandsInfoEXT'.
 --
 -- -   'BUFFER_USAGE_2_CONDITIONAL_RENDERING_BIT_EXT' specifies that the
@@ -151,15 +146,16 @@ type BufferUsageFlags2 = BufferUsageFlagBits2
 --     implementation to support push descriptors when using descriptor
 --     buffers.
 --
--- -   'BUFFER_USAGE_2_TILE_MEMORY_BIT_QCOM' specifies that the buffer
---     /can/ be bound to 'Vulkan.Core10.Handles.DeviceMemory' allocated
---     from a 'Vulkan.Core10.DeviceInitialization.MemoryHeap' with the
---     'Vulkan.Core10.Enums.MemoryHeapFlagBits.MEMORY_HEAP_TILE_MEMORY_BIT_QCOM'
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkBufferUsageFlagBits2KHR VK_BUFFER_USAGE_2_TILE_MEMORY_BIT_QCOM>
+--     specifies that the buffer /can/ be bound to
+--     'Vulkan.Core10.Handles.DeviceMemory' allocated from a
+--     'Vulkan.Core10.DeviceInitialization.MemoryHeap' with the
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkMemoryHeapFlagBits VK_MEMORY_HEAP_TILE_MEMORY_BIT_QCOM>
 --     property.
 --
--- -   'Vulkan.Extensions.VK_KHR_maintenance5.BUFFER_USAGE_2_RAY_TRACING_BIT_NV'
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkBufferUsageFlagBits2KHR VK_BUFFER_USAGE_2_RAY_TRACING_BIT_NV>
 --     specifies that the buffer is suitable for use in
---     'Vulkan.Extensions.VK_NV_ray_tracing.cmdTraceRaysNV'.
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkCmdTraceRaysNV vkCmdTraceRaysNV>.
 --
 -- -   'BUFFER_USAGE_2_SHADER_BINDING_TABLE_BIT_KHR' specifies that the
 --     buffer is suitable for use as a
@@ -193,8 +189,8 @@ type BufferUsageFlags2 = BufferUsageFlagBits2
 -- -   'BUFFER_USAGE_2_VIDEO_ENCODE_SRC_BIT_KHR' is reserved for future
 --     use.
 --
--- -   'BUFFER_USAGE_2_EXECUTION_GRAPH_SCRATCH_BIT_AMDX' specifies that the
---     buffer /can/ be used for as scratch memory for
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkBufferUsageFlagBits2KHR VK_BUFFER_USAGE_2_EXECUTION_GRAPH_SCRATCH_BIT_AMDX>
+--     specifies that the buffer /can/ be used for as scratch memory for
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#executiongraphs execution graph dispatch>.
 --
 -- -   'BUFFER_USAGE_2_PREPROCESS_BUFFER_BIT_EXT' specifies that the buffer
@@ -210,15 +206,15 @@ type BufferUsageFlags2 = BufferUsageFlagBits2
 --     /can/ be used to
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#resources-micromaps create  objects>.
 --
--- -   'BUFFER_USAGE_2_COMPRESSED_DATA_DGF1_BIT_AMDX' specifies that the
---     buffer is suitable as storage space for
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkBufferUsageFlagBits2KHR VK_BUFFER_USAGE_2_COMPRESSED_DATA_DGF1_BIT_AMDX>
+--     specifies that the buffer is suitable as storage space for
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#dense-geometry-format Dense Geometry Format>
 --     data.
 --
--- -   'BUFFER_USAGE_2_DATA_GRAPH_FOREIGN_DESCRIPTOR_BIT_ARM' specifies
---     that the buffer is suitable to contain resource descriptors when
---     bound as a descriptor buffer in command buffers allocated from a
---     command pool that /can/ target foreign
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkBufferUsageFlagBits2KHR VK_BUFFER_USAGE_2_DATA_GRAPH_FOREIGN_DESCRIPTOR_BIT_ARM>
+--     specifies that the buffer is suitable to contain resource
+--     descriptors when bound as a descriptor buffer in command buffers
+--     allocated from a command pool that /can/ target foreign
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#graphs-processing-engines data graph processing engines>.
 --
 -- -   'BUFFER_USAGE_2_MEMORY_DECOMPRESSION_BIT_EXT' specifies that the
@@ -265,11 +261,11 @@ pattern BUFFER_USAGE_2_VERTEX_BUFFER_BIT = BufferUsageFlagBits2 0x00000000000000
 -- No documentation found for Nested "VkBufferUsageFlagBits2" "VK_BUFFER_USAGE_2_INDIRECT_BUFFER_BIT"
 pattern BUFFER_USAGE_2_INDIRECT_BUFFER_BIT = BufferUsageFlagBits2 0x0000000000000100
 
--- No documentation found for Nested "VkBufferUsageFlagBits2" "VK_BUFFER_USAGE_2_MICROMAP_STORAGE_BIT_EXT"
-pattern BUFFER_USAGE_2_MICROMAP_STORAGE_BIT_EXT = BufferUsageFlagBits2 0x0000000001000000
+-- No documentation found for Nested "VkBufferUsageFlagBits2" "VK_BUFFER_USAGE_2_PREPROCESS_BUFFER_BIT_EXT"
+pattern BUFFER_USAGE_2_PREPROCESS_BUFFER_BIT_EXT = BufferUsageFlagBits2 0x0000000080000000
 
--- No documentation found for Nested "VkBufferUsageFlagBits2" "VK_BUFFER_USAGE_2_MICROMAP_BUILD_INPUT_READ_ONLY_BIT_EXT"
-pattern BUFFER_USAGE_2_MICROMAP_BUILD_INPUT_READ_ONLY_BIT_EXT = BufferUsageFlagBits2 0x0000000000800000
+-- No documentation found for Nested "VkBufferUsageFlagBits2" "VK_BUFFER_USAGE_2_MEMORY_DECOMPRESSION_BIT_EXT"
+pattern BUFFER_USAGE_2_MEMORY_DECOMPRESSION_BIT_EXT = BufferUsageFlagBits2 0x0000000100000000
 
 -- No documentation found for Nested "VkBufferUsageFlagBits2" "VK_BUFFER_USAGE_2_PUSH_DESCRIPTORS_DESCRIPTOR_BUFFER_BIT_EXT"
 pattern BUFFER_USAGE_2_PUSH_DESCRIPTORS_DESCRIPTOR_BUFFER_BIT_EXT = BufferUsageFlagBits2 0x0000000004000000
@@ -310,26 +306,14 @@ pattern BUFFER_USAGE_2_SHADER_BINDING_TABLE_BIT_KHR = BufferUsageFlagBits2 0x000
 -- No documentation found for Nested "VkBufferUsageFlagBits2" "VK_BUFFER_USAGE_2_CONDITIONAL_RENDERING_BIT_EXT"
 pattern BUFFER_USAGE_2_CONDITIONAL_RENDERING_BIT_EXT = BufferUsageFlagBits2 0x0000000000000200
 
--- No documentation found for Nested "VkBufferUsageFlagBits2" "VK_BUFFER_USAGE_2_PREPROCESS_BUFFER_BIT_EXT"
-pattern BUFFER_USAGE_2_PREPROCESS_BUFFER_BIT_EXT = BufferUsageFlagBits2 0x0000000080000000
+-- No documentation found for Nested "VkBufferUsageFlagBits2" "VK_BUFFER_USAGE_2_MICROMAP_STORAGE_BIT_EXT"
+pattern BUFFER_USAGE_2_MICROMAP_STORAGE_BIT_EXT = BufferUsageFlagBits2 0x0000000001000000
 
--- No documentation found for Nested "VkBufferUsageFlagBits2" "VK_BUFFER_USAGE_2_MEMORY_DECOMPRESSION_BIT_EXT"
-pattern BUFFER_USAGE_2_MEMORY_DECOMPRESSION_BIT_EXT = BufferUsageFlagBits2 0x0000000100000000
-
--- No documentation found for Nested "VkBufferUsageFlagBits2" "VK_BUFFER_USAGE_2_TILE_MEMORY_BIT_QCOM"
-pattern BUFFER_USAGE_2_TILE_MEMORY_BIT_QCOM = BufferUsageFlagBits2 0x0000000008000000
-
--- No documentation found for Nested "VkBufferUsageFlagBits2" "VK_BUFFER_USAGE_2_DATA_GRAPH_FOREIGN_DESCRIPTOR_BIT_ARM"
-pattern BUFFER_USAGE_2_DATA_GRAPH_FOREIGN_DESCRIPTOR_BIT_ARM = BufferUsageFlagBits2 0x0000000020000000
-
--- No documentation found for Nested "VkBufferUsageFlagBits2" "VK_BUFFER_USAGE_2_COMPRESSED_DATA_DGF1_BIT_AMDX"
-pattern BUFFER_USAGE_2_COMPRESSED_DATA_DGF1_BIT_AMDX = BufferUsageFlagBits2 0x0000000200000000
+-- No documentation found for Nested "VkBufferUsageFlagBits2" "VK_BUFFER_USAGE_2_MICROMAP_BUILD_INPUT_READ_ONLY_BIT_EXT"
+pattern BUFFER_USAGE_2_MICROMAP_BUILD_INPUT_READ_ONLY_BIT_EXT = BufferUsageFlagBits2 0x0000000000800000
 
 -- No documentation found for Nested "VkBufferUsageFlagBits2" "VK_BUFFER_USAGE_2_DESCRIPTOR_HEAP_BIT_EXT"
 pattern BUFFER_USAGE_2_DESCRIPTOR_HEAP_BIT_EXT = BufferUsageFlagBits2 0x0000000010000000
-
--- No documentation found for Nested "VkBufferUsageFlagBits2" "VK_BUFFER_USAGE_2_EXECUTION_GRAPH_SCRATCH_BIT_AMDX"
-pattern BUFFER_USAGE_2_EXECUTION_GRAPH_SCRATCH_BIT_AMDX = BufferUsageFlagBits2 0x0000000002000000
 
 -- No documentation found for Nested "VkBufferUsageFlagBits2" "VK_BUFFER_USAGE_2_SHADER_DEVICE_ADDRESS_BIT"
 pattern BUFFER_USAGE_2_SHADER_DEVICE_ADDRESS_BIT = BufferUsageFlagBits2 0x0000000000020000
@@ -379,12 +363,12 @@ showTableBufferUsageFlagBits2 =
     , "INDIRECT_BUFFER_BIT"
     )
   ,
-    ( BUFFER_USAGE_2_MICROMAP_STORAGE_BIT_EXT
-    , "MICROMAP_STORAGE_BIT_EXT"
+    ( BUFFER_USAGE_2_PREPROCESS_BUFFER_BIT_EXT
+    , "PREPROCESS_BUFFER_BIT_EXT"
     )
   ,
-    ( BUFFER_USAGE_2_MICROMAP_BUILD_INPUT_READ_ONLY_BIT_EXT
-    , "MICROMAP_BUILD_INPUT_READ_ONLY_BIT_EXT"
+    ( BUFFER_USAGE_2_MEMORY_DECOMPRESSION_BIT_EXT
+    , "MEMORY_DECOMPRESSION_BIT_EXT"
     )
   ,
     ( BUFFER_USAGE_2_PUSH_DESCRIPTORS_DESCRIPTOR_BUFFER_BIT_EXT
@@ -439,32 +423,16 @@ showTableBufferUsageFlagBits2 =
     , "CONDITIONAL_RENDERING_BIT_EXT"
     )
   ,
-    ( BUFFER_USAGE_2_PREPROCESS_BUFFER_BIT_EXT
-    , "PREPROCESS_BUFFER_BIT_EXT"
+    ( BUFFER_USAGE_2_MICROMAP_STORAGE_BIT_EXT
+    , "MICROMAP_STORAGE_BIT_EXT"
     )
   ,
-    ( BUFFER_USAGE_2_MEMORY_DECOMPRESSION_BIT_EXT
-    , "MEMORY_DECOMPRESSION_BIT_EXT"
-    )
-  ,
-    ( BUFFER_USAGE_2_TILE_MEMORY_BIT_QCOM
-    , "TILE_MEMORY_BIT_QCOM"
-    )
-  ,
-    ( BUFFER_USAGE_2_DATA_GRAPH_FOREIGN_DESCRIPTOR_BIT_ARM
-    , "DATA_GRAPH_FOREIGN_DESCRIPTOR_BIT_ARM"
-    )
-  ,
-    ( BUFFER_USAGE_2_COMPRESSED_DATA_DGF1_BIT_AMDX
-    , "COMPRESSED_DATA_DGF1_BIT_AMDX"
+    ( BUFFER_USAGE_2_MICROMAP_BUILD_INPUT_READ_ONLY_BIT_EXT
+    , "MICROMAP_BUILD_INPUT_READ_ONLY_BIT_EXT"
     )
   ,
     ( BUFFER_USAGE_2_DESCRIPTOR_HEAP_BIT_EXT
     , "DESCRIPTOR_HEAP_BIT_EXT"
-    )
-  ,
-    ( BUFFER_USAGE_2_EXECUTION_GRAPH_SCRATCH_BIT_AMDX
-    , "EXECUTION_GRAPH_SCRATCH_BIT_AMDX"
     )
   ,
     ( BUFFER_USAGE_2_SHADER_DEVICE_ADDRESS_BIT

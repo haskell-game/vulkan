@@ -426,7 +426,7 @@ foreign import ccall
 --
 -- -   #VUID-vkGetImageSubresourceLayout2-image-09434# If @image@ was
 --     created with the
---     'Vulkan.Core11.Enums.ExternalMemoryHandleTypeFlagBits.EXTERNAL_MEMORY_HANDLE_TYPE_ANDROID_HARDWARE_BUFFER_BIT_ANDROID'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkExternalMemoryHandleTypeFlagBitsKHR VK_EXTERNAL_MEMORY_HANDLE_TYPE_ANDROID_HARDWARE_BUFFER_BIT_ANDROID>
 --     external memory handle type, then @image@ /must/ be bound to memory
 --
 -- -   #VUID-vkGetImageSubresourceLayout2-tiling-09435# If the @tiling@ of
@@ -663,7 +663,7 @@ instance Zero BufferUsageFlags2CreateInfo where
 --
 --     -   'Vulkan.Extensions.VK_KHR_ray_tracing_pipeline.RayTracingPipelineCreateInfoKHR'
 --
---     -   'Vulkan.Extensions.VK_NV_ray_tracing.RayTracingPipelineCreateInfoNV'
+--     -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkRayTracingPipelineCreateInfoNV VkRayTracingPipelineCreateInfoNV>
 --
 -- = See Also
 --

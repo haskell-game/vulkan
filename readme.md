@@ -465,9 +465,11 @@ There exists a package to build some example programs in the
 
 ## Current Status
 
-All the core Vulkan 1.0, 1.1, 1.2, and 1.3 functionality is here as well as all the
-extensions, with the exception of the video extensions listed below which are
-currently disabled in the generator:
+All the core Vulkan 1.0, 1.1, 1.2, 1.3 and 1.4 functionality is here, as well as
+the `KHR` and `EXT` extensions. Extensions from other vendors are not generated.
+Please open an issue if you need one of them.
+
+The video extensions listed below are also disabled in the generator:
 
 - `VK_KHR_video_queue`
 - `VK_KHR_video_decode_queue`
@@ -479,7 +481,7 @@ currently disabled in the generator:
 - `VK_KHR_video_encode_h265`, `VK_EXT_video_encode_h265`
 - `VK_KHR_video_maintenance1`
 
-The list is maintained in `forceDisabledExtensions` in
+The lists are `forceDisabledExtensions` and `enabledVulkanVendors` in
 [`generate-new/src/Bespoke.hs`](./generate-new/src/Bespoke.hs).
 
 This is currently a 64 bit only library.

@@ -139,10 +139,12 @@ module Vulkan.Extensions.VK_KHR_external_memory_win32  ( ExportMemoryWin32Handle
                                                        , ImportMemoryWin32HandleInfoKHR
                                                        , MemoryGetWin32HandleInfoKHR
                                                        , MemoryWin32HandlePropertiesKHR
+                                                       , HANDLE
                                                        ) where
 
 import Vulkan.CStruct (FromCStruct)
 import Vulkan.CStruct (ToCStruct)
+import Foreign.Ptr (Ptr)
 import Data.Kind (Type)
 
 data ExportMemoryWin32HandleInfoKHR
@@ -175,4 +177,7 @@ instance ToCStruct MemoryWin32HandlePropertiesKHR
 instance Show MemoryWin32HandlePropertiesKHR
 
 instance FromCStruct MemoryWin32HandlePropertiesKHR
+
+
+type HANDLE = Ptr ()
 

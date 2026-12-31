@@ -168,7 +168,7 @@ getPhysicalDeviceExternalBufferProperties physicalDevice
 -- 'ExternalBufferProperties', 'ExternalImageFormatProperties',
 -- 'Vulkan.Core11.Enums.ExternalMemoryFeatureFlagBits.ExternalMemoryFeatureFlags',
 -- 'Vulkan.Core11.Enums.ExternalMemoryHandleTypeFlagBits.ExternalMemoryHandleTypeFlags',
--- 'Vulkan.Extensions.VK_ARM_tensors.ExternalTensorPropertiesARM'
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkExternalTensorPropertiesARM VkExternalTensorPropertiesARM>
 data ExternalMemoryProperties = ExternalMemoryProperties
   { -- | @externalMemoryFeatures@ is a bitmask of
     -- 'Vulkan.Core11.Enums.ExternalMemoryFeatureFlagBits.ExternalMemoryFeatureFlagBits'

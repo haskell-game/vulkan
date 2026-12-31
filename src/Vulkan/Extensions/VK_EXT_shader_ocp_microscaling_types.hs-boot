@@ -87,17 +87,17 @@
 -- is supported:
 --
 -- -   Extending
---     'Vulkan.Extensions.VK_NV_cooperative_vector.ComponentTypeKHR':
+--     'Vulkan.Extensions.VK_KHR_cooperative_matrix.ComponentTypeKHR':
 --
---     -   'Vulkan.Extensions.VK_NV_cooperative_vector.COMPONENT_TYPE_FLOAT4_E2M1_EXT'
+--     -   'Vulkan.Extensions.VK_KHR_cooperative_matrix.COMPONENT_TYPE_FLOAT4_E2M1_EXT'
 --
---     -   'Vulkan.Extensions.VK_NV_cooperative_vector.COMPONENT_TYPE_FLOAT6_E2M3_EXT'
+--     -   'Vulkan.Extensions.VK_KHR_cooperative_matrix.COMPONENT_TYPE_FLOAT6_E2M3_EXT'
 --
---     -   'Vulkan.Extensions.VK_NV_cooperative_vector.COMPONENT_TYPE_FLOAT6_E3M2_EXT'
+--     -   'Vulkan.Extensions.VK_KHR_cooperative_matrix.COMPONENT_TYPE_FLOAT6_E3M2_EXT'
 --
---     -   'Vulkan.Extensions.VK_NV_cooperative_vector.COMPONENT_TYPE_FLOAT8_UNSIGNED_E8M0_EXT'
+--     -   'Vulkan.Extensions.VK_KHR_cooperative_matrix.COMPONENT_TYPE_FLOAT8_UNSIGNED_E8M0_EXT'
 --
---     -   'Vulkan.Extensions.VK_NV_cooperative_vector.COMPONENT_TYPE_MXINT8_EXT'
+--     -   'Vulkan.Extensions.VK_KHR_cooperative_matrix.COMPONENT_TYPE_MXINT8_EXT'
 --
 -- == New SPIR-V Capabilities
 --

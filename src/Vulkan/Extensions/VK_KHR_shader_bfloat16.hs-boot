@@ -101,9 +101,9 @@
 -- is supported:
 --
 -- -   Extending
---     'Vulkan.Extensions.VK_NV_cooperative_vector.ComponentTypeKHR':
+--     'Vulkan.Extensions.VK_KHR_cooperative_matrix.ComponentTypeKHR':
 --
---     -   'Vulkan.Extensions.VK_NV_cooperative_vector.COMPONENT_TYPE_BFLOAT16_KHR'
+--     -   'Vulkan.Extensions.VK_KHR_cooperative_matrix.COMPONENT_TYPE_BFLOAT16_KHR'
 --
 -- == New SPIR-V Capabilities
 --

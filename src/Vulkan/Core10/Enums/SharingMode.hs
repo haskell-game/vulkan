@@ -133,7 +133,7 @@ import GHC.Show (Show(showsPrec))
 -- 'Vulkan.Core10.Image.ImageCreateInfo',
 -- 'Vulkan.Extensions.VK_EXT_image_drm_format_modifier.PhysicalDeviceImageDrmFormatModifierInfoEXT',
 -- 'Vulkan.Extensions.VK_KHR_swapchain.SwapchainCreateInfoKHR',
--- 'Vulkan.Extensions.VK_ARM_tensors.TensorCreateInfoARM'
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkTensorCreateInfoARM VkTensorCreateInfoARM>
 newtype SharingMode = SharingMode Int32
   deriving newtype (Eq, Ord, Storable, Zero)
 

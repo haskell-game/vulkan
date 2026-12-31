@@ -289,7 +289,7 @@ bindImageMemory2 device bindInfos = liftIO . evalContT $ do
 --
 -- -   #VUID-VkBindBufferMemoryInfo-None-10739# If @memory@ was not
 --     allocated from a memory heap with the
---     'Vulkan.Core10.Enums.MemoryHeapFlagBits.MEMORY_HEAP_TILE_MEMORY_BIT_QCOM'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkMemoryHeapFlagBits VK_MEMORY_HEAP_TILE_MEMORY_BIT_QCOM>
 --     property set, @memoryOffset@ /must/ be an integer multiple of the
 --     @alignment@ member of the
 --     'Vulkan.Core10.MemoryManagement.MemoryRequirements' structure
@@ -299,17 +299,16 @@ bindImageMemory2 device bindInfos = liftIO . evalContT $ do
 --
 -- -   #VUID-VkBindBufferMemoryInfo-memory-10740# If @memory@ was allocated
 --     from a memory heap with the
---     'Vulkan.Core10.Enums.MemoryHeapFlagBits.MEMORY_HEAP_TILE_MEMORY_BIT_QCOM'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkMemoryHeapFlagBits VK_MEMORY_HEAP_TILE_MEMORY_BIT_QCOM>
 --     property set, @memoryOffset@ /must/ be an integer multiple of the
---     @alignment@ member of the
---     'Vulkan.Extensions.VK_QCOM_tile_memory_heap.TileMemoryRequirementsQCOM'
---     structure returned from a call to
+--     @alignment@ member of the @VkTileMemoryRequirementsQCOM@ structure
+--     returned from a call to
 --     'Vulkan.Core10.MemoryManagement.getBufferMemoryRequirements' with
 --     @buffer@
 --
 -- -   #VUID-VkBindBufferMemoryInfo-None-10741# If @memory@ was not
 --     allocated from a memory heap with the
---     'Vulkan.Core10.Enums.MemoryHeapFlagBits.MEMORY_HEAP_TILE_MEMORY_BIT_QCOM'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkMemoryHeapFlagBits VK_MEMORY_HEAP_TILE_MEMORY_BIT_QCOM>
 --     property set, @size@ member of the
 --     'Vulkan.Core10.MemoryManagement.MemoryRequirements' structure
 --     returned from a call to
@@ -319,9 +318,8 @@ bindImageMemory2 device bindInfos = liftIO . evalContT $ do
 --
 -- -   #VUID-VkBindBufferMemoryInfo-memory-10742# If @memory@ was allocated
 --     from a memory heap with the
---     'Vulkan.Core10.Enums.MemoryHeapFlagBits.MEMORY_HEAP_TILE_MEMORY_BIT_QCOM'
---     property set, @size@ member of the
---     'Vulkan.Extensions.VK_QCOM_tile_memory_heap.TileMemoryRequirementsQCOM'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkMemoryHeapFlagBits VK_MEMORY_HEAP_TILE_MEMORY_BIT_QCOM>
+--     property set, @size@ member of the @VkTileMemoryRequirementsQCOM@
 --     structure returned from a call to
 --     'Vulkan.Core10.MemoryManagement.getBufferMemoryRequirements' with
 --     @buffer@ /must/ be less than or equal to the size of @memory@ minus
@@ -371,10 +369,10 @@ bindImageMemory2 device bindInfos = liftIO . evalContT $ do
 --
 -- -   #VUID-VkBindBufferMemoryInfo-buffer-01038# If @buffer@ was created
 --     with
---     'Vulkan.Extensions.VK_NV_dedicated_allocation.DedicatedAllocationBufferCreateInfoNV'::@dedicatedAllocation@
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDedicatedAllocationBufferCreateInfoNV VkDedicatedAllocationBufferCreateInfoNV>::@dedicatedAllocation@
 --     equal to 'Vulkan.Core10.FundamentalTypes.TRUE', @memory@ /must/ have
 --     been allocated with
---     'Vulkan.Extensions.VK_NV_dedicated_allocation.DedicatedAllocationMemoryAllocateInfoNV'::@buffer@
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDedicatedAllocationMemoryAllocateInfoNV VkDedicatedAllocationMemoryAllocateInfoNV>::@buffer@
 --     equal to a buffer handle created with identical creation parameters
 --     to @buffer@ and @memoryOffset@ /must/ be zero
 --
@@ -383,7 +381,7 @@ bindImageMemory2 device bindInfos = liftIO . evalContT $ do
 --     extension is not enabled,
 --     'Vulkan.Core10.DeviceInitialization.PhysicalDeviceProperties'::@apiVersion@
 --     is less than Vulkan 1.1, and @buffer@ was not created with
---     'Vulkan.Extensions.VK_NV_dedicated_allocation.DedicatedAllocationBufferCreateInfoNV'::@dedicatedAllocation@
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDedicatedAllocationBufferCreateInfoNV VkDedicatedAllocationBufferCreateInfoNV>::@dedicatedAllocation@
 --     equal to 'Vulkan.Core10.FundamentalTypes.TRUE', @memory@ /must/ not
 --     have been allocated dedicated for a specific buffer or image
 --
@@ -396,7 +394,7 @@ bindImageMemory2 device bindInfos = liftIO . evalContT $ do
 --
 -- -   #VUID-VkBindBufferMemoryInfo-memory-02985# If @memory@ was allocated
 --     by a memory import operation, that is not
---     'Vulkan.Extensions.VK_ANDROID_external_memory_android_hardware_buffer.ImportAndroidHardwareBufferInfoANDROID'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImportAndroidHardwareBufferInfoANDROID VkImportAndroidHardwareBufferInfoANDROID>
 --     with a non-@NULL@ @buffer@ value, the external handle type of the
 --     imported memory /must/ also have been set in
 --     'Vulkan.Core11.Promoted_From_VK_KHR_external_memory.ExternalMemoryBufferCreateInfo'::@handleTypes@
@@ -404,9 +402,9 @@ bindImageMemory2 device bindInfos = liftIO . evalContT $ do
 --
 -- -   #VUID-VkBindBufferMemoryInfo-memory-02986# If @memory@ was allocated
 --     with the
---     'Vulkan.Extensions.VK_ANDROID_external_memory_android_hardware_buffer.ImportAndroidHardwareBufferInfoANDROID'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImportAndroidHardwareBufferInfoANDROID VkImportAndroidHardwareBufferInfoANDROID>
 --     memory import operation with a non-@NULL@ @buffer@ value,
---     'Vulkan.Core11.Enums.ExternalMemoryHandleTypeFlagBits.EXTERNAL_MEMORY_HANDLE_TYPE_ANDROID_HARDWARE_BUFFER_BIT_ANDROID'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkExternalMemoryHandleTypeFlagBitsKHR VK_EXTERNAL_MEMORY_HANDLE_TYPE_ANDROID_HARDWARE_BUFFER_BIT_ANDROID>
 --     /must/ also have been set in
 --     'Vulkan.Core11.Promoted_From_VK_KHR_external_memory.ExternalMemoryBufferCreateInfo'::@handleTypes@
 --     when @buffer@ was created
@@ -430,10 +428,10 @@ bindImageMemory2 device bindInfos = liftIO . evalContT $ do
 --
 -- -   #VUID-VkBindBufferMemoryInfo-buffer-06408# If @buffer@ was created
 --     with
---     'Vulkan.Extensions.VK_FUCHSIA_buffer_collection.BufferCollectionBufferCreateInfoFUCHSIA'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkBufferCollectionBufferCreateInfoFUCHSIA VkBufferCollectionBufferCreateInfoFUCHSIA>
 --     chained to 'Vulkan.Core10.Buffer.BufferCreateInfo'::@pNext@,
 --     @memory@ /must/ be allocated with a
---     'Vulkan.Extensions.VK_FUCHSIA_buffer_collection.ImportMemoryBufferCollectionFUCHSIA'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImportMemoryBufferCollectionFUCHSIA VkImportMemoryBufferCollectionFUCHSIA>
 --     chained to 'Vulkan.Core10.Memory.MemoryAllocateInfo'::@pNext@
 --
 -- -   #VUID-VkBindBufferMemoryInfo-descriptorBufferCaptureReplay-08112# If
@@ -654,10 +652,10 @@ instance es ~ '[] => Zero (BindBufferMemoryInfo es) where
 --     'Vulkan.Core10.Enums.MemoryPropertyFlagBits.MEMORY_PROPERTY_PROTECTED_BIT'
 --
 -- -   #VUID-VkBindImageMemoryInfo-image-01050# If @image@ was created with
---     'Vulkan.Extensions.VK_NV_dedicated_allocation.DedicatedAllocationImageCreateInfoNV'::@dedicatedAllocation@
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDedicatedAllocationImageCreateInfoNV VkDedicatedAllocationImageCreateInfoNV>::@dedicatedAllocation@
 --     equal to 'Vulkan.Core10.FundamentalTypes.TRUE', @memory@ /must/ have
 --     been created with
---     'Vulkan.Extensions.VK_NV_dedicated_allocation.DedicatedAllocationMemoryAllocateInfoNV'::@image@
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDedicatedAllocationMemoryAllocateInfoNV VkDedicatedAllocationMemoryAllocateInfoNV>::@image@
 --     equal to an image handle created with identical creation parameters
 --     to @image@ and @memoryOffset@ /must/ be zero
 --
@@ -666,7 +664,7 @@ instance es ~ '[] => Zero (BindBufferMemoryInfo es) where
 --     extension is not enabled,
 --     'Vulkan.Core10.DeviceInitialization.PhysicalDeviceProperties'::@apiVersion@
 --     is less than Vulkan 1.1, and @image@ was not created with
---     'Vulkan.Extensions.VK_NV_dedicated_allocation.DedicatedAllocationImageCreateInfoNV'::@dedicatedAllocation@
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDedicatedAllocationImageCreateInfoNV VkDedicatedAllocationImageCreateInfoNV>::@dedicatedAllocation@
 --     equal to 'Vulkan.Core10.FundamentalTypes.TRUE', @memory@ /must/ not
 --     have been allocated dedicated for a specific buffer or image
 --
@@ -679,7 +677,7 @@ instance es ~ '[] => Zero (BindBufferMemoryInfo es) where
 --
 -- -   #VUID-VkBindImageMemoryInfo-memory-02989# If @memory@ was created by
 --     a memory import operation, that is not
---     'Vulkan.Extensions.VK_ANDROID_external_memory_android_hardware_buffer.ImportAndroidHardwareBufferInfoANDROID'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImportAndroidHardwareBufferInfoANDROID VkImportAndroidHardwareBufferInfoANDROID>
 --     with a non-@NULL@ @buffer@ value, the external handle type of the
 --     imported memory /must/ also have been set in
 --     'Vulkan.Core11.Promoted_From_VK_KHR_external_memory.ExternalMemoryImageCreateInfo'::@handleTypes@
@@ -687,9 +685,9 @@ instance es ~ '[] => Zero (BindBufferMemoryInfo es) where
 --
 -- -   #VUID-VkBindImageMemoryInfo-memory-02990# If @memory@ was created
 --     with the
---     'Vulkan.Extensions.VK_ANDROID_external_memory_android_hardware_buffer.ImportAndroidHardwareBufferInfoANDROID'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImportAndroidHardwareBufferInfoANDROID VkImportAndroidHardwareBufferInfoANDROID>
 --     memory import operation with a non-@NULL@ @buffer@ value,
---     'Vulkan.Core11.Enums.ExternalMemoryHandleTypeFlagBits.EXTERNAL_MEMORY_HANDLE_TYPE_ANDROID_HARDWARE_BUFFER_BIT_ANDROID'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkExternalMemoryHandleTypeFlagBitsKHR VK_EXTERNAL_MEMORY_HANDLE_TYPE_ANDROID_HARDWARE_BUFFER_BIT_ANDROID>
 --     /must/ also have been set in
 --     'Vulkan.Core11.Promoted_From_VK_KHR_external_memory.ExternalMemoryImageCreateInfo'::@handleTypes@
 --     when @image@ was created
@@ -713,7 +711,7 @@ instance es ~ '[] => Zero (BindBufferMemoryInfo es) where
 --     'Vulkan.Core11.Promoted_From_VK_KHR_sampler_ycbcr_conversion.BindImagePlaneMemoryInfo'
 --     structure, and @memory@ was not allocated from a memory heap with
 --     the
---     'Vulkan.Core10.Enums.MemoryHeapFlagBits.MEMORY_HEAP_TILE_MEMORY_BIT_QCOM'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkMemoryHeapFlagBits VK_MEMORY_HEAP_TILE_MEMORY_BIT_QCOM>
 --     property set, then @memory@ /must/ have been allocated using one of
 --     the memory types allowed in the @memoryTypeBits@ member of the
 --     'Vulkan.Core10.MemoryManagement.MemoryRequirements' structure
@@ -726,7 +724,7 @@ instance es ~ '[] => Zero (BindBufferMemoryInfo es) where
 --     'Vulkan.Core11.Promoted_From_VK_KHR_sampler_ycbcr_conversion.BindImagePlaneMemoryInfo'
 --     structure, and @memory@ was not allocated from a memory heap with
 --     the
---     'Vulkan.Core10.Enums.MemoryHeapFlagBits.MEMORY_HEAP_TILE_MEMORY_BIT_QCOM'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkMemoryHeapFlagBits VK_MEMORY_HEAP_TILE_MEMORY_BIT_QCOM>
 --     property set, then @memoryOffset@ /must/ be an integer multiple of
 --     the @alignment@ member of the
 --     'Vulkan.Core10.MemoryManagement.MemoryRequirements' structure
@@ -739,7 +737,7 @@ instance es ~ '[] => Zero (BindBufferMemoryInfo es) where
 --     'Vulkan.Core11.Promoted_From_VK_KHR_sampler_ycbcr_conversion.BindImagePlaneMemoryInfo'
 --     structure, and @memory@ was not allocated from a memory heap with
 --     the
---     'Vulkan.Core10.Enums.MemoryHeapFlagBits.MEMORY_HEAP_TILE_MEMORY_BIT_QCOM'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkMemoryHeapFlagBits VK_MEMORY_HEAP_TILE_MEMORY_BIT_QCOM>
 --     property set, then the difference of the size of @memory@ and
 --     @memoryOffset@ /must/ be greater than or equal to the @size@ member
 --     of the 'Vulkan.Core10.MemoryManagement.MemoryRequirements' structure
@@ -751,10 +749,9 @@ instance es ~ '[] => Zero (BindBufferMemoryInfo es) where
 --     not include a
 --     'Vulkan.Core11.Promoted_From_VK_KHR_sampler_ycbcr_conversion.BindImagePlaneMemoryInfo'
 --     structure, and @memory@ was allocated from a memory heap with the
---     'Vulkan.Core10.Enums.MemoryHeapFlagBits.MEMORY_HEAP_TILE_MEMORY_BIT_QCOM'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkMemoryHeapFlagBits VK_MEMORY_HEAP_TILE_MEMORY_BIT_QCOM>
 --     property set, then @memoryOffset@ /must/ be an integer multiple of
---     the @alignment@ member of the
---     'Vulkan.Extensions.VK_QCOM_tile_memory_heap.TileMemoryRequirementsQCOM'
+--     the @alignment@ member of the @VkTileMemoryRequirementsQCOM@
 --     structure returned from a call to
 --     'Vulkan.Core11.Promoted_From_VK_KHR_get_memory_requirements2.getImageMemoryRequirements2'
 --     with @image@
@@ -763,10 +760,9 @@ instance es ~ '[] => Zero (BindBufferMemoryInfo es) where
 --     not include a
 --     'Vulkan.Core11.Promoted_From_VK_KHR_sampler_ycbcr_conversion.BindImagePlaneMemoryInfo'
 --     structure, and @memory@ was allocated from a memory heap with the
---     'Vulkan.Core10.Enums.MemoryHeapFlagBits.MEMORY_HEAP_TILE_MEMORY_BIT_QCOM'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkMemoryHeapFlagBits VK_MEMORY_HEAP_TILE_MEMORY_BIT_QCOM>
 --     property set, then @size@ member of the
---     'Vulkan.Extensions.VK_QCOM_tile_memory_heap.TileMemoryRequirementsQCOM'
---     structure returned from a call to
+--     @VkTileMemoryRequirementsQCOM@ structure returned from a call to
 --     'Vulkan.Core11.Promoted_From_VK_KHR_get_memory_requirements2.getImageMemoryRequirements2'
 --     with @image@ /must/ be less than or equal to the size of @memory@
 --     minus @memoryOffset@

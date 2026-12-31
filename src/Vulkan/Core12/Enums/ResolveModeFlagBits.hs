@@ -7,7 +7,6 @@ module Vulkan.Core12.Enums.ResolveModeFlagBits  ( ResolveModeFlags
                                                                      , RESOLVE_MODE_MIN_BIT
                                                                      , RESOLVE_MODE_MAX_BIT
                                                                      , RESOLVE_MODE_CUSTOM_BIT_EXT
-                                                                     , RESOLVE_MODE_EXTERNAL_FORMAT_DOWNSAMPLE_BIT_ANDROID
                                                                      , ..
                                                                      )
                                                 ) where
@@ -44,20 +43,20 @@ type ResolveModeFlags = ResolveModeFlagBits
 -- -   'RESOLVE_MODE_MAX_BIT' specifies that result of the resolve
 --     operation is the maximum of the sample values.
 --
--- -   'RESOLVE_MODE_EXTERNAL_FORMAT_DOWNSAMPLE_BIT_ANDROID' specifies that
---     rather than a multisample resolve, a single sampled color attachment
---     will be downsampled into a Y′CBCR format image specified by an
---     external Android format. Unlike other resolve modes, implementations
---     can resolve multiple times during rendering, or even bypass writing
---     to the color attachment altogether, as long as the final value is
---     resolved to the resolve attachment. Values in the G, B, and R
---     channels of the color attachment will be written to the Y, CB, and
---     CR channels of the external format image, respectively. Chroma
---     values are calculated as if sampling with a linear filter from the
---     color attachment at full rate, at the location the chroma values sit
---     according to
---     'Vulkan.Extensions.VK_ANDROID_external_format_resolve.PhysicalDeviceExternalFormatResolvePropertiesANDROID'::@externalFormatResolveChromaOffsetX@,
---     'Vulkan.Extensions.VK_ANDROID_external_format_resolve.PhysicalDeviceExternalFormatResolvePropertiesANDROID'::@externalFormatResolveChromaOffsetY@,
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkResolveModeFlagBitsKHR VK_RESOLVE_MODE_EXTERNAL_FORMAT_DOWNSAMPLE_BIT_ANDROID>
+--     specifies that rather than a multisample resolve, a single sampled
+--     color attachment will be downsampled into a Y′CBCR format image
+--     specified by an external Android format. Unlike other resolve modes,
+--     implementations can resolve multiple times during rendering, or even
+--     bypass writing to the color attachment altogether, as long as the
+--     final value is resolved to the resolve attachment. Values in the G,
+--     B, and R channels of the color attachment will be written to the Y,
+--     CB, and CR channels of the external format image, respectively.
+--     Chroma values are calculated as if sampling with a linear filter
+--     from the color attachment at full rate, at the location the chroma
+--     values sit according to
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPhysicalDeviceExternalFormatResolvePropertiesANDROID VkPhysicalDeviceExternalFormatResolvePropertiesANDROID>::@externalFormatResolveChromaOffsetX@,
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPhysicalDeviceExternalFormatResolvePropertiesANDROID VkPhysicalDeviceExternalFormatResolvePropertiesANDROID>::@externalFormatResolveChromaOffsetY@,
 --     and the chroma sample rate of the resolved image.
 --
 -- -   'RESOLVE_MODE_CUSTOM_BIT_EXT' specifies that the attachment will be
@@ -88,9 +87,9 @@ type ResolveModeFlags = ResolveModeFlagBits
 -- @VK_*@/RESOLVE/{SKIP,ENABLE}_TRANSFER_FUNCTION_BIT_KHR flag usage.
 --
 -- No range compression or Y′CBCR model conversion is performed by
--- 'RESOLVE_MODE_EXTERNAL_FORMAT_DOWNSAMPLE_BIT_ANDROID'; applications have
--- to do these conversions themselves. Value outputs are expected to match
--- those that would be read through a
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkResolveModeFlagBitsKHR VK_RESOLVE_MODE_EXTERNAL_FORMAT_DOWNSAMPLE_BIT_ANDROID>;
+-- applications have to do these conversions themselves. Value outputs are
+-- expected to match those that would be read through a
 -- <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#textures-sampler-YCbCr-conversion-modelconversion Y′CBCR sampler using >.
 -- The color space that the values should be in is defined by the platform
 -- and is not exposed via Vulkan.
@@ -124,9 +123,6 @@ pattern RESOLVE_MODE_MAX_BIT = ResolveModeFlagBits 0x00000008
 -- No documentation found for Nested "VkResolveModeFlagBits" "VK_RESOLVE_MODE_CUSTOM_BIT_EXT"
 pattern RESOLVE_MODE_CUSTOM_BIT_EXT = ResolveModeFlagBits 0x00000020
 
--- No documentation found for Nested "VkResolveModeFlagBits" "VK_RESOLVE_MODE_EXTERNAL_FORMAT_DOWNSAMPLE_BIT_ANDROID"
-pattern RESOLVE_MODE_EXTERNAL_FORMAT_DOWNSAMPLE_BIT_ANDROID = ResolveModeFlagBits 0x00000010
-
 conNameResolveModeFlagBits :: String
 conNameResolveModeFlagBits = "ResolveModeFlagBits"
 
@@ -143,10 +139,9 @@ showTableResolveModeFlagBits =
   , (RESOLVE_MODE_AVERAGE_BIT, "AVERAGE_BIT")
   , (RESOLVE_MODE_MIN_BIT, "MIN_BIT")
   , (RESOLVE_MODE_MAX_BIT, "MAX_BIT")
-  , (RESOLVE_MODE_CUSTOM_BIT_EXT, "CUSTOM_BIT_EXT")
   ,
-    ( RESOLVE_MODE_EXTERNAL_FORMAT_DOWNSAMPLE_BIT_ANDROID
-    , "EXTERNAL_FORMAT_DOWNSAMPLE_BIT_ANDROID"
+    ( RESOLVE_MODE_CUSTOM_BIT_EXT
+    , "CUSTOM_BIT_EXT"
     )
   ]
 

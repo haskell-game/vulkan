@@ -78,8 +78,6 @@ import Vulkan.Core10.Handles (Device_T)
 import Vulkan.CStruct.Extends (Extends)
 import Vulkan.CStruct.Extends (Extendss)
 import Vulkan.CStruct.Extends (Extensible(..))
-import {-# SOURCE #-} Vulkan.Extensions.VK_ANDROID_external_memory_android_hardware_buffer (ExternalFormatANDROID)
-import {-# SOURCE #-} Vulkan.Extensions.VK_QNX_external_memory_screen_buffer (ExternalFormatQNX)
 import Vulkan.Core10.Enums.Filter (Filter)
 import Vulkan.Core10.Enums.Format (Format)
 import Vulkan.Core10.Enums.ImageAspectFlagBits (ImageAspectFlagBits)
@@ -91,7 +89,6 @@ import Vulkan.Core10.Enums.Result (Result)
 import Vulkan.Core10.Enums.Result (Result(..))
 import Vulkan.Core11.Handles (SamplerYcbcrConversion)
 import Vulkan.Core11.Handles (SamplerYcbcrConversion(..))
-import {-# SOURCE #-} Vulkan.Extensions.VK_QCOM_ycbcr_degamma (SamplerYcbcrConversionYcbcrDegammaCreateInfoQCOM)
 import Vulkan.Core11.Enums.SamplerYcbcrModelConversion (SamplerYcbcrModelConversion)
 import Vulkan.Core11.Enums.SamplerYcbcrRange (SamplerYcbcrRange)
 import Vulkan.CStruct.Extends (SomeStruct)
@@ -378,7 +375,7 @@ instance Zero SamplerYcbcrConversionInfo where
 -- 'Vulkan.Core10.FundamentalTypes.TRUE'.
 --
 -- If the @pNext@ chain includes a
--- 'Vulkan.Extensions.VK_ANDROID_external_memory_android_hardware_buffer.ExternalFormatANDROID'
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkExternalFormatANDROID VkExternalFormatANDROID>
 -- structure with non-zero @externalFormat@ member, the sampler Y′CBCR
 -- conversion object represents an /external format conversion/, and
 -- @format@ /must/ be 'Vulkan.Core10.Enums.Format.FORMAT_UNDEFINED'. Such
@@ -489,25 +486,25 @@ instance Zero SamplerYcbcrConversionInfo where
 --
 -- -   #VUID-VkSamplerYcbcrConversionCreateInfo-pNext-09207# If the @pNext@
 --     chain includes a
---     'Vulkan.Extensions.VK_QCOM_ycbcr_degamma.SamplerYcbcrConversionYcbcrDegammaCreateInfoQCOM'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkSamplerYcbcrConversionYcbcrDegammaCreateInfoQCOM VkSamplerYcbcrConversionYcbcrDegammaCreateInfoQCOM>
 --     structure, and if the
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#features-ycbcrDegamma ycbcrDegamma>
 --     feature is not enabled, then
---     'Vulkan.Extensions.VK_QCOM_ycbcr_degamma.SamplerYcbcrConversionYcbcrDegammaCreateInfoQCOM'::@enableYDegamma@
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkSamplerYcbcrConversionYcbcrDegammaCreateInfoQCOM VkSamplerYcbcrConversionYcbcrDegammaCreateInfoQCOM>::@enableYDegamma@
 --     /must/ be 'Vulkan.Core10.FundamentalTypes.FALSE'
 --
 -- -   #VUID-VkSamplerYcbcrConversionCreateInfo-pNext-09208# If the @pNext@
 --     chain includes a
---     'Vulkan.Extensions.VK_QCOM_ycbcr_degamma.SamplerYcbcrConversionYcbcrDegammaCreateInfoQCOM'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkSamplerYcbcrConversionYcbcrDegammaCreateInfoQCOM VkSamplerYcbcrConversionYcbcrDegammaCreateInfoQCOM>
 --     structure, and if the
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#features-ycbcrDegamma ycbcrDegamma>
 --     feature is not enabled, then
---     'Vulkan.Extensions.VK_QCOM_ycbcr_degamma.SamplerYcbcrConversionYcbcrDegammaCreateInfoQCOM'::@enableCbCrDegamma@
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkSamplerYcbcrConversionYcbcrDegammaCreateInfoQCOM VkSamplerYcbcrConversionYcbcrDegammaCreateInfoQCOM>::@enableCbCrDegamma@
 --     /must/ be 'Vulkan.Core10.FundamentalTypes.FALSE'
 --
 -- -   #VUID-VkSamplerYcbcrConversionCreateInfo-pNext-09209# If the @pNext@
 --     chain includes a
---     'Vulkan.Extensions.VK_QCOM_ycbcr_degamma.SamplerYcbcrConversionYcbcrDegammaCreateInfoQCOM'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkSamplerYcbcrConversionYcbcrDegammaCreateInfoQCOM VkSamplerYcbcrConversionYcbcrDegammaCreateInfoQCOM>
 --     structure, @format@ /must/ be a format with 8-bit R, G, and B
 --     components
 --
@@ -520,11 +517,11 @@ instance Zero SamplerYcbcrConversionInfo where
 -- -   #VUID-VkSamplerYcbcrConversionCreateInfo-pNext-pNext# Each @pNext@
 --     member of any structure (including this one) in the @pNext@ chain
 --     /must/ be either @NULL@ or a pointer to a valid instance of
---     'Vulkan.Extensions.VK_ANDROID_external_memory_android_hardware_buffer.ExternalFormatANDROID',
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkExternalFormatANDROID VkExternalFormatANDROID>,
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkExternalFormatOHOS VkExternalFormatOHOS>,
---     'Vulkan.Extensions.VK_QNX_external_memory_screen_buffer.ExternalFormatQNX',
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkExternalFormatQNX VkExternalFormatQNX>,
 --     or
---     'Vulkan.Extensions.VK_QCOM_ycbcr_degamma.SamplerYcbcrConversionYcbcrDegammaCreateInfoQCOM'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkSamplerYcbcrConversionYcbcrDegammaCreateInfoQCOM VkSamplerYcbcrConversionYcbcrDegammaCreateInfoQCOM>
 --
 -- -   #VUID-VkSamplerYcbcrConversionCreateInfo-sType-unique# The @sType@
 --     value of each structure in the @pNext@ chain /must/ be unique
@@ -625,9 +622,6 @@ instance Extensible SamplerYcbcrConversionCreateInfo where
   getNext SamplerYcbcrConversionCreateInfo{..} = next
   extends :: forall e b proxy. Typeable e => proxy e -> (Extends SamplerYcbcrConversionCreateInfo e => b) -> Maybe b
   extends _ f
-    | Just Refl <- eqT @e @SamplerYcbcrConversionYcbcrDegammaCreateInfoQCOM = Just f
-    | Just Refl <- eqT @e @ExternalFormatQNX = Just f
-    | Just Refl <- eqT @e @ExternalFormatANDROID = Just f
     | otherwise = Nothing
 
 instance ( Extendss SamplerYcbcrConversionCreateInfo es

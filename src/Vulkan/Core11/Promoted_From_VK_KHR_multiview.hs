@@ -308,7 +308,7 @@ instance Zero PhysicalDeviceMultiviewProperties where
 --
 -- A multiview subpass /can/ declare that its shaders will write per-view
 -- attributes for all views in a single invocation, by setting the
--- 'Vulkan.Core10.Enums.SubpassDescriptionFlagBits.SUBPASS_DESCRIPTION_PER_VIEW_ATTRIBUTES_BIT_NVX'
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkSubpassDescriptionFlagBits VK_SUBPASS_DESCRIPTION_PER_VIEW_ATTRIBUTES_BIT_NVX>
 -- bit in the subpass description. The only supported per-view attributes
 -- are position and viewport mask, and per-view position and viewport masks
 -- are written to output array variables decorated with @PositionPerViewNV@
@@ -334,7 +334,7 @@ instance Zero PhysicalDeviceMultiviewProperties where
 --
 -- Per-view attributes are all-or-nothing for a subpass. That is, all
 -- pipelines compiled against a subpass that includes the
--- 'Vulkan.Core10.Enums.SubpassDescriptionFlagBits.SUBPASS_DESCRIPTION_PER_VIEW_ATTRIBUTES_BIT_NVX'
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkSubpassDescriptionFlagBits VK_SUBPASS_DESCRIPTION_PER_VIEW_ATTRIBUTES_BIT_NVX>
 -- bit /must/ write per-view attributes to the @*PerViewNV[]@ shader
 -- outputs, in addition to the non-per-view (e.g. @Position@) outputs.
 -- Pipelines compiled against a subpass that does not include this bit

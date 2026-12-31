@@ -1,9 +1,7 @@
 {-# language CPP #-}
 -- No documentation found for Chapter "PrivateDataSlotCreateFlagBits"
 module Vulkan.Core13.Enums.PrivateDataSlotCreateFlagBits  ( PrivateDataSlotCreateFlags
-                                                          , PrivateDataSlotCreateFlagBits( PRIVATE_DATA_SLOT_CREATE_BASE_OBJECT_HANDLE_BIT_NV
-                                                                                         , ..
-                                                                                         )
+                                                          , PrivateDataSlotCreateFlagBits(..)
                                                           ) where
 
 import Data.Bits (Bits)
@@ -24,8 +22,8 @@ type PrivateDataSlotCreateFlags = PrivateDataSlotCreateFlagBits
 --
 -- = Description
 --
--- -   'PRIVATE_DATA_SLOT_CREATE_BASE_OBJECT_HANDLE_BIT_NV' specifies that
---     calling
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPrivateDataSlotCreateFlagBitsEXT VK_PRIVATE_DATA_SLOT_CREATE_BASE_OBJECT_HANDLE_BIT_NV>
+--     specifies that calling
 --     'Vulkan.Core13.Promoted_From_VK_EXT_private_data.getPrivateData'
 --     with this slot will return the implementation’s base handle for the
 --     object rather than any previously set private data.
@@ -40,22 +38,14 @@ type PrivateDataSlotCreateFlags = PrivateDataSlotCreateFlagBits
 newtype PrivateDataSlotCreateFlagBits = PrivateDataSlotCreateFlagBits Flags
   deriving newtype (Eq, Ord, Storable, Zero, Bits, FiniteBits)
 
--- No documentation found for Nested "VkPrivateDataSlotCreateFlagBits" "VK_PRIVATE_DATA_SLOT_CREATE_BASE_OBJECT_HANDLE_BIT_NV"
-pattern PRIVATE_DATA_SLOT_CREATE_BASE_OBJECT_HANDLE_BIT_NV = PrivateDataSlotCreateFlagBits 0x00000001
-
 conNamePrivateDataSlotCreateFlagBits :: String
 conNamePrivateDataSlotCreateFlagBits = "PrivateDataSlotCreateFlagBits"
 
 enumPrefixPrivateDataSlotCreateFlagBits :: String
-enumPrefixPrivateDataSlotCreateFlagBits = "PRIVATE_DATA_SLOT_CREATE_BASE_OBJECT_HANDLE_BIT_NV"
+enumPrefixPrivateDataSlotCreateFlagBits = ""
 
 showTablePrivateDataSlotCreateFlagBits :: [(PrivateDataSlotCreateFlagBits, String)]
-showTablePrivateDataSlotCreateFlagBits =
-  [
-    ( PRIVATE_DATA_SLOT_CREATE_BASE_OBJECT_HANDLE_BIT_NV
-    , ""
-    )
-  ]
+showTablePrivateDataSlotCreateFlagBits = []
 
 instance Show PrivateDataSlotCreateFlagBits where
   showsPrec =

@@ -76,13 +76,9 @@ import Vulkan.Core10.Enums.Format (Format)
 import Vulkan.Core10.Enums.ImageLayout (ImageLayout)
 import Vulkan.Core10.Handles (ImageView)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_multisampled_render_to_single_sampled (MultisampledRenderToSingleSampledInfoEXT)
-import {-# SOURCE #-} Vulkan.Extensions.VK_NVX_multiview_per_view_attributes (MultiviewPerViewAttributesInfoNVX)
-import {-# SOURCE #-} Vulkan.Extensions.VK_QCOM_multiview_per_view_render_areas (MultiviewPerViewRenderAreasRenderPassBeginInfoQCOM)
 import Vulkan.CStruct.Extends (PokeChain)
 import Vulkan.CStruct.Extends (PokeChain(..))
 import Vulkan.Core10.FundamentalTypes (Rect2D)
-import {-# SOURCE #-} Vulkan.Extensions.VK_ARM_render_pass_striped (RenderPassStripeBeginInfoARM)
-import {-# SOURCE #-} Vulkan.Extensions.VK_QCOM_tile_shading (RenderPassTileShadingCreateInfoQCOM)
 import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_maintenance10 (RenderingAttachmentFlagsInfoKHR)
 import Vulkan.Core13.Enums.RenderingFlagBits (RenderingFlags)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_fragment_density_map (RenderingFragmentDensityMapAttachmentInfoEXT)
@@ -91,7 +87,6 @@ import Vulkan.Core12.Enums.ResolveModeFlagBits (ResolveModeFlagBits)
 import Vulkan.Core10.Enums.SampleCountFlagBits (SampleCountFlagBits)
 import Vulkan.CStruct.Extends (SomeStruct)
 import Vulkan.Core10.Enums.StructureType (StructureType)
-import {-# SOURCE #-} Vulkan.Extensions.VK_QCOM_tile_memory_heap (TileMemorySizeInfoQCOM)
 import Vulkan.Core10.Enums.StructureType (StructureType(STRUCTURE_TYPE_COMMAND_BUFFER_INHERITANCE_RENDERING_INFO))
 import Vulkan.Core10.Enums.StructureType (StructureType(STRUCTURE_TYPE_PHYSICAL_DEVICE_DYNAMIC_RENDERING_FEATURES))
 import Vulkan.Core10.Enums.StructureType (StructureType(STRUCTURE_TYPE_PIPELINE_RENDERING_CREATE_INFO))
@@ -123,7 +118,7 @@ foreign import ccall
 -- <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#synchronization-submission-order submission order>.
 --
 -- If there is an instance of
--- 'Vulkan.Extensions.VK_QCOM_tile_memory_heap.TileMemorySizeInfoQCOM'
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkTileMemorySizeInfoQCOM VkTileMemorySizeInfoQCOM>
 -- included in the @pNext@ chain of 'RenderingInfo', the structure is
 -- ignored.
 --
@@ -194,7 +189,7 @@ foreign import ccall
 --
 -- -   #VUID-vkCmdBeginRendering-pRenderingInfo-09593# For each element of
 --     @pRenderingInfo->pColorAttachments@, if either @resolveMode@ is
---     'Vulkan.Core12.Enums.ResolveModeFlagBits.RESOLVE_MODE_EXTERNAL_FORMAT_DOWNSAMPLE_BIT_ANDROID',
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkResolveModeFlagBitsKHR VK_RESOLVE_MODE_EXTERNAL_FORMAT_DOWNSAMPLE_BIT_ANDROID>,
 --     or @imageView@ is not 'Vulkan.Core10.APIConstants.NULL_HANDLE' and
 --     @resolveMode@ is not
 --     'Vulkan.Core12.Enums.ResolveModeFlagBits.RESOLVE_MODE_NONE', and
@@ -203,16 +198,16 @@ foreign import ccall
 --     @resolveImageLayout@
 --
 -- -   #VUID-vkCmdBeginRendering-flags-10641# If
---     'Vulkan.Extensions.VK_QCOM_tile_shading.TILE_SHADING_RENDER_PASS_ENABLE_BIT_QCOM'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkTileShadingRenderPassFlagBitsQCOM VK_TILE_SHADING_RENDER_PASS_ENABLE_BIT_QCOM>
 --     is included in
---     'Vulkan.Extensions.VK_QCOM_tile_shading.RenderPassTileShadingCreateInfoQCOM'::@flags@,
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkRenderPassTileShadingCreateInfoQCOM VkRenderPassTileShadingCreateInfoQCOM>::@flags@,
 --     @commandBuffer@ /must/ not have been recorded with
 --     'Vulkan.Core10.Enums.CommandBufferUsageFlagBits.COMMAND_BUFFER_USAGE_SIMULTANEOUS_USE_BIT'
 --
 -- -   #VUID-vkCmdBeginRendering-flags-10642#
---     'Vulkan.Extensions.VK_QCOM_tile_shading.RenderPassTileShadingCreateInfoQCOM'::@flags@
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkRenderPassTileShadingCreateInfoQCOM VkRenderPassTileShadingCreateInfoQCOM>::@flags@
 --     /must/ not include
---     'Vulkan.Extensions.VK_QCOM_tile_shading.TILE_SHADING_RENDER_PASS_PER_TILE_EXECUTION_BIT_QCOM'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkTileShadingRenderPassFlagBitsQCOM VK_TILE_SHADING_RENDER_PASS_PER_TILE_EXECUTION_BIT_QCOM>
 --
 -- -   #VUID-vkCmdBeginRendering-pRenderingInfo-11750# If
 --     @pRenderingInfo->flags@ contains
@@ -475,7 +470,7 @@ cmdEndRendering commandBuffer = liftIO $ do
 --
 -- If the render pass is going to be used with an external format resolve
 -- attachment, a
--- 'Vulkan.Extensions.VK_ANDROID_external_memory_android_hardware_buffer.ExternalFormatANDROID'
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkExternalFormatANDROID VkExternalFormatANDROID>
 -- structure /must/ also be included in the @pNext@ chain of
 -- 'Vulkan.Core10.GraphicsPipeline.GraphicsPipelineCreateInfo', defining
 -- the external format of the resolve attachment that will be used.
@@ -574,10 +569,10 @@ instance Zero PipelineRenderingCreateInfo where
 -- If multiview is enabled, and the
 -- <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#features-multiviewPerViewRenderAreas multiviewPerViewRenderAreas>
 -- feature is enabled, and there is an instance of
--- 'Vulkan.Extensions.VK_QCOM_multiview_per_view_render_areas.MultiviewPerViewRenderAreasRenderPassBeginInfoQCOM'
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkMultiviewPerViewRenderAreasRenderPassBeginInfoQCOM VkMultiviewPerViewRenderAreasRenderPassBeginInfoQCOM>
 -- included in the @pNext@ chain with @perViewRenderAreaCount@ not equal to
 -- @0@, then the elements of
--- 'Vulkan.Extensions.VK_QCOM_multiview_per_view_render_areas.MultiviewPerViewRenderAreasRenderPassBeginInfoQCOM'::@pPerViewRenderAreas@
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkMultiviewPerViewRenderAreasRenderPassBeginInfoQCOM VkMultiviewPerViewRenderAreasRenderPassBeginInfoQCOM>::@pPerViewRenderAreas@
 -- override @renderArea@ and define a render area for each view. In this
 -- case, @renderArea@ /must/ be an area at least as large as the union of
 -- all the per-view render areas.
@@ -588,7 +583,7 @@ instance Zero PipelineRenderingCreateInfo where
 -- provided in @pColorAttachments@[__X__]. If the @imageView@ member of any
 -- element of @pColorAttachments@ is
 -- 'Vulkan.Core10.APIConstants.NULL_HANDLE', and @resolveMode@ is not
--- 'Vulkan.Core12.Enums.ResolveModeFlagBits.RESOLVE_MODE_EXTERNAL_FORMAT_DOWNSAMPLE_BIT_ANDROID',
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkResolveModeFlagBitsKHR VK_RESOLVE_MODE_EXTERNAL_FORMAT_DOWNSAMPLE_BIT_ANDROID>,
 -- writes to the corresponding location by a fragment are discarded.
 --
 -- The @aspectMask@ of any image view specified for @pDepthAttachment@ or
@@ -743,7 +738,7 @@ instance Zero PipelineRenderingCreateInfo where
 -- -   #VUID-VkRenderingInfo-colorAttachmentCount-09476# If
 --     @colorAttachmentCount@ is not @0@ and there is an element of
 --     @pColorAttachments@ with either its @resolveMode@ member set to
---     'Vulkan.Core12.Enums.ResolveModeFlagBits.RESOLVE_MODE_EXTERNAL_FORMAT_DOWNSAMPLE_BIT_ANDROID',
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkResolveModeFlagBitsKHR VK_RESOLVE_MODE_EXTERNAL_FORMAT_DOWNSAMPLE_BIT_ANDROID>,
 --     or its @imageView@ member not
 --     'Vulkan.Core10.APIConstants.NULL_HANDLE', its @resolveMode@ member
 --     not set to
@@ -1129,14 +1124,14 @@ instance Zero PipelineRenderingCreateInfo where
 --     @pStencilAttachment@, or any element of @pColorAttachments@
 --
 -- -   #VUID-VkRenderingInfo-flags-10826# If @flags@ contains
---     'Vulkan.Core13.Enums.RenderingFlagBits.RENDERING_PER_LAYER_FRAGMENT_DENSITY_BIT_VALVE',
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkRenderingFlagBitsKHR VK_RENDERING_PER_LAYER_FRAGMENT_DENSITY_BIT_VALVE>,
 --     then @layerCount@ /must/ be less than or equal to
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#limits-maxFragmentDensityMapLayers maxFragmentDensityMapLayers>
 --
 -- -   #VUID-VkRenderingInfo-fragmentDensityMapLayered-10827# If the
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#features-fragmentDensityMapLayered fragmentDensityMapLayered>
 --     feature is not enabled, @flags@ /must/ not contain
---     'Vulkan.Core13.Enums.RenderingFlagBits.RENDERING_PER_LAYER_FRAGMENT_DENSITY_BIT_VALVE'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkRenderingFlagBitsKHR VK_RENDERING_PER_LAYER_FRAGMENT_DENSITY_BIT_VALVE>
 --
 -- -   #VUID-VkRenderingInfo-pNext-06119# If the
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#features-maintenance7 maintenance7>
@@ -1259,14 +1254,14 @@ instance Zero PipelineRenderingCreateInfo where
 --
 -- -   #VUID-VkRenderingInfo-perViewRenderAreaCount-07857# If the
 --     @perViewRenderAreaCount@ member of a
---     'Vulkan.Extensions.VK_QCOM_multiview_per_view_render_areas.MultiviewPerViewRenderAreasRenderPassBeginInfoQCOM'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkMultiviewPerViewRenderAreasRenderPassBeginInfoQCOM VkMultiviewPerViewRenderAreasRenderPassBeginInfoQCOM>
 --     structure included in the @pNext@ chain is not @0@, then the
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#features-multiviewPerViewRenderAreas multiviewPerViewRenderAreas>
 --     feature /must/ be enabled
 --
 -- -   #VUID-VkRenderingInfo-perViewRenderAreaCount-07858# If the
 --     @perViewRenderAreaCount@ member of a
---     'Vulkan.Extensions.VK_QCOM_multiview_per_view_render_areas.MultiviewPerViewRenderAreasRenderPassBeginInfoQCOM'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkMultiviewPerViewRenderAreasRenderPassBeginInfoQCOM VkMultiviewPerViewRenderAreasRenderPassBeginInfoQCOM>
 --     structure included in the @pNext@ chain is not @0@, then
 --     @renderArea@ /must/ specify a render area that includes the union of
 --     all per view render areas
@@ -1285,33 +1280,33 @@ instance Zero PipelineRenderingCreateInfo where
 --
 -- -   #VUID-VkRenderingInfo-pDepthAttachment-09318#
 --     @pDepthAttachment->resolveMode@ /must/ not be
---     'Vulkan.Core12.Enums.ResolveModeFlagBits.RESOLVE_MODE_EXTERNAL_FORMAT_DOWNSAMPLE_BIT_ANDROID'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkResolveModeFlagBitsKHR VK_RESOLVE_MODE_EXTERNAL_FORMAT_DOWNSAMPLE_BIT_ANDROID>
 --
 -- -   #VUID-VkRenderingInfo-pStencilAttachment-09319#
 --     @pStencilAttachment->resolveMode@ /must/ not be
---     'Vulkan.Core12.Enums.ResolveModeFlagBits.RESOLVE_MODE_EXTERNAL_FORMAT_DOWNSAMPLE_BIT_ANDROID'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkResolveModeFlagBitsKHR VK_RESOLVE_MODE_EXTERNAL_FORMAT_DOWNSAMPLE_BIT_ANDROID>
 --
 -- -   #VUID-VkRenderingInfo-colorAttachmentCount-09320# If
 --     @colorAttachmentCount@ is not @1@, the @resolveMode@ member of any
 --     element of @pColorAttachments@ /must/ not be
---     'Vulkan.Core12.Enums.ResolveModeFlagBits.RESOLVE_MODE_EXTERNAL_FORMAT_DOWNSAMPLE_BIT_ANDROID'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkResolveModeFlagBitsKHR VK_RESOLVE_MODE_EXTERNAL_FORMAT_DOWNSAMPLE_BIT_ANDROID>
 --
 -- -   #VUID-VkRenderingInfo-resolveMode-09321# If the @resolveMode@ of any
 --     element of @pColorAttachments@ is
---     'Vulkan.Core12.Enums.ResolveModeFlagBits.RESOLVE_MODE_EXTERNAL_FORMAT_DOWNSAMPLE_BIT_ANDROID',
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkResolveModeFlagBitsKHR VK_RESOLVE_MODE_EXTERNAL_FORMAT_DOWNSAMPLE_BIT_ANDROID>,
 --     'Vulkan.Extensions.VK_EXT_fragment_density_map.RenderingFragmentDensityMapAttachmentInfoEXT'::@imageView@
 --     /must/ be 'Vulkan.Core10.APIConstants.NULL_HANDLE'
 --
 -- -   #VUID-VkRenderingInfo-resolveMode-09322# If the @resolveMode@ of any
 --     element of @pColorAttachments@ is
---     'Vulkan.Core12.Enums.ResolveModeFlagBits.RESOLVE_MODE_EXTERNAL_FORMAT_DOWNSAMPLE_BIT_ANDROID',
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkResolveModeFlagBitsKHR VK_RESOLVE_MODE_EXTERNAL_FORMAT_DOWNSAMPLE_BIT_ANDROID>,
 --     'Vulkan.Extensions.VK_KHR_fragment_shading_rate.RenderingFragmentShadingRateAttachmentInfoKHR'::@imageView@
 --     /must/ be 'Vulkan.Core10.APIConstants.NULL_HANDLE'
 --
 -- -   #VUID-VkRenderingInfo-pNext-09535# If the @pNext@ chain contains a
---     'Vulkan.Extensions.VK_ARM_render_pass_striped.RenderPassStripeBeginInfoARM'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkRenderPassStripeBeginInfoARM VkRenderPassStripeBeginInfoARM>
 --     structure, the union of stripe areas defined by the elements of
---     'Vulkan.Extensions.VK_ARM_render_pass_striped.RenderPassStripeBeginInfoARM'::@pStripeInfos@
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkRenderPassStripeBeginInfoARM VkRenderPassStripeBeginInfoARM>::@pStripeInfos@
 --     /must/ cover the @renderArea@
 --
 -- -   #VUID-VkRenderingInfo-colorAttachmentCount-09479# If
@@ -1324,7 +1319,7 @@ instance Zero PipelineRenderingCreateInfo where
 -- -   #VUID-VkRenderingInfo-colorAttachmentCount-09480# If
 --     @colorAttachmentCount@ is not @0@, and there is an element of
 --     @pColorAttachments@ with either its @resolveMode@ member set to
---     'Vulkan.Core12.Enums.ResolveModeFlagBits.RESOLVE_MODE_EXTERNAL_FORMAT_DOWNSAMPLE_BIT_ANDROID',
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkResolveModeFlagBitsKHR VK_RESOLVE_MODE_EXTERNAL_FORMAT_DOWNSAMPLE_BIT_ANDROID>,
 --     or its @imageView@ member not set to
 --     'Vulkan.Core10.APIConstants.NULL_HANDLE', its @resolveMode@ member
 --     not set to
@@ -1390,16 +1385,16 @@ instance Zero PipelineRenderingCreateInfo where
 --     'Vulkan.Extensions.VK_EXT_fragment_density_map.RenderingFragmentDensityMapAttachmentInfoEXT'
 --     structure included in the @pNext@ chain is not
 --     'Vulkan.Core10.APIConstants.NULL_HANDLE',
---     'Vulkan.Extensions.VK_QCOM_tile_shading.TILE_SHADING_RENDER_PASS_ENABLE_BIT_QCOM'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkTileShadingRenderPassFlagBitsQCOM VK_TILE_SHADING_RENDER_PASS_ENABLE_BIT_QCOM>
 --     /must/ not be included in
---     'Vulkan.Extensions.VK_QCOM_tile_shading.RenderPassTileShadingCreateInfoQCOM'::@flags@
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkRenderPassTileShadingCreateInfoQCOM VkRenderPassTileShadingCreateInfoQCOM>::@flags@
 --
 -- -   #VUID-VkRenderingInfo-resolveMode-10644# If the @resolveMode@ of any
 --     element of @pColorAttachments@ is
---     'Vulkan.Core12.Enums.ResolveModeFlagBits.RESOLVE_MODE_EXTERNAL_FORMAT_DOWNSAMPLE_BIT_ANDROID',
---     'Vulkan.Extensions.VK_QCOM_tile_shading.TILE_SHADING_RENDER_PASS_ENABLE_BIT_QCOM'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkResolveModeFlagBitsKHR VK_RESOLVE_MODE_EXTERNAL_FORMAT_DOWNSAMPLE_BIT_ANDROID>,
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkTileShadingRenderPassFlagBitsQCOM VK_TILE_SHADING_RENDER_PASS_ENABLE_BIT_QCOM>
 --     /must/ not be included in
---     'Vulkan.Extensions.VK_QCOM_tile_shading.RenderPassTileShadingCreateInfoQCOM'::@flags@
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkRenderPassTileShadingCreateInfoQCOM VkRenderPassTileShadingCreateInfoQCOM>::@flags@
 --
 -- == Valid Usage (Implicit)
 --
@@ -1411,15 +1406,15 @@ instance Zero PipelineRenderingCreateInfo where
 --     @NULL@ or a pointer to a valid instance of
 --     'Vulkan.Core11.Promoted_From_VK_KHR_device_group.DeviceGroupRenderPassBeginInfo',
 --     'Vulkan.Extensions.VK_EXT_multisampled_render_to_single_sampled.MultisampledRenderToSingleSampledInfoEXT',
---     'Vulkan.Extensions.VK_NVX_multiview_per_view_attributes.MultiviewPerViewAttributesInfoNVX',
---     'Vulkan.Extensions.VK_QCOM_multiview_per_view_render_areas.MultiviewPerViewRenderAreasRenderPassBeginInfoQCOM',
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkMultiviewPerViewAttributesInfoNVX VkMultiviewPerViewAttributesInfoNVX>,
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkMultiviewPerViewRenderAreasRenderPassBeginInfoQCOM VkMultiviewPerViewRenderAreasRenderPassBeginInfoQCOM>,
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkRenderPassPerformanceCountersByRegionBeginInfoARM VkRenderPassPerformanceCountersByRegionBeginInfoARM>,
---     'Vulkan.Extensions.VK_ARM_render_pass_striped.RenderPassStripeBeginInfoARM',
---     'Vulkan.Extensions.VK_QCOM_tile_shading.RenderPassTileShadingCreateInfoQCOM',
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkRenderPassStripeBeginInfoARM VkRenderPassStripeBeginInfoARM>,
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkRenderPassTileShadingCreateInfoQCOM VkRenderPassTileShadingCreateInfoQCOM>,
 --     'Vulkan.Extensions.VK_EXT_fragment_density_map.RenderingFragmentDensityMapAttachmentInfoEXT',
 --     'Vulkan.Extensions.VK_KHR_fragment_shading_rate.RenderingFragmentShadingRateAttachmentInfoKHR',
 --     or
---     'Vulkan.Extensions.VK_QCOM_tile_memory_heap.TileMemorySizeInfoQCOM'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkTileMemorySizeInfoQCOM VkTileMemorySizeInfoQCOM>
 --
 -- -   #VUID-VkRenderingInfo-sType-unique# The @sType@ value of each
 --     structure in the @pNext@ chain /must/ be unique
@@ -1450,7 +1445,7 @@ instance Zero PipelineRenderingCreateInfo where
 -- 'Vulkan.Core13.Enums.RenderingFlagBits.RenderingFlags',
 -- 'Vulkan.Core10.Enums.StructureType.StructureType', 'cmdBeginRendering',
 -- 'cmdBeginRendering',
--- 'Vulkan.Extensions.VK_QCOM_tile_properties.getDynamicRenderingTilePropertiesQCOM'
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkGetDynamicRenderingTilePropertiesQCOM vkGetDynamicRenderingTilePropertiesQCOM>
 data RenderingInfo (es :: [Type]) = RenderingInfo
   { -- | @pNext@ is @NULL@ or a pointer to a structure extending this structure.
     next :: Chain es
@@ -1489,11 +1484,6 @@ instance Extensible RenderingInfo where
   getNext RenderingInfo{..} = next
   extends :: forall e b proxy. Typeable e => proxy e -> (Extends RenderingInfo e => b) -> Maybe b
   extends _ f
-    | Just Refl <- eqT @e @RenderPassTileShadingCreateInfoQCOM = Just f
-    | Just Refl <- eqT @e @RenderPassStripeBeginInfoARM = Just f
-    | Just Refl <- eqT @e @TileMemorySizeInfoQCOM = Just f
-    | Just Refl <- eqT @e @MultiviewPerViewRenderAreasRenderPassBeginInfoQCOM = Just f
-    | Just Refl <- eqT @e @MultiviewPerViewAttributesInfoNVX = Just f
     | Just Refl <- eqT @e @RenderingFragmentDensityMapAttachmentInfoEXT = Just f
     | Just Refl <- eqT @e @RenderingFragmentShadingRateAttachmentInfoKHR = Just f
     | Just Refl <- eqT @e @MultisampledRenderToSingleSampledInfoEXT = Just f
@@ -1555,7 +1545,7 @@ instance es ~ '[] => Zero (RenderingInfo es) where
 -- @loadOp@ and @storeOp@, within the render area for each device specified
 -- in 'RenderingInfo'. If @imageView@ is
 -- 'Vulkan.Core10.APIConstants.NULL_HANDLE', and @resolveMode@ is not
--- 'Vulkan.Core12.Enums.ResolveModeFlagBits.RESOLVE_MODE_EXTERNAL_FORMAT_DOWNSAMPLE_BIT_ANDROID',
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkResolveModeFlagBitsKHR VK_RESOLVE_MODE_EXTERNAL_FORMAT_DOWNSAMPLE_BIT_ANDROID>,
 -- other members of this structure are ignored; writes to this attachment
 -- will be discarded, and no
 -- <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#renderpass-load-operations load>,
@@ -1579,7 +1569,7 @@ instance es ~ '[] => Zero (RenderingInfo es) where
 -- 'Vulkan.Core12.Enums.ResolveModeFlagBits.RESOLVE_MODE_NONE', a
 -- <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#renderpass-resolve-operations render pass multisample resolve operation>
 -- is defined for the attachment subresource. If @resolveMode@ is
--- 'Vulkan.Core12.Enums.ResolveModeFlagBits.RESOLVE_MODE_EXTERNAL_FORMAT_DOWNSAMPLE_BIT_ANDROID',
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkResolveModeFlagBitsKHR VK_RESOLVE_MODE_EXTERNAL_FORMAT_DOWNSAMPLE_BIT_ANDROID>,
 -- and the
 -- <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#limits-nullColorAttachmentWithExternalFormatResolve nullColorAttachmentWithExternalFormatResolve>
 -- limit is 'Vulkan.Core10.FundamentalTypes.TRUE', values are only
@@ -1630,7 +1620,7 @@ instance es ~ '[] => Zero (RenderingInfo es) where
 -- If the
 -- <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#limits-nullColorAttachmentWithExternalFormatResolve nullColorAttachmentWithExternalFormatResolve>
 -- limit is 'Vulkan.Core10.FundamentalTypes.TRUE', and @resolveMode@ is
--- 'Vulkan.Core12.Enums.ResolveModeFlagBits.RESOLVE_MODE_EXTERNAL_FORMAT_DOWNSAMPLE_BIT_ANDROID',
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkResolveModeFlagBitsKHR VK_RESOLVE_MODE_EXTERNAL_FORMAT_DOWNSAMPLE_BIT_ANDROID>,
 -- values in the color attachment will be loaded from the resolve
 -- attachment at the start of rendering, and /may/ also be reloaded any
 -- time after a resolve occurs or the resolve attachment is written to; if
@@ -1647,7 +1637,7 @@ instance es ~ '[] => Zero (RenderingInfo es) where
 --     'Vulkan.Core12.Enums.ResolveModeFlagBits.RESOLVE_MODE_NONE' or
 --     'Vulkan.Core12.Enums.ResolveModeFlagBits.RESOLVE_MODE_CUSTOM_BIT_EXT'
 --     or
---     'Vulkan.Core12.Enums.ResolveModeFlagBits.RESOLVE_MODE_EXTERNAL_FORMAT_DOWNSAMPLE_BIT_ANDROID'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkResolveModeFlagBitsKHR VK_RESOLVE_MODE_EXTERNAL_FORMAT_DOWNSAMPLE_BIT_ANDROID>
 --     or
 --     'Vulkan.Core12.Enums.ResolveModeFlagBits.RESOLVE_MODE_AVERAGE_BIT'
 --
@@ -1657,7 +1647,7 @@ instance es ~ '[] => Zero (RenderingInfo es) where
 --     'Vulkan.Core12.Enums.ResolveModeFlagBits.RESOLVE_MODE_NONE' or
 --     'Vulkan.Core12.Enums.ResolveModeFlagBits.RESOLVE_MODE_CUSTOM_BIT_EXT'
 --     or
---     'Vulkan.Core12.Enums.ResolveModeFlagBits.RESOLVE_MODE_EXTERNAL_FORMAT_DOWNSAMPLE_BIT_ANDROID'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkResolveModeFlagBitsKHR VK_RESOLVE_MODE_EXTERNAL_FORMAT_DOWNSAMPLE_BIT_ANDROID>
 --     or
 --     'Vulkan.Core12.Enums.ResolveModeFlagBits.RESOLVE_MODE_SAMPLE_ZERO_BIT'
 --
@@ -1670,7 +1660,7 @@ instance es ~ '[] => Zero (RenderingInfo es) where
 --         'Vulkan.Core12.Enums.ResolveModeFlagBits.RESOLVE_MODE_NONE'
 --
 --     -   @resolveMode@ is not
---         'Vulkan.Core12.Enums.ResolveModeFlagBits.RESOLVE_MODE_EXTERNAL_FORMAT_DOWNSAMPLE_BIT_ANDROID'
+--         <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkResolveModeFlagBitsKHR VK_RESOLVE_MODE_EXTERNAL_FORMAT_DOWNSAMPLE_BIT_ANDROID>
 --
 --     -   the @pNext@ chain of 'RenderingInfo' does not include a
 --         'Vulkan.Extensions.VK_EXT_multisampled_render_to_single_sampled.MultisampledRenderToSingleSampledInfoEXT'
@@ -1749,7 +1739,7 @@ instance es ~ '[] => Zero (RenderingInfo es) where
 --         'Vulkan.Core12.Enums.ResolveModeFlagBits.RESOLVE_MODE_CUSTOM_BIT_EXT'
 --
 --     -   @resolveMode@ is not
---         'Vulkan.Core12.Enums.ResolveModeFlagBits.RESOLVE_MODE_EXTERNAL_FORMAT_DOWNSAMPLE_BIT_ANDROID'
+--         <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkResolveModeFlagBitsKHR VK_RESOLVE_MODE_EXTERNAL_FORMAT_DOWNSAMPLE_BIT_ANDROID>
 --
 --     @imageView@ and @resolveImageView@ /must/ have the same
 --     'Vulkan.Core10.Enums.Format.Format'
@@ -1784,12 +1774,12 @@ instance es ~ '[] => Zero (RenderingInfo es) where
 -- -   #VUID-VkRenderingAttachmentInfo-imageView-06138# If @imageView@ is
 --     not 'Vulkan.Core10.APIConstants.NULL_HANDLE', @imageLayout@ /must/
 --     not be
---     'Vulkan.Extensions.VK_NV_shading_rate_image.IMAGE_LAYOUT_SHADING_RATE_OPTIMAL_NV'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImageLayout VK_IMAGE_LAYOUT_SHADING_RATE_OPTIMAL_NV>
 --
 -- -   #VUID-VkRenderingAttachmentInfo-imageView-06139# If
 --     @resolveImageView@ is not 'Vulkan.Core10.APIConstants.NULL_HANDLE',
 --     @resolveImageLayout@ /must/ not be
---     'Vulkan.Extensions.VK_NV_shading_rate_image.IMAGE_LAYOUT_SHADING_RATE_OPTIMAL_NV'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImageLayout VK_IMAGE_LAYOUT_SHADING_RATE_OPTIMAL_NV>
 --
 -- -   #VUID-VkRenderingAttachmentInfo-imageView-06140# If @imageView@ is
 --     not 'Vulkan.Core10.APIConstants.NULL_HANDLE', @imageLayout@ /must/
@@ -1842,11 +1832,11 @@ instance es ~ '[] => Zero (RenderingInfo es) where
 -- -   #VUID-VkRenderingAttachmentInfo-externalFormatResolve-09323# If the
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#features-externalFormatResolve externalFormatResolve>
 --     feature is not enabled, @resolveMode@ /must/ not be
---     'Vulkan.Core12.Enums.ResolveModeFlagBits.RESOLVE_MODE_EXTERNAL_FORMAT_DOWNSAMPLE_BIT_ANDROID'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkResolveModeFlagBitsKHR VK_RESOLVE_MODE_EXTERNAL_FORMAT_DOWNSAMPLE_BIT_ANDROID>
 --
 -- -   #VUID-VkRenderingAttachmentInfo-resolveMode-09324# If @resolveMode@
 --     is
---     'Vulkan.Core12.Enums.ResolveModeFlagBits.RESOLVE_MODE_EXTERNAL_FORMAT_DOWNSAMPLE_BIT_ANDROID',
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkResolveModeFlagBitsKHR VK_RESOLVE_MODE_EXTERNAL_FORMAT_DOWNSAMPLE_BIT_ANDROID>,
 --     @resolveImageView@ /must/ be a valid image view
 --
 -- -   #VUID-VkRenderingAttachmentInfo-nullColorAttachmentWithExternalFormatResolve-09325#
@@ -1854,27 +1844,27 @@ instance es ~ '[] => Zero (RenderingInfo es) where
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#limits-nullColorAttachmentWithExternalFormatResolve nullColorAttachmentWithExternalFormatResolve>
 --     property is 'Vulkan.Core10.FundamentalTypes.TRUE' and @resolveMode@
 --     is
---     'Vulkan.Core12.Enums.ResolveModeFlagBits.RESOLVE_MODE_EXTERNAL_FORMAT_DOWNSAMPLE_BIT_ANDROID',
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkResolveModeFlagBitsKHR VK_RESOLVE_MODE_EXTERNAL_FORMAT_DOWNSAMPLE_BIT_ANDROID>,
 --     @resolveImageView@ /must/ have been created with an image with a
 --     @samples@ value of
 --     'Vulkan.Core10.Enums.SampleCountFlagBits.SAMPLE_COUNT_1_BIT'
 --
 -- -   #VUID-VkRenderingAttachmentInfo-resolveMode-09326# If @resolveMode@
 --     is
---     'Vulkan.Core12.Enums.ResolveModeFlagBits.RESOLVE_MODE_EXTERNAL_FORMAT_DOWNSAMPLE_BIT_ANDROID',
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkResolveModeFlagBitsKHR VK_RESOLVE_MODE_EXTERNAL_FORMAT_DOWNSAMPLE_BIT_ANDROID>,
 --     @resolveImageView@ /must/ have been created with an external format
 --     specified by
---     'Vulkan.Extensions.VK_ANDROID_external_memory_android_hardware_buffer.ExternalFormatANDROID'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkExternalFormatANDROID VkExternalFormatANDROID>
 --
 -- -   #VUID-VkRenderingAttachmentInfo-resolveMode-09327# If @resolveMode@
 --     is
---     'Vulkan.Core12.Enums.ResolveModeFlagBits.RESOLVE_MODE_EXTERNAL_FORMAT_DOWNSAMPLE_BIT_ANDROID',
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkResolveModeFlagBitsKHR VK_RESOLVE_MODE_EXTERNAL_FORMAT_DOWNSAMPLE_BIT_ANDROID>,
 --     @resolveImageView@ /must/ have been created with a
 --     @subresourceRange.layerCount@ of @1@
 --
 -- -   #VUID-VkRenderingAttachmentInfo-resolveMode-09328# If @resolveMode@
 --     is
---     'Vulkan.Core12.Enums.ResolveModeFlagBits.RESOLVE_MODE_EXTERNAL_FORMAT_DOWNSAMPLE_BIT_ANDROID'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkResolveModeFlagBitsKHR VK_RESOLVE_MODE_EXTERNAL_FORMAT_DOWNSAMPLE_BIT_ANDROID>
 --     and
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#limits-nullColorAttachmentWithExternalFormatResolve nullColorAttachmentWithExternalFormatResolve>
 --     is 'Vulkan.Core10.FundamentalTypes.TRUE', @imageView@ /must/ be
@@ -1882,7 +1872,7 @@ instance es ~ '[] => Zero (RenderingInfo es) where
 --
 -- -   #VUID-VkRenderingAttachmentInfo-resolveMode-09329# If @resolveMode@
 --     is
---     'Vulkan.Core12.Enums.ResolveModeFlagBits.RESOLVE_MODE_EXTERNAL_FORMAT_DOWNSAMPLE_BIT_ANDROID'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkResolveModeFlagBitsKHR VK_RESOLVE_MODE_EXTERNAL_FORMAT_DOWNSAMPLE_BIT_ANDROID>
 --     and
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#limits-nullColorAttachmentWithExternalFormatResolve nullColorAttachmentWithExternalFormatResolve>
 --     is 'Vulkan.Core10.FundamentalTypes.FALSE', @imageView@ /must/ be a
@@ -1890,14 +1880,14 @@ instance es ~ '[] => Zero (RenderingInfo es) where
 --
 -- -   #VUID-VkRenderingAttachmentInfo-resolveMode-09330# If @resolveMode@
 --     is
---     'Vulkan.Core12.Enums.ResolveModeFlagBits.RESOLVE_MODE_EXTERNAL_FORMAT_DOWNSAMPLE_BIT_ANDROID'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkResolveModeFlagBitsKHR VK_RESOLVE_MODE_EXTERNAL_FORMAT_DOWNSAMPLE_BIT_ANDROID>
 --     and
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#limits-nullColorAttachmentWithExternalFormatResolve nullColorAttachmentWithExternalFormatResolve>
 --     is 'Vulkan.Core10.FundamentalTypes.FALSE', @imageView@ /must/ have a
 --     format equal to the value of
---     'Vulkan.Extensions.VK_ANDROID_external_format_resolve.AndroidHardwareBufferFormatResolvePropertiesANDROID'::@colorAttachmentFormat@
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAndroidHardwareBufferFormatResolvePropertiesANDROID VkAndroidHardwareBufferFormatResolvePropertiesANDROID>::@colorAttachmentFormat@
 --     as returned by a call to
---     'Vulkan.Extensions.VK_ANDROID_external_memory_android_hardware_buffer.getAndroidHardwareBufferPropertiesANDROID'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkGetAndroidHardwareBufferPropertiesANDROID vkGetAndroidHardwareBufferPropertiesANDROID>
 --     for the Android hardware buffer that was used to create
 --     @resolveImageView@
 --
@@ -1906,7 +1896,7 @@ instance es ~ '[] => Zero (RenderingInfo es) where
 --     the underlying resource must not be bound to a
 --     'Vulkan.Core10.Handles.DeviceMemory' object allocated from a
 --     'Vulkan.Core10.DeviceInitialization.MemoryHeap' with the
---     'Vulkan.Core10.Enums.MemoryHeapFlagBits.MEMORY_HEAP_TILE_MEMORY_BIT_QCOM'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkMemoryHeapFlagBits VK_MEMORY_HEAP_TILE_MEMORY_BIT_QCOM>
 --     property
 --
 -- -   #VUID-VkRenderingAttachmentInfo-pNext-11752# If the @pNext@ chain
@@ -2254,7 +2244,7 @@ instance Zero PhysicalDeviceDynamicRenderingFeatures where
 --     that include
 --     'Vulkan.Core10.Enums.FormatFeatureFlagBits.FORMAT_FEATURE_COLOR_ATTACHMENT_BIT'
 --     , or
---     'Vulkan.Core13.Enums.FormatFeatureFlags2.FORMAT_FEATURE_2_LINEAR_COLOR_ATTACHMENT_BIT_NV'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkFormatFeatureFlagBits2KHR VK_FORMAT_FEATURE_2_LINEAR_COLOR_ATTACHMENT_BIT_NV>
 --     if the
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#features-linearColorAttachment linearColorAttachment>
 --     feature is enabled

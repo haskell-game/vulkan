@@ -323,13 +323,13 @@ instance Zero DeviceBufferMemoryRequirements where
 -- -   #VUID-VkDeviceImageMemoryRequirements-pNext-06996# Applications also
 --     /must/ not call 'getDeviceImageMemoryRequirements' with a
 --     'Vulkan.Core10.Image.ImageCreateInfo' whose @pNext@ chain includes a
---     'Vulkan.Extensions.VK_ANDROID_external_memory_android_hardware_buffer.ExternalFormatANDROID'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkExternalFormatANDROID VkExternalFormatANDROID>
 --     structure with non-zero @externalFormat@
 --
 -- -   #VUID-VkDeviceImageMemoryRequirements-pNext-08962# Applications also
 --     /must/ not call 'getDeviceImageMemoryRequirements' with a
 --     'Vulkan.Core10.Image.ImageCreateInfo' whose @pNext@ chain includes a
---     'Vulkan.Extensions.VK_QNX_external_memory_screen_buffer.ExternalFormatQNX'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkExternalFormatQNX VkExternalFormatQNX>
 --     structure with non-zero @externalFormat@
 --
 -- -   #VUID-VkDeviceImageMemoryRequirements-pCreateInfo-06417# If

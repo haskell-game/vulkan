@@ -40,8 +40,8 @@ type PipelineCreationFeedbackFlags = PipelineCreationFeedbackFlagBits
 --     stage creation work by using the @pipelineCache@ parameter of
 --     'Vulkan.Core10.GraphicsPipeline.createGraphicsPipelines',
 --     'Vulkan.Extensions.VK_KHR_ray_tracing_pipeline.createRayTracingPipelinesKHR',
---     'Vulkan.Extensions.VK_NV_ray_tracing.createRayTracingPipelinesNV',
---     'Vulkan.Extensions.VK_ARM_data_graph.createDataGraphPipelinesARM',
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkCreateRayTracingPipelinesNV vkCreateRayTracingPipelinesNV>,
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkCreateDataGraphPipelinesARM vkCreateDataGraphPipelinesARM>,
 --     or 'Vulkan.Core10.ComputePipeline.createComputePipelines'. When an
 --     implementation sets this bit for the entire pipeline, it /may/ leave
 --     it unset for any stage.

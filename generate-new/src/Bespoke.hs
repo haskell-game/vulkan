@@ -6,6 +6,7 @@ module Bespoke
   ( forbiddenConstants
   , neverExtendedStructs
   , forceDisabledExtensions
+  , enabledVulkanVendors
   , assignBespokeModules
   , bespokeStructsAndUnions
   , bespokeElements
@@ -101,20 +102,10 @@ forceDisabledExtensions =
   , "VK_KHR_video_decode_vp9"
   , "VK_KHR_video_encode_intra_refresh"
   , "VK_KHR_video_encode_feedback2"
-  , "VK_VALVE_video_encode_rgb_conversion"
-    -- C parser can't handle members where type name == member name
-  , "VK_SEC_ubm_surface"
-    -- Bitfield structs: size calculator can't handle C bitfields
-  , "VK_NV_cluster_acceleration_structure"
-  , "VK_NV_partitioned_acceleration_structure"
-    -- Marshaling: const VkDeviceAddress* without len attribute
-  , "VK_ARM_performance_counters_by_region"
-    -- Platform-specific: OHOS types not available
-  , "VK_OHOS_external_memory"
-  , "VK_OHOS_surface"
-    -- Unresolved queries in Vulkan-Docs
-  -- , "VK_HUAWEI_subpass_shading" -- https://github.com/KhronosGroup/Vulkan-Docs/issues/1564
   ]
+
+enabledVulkanVendors :: [ByteString]
+enabledVulkanVendors = ["KHR", "EXT"]
 
 ----------------------------------------------------------------
 -- Module assignments
@@ -192,9 +183,7 @@ bespokeSchemes spec =
          , accelerationStructureGeometry
          , buildingAccelerationStructures
          , micromapUsageCounts
-         , cuLaunchSchemes
          , inOutCountWithoutOptionalAttr
-         , callerSizedBuffers
          ]
       <> openXRSchemes
 
@@ -209,13 +198,6 @@ inOutCountWithoutOptionalAttr = BespokeScheme $ \case
     p | "pFaultCounts" <- name p
       , Ptr NonConst t@(TypeName "uint32_t") <- type' p
       -> Just $ InOutCount (Normal t)
-    _ -> Nothing
-  _ -> const Nothing
-
-callerSizedBuffers :: BespokeScheme
-callerSizedBuffers = BespokeScheme $ \case
-  "vkGetShaderInstrumentationValuesARM" -> \case
-    p | "pMetricBlockCount" <- name p -> Just $ Preserve (type' p)
     _ -> Nothing
   _ -> const Nothing
 
@@ -311,7 +293,7 @@ wsiScheme = BespokeScheme $ const $ \case
 dualPurposeBytestrings :: BespokeScheme
 dualPurposeBytestrings = BespokeScheme $ \case
   c
-    | c `elem` ["vkGetPipelineCacheData", "vkGetValidationCacheDataEXT", "vkGetGpaSessionResultsAMD"] -> \case
+    | c `elem` ["vkGetPipelineCacheData", "vkGetValidationCacheDataEXT"] -> \case
       a | (Ptr NonConst Void) <- type' a, "pData" <- name a ->
         Just (Returned ByteString)
       _ -> Nothing
@@ -319,16 +301,8 @@ dualPurposeBytestrings = BespokeScheme $ \case
       a | (Ptr NonConst Void) <- type' a, "pPipelineBinaryData" <- name a ->
         Just (Returned ByteString)
       _ -> Nothing
-    | c == "vkGetShaderInfoAMD" -> \case
-      a | (Ptr NonConst Void) <- type' a, "pInfo" <- name a ->
-        Just (Returned ByteString)
-      _ -> Nothing
     | c == "vkGetShaderBinaryDataEXT" -> \case
       a | (Ptr NonConst Void) <- type' a, "pData" <- name a ->
-        Just (Returned ByteString)
-      _ -> Nothing
-    | c == "vkGetCudaModuleCacheNV" -> \case
-      a | (Ptr NonConst Void) <- type' a, "pCacheData" <- name a ->
         Just (Returned ByteString)
       _ -> Nothing
   _ -> const Nothing
@@ -621,8 +595,6 @@ difficultLengths =
 bitfields :: BespokeScheme
 bitfields = BespokeScheme $ \case
   "VkAccelerationStructureInstanceKHR" -> rtFields
-  "VkAccelerationStructureSRTMotionInstanceNV" -> rtFields
-  "VkAccelerationStructureMatrixMotionInstanceNV" -> rtFields
   _ -> const Nothing
  where
   rtFields :: Marshalable a => a -> Maybe (MarshalScheme a)
@@ -796,10 +768,6 @@ micromapUsageCounts = BespokeScheme $ \case
     (p :: a) | "ppUsageCounts" <- name p, Ptr Const (Ptr Const _) <- type' p ->
       Just $ ElidedUnivalued "nullPtr"
     _ -> Nothing
-  "VkAccelerationStructureTrianglesDisplacementMicromapNV" -> \case
-    (p :: a) | "ppUsageCounts" <- name p, Ptr Const (Ptr Const _) <- type' p ->
-      Just $ ElidedUnivalued "nullPtr"
-    _ -> Nothing
   "VkAccelerationStructureGeometryMicromapDataKHR" -> \case
     (p :: a) | "ppUsageCounts" <- name p, Ptr Const (Ptr Const _) <- type' p ->
       Just $ ElidedUnivalued "nullPtr"
@@ -880,10 +848,9 @@ bespokeSizes t =
         , ("VkFlags"          , (4, 4))
         , ("VkDeviceSize"     , (8, 8))
         , ("VkDeviceAddress"  , (8, 8))
-        , ("VkRemoteAddressNV", (8, 8))
         ]
         <> (fst <$> concat
-             [win32 @'[Input RenderParams], x11Shared, x11, xcb2, zircon, ggp, metalSized]
+             [win32 @'[Input RenderParams], x11Shared, x11, xcb2, metalSized]
            )
     sharedSizes = []
   in
@@ -911,9 +878,6 @@ bespokeOptionality = \case
     "pUsageCounts" -> Just mempty
     _             -> Nothing
   "VkAccelerationStructureTrianglesOpacityMicromapEXT" -> \case
-    "pUsageCounts" -> Just mempty
-    _             -> Nothing
-  "VkAccelerationStructureTrianglesDisplacementMicromapNV" -> \case
     "pUsageCounts" -> Just mempty
     _             -> Nothing
   "VkAccelerationStructureGeometryMicromapDataKHR" -> \case
@@ -986,7 +950,7 @@ bespokeElements
   => Spec t
   -> Vector (Sem r RenderElement)
 bespokeElements Spec {..} = case specHeaderVersion of
-  VkVersion v ->
+  VkVersion{} ->
     fromList
       $  shared
       <> [ baseType "VkSampleMask"    ''Word32
@@ -996,9 +960,6 @@ bespokeElements Spec {..} = case specHeaderVersion of
          , baseType "VkDeviceAddress" ''Word64
          ]
       <> wsiTypes SpecVk
-      <> [ extensionBaseType "VkRemoteAddressNV" (Ptr NonConst Void)
-         | v >= 184
-         ]
   XrVersion{} ->
     fromList
       $  shared
@@ -1036,8 +997,8 @@ wsiTypes
   :: (HasErr r, HasRenderParams r) => SpecFlavor -> [Sem r RenderElement]
 wsiTypes = \case
   SpecVk ->
-    (snd <$> concat [win32, x11Shared, x11, xcb2, zircon, ggp, metalSized]) <> concat
-      [win32', xcb1, waylandShared, wayland, metalUnsized, android, directfb, screen]
+    (snd <$> concat [win32, x11Shared, x11, xcb2, metalSized]) <> concat
+      [win32', xcb1, waylandShared, wayland, metalUnsized, android, directfb]
   SpecXr -> (snd <$> concat [win32Xr, x11Shared, xcb2Xr, egl, gl, d3d])
     <> concat [win32Xr', xcb1, waylandShared, d3d', jni, timespec]
 
@@ -1058,20 +1019,6 @@ baseType n t = fmap identicalBoot . genRe ("base type " <> unCName n) $ do
   tDoc <- renderType (ConT t)
   tellDocWithHaddock $ \getDoc ->
     vsep [getDoc (TopLevel n), "type" <+> pretty n' <+> "=" <+> tDoc]
-
-extensionBaseType
-  :: (HasRenderParams r, HasErr r, HasSpecInfo r)
-  => CName
-  -> CType
-  -> Sem r RenderElement
-extensionBaseType n t =
-  fmap identicalBoot . genRe ("extension base type " <> unCName n) $ do
-    RenderParams {..} <- input
-    let n' = mkTyName n
-    tellExport (EType n')
-    tDoc <- renderType =<< cToHsType DoPreserve t
-    tellDocWithHaddock $ \getDoc ->
-      vsep [getDoc (TopLevel n), "type" <+> pretty n' <+> "=" <+> tDoc]
 
 ----------------------------------------------------------------
 -- Base Vulkan stuff
@@ -1182,9 +1129,6 @@ xcb2Xr =
   ]
 
 
-ggp :: HasRenderParams r => [BespokeAlias r]
-ggp = [alias AWord32 "GgpStreamDescriptor", alias AWord32 "GgpFrameToken"]
-
 metalUnsized :: HasRenderParams r => [Sem r RenderElement]
 metalUnsized = [voidData "CAMetalLayer"]
 
@@ -1204,17 +1148,11 @@ waylandShared = [voidData "wl_display"]
 wayland :: HasRenderParams r => [Sem r RenderElement]
 wayland = [voidData "wl_surface"]
 
-zircon :: HasRenderParams r => [BespokeAlias r]
-zircon = [alias AWord32 "zx_handle_t"]
-
 android :: HasRenderParams r => [Sem r RenderElement]
-android = [voidData "AHardwareBuffer", voidData "ANativeWindow"]
+android = [voidData "ANativeWindow"]
 
 directfb :: HasRenderParams r => [Sem r RenderElement]
 directfb = [voidData "IDirectFB", voidData "IDirectFBSurface"]
-
-screen :: HasRenderParams r => [Sem r RenderElement]
-screen = [voidData "_screen_window", voidData "_screen_context", voidData "_screen_buffer"]
 
 ----------------------------------------------------------------
 -- OpenXR platform stuff
@@ -1306,23 +1244,6 @@ openXRSchemes =
 
       _ -> const Nothing
   ]
-
-----------------------------------------------------------------
--- Culaunch
-----------------------------------------------------------------
-
-cuLaunchSchemes :: BespokeScheme
-cuLaunchSchemes =
-   BespokeScheme $ \case
-      "VkCuLaunchInfoNVX" -> \case
-        a | "pParams" <- name a -> Just (Vector NotNullable VoidPtr)
-        a | "pExtras" <- name a -> Just (Vector NotNullable VoidPtr)
-        _                       -> Nothing
-      "VkCudaLaunchInfoNV" -> \case
-        a | "pParams" <- name a -> Just (Vector NotNullable VoidPtr)
-        a | "pExtras" <- name a -> Just (Vector NotNullable VoidPtr)
-        _                       -> Nothing
-      _ -> const Nothing
 
 ----------------------------------------------------------------
 -- Helpers

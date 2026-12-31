@@ -24,14 +24,9 @@ module Vulkan.Core13.Enums.AccessFlags2  ( AccessFlags2
                                                           , ACCESS_2_SHADER_STORAGE_WRITE_BIT
                                                           , ACCESS_2_MEMORY_DECOMPRESSION_WRITE_BIT_EXT
                                                           , ACCESS_2_MEMORY_DECOMPRESSION_READ_BIT_EXT
-                                                          , ACCESS_2_DATA_GRAPH_WRITE_BIT_ARM
-                                                          , ACCESS_2_DATA_GRAPH_READ_BIT_ARM
-                                                          , ACCESS_2_OPTICAL_FLOW_WRITE_BIT_NV
-                                                          , ACCESS_2_OPTICAL_FLOW_READ_BIT_NV
                                                           , ACCESS_2_MICROMAP_WRITE_BIT_EXT
                                                           , ACCESS_2_MICROMAP_READ_BIT_EXT
                                                           , ACCESS_2_SHADER_BINDING_TABLE_READ_BIT_KHR
-                                                          , ACCESS_2_INVOCATION_MASK_READ_BIT_HUAWEI
                                                           , ACCESS_2_DESCRIPTOR_BUFFER_READ_BIT_EXT
                                                           , ACCESS_2_COLOR_ATTACHMENT_READ_NONCOHERENT_BIT_EXT
                                                           , ACCESS_2_FRAGMENT_DENSITY_MAP_READ_BIT_EXT
@@ -44,8 +39,6 @@ module Vulkan.Core13.Enums.AccessFlags2  ( AccessFlags2
                                                           , ACCESS_2_TRANSFORM_FEEDBACK_COUNTER_WRITE_BIT_EXT
                                                           , ACCESS_2_TRANSFORM_FEEDBACK_COUNTER_READ_BIT_EXT
                                                           , ACCESS_2_TRANSFORM_FEEDBACK_WRITE_BIT_EXT
-                                                          , ACCESS_2_SHADER_TILE_ATTACHMENT_WRITE_BIT_QCOM
-                                                          , ACCESS_2_SHADER_TILE_ATTACHMENT_READ_BIT_QCOM
                                                           , ACCESS_2_RESOURCE_HEAP_READ_BIT_EXT
                                                           , ACCESS_2_SAMPLER_HEAP_READ_BIT_EXT
                                                           , ..
@@ -112,7 +105,7 @@ type AccessFlags2 = AccessFlagBits2
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#renderpass input attachment>
 --     within a render pass during subpass shading or fragment shading.
 --     Such access occurs in the
---     'Vulkan.Core13.Enums.PipelineStageFlags2.PIPELINE_STAGE_2_SUBPASS_SHADER_BIT_HUAWEI'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPipelineStageFlagBits2KHR VK_PIPELINE_STAGE_2_SUBPASS_SHADER_BIT_HUAWEI>
 --     or
 --     'Vulkan.Core13.Enums.PipelineStageFlags2.PIPELINE_STAGE_2_FRAGMENT_SHADER_BIT'
 --     pipeline stage.
@@ -144,7 +137,7 @@ type AccessFlags2 = AccessFlagBits2
 --
 --     -   'ACCESS_2_SHADER_BINDING_TABLE_READ_BIT_KHR'
 --
---     -   'ACCESS_2_SHADER_TILE_ATTACHMENT_READ_BIT_QCOM'
+--     -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccessFlagBits2KHR VK_ACCESS_2_SHADER_TILE_ATTACHMENT_READ_BIT_QCOM>
 --
 -- -   'ACCESS_2_SHADER_STORAGE_WRITE_BIT' specifies write access to a
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#descriptors-storagebuffer storage buffer>,
@@ -283,17 +276,17 @@ type AccessFlags2 = AccessFlagBits2
 --     'Vulkan.Core13.Enums.PipelineStageFlags2.PIPELINE_STAGE_2_TRANSFORM_FEEDBACK_BIT_EXT'
 --     pipeline stage.
 --
--- -   'Vulkan.Extensions.VK_KHR_synchronization2.ACCESS_2_COMMAND_PREPROCESS_READ_BIT_NV'
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccessFlagBits2KHR VK_ACCESS_2_COMMAND_PREPROCESS_READ_BIT_NV>
 --     specifies reads from buffer inputs to
---     'Vulkan.Extensions.VK_NV_device_generated_commands.cmdPreprocessGeneratedCommandsNV'.
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkCmdPreprocessGeneratedCommandsNV vkCmdPreprocessGeneratedCommandsNV>.
 --     Such access occurs in the
---     'Vulkan.Extensions.VK_KHR_synchronization2.PIPELINE_STAGE_2_COMMAND_PREPROCESS_BIT_NV'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPipelineStageFlagBits2KHR VK_PIPELINE_STAGE_2_COMMAND_PREPROCESS_BIT_NV>
 --     pipeline stage.
 --
--- -   'Vulkan.Extensions.VK_KHR_synchronization2.ACCESS_2_COMMAND_PREPROCESS_WRITE_BIT_NV'
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccessFlagBits2KHR VK_ACCESS_2_COMMAND_PREPROCESS_WRITE_BIT_NV>
 --     specifies writes to the target command buffer preprocess outputs.
 --     Such access occurs in the
---     'Vulkan.Extensions.VK_KHR_synchronization2.PIPELINE_STAGE_2_COMMAND_PREPROCESS_BIT_NV'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPipelineStageFlagBits2KHR VK_PIPELINE_STAGE_2_COMMAND_PREPROCESS_BIT_NV>
 --     pipeline stage.
 --
 -- -   'ACCESS_2_COMMAND_PREPROCESS_READ_BIT_EXT' specifies reads from
@@ -335,9 +328,9 @@ type AccessFlags2 = AccessFlagBits2
 --     'Vulkan.Core13.Enums.PipelineStageFlags2.PIPELINE_STAGE_2_COLOR_ATTACHMENT_OUTPUT_BIT'
 --     pipeline stage.
 --
--- -   'ACCESS_2_INVOCATION_MASK_READ_BIT_HUAWEI' specifies read access to
---     an invocation mask image in the
---     'Vulkan.Core13.Enums.PipelineStageFlags2.PIPELINE_STAGE_2_INVOCATION_MASK_BIT_HUAWEI'
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccessFlagBits2KHR VK_ACCESS_2_INVOCATION_MASK_READ_BIT_HUAWEI>
+--     specifies read access to an invocation mask image in the
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPipelineStageFlagBits2KHR VK_PIPELINE_STAGE_2_INVOCATION_MASK_BIT_HUAWEI>
 --     pipeline stage.
 --
 -- -   'ACCESS_2_ACCELERATION_STRUCTURE_READ_BIT_KHR' specifies read access
@@ -372,10 +365,10 @@ type AccessFlags2 = AccessFlagBits2
 --     'Vulkan.Core13.Enums.PipelineStageFlags2.PIPELINE_STAGE_2_FRAGMENT_SHADING_RATE_ATTACHMENT_BIT_KHR'
 --     pipeline stage.
 --
--- -   'Vulkan.Extensions.VK_KHR_synchronization2.ACCESS_2_SHADING_RATE_IMAGE_READ_BIT_NV'
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccessFlagBits2KHR VK_ACCESS_2_SHADING_RATE_IMAGE_READ_BIT_NV>
 --     specifies read access to a shading rate image during rasterization.
 --     Such access occurs in the
---     'Vulkan.Extensions.VK_KHR_synchronization2.PIPELINE_STAGE_2_SHADING_RATE_IMAGE_BIT_NV'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPipelineStageFlagBits2KHR VK_PIPELINE_STAGE_2_SHADING_RATE_IMAGE_BIT_NV>
 --     pipeline stage. It is equivalent to
 --     'ACCESS_2_FRAGMENT_SHADING_RATE_ATTACHMENT_READ_BIT_KHR'.
 --
@@ -411,18 +404,18 @@ type AccessFlags2 = AccessFlagBits2
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#descriptorbuffers descriptor buffer>
 --     in any shader pipeline stage.
 --
--- -   'ACCESS_2_OPTICAL_FLOW_READ_BIT_NV' specifies read access to an
---     image or buffer resource as part of a
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccessFlagBits2KHR VK_ACCESS_2_OPTICAL_FLOW_READ_BIT_NV>
+--     specifies read access to an image or buffer resource as part of a
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#opticalflow-operations optical flow operation>.
 --     Such access occurs in the
---     'Vulkan.Core13.Enums.PipelineStageFlags2.PIPELINE_STAGE_2_OPTICAL_FLOW_BIT_NV'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPipelineStageFlagBits2KHR VK_PIPELINE_STAGE_2_OPTICAL_FLOW_BIT_NV>
 --     pipeline stage.
 --
--- -   'ACCESS_2_OPTICAL_FLOW_WRITE_BIT_NV' specifies write access to an
---     image or buffer resource as part of a
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccessFlagBits2KHR VK_ACCESS_2_OPTICAL_FLOW_WRITE_BIT_NV>
+--     specifies write access to an image or buffer resource as part of a
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#opticalflow-operations optical flow operation>.
 --     Such access occurs in the
---     'Vulkan.Core13.Enums.PipelineStageFlags2.PIPELINE_STAGE_2_OPTICAL_FLOW_BIT_NV'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPipelineStageFlagBits2KHR VK_PIPELINE_STAGE_2_OPTICAL_FLOW_BIT_NV>
 --     pipeline stage.
 --
 -- -   'ACCESS_2_MICROMAP_WRITE_BIT_EXT' specifies write access to a
@@ -437,8 +430,8 @@ type AccessFlags2 = AccessFlagBits2
 --     'Vulkan.Core13.Enums.PipelineStageFlags2.PIPELINE_STAGE_2_ACCELERATION_STRUCTURE_BUILD_BIT_KHR'
 --     pipeline stages.
 --
--- -   'ACCESS_2_SHADER_TILE_ATTACHMENT_READ_BIT_QCOM' specifies read
---     access to a
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccessFlagBits2KHR VK_ACCESS_2_SHADER_TILE_ATTACHMENT_READ_BIT_QCOM>
+--     specifies read access to a
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#renderpass-tile-shading-attachment-access tile attachment>.
 --     Such access occurs in the
 --     'Vulkan.Core13.Enums.PipelineStageFlags2.PIPELINE_STAGE_2_FRAGMENT_SHADER_BIT'
@@ -446,8 +439,8 @@ type AccessFlags2 = AccessFlagBits2
 --     'Vulkan.Core13.Enums.PipelineStageFlags2.PIPELINE_STAGE_2_COMPUTE_SHADER_BIT'
 --     pipeline stages.
 --
--- -   'ACCESS_2_SHADER_TILE_ATTACHMENT_WRITE_BIT_QCOM' specifies write
---     access to a
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccessFlagBits2KHR VK_ACCESS_2_SHADER_TILE_ATTACHMENT_WRITE_BIT_QCOM>
+--     specifies write access to a
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#renderpass-tile-shading-attachment-access tile attachment>.
 --     Such access occurs in the
 --     'Vulkan.Core13.Enums.PipelineStageFlags2.PIPELINE_STAGE_2_FRAGMENT_SHADER_BIT'
@@ -455,14 +448,14 @@ type AccessFlags2 = AccessFlagBits2
 --     'Vulkan.Core13.Enums.PipelineStageFlags2.PIPELINE_STAGE_2_COMPUTE_SHADER_BIT'
 --     pipeline stages.
 --
--- -   'ACCESS_2_DATA_GRAPH_READ_BIT_ARM' specifies read access to
---     resources in the
---     'Vulkan.Core13.Enums.PipelineStageFlags2.PIPELINE_STAGE_2_DATA_GRAPH_BIT_ARM'
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccessFlagBits2KHR VK_ACCESS_2_DATA_GRAPH_READ_BIT_ARM>
+--     specifies read access to resources in the
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPipelineStageFlagBits2KHR VK_PIPELINE_STAGE_2_DATA_GRAPH_BIT_ARM>
 --     pipeline stage.
 --
--- -   'ACCESS_2_DATA_GRAPH_WRITE_BIT_ARM' specifies write access to
---     resources in the
---     'Vulkan.Core13.Enums.PipelineStageFlags2.PIPELINE_STAGE_2_DATA_GRAPH_BIT_ARM'
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccessFlagBits2KHR VK_ACCESS_2_DATA_GRAPH_WRITE_BIT_ARM>
+--     specifies write access to resources in the
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPipelineStageFlagBits2KHR VK_PIPELINE_STAGE_2_DATA_GRAPH_BIT_ARM>
 --     pipeline stage.
 --
 -- -   'ACCESS_2_SAMPLER_HEAP_READ_BIT_EXT' specifies read access to a
@@ -565,18 +558,6 @@ pattern ACCESS_2_MEMORY_DECOMPRESSION_WRITE_BIT_EXT = AccessFlagBits2 0x01000000
 -- No documentation found for Nested "VkAccessFlagBits2" "VK_ACCESS_2_MEMORY_DECOMPRESSION_READ_BIT_EXT"
 pattern ACCESS_2_MEMORY_DECOMPRESSION_READ_BIT_EXT = AccessFlagBits2 0x0080000000000000
 
--- No documentation found for Nested "VkAccessFlagBits2" "VK_ACCESS_2_DATA_GRAPH_WRITE_BIT_ARM"
-pattern ACCESS_2_DATA_GRAPH_WRITE_BIT_ARM = AccessFlagBits2 0x0001000000000000
-
--- No documentation found for Nested "VkAccessFlagBits2" "VK_ACCESS_2_DATA_GRAPH_READ_BIT_ARM"
-pattern ACCESS_2_DATA_GRAPH_READ_BIT_ARM = AccessFlagBits2 0x0000800000000000
-
--- No documentation found for Nested "VkAccessFlagBits2" "VK_ACCESS_2_OPTICAL_FLOW_WRITE_BIT_NV"
-pattern ACCESS_2_OPTICAL_FLOW_WRITE_BIT_NV = AccessFlagBits2 0x0000080000000000
-
--- No documentation found for Nested "VkAccessFlagBits2" "VK_ACCESS_2_OPTICAL_FLOW_READ_BIT_NV"
-pattern ACCESS_2_OPTICAL_FLOW_READ_BIT_NV = AccessFlagBits2 0x0000040000000000
-
 -- No documentation found for Nested "VkAccessFlagBits2" "VK_ACCESS_2_MICROMAP_WRITE_BIT_EXT"
 pattern ACCESS_2_MICROMAP_WRITE_BIT_EXT = AccessFlagBits2 0x0000200000000000
 
@@ -585,9 +566,6 @@ pattern ACCESS_2_MICROMAP_READ_BIT_EXT = AccessFlagBits2 0x0000100000000000
 
 -- No documentation found for Nested "VkAccessFlagBits2" "VK_ACCESS_2_SHADER_BINDING_TABLE_READ_BIT_KHR"
 pattern ACCESS_2_SHADER_BINDING_TABLE_READ_BIT_KHR = AccessFlagBits2 0x0000010000000000
-
--- No documentation found for Nested "VkAccessFlagBits2" "VK_ACCESS_2_INVOCATION_MASK_READ_BIT_HUAWEI"
-pattern ACCESS_2_INVOCATION_MASK_READ_BIT_HUAWEI = AccessFlagBits2 0x0000008000000000
 
 -- No documentation found for Nested "VkAccessFlagBits2" "VK_ACCESS_2_DESCRIPTOR_BUFFER_READ_BIT_EXT"
 pattern ACCESS_2_DESCRIPTOR_BUFFER_READ_BIT_EXT = AccessFlagBits2 0x0000020000000000
@@ -624,12 +602,6 @@ pattern ACCESS_2_TRANSFORM_FEEDBACK_COUNTER_READ_BIT_EXT = AccessFlagBits2 0x000
 
 -- No documentation found for Nested "VkAccessFlagBits2" "VK_ACCESS_2_TRANSFORM_FEEDBACK_WRITE_BIT_EXT"
 pattern ACCESS_2_TRANSFORM_FEEDBACK_WRITE_BIT_EXT = AccessFlagBits2 0x0000000002000000
-
--- No documentation found for Nested "VkAccessFlagBits2" "VK_ACCESS_2_SHADER_TILE_ATTACHMENT_WRITE_BIT_QCOM"
-pattern ACCESS_2_SHADER_TILE_ATTACHMENT_WRITE_BIT_QCOM = AccessFlagBits2 0x0010000000000000
-
--- No documentation found for Nested "VkAccessFlagBits2" "VK_ACCESS_2_SHADER_TILE_ATTACHMENT_READ_BIT_QCOM"
-pattern ACCESS_2_SHADER_TILE_ATTACHMENT_READ_BIT_QCOM = AccessFlagBits2 0x0008000000000000
 
 -- No documentation found for Nested "VkAccessFlagBits2" "VK_ACCESS_2_RESOURCE_HEAP_READ_BIT_EXT"
 pattern ACCESS_2_RESOURCE_HEAP_READ_BIT_EXT = AccessFlagBits2 0x0400000000000000
@@ -705,22 +677,6 @@ showTableAccessFlagBits2 =
     , "MEMORY_DECOMPRESSION_READ_BIT_EXT"
     )
   ,
-    ( ACCESS_2_DATA_GRAPH_WRITE_BIT_ARM
-    , "DATA_GRAPH_WRITE_BIT_ARM"
-    )
-  ,
-    ( ACCESS_2_DATA_GRAPH_READ_BIT_ARM
-    , "DATA_GRAPH_READ_BIT_ARM"
-    )
-  ,
-    ( ACCESS_2_OPTICAL_FLOW_WRITE_BIT_NV
-    , "OPTICAL_FLOW_WRITE_BIT_NV"
-    )
-  ,
-    ( ACCESS_2_OPTICAL_FLOW_READ_BIT_NV
-    , "OPTICAL_FLOW_READ_BIT_NV"
-    )
-  ,
     ( ACCESS_2_MICROMAP_WRITE_BIT_EXT
     , "MICROMAP_WRITE_BIT_EXT"
     )
@@ -731,10 +687,6 @@ showTableAccessFlagBits2 =
   ,
     ( ACCESS_2_SHADER_BINDING_TABLE_READ_BIT_KHR
     , "SHADER_BINDING_TABLE_READ_BIT_KHR"
-    )
-  ,
-    ( ACCESS_2_INVOCATION_MASK_READ_BIT_HUAWEI
-    , "INVOCATION_MASK_READ_BIT_HUAWEI"
     )
   ,
     ( ACCESS_2_DESCRIPTOR_BUFFER_READ_BIT_EXT
@@ -783,14 +735,6 @@ showTableAccessFlagBits2 =
   ,
     ( ACCESS_2_TRANSFORM_FEEDBACK_WRITE_BIT_EXT
     , "TRANSFORM_FEEDBACK_WRITE_BIT_EXT"
-    )
-  ,
-    ( ACCESS_2_SHADER_TILE_ATTACHMENT_WRITE_BIT_QCOM
-    , "SHADER_TILE_ATTACHMENT_WRITE_BIT_QCOM"
-    )
-  ,
-    ( ACCESS_2_SHADER_TILE_ATTACHMENT_READ_BIT_QCOM
-    , "SHADER_TILE_ATTACHMENT_READ_BIT_QCOM"
     )
   ,
     ( ACCESS_2_RESOURCE_HEAP_READ_BIT_EXT

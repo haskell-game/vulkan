@@ -144,7 +144,6 @@
 -- the generator scripts, not directly.
 module Vulkan.Extensions.VK_EXT_ray_tracing_invocation_reorder  ( PhysicalDeviceRayTracingInvocationReorderFeaturesEXT
                                                                 , PhysicalDeviceRayTracingInvocationReorderPropertiesEXT
-                                                                , RayTracingInvocationReorderModeEXT
                                                                 ) where
 
 import Vulkan.CStruct (FromCStruct)
@@ -165,7 +164,4 @@ instance ToCStruct PhysicalDeviceRayTracingInvocationReorderPropertiesEXT
 instance Show PhysicalDeviceRayTracingInvocationReorderPropertiesEXT
 
 instance FromCStruct PhysicalDeviceRayTracingInvocationReorderPropertiesEXT
-
-
-data RayTracingInvocationReorderModeEXT
 

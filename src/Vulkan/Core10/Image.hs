@@ -54,10 +54,7 @@ import Vulkan.CStruct.Utils (advancePtrBytes)
 import Vulkan.CStruct.Extends (forgetExtensions)
 import Vulkan.NamedType ((:::))
 import Vulkan.Core10.AllocationCallbacks (AllocationCallbacks)
-import {-# SOURCE #-} Vulkan.Extensions.VK_FUCHSIA_buffer_collection (BufferCollectionImageCreateInfoFUCHSIA)
 import Vulkan.CStruct.Extends (Chain)
-import {-# SOURCE #-} Vulkan.Extensions.VK_ARM_data_graph_optical_flow (DataGraphOpticalFlowImageFormatInfoARM)
-import {-# SOURCE #-} Vulkan.Extensions.VK_NV_dedicated_allocation (DedicatedAllocationImageCreateInfoNV)
 import Vulkan.Core10.Handles (Device)
 import Vulkan.Core10.Handles (Device(..))
 import Vulkan.Core10.Handles (Device(Device))
@@ -71,14 +68,10 @@ import Vulkan.CStruct.Extends (Extends)
 import Vulkan.CStruct.Extends (Extendss)
 import Vulkan.CStruct.Extends (Extensible(..))
 import Vulkan.Core10.FundamentalTypes (Extent3D)
-import {-# SOURCE #-} Vulkan.Extensions.VK_ANDROID_external_memory_android_hardware_buffer (ExternalFormatANDROID)
-import {-# SOURCE #-} Vulkan.Extensions.VK_QNX_external_memory_screen_buffer (ExternalFormatQNX)
 import {-# SOURCE #-} Vulkan.Core11.Promoted_From_VK_KHR_external_memory (ExternalMemoryImageCreateInfo)
-import {-# SOURCE #-} Vulkan.Extensions.VK_NV_external_memory (ExternalMemoryImageCreateInfoNV)
 import Vulkan.Core10.Enums.Format (Format)
 import Vulkan.Core10.Handles (Image)
 import Vulkan.Core10.Handles (Image(..))
-import {-# SOURCE #-} Vulkan.Extensions.VK_MESA_image_alignment_control (ImageAlignmentControlCreateInfoMESA)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_image_compression_control (ImageCompressionControlEXT)
 import Vulkan.Core10.Enums.ImageCreateFlagBits (ImageCreateFlags)
 import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_extended_flags (ImageCreateFlags2CreateInfoKHR)
@@ -99,7 +92,6 @@ import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_metal_objects (ImportMetalIOSurfa
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_metal_objects (ImportMetalTextureInfoEXT)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_descriptor_heap (OpaqueCaptureDataCreateInfoEXT)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_descriptor_buffer (OpaqueCaptureDescriptorDataCreateInfoEXT)
-import {-# SOURCE #-} Vulkan.Extensions.VK_NV_optical_flow (OpticalFlowImageFormatInfoNV)
 import Vulkan.CStruct.Extends (PeekChain)
 import Vulkan.CStruct.Extends (PeekChain(..))
 import Vulkan.CStruct.Extends (PokeChain)
@@ -130,7 +122,7 @@ foreign import ccall
 --     one queue family with one of the
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkQueueFlagBits VK_QUEUE_VIDEO_ENCODE_BIT_KHR>,
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkQueueFlagBits VK_QUEUE_VIDEO_DECODE_BIT_KHR>,
---     'Vulkan.Core10.Enums.QueueFlagBits.QUEUE_OPTICAL_FLOW_BIT_NV',
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkQueueFlagBits VK_QUEUE_OPTICAL_FLOW_BIT_NV>,
 --     'Vulkan.Core10.Enums.QueueFlagBits.QUEUE_SPARSE_BINDING_BIT',
 --     'Vulkan.Core10.Enums.QueueFlagBits.QUEUE_TRANSFER_BIT',
 --     'Vulkan.Core10.Enums.QueueFlagBits.QUEUE_COMPUTE_BIT', or
@@ -153,15 +145,15 @@ foreign import ccall
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#features-extendedSparseAddressSpace extendedSparseAddressSpace>
 --     feature is enabled, and the @usage@ member of @pCreateInfo@ contains
 --     bits not in
---     'Vulkan.Extensions.VK_NV_extended_sparse_address_space.PhysicalDeviceExtendedSparseAddressSpacePropertiesNV'::@extendedSparseImageUsageFlags@,
+--     @VkPhysicalDeviceExtendedSparseAddressSpacePropertiesNV@::@extendedSparseImageUsageFlags@,
 --     creating this 'Vulkan.Core10.Handles.Image' /must/ not cause the
 --     total required sparse memory for all currently valid sparse
 --     resources on the device, excluding 'Vulkan.Core10.Handles.Buffer'
 --     created with @usage@ member of @pCreateInfo@ containing bits in
---     'Vulkan.Extensions.VK_NV_extended_sparse_address_space.PhysicalDeviceExtendedSparseAddressSpacePropertiesNV'::@extendedSparseBufferUsageFlags@
+--     @VkPhysicalDeviceExtendedSparseAddressSpacePropertiesNV@::@extendedSparseBufferUsageFlags@
 --     and 'Vulkan.Core10.Handles.Image' created with @usage@ member of
 --     @pCreateInfo@ containing bits in
---     'Vulkan.Extensions.VK_NV_extended_sparse_address_space.PhysicalDeviceExtendedSparseAddressSpacePropertiesNV'::@extendedSparseImageUsageFlags@,
+--     @VkPhysicalDeviceExtendedSparseAddressSpacePropertiesNV@::@extendedSparseImageUsageFlags@,
 --     to exceed
 --     'Vulkan.Core10.DeviceInitialization.PhysicalDeviceLimits'::@sparseAddressSpaceSize@
 --
@@ -173,10 +165,10 @@ foreign import ccall
 --     feature is enabled, creating this 'Vulkan.Core10.Handles.Image'
 --     /must/ not cause the total required sparse memory for all currently
 --     valid sparse resources on the device to exceed
---     'Vulkan.Extensions.VK_NV_extended_sparse_address_space.PhysicalDeviceExtendedSparseAddressSpacePropertiesNV'::@extendedSparseAddressSpaceSize@
+--     @VkPhysicalDeviceExtendedSparseAddressSpacePropertiesNV@::@extendedSparseAddressSpaceSize@
 --
 -- -   #VUID-vkCreateImage-pNext-06389# If a
---     'Vulkan.Extensions.VK_FUCHSIA_buffer_collection.BufferCollectionImageCreateInfoFUCHSIA'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkBufferCollectionImageCreateInfoFUCHSIA VkBufferCollectionImageCreateInfoFUCHSIA>
 --     has been chained to @pNext@, @pCreateInfo@ /must/ match the
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#sysmem-chosen-create-infos Sysmem chosen >
 --     excepting members 'ImageCreateInfo'::@extent@ and
@@ -445,7 +437,7 @@ foreign import ccall
 --
 -- -   #VUID-vkGetImageSubresourceLayout-image-09432# If @image@ was
 --     created with the
---     'Vulkan.Core11.Enums.ExternalMemoryHandleTypeFlagBits.EXTERNAL_MEMORY_HANDLE_TYPE_ANDROID_HARDWARE_BUFFER_BIT_ANDROID'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkExternalMemoryHandleTypeFlagBitsKHR VK_EXTERNAL_MEMORY_HANDLE_TYPE_ANDROID_HARDWARE_BUFFER_BIT_ANDROID>
 --     external memory handle type, then @image@ /must/ be bound to memory
 --
 -- -   #VUID-vkGetImageSubresourceLayout-tiling-09433# If the @tiling@ of
@@ -580,11 +572,11 @@ getImageSubresourceLayout device image subresource = liftIO . evalContT $ do
 --     'Vulkan.Core10.Enums.SampleCountFlagBits.SAMPLE_COUNT_1_BIT'
 --
 -- Images created with the
--- 'Vulkan.Core10.Enums.ImageUsageFlagBits.IMAGE_USAGE_TILE_MEMORY_BIT_QCOM'
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImageUsageFlagBits VK_IMAGE_USAGE_TILE_MEMORY_BIT_QCOM>
 -- usage flag set have further restrictions on their limits and
 -- capabilities compared to images created without this flag. Creation of
 -- images with usage including
--- 'Vulkan.Core10.Enums.ImageUsageFlagBits.IMAGE_USAGE_TILE_MEMORY_BIT_QCOM'
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImageUsageFlagBits VK_IMAGE_USAGE_TILE_MEMORY_BIT_QCOM>
 -- /may/ not be supported unless parameters meet all of the constraints:
 --
 -- -   @flags@ is 0 or only includes
@@ -602,7 +594,7 @@ getImageSubresourceLayout device image subresource = liftIO . evalContT $ do
 -- -   @tiling@ is 'Vulkan.Core10.Enums.ImageTiling.IMAGE_TILING_OPTIMAL'
 --
 -- -   @usage@ includes
---     'Vulkan.Core10.Enums.ImageUsageFlagBits.IMAGE_USAGE_TILE_MEMORY_BIT_QCOM'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImageUsageFlagBits VK_IMAGE_USAGE_TILE_MEMORY_BIT_QCOM>
 --     and any valid combination of the following
 --     'Vulkan.Core10.Enums.ImageUsageFlagBits.IMAGE_USAGE_SAMPLED_BIT',
 --     'Vulkan.Core10.Enums.ImageUsageFlagBits.IMAGE_USAGE_STORAGE_BIT',
@@ -712,9 +704,9 @@ getImageSubresourceLayout device image subresource = liftIO . evalContT $ do
 --     -   If @tiling@ is
 --         'Vulkan.Core10.Enums.ImageTiling.IMAGE_TILING_OPTIMAL', and if
 --         the @pNext@ chain includes no
---         'Vulkan.Extensions.VK_ANDROID_external_memory_android_hardware_buffer.ExternalFormatANDROID'
+--         <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkExternalFormatANDROID VkExternalFormatANDROID>
 --         or
---         'Vulkan.Extensions.VK_QNX_external_memory_screen_buffer.ExternalFormatQNX'
+--         <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkExternalFormatQNX VkExternalFormatQNX>
 --         structure with non-zero @externalFormat@, then
 --         @imageCreateFormatFeatures@ is the value of
 --         'Vulkan.Core10.DeviceInitialization.FormatProperties'::@optimalTilingFeatures@
@@ -725,29 +717,29 @@ getImageSubresourceLayout device image subresource = liftIO . evalContT $ do
 --     -   If @tiling@ is
 --         'Vulkan.Core10.Enums.ImageTiling.IMAGE_TILING_OPTIMAL', and if
 --         the @pNext@ chain includes a
---         'Vulkan.Extensions.VK_ANDROID_external_memory_android_hardware_buffer.ExternalFormatANDROID'
+--         <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkExternalFormatANDROID VkExternalFormatANDROID>
 --         structure with non-zero @externalFormat@, then
 --         @imageCreateFormatFeatures@ is empty.
 --
 --     -   If @tiling@ is
 --         'Vulkan.Core10.Enums.ImageTiling.IMAGE_TILING_OPTIMAL', and if
 --         the @pNext@ chain includes a
---         'Vulkan.Extensions.VK_QNX_external_memory_screen_buffer.ExternalFormatQNX'
+--         <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkExternalFormatQNX VkExternalFormatQNX>
 --         structure with non-zero @externalFormat@, then
 --         @imageCreateFormatFeatures@ is the value of
---         'Vulkan.Extensions.VK_QNX_external_memory_screen_buffer.ScreenBufferFormatPropertiesQNX'::@formatFeatures@
+--         <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkScreenBufferFormatPropertiesQNX VkScreenBufferFormatPropertiesQNX>::@formatFeatures@
 --         obtained by
---         'Vulkan.Extensions.VK_QNX_external_memory_screen_buffer.getScreenBufferPropertiesQNX'
+--         <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkGetScreenBufferPropertiesQNX vkGetScreenBufferPropertiesQNX>
 --         with a matching @externalFormat@ value.
 --
 --     -   If the @pNext@ chain includes a
---         'Vulkan.Extensions.VK_FUCHSIA_buffer_collection.BufferCollectionImageCreateInfoFUCHSIA'
+--         <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkBufferCollectionImageCreateInfoFUCHSIA VkBufferCollectionImageCreateInfoFUCHSIA>
 --         structure, then @imageCreateFormatFeatures@ is the value of
---         'Vulkan.Extensions.VK_FUCHSIA_buffer_collection.BufferCollectionPropertiesFUCHSIA'::@formatFeatures@
+--         <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkBufferCollectionPropertiesFUCHSIA VkBufferCollectionPropertiesFUCHSIA>::@formatFeatures@
 --         found by calling
---         'Vulkan.Extensions.VK_FUCHSIA_buffer_collection.getBufferCollectionPropertiesFUCHSIA'
+--         <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkGetBufferCollectionPropertiesFUCHSIA vkGetBufferCollectionPropertiesFUCHSIA>
 --         with a parameter @collection@ equal to
---         'Vulkan.Extensions.VK_FUCHSIA_buffer_collection.BufferCollectionImageCreateInfoFUCHSIA'::@collection@
+--         <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkBufferCollectionImageCreateInfoFUCHSIA VkBufferCollectionImageCreateInfoFUCHSIA>::@collection@
 --
 --     -   If @tiling@ is
 --         'Vulkan.Core10.Enums.ImageTiling.IMAGE_TILING_DRM_FORMAT_MODIFIER_EXT',
@@ -773,9 +765,9 @@ getImageSubresourceLayout device image subresource = liftIO . evalContT $ do
 --     defined as follows.
 --
 --     -   If 'ImageCreateInfo'::@pNext@ contains no
---         'Vulkan.Extensions.VK_ANDROID_external_memory_android_hardware_buffer.ExternalFormatANDROID'
+--         <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkExternalFormatANDROID VkExternalFormatANDROID>
 --         or
---         'Vulkan.Extensions.VK_QNX_external_memory_screen_buffer.ExternalFormatQNX'
+--         <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkExternalFormatQNX VkExternalFormatQNX>
 --         structure with non-zero @externalFormat@, then
 --         @imageCreateImageFormatPropertiesList@ is the list of structures
 --         obtained by calling
@@ -869,7 +861,7 @@ getImageSubresourceLayout device image subresource = liftIO . evalContT $ do
 --             empty list.
 --
 --     -   If 'ImageCreateInfo'::@pNext@ contains a
---         'Vulkan.Extensions.VK_ANDROID_external_memory_android_hardware_buffer.ExternalFormatANDROID'
+--         <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkExternalFormatANDROID VkExternalFormatANDROID>
 --         structure with non-zero @externalFormat@, then
 --         @imageCreateImageFormatPropertiesList@ contains a single element
 --         where:
@@ -998,13 +990,13 @@ getImageSubresourceLayout device image subresource = liftIO . evalContT $ do
 --     for the @physicalDevice@ that was used to create @device@
 --
 -- -   #VUID-VkImageCreateInfo-pNext-01974# If the @pNext@ chain includes a
---     'Vulkan.Extensions.VK_ANDROID_external_memory_android_hardware_buffer.ExternalFormatANDROID'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkExternalFormatANDROID VkExternalFormatANDROID>
 --     structure, and its @externalFormat@ member is non-zero the @format@
 --     /must/ be 'Vulkan.Core10.Enums.Format.FORMAT_UNDEFINED'
 --
 -- -   #VUID-VkImageCreateInfo-pNext-01975# If the @pNext@ chain does not
 --     include a
---     'Vulkan.Extensions.VK_ANDROID_external_memory_android_hardware_buffer.ExternalFormatANDROID'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkExternalFormatANDROID VkExternalFormatANDROID>
 --     structure, or does and its @externalFormat@ member is @0@, the
 --     @format@ /must/ not be 'Vulkan.Core10.Enums.Format.FORMAT_UNDEFINED'
 --
@@ -1282,7 +1274,7 @@ getImageSubresourceLayout device image subresource = liftIO . evalContT $ do
 --     /must/ not also be set
 --
 -- -   #VUID-VkImageCreateInfo-pNext-00988# If the @pNext@ chain includes a
---     'Vulkan.Extensions.VK_NV_external_memory.ExternalMemoryImageCreateInfoNV'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkExternalMemoryImageCreateInfoNV VkExternalMemoryImageCreateInfoNV>
 --     structure, it /must/ not contain a
 --     'Vulkan.Core11.Promoted_From_VK_KHR_external_memory.ExternalMemoryImageCreateInfo'
 --     structure
@@ -1302,16 +1294,16 @@ getImageSubresourceLayout device image subresource = liftIO . evalContT $ do
 --     'Vulkan.Core11.Promoted_From_VK_KHR_external_memory.ExternalMemoryImageCreateInfo'::@handleTypes@
 --
 -- -   #VUID-VkImageCreateInfo-pNext-00991# If the @pNext@ chain includes a
---     'Vulkan.Extensions.VK_NV_external_memory.ExternalMemoryImageCreateInfoNV'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkExternalMemoryImageCreateInfoNV VkExternalMemoryImageCreateInfoNV>
 --     structure, its @handleTypes@ member /must/ only contain bits that
 --     are also in
---     'Vulkan.Extensions.VK_NV_external_memory_capabilities.ExternalImageFormatPropertiesNV'::@externalMemoryFeatures.compatibleHandleTypes@,
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkExternalImageFormatPropertiesNV VkExternalImageFormatPropertiesNV>::@externalMemoryFeatures.compatibleHandleTypes@,
 --     as returned by
---     'Vulkan.Extensions.VK_NV_external_memory_capabilities.getPhysicalDeviceExternalImageFormatPropertiesNV'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkGetPhysicalDeviceExternalImageFormatPropertiesNV vkGetPhysicalDeviceExternalImageFormatPropertiesNV>
 --     with @format@, @imageType@, @tiling@, @usage@, and @flags@ equal to
 --     those in this structure, and with @externalHandleType@ equal to any
 --     one of the handle types specified in
---     'Vulkan.Extensions.VK_NV_external_memory.ExternalMemoryImageCreateInfoNV'::@handleTypes@
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkExternalMemoryImageCreateInfoNV VkExternalMemoryImageCreateInfoNV>::@handleTypes@
 --
 -- -   #VUID-VkImageCreateInfo-physicalDeviceCount-01421# If the logical
 --     device was created with
@@ -1349,10 +1341,9 @@ getImageSubresourceLayout device image subresource = liftIO . evalContT $ do
 --
 -- -   #VUID-VkImageCreateInfo-pNext-01443# If the @pNext@ chain includes a
 --     'Vulkan.Core11.Promoted_From_VK_KHR_external_memory.ExternalMemoryImageCreateInfo'
---     or
---     'Vulkan.Extensions.VK_NV_external_memory.ExternalMemoryImageCreateInfoNV'
---     structure whose @handleTypes@ member is not @0@, @initialLayout@
---     /must/ be 'Vulkan.Core10.Enums.ImageLayout.IMAGE_LAYOUT_UNDEFINED'
+--     or @VkExternalMemoryImageCreateInfoNV@ structure whose @handleTypes@
+--     member is not @0@, @initialLayout@ /must/ be
+--     'Vulkan.Core10.Enums.ImageLayout.IMAGE_LAYOUT_UNDEFINED'
 --
 -- -   #VUID-VkImageCreateInfo-format-06410# If the image @format@ is one
 --     of the
@@ -1429,25 +1420,25 @@ getImageSubresourceLayout device image subresource = liftIO . evalContT $ do
 -- -   #VUID-VkImageCreateInfo-pNext-02393# If the @pNext@ chain includes a
 --     'Vulkan.Core11.Promoted_From_VK_KHR_external_memory.ExternalMemoryImageCreateInfo'
 --     structure whose @handleTypes@ member includes
---     'Vulkan.Core11.Enums.ExternalMemoryHandleTypeFlagBits.EXTERNAL_MEMORY_HANDLE_TYPE_ANDROID_HARDWARE_BUFFER_BIT_ANDROID',
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkExternalMemoryHandleTypeFlagBitsKHR VK_EXTERNAL_MEMORY_HANDLE_TYPE_ANDROID_HARDWARE_BUFFER_BIT_ANDROID>,
 --     @imageType@ /must/ be 'Vulkan.Core10.Enums.ImageType.IMAGE_TYPE_2D'
 --
 -- -   #VUID-VkImageCreateInfo-pNext-02394# If the @pNext@ chain includes a
 --     'Vulkan.Core11.Promoted_From_VK_KHR_external_memory.ExternalMemoryImageCreateInfo'
 --     structure whose @handleTypes@ member includes
---     'Vulkan.Core11.Enums.ExternalMemoryHandleTypeFlagBits.EXTERNAL_MEMORY_HANDLE_TYPE_ANDROID_HARDWARE_BUFFER_BIT_ANDROID',
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkExternalMemoryHandleTypeFlagBitsKHR VK_EXTERNAL_MEMORY_HANDLE_TYPE_ANDROID_HARDWARE_BUFFER_BIT_ANDROID>,
 --     @mipLevels@ /must/ either be @1@ or equal to the number of levels in
 --     the complete mipmap chain based on @extent.width@, @extent.height@,
 --     and @extent.depth@
 --
 -- -   #VUID-VkImageCreateInfo-pNext-02396# If the @pNext@ chain includes a
---     'Vulkan.Extensions.VK_ANDROID_external_memory_android_hardware_buffer.ExternalFormatANDROID'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkExternalFormatANDROID VkExternalFormatANDROID>
 --     structure whose @externalFormat@ member is not @0@, @flags@ /must/
 --     not include
 --     'Vulkan.Core10.Enums.ImageCreateFlagBits.IMAGE_CREATE_MUTABLE_FORMAT_BIT'
 --
 -- -   #VUID-VkImageCreateInfo-pNext-02397# If the @pNext@ chain includes a
---     'Vulkan.Extensions.VK_ANDROID_external_memory_android_hardware_buffer.ExternalFormatANDROID'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkExternalFormatANDROID VkExternalFormatANDROID>
 --     structure whose @externalFormat@ member is not @0@, @usage@ /must/
 --     not include any usages except
 --     'Vulkan.Core10.Enums.ImageUsageFlagBits.IMAGE_USAGE_INPUT_ATTACHMENT_BIT',
@@ -1455,7 +1446,7 @@ getImageSubresourceLayout device image subresource = liftIO . evalContT $ do
 --     or 'Vulkan.Core10.Enums.ImageUsageFlagBits.IMAGE_USAGE_SAMPLED_BIT'
 --
 -- -   #VUID-VkImageCreateInfo-pNext-09457# If the @pNext@ chain includes a
---     'Vulkan.Extensions.VK_ANDROID_external_memory_android_hardware_buffer.ExternalFormatANDROID'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkExternalFormatANDROID VkExternalFormatANDROID>
 --     structure whose @externalFormat@ member is not @0@, and
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#features-externalFormatResolve externalFormatResolve>
 --     feature is not enabled, @usage@ /must/ not include
@@ -1464,38 +1455,38 @@ getImageSubresourceLayout device image subresource = liftIO . evalContT $ do
 --     'Vulkan.Core10.Enums.ImageUsageFlagBits.IMAGE_USAGE_COLOR_ATTACHMENT_BIT'
 --
 -- -   #VUID-VkImageCreateInfo-pNext-02398# If the @pNext@ chain includes a
---     'Vulkan.Extensions.VK_ANDROID_external_memory_android_hardware_buffer.ExternalFormatANDROID'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkExternalFormatANDROID VkExternalFormatANDROID>
 --     structure whose @externalFormat@ member is not @0@, @tiling@ /must/
 --     be 'Vulkan.Core10.Enums.ImageTiling.IMAGE_TILING_OPTIMAL'
 --
 -- -   #VUID-VkImageCreateInfo-pNext-08951# If the @pNext@ chain includes a
 --     'Vulkan.Core11.Promoted_From_VK_KHR_external_memory.ExternalMemoryImageCreateInfo'
 --     structure whose @handleTypes@ member includes
---     'Vulkan.Core11.Enums.ExternalMemoryHandleTypeFlagBits.EXTERNAL_MEMORY_HANDLE_TYPE_SCREEN_BUFFER_BIT_QNX',
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkExternalMemoryHandleTypeFlagBitsKHR VK_EXTERNAL_MEMORY_HANDLE_TYPE_SCREEN_BUFFER_BIT_QNX>,
 --     @imageType@ /must/ be 'Vulkan.Core10.Enums.ImageType.IMAGE_TYPE_2D'
 --
 -- -   #VUID-VkImageCreateInfo-pNext-08952# If the @pNext@ chain includes a
 --     'Vulkan.Core11.Promoted_From_VK_KHR_external_memory.ExternalMemoryImageCreateInfo'
 --     structure whose @handleTypes@ member includes
---     'Vulkan.Core11.Enums.ExternalMemoryHandleTypeFlagBits.EXTERNAL_MEMORY_HANDLE_TYPE_SCREEN_BUFFER_BIT_QNX',
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkExternalMemoryHandleTypeFlagBitsKHR VK_EXTERNAL_MEMORY_HANDLE_TYPE_SCREEN_BUFFER_BIT_QNX>,
 --     @mipLevels@ /must/ either be @1@ or equal to the number of levels in
 --     the complete mipmap chain based on @extent.width@, @extent.height@,
 --     and @extent.depth@
 --
 -- -   #VUID-VkImageCreateInfo-pNext-08953# If the @pNext@ chain includes a
---     'Vulkan.Extensions.VK_QNX_external_memory_screen_buffer.ExternalFormatQNX'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkExternalFormatQNX VkExternalFormatQNX>
 --     structure whose @externalFormat@ member is not @0@, @flags@ /must/
 --     not include
 --     'Vulkan.Core10.Enums.ImageCreateFlagBits.IMAGE_CREATE_MUTABLE_FORMAT_BIT'
 --
 -- -   #VUID-VkImageCreateInfo-pNext-08954# If the @pNext@ chain includes a
---     'Vulkan.Extensions.VK_QNX_external_memory_screen_buffer.ExternalFormatQNX'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkExternalFormatQNX VkExternalFormatQNX>
 --     structure whose @externalFormat@ member is not @0@, @usage@ /must/
 --     not include any usages except
 --     'Vulkan.Core10.Enums.ImageUsageFlagBits.IMAGE_USAGE_SAMPLED_BIT'
 --
 -- -   #VUID-VkImageCreateInfo-pNext-08955# If the @pNext@ chain includes a
---     'Vulkan.Extensions.VK_QNX_external_memory_screen_buffer.ExternalFormatQNX'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkExternalFormatQNX VkExternalFormatQNX>
 --     structure whose @externalFormat@ member is not @0@, @tiling@ /must/
 --     be 'Vulkan.Core10.Enums.ImageTiling.IMAGE_TILING_OPTIMAL'
 --
@@ -1567,23 +1558,23 @@ getImageSubresourceLayout device image subresource = liftIO . evalContT $ do
 --     'Vulkan.Core10.Enums.SampleCountFlagBits.SAMPLE_COUNT_1_BIT'
 --
 -- -   #VUID-VkImageCreateInfo-flags-02050# If @flags@ contains
---     'Vulkan.Core10.Enums.ImageCreateFlagBits.IMAGE_CREATE_CORNER_SAMPLED_BIT_NV',
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImageCreateFlagBits VK_IMAGE_CREATE_CORNER_SAMPLED_BIT_NV>,
 --     @imageType@ /must/ be 'Vulkan.Core10.Enums.ImageType.IMAGE_TYPE_2D'
 --     or 'Vulkan.Core10.Enums.ImageType.IMAGE_TYPE_3D'
 --
 -- -   #VUID-VkImageCreateInfo-flags-02051# If @flags@ contains
---     'Vulkan.Core10.Enums.ImageCreateFlagBits.IMAGE_CREATE_CORNER_SAMPLED_BIT_NV',
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImageCreateFlagBits VK_IMAGE_CREATE_CORNER_SAMPLED_BIT_NV>,
 --     it /must/ not contain
 --     'Vulkan.Core10.Enums.ImageCreateFlagBits.IMAGE_CREATE_CUBE_COMPATIBLE_BIT'
 --     and the @format@ /must/ not be a depth\/stencil format
 --
 -- -   #VUID-VkImageCreateInfo-flags-02052# If @flags@ contains
---     'Vulkan.Core10.Enums.ImageCreateFlagBits.IMAGE_CREATE_CORNER_SAMPLED_BIT_NV'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImageCreateFlagBits VK_IMAGE_CREATE_CORNER_SAMPLED_BIT_NV>
 --     and @imageType@ is 'Vulkan.Core10.Enums.ImageType.IMAGE_TYPE_2D',
 --     @extent.width@ and @extent.height@ /must/ be greater than @1@
 --
 -- -   #VUID-VkImageCreateInfo-flags-02053# If @flags@ contains
---     'Vulkan.Core10.Enums.ImageCreateFlagBits.IMAGE_CREATE_CORNER_SAMPLED_BIT_NV'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImageCreateFlagBits VK_IMAGE_CREATE_CORNER_SAMPLED_BIT_NV>
 --     and @imageType@ is 'Vulkan.Core10.Enums.ImageType.IMAGE_TYPE_3D',
 --     @extent.width@, @extent.height@, and @extent.depth@ /must/ be
 --     greater than @1@
@@ -1600,7 +1591,7 @@ getImageSubresourceLayout device image subresource = liftIO . evalContT $ do
 -- -   #VUID-VkImageCreateInfo-shadingRateImage-07727# If the
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#features-shadingRateImage shadingRateImage>
 --     feature is enabled and @usage@ includes
---     'Vulkan.Extensions.VK_NV_shading_rate_image.IMAGE_USAGE_SHADING_RATE_IMAGE_BIT_NV',
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImageUsageFlagBits VK_IMAGE_USAGE_SHADING_RATE_IMAGE_BIT_NV>,
 --     @tiling@ /must/ be
 --     'Vulkan.Core10.Enums.ImageTiling.IMAGE_TILING_OPTIMAL'
 --
@@ -1623,7 +1614,7 @@ getImageSubresourceLayout device image subresource = liftIO . evalContT $ do
 --     @mipLevels@ /must/ be @1@
 --
 -- -   #VUID-VkImageCreateInfo-usage-04992# If @usage@ includes
---     'Vulkan.Core10.Enums.ImageUsageFlagBits.IMAGE_USAGE_INVOCATION_MASK_BIT_HUAWEI',
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImageUsageFlagBits VK_IMAGE_USAGE_INVOCATION_MASK_BIT_HUAWEI>,
 --     @tiling@ /must/ be
 --     'Vulkan.Core10.Enums.ImageTiling.IMAGE_TILING_LINEAR'
 --
@@ -1842,8 +1833,9 @@ getImageSubresourceLayout device image subresource = liftIO . evalContT $ do
 --
 -- -   #VUID-VkImageCreateInfo-pNext-06390# If the
 --     'Vulkan.Core10.Handles.Image' is to be used to import memory from a
---     'Vulkan.Extensions.Handles.BufferCollectionFUCHSIA', a
---     'Vulkan.Extensions.VK_FUCHSIA_buffer_collection.BufferCollectionImageCreateInfoFUCHSIA'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkBufferCollectionFUCHSIA VkBufferCollectionFUCHSIA>,
+--     a
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkBufferCollectionImageCreateInfoFUCHSIA VkBufferCollectionImageCreateInfoFUCHSIA>
 --     structure /must/ be chained to @pNext@
 --
 -- -   #VUID-VkImageCreateInfo-multisampledRenderToSingleSampled-06882# If
@@ -1950,28 +1942,28 @@ getImageSubresourceLayout device image subresource = liftIO . evalContT $ do
 -- -   #VUID-VkImageCreateInfo-tileMemoryHeap-10766# If the
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#features-tileMemoryHeap tileMemoryHeap>
 --     feature is not enabled, @usage@ /must/ not include
---     'Vulkan.Core10.Enums.ImageUsageFlagBits.IMAGE_USAGE_TILE_MEMORY_BIT_QCOM'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImageUsageFlagBits VK_IMAGE_USAGE_TILE_MEMORY_BIT_QCOM>
 --
 -- -   #VUID-VkImageCreateInfo-pNext-09653# If the @pNext@ chain contains a
---     'Vulkan.Extensions.VK_MESA_image_alignment_control.ImageAlignmentControlCreateInfoMESA'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImageAlignmentControlCreateInfoMESA VkImageAlignmentControlCreateInfoMESA>
 --     structure, @tiling@ /must/ be
 --     'Vulkan.Core10.Enums.ImageTiling.IMAGE_TILING_OPTIMAL'
 --
 -- -   #VUID-VkImageCreateInfo-pNext-09654# If the @pNext@ chain contains a
---     'Vulkan.Extensions.VK_MESA_image_alignment_control.ImageAlignmentControlCreateInfoMESA'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImageAlignmentControlCreateInfoMESA VkImageAlignmentControlCreateInfoMESA>
 --     structure, it /must/ not contain a
 --     'Vulkan.Core11.Promoted_From_VK_KHR_external_memory.ExternalMemoryImageCreateInfo'
 --     structure
 --
 -- -   #VUID-VkImageCreateInfo-tiling-09711# If @tiling@ is
 --     VK_IMAGE_TILING_LINEAR then
---     'Vulkan.Core10.Enums.ImageUsageFlagBits.IMAGE_USAGE_TENSOR_ALIASING_BIT_ARM'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImageUsageFlagBits VK_IMAGE_USAGE_TENSOR_ALIASING_BIT_ARM>
 --     /must/ not be set in @usage@
 --
 -- -   #VUID-VkImageCreateInfo-pNext-12503# If the @pNext@ chain includes a
---     'Vulkan.Extensions.VK_ANDROID_external_memory_android_hardware_buffer.ExternalFormatANDROID'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkExternalFormatANDROID VkExternalFormatANDROID>
 --     structure with non-zero @externalFormat@, @usage@ /must/ not include
---     'Vulkan.Core10.Enums.ImageUsageFlagBits.IMAGE_USAGE_TENSOR_ALIASING_BIT_ARM'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImageUsageFlagBits VK_IMAGE_USAGE_TENSOR_ALIASING_BIT_ARM>
 --
 -- -   #VUID-VkImageCreateInfo-flags-13355# If @flags@ contains
 --     'Vulkan.Core10.Enums.ImageCreateFlagBits.IMAGE_CREATE_ALIAS_SINGLE_LAYER_DESCRIPTOR_BIT_KHR',
@@ -2027,16 +2019,16 @@ getImageSubresourceLayout device image subresource = liftIO . evalContT $ do
 -- -   #VUID-VkImageCreateInfo-pNext-pNext# Each @pNext@ member of any
 --     structure (including this one) in the @pNext@ chain /must/ be either
 --     @NULL@ or a pointer to a valid instance of
---     'Vulkan.Extensions.VK_FUCHSIA_buffer_collection.BufferCollectionImageCreateInfoFUCHSIA',
---     'Vulkan.Extensions.VK_ARM_data_graph_optical_flow.DataGraphOpticalFlowImageFormatInfoARM',
---     'Vulkan.Extensions.VK_NV_dedicated_allocation.DedicatedAllocationImageCreateInfoNV',
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkBufferCollectionImageCreateInfoFUCHSIA VkBufferCollectionImageCreateInfoFUCHSIA>,
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDataGraphOpticalFlowImageFormatInfoARM VkDataGraphOpticalFlowImageFormatInfoARM>,
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDedicatedAllocationImageCreateInfoNV VkDedicatedAllocationImageCreateInfoNV>,
 --     'Vulkan.Extensions.VK_EXT_metal_objects.ExportMetalObjectCreateInfoEXT',
---     'Vulkan.Extensions.VK_ANDROID_external_memory_android_hardware_buffer.ExternalFormatANDROID',
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkExternalFormatANDROID VkExternalFormatANDROID>,
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkExternalFormatOHOS VkExternalFormatOHOS>,
---     'Vulkan.Extensions.VK_QNX_external_memory_screen_buffer.ExternalFormatQNX',
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkExternalFormatQNX VkExternalFormatQNX>,
 --     'Vulkan.Core11.Promoted_From_VK_KHR_external_memory.ExternalMemoryImageCreateInfo',
---     'Vulkan.Extensions.VK_NV_external_memory.ExternalMemoryImageCreateInfoNV',
---     'Vulkan.Extensions.VK_MESA_image_alignment_control.ImageAlignmentControlCreateInfoMESA',
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkExternalMemoryImageCreateInfoNV VkExternalMemoryImageCreateInfoNV>,
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImageAlignmentControlCreateInfoMESA VkImageAlignmentControlCreateInfoMESA>,
 --     'Vulkan.Extensions.VK_EXT_image_compression_control.ImageCompressionControlEXT',
 --     'Vulkan.Extensions.VK_KHR_extended_flags.ImageCreateFlags2CreateInfoKHR',
 --     'Vulkan.Extensions.VK_EXT_image_drm_format_modifier.ImageDrmFormatModifierExplicitCreateInfoEXT',
@@ -2051,7 +2043,7 @@ getImageSubresourceLayout device image subresource = liftIO . evalContT $ do
 --     'Vulkan.Extensions.VK_EXT_metal_objects.ImportMetalTextureInfoEXT',
 --     'Vulkan.Extensions.VK_EXT_descriptor_heap.OpaqueCaptureDataCreateInfoEXT',
 --     'Vulkan.Extensions.VK_EXT_descriptor_buffer.OpaqueCaptureDescriptorDataCreateInfoEXT',
---     'Vulkan.Extensions.VK_NV_optical_flow.OpticalFlowImageFormatInfoNV',
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkOpticalFlowImageFormatInfoNV VkOpticalFlowImageFormatInfoNV>,
 --     or
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkVideoProfileListInfoKHR VkVideoProfileListInfoKHR>
 --
@@ -2098,7 +2090,7 @@ getImageSubresourceLayout device image subresource = liftIO . evalContT $ do
 -- 'Vulkan.Core10.FundamentalTypes.Extent3D',
 -- 'Vulkan.Core10.Enums.Format.Format',
 -- 'Vulkan.Core10.Enums.ImageCreateFlagBits.ImageCreateFlags',
--- 'Vulkan.Extensions.VK_FUCHSIA_buffer_collection.ImageFormatConstraintsInfoFUCHSIA',
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImageFormatConstraintsInfoFUCHSIA VkImageFormatConstraintsInfoFUCHSIA>,
 -- 'Vulkan.Core10.Enums.ImageLayout.ImageLayout',
 -- 'Vulkan.Core10.Enums.ImageTiling.ImageTiling',
 -- 'Vulkan.Core10.Enums.ImageType.ImageType',
@@ -2167,27 +2159,19 @@ instance Extensible ImageCreateInfo where
   extends :: forall e b proxy. Typeable e => proxy e -> (Extends ImageCreateInfo e => b) -> Maybe b
   extends _ f
     | Just Refl <- eqT @e @ImageTilingControlCreateInfoEXT = Just f
-    | Just Refl <- eqT @e @DataGraphOpticalFlowImageFormatInfoARM = Just f
     | Just Refl <- eqT @e @OpaqueCaptureDataCreateInfoEXT = Just f
-    | Just Refl <- eqT @e @ImageAlignmentControlCreateInfoMESA = Just f
-    | Just Refl <- eqT @e @ExternalFormatQNX = Just f
-    | Just Refl <- eqT @e @OpticalFlowImageFormatInfoNV = Just f
     | Just Refl <- eqT @e @ImportMetalIOSurfaceInfoEXT = Just f
     | Just Refl <- eqT @e @ImportMetalTextureInfoEXT = Just f
     | Just Refl <- eqT @e @ExportMetalObjectCreateInfoEXT = Just f
     | Just Refl <- eqT @e @ImageCompressionControlEXT = Just f
-    | Just Refl <- eqT @e @BufferCollectionImageCreateInfoFUCHSIA = Just f
     | Just Refl <- eqT @e @OpaqueCaptureDescriptorDataCreateInfoEXT = Just f
     | Just Refl <- eqT @e @ImageStencilUsage2CreateInfoKHR = Just f
     | Just Refl <- eqT @e @ImageStencilUsageCreateInfo = Just f
     | Just Refl <- eqT @e @ImageDrmFormatModifierExplicitCreateInfoEXT = Just f
     | Just Refl <- eqT @e @ImageDrmFormatModifierListCreateInfoEXT = Just f
-    | Just Refl <- eqT @e @ExternalFormatANDROID = Just f
     | Just Refl <- eqT @e @ImageFormatListCreateInfo = Just f
     | Just Refl <- eqT @e @ImageSwapchainCreateInfoKHR = Just f
     | Just Refl <- eqT @e @ExternalMemoryImageCreateInfo = Just f
-    | Just Refl <- eqT @e @ExternalMemoryImageCreateInfoNV = Just f
-    | Just Refl <- eqT @e @DedicatedAllocationImageCreateInfoNV = Just f
     | Just Refl <- eqT @e @ImageUsageFlags2CreateInfoKHR = Just f
     | Just Refl <- eqT @e @ImageCreateFlags2CreateInfoKHR = Just f
     | otherwise = Nothing

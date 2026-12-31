@@ -191,7 +191,6 @@ import Vulkan.Core10.Handles (Device_T)
 import Vulkan.CStruct.Extends (Extends)
 import Vulkan.CStruct.Extends (Extendss)
 import Vulkan.CStruct.Extends (Extensible(..))
-import {-# SOURCE #-} Vulkan.Extensions.VK_HUAWEI_hdr_vivid (HdrVividDynamicMetadataHUAWEI)
 import Vulkan.CStruct.Extends (PeekChain)
 import Vulkan.CStruct.Extends (PeekChain(..))
 import Vulkan.CStruct.Extends (PokeChain)
@@ -353,7 +352,7 @@ instance Zero XYColorEXT where
 --
 -- -   #VUID-VkHdrMetadataEXT-pNext-pNext# @pNext@ /must/ be @NULL@ or a
 --     pointer to a valid instance of
---     'Vulkan.Extensions.VK_HUAWEI_hdr_vivid.HdrVividDynamicMetadataHUAWEI'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkHdrVividDynamicMetadataHUAWEI VkHdrVividDynamicMetadataHUAWEI>
 --
 -- -   #VUID-VkHdrMetadataEXT-sType-unique# The @sType@ value of each
 --     structure in the @pNext@ chain /must/ be unique
@@ -404,7 +403,6 @@ instance Extensible HdrMetadataEXT where
   getNext HdrMetadataEXT{..} = next
   extends :: forall e b proxy. Typeable e => proxy e -> (Extends HdrMetadataEXT e => b) -> Maybe b
   extends _ f
-    | Just Refl <- eqT @e @HdrVividDynamicMetadataHUAWEI = Just f
     | otherwise = Nothing
 
 instance ( Extendss HdrMetadataEXT es

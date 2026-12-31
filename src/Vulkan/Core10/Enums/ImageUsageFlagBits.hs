@@ -9,11 +9,6 @@ module Vulkan.Core10.Enums.ImageUsageFlagBits  ( ImageUsageFlags
                                                                    , IMAGE_USAGE_DEPTH_STENCIL_ATTACHMENT_BIT
                                                                    , IMAGE_USAGE_TRANSIENT_ATTACHMENT_BIT
                                                                    , IMAGE_USAGE_INPUT_ATTACHMENT_BIT
-                                                                   , IMAGE_USAGE_TILE_MEMORY_BIT_QCOM
-                                                                   , IMAGE_USAGE_TENSOR_ALIASING_BIT_ARM
-                                                                   , IMAGE_USAGE_SAMPLE_BLOCK_MATCH_BIT_QCOM
-                                                                   , IMAGE_USAGE_SAMPLE_WEIGHT_BIT_QCOM
-                                                                   , IMAGE_USAGE_INVOCATION_MASK_BIT_HUAWEI
                                                                    , IMAGE_USAGE_ATTACHMENT_FEEDBACK_LOOP_BIT_EXT
                                                                    , IMAGE_USAGE_FRAGMENT_SHADING_RATE_ATTACHMENT_BIT_KHR
                                                                    , IMAGE_USAGE_FRAGMENT_DENSITY_MAP_BIT_EXT
@@ -135,18 +130,19 @@ type ImageUsageFlags = ImageUsageFlagBits
 --     image /can/ be used as a color or depth\/stencil attachment with
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#renderpass-feedbackloop feedback loop enabled>.
 --
--- -   'IMAGE_USAGE_SAMPLE_WEIGHT_BIT_QCOM' specifies that the image /can/
---     be used as a weight image in
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImageUsageFlagBits VK_IMAGE_USAGE_SAMPLE_WEIGHT_BIT_QCOM>
+--     specifies that the image /can/ be used as a weight image in
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#textures-weightimage weight image sampling operations>.
 --
--- -   'IMAGE_USAGE_SAMPLE_BLOCK_MATCH_BIT_QCOM' specifies that the image
---     /can/ be used in
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImageUsageFlagBits VK_IMAGE_USAGE_SAMPLE_BLOCK_MATCH_BIT_QCOM>
+--     specifies that the image /can/ be used in
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#textures-blockmatch block matching operations>.
 --
--- -   'IMAGE_USAGE_TILE_MEMORY_BIT_QCOM' specifies that the image /can/ be
---     bound to 'Vulkan.Core10.Handles.DeviceMemory' allocated from a
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImageUsageFlagBits VK_IMAGE_USAGE_TILE_MEMORY_BIT_QCOM>
+--     specifies that the image /can/ be bound to
+--     'Vulkan.Core10.Handles.DeviceMemory' allocated from a
 --     'Vulkan.Core10.DeviceInitialization.MemoryHeap' with the
---     'Vulkan.Core10.Enums.MemoryHeapFlagBits.MEMORY_HEAP_TILE_MEMORY_BIT_QCOM'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkMemoryHeapFlagBits VK_MEMORY_HEAP_TILE_MEMORY_BIT_QCOM>
 --     property.
 --
 -- -   'IMAGE_USAGE_HOST_TRANSFER_BIT' specifies that the image /can/ be
@@ -164,9 +160,9 @@ type ImageUsageFlags = ImageUsageFlagBits
 --     in a
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#video-encode-operations video encode operation>.
 --
--- -   'IMAGE_USAGE_TENSOR_ALIASING_BIT_ARM' specifies that the image /can/
---     be transitioned to the
---     'Vulkan.Core10.Enums.ImageLayout.IMAGE_LAYOUT_TENSOR_ALIASING_ARM'
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImageUsageFlagBits VK_IMAGE_USAGE_TENSOR_ALIASING_BIT_ARM>
+--     specifies that the image /can/ be transitioned to the
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImageLayout VK_IMAGE_LAYOUT_TENSOR_ALIASING_ARM>
 --     layout. See
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#resources-memory-aliasing>
 --     for a complete set of rules for tensor\/image aliasing.
@@ -201,21 +197,6 @@ pattern IMAGE_USAGE_TRANSIENT_ATTACHMENT_BIT = ImageUsageFlagBits 0x00000040
 
 -- No documentation found for Nested "VkImageUsageFlagBits" "VK_IMAGE_USAGE_INPUT_ATTACHMENT_BIT"
 pattern IMAGE_USAGE_INPUT_ATTACHMENT_BIT = ImageUsageFlagBits 0x00000080
-
--- No documentation found for Nested "VkImageUsageFlagBits" "VK_IMAGE_USAGE_TILE_MEMORY_BIT_QCOM"
-pattern IMAGE_USAGE_TILE_MEMORY_BIT_QCOM = ImageUsageFlagBits 0x08000000
-
--- No documentation found for Nested "VkImageUsageFlagBits" "VK_IMAGE_USAGE_TENSOR_ALIASING_BIT_ARM"
-pattern IMAGE_USAGE_TENSOR_ALIASING_BIT_ARM = ImageUsageFlagBits 0x00800000
-
--- No documentation found for Nested "VkImageUsageFlagBits" "VK_IMAGE_USAGE_SAMPLE_BLOCK_MATCH_BIT_QCOM"
-pattern IMAGE_USAGE_SAMPLE_BLOCK_MATCH_BIT_QCOM = ImageUsageFlagBits 0x00200000
-
--- No documentation found for Nested "VkImageUsageFlagBits" "VK_IMAGE_USAGE_SAMPLE_WEIGHT_BIT_QCOM"
-pattern IMAGE_USAGE_SAMPLE_WEIGHT_BIT_QCOM = ImageUsageFlagBits 0x00100000
-
--- No documentation found for Nested "VkImageUsageFlagBits" "VK_IMAGE_USAGE_INVOCATION_MASK_BIT_HUAWEI"
-pattern IMAGE_USAGE_INVOCATION_MASK_BIT_HUAWEI = ImageUsageFlagBits 0x00040000
 
 -- No documentation found for Nested "VkImageUsageFlagBits" "VK_IMAGE_USAGE_ATTACHMENT_FEEDBACK_LOOP_BIT_EXT"
 pattern IMAGE_USAGE_ATTACHMENT_FEEDBACK_LOOP_BIT_EXT = ImageUsageFlagBits 0x00080000
@@ -262,26 +243,6 @@ showTableImageUsageFlagBits =
   ,
     ( IMAGE_USAGE_INPUT_ATTACHMENT_BIT
     , "INPUT_ATTACHMENT_BIT"
-    )
-  ,
-    ( IMAGE_USAGE_TILE_MEMORY_BIT_QCOM
-    , "TILE_MEMORY_BIT_QCOM"
-    )
-  ,
-    ( IMAGE_USAGE_TENSOR_ALIASING_BIT_ARM
-    , "TENSOR_ALIASING_BIT_ARM"
-    )
-  ,
-    ( IMAGE_USAGE_SAMPLE_BLOCK_MATCH_BIT_QCOM
-    , "SAMPLE_BLOCK_MATCH_BIT_QCOM"
-    )
-  ,
-    ( IMAGE_USAGE_SAMPLE_WEIGHT_BIT_QCOM
-    , "SAMPLE_WEIGHT_BIT_QCOM"
-    )
-  ,
-    ( IMAGE_USAGE_INVOCATION_MASK_BIT_HUAWEI
-    , "INVOCATION_MASK_BIT_HUAWEI"
     )
   ,
     ( IMAGE_USAGE_ATTACHMENT_FEEDBACK_LOOP_BIT_EXT

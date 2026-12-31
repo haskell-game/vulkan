@@ -7,9 +7,6 @@ module Vulkan.Core10.Enums.SubpassDescriptionFlagBits  ( SubpassDescriptionFlags
                                                                                    , SUBPASS_DESCRIPTION_RASTERIZATION_ORDER_ATTACHMENT_STENCIL_ACCESS_BIT_EXT
                                                                                    , SUBPASS_DESCRIPTION_RASTERIZATION_ORDER_ATTACHMENT_DEPTH_ACCESS_BIT_EXT
                                                                                    , SUBPASS_DESCRIPTION_RASTERIZATION_ORDER_ATTACHMENT_COLOR_ACCESS_BIT_EXT
-                                                                                   , SUBPASS_DESCRIPTION_TILE_SHADING_APRON_BIT_QCOM
-                                                                                   , SUBPASS_DESCRIPTION_PER_VIEW_POSITION_X_ONLY_BIT_NVX
-                                                                                   , SUBPASS_DESCRIPTION_PER_VIEW_ATTRIBUTES_BIT_NVX
                                                                                    , ..
                                                                                    )
                                                        ) where
@@ -31,18 +28,18 @@ type SubpassDescriptionFlags = SubpassDescriptionFlagBits
 --
 -- = Description
 --
--- -   'SUBPASS_DESCRIPTION_PER_VIEW_ATTRIBUTES_BIT_NVX' specifies that
---     shaders compiled for this subpass write the attributes for all views
---     in a single invocation of each
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkSubpassDescriptionFlagBits VK_SUBPASS_DESCRIPTION_PER_VIEW_ATTRIBUTES_BIT_NVX>
+--     specifies that shaders compiled for this subpass write the
+--     attributes for all views in a single invocation of each
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#pipelines-graphics-subsets-pre-rasterization pre-rasterization shader stage>.
 --     All pipelines compiled against a subpass that includes this bit
 --     /must/ write per-view attributes to the @*PerViewNV[]@ shader
 --     outputs, in addition to the non-per-view (e.g. @Position@) outputs.
 --
--- -   'SUBPASS_DESCRIPTION_PER_VIEW_POSITION_X_ONLY_BIT_NVX' specifies
---     that shaders compiled for this subpass use per-view positions which
---     only differ in value in the x component. Per-view viewport mask
---     /can/ also be used.
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkSubpassDescriptionFlagBits VK_SUBPASS_DESCRIPTION_PER_VIEW_POSITION_X_ONLY_BIT_NVX>
+--     specifies that shaders compiled for this subpass use per-view
+--     positions which only differ in value in the x component. Per-view
+--     viewport mask /can/ also be used.
 --
 -- -   'SUBPASS_DESCRIPTION_FRAGMENT_REGION_BIT_EXT' specifies that the
 --     framebuffer region is the fragment region, that is, the minimum
@@ -69,7 +66,8 @@ type SubpassDescriptionFlags = SubpassDescriptionFlagBits
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#interfaces-legacy-dithering Legacy Dithering>
 --     is enabled for this subpass.
 --
--- -   'SUBPASS_DESCRIPTION_TILE_SHADING_APRON_BIT_QCOM' specifies that
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkSubpassDescriptionFlagBits VK_SUBPASS_DESCRIPTION_TILE_SHADING_APRON_BIT_QCOM>
+--     specifies that
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#renderpass-tile-shading-aprons apron regions>
 --     /can/ be read within this subpass when
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#renderpass-tile-shading tile shading is enabled>.
@@ -116,15 +114,6 @@ pattern SUBPASS_DESCRIPTION_RASTERIZATION_ORDER_ATTACHMENT_DEPTH_ACCESS_BIT_EXT 
 -- No documentation found for Nested "VkSubpassDescriptionFlagBits" "VK_SUBPASS_DESCRIPTION_RASTERIZATION_ORDER_ATTACHMENT_COLOR_ACCESS_BIT_EXT"
 pattern SUBPASS_DESCRIPTION_RASTERIZATION_ORDER_ATTACHMENT_COLOR_ACCESS_BIT_EXT = SubpassDescriptionFlagBits 0x00000010
 
--- No documentation found for Nested "VkSubpassDescriptionFlagBits" "VK_SUBPASS_DESCRIPTION_TILE_SHADING_APRON_BIT_QCOM"
-pattern SUBPASS_DESCRIPTION_TILE_SHADING_APRON_BIT_QCOM = SubpassDescriptionFlagBits 0x00000100
-
--- No documentation found for Nested "VkSubpassDescriptionFlagBits" "VK_SUBPASS_DESCRIPTION_PER_VIEW_POSITION_X_ONLY_BIT_NVX"
-pattern SUBPASS_DESCRIPTION_PER_VIEW_POSITION_X_ONLY_BIT_NVX = SubpassDescriptionFlagBits 0x00000002
-
--- No documentation found for Nested "VkSubpassDescriptionFlagBits" "VK_SUBPASS_DESCRIPTION_PER_VIEW_ATTRIBUTES_BIT_NVX"
-pattern SUBPASS_DESCRIPTION_PER_VIEW_ATTRIBUTES_BIT_NVX = SubpassDescriptionFlagBits 0x00000001
-
 conNameSubpassDescriptionFlagBits :: String
 conNameSubpassDescriptionFlagBits = "SubpassDescriptionFlagBits"
 
@@ -156,18 +145,6 @@ showTableSubpassDescriptionFlagBits =
   ,
     ( SUBPASS_DESCRIPTION_RASTERIZATION_ORDER_ATTACHMENT_COLOR_ACCESS_BIT_EXT
     , "RASTERIZATION_ORDER_ATTACHMENT_COLOR_ACCESS_BIT_EXT"
-    )
-  ,
-    ( SUBPASS_DESCRIPTION_TILE_SHADING_APRON_BIT_QCOM
-    , "TILE_SHADING_APRON_BIT_QCOM"
-    )
-  ,
-    ( SUBPASS_DESCRIPTION_PER_VIEW_POSITION_X_ONLY_BIT_NVX
-    , "PER_VIEW_POSITION_X_ONLY_BIT_NVX"
-    )
-  ,
-    ( SUBPASS_DESCRIPTION_PER_VIEW_ATTRIBUTES_BIT_NVX
-    , "PER_VIEW_ATTRIBUTES_BIT_NVX"
     )
   ]
 

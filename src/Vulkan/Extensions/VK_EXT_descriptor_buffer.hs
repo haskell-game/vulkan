@@ -169,9 +169,9 @@
 --     'Vulkan.Core10.ImageView.ImageViewCreateInfo',
 --     'Vulkan.Core10.Sampler.SamplerCreateInfo',
 --     'Vulkan.Extensions.VK_KHR_acceleration_structure.AccelerationStructureCreateInfoKHR',
---     'Vulkan.Extensions.VK_NV_ray_tracing.AccelerationStructureCreateInfoNV',
---     'Vulkan.Extensions.VK_ARM_tensors.TensorCreateInfoARM',
---     'Vulkan.Extensions.VK_ARM_tensors.TensorViewCreateInfoARM',
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccelerationStructureCreateInfoNV VkAccelerationStructureCreateInfoNV>,
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkTensorCreateInfoARM VkTensorCreateInfoARM>,
+--     'Vulkan.Extensions.VK_EXT_descriptor_heap.TensorViewCreateInfoARM',
 --     'Vulkan.Extensions.VK_KHR_device_address_commands.AccelerationStructureCreateInfo2KHR':
 --
 --     -   'OpaqueCaptureDescriptorDataCreateInfoEXT'
@@ -422,7 +422,6 @@ import Vulkan.Core10.Handles (CommandBuffer)
 import Vulkan.Core10.Handles (CommandBuffer(..))
 import Vulkan.Core10.Handles (CommandBuffer(CommandBuffer))
 import Vulkan.Core10.Handles (CommandBuffer_T)
-import {-# SOURCE #-} Vulkan.Extensions.VK_ARM_tensors (DescriptorGetTensorInfoARM)
 import Vulkan.Core10.DescriptorSet (DescriptorImageInfo)
 import Vulkan.Core10.Handles (DescriptorSetLayout)
 import Vulkan.Core10.Handles (DescriptorSetLayout(..))
@@ -947,10 +946,10 @@ foreign import ccall
 -- -   #VUID-vkCmdBindDescriptorBuffersEXT-pBindingInfos-09947# For all
 --     elements of @pBindingInfos@, the buffer from which @address@ was
 --     queried /must/ have been created with the
---     'Vulkan.Core14.Enums.BufferUsageFlags2.BUFFER_USAGE_2_DATA_GRAPH_FOREIGN_DESCRIPTOR_BIT_ARM'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkBufferUsageFlagBits2KHR VK_BUFFER_USAGE_2_DATA_GRAPH_FOREIGN_DESCRIPTOR_BIT_ARM>
 --     usage flag set if the command pool from which @commandBuffer@ was
 --     allocated from was created with any element of
---     'Vulkan.Extensions.VK_ARM_data_graph.DataGraphProcessingEngineCreateInfoARM'::@pProcessingEngines@
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDataGraphProcessingEngineCreateInfoARM VkDataGraphProcessingEngineCreateInfoARM>::@pProcessingEngines@
 --     with @isForeign@ set to 'Vulkan.Core10.FundamentalTypes.TRUE'
 --
 -- == Valid Usage (Implicit)
@@ -971,8 +970,8 @@ foreign import ccall
 --     'Vulkan.Core10.Handles.CommandPool' that @commandBuffer@ was
 --     allocated from /must/ support
 --     'Vulkan.Core10.Enums.QueueFlagBits.QUEUE_COMPUTE_BIT',
---     'Vulkan.Core10.Enums.QueueFlagBits.QUEUE_DATA_GRAPH_BIT_ARM', or
---     'Vulkan.Core10.Enums.QueueFlagBits.QUEUE_GRAPHICS_BIT' operations
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkQueueFlagBits VK_QUEUE_DATA_GRAPH_BIT_ARM>,
+--     or 'Vulkan.Core10.Enums.QueueFlagBits.QUEUE_GRAPHICS_BIT' operations
 --
 -- -   #VUID-vkCmdBindDescriptorBuffersEXT-videocoding# This command /must/
 --     only be called outside of a video coding scope
@@ -1213,8 +1212,8 @@ foreign import ccall
 --     'Vulkan.Core10.Handles.CommandPool' that @commandBuffer@ was
 --     allocated from /must/ support
 --     'Vulkan.Core10.Enums.QueueFlagBits.QUEUE_COMPUTE_BIT',
---     'Vulkan.Core10.Enums.QueueFlagBits.QUEUE_DATA_GRAPH_BIT_ARM', or
---     'Vulkan.Core10.Enums.QueueFlagBits.QUEUE_GRAPHICS_BIT' operations
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkQueueFlagBits VK_QUEUE_DATA_GRAPH_BIT_ARM>,
+--     or 'Vulkan.Core10.Enums.QueueFlagBits.QUEUE_GRAPHICS_BIT' operations
 --
 -- -   #VUID-vkCmdSetDescriptorBufferOffsetsEXT-videocoding# This command
 --     /must/ only be called outside of a video coding scope
@@ -1933,8 +1932,8 @@ data PhysicalDeviceDescriptorBufferFeaturesEXT = PhysicalDeviceDescriptorBufferF
     -- 'Vulkan.Core10.Enums.BufferCreateFlagBits.BUFFER_CREATE_DESCRIPTOR_BUFFER_CAPTURE_REPLAY_BIT_EXT',
     -- 'IMAGE_CREATE_DESCRIPTOR_BUFFER_CAPTURE_REPLAY_BIT_EXT',
     -- 'Vulkan.Core10.Enums.ImageViewCreateFlagBits.IMAGE_VIEW_CREATE_DESCRIPTOR_BUFFER_CAPTURE_REPLAY_BIT_EXT',
-    -- 'Vulkan.Extensions.VK_ARM_tensors.TENSOR_CREATE_DESCRIPTOR_BUFFER_CAPTURE_REPLAY_BIT_ARM',
-    -- 'Vulkan.Extensions.VK_ARM_tensors.TENSOR_VIEW_CREATE_DESCRIPTOR_BUFFER_CAPTURE_REPLAY_BIT_ARM',
+    -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkTensorCreateFlagBitsARM VK_TENSOR_CREATE_DESCRIPTOR_BUFFER_CAPTURE_REPLAY_BIT_ARM>,
+    -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkTensorViewCreateFlagBitsARM VK_TENSOR_VIEW_CREATE_DESCRIPTOR_BUFFER_CAPTURE_REPLAY_BIT_ARM>,
     -- 'Vulkan.Core10.Enums.SamplerCreateFlagBits.SAMPLER_CREATE_DESCRIPTOR_BUFFER_CAPTURE_REPLAY_BIT_EXT',
     -- or
     -- 'Vulkan.Extensions.VK_KHR_acceleration_structure.ACCELERATION_STRUCTURE_CREATE_DESCRIPTOR_BUFFER_CAPTURE_REPLAY_BIT_EXT'
@@ -2203,7 +2202,7 @@ data PhysicalDeviceDescriptorBufferPropertiesEXT = PhysicalDeviceDescriptorBuffe
     -- @accelerationStructureDescriptorSize@ indicates the size in bytes of a
     -- 'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_ACCELERATION_STRUCTURE_KHR'
     -- or
-    -- 'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_ACCELERATION_STRUCTURE_NV'
+    -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDescriptorType VK_DESCRIPTOR_TYPE_ACCELERATION_STRUCTURE_NV>
     -- descriptor.
     accelerationStructureDescriptorSize :: Word64
   , -- | #limits-maxSamplerDescriptorBufferRange#
@@ -2935,16 +2934,17 @@ instance Zero DescriptorBufferBindingPushDescriptorBufferHandleEXT where
 --     @device@
 --
 -- -   #VUID-VkDescriptorGetInfoEXT-type-08029# If @type@ is
---     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_ACCELERATION_STRUCTURE_NV'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDescriptorType VK_DESCRIPTOR_TYPE_ACCELERATION_STRUCTURE_NV>
 --     and @accelerationStructure@ is not @0@, @accelerationStructure@
 --     /must/ contain the handle of a
 --     'Vulkan.Extensions.Handles.AccelerationStructureNV' created on
 --     @device@, returned by
---     'Vulkan.Extensions.VK_NV_ray_tracing.getAccelerationStructureHandleNV'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkGetAccelerationStructureHandleNV vkGetAccelerationStructureHandleNV>
 --
 -- -   #VUID-VkDescriptorGetInfoEXT-type-09701# If @type@ is
---     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_TENSOR_ARM', a
---     'Vulkan.Extensions.VK_ARM_tensors.DescriptorGetTensorInfoARM'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDescriptorType VK_DESCRIPTOR_TYPE_TENSOR_ARM>,
+--     a
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDescriptorGetTensorInfoARM VkDescriptorGetTensorInfoARM>
 --     structure /must/ be included in the @pNext@ chain and @data@ is
 --     ignored
 --
@@ -3060,7 +3060,7 @@ instance Zero DescriptorBufferBindingPushDescriptorBufferHandleEXT where
 --
 -- -   #VUID-VkDescriptorGetInfoEXT-pNext-pNext# @pNext@ /must/ be @NULL@
 --     or a pointer to a valid instance of
---     'Vulkan.Extensions.VK_ARM_tensors.DescriptorGetTensorInfoARM'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDescriptorGetTensorInfoARM VkDescriptorGetTensorInfoARM>
 --
 -- -   #VUID-VkDescriptorGetInfoEXT-sType-unique# The @sType@ value of each
 --     structure in the @pNext@ chain /must/ be unique
@@ -3129,7 +3129,7 @@ instance Zero DescriptorBufferBindingPushDescriptorBufferHandleEXT where
 --     @type@ is
 --     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_ACCELERATION_STRUCTURE_KHR'
 --     or
---     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_ACCELERATION_STRUCTURE_NV',
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDescriptorType VK_DESCRIPTOR_TYPE_ACCELERATION_STRUCTURE_NV>,
 --     the @accelerationStructure@ member of @data@ /must/ be a valid
 --     'Vulkan.Core10.FundamentalTypes.DeviceAddress' value
 --
@@ -3160,7 +3160,6 @@ instance Extensible DescriptorGetInfoEXT where
   getNext DescriptorGetInfoEXT{..} = next
   extends :: forall e b proxy. Typeable e => proxy e -> (Extends DescriptorGetInfoEXT e => b) -> Maybe b
   extends _ f
-    | Just Refl <- eqT @e @DescriptorGetTensorInfoARM = Just f
     | otherwise = Nothing
 
 instance ( Extendss DescriptorGetInfoEXT es
@@ -3463,7 +3462,7 @@ instance Zero SamplerCaptureDescriptorDataInfoEXT where
 --     @accelerationStructureNV@ /must/ have been created with
 --     'Vulkan.Extensions.VK_KHR_acceleration_structure.ACCELERATION_STRUCTURE_CREATE_DESCRIPTOR_BUFFER_CAPTURE_REPLAY_BIT_EXT'
 --     set in
---     'Vulkan.Extensions.VK_NV_ray_tracing.AccelerationStructureCreateInfoNV'::@info.flags@
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccelerationStructureCreateInfoNV VkAccelerationStructureCreateInfoNV>::@info.flags@
 --
 -- -   #VUID-VkAccelerationStructureCaptureDescriptorDataInfoEXT-accelerationStructure-08093#
 --     If @accelerationStructure@ is not
@@ -3583,9 +3582,9 @@ instance Zero AccelerationStructureCaptureDescriptorDataInfoEXT where
 -- adding a 'OpaqueCaptureDescriptorDataCreateInfoEXT' structure to the
 -- relevant @pNext@ chain of a
 -- 'Vulkan.Extensions.VK_KHR_acceleration_structure.AccelerationStructureCreateInfoKHR',
--- 'Vulkan.Extensions.VK_NV_ray_tracing.AccelerationStructureCreateInfoNV',
--- 'Vulkan.Extensions.VK_ARM_tensors.TensorCreateInfoARM',
--- 'Vulkan.Extensions.VK_ARM_tensors.TensorViewCreateInfoARM',
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccelerationStructureCreateInfoNV VkAccelerationStructureCreateInfoNV>,
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkTensorCreateInfoARM VkTensorCreateInfoARM>,
+-- 'Vulkan.Extensions.VK_EXT_descriptor_heap.TensorViewCreateInfoARM',
 -- 'Vulkan.Core10.Buffer.BufferCreateInfo',
 -- 'Vulkan.Core10.Image.ImageCreateInfo',
 -- 'Vulkan.Core10.ImageView.ImageViewCreateInfo', or
@@ -3593,8 +3592,8 @@ instance Zero AccelerationStructureCaptureDescriptorDataInfoEXT where
 --
 -- When providing opaque capture data for an image, if the @pNext@ chain of
 -- 'Vulkan.Core10.Image.ImageCreateInfo' or
--- 'Vulkan.Extensions.VK_ARM_tensors.TensorCreateInfoARM' contains an
--- instance of both this structure and
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkTensorCreateInfoARM VkTensorCreateInfoARM>
+-- contains an instance of both this structure and
 -- 'Vulkan.Extensions.VK_EXT_descriptor_heap.OpaqueCaptureDataCreateInfoEXT',
 -- they /should/ both specify data from the same original resource. If they
 -- have capture data from different original resources, resource creation
@@ -3608,7 +3607,7 @@ instance Zero AccelerationStructureCaptureDescriptorDataInfoEXT where
 --
 --     -   'Vulkan.Extensions.VK_KHR_acceleration_structure.AccelerationStructureCreateInfoKHR'
 --
---     -   'Vulkan.Extensions.VK_NV_ray_tracing.AccelerationStructureCreateInfoNV'
+--     -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccelerationStructureCreateInfoNV VkAccelerationStructureCreateInfoNV>
 --
 --     -   'Vulkan.Core10.Buffer.BufferCreateInfo'
 --
@@ -3618,9 +3617,9 @@ instance Zero AccelerationStructureCaptureDescriptorDataInfoEXT where
 --
 --     -   'Vulkan.Core10.Sampler.SamplerCreateInfo'
 --
---     -   'Vulkan.Extensions.VK_ARM_tensors.TensorCreateInfoARM'
+--     -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkTensorCreateInfoARM VkTensorCreateInfoARM>
 --
---     -   'Vulkan.Extensions.VK_ARM_tensors.TensorViewCreateInfoARM'
+--     -   'Vulkan.Extensions.VK_EXT_descriptor_heap.TensorViewCreateInfoARM'
 --
 -- = See Also
 --
@@ -3632,8 +3631,8 @@ data OpaqueCaptureDescriptorDataCreateInfoEXT = OpaqueCaptureDescriptorDataCreat
     -- 'getBufferOpaqueCaptureDescriptorDataEXT',
     -- 'getImageOpaqueCaptureDescriptorDataEXT',
     -- 'getImageViewOpaqueCaptureDescriptorDataEXT',
-    -- 'Vulkan.Extensions.VK_ARM_tensors.getTensorOpaqueCaptureDescriptorDataARM',
-    -- 'Vulkan.Extensions.VK_ARM_tensors.getTensorViewOpaqueCaptureDescriptorDataARM',
+    -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkGetTensorOpaqueCaptureDescriptorDataARM vkGetTensorOpaqueCaptureDescriptorDataARM>,
+    -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkGetTensorViewOpaqueCaptureDescriptorDataARM vkGetTensorViewOpaqueCaptureDescriptorDataARM>,
     -- 'getSamplerOpaqueCaptureDescriptorDataEXT', or
     -- 'getAccelerationStructureOpaqueCaptureDescriptorDataEXT'.
     --

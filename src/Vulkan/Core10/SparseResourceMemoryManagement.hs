@@ -84,7 +84,6 @@ import Vulkan.Core10.Handles (Fence(..))
 import Vulkan.Core10.Enums.Format (Format)
 import Vulkan.Core10.Enums.Format (Format(..))
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_frame_boundary (FrameBoundaryEXT)
-import {-# SOURCE #-} Vulkan.Extensions.VK_ARM_tensors (FrameBoundaryTensorsARM)
 import Vulkan.Core10.Handles (Image)
 import Vulkan.Core10.Handles (Image(..))
 import Vulkan.Core10.Enums.ImageAspectFlagBits (ImageAspectFlags)
@@ -1407,8 +1406,8 @@ instance Zero SparseImageMemoryBindInfo where
 --
 -- -   #VUID-VkBindSparseInfo-pNext-09753# If the @pNext@ chain of this
 --     structure includes a
---     'Vulkan.Extensions.VK_ARM_tensors.FrameBoundaryTensorsARM' structure
---     then it /must/ also include a
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkFrameBoundaryTensorsARM VkFrameBoundaryTensorsARM>
+--     structure then it /must/ also include a
 --     'Vulkan.Extensions.VK_EXT_frame_boundary.FrameBoundaryEXT' structure
 --
 -- == Valid Usage (Implicit)
@@ -1421,7 +1420,8 @@ instance Zero SparseImageMemoryBindInfo where
 --     @NULL@ or a pointer to a valid instance of
 --     'Vulkan.Core11.Promoted_From_VK_KHR_device_group.DeviceGroupBindSparseInfo',
 --     'Vulkan.Extensions.VK_EXT_frame_boundary.FrameBoundaryEXT',
---     'Vulkan.Extensions.VK_ARM_tensors.FrameBoundaryTensorsARM', or
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkFrameBoundaryTensorsARM VkFrameBoundaryTensorsARM>,
+--     or
 --     'Vulkan.Core12.Promoted_From_VK_KHR_timeline_semaphore.TimelineSemaphoreSubmitInfo'
 --
 -- -   #VUID-VkBindSparseInfo-sType-unique# The @sType@ value of each
@@ -1498,7 +1498,6 @@ instance Extensible BindSparseInfo where
   getNext BindSparseInfo{..} = next
   extends :: forall e b proxy. Typeable e => proxy e -> (Extends BindSparseInfo e => b) -> Maybe b
   extends _ f
-    | Just Refl <- eqT @e @FrameBoundaryTensorsARM = Just f
     | Just Refl <- eqT @e @FrameBoundaryEXT = Just f
     | Just Refl <- eqT @e @TimelineSemaphoreSubmitInfo = Just f
     | Just Refl <- eqT @e @DeviceGroupBindSparseInfo = Just f

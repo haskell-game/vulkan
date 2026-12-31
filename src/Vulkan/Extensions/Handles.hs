@@ -1,35 +1,21 @@
 {-# language CPP #-}
 -- No documentation found for Chapter "Handles"
 module Vulkan.Extensions.Handles  ( PipelineBinaryKHR(..)
-                                  , IndirectCommandsLayoutNV(..)
                                   , IndirectCommandsLayoutEXT(..)
                                   , IndirectExecutionSetEXT(..)
                                   , ValidationCacheEXT(..)
                                   , AccelerationStructureKHR(..)
                                   , AccelerationStructureNV(..)
-                                  , PerformanceConfigurationINTEL(..)
-                                  , BufferCollectionFUCHSIA(..)
                                   , DeferredOperationKHR(..)
-                                  , CuModuleNVX(..)
-                                  , CuFunctionNVX(..)
-                                  , OpticalFlowSessionNV(..)
                                   , MicromapEXT(..)
                                   , ShaderEXT(..)
                                   , TensorARM(..)
-                                  , TensorViewARM(..)
-                                  , DataGraphPipelineSessionARM(..)
-                                  , ShaderInstrumentationARM(..)
-                                  , GpaSessionAMD(..)
                                   , DisplayKHR(..)
                                   , DisplayModeKHR(..)
                                   , SurfaceKHR(..)
                                   , SwapchainKHR(..)
                                   , DebugReportCallbackEXT(..)
                                   , DebugUtilsMessengerEXT(..)
-                                  , CudaModuleNV(..)
-                                  , CudaFunctionNV(..)
-                                  , ExternalComputeQueueNV(..)
-                                  , ExternalComputeQueueNV_T
                                   , Instance(..)
                                   , PhysicalDevice(..)
                                   , Device(..)
@@ -59,46 +45,28 @@ module Vulkan.Extensions.Handles  ( PipelineBinaryKHR(..)
                                   , PrivateDataSlot(..)
                                   ) where
 
-import Foreign.Ptr (ptrToWordPtr)
 import GHC.Show (showParen)
 import Numeric (showHex)
-import Foreign.Ptr (pattern WordPtr)
 import Vulkan.Zero (Zero)
-import Vulkan.Zero (Zero(..))
 import Foreign.Storable (Storable)
-import Foreign.Ptr (Ptr)
 import Data.Word (Word64)
-import Vulkan.Dynamic (DeviceCmds)
 import Vulkan.Core10.APIConstants (HasObjectType(..))
 import Vulkan.Core10.APIConstants (IsHandle)
 import Vulkan.Core10.Enums.ObjectType (ObjectType(OBJECT_TYPE_ACCELERATION_STRUCTURE_KHR))
 import Vulkan.Core10.Enums.ObjectType (ObjectType(OBJECT_TYPE_ACCELERATION_STRUCTURE_NV))
-import Vulkan.Core10.Enums.ObjectType (ObjectType(OBJECT_TYPE_BUFFER_COLLECTION_FUCHSIA))
-import Vulkan.Core10.Enums.ObjectType (ObjectType(OBJECT_TYPE_CUDA_FUNCTION_NV))
-import Vulkan.Core10.Enums.ObjectType (ObjectType(OBJECT_TYPE_CUDA_MODULE_NV))
-import Vulkan.Core10.Enums.ObjectType (ObjectType(OBJECT_TYPE_CU_FUNCTION_NVX))
-import Vulkan.Core10.Enums.ObjectType (ObjectType(OBJECT_TYPE_CU_MODULE_NVX))
-import Vulkan.Core10.Enums.ObjectType (ObjectType(OBJECT_TYPE_DATA_GRAPH_PIPELINE_SESSION_ARM))
 import Vulkan.Core10.Enums.ObjectType (ObjectType(OBJECT_TYPE_DEBUG_REPORT_CALLBACK_EXT))
 import Vulkan.Core10.Enums.ObjectType (ObjectType(OBJECT_TYPE_DEBUG_UTILS_MESSENGER_EXT))
 import Vulkan.Core10.Enums.ObjectType (ObjectType(OBJECT_TYPE_DEFERRED_OPERATION_KHR))
 import Vulkan.Core10.Enums.ObjectType (ObjectType(OBJECT_TYPE_DISPLAY_KHR))
 import Vulkan.Core10.Enums.ObjectType (ObjectType(OBJECT_TYPE_DISPLAY_MODE_KHR))
-import Vulkan.Core10.Enums.ObjectType (ObjectType(OBJECT_TYPE_EXTERNAL_COMPUTE_QUEUE_NV))
-import Vulkan.Core10.Enums.ObjectType (ObjectType(OBJECT_TYPE_GPA_SESSION_AMD))
 import Vulkan.Core10.Enums.ObjectType (ObjectType(OBJECT_TYPE_INDIRECT_COMMANDS_LAYOUT_EXT))
-import Vulkan.Core10.Enums.ObjectType (ObjectType(OBJECT_TYPE_INDIRECT_COMMANDS_LAYOUT_NV))
 import Vulkan.Core10.Enums.ObjectType (ObjectType(OBJECT_TYPE_INDIRECT_EXECUTION_SET_EXT))
 import Vulkan.Core10.Enums.ObjectType (ObjectType(OBJECT_TYPE_MICROMAP_EXT))
-import Vulkan.Core10.Enums.ObjectType (ObjectType(OBJECT_TYPE_OPTICAL_FLOW_SESSION_NV))
-import Vulkan.Core10.Enums.ObjectType (ObjectType(OBJECT_TYPE_PERFORMANCE_CONFIGURATION_INTEL))
 import Vulkan.Core10.Enums.ObjectType (ObjectType(OBJECT_TYPE_PIPELINE_BINARY_KHR))
 import Vulkan.Core10.Enums.ObjectType (ObjectType(OBJECT_TYPE_SHADER_EXT))
-import Vulkan.Core10.Enums.ObjectType (ObjectType(OBJECT_TYPE_SHADER_INSTRUMENTATION_ARM))
 import Vulkan.Core10.Enums.ObjectType (ObjectType(OBJECT_TYPE_SURFACE_KHR))
 import Vulkan.Core10.Enums.ObjectType (ObjectType(OBJECT_TYPE_SWAPCHAIN_KHR))
 import Vulkan.Core10.Enums.ObjectType (ObjectType(OBJECT_TYPE_TENSOR_ARM))
-import Vulkan.Core10.Enums.ObjectType (ObjectType(OBJECT_TYPE_TENSOR_VIEW_ARM))
 import Vulkan.Core10.Enums.ObjectType (ObjectType(OBJECT_TYPE_VALIDATION_CACHE_EXT))
 import Vulkan.Core10.Handles (Buffer(..))
 import Vulkan.Core10.Handles (BufferView(..))
@@ -145,27 +113,6 @@ instance HasObjectType PipelineBinaryKHR where
                                               , h )
 instance Show PipelineBinaryKHR where
   showsPrec p (PipelineBinaryKHR x) = showParen (p >= 11) (showString "PipelineBinaryKHR 0x" . showHex x)
-
-
--- | VkIndirectCommandsLayoutNV - Opaque handle to an indirect commands
--- layout object
---
--- = See Also
---
--- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_DEFINE_NON_DISPATCHABLE_HANDLE VK_DEFINE_NON_DISPATCHABLE_HANDLE>,
--- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_NV_device_generated_commands VK_NV_device_generated_commands>,
--- 'Vulkan.Extensions.VK_NV_device_generated_commands.GeneratedCommandsInfoNV',
--- 'Vulkan.Extensions.VK_NV_device_generated_commands.GeneratedCommandsMemoryRequirementsInfoNV',
--- 'Vulkan.Extensions.VK_NV_device_generated_commands.createIndirectCommandsLayoutNV',
--- 'Vulkan.Extensions.VK_NV_device_generated_commands.destroyIndirectCommandsLayoutNV'
-newtype IndirectCommandsLayoutNV = IndirectCommandsLayoutNV Word64
-  deriving newtype (Eq, Ord, Storable, Zero)
-  deriving anyclass (IsHandle)
-instance HasObjectType IndirectCommandsLayoutNV where
-  objectTypeAndHandle (IndirectCommandsLayoutNV h) = ( OBJECT_TYPE_INDIRECT_COMMANDS_LAYOUT_NV
-                                                     , h )
-instance Show IndirectCommandsLayoutNV where
-  showsPrec p (IndirectCommandsLayoutNV x) = showParen (p >= 11) (showString "IndirectCommandsLayoutNV 0x" . showHex x)
 
 
 -- | VkIndirectCommandsLayoutEXT - Opaque handle to an indirect commands
@@ -277,15 +224,15 @@ instance Show AccelerationStructureKHR where
 -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_DEFINE_NON_DISPATCHABLE_HANDLE VK_DEFINE_NON_DISPATCHABLE_HANDLE>,
 -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_NV_ray_tracing VK_NV_ray_tracing>,
 -- 'Vulkan.Extensions.VK_EXT_descriptor_buffer.AccelerationStructureCaptureDescriptorDataInfoEXT',
--- 'Vulkan.Extensions.VK_NV_ray_tracing.AccelerationStructureMemoryRequirementsInfoNV',
--- 'Vulkan.Extensions.VK_NV_ray_tracing.BindAccelerationStructureMemoryInfoNV',
--- 'Vulkan.Extensions.VK_NV_ray_tracing.WriteDescriptorSetAccelerationStructureNV',
--- 'Vulkan.Extensions.VK_NV_ray_tracing.cmdBuildAccelerationStructureNV',
--- 'Vulkan.Extensions.VK_NV_ray_tracing.cmdCopyAccelerationStructureNV',
--- 'Vulkan.Extensions.VK_NV_ray_tracing.cmdWriteAccelerationStructuresPropertiesNV',
--- 'Vulkan.Extensions.VK_NV_ray_tracing.createAccelerationStructureNV',
--- 'Vulkan.Extensions.VK_NV_ray_tracing.destroyAccelerationStructureNV',
--- 'Vulkan.Extensions.VK_NV_ray_tracing.getAccelerationStructureHandleNV'
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccelerationStructureMemoryRequirementsInfoNV VkAccelerationStructureMemoryRequirementsInfoNV>,
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkBindAccelerationStructureMemoryInfoNV VkBindAccelerationStructureMemoryInfoNV>,
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkWriteDescriptorSetAccelerationStructureNV VkWriteDescriptorSetAccelerationStructureNV>,
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkCmdBuildAccelerationStructureNV vkCmdBuildAccelerationStructureNV>,
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkCmdCopyAccelerationStructureNV vkCmdCopyAccelerationStructureNV>,
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkCmdWriteAccelerationStructuresPropertiesNV vkCmdWriteAccelerationStructuresPropertiesNV>,
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkCreateAccelerationStructureNV vkCreateAccelerationStructureNV>,
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkDestroyAccelerationStructureNV vkDestroyAccelerationStructureNV>,
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkGetAccelerationStructureHandleNV vkGetAccelerationStructureHandleNV>
 newtype AccelerationStructureNV = AccelerationStructureNV Word64
   deriving newtype (Eq, Ord, Storable, Zero)
   deriving anyclass (IsHandle)
@@ -294,50 +241,6 @@ instance HasObjectType AccelerationStructureNV where
                                                     , h )
 instance Show AccelerationStructureNV where
   showsPrec p (AccelerationStructureNV x) = showParen (p >= 11) (showString "AccelerationStructureNV 0x" . showHex x)
-
-
--- | VkPerformanceConfigurationINTEL - Device configuration for performance
--- queries
---
--- = See Also
---
--- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_DEFINE_NON_DISPATCHABLE_HANDLE VK_DEFINE_NON_DISPATCHABLE_HANDLE>,
--- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_INTEL_performance_query VK_INTEL_performance_query>,
--- 'Vulkan.Extensions.VK_INTEL_performance_query.acquirePerformanceConfigurationINTEL',
--- 'Vulkan.Extensions.VK_INTEL_performance_query.queueSetPerformanceConfigurationINTEL',
--- 'Vulkan.Extensions.VK_INTEL_performance_query.releasePerformanceConfigurationINTEL'
-newtype PerformanceConfigurationINTEL = PerformanceConfigurationINTEL Word64
-  deriving newtype (Eq, Ord, Storable, Zero)
-  deriving anyclass (IsHandle)
-instance HasObjectType PerformanceConfigurationINTEL where
-  objectTypeAndHandle (PerformanceConfigurationINTEL h) = ( OBJECT_TYPE_PERFORMANCE_CONFIGURATION_INTEL
-                                                          , h )
-instance Show PerformanceConfigurationINTEL where
-  showsPrec p (PerformanceConfigurationINTEL x) = showParen (p >= 11) (showString "PerformanceConfigurationINTEL 0x" . showHex x)
-
-
--- | VkBufferCollectionFUCHSIA - Opaque handle to a buffer collection object
---
--- = See Also
---
--- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_DEFINE_NON_DISPATCHABLE_HANDLE VK_DEFINE_NON_DISPATCHABLE_HANDLE>,
--- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_FUCHSIA_buffer_collection VK_FUCHSIA_buffer_collection>,
--- 'Vulkan.Extensions.VK_FUCHSIA_buffer_collection.BufferCollectionBufferCreateInfoFUCHSIA',
--- 'Vulkan.Extensions.VK_FUCHSIA_buffer_collection.BufferCollectionImageCreateInfoFUCHSIA',
--- 'Vulkan.Extensions.VK_FUCHSIA_buffer_collection.ImportMemoryBufferCollectionFUCHSIA',
--- 'Vulkan.Extensions.VK_FUCHSIA_buffer_collection.createBufferCollectionFUCHSIA',
--- 'Vulkan.Extensions.VK_FUCHSIA_buffer_collection.destroyBufferCollectionFUCHSIA',
--- 'Vulkan.Extensions.VK_FUCHSIA_buffer_collection.getBufferCollectionPropertiesFUCHSIA',
--- 'Vulkan.Extensions.VK_FUCHSIA_buffer_collection.setBufferCollectionBufferConstraintsFUCHSIA',
--- 'Vulkan.Extensions.VK_FUCHSIA_buffer_collection.setBufferCollectionImageConstraintsFUCHSIA'
-newtype BufferCollectionFUCHSIA = BufferCollectionFUCHSIA Word64
-  deriving newtype (Eq, Ord, Storable, Zero)
-  deriving anyclass (IsHandle)
-instance HasObjectType BufferCollectionFUCHSIA where
-  objectTypeAndHandle (BufferCollectionFUCHSIA h) = ( OBJECT_TYPE_BUFFER_COLLECTION_FUCHSIA
-                                                    , h )
-instance Show BufferCollectionFUCHSIA where
-  showsPrec p (BufferCollectionFUCHSIA x) = showParen (p >= 11) (showString "BufferCollectionFUCHSIA 0x" . showHex x)
 
 
 -- | VkDeferredOperationKHR - A deferred operation
@@ -359,7 +262,7 @@ instance Show BufferCollectionFUCHSIA where
 -- 'Vulkan.Extensions.VK_EXT_opacity_micromap.copyMemoryToMicromapEXT',
 -- 'Vulkan.Extensions.VK_EXT_opacity_micromap.copyMicromapEXT',
 -- 'Vulkan.Extensions.VK_EXT_opacity_micromap.copyMicromapToMemoryEXT',
--- 'Vulkan.Extensions.VK_ARM_data_graph.createDataGraphPipelinesARM',
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkCreateDataGraphPipelinesARM vkCreateDataGraphPipelinesARM>,
 -- 'Vulkan.Extensions.VK_KHR_deferred_host_operations.createDeferredOperationKHR',
 -- 'Vulkan.Extensions.VK_KHR_ray_tracing_pipeline.createRayTracingPipelinesKHR',
 -- 'Vulkan.Extensions.VK_KHR_deferred_host_operations.deferredOperationJoinKHR',
@@ -376,69 +279,13 @@ instance Show DeferredOperationKHR where
   showsPrec p (DeferredOperationKHR x) = showParen (p >= 11) (showString "DeferredOperationKHR 0x" . showHex x)
 
 
--- | VkCuModuleNVX - Stub description of VkCuModuleNVX
---
--- = See Also
---
--- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_DEFINE_NON_DISPATCHABLE_HANDLE VK_DEFINE_NON_DISPATCHABLE_HANDLE>,
--- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_NVX_binary_import VK_NVX_binary_import>,
--- 'Vulkan.Extensions.VK_NVX_binary_import.CuFunctionCreateInfoNVX',
--- 'Vulkan.Extensions.VK_NVX_binary_import.createCuModuleNVX',
--- 'Vulkan.Extensions.VK_NVX_binary_import.destroyCuModuleNVX'
-newtype CuModuleNVX = CuModuleNVX Word64
-  deriving newtype (Eq, Ord, Storable, Zero)
-  deriving anyclass (IsHandle)
-instance HasObjectType CuModuleNVX where
-  objectTypeAndHandle (CuModuleNVX h) = (OBJECT_TYPE_CU_MODULE_NVX, h)
-instance Show CuModuleNVX where
-  showsPrec p (CuModuleNVX x) = showParen (p >= 11) (showString "CuModuleNVX 0x" . showHex x)
-
-
--- | VkCuFunctionNVX - Stub description of VkCuFunctionNVX
---
--- = See Also
---
--- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_DEFINE_NON_DISPATCHABLE_HANDLE VK_DEFINE_NON_DISPATCHABLE_HANDLE>,
--- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_NVX_binary_import VK_NVX_binary_import>,
--- 'Vulkan.Extensions.VK_NVX_binary_import.CuLaunchInfoNVX',
--- 'Vulkan.Extensions.VK_NVX_binary_import.createCuFunctionNVX',
--- 'Vulkan.Extensions.VK_NVX_binary_import.destroyCuFunctionNVX'
-newtype CuFunctionNVX = CuFunctionNVX Word64
-  deriving newtype (Eq, Ord, Storable, Zero)
-  deriving anyclass (IsHandle)
-instance HasObjectType CuFunctionNVX where
-  objectTypeAndHandle (CuFunctionNVX h) = (OBJECT_TYPE_CU_FUNCTION_NVX, h)
-instance Show CuFunctionNVX where
-  showsPrec p (CuFunctionNVX x) = showParen (p >= 11) (showString "CuFunctionNVX 0x" . showHex x)
-
-
--- | VkOpticalFlowSessionNV - Opaque handle to an optical flow session object
---
--- = See Also
---
--- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_DEFINE_NON_DISPATCHABLE_HANDLE VK_DEFINE_NON_DISPATCHABLE_HANDLE>,
--- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_NV_optical_flow VK_NV_optical_flow>,
--- 'Vulkan.Extensions.VK_NV_optical_flow.bindOpticalFlowSessionImageNV',
--- 'Vulkan.Extensions.VK_NV_optical_flow.cmdOpticalFlowExecuteNV',
--- 'Vulkan.Extensions.VK_NV_optical_flow.createOpticalFlowSessionNV',
--- 'Vulkan.Extensions.VK_NV_optical_flow.destroyOpticalFlowSessionNV'
-newtype OpticalFlowSessionNV = OpticalFlowSessionNV Word64
-  deriving newtype (Eq, Ord, Storable, Zero)
-  deriving anyclass (IsHandle)
-instance HasObjectType OpticalFlowSessionNV where
-  objectTypeAndHandle (OpticalFlowSessionNV h) = ( OBJECT_TYPE_OPTICAL_FLOW_SESSION_NV
-                                                 , h )
-instance Show OpticalFlowSessionNV where
-  showsPrec p (OpticalFlowSessionNV x) = showParen (p >= 11) (showString "OpticalFlowSessionNV 0x" . showHex x)
-
-
 -- | VkMicromapEXT - Opaque handle to a micromap object
 --
 -- = See Also
 --
 -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_DEFINE_NON_DISPATCHABLE_HANDLE VK_DEFINE_NON_DISPATCHABLE_HANDLE>,
 -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_EXT_opacity_micromap VK_EXT_opacity_micromap>,
--- 'Vulkan.Extensions.VK_NV_displacement_micromap.AccelerationStructureTrianglesDisplacementMicromapNV',
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccelerationStructureTrianglesDisplacementMicromapNV VkAccelerationStructureTrianglesDisplacementMicromapNV>,
 -- 'Vulkan.Extensions.VK_EXT_opacity_micromap.AccelerationStructureTrianglesOpacityMicromapEXT',
 -- 'Vulkan.Extensions.VK_EXT_opacity_micromap.CopyMemoryToMicromapInfoEXT',
 -- 'Vulkan.Extensions.VK_EXT_opacity_micromap.CopyMicromapInfoEXT',
@@ -486,17 +333,17 @@ instance Show ShaderEXT where
 -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_ARM_tensors VK_ARM_tensors>,
 -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_DEFINE_NON_DISPATCHABLE_HANDLE VK_DEFINE_NON_DISPATCHABLE_HANDLE>,
 -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_EXT_descriptor_heap VK_EXT_descriptor_heap>,
--- 'Vulkan.Extensions.VK_ARM_tensors.BindTensorMemoryInfoARM',
--- 'Vulkan.Extensions.VK_ARM_tensors.CopyTensorInfoARM',
--- 'Vulkan.Extensions.VK_ARM_tensors.FrameBoundaryTensorsARM',
--- 'Vulkan.Extensions.VK_ARM_tensors.MemoryDedicatedAllocateInfoTensorARM',
--- 'Vulkan.Extensions.VK_ARM_tensors.TensorCaptureDescriptorDataInfoARM',
--- 'Vulkan.Extensions.VK_ARM_tensors.TensorMemoryBarrierARM',
--- 'Vulkan.Extensions.VK_ARM_tensors.TensorMemoryRequirementsInfoARM',
--- 'Vulkan.Extensions.VK_ARM_tensors.TensorViewCreateInfoARM',
--- 'Vulkan.Extensions.VK_ARM_tensors.createTensorARM',
--- 'Vulkan.Extensions.VK_ARM_tensors.destroyTensorARM',
--- 'Vulkan.Extensions.VK_EXT_descriptor_heap.getTensorOpaqueCaptureDataARM'
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkBindTensorMemoryInfoARM VkBindTensorMemoryInfoARM>,
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkCopyTensorInfoARM VkCopyTensorInfoARM>,
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkFrameBoundaryTensorsARM VkFrameBoundaryTensorsARM>,
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkMemoryDedicatedAllocateInfoTensorARM VkMemoryDedicatedAllocateInfoTensorARM>,
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkTensorCaptureDescriptorDataInfoARM VkTensorCaptureDescriptorDataInfoARM>,
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkTensorMemoryBarrierARM VkTensorMemoryBarrierARM>,
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkTensorMemoryRequirementsInfoARM VkTensorMemoryRequirementsInfoARM>,
+-- 'Vulkan.Extensions.VK_EXT_descriptor_heap.TensorViewCreateInfoARM',
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkCreateTensorARM vkCreateTensorARM>,
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkDestroyTensorARM vkDestroyTensorARM>,
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkGetTensorOpaqueCaptureDataARM vkGetTensorOpaqueCaptureDataARM>
 newtype TensorARM = TensorARM Word64
   deriving newtype (Eq, Ord, Storable, Zero)
   deriving anyclass (IsHandle)
@@ -504,97 +351,6 @@ instance HasObjectType TensorARM where
   objectTypeAndHandle (TensorARM h) = (OBJECT_TYPE_TENSOR_ARM, h)
 instance Show TensorARM where
   showsPrec p (TensorARM x) = showParen (p >= 11) (showString "TensorARM 0x" . showHex x)
-
-
--- | VkTensorViewARM - Opaque handle to an tensor view object
---
--- = See Also
---
--- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_ARM_tensors VK_ARM_tensors>,
--- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_DEFINE_NON_DISPATCHABLE_HANDLE VK_DEFINE_NON_DISPATCHABLE_HANDLE>,
--- 'Vulkan.Extensions.VK_ARM_tensors.DescriptorGetTensorInfoARM',
--- 'Vulkan.Extensions.VK_ARM_tensors.TensorViewCaptureDescriptorDataInfoARM',
--- 'Vulkan.Extensions.VK_ARM_tensors.WriteDescriptorSetTensorARM',
--- 'Vulkan.Extensions.VK_ARM_tensors.createTensorViewARM',
--- 'Vulkan.Extensions.VK_ARM_tensors.destroyTensorViewARM'
-newtype TensorViewARM = TensorViewARM Word64
-  deriving newtype (Eq, Ord, Storable, Zero)
-  deriving anyclass (IsHandle)
-instance HasObjectType TensorViewARM where
-  objectTypeAndHandle (TensorViewARM h) = (OBJECT_TYPE_TENSOR_VIEW_ARM, h)
-instance Show TensorViewARM where
-  showsPrec p (TensorViewARM x) = showParen (p >= 11) (showString "TensorViewARM 0x" . showHex x)
-
-
--- | VkDataGraphPipelineSessionARM - Opaque handle to a data graph pipeline
--- session object
---
--- = See Also
---
--- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_ARM_data_graph VK_ARM_data_graph>,
--- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_DEFINE_NON_DISPATCHABLE_HANDLE VK_DEFINE_NON_DISPATCHABLE_HANDLE>,
--- 'Vulkan.Extensions.VK_ARM_data_graph.BindDataGraphPipelineSessionMemoryInfoARM',
--- 'Vulkan.Extensions.VK_ARM_data_graph.DataGraphPipelineSessionBindPointRequirementsInfoARM',
--- 'Vulkan.Extensions.VK_ARM_data_graph.DataGraphPipelineSessionMemoryRequirementsInfoARM',
--- 'Vulkan.Extensions.VK_ARM_data_graph.cmdDispatchDataGraphARM',
--- 'Vulkan.Extensions.VK_ARM_data_graph.createDataGraphPipelineSessionARM',
--- 'Vulkan.Extensions.VK_ARM_data_graph.destroyDataGraphPipelineSessionARM'
-newtype DataGraphPipelineSessionARM = DataGraphPipelineSessionARM Word64
-  deriving newtype (Eq, Ord, Storable, Zero)
-  deriving anyclass (IsHandle)
-instance HasObjectType DataGraphPipelineSessionARM where
-  objectTypeAndHandle (DataGraphPipelineSessionARM h) = ( OBJECT_TYPE_DATA_GRAPH_PIPELINE_SESSION_ARM
-                                                        , h )
-instance Show DataGraphPipelineSessionARM where
-  showsPrec p (DataGraphPipelineSessionARM x) = showParen (p >= 11) (showString "DataGraphPipelineSessionARM 0x" . showHex x)
-
-
--- | VkShaderInstrumentationARM - Opaque handle to a shader instrumentation
--- object
---
--- = See Also
---
--- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_ARM_shader_instrumentation VK_ARM_shader_instrumentation>,
--- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_DEFINE_NON_DISPATCHABLE_HANDLE VK_DEFINE_NON_DISPATCHABLE_HANDLE>,
--- 'Vulkan.Extensions.VK_ARM_shader_instrumentation.clearShaderInstrumentationMetricsARM',
--- 'Vulkan.Extensions.VK_ARM_shader_instrumentation.cmdBeginShaderInstrumentationARM',
--- 'Vulkan.Extensions.VK_ARM_shader_instrumentation.createShaderInstrumentationARM',
--- 'Vulkan.Extensions.VK_ARM_shader_instrumentation.destroyShaderInstrumentationARM',
--- 'Vulkan.Extensions.VK_ARM_shader_instrumentation.getShaderInstrumentationValuesARM'
-newtype ShaderInstrumentationARM = ShaderInstrumentationARM Word64
-  deriving newtype (Eq, Ord, Storable, Zero)
-  deriving anyclass (IsHandle)
-instance HasObjectType ShaderInstrumentationARM where
-  objectTypeAndHandle (ShaderInstrumentationARM h) = ( OBJECT_TYPE_SHADER_INSTRUMENTATION_ARM
-                                                     , h )
-instance Show ShaderInstrumentationARM where
-  showsPrec p (ShaderInstrumentationARM x) = showParen (p >= 11) (showString "ShaderInstrumentationARM 0x" . showHex x)
-
-
--- | VkGpaSessionAMD - Opaque handle to a GPU Performance API object
---
--- = See Also
---
--- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_AMD_gpa_interface VK_AMD_gpa_interface>,
--- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_DEFINE_NON_DISPATCHABLE_HANDLE VK_DEFINE_NON_DISPATCHABLE_HANDLE>,
--- 'Vulkan.Extensions.VK_AMD_gpa_interface.GpaSessionCreateInfoAMD',
--- 'Vulkan.Extensions.VK_AMD_gpa_interface.cmdBeginGpaSampleAMD',
--- 'Vulkan.Extensions.VK_AMD_gpa_interface.cmdBeginGpaSessionAMD',
--- 'Vulkan.Extensions.VK_AMD_gpa_interface.cmdCopyGpaSessionResultsAMD',
--- 'Vulkan.Extensions.VK_AMD_gpa_interface.cmdEndGpaSampleAMD',
--- 'Vulkan.Extensions.VK_AMD_gpa_interface.cmdEndGpaSessionAMD',
--- 'Vulkan.Extensions.VK_AMD_gpa_interface.createGpaSessionAMD',
--- 'Vulkan.Extensions.VK_AMD_gpa_interface.destroyGpaSessionAMD',
--- 'Vulkan.Extensions.VK_AMD_gpa_interface.getGpaSessionResultsAMD',
--- 'Vulkan.Extensions.VK_AMD_gpa_interface.getGpaSessionStatusAMD',
--- 'Vulkan.Extensions.VK_AMD_gpa_interface.resetGpaSessionAMD'
-newtype GpaSessionAMD = GpaSessionAMD Word64
-  deriving newtype (Eq, Ord, Storable, Zero)
-  deriving anyclass (IsHandle)
-instance HasObjectType GpaSessionAMD where
-  objectTypeAndHandle (GpaSessionAMD h) = (OBJECT_TYPE_GPA_SESSION_AMD, h)
-instance Show GpaSessionAMD where
-  showsPrec p (GpaSessionAMD x) = showParen (p >= 11) (showString "GpaSessionAMD 0x" . showHex x)
 
 
 -- | VkDisplayKHR - Opaque handle to a display object
@@ -606,7 +362,7 @@ instance Show GpaSessionAMD where
 -- 'Vulkan.Extensions.VK_KHR_display.DisplayPlanePropertiesKHR',
 -- 'Vulkan.Extensions.VK_KHR_display.DisplayPropertiesKHR',
 -- 'Vulkan.Extensions.VK_EXT_acquire_drm_display.acquireDrmDisplayEXT',
--- 'Vulkan.Extensions.VK_NV_acquire_winrt_display.acquireWinrtDisplayNV',
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkAcquireWinrtDisplayNV vkAcquireWinrtDisplayNV>,
 -- 'Vulkan.Extensions.VK_EXT_acquire_xlib_display.acquireXlibDisplayEXT',
 -- 'Vulkan.Extensions.VK_KHR_display.createDisplayModeKHR',
 -- 'Vulkan.Extensions.VK_EXT_display_control.displayPowerControlEXT',
@@ -615,7 +371,7 @@ instance Show GpaSessionAMD where
 -- 'Vulkan.Extensions.VK_KHR_display.getDisplayPlaneSupportedDisplaysKHR',
 -- 'Vulkan.Extensions.VK_EXT_acquire_drm_display.getDrmDisplayEXT',
 -- 'Vulkan.Extensions.VK_EXT_acquire_xlib_display.getRandROutputDisplayEXT',
--- 'Vulkan.Extensions.VK_NV_acquire_winrt_display.getWinrtDisplayNV',
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkGetWinrtDisplayNV vkGetWinrtDisplayNV>,
 -- 'Vulkan.Extensions.VK_EXT_display_control.registerDisplayEventEXT',
 -- 'Vulkan.Extensions.VK_EXT_direct_mode_display.releaseDisplayEXT'
 newtype DisplayKHR = DisplayKHR Word64
@@ -668,15 +424,15 @@ instance Show DisplayModeKHR where
 -- 'Vulkan.Extensions.VK_EXT_directfb_surface.createDirectFBSurfaceEXT',
 -- 'Vulkan.Extensions.VK_KHR_display.createDisplayPlaneSurfaceKHR',
 -- 'Vulkan.Extensions.VK_EXT_headless_surface.createHeadlessSurfaceEXT',
--- 'Vulkan.Extensions.VK_MVK_ios_surface.createIOSSurfaceMVK',
--- 'Vulkan.Extensions.VK_FUCHSIA_imagepipe_surface.createImagePipeSurfaceFUCHSIA',
--- 'Vulkan.Extensions.VK_MVK_macos_surface.createMacOSSurfaceMVK',
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkCreateIOSSurfaceMVK vkCreateIOSSurfaceMVK>,
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkCreateImagePipeSurfaceFUCHSIA vkCreateImagePipeSurfaceFUCHSIA>,
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkCreateMacOSSurfaceMVK vkCreateMacOSSurfaceMVK>,
 -- 'Vulkan.Extensions.VK_EXT_metal_surface.createMetalSurfaceEXT',
--- 'Vulkan.Extensions.VK_QNX_screen_surface.createScreenSurfaceQNX',
--- 'Vulkan.Extensions.VK_GGP_stream_descriptor_surface.createStreamDescriptorSurfaceGGP',
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkCreateScreenSurfaceQNX vkCreateScreenSurfaceQNX>,
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkCreateStreamDescriptorSurfaceGGP vkCreateStreamDescriptorSurfaceGGP>,
 -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkCreateSurfaceOHOS vkCreateSurfaceOHOS>,
 -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkCreateUbmSurfaceSEC vkCreateUbmSurfaceSEC>,
--- 'Vulkan.Extensions.VK_NN_vi_surface.createViSurfaceNN',
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkCreateViSurfaceNN vkCreateViSurfaceNN>,
 -- 'Vulkan.Extensions.VK_KHR_wayland_surface.createWaylandSurfaceKHR',
 -- 'Vulkan.Extensions.VK_KHR_win32_surface.createWin32SurfaceKHR',
 -- 'Vulkan.Extensions.VK_KHR_xcb_surface.createXcbSurfaceKHR',
@@ -771,21 +527,21 @@ instance Show SurfaceKHR where
 -- 'Vulkan.Extensions.VK_KHR_display_swapchain.createSharedSwapchainsKHR',
 -- 'Vulkan.Extensions.VK_KHR_swapchain.createSwapchainKHR',
 -- 'Vulkan.Extensions.VK_KHR_swapchain.destroySwapchainKHR',
--- 'Vulkan.Extensions.VK_NV_low_latency2.getLatencyTimingsNV',
--- 'Vulkan.Extensions.VK_GOOGLE_display_timing.getPastPresentationTimingGOOGLE',
--- 'Vulkan.Extensions.VK_GOOGLE_display_timing.getRefreshCycleDurationGOOGLE',
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkGetLatencyTimingsNV vkGetLatencyTimingsNV>,
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkGetPastPresentationTimingGOOGLE vkGetPastPresentationTimingGOOGLE>,
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkGetRefreshCycleDurationGOOGLE vkGetRefreshCycleDurationGOOGLE>,
 -- 'Vulkan.Extensions.VK_EXT_display_control.getSwapchainCounterEXT',
 -- 'Vulkan.Extensions.VK_KHR_swapchain.getSwapchainImagesKHR',
 -- 'Vulkan.Extensions.VK_KHR_shared_presentable_image.getSwapchainStatusKHR',
 -- 'Vulkan.Extensions.VK_EXT_present_timing.getSwapchainTimeDomainPropertiesEXT',
 -- 'Vulkan.Extensions.VK_EXT_present_timing.getSwapchainTimingPropertiesEXT',
--- 'Vulkan.Extensions.VK_NV_low_latency2.latencySleepNV',
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkLatencySleepNV vkLatencySleepNV>,
 -- 'Vulkan.Extensions.VK_KHR_swapchain.queuePresentKHR',
 -- 'Vulkan.Extensions.VK_EXT_full_screen_exclusive.releaseFullScreenExclusiveModeEXT',
 -- 'Vulkan.Extensions.VK_EXT_hdr_metadata.setHdrMetadataEXT',
--- 'Vulkan.Extensions.VK_NV_low_latency2.setLatencyMarkerNV',
--- 'Vulkan.Extensions.VK_NV_low_latency2.setLatencySleepModeNV',
--- 'Vulkan.Extensions.VK_AMD_display_native_hdr.setLocalDimmingAMD',
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkSetLatencyMarkerNV vkSetLatencyMarkerNV>,
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkSetLatencySleepModeNV vkSetLatencySleepModeNV>,
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkSetLocalDimmingAMD vkSetLocalDimmingAMD>,
 -- 'Vulkan.Extensions.VK_EXT_present_timing.setSwapchainPresentTimingQueueSizeEXT',
 -- 'Vulkan.Extensions.VK_KHR_present_wait2.waitForPresent2KHR',
 -- 'Vulkan.Extensions.VK_KHR_present_wait.waitForPresentKHR'
@@ -843,65 +599,4 @@ instance HasObjectType DebugUtilsMessengerEXT where
                                                    , h )
 instance Show DebugUtilsMessengerEXT where
   showsPrec p (DebugUtilsMessengerEXT x) = showParen (p >= 11) (showString "DebugUtilsMessengerEXT 0x" . showHex x)
-
-
--- | VkCudaModuleNV - Opaque handle to a CUDA module object
---
--- = See Also
---
--- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_DEFINE_NON_DISPATCHABLE_HANDLE VK_DEFINE_NON_DISPATCHABLE_HANDLE>,
--- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_NV_cuda_kernel_launch VK_NV_cuda_kernel_launch>,
--- 'Vulkan.Extensions.VK_NV_cuda_kernel_launch.CudaFunctionCreateInfoNV',
--- 'Vulkan.Extensions.VK_NV_cuda_kernel_launch.createCudaModuleNV',
--- 'Vulkan.Extensions.VK_NV_cuda_kernel_launch.destroyCudaModuleNV',
--- 'Vulkan.Extensions.VK_NV_cuda_kernel_launch.getCudaModuleCacheNV'
-newtype CudaModuleNV = CudaModuleNV Word64
-  deriving newtype (Eq, Ord, Storable, Zero)
-  deriving anyclass (IsHandle)
-instance HasObjectType CudaModuleNV where
-  objectTypeAndHandle (CudaModuleNV h) = (OBJECT_TYPE_CUDA_MODULE_NV, h)
-instance Show CudaModuleNV where
-  showsPrec p (CudaModuleNV x) = showParen (p >= 11) (showString "CudaModuleNV 0x" . showHex x)
-
-
--- | VkCudaFunctionNV - Opaque handle to a CUDA function object
---
--- = See Also
---
--- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_DEFINE_NON_DISPATCHABLE_HANDLE VK_DEFINE_NON_DISPATCHABLE_HANDLE>,
--- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_NV_cuda_kernel_launch VK_NV_cuda_kernel_launch>,
--- 'Vulkan.Extensions.VK_NV_cuda_kernel_launch.CudaLaunchInfoNV',
--- 'Vulkan.Extensions.VK_NV_cuda_kernel_launch.createCudaFunctionNV',
--- 'Vulkan.Extensions.VK_NV_cuda_kernel_launch.destroyCudaFunctionNV'
-newtype CudaFunctionNV = CudaFunctionNV Word64
-  deriving newtype (Eq, Ord, Storable, Zero)
-  deriving anyclass (IsHandle)
-instance HasObjectType CudaFunctionNV where
-  objectTypeAndHandle (CudaFunctionNV h) = (OBJECT_TYPE_CUDA_FUNCTION_NV, h)
-instance Show CudaFunctionNV where
-  showsPrec p (CudaFunctionNV x) = showParen (p >= 11) (showString "CudaFunctionNV 0x" . showHex x)
-
-
--- | An opaque type for representing pointers to VkExternalComputeQueueNV handles
-data ExternalComputeQueueNV_T
--- | VkExternalComputeQueueNV - Opaque handle to an external compute queue
---
--- = See Also
---
--- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_DEFINE_HANDLE VK_DEFINE_HANDLE>,
--- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_NV_external_compute_queue VK_NV_external_compute_queue>,
--- 'Vulkan.Extensions.VK_NV_external_compute_queue.createExternalComputeQueueNV',
--- 'Vulkan.Extensions.VK_NV_external_compute_queue.destroyExternalComputeQueueNV',
--- 'Vulkan.Extensions.VK_NV_external_compute_queue.getExternalComputeQueueDataNV'
-data ExternalComputeQueueNV = ExternalComputeQueueNV
-  { externalComputeQueueNVHandle :: Ptr ExternalComputeQueueNV_T
-  , deviceCmds :: DeviceCmds
-  }
-  deriving stock (Eq, Show)
-  deriving anyclass (IsHandle)
-instance Zero ExternalComputeQueueNV where
-  zero = ExternalComputeQueueNV zero zero
-instance HasObjectType ExternalComputeQueueNV where
-  objectTypeAndHandle (ExternalComputeQueueNV (ptrToWordPtr -> WordPtr h) _) = ( OBJECT_TYPE_EXTERNAL_COMPUTE_QUEUE_NV
-                                                                               , fromIntegral h )
 

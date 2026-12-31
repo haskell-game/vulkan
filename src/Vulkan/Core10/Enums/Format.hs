@@ -185,25 +185,6 @@ module Vulkan.Core10.Enums.Format  (Format( FORMAT_UNDEFINED
                                           , FORMAT_ASTC_12x10_SRGB_BLOCK
                                           , FORMAT_ASTC_12x12_UNORM_BLOCK
                                           , FORMAT_ASTC_12x12_SRGB_BLOCK
-                                          , FORMAT_G14X2_B14X2R14X2_2PLANE_422_UNORM_3PACK16_ARM
-                                          , FORMAT_G14X2_B14X2R14X2_2PLANE_420_UNORM_3PACK16_ARM
-                                          , FORMAT_R14X2G14X2B14X2A14X2_UNORM_4PACK16_ARM
-                                          , FORMAT_R14X2G14X2_UNORM_2PACK16_ARM
-                                          , FORMAT_R14X2_UNORM_PACK16_ARM
-                                          , FORMAT_R14X2G14X2B14X2A14X2_UINT_4PACK16_ARM
-                                          , FORMAT_R14X2G14X2_UINT_2PACK16_ARM
-                                          , FORMAT_R14X2_UINT_PACK16_ARM
-                                          , FORMAT_R12X4G12X4B12X4A12X4_UINT_4PACK16_ARM
-                                          , FORMAT_R12X4G12X4_UINT_2PACK16_ARM
-                                          , FORMAT_R12X4_UINT_PACK16_ARM
-                                          , FORMAT_R10X6G10X6B10X6A10X6_UINT_4PACK16_ARM
-                                          , FORMAT_R10X6G10X6_UINT_2PACK16_ARM
-                                          , FORMAT_R10X6_UINT_PACK16_ARM
-                                          , FORMAT_R16G16_SFIXED5_NV
-                                          , FORMAT_R8_SFLOAT_FPENCODING_FLOAT8E5M2_ARM
-                                          , FORMAT_R8_SFLOAT_FPENCODING_FLOAT8E4M3_ARM
-                                          , FORMAT_R16_SFLOAT_FPENCODING_BFLOAT16_ARM
-                                          , FORMAT_R8_BOOL_ARM
                                           , FORMAT_ASTC_6x6x6_SFLOAT_BLOCK_EXT
                                           , FORMAT_ASTC_6x6x6_SRGB_BLOCK_EXT
                                           , FORMAT_ASTC_6x6x6_UNORM_BLOCK_EXT
@@ -234,14 +215,6 @@ module Vulkan.Core10.Enums.Format  (Format( FORMAT_UNDEFINED
                                           , FORMAT_ASTC_3x3x3_SFLOAT_BLOCK_EXT
                                           , FORMAT_ASTC_3x3x3_SRGB_BLOCK_EXT
                                           , FORMAT_ASTC_3x3x3_UNORM_BLOCK_EXT
-                                          , FORMAT_PVRTC2_4BPP_SRGB_BLOCK_IMG
-                                          , FORMAT_PVRTC2_2BPP_SRGB_BLOCK_IMG
-                                          , FORMAT_PVRTC1_4BPP_SRGB_BLOCK_IMG
-                                          , FORMAT_PVRTC1_2BPP_SRGB_BLOCK_IMG
-                                          , FORMAT_PVRTC2_4BPP_UNORM_BLOCK_IMG
-                                          , FORMAT_PVRTC2_2BPP_UNORM_BLOCK_IMG
-                                          , FORMAT_PVRTC1_4BPP_UNORM_BLOCK_IMG
-                                          , FORMAT_PVRTC1_2BPP_UNORM_BLOCK_IMG
                                           , FORMAT_A8_UNORM
                                           , FORMAT_A1B5G5R5_UNORM_PACK16
                                           , FORMAT_ASTC_12x12_SFLOAT_BLOCK
@@ -1944,128 +1917,141 @@ import GHC.Show (Show(showsPrec))
 --     'Vulkan.Core10.Enums.ImageAspectFlagBits.IMAGE_ASPECT_PLANE_1_BIT'
 --     for the BR plane.
 --
--- -   'FORMAT_PVRTC1_2BPP_UNORM_BLOCK_IMG' specifies a four-component,
---     PVRTC compressed format where each 64-bit compressed texel block
---     encodes an 8×4 rectangle of unsigned normalized RGBA texel data.
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkFormat VK_FORMAT_PVRTC1_2BPP_UNORM_BLOCK_IMG>
+--     specifies a four-component, PVRTC compressed format where each
+--     64-bit compressed texel block encodes an 8×4 rectangle of unsigned
+--     normalized RGBA texel data.
 --
--- -   'FORMAT_PVRTC1_4BPP_UNORM_BLOCK_IMG' specifies a four-component,
---     PVRTC compressed format where each 64-bit compressed texel block
---     encodes a 4×4 rectangle of unsigned normalized RGBA texel data.
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkFormat VK_FORMAT_PVRTC1_4BPP_UNORM_BLOCK_IMG>
+--     specifies a four-component, PVRTC compressed format where each
+--     64-bit compressed texel block encodes a 4×4 rectangle of unsigned
+--     normalized RGBA texel data.
 --
--- -   'FORMAT_PVRTC2_2BPP_UNORM_BLOCK_IMG' specifies a four-component,
---     PVRTC compressed format where each 64-bit compressed texel block
---     encodes an 8×4 rectangle of unsigned normalized RGBA texel data.
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkFormat VK_FORMAT_PVRTC2_2BPP_UNORM_BLOCK_IMG>
+--     specifies a four-component, PVRTC compressed format where each
+--     64-bit compressed texel block encodes an 8×4 rectangle of unsigned
+--     normalized RGBA texel data.
 --
--- -   'FORMAT_PVRTC2_4BPP_UNORM_BLOCK_IMG' specifies a four-component,
---     PVRTC compressed format where each 64-bit compressed texel block
---     encodes a 4×4 rectangle of unsigned normalized RGBA texel data.
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkFormat VK_FORMAT_PVRTC2_4BPP_UNORM_BLOCK_IMG>
+--     specifies a four-component, PVRTC compressed format where each
+--     64-bit compressed texel block encodes a 4×4 rectangle of unsigned
+--     normalized RGBA texel data.
 --
--- -   'FORMAT_PVRTC1_2BPP_SRGB_BLOCK_IMG' specifies a four-component,
---     PVRTC compressed format where each 64-bit compressed texel block
---     encodes an 8×4 rectangle of unsigned normalized RGBA texel data with
---     sRGB nonlinear encoding applied to the RGB components.
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkFormat VK_FORMAT_PVRTC1_2BPP_SRGB_BLOCK_IMG>
+--     specifies a four-component, PVRTC compressed format where each
+--     64-bit compressed texel block encodes an 8×4 rectangle of unsigned
+--     normalized RGBA texel data with sRGB nonlinear encoding applied to
+--     the RGB components.
 --
--- -   'FORMAT_PVRTC1_4BPP_SRGB_BLOCK_IMG' specifies a four-component,
---     PVRTC compressed format where each 64-bit compressed texel block
---     encodes a 4×4 rectangle of unsigned normalized RGBA texel data with
---     sRGB nonlinear encoding applied to the RGB components.
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkFormat VK_FORMAT_PVRTC1_4BPP_SRGB_BLOCK_IMG>
+--     specifies a four-component, PVRTC compressed format where each
+--     64-bit compressed texel block encodes a 4×4 rectangle of unsigned
+--     normalized RGBA texel data with sRGB nonlinear encoding applied to
+--     the RGB components.
 --
--- -   'FORMAT_PVRTC2_2BPP_SRGB_BLOCK_IMG' specifies a four-component,
---     PVRTC compressed format where each 64-bit compressed texel block
---     encodes an 8×4 rectangle of unsigned normalized RGBA texel data with
---     sRGB nonlinear encoding applied to the RGB components.
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkFormat VK_FORMAT_PVRTC2_2BPP_SRGB_BLOCK_IMG>
+--     specifies a four-component, PVRTC compressed format where each
+--     64-bit compressed texel block encodes an 8×4 rectangle of unsigned
+--     normalized RGBA texel data with sRGB nonlinear encoding applied to
+--     the RGB components.
 --
--- -   'FORMAT_PVRTC2_4BPP_SRGB_BLOCK_IMG' specifies a four-component,
---     PVRTC compressed format where each 64-bit compressed texel block
---     encodes a 4×4 rectangle of unsigned normalized RGBA texel data with
---     sRGB nonlinear encoding applied to the RGB components.
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkFormat VK_FORMAT_PVRTC2_4BPP_SRGB_BLOCK_IMG>
+--     specifies a four-component, PVRTC compressed format where each
+--     64-bit compressed texel block encodes a 4×4 rectangle of unsigned
+--     normalized RGBA texel data with sRGB nonlinear encoding applied to
+--     the RGB components.
 --
--- -   'FORMAT_R16G16_SFIXED5_NV' specifies a two-component, 16-bit signed
---     fixed-point format with linear encoding. The components are signed
---     two’s-complement integers where the most significant bit specifies
---     the sign bit, the next 10 bits specify the integer value, and the
---     last 5 bits represent the fractional value. The signed 16-bit values
---     /can/ be converted to floats in the range [-1024,1023.96875] by
---     dividing the value by 32 (25).
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkFormat VK_FORMAT_R16G16_SFIXED5_NV>
+--     specifies a two-component, 16-bit signed fixed-point format with
+--     linear encoding. The components are signed two’s-complement integers
+--     where the most significant bit specifies the sign bit, the next 10
+--     bits specify the integer value, and the last 5 bits represent the
+--     fractional value. The signed 16-bit values /can/ be converted to
+--     floats in the range [-1024,1023.96875] by dividing the value by 32
+--     (25).
 --
--- -   'FORMAT_R10X6_UINT_PACK16_ARM' specifies a one-component, 16-bit
---     unsigned integer format that has a single 10-bit R component in the
---     top 10 bits of a 16-bit word, with the bottom 6 bits unused.
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkFormat VK_FORMAT_R10X6_UINT_PACK16_ARM>
+--     specifies a one-component, 16-bit unsigned integer format that has a
+--     single 10-bit R component in the top 10 bits of a 16-bit word, with
+--     the bottom 6 bits unused.
 --
--- -   'FORMAT_R10X6G10X6_UINT_2PACK16_ARM' specifies a two-component,
---     32-bit unsigned integer format that has a 10-bit R component in the
---     top 10 bits of the word in bytes 0..1, and a 10-bit G component in
---     the top 10 bits of the word in bytes 2..3, with the bottom 6 bits of
---     each word unused.
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkFormat VK_FORMAT_R10X6G10X6_UINT_2PACK16_ARM>
+--     specifies a two-component, 32-bit unsigned integer format that has a
+--     10-bit R component in the top 10 bits of the word in bytes 0..1, and
+--     a 10-bit G component in the top 10 bits of the word in bytes 2..3,
+--     with the bottom 6 bits of each word unused.
 --
--- -   'FORMAT_R10X6G10X6B10X6A10X6_UINT_4PACK16_ARM' specifies a
---     four-component, 64-bit unsigned integer format that has a 10-bit R
---     component in the top 10 bits of the word in bytes 0..1, a 10-bit G
---     component in the top 10 bits of the word in bytes 2..3, a 10-bit B
---     component in the top 10 bits of the word in bytes 4..5, and a 10-bit
---     A component in the top 10 bits of the word in bytes 6..7, with the
---     bottom 6 bits of each word unused.
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkFormat VK_FORMAT_R10X6G10X6B10X6A10X6_UINT_4PACK16_ARM>
+--     specifies a four-component, 64-bit unsigned integer format that has
+--     a 10-bit R component in the top 10 bits of the word in bytes 0..1, a
+--     10-bit G component in the top 10 bits of the word in bytes 2..3, a
+--     10-bit B component in the top 10 bits of the word in bytes 4..5, and
+--     a 10-bit A component in the top 10 bits of the word in bytes 6..7,
+--     with the bottom 6 bits of each word unused.
 --
--- -   'FORMAT_R12X4_UINT_PACK16_ARM' specifies a one-component, 16-bit
---     unsigned integer format that has a single 12-bit R component in the
---     top 12 bits of a 16-bit word, with the bottom 4 bits unused.
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkFormat VK_FORMAT_R12X4_UINT_PACK16_ARM>
+--     specifies a one-component, 16-bit unsigned integer format that has a
+--     single 12-bit R component in the top 12 bits of a 16-bit word, with
+--     the bottom 4 bits unused.
 --
--- -   'FORMAT_R12X4G12X4_UINT_2PACK16_ARM' specifies a two-component,
---     32-bit unsigned integer format that has a 12-bit R component in the
---     top 12 bits of the word in bytes 0..1, and a 12-bit G component in
---     the top 12 bits of the word in bytes 2..3, with the bottom 4 bits of
---     each word unused.
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkFormat VK_FORMAT_R12X4G12X4_UINT_2PACK16_ARM>
+--     specifies a two-component, 32-bit unsigned integer format that has a
+--     12-bit R component in the top 12 bits of the word in bytes 0..1, and
+--     a 12-bit G component in the top 12 bits of the word in bytes 2..3,
+--     with the bottom 4 bits of each word unused.
 --
--- -   'FORMAT_R12X4G12X4B12X4A12X4_UINT_4PACK16_ARM' specifies a
---     four-component, 64-bit unsigned integer format that has a 12-bit R
---     component in the top 12 bits of the word in bytes 0..1, a 12-bit G
---     component in the top 12 bits of the word in bytes 2..3, a 12-bit B
---     component in the top 12 bits of the word in bytes 4..5, and a 12-bit
---     A component in the top 12 bits of the word in bytes 6..7, with the
---     bottom 4 bits of each word unused.
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkFormat VK_FORMAT_R12X4G12X4B12X4A12X4_UINT_4PACK16_ARM>
+--     specifies a four-component, 64-bit unsigned integer format that has
+--     a 12-bit R component in the top 12 bits of the word in bytes 0..1, a
+--     12-bit G component in the top 12 bits of the word in bytes 2..3, a
+--     12-bit B component in the top 12 bits of the word in bytes 4..5, and
+--     a 12-bit A component in the top 12 bits of the word in bytes 6..7,
+--     with the bottom 4 bits of each word unused.
 --
--- -   'FORMAT_R14X2_UINT_PACK16_ARM' specifies a one-component, 16-bit
---     unsigned integer format that has a single 14-bit R component in the
---     top 14 bits of a 16-bit word, with the bottom 2 bits unused.
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkFormat VK_FORMAT_R14X2_UINT_PACK16_ARM>
+--     specifies a one-component, 16-bit unsigned integer format that has a
+--     single 14-bit R component in the top 14 bits of a 16-bit word, with
+--     the bottom 2 bits unused.
 --
--- -   'FORMAT_R14X2G14X2_UINT_2PACK16_ARM' specifies a two-component,
---     32-bit unsigned integer format that has a 14-bit R component in the
---     top 14 bits of the word in bytes 0..1, and a 14-bit G component in
---     the top 14 bits of the word in bytes 2..3, with the bottom 2 bits of
---     each word unused.
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkFormat VK_FORMAT_R14X2G14X2_UINT_2PACK16_ARM>
+--     specifies a two-component, 32-bit unsigned integer format that has a
+--     14-bit R component in the top 14 bits of the word in bytes 0..1, and
+--     a 14-bit G component in the top 14 bits of the word in bytes 2..3,
+--     with the bottom 2 bits of each word unused.
 --
--- -   'FORMAT_R14X2G14X2B14X2A14X2_UINT_4PACK16_ARM' specifies a
---     four-component, 64-bit unsigned integer format that has a 14-bit R
---     component in the top 14 bits of the word in bytes 0..1, a 14-bit G
---     component in the top 14 bits of the word in bytes 2..3, a 14-bit B
---     component in the top 14 bits of the word in bytes 4..5, and a 14-bit
---     A component in the top 14 bits of the word in bytes 6..7, with the
---     bottom 2 bits of each word unused.
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkFormat VK_FORMAT_R14X2G14X2B14X2A14X2_UINT_4PACK16_ARM>
+--     specifies a four-component, 64-bit unsigned integer format that has
+--     a 14-bit R component in the top 14 bits of the word in bytes 0..1, a
+--     14-bit G component in the top 14 bits of the word in bytes 2..3, a
+--     14-bit B component in the top 14 bits of the word in bytes 4..5, and
+--     a 14-bit A component in the top 14 bits of the word in bytes 6..7,
+--     with the bottom 2 bits of each word unused.
 --
--- -   'FORMAT_R14X2_UNORM_PACK16_ARM' specifies a one-component, 16-bit
---     unsigned normalized format that has a single 14-bit R component in
---     the top 14 bits of a 16-bit word, with the bottom 2 bits unused.
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkFormat VK_FORMAT_R14X2_UNORM_PACK16_ARM>
+--     specifies a one-component, 16-bit unsigned normalized format that
+--     has a single 14-bit R component in the top 14 bits of a 16-bit word,
+--     with the bottom 2 bits unused.
 --
--- -   'FORMAT_R14X2G14X2_UNORM_2PACK16_ARM' specifies a two-component,
---     32-bit unsigned normalized format that has a 14-bit R component in
---     the top 14 bits of the word in bytes 0..1, and a 14-bit G component
---     in the top 14 bits of the word in bytes 2..3, with the bottom 2 bits
---     of each word unused.
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkFormat VK_FORMAT_R14X2G14X2_UNORM_2PACK16_ARM>
+--     specifies a two-component, 32-bit unsigned normalized format that
+--     has a 14-bit R component in the top 14 bits of the word in bytes
+--     0..1, and a 14-bit G component in the top 14 bits of the word in
+--     bytes 2..3, with the bottom 2 bits of each word unused.
 --
--- -   'FORMAT_R14X2G14X2B14X2A14X2_UNORM_4PACK16_ARM' specifies a
---     four-component, 64-bit unsigned normalized format that has a 14-bit
---     R component in the top 14 bits of the word in bytes 0..1, a 14-bit G
---     component in the top 14 bits of the word in bytes 2..3, a 14-bit B
---     component in the top 14 bits of the word in bytes 4..5, and a 14-bit
---     A component in the top 14 bits of the word in bytes 6..7, with the
---     bottom 2 bits of each word unused.
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkFormat VK_FORMAT_R14X2G14X2B14X2A14X2_UNORM_4PACK16_ARM>
+--     specifies a four-component, 64-bit unsigned normalized format that
+--     has a 14-bit R component in the top 14 bits of the word in bytes
+--     0..1, a 14-bit G component in the top 14 bits of the word in bytes
+--     2..3, a 14-bit B component in the top 14 bits of the word in bytes
+--     4..5, and a 14-bit A component in the top 14 bits of the word in
+--     bytes 6..7, with the bottom 2 bits of each word unused.
 --
--- -   'FORMAT_G14X2_B14X2R14X2_2PLANE_420_UNORM_3PACK16_ARM' specifies an
---     unsigned normalized /multi-planar format/ that has a 14-bit G
---     component in the top 14 bits of each 16-bit word of plane 0, and a
---     two-component, 32-bit BR plane 1 consisting of a 14-bit B component
---     in the top 14 bits of the word in bytes 0..1, and a 14-bit R
---     component in the top 14 bits of the word in bytes 2..3, with the
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkFormat VK_FORMAT_G14X2_B14X2R14X2_2PLANE_420_UNORM_3PACK16_ARM>
+--     specifies an unsigned normalized /multi-planar format/ that has a
+--     14-bit G component in the top 14 bits of each 16-bit word of plane
+--     0, and a two-component, 32-bit BR plane 1 consisting of a 14-bit B
+--     component in the top 14 bits of the word in bytes 0..1, and a 14-bit
+--     R component in the top 14 bits of the word in bytes 2..3, with the
 --     bottom 2 bits of each word unused. The horizontal and vertical
 --     dimensions of the BR plane are halved relative to the image
 --     dimensions, and each R and B value is shared with the G components
@@ -2080,12 +2066,12 @@ import GHC.Show (Show(showsPrec))
 --     for the BR plane. This format only supports images with a width and
 --     height that is a multiple of two.
 --
--- -   'FORMAT_G14X2_B14X2R14X2_2PLANE_422_UNORM_3PACK16_ARM' specifies an
---     unsigned normalized /multi-planar format/ that has a 14-bit G
---     component in the top 14 bits of each 16-bit word of plane 0, and a
---     two-component, 32-bit BR plane 1 consisting of a 14-bit B component
---     in the top 14 bits of the word in bytes 0..1, and a 14-bit R
---     component in the top 14 bits of the word in bytes 2..3, with the
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkFormat VK_FORMAT_G14X2_B14X2R14X2_2PLANE_422_UNORM_3PACK16_ARM>
+--     specifies an unsigned normalized /multi-planar format/ that has a
+--     14-bit G component in the top 14 bits of each 16-bit word of plane
+--     0, and a two-component, 32-bit BR plane 1 consisting of a 14-bit B
+--     component in the top 14 bits of the word in bytes 0..1, and a 14-bit
+--     R component in the top 14 bits of the word in bytes 2..3, with the
 --     bottom 2 bits of each word unused. The horizontal dimension of the
 --     BR plane is halved relative to the image dimensions, and each R and
 --     B value is shared with the G components for which
@@ -2099,67 +2085,68 @@ import GHC.Show (Show(showsPrec))
 --     for the BR plane. This format only supports images with a width that
 --     is a multiple of two.
 --
--- -   'FORMAT_R8_BOOL_ARM' specifies a one-component 8-bit boolean format
---     that has a single 8-bit R component. See
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkFormat VK_FORMAT_R8_BOOL_ARM>
+--     specifies a one-component 8-bit boolean format that has a single
+--     8-bit R component. See
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#fundamentals-bool>.
 --
--- -   'FORMAT_R16_SFLOAT_FPENCODING_BFLOAT16_ARM' specifies a
---     one-component, 16-bit signed floating-point format with BFLOAT16
---     encoding that has a single 16-bit R component.
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkFormat VK_FORMAT_R16_SFLOAT_FPENCODING_BFLOAT16_ARM>
+--     specifies a one-component, 16-bit signed floating-point format with
+--     BFLOAT16 encoding that has a single 16-bit R component.
 --
--- -   'FORMAT_R8_SFLOAT_FPENCODING_FLOAT8E4M3_ARM' specifies a
---     one-component, 8-bit signed floating-point format with FLOAT8E4M3
---     encoding that has a single 8-bit R component.
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkFormat VK_FORMAT_R8_SFLOAT_FPENCODING_FLOAT8E4M3_ARM>
+--     specifies a one-component, 8-bit signed floating-point format with
+--     FLOAT8E4M3 encoding that has a single 8-bit R component.
 --
--- -   'FORMAT_R8_SFLOAT_FPENCODING_FLOAT8E5M2_ARM' specifies a
---     one-component, 8-bit signed floating-point format with FLOAT8E5M2
---     encoding that has a single 8-bit R component.
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkFormat VK_FORMAT_R8_SFLOAT_FPENCODING_FLOAT8E5M2_ARM>
+--     specifies a one-component, 8-bit signed floating-point format with
+--     FLOAT8E5M2 encoding that has a single 8-bit R component.
 --
 -- = See Also
 --
 -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_VERSION_1_0 VK_VERSION_1_0>,
--- 'Vulkan.Extensions.VK_NV_ray_tracing_linear_swept_spheres.AccelerationStructureGeometryLinearSweptSpheresDataNV',
--- 'Vulkan.Extensions.VK_NV_ray_tracing_linear_swept_spheres.AccelerationStructureGeometrySpheresDataNV',
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccelerationStructureGeometryLinearSweptSpheresDataNV VkAccelerationStructureGeometryLinearSweptSpheresDataNV>,
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccelerationStructureGeometrySpheresDataNV VkAccelerationStructureGeometrySpheresDataNV>,
 -- 'Vulkan.Extensions.VK_KHR_acceleration_structure.AccelerationStructureGeometryTrianglesDataKHR',
--- 'Vulkan.Extensions.VK_NV_displacement_micromap.AccelerationStructureTrianglesDisplacementMicromapNV',
--- 'Vulkan.Extensions.VK_ANDROID_external_memory_android_hardware_buffer.AndroidHardwareBufferFormatProperties2ANDROID',
--- 'Vulkan.Extensions.VK_ANDROID_external_memory_android_hardware_buffer.AndroidHardwareBufferFormatPropertiesANDROID',
--- 'Vulkan.Extensions.VK_ANDROID_external_format_resolve.AndroidHardwareBufferFormatResolvePropertiesANDROID',
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccelerationStructureTrianglesDisplacementMicromapNV VkAccelerationStructureTrianglesDisplacementMicromapNV>,
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAndroidHardwareBufferFormatProperties2ANDROID VkAndroidHardwareBufferFormatProperties2ANDROID>,
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAndroidHardwareBufferFormatPropertiesANDROID VkAndroidHardwareBufferFormatPropertiesANDROID>,
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAndroidHardwareBufferFormatResolvePropertiesANDROID VkAndroidHardwareBufferFormatResolvePropertiesANDROID>,
 -- 'Vulkan.Core10.Pass.AttachmentDescription',
 -- 'Vulkan.Core12.Promoted_From_VK_KHR_create_renderpass2.AttachmentDescription2',
 -- 'Vulkan.Core10.BufferView.BufferViewCreateInfo',
 -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkClusterAccelerationStructureTriangleClusterInputNV VkClusterAccelerationStructureTriangleClusterInputNV>,
 -- 'Vulkan.Core13.Promoted_From_VK_KHR_dynamic_rendering.CommandBufferInheritanceRenderingInfo',
 -- 'Vulkan.Extensions.VK_EXT_custom_resolve.CustomResolveCreateInfoEXT',
--- 'Vulkan.Extensions.VK_ARM_data_graph_optical_flow.DataGraphOpticalFlowImageFormatPropertiesARM',
--- 'Vulkan.Extensions.VK_ARM_data_graph_optical_flow.DataGraphPipelineOpticalFlowCreateInfoARM',
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDataGraphOpticalFlowImageFormatPropertiesARM VkDataGraphOpticalFlowImageFormatPropertiesARM>,
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDataGraphPipelineOpticalFlowCreateInfoARM VkDataGraphPipelineOpticalFlowCreateInfoARM>,
 -- 'Vulkan.Extensions.VK_EXT_descriptor_buffer.DescriptorAddressInfoEXT',
 -- 'Vulkan.Core12.Promoted_From_VK_KHR_imageless_framebuffer.FramebufferAttachmentImageInfo',
--- 'Vulkan.Extensions.VK_NV_ray_tracing.GeometryTrianglesNV',
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkGeometryTrianglesNV VkGeometryTrianglesNV>,
 -- 'Vulkan.Core10.Image.ImageCreateInfo',
 -- 'Vulkan.Core12.Promoted_From_VK_KHR_image_format_list.ImageFormatListCreateInfo',
 -- 'Vulkan.Extensions.VK_EXT_astc_decode_mode.ImageViewASTCDecodeModeEXT',
 -- 'Vulkan.Core10.ImageView.ImageViewCreateInfo',
 -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkNativeBufferFormatPropertiesOHOS VkNativeBufferFormatPropertiesOHOS>,
--- 'Vulkan.Extensions.VK_NV_optical_flow.OpticalFlowImageFormatPropertiesNV',
--- 'Vulkan.Extensions.VK_NV_optical_flow.OpticalFlowSessionCreateInfoNV',
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkOpticalFlowImageFormatPropertiesNV VkOpticalFlowImageFormatPropertiesNV>,
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkOpticalFlowSessionCreateInfoNV VkOpticalFlowSessionCreateInfoNV>,
 -- 'Vulkan.Core11.Promoted_From_VK_KHR_get_physical_device_properties2.PhysicalDeviceImageFormatInfo2',
 -- 'Vulkan.Core11.Promoted_From_VK_KHR_get_physical_device_properties2.PhysicalDeviceSparseImageFormatInfo2',
 -- 'Vulkan.Core13.Promoted_From_VK_KHR_dynamic_rendering.PipelineRenderingCreateInfo',
 -- 'Vulkan.Core14.Promoted_From_VK_KHR_maintenance5.RenderingAreaInfo',
 -- 'Vulkan.Extensions.VK_EXT_custom_border_color.SamplerCustomBorderColorCreateInfoEXT',
 -- 'Vulkan.Core11.Promoted_From_VK_KHR_sampler_ycbcr_conversion.SamplerYcbcrConversionCreateInfo',
--- 'Vulkan.Extensions.VK_QNX_external_memory_screen_buffer.ScreenBufferFormatPropertiesQNX',
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkScreenBufferFormatPropertiesQNX VkScreenBufferFormatPropertiesQNX>,
 -- 'Vulkan.Extensions.VK_KHR_surface.SurfaceFormatKHR',
 -- 'Vulkan.Extensions.VK_KHR_swapchain.SwapchainCreateInfoKHR',
--- 'Vulkan.Extensions.VK_ARM_tensors.TensorDescriptionARM',
--- 'Vulkan.Extensions.VK_ARM_tensors.TensorViewCreateInfoARM',
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkTensorDescriptionARM VkTensorDescriptionARM>,
+-- 'Vulkan.Extensions.VK_EXT_descriptor_heap.TensorViewCreateInfoARM',
 -- 'Vulkan.Extensions.VK_EXT_descriptor_heap.TexelBufferDescriptorInfoEXT',
 -- 'Vulkan.Core10.GraphicsPipeline.VertexInputAttributeDescription',
 -- 'Vulkan.Extensions.VK_EXT_vertex_input_dynamic_state.VertexInputAttributeDescription2EXT',
 -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkVideoFormatPropertiesKHR VkVideoFormatPropertiesKHR>,
 -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkVideoSessionCreateInfoKHR VkVideoSessionCreateInfoKHR>,
--- 'Vulkan.Extensions.VK_NV_external_memory_capabilities.getPhysicalDeviceExternalImageFormatPropertiesNV',
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkGetPhysicalDeviceExternalImageFormatPropertiesNV vkGetPhysicalDeviceExternalImageFormatPropertiesNV>,
 -- 'Vulkan.Core10.DeviceInitialization.getPhysicalDeviceFormatProperties',
 -- 'Vulkan.Core11.Promoted_From_VK_KHR_get_physical_device_properties2.getPhysicalDeviceFormatProperties2',
 -- 'Vulkan.Core11.Promoted_From_VK_KHR_get_physical_device_properties2.getPhysicalDeviceFormatProperties2',
@@ -2723,63 +2710,6 @@ pattern FORMAT_ASTC_12x12_UNORM_BLOCK = Format 183
 -- No documentation found for Nested "VkFormat" "VK_FORMAT_ASTC_12x12_SRGB_BLOCK"
 pattern FORMAT_ASTC_12x12_SRGB_BLOCK = Format 184
 
--- No documentation found for Nested "VkFormat" "VK_FORMAT_G14X2_B14X2R14X2_2PLANE_422_UNORM_3PACK16_ARM"
-pattern FORMAT_G14X2_B14X2R14X2_2PLANE_422_UNORM_3PACK16_ARM = Format 1000609013
-
--- No documentation found for Nested "VkFormat" "VK_FORMAT_G14X2_B14X2R14X2_2PLANE_420_UNORM_3PACK16_ARM"
-pattern FORMAT_G14X2_B14X2R14X2_2PLANE_420_UNORM_3PACK16_ARM = Format 1000609012
-
--- No documentation found for Nested "VkFormat" "VK_FORMAT_R14X2G14X2B14X2A14X2_UNORM_4PACK16_ARM"
-pattern FORMAT_R14X2G14X2B14X2A14X2_UNORM_4PACK16_ARM = Format 1000609011
-
--- No documentation found for Nested "VkFormat" "VK_FORMAT_R14X2G14X2_UNORM_2PACK16_ARM"
-pattern FORMAT_R14X2G14X2_UNORM_2PACK16_ARM = Format 1000609010
-
--- No documentation found for Nested "VkFormat" "VK_FORMAT_R14X2_UNORM_PACK16_ARM"
-pattern FORMAT_R14X2_UNORM_PACK16_ARM = Format 1000609009
-
--- No documentation found for Nested "VkFormat" "VK_FORMAT_R14X2G14X2B14X2A14X2_UINT_4PACK16_ARM"
-pattern FORMAT_R14X2G14X2B14X2A14X2_UINT_4PACK16_ARM = Format 1000609008
-
--- No documentation found for Nested "VkFormat" "VK_FORMAT_R14X2G14X2_UINT_2PACK16_ARM"
-pattern FORMAT_R14X2G14X2_UINT_2PACK16_ARM = Format 1000609007
-
--- No documentation found for Nested "VkFormat" "VK_FORMAT_R14X2_UINT_PACK16_ARM"
-pattern FORMAT_R14X2_UINT_PACK16_ARM = Format 1000609006
-
--- No documentation found for Nested "VkFormat" "VK_FORMAT_R12X4G12X4B12X4A12X4_UINT_4PACK16_ARM"
-pattern FORMAT_R12X4G12X4B12X4A12X4_UINT_4PACK16_ARM = Format 1000609005
-
--- No documentation found for Nested "VkFormat" "VK_FORMAT_R12X4G12X4_UINT_2PACK16_ARM"
-pattern FORMAT_R12X4G12X4_UINT_2PACK16_ARM = Format 1000609004
-
--- No documentation found for Nested "VkFormat" "VK_FORMAT_R12X4_UINT_PACK16_ARM"
-pattern FORMAT_R12X4_UINT_PACK16_ARM = Format 1000609003
-
--- No documentation found for Nested "VkFormat" "VK_FORMAT_R10X6G10X6B10X6A10X6_UINT_4PACK16_ARM"
-pattern FORMAT_R10X6G10X6B10X6A10X6_UINT_4PACK16_ARM = Format 1000609002
-
--- No documentation found for Nested "VkFormat" "VK_FORMAT_R10X6G10X6_UINT_2PACK16_ARM"
-pattern FORMAT_R10X6G10X6_UINT_2PACK16_ARM = Format 1000609001
-
--- No documentation found for Nested "VkFormat" "VK_FORMAT_R10X6_UINT_PACK16_ARM"
-pattern FORMAT_R10X6_UINT_PACK16_ARM = Format 1000609000
-
--- No documentation found for Nested "VkFormat" "VK_FORMAT_R16G16_SFIXED5_NV"
-pattern FORMAT_R16G16_SFIXED5_NV = Format 1000464000
-
--- No documentation found for Nested "VkFormat" "VK_FORMAT_R8_SFLOAT_FPENCODING_FLOAT8E5M2_ARM"
-pattern FORMAT_R8_SFLOAT_FPENCODING_FLOAT8E5M2_ARM = Format 1000460003
-
--- No documentation found for Nested "VkFormat" "VK_FORMAT_R8_SFLOAT_FPENCODING_FLOAT8E4M3_ARM"
-pattern FORMAT_R8_SFLOAT_FPENCODING_FLOAT8E4M3_ARM = Format 1000460002
-
--- No documentation found for Nested "VkFormat" "VK_FORMAT_R16_SFLOAT_FPENCODING_BFLOAT16_ARM"
-pattern FORMAT_R16_SFLOAT_FPENCODING_BFLOAT16_ARM = Format 1000460001
-
--- No documentation found for Nested "VkFormat" "VK_FORMAT_R8_BOOL_ARM"
-pattern FORMAT_R8_BOOL_ARM = Format 1000460000
-
 -- No documentation found for Nested "VkFormat" "VK_FORMAT_ASTC_6x6x6_SFLOAT_BLOCK_EXT"
 pattern FORMAT_ASTC_6x6x6_SFLOAT_BLOCK_EXT = Format 1000288029
 
@@ -2869,30 +2799,6 @@ pattern FORMAT_ASTC_3x3x3_SRGB_BLOCK_EXT = Format 1000288001
 
 -- No documentation found for Nested "VkFormat" "VK_FORMAT_ASTC_3x3x3_UNORM_BLOCK_EXT"
 pattern FORMAT_ASTC_3x3x3_UNORM_BLOCK_EXT = Format 1000288000
-
--- No documentation found for Nested "VkFormat" "VK_FORMAT_PVRTC2_4BPP_SRGB_BLOCK_IMG"
-pattern FORMAT_PVRTC2_4BPP_SRGB_BLOCK_IMG = Format 1000054007
-
--- No documentation found for Nested "VkFormat" "VK_FORMAT_PVRTC2_2BPP_SRGB_BLOCK_IMG"
-pattern FORMAT_PVRTC2_2BPP_SRGB_BLOCK_IMG = Format 1000054006
-
--- No documentation found for Nested "VkFormat" "VK_FORMAT_PVRTC1_4BPP_SRGB_BLOCK_IMG"
-pattern FORMAT_PVRTC1_4BPP_SRGB_BLOCK_IMG = Format 1000054005
-
--- No documentation found for Nested "VkFormat" "VK_FORMAT_PVRTC1_2BPP_SRGB_BLOCK_IMG"
-pattern FORMAT_PVRTC1_2BPP_SRGB_BLOCK_IMG = Format 1000054004
-
--- No documentation found for Nested "VkFormat" "VK_FORMAT_PVRTC2_4BPP_UNORM_BLOCK_IMG"
-pattern FORMAT_PVRTC2_4BPP_UNORM_BLOCK_IMG = Format 1000054003
-
--- No documentation found for Nested "VkFormat" "VK_FORMAT_PVRTC2_2BPP_UNORM_BLOCK_IMG"
-pattern FORMAT_PVRTC2_2BPP_UNORM_BLOCK_IMG = Format 1000054002
-
--- No documentation found for Nested "VkFormat" "VK_FORMAT_PVRTC1_4BPP_UNORM_BLOCK_IMG"
-pattern FORMAT_PVRTC1_4BPP_UNORM_BLOCK_IMG = Format 1000054001
-
--- No documentation found for Nested "VkFormat" "VK_FORMAT_PVRTC1_2BPP_UNORM_BLOCK_IMG"
-pattern FORMAT_PVRTC1_2BPP_UNORM_BLOCK_IMG = Format 1000054000
 
 -- No documentation found for Nested "VkFormat" "VK_FORMAT_A8_UNORM"
 pattern FORMAT_A8_UNORM = Format 1000470001
@@ -3248,25 +3154,6 @@ pattern FORMAT_G8B8G8R8_422_UNORM = Format 1000156000
   , FORMAT_ASTC_12x10_SRGB_BLOCK
   , FORMAT_ASTC_12x12_UNORM_BLOCK
   , FORMAT_ASTC_12x12_SRGB_BLOCK
-  , FORMAT_G14X2_B14X2R14X2_2PLANE_422_UNORM_3PACK16_ARM
-  , FORMAT_G14X2_B14X2R14X2_2PLANE_420_UNORM_3PACK16_ARM
-  , FORMAT_R14X2G14X2B14X2A14X2_UNORM_4PACK16_ARM
-  , FORMAT_R14X2G14X2_UNORM_2PACK16_ARM
-  , FORMAT_R14X2_UNORM_PACK16_ARM
-  , FORMAT_R14X2G14X2B14X2A14X2_UINT_4PACK16_ARM
-  , FORMAT_R14X2G14X2_UINT_2PACK16_ARM
-  , FORMAT_R14X2_UINT_PACK16_ARM
-  , FORMAT_R12X4G12X4B12X4A12X4_UINT_4PACK16_ARM
-  , FORMAT_R12X4G12X4_UINT_2PACK16_ARM
-  , FORMAT_R12X4_UINT_PACK16_ARM
-  , FORMAT_R10X6G10X6B10X6A10X6_UINT_4PACK16_ARM
-  , FORMAT_R10X6G10X6_UINT_2PACK16_ARM
-  , FORMAT_R10X6_UINT_PACK16_ARM
-  , FORMAT_R16G16_SFIXED5_NV
-  , FORMAT_R8_SFLOAT_FPENCODING_FLOAT8E5M2_ARM
-  , FORMAT_R8_SFLOAT_FPENCODING_FLOAT8E4M3_ARM
-  , FORMAT_R16_SFLOAT_FPENCODING_BFLOAT16_ARM
-  , FORMAT_R8_BOOL_ARM
   , FORMAT_ASTC_6x6x6_SFLOAT_BLOCK_EXT
   , FORMAT_ASTC_6x6x6_SRGB_BLOCK_EXT
   , FORMAT_ASTC_6x6x6_UNORM_BLOCK_EXT
@@ -3297,14 +3184,6 @@ pattern FORMAT_G8B8G8R8_422_UNORM = Format 1000156000
   , FORMAT_ASTC_3x3x3_SFLOAT_BLOCK_EXT
   , FORMAT_ASTC_3x3x3_SRGB_BLOCK_EXT
   , FORMAT_ASTC_3x3x3_UNORM_BLOCK_EXT
-  , FORMAT_PVRTC2_4BPP_SRGB_BLOCK_IMG
-  , FORMAT_PVRTC2_2BPP_SRGB_BLOCK_IMG
-  , FORMAT_PVRTC1_4BPP_SRGB_BLOCK_IMG
-  , FORMAT_PVRTC1_2BPP_SRGB_BLOCK_IMG
-  , FORMAT_PVRTC2_4BPP_UNORM_BLOCK_IMG
-  , FORMAT_PVRTC2_2BPP_UNORM_BLOCK_IMG
-  , FORMAT_PVRTC1_4BPP_UNORM_BLOCK_IMG
-  , FORMAT_PVRTC1_2BPP_UNORM_BLOCK_IMG
   , FORMAT_A8_UNORM
   , FORMAT_A1B5G5R5_UNORM_PACK16
   , FORMAT_ASTC_12x12_SFLOAT_BLOCK
@@ -3594,64 +3473,6 @@ showTableFormat =
   , (FORMAT_ASTC_12x12_UNORM_BLOCK, "ASTC_12x12_UNORM_BLOCK")
   , (FORMAT_ASTC_12x12_SRGB_BLOCK, "ASTC_12x12_SRGB_BLOCK")
   ,
-    ( FORMAT_G14X2_B14X2R14X2_2PLANE_422_UNORM_3PACK16_ARM
-    , "G14X2_B14X2R14X2_2PLANE_422_UNORM_3PACK16_ARM"
-    )
-  ,
-    ( FORMAT_G14X2_B14X2R14X2_2PLANE_420_UNORM_3PACK16_ARM
-    , "G14X2_B14X2R14X2_2PLANE_420_UNORM_3PACK16_ARM"
-    )
-  ,
-    ( FORMAT_R14X2G14X2B14X2A14X2_UNORM_4PACK16_ARM
-    , "R14X2G14X2B14X2A14X2_UNORM_4PACK16_ARM"
-    )
-  ,
-    ( FORMAT_R14X2G14X2_UNORM_2PACK16_ARM
-    , "R14X2G14X2_UNORM_2PACK16_ARM"
-    )
-  , (FORMAT_R14X2_UNORM_PACK16_ARM, "R14X2_UNORM_PACK16_ARM")
-  ,
-    ( FORMAT_R14X2G14X2B14X2A14X2_UINT_4PACK16_ARM
-    , "R14X2G14X2B14X2A14X2_UINT_4PACK16_ARM"
-    )
-  ,
-    ( FORMAT_R14X2G14X2_UINT_2PACK16_ARM
-    , "R14X2G14X2_UINT_2PACK16_ARM"
-    )
-  , (FORMAT_R14X2_UINT_PACK16_ARM, "R14X2_UINT_PACK16_ARM")
-  ,
-    ( FORMAT_R12X4G12X4B12X4A12X4_UINT_4PACK16_ARM
-    , "R12X4G12X4B12X4A12X4_UINT_4PACK16_ARM"
-    )
-  ,
-    ( FORMAT_R12X4G12X4_UINT_2PACK16_ARM
-    , "R12X4G12X4_UINT_2PACK16_ARM"
-    )
-  , (FORMAT_R12X4_UINT_PACK16_ARM, "R12X4_UINT_PACK16_ARM")
-  ,
-    ( FORMAT_R10X6G10X6B10X6A10X6_UINT_4PACK16_ARM
-    , "R10X6G10X6B10X6A10X6_UINT_4PACK16_ARM"
-    )
-  ,
-    ( FORMAT_R10X6G10X6_UINT_2PACK16_ARM
-    , "R10X6G10X6_UINT_2PACK16_ARM"
-    )
-  , (FORMAT_R10X6_UINT_PACK16_ARM, "R10X6_UINT_PACK16_ARM")
-  , (FORMAT_R16G16_SFIXED5_NV, "R16G16_SFIXED5_NV")
-  ,
-    ( FORMAT_R8_SFLOAT_FPENCODING_FLOAT8E5M2_ARM
-    , "R8_SFLOAT_FPENCODING_FLOAT8E5M2_ARM"
-    )
-  ,
-    ( FORMAT_R8_SFLOAT_FPENCODING_FLOAT8E4M3_ARM
-    , "R8_SFLOAT_FPENCODING_FLOAT8E4M3_ARM"
-    )
-  ,
-    ( FORMAT_R16_SFLOAT_FPENCODING_BFLOAT16_ARM
-    , "R16_SFLOAT_FPENCODING_BFLOAT16_ARM"
-    )
-  , (FORMAT_R8_BOOL_ARM, "R8_BOOL_ARM")
-  ,
     ( FORMAT_ASTC_6x6x6_SFLOAT_BLOCK_EXT
     , "ASTC_6x6x6_SFLOAT_BLOCK_EXT"
     )
@@ -3770,38 +3591,6 @@ showTableFormat =
   ,
     ( FORMAT_ASTC_3x3x3_UNORM_BLOCK_EXT
     , "ASTC_3x3x3_UNORM_BLOCK_EXT"
-    )
-  ,
-    ( FORMAT_PVRTC2_4BPP_SRGB_BLOCK_IMG
-    , "PVRTC2_4BPP_SRGB_BLOCK_IMG"
-    )
-  ,
-    ( FORMAT_PVRTC2_2BPP_SRGB_BLOCK_IMG
-    , "PVRTC2_2BPP_SRGB_BLOCK_IMG"
-    )
-  ,
-    ( FORMAT_PVRTC1_4BPP_SRGB_BLOCK_IMG
-    , "PVRTC1_4BPP_SRGB_BLOCK_IMG"
-    )
-  ,
-    ( FORMAT_PVRTC1_2BPP_SRGB_BLOCK_IMG
-    , "PVRTC1_2BPP_SRGB_BLOCK_IMG"
-    )
-  ,
-    ( FORMAT_PVRTC2_4BPP_UNORM_BLOCK_IMG
-    , "PVRTC2_4BPP_UNORM_BLOCK_IMG"
-    )
-  ,
-    ( FORMAT_PVRTC2_2BPP_UNORM_BLOCK_IMG
-    , "PVRTC2_2BPP_UNORM_BLOCK_IMG"
-    )
-  ,
-    ( FORMAT_PVRTC1_4BPP_UNORM_BLOCK_IMG
-    , "PVRTC1_4BPP_UNORM_BLOCK_IMG"
-    )
-  ,
-    ( FORMAT_PVRTC1_2BPP_UNORM_BLOCK_IMG
-    , "PVRTC1_2BPP_UNORM_BLOCK_IMG"
     )
   , (FORMAT_A8_UNORM, "A8_UNORM")
   , (FORMAT_A1B5G5R5_UNORM_PACK16, "A1B5G5R5_UNORM_PACK16")

@@ -605,18 +605,8 @@ unexportedNames Spec {..} = do
         in  mkTyName
               (CName $ "VK_API_VERSION_" <> show major <> "_" <> show minor)
   pure
-    $  [ mkFunName "vkGetSwapchainGrallocUsageANDROID"
-       , mkFunName "vkGetSwapchainGrallocUsage2ANDROID"
-       , mkFunName "vkAcquireImageANDROID"
-       , mkFunName "vkQueueSignalReleaseImageANDROID"
-       , mkTyName "VkSwapchainImageUsageFlagBitsANDROID"
-       , mkTyName "VkSwapchainImageUsageFlagsANDROID"
-       , mkTyName "VkNativeBufferUsage2ANDROID"
-       , mkTyName "VkNativeBufferANDROID"
-       , mkTyName "VkSwapchainImageCreateInfoANDROID"
-       , mkTyName "VkPhysicalDevicePresentationPropertiesANDROID"
-         -- TODO: Export these
-       , mkTyName "VkSemaphoreCreateFlagBits"
+    $  [ -- TODO: Export these
+         mkTyName "VkSemaphoreCreateFlagBits"
          -- TODO: Export these
        , mkTyName "InstanceCreateFlagBits"
        , mkTyName "SessionCreateFlagBits"

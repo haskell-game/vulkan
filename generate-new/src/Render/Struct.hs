@@ -142,14 +142,15 @@ renderExtensibleInstance MarshaledStruct {..} = do
     tellImport ''Typeable
     tellImportWith ''(:~:) 'Refl
     tellImport 'eqT
-    matches <- forV (sExtendedBy msStruct) $ \childName -> do
-      child <- note "Unable to find extending struct" =<< getStruct childName
+    children <- catMaybes <$> traverse getStruct (toList (sExtendedBy msStruct))
+    matches  <- forV children $ \child -> do
+      let childName = sName child
       childTDoc <- renderTypeHighPrecSource $ if V.null (sExtendedBy child)
         then ConT (typeName (mkTyName childName))
         else ConT (typeName (mkTyName childName)) :@ PromotedNilT
       pure $ "| Just Refl <- eqT @e @" <> childTDoc <+> "= Just f"
     let noMatch = "| otherwise = Nothing"
-        cases   = toList matches ++ [noMatch]
+        cases   = matches ++ [noMatch]
         onlyHasNext =
           ["sType", "pNext"]
             == toList (smName . msmStructMember <$> msMembers)

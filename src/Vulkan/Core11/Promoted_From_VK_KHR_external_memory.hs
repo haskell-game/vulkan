@@ -210,7 +210,7 @@ instance Zero ExternalMemoryBufferCreateInfo where
 --
 -- -   #VUID-VkExportMemoryAllocateInfo-handleTypes-09860# The bits in
 --     @handleTypes@ /must/ be supported and compatible, as reported by
---     'Vulkan.Extensions.VK_ARM_tensors.ExternalTensorPropertiesARM',
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkExternalTensorPropertiesARM VkExternalTensorPropertiesARM>,
 --     'Vulkan.Core11.Promoted_From_VK_KHR_external_memory_capabilities.ExternalImageFormatProperties',
 --     or
 --     'Vulkan.Core11.Promoted_From_VK_KHR_external_memory_capabilities.ExternalBufferProperties'

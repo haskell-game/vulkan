@@ -5,8 +5,6 @@ module Vulkan.Core10.Enums.QueueFlagBits  ( QueueFlags
                                                          , QUEUE_COMPUTE_BIT
                                                          , QUEUE_TRANSFER_BIT
                                                          , QUEUE_SPARSE_BINDING_BIT
-                                                         , QUEUE_DATA_GRAPH_BIT_ARM
-                                                         , QUEUE_OPTICAL_FLOW_BIT_NV
                                                          , QUEUE_PROTECTED_BIT
                                                          , ..
                                                          )
@@ -53,11 +51,12 @@ type QueueFlags = QueueFlagBits
 --     specifies that queues in this queue family support
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#video-encode-operations video encode operations>.
 --
--- -   'QUEUE_OPTICAL_FLOW_BIT_NV' specifies that queues in this queue
---     family support optical flow operations.
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkQueueFlagBits VK_QUEUE_OPTICAL_FLOW_BIT_NV>
+--     specifies that queues in this queue family support optical flow
+--     operations.
 --
--- -   'QUEUE_DATA_GRAPH_BIT_ARM' specifies that queues in this queue
---     family support
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkQueueFlagBits VK_QUEUE_DATA_GRAPH_BIT_ARM>
+--     specifies that queues in this queue family support
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#graphs-operations data graph operations>.
 --
 -- -   'QUEUE_PROTECTED_BIT' specifies that queues in this queue family
@@ -122,12 +121,6 @@ pattern QUEUE_TRANSFER_BIT = QueueFlagBits 0x00000004
 -- No documentation found for Nested "VkQueueFlagBits" "VK_QUEUE_SPARSE_BINDING_BIT"
 pattern QUEUE_SPARSE_BINDING_BIT = QueueFlagBits 0x00000008
 
--- No documentation found for Nested "VkQueueFlagBits" "VK_QUEUE_DATA_GRAPH_BIT_ARM"
-pattern QUEUE_DATA_GRAPH_BIT_ARM = QueueFlagBits 0x00000400
-
--- No documentation found for Nested "VkQueueFlagBits" "VK_QUEUE_OPTICAL_FLOW_BIT_NV"
-pattern QUEUE_OPTICAL_FLOW_BIT_NV = QueueFlagBits 0x00000100
-
 -- No documentation found for Nested "VkQueueFlagBits" "VK_QUEUE_PROTECTED_BIT"
 pattern QUEUE_PROTECTED_BIT = QueueFlagBits 0x00000010
 
@@ -143,8 +136,6 @@ showTableQueueFlagBits =
   , (QUEUE_COMPUTE_BIT, "COMPUTE_BIT")
   , (QUEUE_TRANSFER_BIT, "TRANSFER_BIT")
   , (QUEUE_SPARSE_BINDING_BIT, "SPARSE_BINDING_BIT")
-  , (QUEUE_DATA_GRAPH_BIT_ARM, "DATA_GRAPH_BIT_ARM")
-  , (QUEUE_OPTICAL_FLOW_BIT_NV, "OPTICAL_FLOW_BIT_NV")
   , (QUEUE_PROTECTED_BIT, "PROTECTED_BIT")
   ]
 

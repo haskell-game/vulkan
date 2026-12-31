@@ -9,8 +9,6 @@ module Vulkan.Core10.Enums.ShaderStageFlagBits  ( ShaderStageFlags
                                                                      , SHADER_STAGE_COMPUTE_BIT
                                                                      , SHADER_STAGE_ALL_GRAPHICS
                                                                      , SHADER_STAGE_ALL
-                                                                     , SHADER_STAGE_CLUSTER_CULLING_BIT_HUAWEI
-                                                                     , SHADER_STAGE_SUBPASS_SHADING_BIT_HUAWEI
                                                                      , SHADER_STAGE_MESH_BIT_EXT
                                                                      , SHADER_STAGE_TASK_BIT_EXT
                                                                      , SHADER_STAGE_CALLABLE_BIT_KHR
@@ -66,8 +64,8 @@ type ShaderStageFlags = ShaderStageFlagBits
 --
 -- -   'SHADER_STAGE_MESH_BIT_EXT' specifies the mesh stage.
 --
--- -   'SHADER_STAGE_CLUSTER_CULLING_BIT_HUAWEI' specifies the cluster
---     culling stage.
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkShaderStageFlagBits VK_SHADER_STAGE_CLUSTER_CULLING_BIT_HUAWEI>
+--     specifies the cluster culling stage.
 --
 -- -   'SHADER_STAGE_RAYGEN_BIT_KHR' specifies the ray generation stage.
 --
@@ -93,7 +91,7 @@ type ShaderStageFlags = ShaderStageFlagBits
 -- 'Vulkan.Extensions.VK_EXT_shader_object.ShaderCreateInfoEXT',
 -- 'ShaderStageFlags',
 -- 'Vulkan.Extensions.VK_EXT_shader_object.cmdBindShadersEXT',
--- 'Vulkan.Extensions.VK_AMD_shader_info.getShaderInfoAMD'
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkGetShaderInfoAMD vkGetShaderInfoAMD>
 newtype ShaderStageFlagBits = ShaderStageFlagBits Flags
   deriving newtype (Eq, Ord, Storable, Zero, Bits, FiniteBits)
 
@@ -120,12 +118,6 @@ pattern SHADER_STAGE_ALL_GRAPHICS = ShaderStageFlagBits 0x0000001f
 
 -- No documentation found for Nested "VkShaderStageFlagBits" "VK_SHADER_STAGE_ALL"
 pattern SHADER_STAGE_ALL = ShaderStageFlagBits 0x7fffffff
-
--- No documentation found for Nested "VkShaderStageFlagBits" "VK_SHADER_STAGE_CLUSTER_CULLING_BIT_HUAWEI"
-pattern SHADER_STAGE_CLUSTER_CULLING_BIT_HUAWEI = ShaderStageFlagBits 0x00080000
-
--- No documentation found for Nested "VkShaderStageFlagBits" "VK_SHADER_STAGE_SUBPASS_SHADING_BIT_HUAWEI"
-pattern SHADER_STAGE_SUBPASS_SHADING_BIT_HUAWEI = ShaderStageFlagBits 0x00004000
 
 -- No documentation found for Nested "VkShaderStageFlagBits" "VK_SHADER_STAGE_MESH_BIT_EXT"
 pattern SHADER_STAGE_MESH_BIT_EXT = ShaderStageFlagBits 0x00000080
@@ -173,14 +165,6 @@ showTableShaderStageFlagBits =
   , (SHADER_STAGE_COMPUTE_BIT, "COMPUTE_BIT")
   , (SHADER_STAGE_ALL_GRAPHICS, "ALL_GRAPHICS")
   , (SHADER_STAGE_ALL, "ALL")
-  ,
-    ( SHADER_STAGE_CLUSTER_CULLING_BIT_HUAWEI
-    , "CLUSTER_CULLING_BIT_HUAWEI"
-    )
-  ,
-    ( SHADER_STAGE_SUBPASS_SHADING_BIT_HUAWEI
-    , "SUBPASS_SHADING_BIT_HUAWEI"
-    )
   , (SHADER_STAGE_MESH_BIT_EXT, "MESH_BIT_EXT")
   , (SHADER_STAGE_TASK_BIT_EXT, "TASK_BIT_EXT")
   ,

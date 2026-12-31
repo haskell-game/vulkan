@@ -444,72 +444,72 @@
 -- -   Aliased functionality — enums, structures, and commands that are
 --     considered equivalent:
 --
---     -   'Vulkan.Extensions.VK_NV_ray_tracing.GeometryTypeNV' ↔
---         'GeometryTypeKHR'
+--     -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkGeometryTypeNV VkGeometryTypeNV>
+--         ↔ 'GeometryTypeKHR'
 --
---     -   'Vulkan.Extensions.VK_NV_ray_tracing.AccelerationStructureTypeNV'
+--     -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccelerationStructureTypeNV VkAccelerationStructureTypeNV>
 --         ↔ 'AccelerationStructureTypeKHR'
 --
---     -   'Vulkan.Extensions.VK_NV_ray_tracing.CopyAccelerationStructureModeNV'
+--     -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkCopyAccelerationStructureModeNV VkCopyAccelerationStructureModeNV>
 --         ↔ 'CopyAccelerationStructureModeKHR'
 --
---     -   'Vulkan.Extensions.VK_NV_ray_tracing.GeometryFlagsNV' ↔
---         'GeometryFlagsKHR'
+--     -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkGeometryFlagsNV VkGeometryFlagsNV>
+--         ↔ 'GeometryFlagsKHR'
 --
---     -   'Vulkan.Extensions.VK_NV_ray_tracing.GeometryFlagBitsNV' ↔
---         'GeometryFlagBitsKHR'
+--     -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkGeometryFlagBitsNV VkGeometryFlagBitsNV>
+--         ↔ 'GeometryFlagBitsKHR'
 --
---     -   'Vulkan.Extensions.VK_NV_ray_tracing.GeometryInstanceFlagsNV' ↔
---         'GeometryInstanceFlagsKHR'
+--     -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkGeometryInstanceFlagsNV VkGeometryInstanceFlagsNV>
+--         ↔ 'GeometryInstanceFlagsKHR'
 --
---     -   'Vulkan.Extensions.VK_NV_ray_tracing.GeometryInstanceFlagBitsNV'
+--     -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkGeometryInstanceFlagBitsNV VkGeometryInstanceFlagBitsNV>
 --         ↔ 'GeometryInstanceFlagBitsKHR'
 --
---     -   'Vulkan.Extensions.VK_NV_ray_tracing.BuildAccelerationStructureFlagsNV'
+--     -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkBuildAccelerationStructureFlagsNV VkBuildAccelerationStructureFlagsNV>
 --         ↔ 'BuildAccelerationStructureFlagsKHR'
 --
---     -   'Vulkan.Extensions.VK_NV_ray_tracing.BuildAccelerationStructureFlagBitsNV'
+--     -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkBuildAccelerationStructureFlagBitsNV VkBuildAccelerationStructureFlagBitsNV>
 --         ↔ 'BuildAccelerationStructureFlagBitsKHR'
 --
---     -   'Vulkan.Extensions.VK_NV_ray_tracing.TransformMatrixNV' ↔
---         'TransformMatrixKHR' (added to VK_NV_ray_tracing for descriptive
+--     -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkTransformMatrixNV VkTransformMatrixNV>
+--         ↔ 'TransformMatrixKHR' (added to VK_NV_ray_tracing for
+--         descriptive purposes)
+--
+--     -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAabbPositionsNV VkAabbPositionsNV>
+--         ↔ 'AabbPositionsKHR' (added to VK_NV_ray_tracing for descriptive
 --         purposes)
 --
---     -   'Vulkan.Extensions.VK_NV_ray_tracing.AabbPositionsNV' ↔
---         'AabbPositionsKHR' (added to VK_NV_ray_tracing for descriptive
---         purposes)
---
---     -   'Vulkan.Extensions.VK_NV_ray_tracing.AccelerationStructureInstanceNV'
+--     -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccelerationStructureInstanceNV VkAccelerationStructureInstanceNV>
 --         ↔ 'AccelerationStructureInstanceKHR' (added to VK_NV_ray_tracing
 --         for descriptive purposes)
 --
 -- -   Changed enums, structures, and commands:
 --
 --     -   renamed
---         'Vulkan.Extensions.VK_NV_ray_tracing.GEOMETRY_INSTANCE_TRIANGLE_CULL_DISABLE_BIT_NV'
+--         <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkGeometryInstanceFlagBitsNV VK_GEOMETRY_INSTANCE_TRIANGLE_CULL_DISABLE_BIT_NV>
 --         → 'GEOMETRY_INSTANCE_TRIANGLE_FACING_CULL_DISABLE_BIT_KHR' in
 --         'GeometryInstanceFlagBitsKHR'
 --
---     -   'Vulkan.Extensions.VK_NV_ray_tracing.GeometryTrianglesNV' →
---         'AccelerationStructureGeometryTrianglesDataKHR' (device or host
+--     -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkGeometryTrianglesNV VkGeometryTrianglesNV>
+--         → 'AccelerationStructureGeometryTrianglesDataKHR' (device or
+--         host address instead of buffer+offset)
+--
+--     -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkGeometryAABBNV VkGeometryAABBNV>
+--         → 'AccelerationStructureGeometryAabbsDataKHR' (device or host
 --         address instead of buffer+offset)
 --
---     -   'Vulkan.Extensions.VK_NV_ray_tracing.GeometryAABBNV' →
---         'AccelerationStructureGeometryAabbsDataKHR' (device or host
---         address instead of buffer+offset)
---
---     -   'Vulkan.Extensions.VK_NV_ray_tracing.GeometryDataNV' →
---         'AccelerationStructureGeometryDataKHR' (union of
+--     -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkGeometryDataNV VkGeometryDataNV>
+--         → 'AccelerationStructureGeometryDataKHR' (union of
 --         triangle\/aabbs\/instances)
 --
---     -   'Vulkan.Extensions.VK_NV_ray_tracing.GeometryNV' →
---         'AccelerationStructureGeometryKHR' (changed type of geometry)
+--     -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkGeometryNV VkGeometryNV>
+--         → 'AccelerationStructureGeometryKHR' (changed type of geometry)
 --
---     -   'Vulkan.Extensions.VK_NV_ray_tracing.AccelerationStructureCreateInfoNV'
+--     -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccelerationStructureCreateInfoNV VkAccelerationStructureCreateInfoNV>
 --         → 'AccelerationStructureCreateInfoKHR' (reshuffle geometry
 --         layout\/information)
 --
---     -   'Vulkan.Extensions.VK_NV_ray_tracing.PhysicalDeviceRayTracingPropertiesNV'
+--     -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPhysicalDeviceRayTracingPropertiesNV VkPhysicalDeviceRayTracingPropertiesNV>
 --         → 'PhysicalDeviceAccelerationStructurePropertiesKHR' (for
 --         acceleration structure properties, renamed @maxTriangleCount@ to
 --         @maxPrimitiveCount@, added per stage and update after bind
@@ -517,43 +517,43 @@
 --         'Vulkan.Extensions.VK_KHR_ray_tracing_pipeline.PhysicalDeviceRayTracingPipelinePropertiesKHR'
 --         (for ray tracing pipeline properties)
 --
---     -   'Vulkan.Extensions.VK_NV_ray_tracing.AccelerationStructureMemoryRequirementsInfoNV'
+--     -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccelerationStructureMemoryRequirementsInfoNV VkAccelerationStructureMemoryRequirementsInfoNV>
 --         (deleted - replaced by allocating on top of
 --         'Vulkan.Core10.Handles.Buffer')
 --
---     -   'Vulkan.Extensions.VK_NV_ray_tracing.WriteDescriptorSetAccelerationStructureNV'
+--     -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkWriteDescriptorSetAccelerationStructureNV VkWriteDescriptorSetAccelerationStructureNV>
 --         → 'WriteDescriptorSetAccelerationStructureKHR' (different
 --         acceleration structure type)
 --
---     -   'Vulkan.Extensions.VK_NV_ray_tracing.createAccelerationStructureNV'
+--     -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkCreateAccelerationStructureNV vkCreateAccelerationStructureNV>
 --         → 'createAccelerationStructureKHR' (device address, different
 --         geometry layout\/information)
 --
---     -   'Vulkan.Extensions.VK_NV_ray_tracing.getAccelerationStructureMemoryRequirementsNV'
+--     -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkGetAccelerationStructureMemoryRequirementsNV vkGetAccelerationStructureMemoryRequirementsNV>
 --         (deleted - replaced by allocating on top of
 --         'Vulkan.Core10.Handles.Buffer')
 --
---     -   'Vulkan.Extensions.VK_NV_ray_tracing.cmdBuildAccelerationStructureNV'
+--     -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkCmdBuildAccelerationStructureNV vkCmdBuildAccelerationStructureNV>
 --         → 'cmdBuildAccelerationStructuresKHR' (params moved to structs,
 --         layout differences)
 --
---     -   'Vulkan.Extensions.VK_NV_ray_tracing.cmdCopyAccelerationStructureNV'
+--     -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkCmdCopyAccelerationStructureNV vkCmdCopyAccelerationStructureNV>
 --         → 'cmdCopyAccelerationStructureKHR' (params to struct,
 --         extendable)
 --
---     -   'Vulkan.Extensions.VK_NV_ray_tracing.getAccelerationStructureHandleNV'
+--     -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkGetAccelerationStructureHandleNV vkGetAccelerationStructureHandleNV>
 --         → 'getAccelerationStructureDeviceAddressKHR' (device address
 --         instead of handle)
 --
---     -   'Vulkan.Extensions.VK_NV_ray_tracing.AccelerationStructureMemoryRequirementsTypeNV'
+--     -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccelerationStructureMemoryRequirementsTypeNV VkAccelerationStructureMemoryRequirementsTypeNV>
 --         → size queries for scratch space moved to
 --         'getAccelerationStructureBuildSizesKHR'
 --
---     -   'Vulkan.Extensions.VK_NV_ray_tracing.destroyAccelerationStructureNV'
+--     -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkDestroyAccelerationStructureNV vkDestroyAccelerationStructureNV>
 --         → 'destroyAccelerationStructureKHR' (different acceleration
 --         structure types)
 --
---     -   'Vulkan.Extensions.VK_NV_ray_tracing.cmdWriteAccelerationStructuresPropertiesNV'
+--     -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkCmdWriteAccelerationStructuresPropertiesNV vkCmdWriteAccelerationStructuresPropertiesNV>
 --         → 'cmdWriteAccelerationStructuresPropertiesKHR' (different
 --         acceleration structure types)
 --
@@ -712,10 +712,9 @@
 --
 -- -   Change acceleration structure build to always be sized
 --
---     -   de-alias
---         'Vulkan.Extensions.VK_NV_ray_tracing.AccelerationStructureMemoryRequirementsTypeNV'
---         and @VkAccelerationStructureMemoryRequirementsTypeKHR@, and
---         remove @VkAccelerationStructureMemoryRequirementsTypeKHR@
+--     -   de-alias @VkAccelerationStructureMemoryRequirementsTypeNV@ and
+--         @VkAccelerationStructureMemoryRequirementsTypeKHR@, and remove
+--         @VkAccelerationStructureMemoryRequirementsTypeKHR@
 --
 --     -   add 'getAccelerationStructureBuildSizesKHR' command and
 --         'AccelerationStructureBuildSizesInfoKHR' structure and
@@ -753,13 +752,13 @@
 --
 -- -   clarify buffer usage flags for ray tracing
 --
---     -   'Vulkan.Extensions.VK_NV_ray_tracing.BUFFER_USAGE_RAY_TRACING_BIT_NV'
+--     -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkBufferUsageFlagBits VK_BUFFER_USAGE_RAY_TRACING_BIT_NV>
 --         is left alone in @VK_NV_ray_tracing@ (required on @scratch@ and
 --         @instanceData@)
 --
 --     -   'Vulkan.Core10.Enums.BufferUsageFlagBits.BUFFER_USAGE_SHADER_BINDING_TABLE_BIT_KHR'
 --         is added as an alias of
---         'Vulkan.Extensions.VK_NV_ray_tracing.BUFFER_USAGE_RAY_TRACING_BIT_NV'
+--         <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkBufferUsageFlagBits VK_BUFFER_USAGE_RAY_TRACING_BIT_NV>
 --         in @VK_KHR_ray_tracing_pipeline@ and is required on shader
 --         binding table buffers
 --
@@ -777,11 +776,9 @@
 -- -   Allocate acceleration structures from @VkBuffers@ and add a mode to
 --     constrain the device address
 --
---     -   de-alias
---         'Vulkan.Extensions.VK_NV_ray_tracing.BindAccelerationStructureMemoryInfoNV'
---         and
---         'Vulkan.Extensions.VK_NV_ray_tracing.bindAccelerationStructureMemoryNV',
---         and remove @VkBindAccelerationStructureMemoryInfoKHR@,
+--     -   de-alias @VkBindAccelerationStructureMemoryInfoNV@ and
+--         @vkBindAccelerationStructureMemoryNV@, and remove
+--         @VkBindAccelerationStructureMemoryInfoKHR@,
 --         @VkAccelerationStructureMemoryRequirementsInfoKHR@, and
 --         @vkGetAccelerationStructureMemoryRequirementsKHR@
 --
@@ -1162,15 +1159,6 @@ module Vulkan.Extensions.VK_KHR_acceleration_structure  ( AabbPositionsKHR
                                                         , WriteDescriptorSetAccelerationStructureKHR
                                                         , AccelerationStructureBuildTypeKHR
                                                         , AccelerationStructureCompatibilityKHR
-                                                        , CopyAccelerationStructureModeKHR
-                                                        , GeometryFlagsKHR
-                                                        , GeometryFlagBitsKHR
-                                                        , GeometryInstanceFlagsKHR
-                                                        , GeometryInstanceFlagBitsKHR
-                                                        , BuildAccelerationStructureFlagsKHR
-                                                        , BuildAccelerationStructureFlagBitsKHR
-                                                        , AccelerationStructureTypeKHR
-                                                        , GeometryTypeKHR
                                                         ) where
 
 import Vulkan.CStruct (FromCStruct)
@@ -1329,28 +1317,4 @@ data AccelerationStructureBuildTypeKHR
 
 
 data AccelerationStructureCompatibilityKHR
-
-
-data CopyAccelerationStructureModeKHR
-
-
-type GeometryFlagsKHR = GeometryFlagBitsKHR
-
-data GeometryFlagBitsKHR
-
-
-type GeometryInstanceFlagsKHR = GeometryInstanceFlagBitsKHR
-
-data GeometryInstanceFlagBitsKHR
-
-
-type BuildAccelerationStructureFlagsKHR = BuildAccelerationStructureFlagBitsKHR
-
-data BuildAccelerationStructureFlagBitsKHR
-
-
-data AccelerationStructureTypeKHR
-
-
-data GeometryTypeKHR
 

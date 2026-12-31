@@ -2,7 +2,6 @@
 -- No documentation found for Chapter "MemoryHeapFlagBits"
 module Vulkan.Core10.Enums.MemoryHeapFlagBits  ( MemoryHeapFlags
                                                , MemoryHeapFlagBits( MEMORY_HEAP_DEVICE_LOCAL_BIT
-                                                                   , MEMORY_HEAP_TILE_MEMORY_BIT_QCOM
                                                                    , MEMORY_HEAP_SEU_SAFE_BIT
                                                                    , MEMORY_HEAP_MULTI_INSTANCE_BIT
                                                                    , ..
@@ -37,8 +36,8 @@ type MemoryHeapFlags = MemoryHeapFlagBits
 --     such a heap will be replicated to each physical device’s instance of
 --     the heap.
 --
--- -   'MEMORY_HEAP_TILE_MEMORY_BIT_QCOM' bit specifies that the heap
---     corresponds to tile memory.
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkMemoryHeapFlagBits VK_MEMORY_HEAP_TILE_MEMORY_BIT_QCOM>
+--     bit specifies that the heap corresponds to tile memory.
 --
 -- = See Also
 --
@@ -49,9 +48,6 @@ newtype MemoryHeapFlagBits = MemoryHeapFlagBits Flags
 
 -- No documentation found for Nested "VkMemoryHeapFlagBits" "VK_MEMORY_HEAP_DEVICE_LOCAL_BIT"
 pattern MEMORY_HEAP_DEVICE_LOCAL_BIT = MemoryHeapFlagBits 0x00000001
-
--- No documentation found for Nested "VkMemoryHeapFlagBits" "VK_MEMORY_HEAP_TILE_MEMORY_BIT_QCOM"
-pattern MEMORY_HEAP_TILE_MEMORY_BIT_QCOM = MemoryHeapFlagBits 0x00000008
 
 -- No documentation found for Nested "VkMemoryHeapFlagBits" "VK_MEMORY_HEAP_SEU_SAFE_BIT"
 pattern MEMORY_HEAP_SEU_SAFE_BIT = MemoryHeapFlagBits 0x00000004
@@ -70,10 +66,6 @@ showTableMemoryHeapFlagBits =
   [
     ( MEMORY_HEAP_DEVICE_LOCAL_BIT
     , "DEVICE_LOCAL_BIT"
-    )
-  ,
-    ( MEMORY_HEAP_TILE_MEMORY_BIT_QCOM
-    , "TILE_MEMORY_BIT_QCOM"
     )
   , (MEMORY_HEAP_SEU_SAFE_BIT, "SEU_SAFE_BIT")
   ,

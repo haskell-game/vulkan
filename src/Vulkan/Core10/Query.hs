@@ -77,7 +77,6 @@ import Vulkan.Core10.Handles (QueryPool)
 import Vulkan.Core10.Handles (QueryPool(..))
 import Vulkan.Core10.Enums.QueryPoolCreateFlagBits (QueryPoolCreateFlags)
 import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_performance_query (QueryPoolPerformanceCreateInfoKHR)
-import {-# SOURCE #-} Vulkan.Extensions.VK_INTEL_performance_query (QueryPoolPerformanceQueryCreateInfoINTEL)
 import Vulkan.Core10.Enums.QueryResultFlagBits (QueryResultFlagBits(..))
 import Vulkan.Core10.Enums.QueryResultFlagBits (QueryResultFlags)
 import Vulkan.Core10.Enums.QueryType (QueryType)
@@ -372,7 +371,7 @@ foreign import ccall
 -- 'Vulkan.Core10.CommandBufferBuilding.cmdEndQuery',
 -- 'Vulkan.Extensions.VK_EXT_transform_feedback.cmdEndQueryIndexedEXT',
 -- 'Vulkan.Extensions.VK_KHR_acceleration_structure.cmdWriteAccelerationStructuresPropertiesKHR',
--- 'Vulkan.Extensions.VK_NV_ray_tracing.cmdWriteAccelerationStructuresPropertiesNV',
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkCmdWriteAccelerationStructuresPropertiesNV vkCmdWriteAccelerationStructuresPropertiesNV>,
 -- 'Vulkan.Extensions.VK_EXT_opacity_micromap.cmdWriteMicromapsPropertiesEXT',
 -- 'Vulkan.Core13.Promoted_From_VK_KHR_synchronization2.cmdWriteTimestamp2',
 -- and 'Vulkan.Core10.CommandBufferBuilding.cmdWriteTimestamp' that
@@ -440,7 +439,7 @@ foreign import ccall
 --
 -- -   #VUID-vkGetQueryPoolResults-queryType-12424# If the @queryType@ used
 --     to create @queryPool@ was
---     'Vulkan.Core10.Enums.QueryType.QUERY_TYPE_TIME_ELAPSED_QCOM',
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkQueryType VK_QUERY_TYPE_TIME_ELAPSED_QCOM>,
 --     @flags@ /must/ not contain
 --     'Vulkan.Core10.Enums.QueryResultFlagBits.QUERY_RESULT_PARTIAL_BIT'
 --     or
@@ -649,7 +648,7 @@ getQueryPoolResults device
 -- -   #VUID-VkQueryPoolCreateInfo-queryType-12416# If the
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#features-elapsedTimerQuery elapsedTimerQuery>
 --     feature is not enabled, @queryType@ /must/ not be
---     'Vulkan.Core10.Enums.QueryType.QUERY_TYPE_TIME_ELAPSED_QCOM'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkQueryType VK_QUERY_TYPE_TIME_ELAPSED_QCOM>
 --
 -- -   #VUID-VkQueryPoolCreateInfo-meshShaderQueries-07068# If the
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#features-meshShaderQueries meshShaderQueries>
@@ -820,7 +819,7 @@ getQueryPoolResults device
 --     structure (including this one) in the @pNext@ chain /must/ be either
 --     @NULL@ or a pointer to a valid instance of
 --     'Vulkan.Extensions.VK_KHR_performance_query.QueryPoolPerformanceCreateInfoKHR',
---     'Vulkan.Extensions.VK_INTEL_performance_query.QueryPoolPerformanceQueryCreateInfoINTEL',
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkQueryPoolPerformanceQueryCreateInfoINTEL VkQueryPoolPerformanceQueryCreateInfoINTEL>,
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkQueryPoolVideoEncodeFeedbackCreateInfoKHR VkQueryPoolVideoEncodeFeedbackCreateInfoKHR>,
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkQueryPoolVideoEncodePerPartitionFeedbackCreateInfoKHR VkQueryPoolVideoEncodePerPartitionFeedbackCreateInfoKHR>,
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkVideoDecodeAV1ProfileInfoKHR VkVideoDecodeAV1ProfileInfoKHR>,
@@ -885,7 +884,6 @@ instance Extensible QueryPoolCreateInfo where
   getNext QueryPoolCreateInfo{..} = next
   extends :: forall e b proxy. Typeable e => proxy e -> (Extends QueryPoolCreateInfo e => b) -> Maybe b
   extends _ f
-    | Just Refl <- eqT @e @QueryPoolPerformanceQueryCreateInfoINTEL = Just f
     | Just Refl <- eqT @e @QueryPoolPerformanceCreateInfoKHR = Just f
     | otherwise = Nothing
 

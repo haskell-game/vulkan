@@ -10,7 +10,6 @@ module Vulkan.Core10.Enums.ImageLayout  (ImageLayout( IMAGE_LAYOUT_UNDEFINED
                                                     , IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL
                                                     , IMAGE_LAYOUT_PREINITIALIZED
                                                     , IMAGE_LAYOUT_ZERO_INITIALIZED_EXT
-                                                    , IMAGE_LAYOUT_TENSOR_ALIASING_ARM
                                                     , IMAGE_LAYOUT_ATTACHMENT_FEEDBACK_LOOP_OPTIMAL_EXT
                                                     , IMAGE_LAYOUT_FRAGMENT_SHADING_RATE_ATTACHMENT_OPTIMAL_KHR
                                                     , IMAGE_LAYOUT_FRAGMENT_DENSITY_MAP_OPTIMAL_EXT
@@ -272,8 +271,8 @@ import GHC.Show (Show(showsPrec))
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImageUsageFlagBits VK_IMAGE_USAGE_VIDEO_ENCODE_EMPHASIS_MAP_BIT_KHR>
 --     usage flags set.
 --
--- -   'IMAGE_LAYOUT_TENSOR_ALIASING_ARM' specifies the layout that an
---     image created with
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImageLayout VK_IMAGE_LAYOUT_TENSOR_ALIASING_ARM>
+--     specifies the layout that an image created with
 --     'Vulkan.Core10.Enums.ImageTiling.IMAGE_TILING_OPTIMAL' /must/ be in,
 --     if the
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#features-unifiedImageLayouts unifiedImageLayouts>
@@ -283,7 +282,7 @@ import GHC.Show (Show(showsPrec))
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#resources-memory-aliasing>
 --     for a complete set of rules for tensor\/image aliasing. This layout
 --     is valid only for image subresources of images created with the
---     'Vulkan.Core10.Enums.ImageUsageFlagBits.IMAGE_USAGE_TENSOR_ALIASING_BIT_ARM'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImageUsageFlagBits VK_IMAGE_USAGE_TENSOR_ALIASING_BIT_ARM>
 --     usage flag set.
 --
 -- The layout of each image subresource is not a state of the image
@@ -365,7 +364,7 @@ import GHC.Show (Show(showsPrec))
 -- 'Vulkan.Core14.Promoted_From_VK_EXT_host_image_copy.CopyImageToMemoryInfo',
 -- 'Vulkan.Extensions.VK_KHR_copy_memory_indirect.CopyMemoryToImageIndirectInfoKHR',
 -- 'Vulkan.Core14.Promoted_From_VK_EXT_host_image_copy.CopyMemoryToImageInfo',
--- 'Vulkan.Extensions.VK_ARM_data_graph_optical_flow.DataGraphPipelineResourceInfoImageLayoutARM',
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDataGraphPipelineResourceInfoImageLayoutARM VkDataGraphPipelineResourceInfoImageLayoutARM>,
 -- 'Vulkan.Core10.DescriptorSet.DescriptorImageInfo',
 -- 'Vulkan.Extensions.VK_KHR_device_address_commands.DeviceMemoryImageCopyKHR',
 -- 'Vulkan.Core14.Promoted_From_VK_EXT_host_image_copy.HostImageLayoutTransitionInfo',
@@ -379,16 +378,16 @@ import GHC.Show (Show(showsPrec))
 -- 'Vulkan.Extensions.VK_EXT_fragment_density_map.RenderingFragmentDensityMapAttachmentInfoEXT',
 -- 'Vulkan.Extensions.VK_KHR_fragment_shading_rate.RenderingFragmentShadingRateAttachmentInfoKHR',
 -- 'Vulkan.Core13.Promoted_From_VK_KHR_copy_commands2.ResolveImageInfo2',
--- 'Vulkan.Extensions.VK_NV_optical_flow.bindOpticalFlowSessionImageNV',
--- 'Vulkan.Extensions.VK_HUAWEI_invocation_mask.cmdBindInvocationMaskHUAWEI',
--- 'Vulkan.Extensions.VK_NV_shading_rate_image.cmdBindShadingRateImageNV',
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkBindOpticalFlowSessionImageNV vkBindOpticalFlowSessionImageNV>,
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkCmdBindInvocationMaskHUAWEI vkCmdBindInvocationMaskHUAWEI>,
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkCmdBindShadingRateImageNV vkCmdBindShadingRateImageNV>,
 -- 'Vulkan.Core10.CommandBufferBuilding.cmdBlitImage',
 -- 'Vulkan.Core10.CommandBufferBuilding.cmdClearColorImage',
 -- 'Vulkan.Core10.CommandBufferBuilding.cmdClearDepthStencilImage',
 -- 'Vulkan.Core10.CommandBufferBuilding.cmdCopyBufferToImage',
 -- 'Vulkan.Core10.CommandBufferBuilding.cmdCopyImage',
 -- 'Vulkan.Core10.CommandBufferBuilding.cmdCopyImageToBuffer',
--- 'Vulkan.Extensions.VK_NV_copy_memory_indirect.cmdCopyMemoryToImageIndirectNV',
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkCmdCopyMemoryToImageIndirectNV vkCmdCopyMemoryToImageIndirectNV>,
 -- 'Vulkan.Core10.CommandBufferBuilding.cmdResolveImage'
 newtype ImageLayout = ImageLayout Int32
   deriving newtype (Eq, Ord, Storable, Zero)
@@ -422,9 +421,6 @@ pattern IMAGE_LAYOUT_PREINITIALIZED = ImageLayout 8
 
 -- No documentation found for Nested "VkImageLayout" "VK_IMAGE_LAYOUT_ZERO_INITIALIZED_EXT"
 pattern IMAGE_LAYOUT_ZERO_INITIALIZED_EXT = ImageLayout 1000620000
-
--- No documentation found for Nested "VkImageLayout" "VK_IMAGE_LAYOUT_TENSOR_ALIASING_ARM"
-pattern IMAGE_LAYOUT_TENSOR_ALIASING_ARM = ImageLayout 1000460000
 
 -- No documentation found for Nested "VkImageLayout" "VK_IMAGE_LAYOUT_ATTACHMENT_FEEDBACK_LOOP_OPTIMAL_EXT"
 pattern IMAGE_LAYOUT_ATTACHMENT_FEEDBACK_LOOP_OPTIMAL_EXT = ImageLayout 1000339000
@@ -479,7 +475,6 @@ pattern IMAGE_LAYOUT_DEPTH_READ_ONLY_STENCIL_ATTACHMENT_OPTIMAL = ImageLayout 10
   , IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL
   , IMAGE_LAYOUT_PREINITIALIZED
   , IMAGE_LAYOUT_ZERO_INITIALIZED_EXT
-  , IMAGE_LAYOUT_TENSOR_ALIASING_ARM
   , IMAGE_LAYOUT_ATTACHMENT_FEEDBACK_LOOP_OPTIMAL_EXT
   , IMAGE_LAYOUT_FRAGMENT_SHADING_RATE_ATTACHMENT_OPTIMAL_KHR
   , IMAGE_LAYOUT_FRAGMENT_DENSITY_MAP_OPTIMAL_EXT
@@ -535,10 +530,6 @@ showTableImageLayout =
   ,
     ( IMAGE_LAYOUT_ZERO_INITIALIZED_EXT
     , "ZERO_INITIALIZED_EXT"
-    )
-  ,
-    ( IMAGE_LAYOUT_TENSOR_ALIASING_ARM
-    , "TENSOR_ALIASING_ARM"
     )
   ,
     ( IMAGE_LAYOUT_ATTACHMENT_FEEDBACK_LOOP_OPTIMAL_EXT

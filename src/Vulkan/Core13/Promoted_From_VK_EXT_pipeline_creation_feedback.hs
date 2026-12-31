@@ -117,12 +117,12 @@ instance Zero PipelineCreationFeedback where
 --
 -- When chained to
 -- 'Vulkan.Extensions.VK_KHR_ray_tracing_pipeline.RayTracingPipelineCreateInfoKHR',
--- 'Vulkan.Extensions.VK_NV_ray_tracing.RayTracingPipelineCreateInfoNV', or
--- 'Vulkan.Core10.GraphicsPipeline.GraphicsPipelineCreateInfo', the @i@
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkRayTracingPipelineCreateInfoNV VkRayTracingPipelineCreateInfoNV>,
+-- or 'Vulkan.Core10.GraphicsPipeline.GraphicsPipelineCreateInfo', the @i@
 -- element of @pPipelineStageCreationFeedbacks@ corresponds to the @i@
 -- element of
 -- 'Vulkan.Extensions.VK_KHR_ray_tracing_pipeline.RayTracingPipelineCreateInfoKHR'::@pStages@,
--- 'Vulkan.Extensions.VK_NV_ray_tracing.RayTracingPipelineCreateInfoNV'::@pStages@,
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkRayTracingPipelineCreateInfoNV VkRayTracingPipelineCreateInfoNV>::@pStages@,
 -- or
 -- 'Vulkan.Core10.GraphicsPipeline.GraphicsPipelineCreateInfo'::@pStages@.
 -- When chained to
@@ -152,15 +152,15 @@ instance Zero PipelineCreationFeedback where
 --
 --     -   'Vulkan.Core10.ComputePipeline.ComputePipelineCreateInfo'
 --
---     -   'Vulkan.Extensions.VK_ARM_data_graph.DataGraphPipelineCreateInfoARM'
+--     -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDataGraphPipelineCreateInfoARM VkDataGraphPipelineCreateInfoARM>
 --
---     -   'Vulkan.Extensions.VK_AMDX_shader_enqueue.ExecutionGraphPipelineCreateInfoAMDX'
+--     -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkExecutionGraphPipelineCreateInfoAMDX VkExecutionGraphPipelineCreateInfoAMDX>
 --
 --     -   'Vulkan.Core10.GraphicsPipeline.GraphicsPipelineCreateInfo'
 --
 --     -   'Vulkan.Extensions.VK_KHR_ray_tracing_pipeline.RayTracingPipelineCreateInfoKHR'
 --
---     -   'Vulkan.Extensions.VK_NV_ray_tracing.RayTracingPipelineCreateInfoNV'
+--     -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkRayTracingPipelineCreateInfoNV VkRayTracingPipelineCreateInfoNV>
 --
 -- = See Also
 --
@@ -170,7 +170,7 @@ instance Zero PipelineCreationFeedback where
 -- 'Vulkan.Core10.GraphicsPipeline.GraphicsPipelineCreateInfo',
 -- 'PipelineCreationFeedback',
 -- 'Vulkan.Extensions.VK_KHR_ray_tracing_pipeline.RayTracingPipelineCreateInfoKHR',
--- 'Vulkan.Extensions.VK_NV_ray_tracing.RayTracingPipelineCreateInfoNV',
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkRayTracingPipelineCreateInfoNV VkRayTracingPipelineCreateInfoNV>,
 -- 'Vulkan.Core10.Enums.StructureType.StructureType'
 data PipelineCreationFeedbackCreateInfo = PipelineCreationFeedbackCreateInfo
   { -- | @pPipelineCreationFeedback@ is a pointer to a 'PipelineCreationFeedback'

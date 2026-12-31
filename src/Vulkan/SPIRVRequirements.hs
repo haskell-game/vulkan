@@ -16,75 +16,46 @@ import Vulkan.Core10.Handles (Instance)
 import Vulkan.Core10.Handles (PhysicalDevice)
 import Vulkan.Core11.Promoted_From_VK_KHR_16bit_storage (PhysicalDevice16BitStorageFeatures(..))
 import Vulkan.Extensions.VK_EXT_buffer_device_address (PhysicalDeviceBufferDeviceAddressFeaturesEXT(..))
-import Vulkan.Extensions.VK_HUAWEI_cluster_culling_shader (PhysicalDeviceClusterCullingShaderFeaturesHUAWEI(..))
 import Vulkan.Extensions.VK_KHR_compute_shader_derivatives (PhysicalDeviceComputeShaderDerivativesFeaturesKHR(..))
-import Vulkan.Extensions.VK_NV_compute_shader_derivatives (PhysicalDeviceComputeShaderDerivativesFeaturesNV)
-import Vulkan.Extensions.VK_KHR_compute_shader_derivatives (PhysicalDeviceComputeShaderDerivativesFeaturesKHR(..))
-import Vulkan.Extensions.VK_NV_cooperative_matrix2 (PhysicalDeviceCooperativeMatrix2FeaturesNV(..))
-import Vulkan.Extensions.VK_QCOM_cooperative_matrix_conversion (PhysicalDeviceCooperativeMatrixConversionFeaturesQCOM(..))
-import Vulkan.Extensions.VK_NV_cooperative_matrix_decode_vector (PhysicalDeviceCooperativeMatrixDecodeVectorFeaturesNV(..))
 import Vulkan.Extensions.VK_KHR_cooperative_matrix (PhysicalDeviceCooperativeMatrixFeaturesKHR(..))
-import Vulkan.Extensions.VK_NV_cooperative_matrix (PhysicalDeviceCooperativeMatrixFeaturesNV(..))
 import Vulkan.Extensions.VK_EXT_cooperative_matrix_maintenance1 (PhysicalDeviceCooperativeMatrixMaintenance1FeaturesEXT(..))
-import Vulkan.Extensions.VK_NV_cooperative_vector (PhysicalDeviceCooperativeVectorFeaturesNV(..))
-import Vulkan.Extensions.VK_ARM_data_graph (PhysicalDeviceDataGraphFeaturesARM(..))
 import Vulkan.Extensions.VK_EXT_descriptor_heap (PhysicalDeviceDescriptorHeapFeaturesEXT(..))
 import Vulkan.Core10.DeviceInitialization (PhysicalDeviceFeatures(..))
 import Vulkan.Extensions.VK_EXT_fragment_density_map (PhysicalDeviceFragmentDensityMapFeaturesEXT(..))
 import Vulkan.Extensions.VK_KHR_fragment_shader_barycentric (PhysicalDeviceFragmentShaderBarycentricFeaturesKHR(..))
-import Vulkan.Extensions.VK_NV_fragment_shader_barycentric (PhysicalDeviceFragmentShaderBarycentricFeaturesNV)
-import Vulkan.Extensions.VK_KHR_fragment_shader_barycentric (PhysicalDeviceFragmentShaderBarycentricFeaturesKHR(..))
 import Vulkan.Extensions.VK_EXT_fragment_shader_interlock (PhysicalDeviceFragmentShaderInterlockFeaturesEXT(..))
 import Vulkan.Extensions.VK_KHR_fragment_shading_rate (PhysicalDeviceFragmentShadingRateFeaturesKHR(..))
-import Vulkan.Extensions.VK_QCOM_image_processing2 (PhysicalDeviceImageProcessing2FeaturesQCOM(..))
-import Vulkan.Extensions.VK_QCOM_image_processing3 (PhysicalDeviceImageProcessing3FeaturesQCOM(..))
-import Vulkan.Extensions.VK_QCOM_image_processing (PhysicalDeviceImageProcessingFeaturesQCOM(..))
 import Vulkan.Core11.Promoted_From_VK_KHR_multiview (PhysicalDeviceMultiviewFeatures(..))
 import Vulkan.Extensions.VK_KHR_opacity_micromap (PhysicalDeviceOpacityMicromapFeaturesKHR(..))
-import Vulkan.Extensions.VK_NV_push_constant_bank (PhysicalDevicePushConstantBankFeaturesNV(..))
-import Vulkan.Extensions.VK_NV_raw_access_chains (PhysicalDeviceRawAccessChainsFeaturesNV(..))
 import Vulkan.Extensions.VK_KHR_ray_query (PhysicalDeviceRayQueryFeaturesKHR(..))
-import Vulkan.Extensions.VK_NV_ray_tracing_linear_swept_spheres (PhysicalDeviceRayTracingLinearSweptSpheresFeaturesNV(..))
 import Vulkan.Extensions.VK_KHR_ray_tracing_maintenance1 (PhysicalDeviceRayTracingMaintenance1FeaturesKHR(..))
-import Vulkan.Extensions.VK_NV_ray_tracing_motion_blur (PhysicalDeviceRayTracingMotionBlurFeaturesNV(..))
 import Vulkan.Extensions.VK_KHR_ray_tracing_pipeline (PhysicalDeviceRayTracingPipelineFeaturesKHR(..))
 import Vulkan.Extensions.VK_KHR_ray_tracing_position_fetch (PhysicalDeviceRayTracingPositionFetchFeaturesKHR(..))
 import Vulkan.Extensions.VK_EXT_shader_64bit_indexing (PhysicalDeviceShader64BitIndexingFeaturesEXT(..))
 import Vulkan.Extensions.VK_KHR_shader_abort (PhysicalDeviceShaderAbortFeaturesKHR(..))
-import Vulkan.Extensions.VK_NV_shader_atomic_float16_vector (PhysicalDeviceShaderAtomicFloat16VectorFeaturesNV(..))
 import Vulkan.Extensions.VK_EXT_shader_atomic_float2 (PhysicalDeviceShaderAtomicFloat2FeaturesEXT(..))
 import Vulkan.Extensions.VK_EXT_shader_atomic_float (PhysicalDeviceShaderAtomicFloatFeaturesEXT(..))
 import Vulkan.Extensions.VK_KHR_shader_bfloat16 (PhysicalDeviceShaderBfloat16FeaturesKHR(..))
 import Vulkan.Extensions.VK_KHR_shader_constant_data (PhysicalDeviceShaderConstantDataFeaturesKHR(..))
-import Vulkan.Extensions.VK_ARM_shader_core_builtins (PhysicalDeviceShaderCoreBuiltinsFeaturesARM(..))
 import Vulkan.Extensions.VK_EXT_shader_demote_to_helper_invocation (PhysicalDeviceShaderDemoteToHelperInvocationFeaturesEXT)
 import Vulkan.Core13.Promoted_From_VK_EXT_shader_demote_to_helper_invocation (PhysicalDeviceShaderDemoteToHelperInvocationFeatures(..))
 import Vulkan.Core11.Promoted_From_VK_KHR_shader_draw_parameters (PhysicalDeviceShaderDrawParametersFeatures(..))
-import Vulkan.Extensions.VK_AMDX_shader_enqueue (PhysicalDeviceShaderEnqueueFeaturesAMDX(..))
 import Vulkan.Core14.Promoted_From_VK_KHR_shader_expect_assume (PhysicalDeviceShaderExpectAssumeFeatures(..))
 import Vulkan.Extensions.VK_EXT_shader_float8 (PhysicalDeviceShaderFloat8FeaturesEXT(..))
 import Vulkan.Core14.Promoted_From_VK_KHR_shader_float_controls2 (PhysicalDeviceShaderFloatControls2Features(..))
 import Vulkan.Extensions.VK_KHR_shader_fma (PhysicalDeviceShaderFmaFeaturesKHR(..))
 import Vulkan.Extensions.VK_EXT_shader_image_atomic_int64 (PhysicalDeviceShaderImageAtomicInt64FeaturesEXT(..))
-import Vulkan.Extensions.VK_NV_shader_image_footprint (PhysicalDeviceShaderImageFootprintFeaturesNV(..))
 import Vulkan.Extensions.VK_KHR_shader_integer_dot_product (PhysicalDeviceShaderIntegerDotProductFeaturesKHR)
 import Vulkan.Core13.Promoted_From_VK_KHR_shader_integer_dot_product (PhysicalDeviceShaderIntegerDotProductFeatures(..))
-import Vulkan.Extensions.VK_INTEL_shader_integer_functions2 (PhysicalDeviceShaderIntegerFunctions2FeaturesINTEL(..))
 import Vulkan.Extensions.VK_EXT_shader_long_vector (PhysicalDeviceShaderLongVectorFeaturesEXT(..))
-import Vulkan.Extensions.VK_VALVE_shader_mixed_float_dot_product (PhysicalDeviceShaderMixedFloatDotProductFeaturesVALVE(..))
-import Vulkan.Extensions.VK_QCOM_shader_multiple_wait_queues (PhysicalDeviceShaderMultipleWaitQueuesFeaturesQCOM(..))
 import Vulkan.Extensions.VK_EXT_shader_ocp_microscaling_types (PhysicalDeviceShaderOCPMicroscalingTypesFeaturesEXT(..))
 import Vulkan.Extensions.VK_KHR_shader_quad_control (PhysicalDeviceShaderQuadControlFeaturesKHR(..))
 import Vulkan.Extensions.VK_EXT_shader_replicated_composites (PhysicalDeviceShaderReplicatedCompositesFeaturesEXT(..))
-import Vulkan.Extensions.VK_NV_shader_sm_builtins (PhysicalDeviceShaderSMBuiltinsFeaturesNV(..))
 import Vulkan.Extensions.VK_EXT_shader_split_barrier (PhysicalDeviceShaderSplitBarrierFeaturesEXT(..))
 import Vulkan.Extensions.VK_EXT_shader_subgroup_partitioned (PhysicalDeviceShaderSubgroupPartitionedFeaturesEXT(..))
 import Vulkan.Core14.Promoted_From_VK_KHR_shader_subgroup_rotate (PhysicalDeviceShaderSubgroupRotateFeatures(..))
 import Vulkan.Extensions.VK_EXT_shader_tile_image (PhysicalDeviceShaderTileImageFeaturesEXT(..))
 import Vulkan.Extensions.VK_KHR_shader_untyped_pointers (PhysicalDeviceShaderUntypedPointersFeaturesKHR(..))
-import Vulkan.Extensions.VK_NV_shading_rate_image (PhysicalDeviceShadingRateImageFeaturesNV(..))
-import Vulkan.Extensions.VK_ARM_tensors (PhysicalDeviceTensorFeaturesARM(..))
-import Vulkan.Extensions.VK_QCOM_tile_shading (PhysicalDeviceTileShadingFeaturesQCOM(..))
 import Vulkan.Extensions.VK_EXT_transform_feedback (PhysicalDeviceTransformFeedbackFeaturesEXT(..))
 import Vulkan.Core11.Promoted_From_VK_KHR_variable_pointers (PhysicalDeviceVariablePointersFeatures(..))
 import Vulkan.Core12 (PhysicalDeviceVulkan11Features(..))
@@ -96,20 +67,6 @@ import Vulkan.Core12 (PhysicalDeviceVulkan12Properties(..))
 import Vulkan.Core13 (PhysicalDeviceVulkan13Features(..))
 import Vulkan.Core14 (PhysicalDeviceVulkan14Features(..))
 import Vulkan.Extensions.VK_KHR_workgroup_memory_explicit_layout (PhysicalDeviceWorkgroupMemoryExplicitLayoutFeaturesKHR(..))
-import Vulkan.Extensions.VK_AMDX_shader_enqueue (pattern AMDX_SHADER_ENQUEUE_EXTENSION_NAME)
-import Vulkan.Extensions.VK_AMD_gcn_shader (pattern AMD_GCN_SHADER_EXTENSION_NAME)
-import Vulkan.Extensions.VK_AMD_gpu_shader_half_float (pattern AMD_GPU_SHADER_HALF_FLOAT_EXTENSION_NAME)
-import Vulkan.Extensions.VK_AMD_gpu_shader_int16 (pattern AMD_GPU_SHADER_INT16_EXTENSION_NAME)
-import Vulkan.Extensions.VK_AMD_shader_ballot (pattern AMD_SHADER_BALLOT_EXTENSION_NAME)
-import Vulkan.Extensions.VK_AMD_shader_early_and_late_fragment_tests (pattern AMD_SHADER_EARLY_AND_LATE_FRAGMENT_TESTS_EXTENSION_NAME)
-import Vulkan.Extensions.VK_AMD_shader_explicit_vertex_parameter (pattern AMD_SHADER_EXPLICIT_VERTEX_PARAMETER_EXTENSION_NAME)
-import Vulkan.Extensions.VK_AMD_shader_fragment_mask (pattern AMD_SHADER_FRAGMENT_MASK_EXTENSION_NAME)
-import Vulkan.Extensions.VK_AMD_shader_image_load_store_lod (pattern AMD_SHADER_IMAGE_LOAD_STORE_LOD_EXTENSION_NAME)
-import Vulkan.Extensions.VK_AMD_shader_trinary_minmax (pattern AMD_SHADER_TRINARY_MINMAX_EXTENSION_NAME)
-import Vulkan.Extensions.VK_AMD_texture_gather_bias_lod (pattern AMD_TEXTURE_GATHER_BIAS_LOD_EXTENSION_NAME)
-import Vulkan.Extensions.VK_ARM_data_graph (pattern ARM_DATA_GRAPH_EXTENSION_NAME)
-import Vulkan.Extensions.VK_ARM_shader_core_builtins (pattern ARM_SHADER_CORE_BUILTINS_EXTENSION_NAME)
-import Vulkan.Extensions.VK_ARM_tensors (pattern ARM_TENSORS_EXTENSION_NAME)
 import Vulkan.Extensions.VK_EXT_buffer_device_address (pattern EXT_BUFFER_DEVICE_ADDRESS_EXTENSION_NAME)
 import Vulkan.Extensions.VK_EXT_conservative_rasterization (pattern EXT_CONSERVATIVE_RASTERIZATION_EXTENSION_NAME)
 import Vulkan.Extensions.VK_EXT_cooperative_matrix_maintenance1 (pattern EXT_COOPERATIVE_MATRIX_MAINTENANCE_1_EXTENSION_NAME)
@@ -138,12 +95,6 @@ import Vulkan.Extensions.VK_EXT_shader_subgroup_vote (pattern EXT_SHADER_SUBGROU
 import Vulkan.Extensions.VK_EXT_shader_tile_image (pattern EXT_SHADER_TILE_IMAGE_EXTENSION_NAME)
 import Vulkan.Extensions.VK_EXT_shader_viewport_index_layer (pattern EXT_SHADER_VIEWPORT_INDEX_LAYER_EXTENSION_NAME)
 import Vulkan.Extensions.VK_EXT_transform_feedback (pattern EXT_TRANSFORM_FEEDBACK_EXTENSION_NAME)
-import Vulkan.Extensions.VK_GOOGLE_decorate_string (pattern GOOGLE_DECORATE_STRING_EXTENSION_NAME)
-import Vulkan.Extensions.VK_GOOGLE_hlsl_functionality1 (pattern GOOGLE_HLSL_FUNCTIONALITY_1_EXTENSION_NAME)
-import Vulkan.Extensions.VK_GOOGLE_user_type (pattern GOOGLE_USER_TYPE_EXTENSION_NAME)
-import Vulkan.Extensions.VK_HUAWEI_cluster_culling_shader (pattern HUAWEI_CLUSTER_CULLING_SHADER_EXTENSION_NAME)
-import Vulkan.Extensions.VK_HUAWEI_subpass_shading (pattern HUAWEI_SUBPASS_SHADING_EXTENSION_NAME)
-import Vulkan.Extensions.VK_INTEL_shader_integer_functions2 (pattern INTEL_SHADER_INTEGER_FUNCTIONS_2_EXTENSION_NAME)
 import Vulkan.Extensions.VK_KHR_16bit_storage (pattern KHR_16BIT_STORAGE_EXTENSION_NAME)
 import Vulkan.Extensions.VK_KHR_8bit_storage (pattern KHR_8BIT_STORAGE_EXTENSION_NAME)
 import Vulkan.Extensions.VK_KHR_buffer_device_address (pattern KHR_BUFFER_DEVICE_ADDRESS_EXTENSION_NAME)
@@ -184,34 +135,6 @@ import Vulkan.Extensions.VK_KHR_variable_pointers (pattern KHR_VARIABLE_POINTERS
 import Vulkan.Extensions.VK_KHR_vulkan_memory_model (pattern KHR_VULKAN_MEMORY_MODEL_EXTENSION_NAME)
 import Vulkan.Extensions.VK_KHR_workgroup_memory_explicit_layout (pattern KHR_WORKGROUP_MEMORY_EXPLICIT_LAYOUT_EXTENSION_NAME)
 import Vulkan.Version (pattern MAKE_API_VERSION)
-import Vulkan.Extensions.VK_NVX_multiview_per_view_attributes (pattern NVX_MULTIVIEW_PER_VIEW_ATTRIBUTES_EXTENSION_NAME)
-import Vulkan.Extensions.VK_NV_compute_shader_derivatives (pattern NV_COMPUTE_SHADER_DERIVATIVES_EXTENSION_NAME)
-import Vulkan.Extensions.VK_NV_cooperative_matrix2 (pattern NV_COOPERATIVE_MATRIX_2_EXTENSION_NAME)
-import Vulkan.Extensions.VK_NV_cooperative_matrix_decode_vector (pattern NV_COOPERATIVE_MATRIX_DECODE_VECTOR_EXTENSION_NAME)
-import Vulkan.Extensions.VK_NV_cooperative_matrix (pattern NV_COOPERATIVE_MATRIX_EXTENSION_NAME)
-import Vulkan.Extensions.VK_NV_cooperative_vector (pattern NV_COOPERATIVE_VECTOR_EXTENSION_NAME)
-import Vulkan.Extensions.VK_NV_fragment_shader_barycentric (pattern NV_FRAGMENT_SHADER_BARYCENTRIC_EXTENSION_NAME)
-import Vulkan.Extensions.VK_NV_geometry_shader_passthrough (pattern NV_GEOMETRY_SHADER_PASSTHROUGH_EXTENSION_NAME)
-import Vulkan.Extensions.VK_NV_mesh_shader (pattern NV_MESH_SHADER_EXTENSION_NAME)
-import Vulkan.Extensions.VK_NV_push_constant_bank (pattern NV_PUSH_CONSTANT_BANK_EXTENSION_NAME)
-import Vulkan.Extensions.VK_NV_raw_access_chains (pattern NV_RAW_ACCESS_CHAINS_EXTENSION_NAME)
-import Vulkan.Extensions.VK_NV_ray_tracing (pattern NV_RAY_TRACING_EXTENSION_NAME)
-import Vulkan.Extensions.VK_NV_ray_tracing_invocation_reorder (pattern NV_RAY_TRACING_INVOCATION_REORDER_EXTENSION_NAME)
-import Vulkan.Extensions.VK_NV_ray_tracing_linear_swept_spheres (pattern NV_RAY_TRACING_LINEAR_SWEPT_SPHERES_EXTENSION_NAME)
-import Vulkan.Extensions.VK_NV_ray_tracing_motion_blur (pattern NV_RAY_TRACING_MOTION_BLUR_EXTENSION_NAME)
-import Vulkan.Extensions.VK_NV_sample_mask_override_coverage (pattern NV_SAMPLE_MASK_OVERRIDE_COVERAGE_EXTENSION_NAME)
-import Vulkan.Extensions.VK_NV_shader_atomic_float16_vector (pattern NV_SHADER_ATOMIC_FLOAT16_VECTOR_EXTENSION_NAME)
-import Vulkan.Extensions.VK_NV_shader_image_footprint (pattern NV_SHADER_IMAGE_FOOTPRINT_EXTENSION_NAME)
-import Vulkan.Extensions.VK_NV_shader_sm_builtins (pattern NV_SHADER_SM_BUILTINS_EXTENSION_NAME)
-import Vulkan.Extensions.VK_NV_shader_subgroup_partitioned (pattern NV_SHADER_SUBGROUP_PARTITIONED_EXTENSION_NAME)
-import Vulkan.Extensions.VK_NV_shading_rate_image (pattern NV_SHADING_RATE_IMAGE_EXTENSION_NAME)
-import Vulkan.Extensions.VK_NV_viewport_array2 (pattern NV_VIEWPORT_ARRAY_2_EXTENSION_NAME)
-import Vulkan.Extensions.VK_QCOM_cooperative_matrix_conversion (pattern QCOM_COOPERATIVE_MATRIX_CONVERSION_EXTENSION_NAME)
-import Vulkan.Extensions.VK_QCOM_image_processing2 (pattern QCOM_IMAGE_PROCESSING_2_EXTENSION_NAME)
-import Vulkan.Extensions.VK_QCOM_image_processing3 (pattern QCOM_IMAGE_PROCESSING_3_EXTENSION_NAME)
-import Vulkan.Extensions.VK_QCOM_image_processing (pattern QCOM_IMAGE_PROCESSING_EXTENSION_NAME)
-import Vulkan.Extensions.VK_QCOM_shader_multiple_wait_queues (pattern QCOM_SHADER_MULTIPLE_WAIT_QUEUES_EXTENSION_NAME)
-import Vulkan.Extensions.VK_QCOM_tile_shading (pattern QCOM_TILE_SHADING_EXTENSION_NAME)
 import Vulkan.Core11.Enums.SubgroupFeatureFlagBits (SubgroupFeatureFlags)
 import Vulkan.Core11.Enums.SubgroupFeatureFlagBits (SubgroupFeatureFlagBits(SUBGROUP_FEATURE_ARITHMETIC_BIT))
 import Vulkan.Core11.Enums.SubgroupFeatureFlagBits (SubgroupFeatureFlags)
@@ -220,7 +143,6 @@ import Vulkan.Core11.Enums.SubgroupFeatureFlagBits (SubgroupFeatureFlags)
 import Vulkan.Core11.Enums.SubgroupFeatureFlagBits (SubgroupFeatureFlagBits(SUBGROUP_FEATURE_BASIC_BIT))
 import Vulkan.Core11.Enums.SubgroupFeatureFlagBits (SubgroupFeatureFlags)
 import Vulkan.Core11.Enums.SubgroupFeatureFlagBits (SubgroupFeatureFlagBits(SUBGROUP_FEATURE_CLUSTERED_BIT))
-import Vulkan.Extensions.VK_NV_shader_subgroup_partitioned (pattern SUBGROUP_FEATURE_PARTITIONED_BIT_NV)
 import Vulkan.Core11.Enums.SubgroupFeatureFlagBits (SubgroupFeatureFlags)
 import Vulkan.Core11.Enums.SubgroupFeatureFlagBits (SubgroupFeatureFlagBits(SUBGROUP_FEATURE_QUAD_BIT))
 import Vulkan.Core11.Enums.SubgroupFeatureFlagBits (SubgroupFeatureFlags)
@@ -229,7 +151,6 @@ import Vulkan.Core11.Enums.SubgroupFeatureFlagBits (SubgroupFeatureFlags)
 import Vulkan.Core11.Enums.SubgroupFeatureFlagBits (SubgroupFeatureFlagBits(SUBGROUP_FEATURE_SHUFFLE_RELATIVE_BIT))
 import Vulkan.Core11.Enums.SubgroupFeatureFlagBits (SubgroupFeatureFlags)
 import Vulkan.Core11.Enums.SubgroupFeatureFlagBits (SubgroupFeatureFlagBits(SUBGROUP_FEATURE_VOTE_BIT))
-import Vulkan.Extensions.VK_VALVE_shader_mixed_float_dot_product (pattern VALVE_SHADER_MIXED_FLOAT_DOT_PRODUCT_EXTENSION_NAME)
 -- | Check if the intersection of bits is non-zero
 (.&&.) :: (Bits a) => a -> a -> Bool
 x .&&. y = (x .&. y) /= zeroBits
@@ -240,96 +161,16 @@ spirvExtensionRequirements = \case
     (,)
       [RequireInstanceVersion $ MAKE_API_VERSION 1 1 0]
       [RequireDeviceVersion $ MAKE_API_VERSION 1 1 0]
-  "SPV_AMD_shader_explicit_vertex_parameter" ->
-    (,)
-      []
-      [ RequireDeviceExtension
-          { deviceExtensionLayerName = Nothing
-          , deviceExtensionName = AMD_SHADER_EXPLICIT_VERTEX_PARAMETER_EXTENSION_NAME
-          , deviceExtensionMinVersion = 0
-          }
-      ]
-  "SPV_AMD_gcn_shader" ->
-    (,)
-      []
-      [ RequireDeviceExtension
-          { deviceExtensionLayerName = Nothing
-          , deviceExtensionName = AMD_GCN_SHADER_EXTENSION_NAME
-          , deviceExtensionMinVersion = 0
-          }
-      ]
-  "SPV_AMD_gpu_shader_half_float" ->
-    (,)
-      []
-      [ RequireDeviceExtension
-          { deviceExtensionLayerName = Nothing
-          , deviceExtensionName = AMD_GPU_SHADER_HALF_FLOAT_EXTENSION_NAME
-          , deviceExtensionMinVersion = 0
-          }
-      ]
-  "SPV_AMD_gpu_shader_int16" ->
-    (,)
-      []
-      [ RequireDeviceExtension
-          { deviceExtensionLayerName = Nothing
-          , deviceExtensionName = AMD_GPU_SHADER_INT16_EXTENSION_NAME
-          , deviceExtensionMinVersion = 0
-          }
-      ]
-  "SPV_AMD_shader_ballot" ->
-    (,)
-      []
-      [ RequireDeviceExtension
-          { deviceExtensionLayerName = Nothing
-          , deviceExtensionName = AMD_SHADER_BALLOT_EXTENSION_NAME
-          , deviceExtensionMinVersion = 0
-          }
-      ]
-  "SPV_AMD_shader_fragment_mask" ->
-    (,)
-      []
-      [ RequireDeviceExtension
-          { deviceExtensionLayerName = Nothing
-          , deviceExtensionName = AMD_SHADER_FRAGMENT_MASK_EXTENSION_NAME
-          , deviceExtensionMinVersion = 0
-          }
-      ]
-  "SPV_AMD_shader_image_load_store_lod" ->
-    (,)
-      []
-      [ RequireDeviceExtension
-          { deviceExtensionLayerName = Nothing
-          , deviceExtensionName = AMD_SHADER_IMAGE_LOAD_STORE_LOD_EXTENSION_NAME
-          , deviceExtensionMinVersion = 0
-          }
-      ]
-  "SPV_AMD_shader_trinary_minmax" ->
-    (,)
-      []
-      [ RequireDeviceExtension
-          { deviceExtensionLayerName = Nothing
-          , deviceExtensionName = AMD_SHADER_TRINARY_MINMAX_EXTENSION_NAME
-          , deviceExtensionMinVersion = 0
-          }
-      ]
-  "SPV_AMD_texture_gather_bias_lod" ->
-    (,)
-      []
-      [ RequireDeviceExtension
-          { deviceExtensionLayerName = Nothing
-          , deviceExtensionName = AMD_TEXTURE_GATHER_BIAS_LOD_EXTENSION_NAME
-          , deviceExtensionMinVersion = 0
-          }
-      ]
-  "SPV_AMD_shader_early_and_late_fragment_tests" ->
-    (,)
-      []
-      [ RequireDeviceExtension
-          { deviceExtensionLayerName = Nothing
-          , deviceExtensionName = AMD_SHADER_EARLY_AND_LATE_FRAGMENT_TESTS_EXTENSION_NAME
-          , deviceExtensionMinVersion = 0
-          }
-      ]
+  "SPV_AMD_shader_explicit_vertex_parameter" -> (,) [] []
+  "SPV_AMD_gcn_shader" -> (,) [] []
+  "SPV_AMD_gpu_shader_half_float" -> (,) [] []
+  "SPV_AMD_gpu_shader_int16" -> (,) [] []
+  "SPV_AMD_shader_ballot" -> (,) [] []
+  "SPV_AMD_shader_fragment_mask" -> (,) [] []
+  "SPV_AMD_shader_image_load_store_lod" -> (,) [] []
+  "SPV_AMD_shader_trinary_minmax" -> (,) [] []
+  "SPV_AMD_texture_gather_bias_lod" -> (,) [] []
+  "SPV_AMD_shader_early_and_late_fragment_tests" -> (,) [] []
   "SPV_KHR_shader_draw_parameters" ->
     (,)
       [RequireInstanceVersion $ MAKE_API_VERSION 1 1 0]
@@ -395,48 +236,16 @@ spirvExtensionRequirements = \case
           , deviceExtensionMinVersion = 0
           }
       ]
-  "SPV_NV_sample_mask_override_coverage" ->
-    (,)
-      []
-      [ RequireDeviceExtension
-          { deviceExtensionLayerName = Nothing
-          , deviceExtensionName = NV_SAMPLE_MASK_OVERRIDE_COVERAGE_EXTENSION_NAME
-          , deviceExtensionMinVersion = 0
-          }
-      ]
-  "SPV_NV_geometry_shader_passthrough" ->
-    (,)
-      []
-      [ RequireDeviceExtension
-          { deviceExtensionLayerName = Nothing
-          , deviceExtensionName = NV_GEOMETRY_SHADER_PASSTHROUGH_EXTENSION_NAME
-          , deviceExtensionMinVersion = 0
-          }
-      ]
-  "SPV_NV_mesh_shader" ->
-    (,)
-      []
-      [ RequireDeviceExtension
-          { deviceExtensionLayerName = Nothing
-          , deviceExtensionName = NV_MESH_SHADER_EXTENSION_NAME
-          , deviceExtensionMinVersion = 0
-          }
-      ]
-  "SPV_NV_viewport_array2" ->
-    (,)
-      []
-      [ RequireDeviceExtension
-          { deviceExtensionLayerName = Nothing
-          , deviceExtensionName = NV_VIEWPORT_ARRAY_2_EXTENSION_NAME
-          , deviceExtensionMinVersion = 0
-          }
-      ]
+  "SPV_NV_sample_mask_override_coverage" -> (,) [] []
+  "SPV_NV_geometry_shader_passthrough" -> (,) [] []
+  "SPV_NV_mesh_shader" -> (,) [] []
+  "SPV_NV_viewport_array2" -> (,) [] []
   "SPV_NV_shader_subgroup_partitioned" ->
     (,)
       []
       [ RequireDeviceExtension
           { deviceExtensionLayerName = Nothing
-          , deviceExtensionName = NV_SHADER_SUBGROUP_PARTITIONED_EXTENSION_NAME
+          , deviceExtensionName = EXT_SHADER_SUBGROUP_PARTITIONED_EXTENSION_NAME
           , deviceExtensionMinVersion = 0
           }
       ]
@@ -449,28 +258,12 @@ spirvExtensionRequirements = \case
           , deviceExtensionMinVersion = 0
           }
       ]
-  "SPV_NV_shader_invocation_reorder" ->
-    (,)
-      []
-      [ RequireDeviceExtension
-          { deviceExtensionLayerName = Nothing
-          , deviceExtensionName = NV_RAY_TRACING_INVOCATION_REORDER_EXTENSION_NAME
-          , deviceExtensionMinVersion = 0
-          }
-      ]
+  "SPV_NV_shader_invocation_reorder" -> (,) [] []
   "SPV_EXT_shader_viewport_index_layer" ->
     (,)
       [RequireInstanceVersion $ MAKE_API_VERSION 1 2 0]
       [RequireDeviceVersion $ MAKE_API_VERSION 1 2 0]
-  "SPV_NVX_multiview_per_view_attributes" ->
-    (,)
-      []
-      [ RequireDeviceExtension
-          { deviceExtensionLayerName = Nothing
-          , deviceExtensionName = NVX_MULTIVIEW_PER_VIEW_ATTRIBUTES_EXTENSION_NAME
-          , deviceExtensionMinVersion = 0
-          }
-      ]
+  "SPV_NVX_multiview_per_view_attributes" -> (,) [] []
   "SPV_EXT_descriptor_indexing" ->
     (,)
       [RequireInstanceVersion $ MAKE_API_VERSION 1 2 0]
@@ -479,51 +272,11 @@ spirvExtensionRequirements = \case
     (,)
       [RequireInstanceVersion $ MAKE_API_VERSION 1 2 0]
       [RequireDeviceVersion $ MAKE_API_VERSION 1 2 0]
-  "SPV_NV_compute_shader_derivatives" ->
-    (,)
-      []
-      [ RequireDeviceExtension
-          { deviceExtensionLayerName = Nothing
-          , deviceExtensionName = NV_COMPUTE_SHADER_DERIVATIVES_EXTENSION_NAME
-          , deviceExtensionMinVersion = 0
-          }
-      ]
-  "SPV_NV_fragment_shader_barycentric" ->
-    (,)
-      []
-      [ RequireDeviceExtension
-          { deviceExtensionLayerName = Nothing
-          , deviceExtensionName = NV_FRAGMENT_SHADER_BARYCENTRIC_EXTENSION_NAME
-          , deviceExtensionMinVersion = 0
-          }
-      ]
-  "SPV_NV_shader_image_footprint" ->
-    (,)
-      []
-      [ RequireDeviceExtension
-          { deviceExtensionLayerName = Nothing
-          , deviceExtensionName = NV_SHADER_IMAGE_FOOTPRINT_EXTENSION_NAME
-          , deviceExtensionMinVersion = 0
-          }
-      ]
-  "SPV_NV_shading_rate" ->
-    (,)
-      []
-      [ RequireDeviceExtension
-          { deviceExtensionLayerName = Nothing
-          , deviceExtensionName = NV_SHADING_RATE_IMAGE_EXTENSION_NAME
-          , deviceExtensionMinVersion = 0
-          }
-      ]
-  "SPV_NV_ray_tracing" ->
-    (,)
-      []
-      [ RequireDeviceExtension
-          { deviceExtensionLayerName = Nothing
-          , deviceExtensionName = NV_RAY_TRACING_EXTENSION_NAME
-          , deviceExtensionMinVersion = 0
-          }
-      ]
+  "SPV_NV_compute_shader_derivatives" -> (,) [] []
+  "SPV_NV_fragment_shader_barycentric" -> (,) [] []
+  "SPV_NV_shader_image_footprint" -> (,) [] []
+  "SPV_NV_shading_rate" -> (,) [] []
+  "SPV_NV_ray_tracing" -> (,) [] []
   "SPV_KHR_ray_tracing" ->
     (,)
       []
@@ -551,33 +304,9 @@ spirvExtensionRequirements = \case
           , deviceExtensionMinVersion = 0
           }
       ]
-  "SPV_GOOGLE_hlsl_functionality1" ->
-    (,)
-      []
-      [ RequireDeviceExtension
-          { deviceExtensionLayerName = Nothing
-          , deviceExtensionName = GOOGLE_HLSL_FUNCTIONALITY_1_EXTENSION_NAME
-          , deviceExtensionMinVersion = 0
-          }
-      ]
-  "SPV_GOOGLE_user_type" ->
-    (,)
-      []
-      [ RequireDeviceExtension
-          { deviceExtensionLayerName = Nothing
-          , deviceExtensionName = GOOGLE_USER_TYPE_EXTENSION_NAME
-          , deviceExtensionMinVersion = 0
-          }
-      ]
-  "SPV_GOOGLE_decorate_string" ->
-    (,)
-      []
-      [ RequireDeviceExtension
-          { deviceExtensionLayerName = Nothing
-          , deviceExtensionName = GOOGLE_DECORATE_STRING_EXTENSION_NAME
-          , deviceExtensionMinVersion = 0
-          }
-      ]
+  "SPV_GOOGLE_hlsl_functionality1" -> (,) [] []
+  "SPV_GOOGLE_user_type" -> (,) [] []
+  "SPV_GOOGLE_decorate_string" -> (,) [] []
   "SPV_EXT_fragment_invocation_density" ->
     (,)
       []
@@ -600,24 +329,8 @@ spirvExtensionRequirements = \case
           , deviceExtensionMinVersion = 0
           }
       ]
-  "SPV_NV_cooperative_matrix" ->
-    (,)
-      []
-      [ RequireDeviceExtension
-          { deviceExtensionLayerName = Nothing
-          , deviceExtensionName = NV_COOPERATIVE_MATRIX_EXTENSION_NAME
-          , deviceExtensionMinVersion = 0
-          }
-      ]
-  "SPV_NV_shader_sm_builtins" ->
-    (,)
-      []
-      [ RequireDeviceExtension
-          { deviceExtensionLayerName = Nothing
-          , deviceExtensionName = NV_SHADER_SM_BUILTINS_EXTENSION_NAME
-          , deviceExtensionMinVersion = 0
-          }
-      ]
+  "SPV_NV_cooperative_matrix" -> (,) [] []
+  "SPV_NV_shader_sm_builtins" -> (,) [] []
   "SPV_EXT_fragment_shader_interlock" ->
     (,)
       []
@@ -715,15 +428,7 @@ spirvExtensionRequirements = \case
           , deviceExtensionMinVersion = 0
           }
       ]
-  "SPV_NV_shader_atomic_fp16_vector" ->
-    (,)
-      []
-      [ RequireDeviceExtension
-          { deviceExtensionLayerName = Nothing
-          , deviceExtensionName = NV_SHADER_ATOMIC_FLOAT16_VECTOR_EXTENSION_NAME
-          , deviceExtensionMinVersion = 0
-          }
-      ]
+  "SPV_NV_shader_atomic_fp16_vector" -> (,) [] []
   "SPV_EXT_fragment_fully_covered" ->
     (,)
       []
@@ -737,64 +442,16 @@ spirvExtensionRequirements = \case
     (,)
       [RequireInstanceVersion $ MAKE_API_VERSION 1 3 0]
       [RequireDeviceVersion $ MAKE_API_VERSION 1 3 0]
-  "SPV_INTEL_shader_integer_functions2" ->
-    (,)
-      []
-      [ RequireDeviceExtension
-          { deviceExtensionLayerName = Nothing
-          , deviceExtensionName = INTEL_SHADER_INTEGER_FUNCTIONS_2_EXTENSION_NAME
-          , deviceExtensionMinVersion = 0
-          }
-      ]
+  "SPV_INTEL_shader_integer_functions2" -> (,) [] []
   "SPV_KHR_device_group" ->
     (,)
       [RequireInstanceVersion $ MAKE_API_VERSION 1 1 0]
       [RequireDeviceVersion $ MAKE_API_VERSION 1 1 0]
-  "SPV_QCOM_image_processing" ->
-    (,)
-      []
-      [ RequireDeviceExtension
-          { deviceExtensionLayerName = Nothing
-          , deviceExtensionName = QCOM_IMAGE_PROCESSING_EXTENSION_NAME
-          , deviceExtensionMinVersion = 0
-          }
-      ]
-  "SPV_QCOM_image_processing2" ->
-    (,)
-      []
-      [ RequireDeviceExtension
-          { deviceExtensionLayerName = Nothing
-          , deviceExtensionName = QCOM_IMAGE_PROCESSING_2_EXTENSION_NAME
-          , deviceExtensionMinVersion = 0
-          }
-      ]
-  "SPV_QCOM_image_processing3" ->
-    (,)
-      []
-      [ RequireDeviceExtension
-          { deviceExtensionLayerName = Nothing
-          , deviceExtensionName = QCOM_IMAGE_PROCESSING_3_EXTENSION_NAME
-          , deviceExtensionMinVersion = 0
-          }
-      ]
-  "SPV_QCOM_cooperative_matrix_conversion" ->
-    (,)
-      []
-      [ RequireDeviceExtension
-          { deviceExtensionLayerName = Nothing
-          , deviceExtensionName = QCOM_COOPERATIVE_MATRIX_CONVERSION_EXTENSION_NAME
-          , deviceExtensionMinVersion = 0
-          }
-      ]
-  "SPV_QCOM_multiple_wait_queues" ->
-    (,)
-      []
-      [ RequireDeviceExtension
-          { deviceExtensionLayerName = Nothing
-          , deviceExtensionName = QCOM_SHADER_MULTIPLE_WAIT_QUEUES_EXTENSION_NAME
-          , deviceExtensionMinVersion = 0
-          }
-      ]
+  "SPV_QCOM_image_processing" -> (,) [] []
+  "SPV_QCOM_image_processing2" -> (,) [] []
+  "SPV_QCOM_image_processing3" -> (,) [] []
+  "SPV_QCOM_cooperative_matrix_conversion" -> (,) [] []
+  "SPV_QCOM_multiple_wait_queues" -> (,) [] []
   "SPV_EXT_mesh_shader" ->
     (,)
       []
@@ -858,42 +515,10 @@ spirvExtensionRequirements = \case
           , deviceExtensionMinVersion = 0
           }
       ]
-  "SPV_ARM_core_builtins" ->
-    (,)
-      []
-      [ RequireDeviceExtension
-          { deviceExtensionLayerName = Nothing
-          , deviceExtensionName = ARM_SHADER_CORE_BUILTINS_EXTENSION_NAME
-          , deviceExtensionMinVersion = 0
-          }
-      ]
-  "SPV_HUAWEI_cluster_culling_shader" ->
-    (,)
-      []
-      [ RequireDeviceExtension
-          { deviceExtensionLayerName = Nothing
-          , deviceExtensionName = HUAWEI_CLUSTER_CULLING_SHADER_EXTENSION_NAME
-          , deviceExtensionMinVersion = 0
-          }
-      ]
-  "SPV_HUAWEI_subpass_shading" ->
-    (,)
-      []
-      [ RequireDeviceExtension
-          { deviceExtensionLayerName = Nothing
-          , deviceExtensionName = HUAWEI_SUBPASS_SHADING_EXTENSION_NAME
-          , deviceExtensionMinVersion = 0
-          }
-      ]
-  "SPV_NV_ray_tracing_motion_blur" ->
-    (,)
-      []
-      [ RequireDeviceExtension
-          { deviceExtensionLayerName = Nothing
-          , deviceExtensionName = NV_RAY_TRACING_MOTION_BLUR_EXTENSION_NAME
-          , deviceExtensionMinVersion = 0
-          }
-      ]
+  "SPV_ARM_core_builtins" -> (,) [] []
+  "SPV_HUAWEI_cluster_culling_shader" -> (,) [] []
+  "SPV_HUAWEI_subpass_shading" -> (,) [] []
+  "SPV_NV_ray_tracing_motion_blur" -> (,) [] []
   "SPV_KHR_maximal_reconvergence" ->
     (,)
       []
@@ -942,15 +567,7 @@ spirvExtensionRequirements = \case
           , deviceExtensionMinVersion = 0
           }
       ]
-  "SPV_NV_raw_access_chains" ->
-    (,)
-      []
-      [ RequireDeviceExtension
-          { deviceExtensionLayerName = Nothing
-          , deviceExtensionName = NV_RAW_ACCESS_CHAINS_EXTENSION_NAME
-          , deviceExtensionMinVersion = 0
-          }
-      ]
+  "SPV_NV_raw_access_chains" -> (,) [] []
   "SPV_KHR_compute_shader_derivatives" ->
     (,)
       []
@@ -978,61 +595,13 @@ spirvExtensionRequirements = \case
           , deviceExtensionMinVersion = 0
           }
       ]
-  "SPV_NV_cooperative_matrix2" ->
-    (,)
-      []
-      [ RequireDeviceExtension
-          { deviceExtensionLayerName = Nothing
-          , deviceExtensionName = NV_COOPERATIVE_MATRIX_2_EXTENSION_NAME
-          , deviceExtensionMinVersion = 0
-          }
-      ]
-  "SPV_NV_cooperative_matrix_decode_vector" ->
-    (,)
-      []
-      [ RequireDeviceExtension
-          { deviceExtensionLayerName = Nothing
-          , deviceExtensionName = NV_COOPERATIVE_MATRIX_DECODE_VECTOR_EXTENSION_NAME
-          , deviceExtensionMinVersion = 0
-          }
-      ]
-  "SPV_NV_tensor_addressing" ->
-    (,)
-      []
-      [ RequireDeviceExtension
-          { deviceExtensionLayerName = Nothing
-          , deviceExtensionName = NV_COOPERATIVE_MATRIX_2_EXTENSION_NAME
-          , deviceExtensionMinVersion = 0
-          }
-      ]
-  "SPV_NV_linear_swept_spheres" ->
-    (,)
-      []
-      [ RequireDeviceExtension
-          { deviceExtensionLayerName = Nothing
-          , deviceExtensionName = NV_RAY_TRACING_LINEAR_SWEPT_SPHERES_EXTENSION_NAME
-          , deviceExtensionMinVersion = 0
-          }
-      ]
+  "SPV_NV_cooperative_matrix2" -> (,) [] []
+  "SPV_NV_cooperative_matrix_decode_vector" -> (,) [] []
+  "SPV_NV_tensor_addressing" -> (,) [] []
+  "SPV_NV_linear_swept_spheres" -> (,) [] []
   "SPV_NV_cluster_acceleration_structure" -> (,) [] []
-  "SPV_NV_cooperative_vector" ->
-    (,)
-      []
-      [ RequireDeviceExtension
-          { deviceExtensionLayerName = Nothing
-          , deviceExtensionName = NV_COOPERATIVE_VECTOR_EXTENSION_NAME
-          , deviceExtensionMinVersion = 0
-          }
-      ]
-  "SPV_NV_push_constant_bank" ->
-    (,)
-      []
-      [ RequireDeviceExtension
-          { deviceExtensionLayerName = Nothing
-          , deviceExtensionName = NV_PUSH_CONSTANT_BANK_EXTENSION_NAME
-          , deviceExtensionMinVersion = 0
-          }
-      ]
+  "SPV_NV_cooperative_vector" -> (,) [] []
+  "SPV_NV_push_constant_bank" -> (,) [] []
   "SPV_EXT_shader_invocation_reorder" ->
     (,)
       []
@@ -1042,24 +611,8 @@ spirvExtensionRequirements = \case
           , deviceExtensionMinVersion = 0
           }
       ]
-  "SPV_QCOM_tile_shading" ->
-    (,)
-      []
-      [ RequireDeviceExtension
-          { deviceExtensionLayerName = Nothing
-          , deviceExtensionName = QCOM_TILE_SHADING_EXTENSION_NAME
-          , deviceExtensionMinVersion = 0
-          }
-      ]
-  "SPV_ARM_tensors" ->
-    (,)
-      []
-      [ RequireDeviceExtension
-          { deviceExtensionLayerName = Nothing
-          , deviceExtensionName = ARM_TENSORS_EXTENSION_NAME
-          , deviceExtensionMinVersion = 0
-          }
-      ]
+  "SPV_QCOM_tile_shading" -> (,) [] []
+  "SPV_ARM_tensors" -> (,) [] []
   "SPV_EXT_float8" ->
     (,)
       []
@@ -1069,15 +622,7 @@ spirvExtensionRequirements = \case
           , deviceExtensionMinVersion = 0
           }
       ]
-  "SPV_ARM_graph" ->
-    (,)
-      []
-      [ RequireDeviceExtension
-          { deviceExtensionLayerName = Nothing
-          , deviceExtensionName = ARM_DATA_GRAPH_EXTENSION_NAME
-          , deviceExtensionMinVersion = 0
-          }
-      ]
+  "SPV_ARM_graph" -> (,) [] []
   "SPV_KHR_untyped_pointers" ->
     (,)
       []
@@ -1114,15 +659,7 @@ spirvExtensionRequirements = \case
           , deviceExtensionMinVersion = 0
           }
       ]
-  "SPV_VALVE_mixed_float_dot_product" ->
-    (,)
-      []
-      [ RequireDeviceExtension
-          { deviceExtensionLayerName = Nothing
-          , deviceExtensionName = VALVE_SHADER_MIXED_FLOAT_DOT_PRODUCT_EXTENSION_NAME
-          , deviceExtensionMinVersion = 0
-          }
-      ]
+  "SPV_VALVE_mixed_float_dot_product" -> (,) [] []
   "SPV_KHR_abort" ->
     (,)
       []
@@ -1338,20 +875,7 @@ spirvCapabilityRequirements = \case
           , deviceExtensionMinVersion = 0
           }
       ]
-  "AtomicFloat16VectorNV" ->
-    (,)
-      []
-      [ RequireDeviceFeature
-          { featureName = "shaderFloat16VectorAtomics"
-          , checkFeature = \PhysicalDeviceShaderAtomicFloat16VectorFeaturesNV{shaderFloat16VectorAtomics} -> shaderFloat16VectorAtomics
-          , enableFeature = \_ -> PhysicalDeviceShaderAtomicFloat16VectorFeaturesNV{shaderFloat16VectorAtomics = True}
-          }
-      , RequireDeviceExtension
-          { deviceExtensionLayerName = Nothing
-          , deviceExtensionName = NV_SHADER_ATOMIC_FLOAT16_VECTOR_EXTENSION_NAME
-          , deviceExtensionMinVersion = 0
-          }
-      ]
+  "AtomicFloat16VectorNV" -> (,) [] []
   "Int64ImageEXT" ->
     (,)
       []
@@ -1660,51 +1184,11 @@ spirvCapabilityRequirements = \case
           , deviceExtensionMinVersion = 0
           }
       ]
-  "ImageReadWriteLodAMD" ->
-    (,)
-      []
-      [ RequireDeviceExtension
-          { deviceExtensionLayerName = Nothing
-          , deviceExtensionName = AMD_SHADER_IMAGE_LOAD_STORE_LOD_EXTENSION_NAME
-          , deviceExtensionMinVersion = 0
-          }
-      ]
-  "ImageGatherBiasLodAMD" ->
-    (,)
-      []
-      [ RequireDeviceExtension
-          { deviceExtensionLayerName = Nothing
-          , deviceExtensionName = AMD_TEXTURE_GATHER_BIAS_LOD_EXTENSION_NAME
-          , deviceExtensionMinVersion = 0
-          }
-      ]
-  "FragmentMaskAMD" ->
-    (,)
-      []
-      [ RequireDeviceExtension
-          { deviceExtensionLayerName = Nothing
-          , deviceExtensionName = AMD_SHADER_FRAGMENT_MASK_EXTENSION_NAME
-          , deviceExtensionMinVersion = 0
-          }
-      ]
-  "SampleMaskOverrideCoverageNV" ->
-    (,)
-      []
-      [ RequireDeviceExtension
-          { deviceExtensionLayerName = Nothing
-          , deviceExtensionName = NV_SAMPLE_MASK_OVERRIDE_COVERAGE_EXTENSION_NAME
-          , deviceExtensionMinVersion = 0
-          }
-      ]
-  "GeometryShaderPassthroughNV" ->
-    (,)
-      []
-      [ RequireDeviceExtension
-          { deviceExtensionLayerName = Nothing
-          , deviceExtensionName = NV_GEOMETRY_SHADER_PASSTHROUGH_EXTENSION_NAME
-          , deviceExtensionMinVersion = 0
-          }
-      ]
+  "ImageReadWriteLodAMD" -> (,) [] []
+  "ImageGatherBiasLodAMD" -> (,) [] []
+  "FragmentMaskAMD" -> (,) [] []
+  "SampleMaskOverrideCoverageNV" -> (,) [] []
+  "GeometryShaderPassthroughNV" -> (,) [] []
   "ShaderViewportIndex" ->
     (,)
       [RequireInstanceVersion $ MAKE_API_VERSION 1 2 0]
@@ -1734,24 +1218,8 @@ spirvCapabilityRequirements = \case
           , deviceExtensionMinVersion = 0
           }
       ]
-  "ShaderViewportMaskNV" ->
-    (,)
-      []
-      [ RequireDeviceExtension
-          { deviceExtensionLayerName = Nothing
-          , deviceExtensionName = NV_VIEWPORT_ARRAY_2_EXTENSION_NAME
-          , deviceExtensionMinVersion = 0
-          }
-      ]
-  "PerViewAttributesNV" ->
-    (,)
-      []
-      [ RequireDeviceExtension
-          { deviceExtensionLayerName = Nothing
-          , deviceExtensionName = NVX_MULTIVIEW_PER_VIEW_ATTRIBUTES_EXTENSION_NAME
-          , deviceExtensionMinVersion = 0
-          }
-      ]
+  "ShaderViewportMaskNV" -> (,) [] []
+  "PerViewAttributesNV" -> (,) [] []
   "StorageBuffer16BitAccess" ->
     (,)
       [RequireInstanceVersion $ MAKE_API_VERSION 1 2 0]
@@ -2268,29 +1736,8 @@ spirvCapabilityRequirements = \case
           , deviceExtensionMinVersion = 0
           }
       ]
-  "ImageFootprintNV" ->
-    (,)
-      []
-      [ RequireDeviceFeature
-          { featureName = "imageFootprint"
-          , checkFeature = \PhysicalDeviceShaderImageFootprintFeaturesNV{imageFootprint} -> imageFootprint
-          , enableFeature = \_ -> PhysicalDeviceShaderImageFootprintFeaturesNV{imageFootprint = True}
-          }
-      , RequireDeviceExtension
-          { deviceExtensionLayerName = Nothing
-          , deviceExtensionName = NV_SHADER_IMAGE_FOOTPRINT_EXTENSION_NAME
-          , deviceExtensionMinVersion = 0
-          }
-      ]
-  "MeshShadingNV" ->
-    (,)
-      []
-      [ RequireDeviceExtension
-          { deviceExtensionLayerName = Nothing
-          , deviceExtensionName = NV_MESH_SHADER_EXTENSION_NAME
-          , deviceExtensionMinVersion = 0
-          }
-      ]
+  "ImageFootprintNV" -> (,) [] []
+  "MeshShadingNV" -> (,) [] []
   "RayTracingKHR" ->
     (,)
       []
@@ -2347,29 +1794,8 @@ spirvCapabilityRequirements = \case
           , deviceExtensionMinVersion = 0
           }
       ]
-  "RayTracingNV" ->
-    (,)
-      []
-      [ RequireDeviceExtension
-          { deviceExtensionLayerName = Nothing
-          , deviceExtensionName = NV_RAY_TRACING_EXTENSION_NAME
-          , deviceExtensionMinVersion = 0
-          }
-      ]
-  "RayTracingMotionBlurNV" ->
-    (,)
-      []
-      [ RequireDeviceFeature
-          { featureName = "rayTracingMotionBlur"
-          , checkFeature = \PhysicalDeviceRayTracingMotionBlurFeaturesNV{rayTracingMotionBlur} -> rayTracingMotionBlur
-          , enableFeature = \PhysicalDeviceRayTracingMotionBlurFeaturesNV{..} -> PhysicalDeviceRayTracingMotionBlurFeaturesNV{rayTracingMotionBlur = True, ..}
-          }
-      , RequireDeviceExtension
-          { deviceExtensionLayerName = Nothing
-          , deviceExtensionName = NV_RAY_TRACING_MOTION_BLUR_EXTENSION_NAME
-          , deviceExtensionMinVersion = 0
-          }
-      ]
+  "RayTracingNV" -> (,) [] []
+  "RayTracingMotionBlurNV" -> (,) [] []
   "TransformFeedback" ->
     (,)
       []
@@ -2427,48 +1853,9 @@ spirvCapabilityRequirements = \case
           , deviceExtensionMinVersion = 0
           }
       ]
-  "CooperativeMatrixNV" ->
-    (,)
-      []
-      [ RequireDeviceFeature
-          { featureName = "cooperativeMatrix"
-          , checkFeature = \PhysicalDeviceCooperativeMatrixFeaturesNV{cooperativeMatrix} -> cooperativeMatrix
-          , enableFeature = \PhysicalDeviceCooperativeMatrixFeaturesNV{..} -> PhysicalDeviceCooperativeMatrixFeaturesNV{cooperativeMatrix = True, ..}
-          }
-      , RequireDeviceExtension
-          { deviceExtensionLayerName = Nothing
-          , deviceExtensionName = NV_COOPERATIVE_MATRIX_EXTENSION_NAME
-          , deviceExtensionMinVersion = 0
-          }
-      ]
-  "IntegerFunctions2INTEL" ->
-    (,)
-      []
-      [ RequireDeviceFeature
-          { featureName = "shaderIntegerFunctions2"
-          , checkFeature = \PhysicalDeviceShaderIntegerFunctions2FeaturesINTEL{shaderIntegerFunctions2} -> shaderIntegerFunctions2
-          , enableFeature = \_ -> PhysicalDeviceShaderIntegerFunctions2FeaturesINTEL{shaderIntegerFunctions2 = True}
-          }
-      , RequireDeviceExtension
-          { deviceExtensionLayerName = Nothing
-          , deviceExtensionName = INTEL_SHADER_INTEGER_FUNCTIONS_2_EXTENSION_NAME
-          , deviceExtensionMinVersion = 0
-          }
-      ]
-  "ShaderSMBuiltinsNV" ->
-    (,)
-      []
-      [ RequireDeviceFeature
-          { featureName = "shaderSMBuiltins"
-          , checkFeature = \PhysicalDeviceShaderSMBuiltinsFeaturesNV{shaderSMBuiltins} -> shaderSMBuiltins
-          , enableFeature = \_ -> PhysicalDeviceShaderSMBuiltinsFeaturesNV{shaderSMBuiltins = True}
-          }
-      , RequireDeviceExtension
-          { deviceExtensionLayerName = Nothing
-          , deviceExtensionName = NV_SHADER_SM_BUILTINS_EXTENSION_NAME
-          , deviceExtensionMinVersion = 0
-          }
-      ]
+  "CooperativeMatrixNV" -> (,) [] []
+  "IntegerFunctions2INTEL" -> (,) [] []
+  "ShaderSMBuiltinsNV" -> (,) [] []
   "FragmentShaderSampleInterlockEXT" ->
     (,)
       []
@@ -2656,90 +2043,12 @@ spirvCapabilityRequirements = \case
           , deviceExtensionMinVersion = 0
           }
       ]
-  "TextureSampleWeightedQCOM" ->
-    (,)
-      []
-      [ RequireDeviceFeature
-          { featureName = "textureSampleWeighted"
-          , checkFeature = \PhysicalDeviceImageProcessingFeaturesQCOM{textureSampleWeighted} -> textureSampleWeighted
-          , enableFeature = \PhysicalDeviceImageProcessingFeaturesQCOM{..} -> PhysicalDeviceImageProcessingFeaturesQCOM{textureSampleWeighted = True, ..}
-          }
-      , RequireDeviceExtension
-          { deviceExtensionLayerName = Nothing
-          , deviceExtensionName = QCOM_IMAGE_PROCESSING_EXTENSION_NAME
-          , deviceExtensionMinVersion = 0
-          }
-      ]
-  "TextureBoxFilterQCOM" ->
-    (,)
-      []
-      [ RequireDeviceFeature
-          { featureName = "textureBoxFilter"
-          , checkFeature = \PhysicalDeviceImageProcessingFeaturesQCOM{textureBoxFilter} -> textureBoxFilter
-          , enableFeature = \PhysicalDeviceImageProcessingFeaturesQCOM{..} -> PhysicalDeviceImageProcessingFeaturesQCOM{textureBoxFilter = True, ..}
-          }
-      , RequireDeviceExtension
-          { deviceExtensionLayerName = Nothing
-          , deviceExtensionName = QCOM_IMAGE_PROCESSING_EXTENSION_NAME
-          , deviceExtensionMinVersion = 0
-          }
-      ]
-  "TextureBlockMatchQCOM" ->
-    (,)
-      []
-      [ RequireDeviceFeature
-          { featureName = "textureBlockMatch"
-          , checkFeature = \PhysicalDeviceImageProcessingFeaturesQCOM{textureBlockMatch} -> textureBlockMatch
-          , enableFeature = \PhysicalDeviceImageProcessingFeaturesQCOM{..} -> PhysicalDeviceImageProcessingFeaturesQCOM{textureBlockMatch = True, ..}
-          }
-      , RequireDeviceExtension
-          { deviceExtensionLayerName = Nothing
-          , deviceExtensionName = QCOM_IMAGE_PROCESSING_EXTENSION_NAME
-          , deviceExtensionMinVersion = 0
-          }
-      ]
-  "TextureBlockMatch2QCOM" ->
-    (,)
-      []
-      [ RequireDeviceFeature
-          { featureName = "textureBlockMatch2"
-          , checkFeature = \PhysicalDeviceImageProcessing2FeaturesQCOM{textureBlockMatch2} -> textureBlockMatch2
-          , enableFeature = \_ -> PhysicalDeviceImageProcessing2FeaturesQCOM{textureBlockMatch2 = True}
-          }
-      , RequireDeviceExtension
-          { deviceExtensionLayerName = Nothing
-          , deviceExtensionName = QCOM_IMAGE_PROCESSING_2_EXTENSION_NAME
-          , deviceExtensionMinVersion = 0
-          }
-      ]
-  "ImageGatherLinearQCOM" ->
-    (,)
-      []
-      [ RequireDeviceFeature
-          { featureName = "imageGatherLinear"
-          , checkFeature = \PhysicalDeviceImageProcessing3FeaturesQCOM{imageGatherLinear} -> imageGatherLinear
-          , enableFeature = \PhysicalDeviceImageProcessing3FeaturesQCOM{..} -> PhysicalDeviceImageProcessing3FeaturesQCOM{imageGatherLinear = True, ..}
-          }
-      , RequireDeviceExtension
-          { deviceExtensionLayerName = Nothing
-          , deviceExtensionName = QCOM_IMAGE_PROCESSING_3_EXTENSION_NAME
-          , deviceExtensionMinVersion = 0
-          }
-      ]
-  "ImageGatherExtendedModesQCOM" ->
-    (,)
-      []
-      [ RequireDeviceFeature
-          { featureName = "imageGatherExtendedModes"
-          , checkFeature = \PhysicalDeviceImageProcessing3FeaturesQCOM{imageGatherExtendedModes} -> imageGatherExtendedModes
-          , enableFeature = \PhysicalDeviceImageProcessing3FeaturesQCOM{..} -> PhysicalDeviceImageProcessing3FeaturesQCOM{imageGatherExtendedModes = True, ..}
-          }
-      , RequireDeviceExtension
-          { deviceExtensionLayerName = Nothing
-          , deviceExtensionName = QCOM_IMAGE_PROCESSING_3_EXTENSION_NAME
-          , deviceExtensionMinVersion = 0
-          }
-      ]
+  "TextureSampleWeightedQCOM" -> (,) [] []
+  "TextureBoxFilterQCOM" -> (,) [] []
+  "TextureBlockMatchQCOM" -> (,) [] []
+  "TextureBlockMatch2QCOM" -> (,) [] []
+  "ImageGatherLinearQCOM" -> (,) [] []
+  "ImageGatherExtendedModesQCOM" -> (,) [] []
   "MeshShadingEXT" ->
     (,)
       []
@@ -2772,43 +2081,9 @@ spirvCapabilityRequirements = \case
           , deviceExtensionMinVersion = 0
           }
       ]
-  "CoreBuiltinsARM" ->
-    (,)
-      []
-      [ RequireDeviceFeature
-          { featureName = "shaderCoreBuiltins"
-          , checkFeature = \PhysicalDeviceShaderCoreBuiltinsFeaturesARM{shaderCoreBuiltins} -> shaderCoreBuiltins
-          , enableFeature = \_ -> PhysicalDeviceShaderCoreBuiltinsFeaturesARM{shaderCoreBuiltins = True}
-          }
-      , RequireDeviceExtension
-          { deviceExtensionLayerName = Nothing
-          , deviceExtensionName = ARM_SHADER_CORE_BUILTINS_EXTENSION_NAME
-          , deviceExtensionMinVersion = 0
-          }
-      ]
-  "ShaderInvocationReorderNV" ->
-    (,)
-      []
-      [ RequireDeviceExtension
-          { deviceExtensionLayerName = Nothing
-          , deviceExtensionName = NV_RAY_TRACING_INVOCATION_REORDER_EXTENSION_NAME
-          , deviceExtensionMinVersion = 0
-          }
-      ]
-  "ClusterCullingShadingHUAWEI" ->
-    (,)
-      []
-      [ RequireDeviceFeature
-          { featureName = "clustercullingShader"
-          , checkFeature = \PhysicalDeviceClusterCullingShaderFeaturesHUAWEI{clustercullingShader} -> clustercullingShader
-          , enableFeature = \PhysicalDeviceClusterCullingShaderFeaturesHUAWEI{..} -> PhysicalDeviceClusterCullingShaderFeaturesHUAWEI{clustercullingShader = True, ..}
-          }
-      , RequireDeviceExtension
-          { deviceExtensionLayerName = Nothing
-          , deviceExtensionName = HUAWEI_CLUSTER_CULLING_SHADER_EXTENSION_NAME
-          , deviceExtensionMinVersion = 0
-          }
-      ]
+  "CoreBuiltinsARM" -> (,) [] []
+  "ShaderInvocationReorderNV" -> (,) [] []
+  "ClusterCullingShadingHUAWEI" -> (,) [] []
   "RayTracingPositionFetchKHR" ->
     (,)
       []
@@ -2893,34 +2168,8 @@ spirvCapabilityRequirements = \case
           , deviceExtensionMinVersion = 0
           }
       ]
-  "CooperativeMatrixConversionQCOM" ->
-    (,)
-      []
-      [ RequireDeviceFeature
-          { featureName = "cooperativeMatrixConversion"
-          , checkFeature = \PhysicalDeviceCooperativeMatrixConversionFeaturesQCOM{cooperativeMatrixConversion} -> cooperativeMatrixConversion
-          , enableFeature = \_ -> PhysicalDeviceCooperativeMatrixConversionFeaturesQCOM{cooperativeMatrixConversion = True}
-          }
-      , RequireDeviceExtension
-          { deviceExtensionLayerName = Nothing
-          , deviceExtensionName = QCOM_COOPERATIVE_MATRIX_CONVERSION_EXTENSION_NAME
-          , deviceExtensionMinVersion = 0
-          }
-      ]
-  "ShaderEnqueueAMDX" ->
-    (,)
-      []
-      [ RequireDeviceFeature
-          { featureName = "shaderEnqueue"
-          , checkFeature = \PhysicalDeviceShaderEnqueueFeaturesAMDX{shaderEnqueue} -> shaderEnqueue
-          , enableFeature = \PhysicalDeviceShaderEnqueueFeaturesAMDX{..} -> PhysicalDeviceShaderEnqueueFeaturesAMDX{shaderEnqueue = True, ..}
-          }
-      , RequireDeviceExtension
-          { deviceExtensionLayerName = Nothing
-          , deviceExtensionName = AMDX_SHADER_ENQUEUE_EXTENSION_NAME
-          , deviceExtensionMinVersion = 0
-          }
-      ]
+  "CooperativeMatrixConversionQCOM" -> (,) [] []
+  "ShaderEnqueueAMDX" -> (,) [] []
   "GroupNonUniformRotateKHR" ->
     (,)
       [RequireInstanceVersion $ MAKE_API_VERSION 1 4 0]
@@ -3022,20 +2271,7 @@ spirvCapabilityRequirements = \case
           , deviceExtensionMinVersion = 0
           }
       ]
-  "RawAccessChainsNV" ->
-    (,)
-      []
-      [ RequireDeviceFeature
-          { featureName = "shaderRawAccessChains"
-          , checkFeature = \PhysicalDeviceRawAccessChainsFeaturesNV{shaderRawAccessChains} -> shaderRawAccessChains
-          , enableFeature = \_ -> PhysicalDeviceRawAccessChainsFeaturesNV{shaderRawAccessChains = True}
-          }
-      , RequireDeviceExtension
-          { deviceExtensionLayerName = Nothing
-          , deviceExtensionName = NV_RAW_ACCESS_CHAINS_EXTENSION_NAME
-          , deviceExtensionMinVersion = 0
-          }
-      ]
+  "RawAccessChainsNV" -> (,) [] []
   "ReplicatedCompositesEXT" ->
     (,)
       []
@@ -3050,147 +2286,17 @@ spirvCapabilityRequirements = \case
           , deviceExtensionMinVersion = 0
           }
       ]
-  "TensorAddressingNV" ->
-    (,)
-      []
-      [ RequireDeviceFeature
-          { featureName = "cooperativeMatrixTensorAddressing"
-          , checkFeature = \PhysicalDeviceCooperativeMatrix2FeaturesNV{cooperativeMatrixTensorAddressing} -> cooperativeMatrixTensorAddressing
-          , enableFeature = \PhysicalDeviceCooperativeMatrix2FeaturesNV{..} -> PhysicalDeviceCooperativeMatrix2FeaturesNV{cooperativeMatrixTensorAddressing = True, ..}
-          }
-      , RequireDeviceExtension
-          { deviceExtensionLayerName = Nothing
-          , deviceExtensionName = NV_COOPERATIVE_MATRIX_2_EXTENSION_NAME
-          , deviceExtensionMinVersion = 0
-          }
-      ]
-  "CooperativeMatrixConversionsNV" ->
-    (,)
-      []
-      [ RequireDeviceFeature
-          { featureName = "cooperativeMatrixConversions"
-          , checkFeature = \PhysicalDeviceCooperativeMatrix2FeaturesNV{cooperativeMatrixConversions} -> cooperativeMatrixConversions
-          , enableFeature = \PhysicalDeviceCooperativeMatrix2FeaturesNV{..} -> PhysicalDeviceCooperativeMatrix2FeaturesNV{cooperativeMatrixConversions = True, ..}
-          }
-      , RequireDeviceExtension
-          { deviceExtensionLayerName = Nothing
-          , deviceExtensionName = NV_COOPERATIVE_MATRIX_2_EXTENSION_NAME
-          , deviceExtensionMinVersion = 0
-          }
-      ]
-  "CooperativeMatrixTensorAddressingNV" ->
-    (,)
-      []
-      [ RequireDeviceFeature
-          { featureName = "cooperativeMatrixTensorAddressing"
-          , checkFeature = \PhysicalDeviceCooperativeMatrix2FeaturesNV{cooperativeMatrixTensorAddressing} -> cooperativeMatrixTensorAddressing
-          , enableFeature = \PhysicalDeviceCooperativeMatrix2FeaturesNV{..} -> PhysicalDeviceCooperativeMatrix2FeaturesNV{cooperativeMatrixTensorAddressing = True, ..}
-          }
-      , RequireDeviceExtension
-          { deviceExtensionLayerName = Nothing
-          , deviceExtensionName = NV_COOPERATIVE_MATRIX_2_EXTENSION_NAME
-          , deviceExtensionMinVersion = 0
-          }
-      ]
-  "CooperativeMatrixBlockLoadsNV" ->
-    (,)
-      []
-      [ RequireDeviceFeature
-          { featureName = "cooperativeMatrixBlockLoads"
-          , checkFeature = \PhysicalDeviceCooperativeMatrix2FeaturesNV{cooperativeMatrixBlockLoads} -> cooperativeMatrixBlockLoads
-          , enableFeature = \PhysicalDeviceCooperativeMatrix2FeaturesNV{..} -> PhysicalDeviceCooperativeMatrix2FeaturesNV{cooperativeMatrixBlockLoads = True, ..}
-          }
-      , RequireDeviceExtension
-          { deviceExtensionLayerName = Nothing
-          , deviceExtensionName = NV_COOPERATIVE_MATRIX_2_EXTENSION_NAME
-          , deviceExtensionMinVersion = 0
-          }
-      ]
-  "CooperativeMatrixDecodeVectorNV" ->
-    (,)
-      []
-      [ RequireDeviceFeature
-          { featureName = "cooperativeMatrixDecodeVector"
-          , checkFeature = \PhysicalDeviceCooperativeMatrixDecodeVectorFeaturesNV{cooperativeMatrixDecodeVector} -> cooperativeMatrixDecodeVector
-          , enableFeature = \_ -> PhysicalDeviceCooperativeMatrixDecodeVectorFeaturesNV{cooperativeMatrixDecodeVector = True}
-          }
-      , RequireDeviceExtension
-          { deviceExtensionLayerName = Nothing
-          , deviceExtensionName = NV_COOPERATIVE_MATRIX_DECODE_VECTOR_EXTENSION_NAME
-          , deviceExtensionMinVersion = 0
-          }
-      ]
-  "RayTracingSpheresGeometryNV" ->
-    (,)
-      []
-      [ RequireDeviceFeature
-          { featureName = "spheres"
-          , checkFeature = \PhysicalDeviceRayTracingLinearSweptSpheresFeaturesNV{spheres} -> spheres
-          , enableFeature = \PhysicalDeviceRayTracingLinearSweptSpheresFeaturesNV{..} -> PhysicalDeviceRayTracingLinearSweptSpheresFeaturesNV{spheres = True, ..}
-          }
-      , RequireDeviceExtension
-          { deviceExtensionLayerName = Nothing
-          , deviceExtensionName = NV_RAY_TRACING_LINEAR_SWEPT_SPHERES_EXTENSION_NAME
-          , deviceExtensionMinVersion = 0
-          }
-      ]
-  "RayTracingLinearSweptSpheresGeometryNV" ->
-    (,)
-      []
-      [ RequireDeviceFeature
-          { featureName = "linearSweptSpheres"
-          , checkFeature = \PhysicalDeviceRayTracingLinearSweptSpheresFeaturesNV{linearSweptSpheres} -> linearSweptSpheres
-          , enableFeature = \PhysicalDeviceRayTracingLinearSweptSpheresFeaturesNV{..} -> PhysicalDeviceRayTracingLinearSweptSpheresFeaturesNV{linearSweptSpheres = True, ..}
-          }
-      , RequireDeviceExtension
-          { deviceExtensionLayerName = Nothing
-          , deviceExtensionName = NV_RAY_TRACING_LINEAR_SWEPT_SPHERES_EXTENSION_NAME
-          , deviceExtensionMinVersion = 0
-          }
-      ]
+  "TensorAddressingNV" -> (,) [] []
+  "CooperativeMatrixConversionsNV" -> (,) [] []
+  "CooperativeMatrixTensorAddressingNV" -> (,) [] []
+  "CooperativeMatrixBlockLoadsNV" -> (,) [] []
+  "CooperativeMatrixDecodeVectorNV" -> (,) [] []
+  "RayTracingSpheresGeometryNV" -> (,) [] []
+  "RayTracingLinearSweptSpheresGeometryNV" -> (,) [] []
   "RayTracingClusterAccelerationStructureNV" -> (,) [] []
-  "CooperativeVectorNV" ->
-    (,)
-      []
-      [ RequireDeviceFeature
-          { featureName = "cooperativeVector"
-          , checkFeature = \PhysicalDeviceCooperativeVectorFeaturesNV{cooperativeVector} -> cooperativeVector
-          , enableFeature = \PhysicalDeviceCooperativeVectorFeaturesNV{..} -> PhysicalDeviceCooperativeVectorFeaturesNV{cooperativeVector = True, ..}
-          }
-      , RequireDeviceExtension
-          { deviceExtensionLayerName = Nothing
-          , deviceExtensionName = NV_COOPERATIVE_VECTOR_EXTENSION_NAME
-          , deviceExtensionMinVersion = 0
-          }
-      ]
-  "CooperativeVectorTrainingNV" ->
-    (,)
-      []
-      [ RequireDeviceFeature
-          { featureName = "cooperativeVectorTraining"
-          , checkFeature = \PhysicalDeviceCooperativeVectorFeaturesNV{cooperativeVectorTraining} -> cooperativeVectorTraining
-          , enableFeature = \PhysicalDeviceCooperativeVectorFeaturesNV{..} -> PhysicalDeviceCooperativeVectorFeaturesNV{cooperativeVectorTraining = True, ..}
-          }
-      , RequireDeviceExtension
-          { deviceExtensionLayerName = Nothing
-          , deviceExtensionName = NV_COOPERATIVE_VECTOR_EXTENSION_NAME
-          , deviceExtensionMinVersion = 0
-          }
-      ]
-  "PushConstantBanksNV" ->
-    (,)
-      []
-      [ RequireDeviceFeature
-          { featureName = "pushConstantBank"
-          , checkFeature = \PhysicalDevicePushConstantBankFeaturesNV{pushConstantBank} -> pushConstantBank
-          , enableFeature = \_ -> PhysicalDevicePushConstantBankFeaturesNV{pushConstantBank = True}
-          }
-      , RequireDeviceExtension
-          { deviceExtensionLayerName = Nothing
-          , deviceExtensionName = NV_PUSH_CONSTANT_BANK_EXTENSION_NAME
-          , deviceExtensionMinVersion = 0
-          }
-      ]
+  "CooperativeVectorNV" -> (,) [] []
+  "CooperativeVectorTrainingNV" -> (,) [] []
+  "PushConstantBanksNV" -> (,) [] []
   "ShaderInvocationReorderEXT" ->
     (,)
       []
@@ -3200,20 +2306,7 @@ spirvCapabilityRequirements = \case
           , deviceExtensionMinVersion = 0
           }
       ]
-  "TileShadingQCOM" ->
-    (,)
-      []
-      [ RequireDeviceFeature
-          { featureName = "tileShading"
-          , checkFeature = \PhysicalDeviceTileShadingFeaturesQCOM{tileShading} -> tileShading
-          , enableFeature = \PhysicalDeviceTileShadingFeaturesQCOM{..} -> PhysicalDeviceTileShadingFeaturesQCOM{tileShading = True, ..}
-          }
-      , RequireDeviceExtension
-          { deviceExtensionLayerName = Nothing
-          , deviceExtensionName = QCOM_TILE_SHADING_EXTENSION_NAME
-          , deviceExtensionMinVersion = 0
-          }
-      ]
+  "TileShadingQCOM" -> (,) [] []
   "SplitBarrierEXT" ->
     (,)
       []
@@ -3228,62 +2321,10 @@ spirvCapabilityRequirements = \case
           , deviceExtensionMinVersion = 0
           }
       ]
-  "MultipleWaitQueuesQCOM" ->
-    (,)
-      []
-      [ RequireDeviceFeature
-          { featureName = "shaderMultipleWaitQueues"
-          , checkFeature = \PhysicalDeviceShaderMultipleWaitQueuesFeaturesQCOM{shaderMultipleWaitQueues} -> shaderMultipleWaitQueues
-          , enableFeature = \_ -> PhysicalDeviceShaderMultipleWaitQueuesFeaturesQCOM{shaderMultipleWaitQueues = True}
-          }
-      , RequireDeviceExtension
-          { deviceExtensionLayerName = Nothing
-          , deviceExtensionName = QCOM_SHADER_MULTIPLE_WAIT_QUEUES_EXTENSION_NAME
-          , deviceExtensionMinVersion = 0
-          }
-      ]
-  "TensorsARM" ->
-    (,)
-      []
-      [ RequireDeviceFeature
-          { featureName = "shaderTensorAccess"
-          , checkFeature = \PhysicalDeviceTensorFeaturesARM{shaderTensorAccess} -> shaderTensorAccess
-          , enableFeature = \PhysicalDeviceTensorFeaturesARM{..} -> PhysicalDeviceTensorFeaturesARM{shaderTensorAccess = True, ..}
-          }
-      , RequireDeviceExtension
-          { deviceExtensionLayerName = Nothing
-          , deviceExtensionName = ARM_TENSORS_EXTENSION_NAME
-          , deviceExtensionMinVersion = 0
-          }
-      ]
-  "StorageTensorArrayDynamicIndexingARM" ->
-    (,)
-      []
-      [ RequireDeviceFeature
-          { featureName = "shaderStorageTensorArrayDynamicIndexing"
-          , checkFeature = \PhysicalDeviceTensorFeaturesARM{shaderStorageTensorArrayDynamicIndexing} -> shaderStorageTensorArrayDynamicIndexing
-          , enableFeature = \PhysicalDeviceTensorFeaturesARM{..} -> PhysicalDeviceTensorFeaturesARM{shaderStorageTensorArrayDynamicIndexing = True, ..}
-          }
-      , RequireDeviceExtension
-          { deviceExtensionLayerName = Nothing
-          , deviceExtensionName = ARM_TENSORS_EXTENSION_NAME
-          , deviceExtensionMinVersion = 0
-          }
-      ]
-  "StorageTensorArrayNonUniformIndexingARM" ->
-    (,)
-      []
-      [ RequireDeviceFeature
-          { featureName = "shaderStorageTensorArrayNonUniformIndexing"
-          , checkFeature = \PhysicalDeviceTensorFeaturesARM{shaderStorageTensorArrayNonUniformIndexing} -> shaderStorageTensorArrayNonUniformIndexing
-          , enableFeature = \PhysicalDeviceTensorFeaturesARM{..} -> PhysicalDeviceTensorFeaturesARM{shaderStorageTensorArrayNonUniformIndexing = True, ..}
-          }
-      , RequireDeviceExtension
-          { deviceExtensionLayerName = Nothing
-          , deviceExtensionName = ARM_TENSORS_EXTENSION_NAME
-          , deviceExtensionMinVersion = 0
-          }
-      ]
+  "MultipleWaitQueuesQCOM" -> (,) [] []
+  "TensorsARM" -> (,) [] []
+  "StorageTensorArrayDynamicIndexingARM" -> (,) [] []
+  "StorageTensorArrayNonUniformIndexingARM" -> (,) [] []
   "Float8EXT" ->
     (,)
       []
@@ -3312,20 +2353,7 @@ spirvCapabilityRequirements = \case
           , deviceExtensionMinVersion = 0
           }
       ]
-  "GraphARM" ->
-    (,)
-      []
-      [ RequireDeviceFeature
-          { featureName = "dataGraph"
-          , checkFeature = \PhysicalDeviceDataGraphFeaturesARM{dataGraph} -> dataGraph
-          , enableFeature = \PhysicalDeviceDataGraphFeaturesARM{..} -> PhysicalDeviceDataGraphFeaturesARM{dataGraph = True, ..}
-          }
-      , RequireDeviceExtension
-          { deviceExtensionLayerName = Nothing
-          , deviceExtensionName = ARM_DATA_GRAPH_EXTENSION_NAME
-          , deviceExtensionMinVersion = 0
-          }
-      ]
+  "GraphARM" -> (,) [] []
   "UntypedPointersKHR" ->
     (,)
       []
@@ -3396,62 +2424,10 @@ spirvCapabilityRequirements = \case
           , deviceExtensionMinVersion = 0
           }
       ]
-  "DotProductFloat16AccFloat32VALVE" ->
-    (,)
-      []
-      [ RequireDeviceFeature
-          { featureName = "shaderMixedFloatDotProductFloat16AccFloat32"
-          , checkFeature = \PhysicalDeviceShaderMixedFloatDotProductFeaturesVALVE{shaderMixedFloatDotProductFloat16AccFloat32} -> shaderMixedFloatDotProductFloat16AccFloat32
-          , enableFeature = \PhysicalDeviceShaderMixedFloatDotProductFeaturesVALVE{..} -> PhysicalDeviceShaderMixedFloatDotProductFeaturesVALVE{shaderMixedFloatDotProductFloat16AccFloat32 = True, ..}
-          }
-      , RequireDeviceExtension
-          { deviceExtensionLayerName = Nothing
-          , deviceExtensionName = VALVE_SHADER_MIXED_FLOAT_DOT_PRODUCT_EXTENSION_NAME
-          , deviceExtensionMinVersion = 0
-          }
-      ]
-  "DotProductFloat16AccFloat16VALVE" ->
-    (,)
-      []
-      [ RequireDeviceFeature
-          { featureName = "shaderMixedFloatDotProductFloat16AccFloat16"
-          , checkFeature = \PhysicalDeviceShaderMixedFloatDotProductFeaturesVALVE{shaderMixedFloatDotProductFloat16AccFloat16} -> shaderMixedFloatDotProductFloat16AccFloat16
-          , enableFeature = \PhysicalDeviceShaderMixedFloatDotProductFeaturesVALVE{..} -> PhysicalDeviceShaderMixedFloatDotProductFeaturesVALVE{shaderMixedFloatDotProductFloat16AccFloat16 = True, ..}
-          }
-      , RequireDeviceExtension
-          { deviceExtensionLayerName = Nothing
-          , deviceExtensionName = VALVE_SHADER_MIXED_FLOAT_DOT_PRODUCT_EXTENSION_NAME
-          , deviceExtensionMinVersion = 0
-          }
-      ]
-  "DotProductBFloat16AccVALVE" ->
-    (,)
-      []
-      [ RequireDeviceFeature
-          { featureName = "shaderMixedFloatDotProductBFloat16Acc"
-          , checkFeature = \PhysicalDeviceShaderMixedFloatDotProductFeaturesVALVE{shaderMixedFloatDotProductBFloat16Acc} -> shaderMixedFloatDotProductBFloat16Acc
-          , enableFeature = \PhysicalDeviceShaderMixedFloatDotProductFeaturesVALVE{..} -> PhysicalDeviceShaderMixedFloatDotProductFeaturesVALVE{shaderMixedFloatDotProductBFloat16Acc = True, ..}
-          }
-      , RequireDeviceExtension
-          { deviceExtensionLayerName = Nothing
-          , deviceExtensionName = VALVE_SHADER_MIXED_FLOAT_DOT_PRODUCT_EXTENSION_NAME
-          , deviceExtensionMinVersion = 0
-          }
-      ]
-  "DotProductFloat8AccFloat32VALVE" ->
-    (,)
-      []
-      [ RequireDeviceFeature
-          { featureName = "shaderMixedFloatDotProductFloat8AccFloat32"
-          , checkFeature = \PhysicalDeviceShaderMixedFloatDotProductFeaturesVALVE{shaderMixedFloatDotProductFloat8AccFloat32} -> shaderMixedFloatDotProductFloat8AccFloat32
-          , enableFeature = \PhysicalDeviceShaderMixedFloatDotProductFeaturesVALVE{..} -> PhysicalDeviceShaderMixedFloatDotProductFeaturesVALVE{shaderMixedFloatDotProductFloat8AccFloat32 = True, ..}
-          }
-      , RequireDeviceExtension
-          { deviceExtensionLayerName = Nothing
-          , deviceExtensionName = VALVE_SHADER_MIXED_FLOAT_DOT_PRODUCT_EXTENSION_NAME
-          , deviceExtensionMinVersion = 0
-          }
-      ]
+  "DotProductFloat16AccFloat32VALVE" -> (,) [] []
+  "DotProductFloat16AccFloat16VALVE" -> (,) [] []
+  "DotProductBFloat16AccVALVE" -> (,) [] []
+  "DotProductFloat8AccFloat32VALVE" -> (,) [] []
   "ConstantDataKHR" ->
     (,)
       []

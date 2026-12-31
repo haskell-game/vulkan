@@ -80,35 +80,26 @@ parseSpec bs = do
           parseExtensions NotDisabled . contents =<< oneChild "extensions" node
         specDisabledExtensions <-
           parseExtensions OnlyDisabled . contents =<< oneChild "extensions" node
-        let disabledTypeNames = V.fromList
-              ([ n
-              | Extension {..} <- toList specDisabledExtensions
-              , Require {..}   <- toList exRequires
-              , n              <- toList rTypeNames
-              ] <>
-              [ n
-              | Feature {..} <- toList specDisabledFeatures
-              , Require {..}   <- toList fRequires
-              , n              <- toList rTypeNames
-              ])
-            disabledTypeAliasNames = disabledTypeNames
-            disabledCommandNames = V.fromList
-              ([ n
-              | Extension {..} <- toList specDisabledExtensions
-              , Require {..}   <- toList exRequires
-              , n              <- toList rCommandNames
-              ] <>
-              [ n
-              | Feature {..} <- toList specDisabledFeatures
-              , Require {..}   <- toList fRequires
-              , n              <- toList rCommandNames
-              ])
+        let namesRequiredBy f extensions features =
+              S.fromList . V.toList $
+                foldMap (foldMap f . exRequires) extensions
+                  <> foldMap (foldMap f . fRequires) features
+            required f = namesRequiredBy f specExtensions specFeatures
+            onlyDisabled close f =
+              close (namesRequiredBy f specDisabledExtensions specDisabledFeatures)
+                `S.difference` close (required f)
+            disabledTypeNames =
+              onlyDisabled (withReferencedTypes types) rTypeNames
+            keptValueNames =
+              valuesUsedBy types (withReferencedTypes types (required rTypeNames))
+            disabledCommandNames = onlyDisabled id rCommandNames
+            disabledValueNames   = onlyDisabled id rEnumValueNames
             -- Pre-filter types and commands to avoid parsing those from disabled
             -- extensions (some contain unparseable C declarations)
-            disabledTypeByteNames = S.fromList
-              [ encodeUtf8 (unCName n) | n <- V.toList disabledTypeNames ]
-            disabledCommandByteNames = S.fromList
-              [ encodeUtf8 (unCName n) | n <- V.toList disabledCommandNames ]
+            disabledTypeByteNames =
+              S.map (encodeUtf8 . unCName) disabledTypeNames
+            disabledCommandByteNames =
+              S.map (encodeUtf8 . unCName) disabledCommandNames
             enabledTypes =
               [ c | c <- types
               , case c of
@@ -123,22 +114,22 @@ parseSpec bs = do
             cmdProtoName node' = do
               proto <- listToMaybe [p | Element p <- contents node', name p == "proto"]
               elemText "name" proto
-        specHandles <- V.filter ((`V.notElem` disabledTypeNames) . hName)
+        specHandles <- V.filter ((`S.notMember` disabledTypeNames) . hName)
           <$> parseHandles @t enabledTypes
-        specFuncPointers <- V.filter ((`V.notElem` disabledTypeNames) . fpName)
+        specFuncPointers <- V.filter ((`S.notMember` disabledTypeNames) . fpName)
           <$> parseFuncPointers enabledTypes
-        typeAliases      <- V.filter ((`V.notElem` disabledTypeAliasNames) . aName)
+        typeAliases      <- V.filter ((`S.notMember` disabledTypeNames) . aName)
           <$> parseTypeAliases ["handle", "enum", "bitmask", "struct"] enabledTypes
         let withoutDisabledExtends s = s
-              { sExtends = V.filter (`V.notElem` disabledTypeNames) (sExtends s)
+              { sExtends = V.filter (`S.notMember` disabledTypeNames) (sExtends s)
               }
         unsizedStructs <- V.map withoutDisabledExtends
-          .   V.filter ((`V.notElem` disabledTypeNames) . sName)
+          .   V.filter ((`S.notMember` disabledTypeNames) . sName)
           <$> parseStructs typeAliases enabledTypes
-        unsizedUnions <- V.filter ((`V.notElem` disabledTypeNames) . sName)
+        unsizedUnions <- V.filter ((`S.notMember` disabledTypeNames) . sName)
           <$> parseUnions typeAliases enabledTypes
         specCommands <-
-          fmap (V.filter ((`V.notElem` disabledCommandNames) . cName))
+          fmap (V.filter ((`S.notMember` disabledCommandNames) . cName))
           .   parseCommands
           .   filter enabledCommand
           .   contents
@@ -147,20 +138,34 @@ parseSpec bs = do
         nonEmptyEnums   <- parseEnums types $ contents node
         requires        <- allRequires NotDisabled $ contents node
         enumExtensions  <- parseEnumExtensions requires
+        keptExtensions  <-
+          fmap (V.filter ((`S.member` keptValueNames) . evName . snd))
+          .   parseEnumExtensions
+          =<< allRequires OnlyDisabled (contents node)
         constantAliases <- parseConstantAliases $ contents node
         enumAliases     <-
           (<>) <$> parseEnumAliases (fst <$> requires) <*> parseEnumAliases
-            (V.fromList $ [ c | Element c <- contents node, "enums" == name c ])
+            (V.fromList
+              [ c
+              | Element c <- contents node
+              , "enums" == name c
+              , maybe True (`S.notMember` disabledTypeByteNames)
+                           (getAttr "name" c)
+              ]
+            )
         commandAliases <-
-          parseCommandAliases . contents =<< oneChild "commands" node
+          fmap (V.filter ((`S.notMember` disabledCommandNames) . aName))
+          .   parseCommandAliases
+          .   contents
+          =<< oneChild "commands" node
         let isDisabledEnum e =
-              V.elem (eName e) disabledTypeNames || case eType e of
-                ABitmask flagsName _ -> V.elem flagsName disabledTypeNames
+              S.member (eName e) disabledTypeNames || case eType e of
+                ABitmask flagsName _ -> S.member flagsName disabledTypeNames
                 AnEnum               -> False
             specEnums =
               V.filter (not . isDisabledEnum)
                 $ appendEnumExtensions
-                    enumExtensions
+                    (nubOrdV (enumExtensions <> keptExtensions))
                     (extraEnums @t <> emptyBitmasks <> nonEmptyEnums)
             -- The spec can contain duplicate aliases (duplicated in different
             -- extensions), remove them here.
@@ -171,7 +176,9 @@ parseSpec bs = do
                 <> commandAliases
                 <> constantAliases
         specAPIConstants <- case specFlavor @t of
-          SpecVk -> parseAPIConstants (contents node)
+          SpecVk ->
+            V.filter ((`S.notMember` disabledValueNames) . constName)
+              <$> parseAPIConstants (contents node)
           SpecXr -> liftA2 (<>)
                            (parseAPIConstants (contents node))
                            (parseDefinedConstants types)
@@ -183,14 +190,13 @@ parseSpec bs = do
                 disabledExtNameSet =
                   extensionNames specDisabledExtensions
                     `S.difference` extensionNames specExtensions
-                disabledTypeNameSet = S.fromList (V.toList disabledTypeNames)
                 isDisabledReq (SPIRVReqExtension ext) =
                   S.member ext disabledExtNameSet
                 isDisabledReq (SPIRVReqFeature s _ rs) =
-                  S.member s disabledTypeNameSet
+                  S.member s disabledTypeNames
                   || any (`S.member` disabledExtNameSet) rs
                 isDisabledReq (SPIRVReqProperty s _ _ rs) =
-                  S.member s disabledTypeNameSet
+                  S.member s disabledTypeNames
                   || any (`S.member` disabledExtNameSet) rs
                 isDisabledReq _ = False
                 filterSpirvExt se = se
@@ -254,18 +260,20 @@ parseSpec bs = do
               (specAPIConstants <> specExtensionConstants)
             ]
           constantValue v = Map.lookup v constantMap
-          isDisabledType =
-            let disabledNames =
-                  [ tyName
-                  | Extension {..} <- toList specDisabledExtensions
-                  , Require {..}   <- toList exRequires
-                  , tyName         <- toList rTypeNames
-                  ]
-            in  (`elem` disabledNames)
           structsWithChildren =
-            fmap (withChildren unsizedStructs) unsizedStructs
+            fmap (withChildren vendorChildren unsizedStructs) unsizedStructs
+          vendorChildren = childrenAmong
+            (namesRequiredBy
+              rTypeNames
+              (V.filter (isFromDisabledVendor . encodeUtf8 . exName)
+                        specDisabledExtensions
+              )
+              V.empty
+            )
+            typeAliases
+            types
           nonDisabledStructs =
-            V.filter (not . isDisabledType . sName) structsWithChildren
+            V.filter ((`S.notMember` disabledTypeNames) . sName) structsWithChildren
           unionsWithChildren =
             (\Struct {..} -> Struct { .. }) <$> unsizedUnions
         (specUnions, specStructs, getSize) <- sizeAll sizeMap
@@ -537,17 +545,39 @@ sizeGeneric getOffset getSize getTypeSize Struct {..} = do
 -- Assigning children
 ----------------------------------------------------------------
 
+childrenAmong
+  :: Set CName -> Vector Alias -> [Content] -> Map.Map CName (Vector CName)
+childrenAmong names aliases types = Map.fromListWith
+  (<>)
+  [ (unAlias (toName parent), V.singleton (toName child))
+  | Element e    <- types
+  , "type" == name e
+  , Just child   <- pure $ getAttr "name" e
+  , toName child `S.member` names
+  , Just parents <- pure $ getAttr "structextends" e
+  , parent       <- BS.split ',' parents
+  ]
+ where
+  toName   = CName . decodeUtf8
+  aliasMap = Map.fromList [ (n, t) | Alias n t TypeAlias <- V.toList aliases ]
+  unAlias n = Map.findWithDefault n n aliasMap
+
 withChildren
-  :: Vector (StructOrUnion AStruct s WithoutChildren)
+  :: Map.Map CName (Vector CName)
+  -> Vector (StructOrUnion AStruct s WithoutChildren)
   -> StructOrUnion AStruct s WithoutChildren
   -> StructOrUnion AStruct s 'WithChildren
-withChildren ss =
-  let extendedByMap = Map.fromListWith
+withChildren vendorChildren ss =
+  let extendedByMap = Map.unionWith
         (<>)
-        [ (e, V.singleton (sName s1))
-        | s1 <- toList ss
-        , e  <- toList (sExtends s1)
-        ]
+        (Map.fromListWith
+          (<>)
+          [ (e, V.singleton (sName s1))
+          | s1 <- toList ss
+          , e  <- toList (sExtends s1)
+          ]
+        )
+        vendorChildren
       inheritedByMap = Map.fromListWith
         (<>)
         [ (e, V.singleton (sName s1))
@@ -706,6 +736,7 @@ parseExtensionConstants es = V.fromList <$> sequenceV
   , notDisabled ex
   , Element r <- contents ex
   , "require" == name r
+  , notDisabled r
   , (n, v) <- someConstants r
   ]
 
@@ -1313,6 +1344,7 @@ allRequires parseDisabled es =
        , "feature" == name f
        , Element r <- contents f
        , "require" == name r
+       , matches [r]
        ]
     <> [ do
            n <- readAttr "number" ex
@@ -1321,10 +1353,14 @@ allRequires parseDisabled es =
        , "extensions" == name e
        , Element ex <- contents e
        , "extension" == name ex
-       , disabled parseDisabled ex
        , Element r <- contents ex
        , "require" == name r
+       , matches [ex, r]
        ]
+ where
+  matches = case parseDisabled of
+    NotDisabled  -> all notDisabled
+    OnlyDisabled -> any (disabled OnlyDisabled)
 
 ----------------------------------------------------------------
 -- Vulkan
@@ -1434,7 +1470,7 @@ isAlias :: Node -> Bool
 isAlias n = any ((== "alias") . fst) (attributes n)
 
 extraTypeNames :: [ByteString]
-extraTypeNames = ["ANativeWindow", "AHardwareBuffer", "CAMetalLayer"]
+extraTypeNames = ["ANativeWindow", "CAMetalLayer"]
 
 notDisabled :: Node -> Bool
 notDisabled = disabled NotDisabled
@@ -1445,14 +1481,87 @@ notVulkanSC n = getAttr "api" n /= Just "vulkansc"
 disabled :: ParseDisabled -> Node -> Bool
 disabled p e =
   let markedDisabled = Just "disabled" == getAttr "supported" e
-      forceDisabled =
-        getAttr "name" e `elem` (Just <$> forceDisabledExtensions)
+      forceDisabled = maybe False isForceDisabled (getAttr "name" e)
+      unsatisfiable =
+        maybe False (not . isSatisfiableDependency) (getAttr "depends" e)
       vulkansc = Just "vulkansc" == getAttr "supported" e ||
                  Just "vulkansc" == getAttr "api" e
-      dis = markedDisabled || forceDisabled || vulkansc
+      dis = markedDisabled || forceDisabled || unsatisfiable || vulkansc
   in  case p of
         NotDisabled  -> not dis
         OnlyDisabled -> dis
+
+isForceDisabled :: ByteString -> Bool
+isForceDisabled n = n `elem` forceDisabledExtensions || isFromDisabledVendor n
+
+isFromDisabledVendor :: ByteString -> Bool
+isFromDisabledVendor n = case BS.split '_' n of
+  "VK" : vendor : _ ->
+    vendor `notElem` enabledVulkanVendors && not ("_VERSION_" `BS.isInfixOf` n)
+  _ -> False
+
+isSatisfiableDependency :: ByteString -> Bool
+isSatisfiableDependency =
+  all fst . filter (null . snd) . readP_to_S expression . BS.unpack
+ where
+  expression = chainl1 term operator
+  operator   = ((&&) <$ char '+') +++ ((||) <$ char ',')
+  term =
+    between (char '(') (char ')') expression
+      +++ (   not
+          .   isFromDisabledVendor
+          .   BS.pack
+          <$> munch1 (`notElem` (",+()" :: String))
+          )
+
+valuesUsedBy :: [Content] -> Set CName -> Set CName
+valuesUsedBy types names = S.fromList $ CName . decodeUtf8 <$>
+  (  [ v
+     | Element e <- types
+     , "type" == name e
+     , Just n    <- pure $ getAttr "name" e
+     , isUsed n
+     , Element m <- contents e
+     , "member" == name m
+     , Just vs   <- pure $ getAttr "values" m
+     , v         <- BS.split ',' vs
+     ]
+  <> [ v
+     | Element e <- types
+     , "type" == name e
+     , Just n    <- pure $ elemText "name" e
+     , isUsed n
+     , Just v    <- pure $ getAttr "objtypeenum" e
+     ]
+  )
+  where isUsed n = CName (decodeUtf8 n) `S.member` names
+
+withReferencedTypes :: [Content] -> Set CName -> Set CName
+withReferencedTypes types = go
+ where
+  go names =
+    let names' = names <> foldMap references names
+    in  if names' == names then names else go names'
+  references n = Map.findWithDefault mempty n referenceMap
+  referenceMap = Map.fromListWith (<>) (memberTypes <> flagBits)
+  toName       = CName . decodeUtf8
+  memberTypes =
+    [ (toName n, S.singleton (toName t))
+    | Element e <- types
+    , "type" == name e
+    , Just n    <- pure $ getAttr "name" e
+    , Element m <- contents e
+    , "member" == name m
+    , Just t    <- pure $ elemText "type" m
+    ]
+  flagBits =
+    [ (toName n, S.singleton (toName b))
+    | Element e <- types
+    , "type" == name e
+    , Just "bitmask" <- pure $ getAttr "category" e
+    , Just n         <- pure $ elemText "name" e
+    , Just b <- pure $ getAttr "bitvalues" e <|> getAttr "requires" e
+    ]
 
 -- >>> parseAPIVersion "VK_API_VERSION_1_2"
 -- Just (Version {versionBranch = [1,2], versionTags = []})

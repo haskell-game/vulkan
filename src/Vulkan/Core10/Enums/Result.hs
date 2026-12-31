@@ -30,7 +30,6 @@ module Vulkan.Core10.Enums.Result  (Result( SUCCESS
                                           , ERROR_FULL_SCREEN_EXCLUSIVE_MODE_LOST_EXT
                                           , ERROR_PRESENT_TIMING_QUEUE_FULL_EXT
                                           , ERROR_INVALID_DRM_FORMAT_MODIFIER_PLANE_LAYOUT_EXT
-                                          , ERROR_INVALID_SHADER_NV
                                           , ERROR_INCOMPATIBLE_DISPLAY_KHR
                                           , ERROR_OUT_OF_DATE_KHR
                                           , SUBOPTIMAL_KHR
@@ -165,9 +164,10 @@ import GHC.Show (Show(showsPrec))
 --     does not use the same presentable image layout, or is incompatible
 --     in a way that prevents sharing an image.
 --
--- -   'ERROR_INVALID_SHADER_NV' One or more shaders failed to compile or
---     link. More details are reported back to the application via
---     @VK_EXT_debug_report@ if enabled.
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkResult VK_ERROR_INVALID_SHADER_NV>
+--     One or more shaders failed to compile or link. More details are
+--     reported back to the application via @VK_EXT_debug_report@ if
+--     enabled.
 --
 -- -   'ERROR_OUT_OF_POOL_MEMORY' A pool memory allocation has failed. This
 --     /must/ only be returned if no attempt to allocate host or device
@@ -396,9 +396,6 @@ pattern ERROR_PRESENT_TIMING_QUEUE_FULL_EXT = Result (-1000208000)
 -- No documentation found for Nested "VkResult" "VK_ERROR_INVALID_DRM_FORMAT_MODIFIER_PLANE_LAYOUT_EXT"
 pattern ERROR_INVALID_DRM_FORMAT_MODIFIER_PLANE_LAYOUT_EXT = Result (-1000158000)
 
--- No documentation found for Nested "VkResult" "VK_ERROR_INVALID_SHADER_NV"
-pattern ERROR_INVALID_SHADER_NV = Result (-1000012000)
-
 -- No documentation found for Nested "VkResult" "VK_ERROR_INCOMPATIBLE_DISPLAY_KHR"
 pattern ERROR_INCOMPATIBLE_DISPLAY_KHR = Result (-1000003001)
 
@@ -472,7 +469,6 @@ pattern ERROR_VALIDATION_FAILED = Result (-1000011001)
   , ERROR_FULL_SCREEN_EXCLUSIVE_MODE_LOST_EXT
   , ERROR_PRESENT_TIMING_QUEUE_FULL_EXT
   , ERROR_INVALID_DRM_FORMAT_MODIFIER_PLANE_LAYOUT_EXT
-  , ERROR_INVALID_SHADER_NV
   , ERROR_INCOMPATIBLE_DISPLAY_KHR
   , ERROR_OUT_OF_DATE_KHR
   , SUBOPTIMAL_KHR
@@ -543,7 +539,6 @@ showTableResult =
     ( ERROR_INVALID_DRM_FORMAT_MODIFIER_PLANE_LAYOUT_EXT
     , "ERROR_INVALID_DRM_FORMAT_MODIFIER_PLANE_LAYOUT_EXT"
     )
-  , (ERROR_INVALID_SHADER_NV, "ERROR_INVALID_SHADER_NV")
   ,
     ( ERROR_INCOMPATIBLE_DISPLAY_KHR
     , "ERROR_INCOMPATIBLE_DISPLAY_KHR"

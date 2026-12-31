@@ -53,7 +53,6 @@ import Vulkan.CStruct.Utils (advancePtrBytes)
 import Vulkan.CStruct.Extends (forgetExtensions)
 import Vulkan.CStruct.Extends (pokeSomeCStruct)
 import Vulkan.NamedType ((:::))
-import {-# SOURCE #-} Vulkan.Extensions.VK_SEC_amigo_profiling (AmigoProfilingSubmitInfoSEC)
 import Vulkan.CStruct.Extends (Chain)
 import Vulkan.Core10.Handles (CommandBuffer_T)
 import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_external_semaphore_win32 (D3D12FenceSubmitInfoKHR)
@@ -72,8 +71,6 @@ import Vulkan.CStruct.Extends (Extensible(..))
 import Vulkan.Core10.Handles (Fence)
 import Vulkan.Core10.Handles (Fence(..))
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_frame_boundary (FrameBoundaryEXT)
-import {-# SOURCE #-} Vulkan.Extensions.VK_ARM_tensors (FrameBoundaryTensorsARM)
-import {-# SOURCE #-} Vulkan.Extensions.VK_NV_low_latency2 (LatencySubmissionPresentIdNV)
 import Vulkan.CStruct.Extends (PeekChain)
 import Vulkan.CStruct.Extends (PeekChain(..))
 import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_performance_query (PerformanceQuerySubmitInfoKHR)
@@ -90,11 +87,9 @@ import Vulkan.Core10.Enums.Result (Result(..))
 import Vulkan.Core10.Handles (Semaphore)
 import Vulkan.CStruct.Extends (SomeStruct)
 import Vulkan.Core10.Enums.StructureType (StructureType)
-import {-# SOURCE #-} Vulkan.Extensions.VK_SEC_throttle_hint (ThrottleHintSubmitInfoSEC)
 import {-# SOURCE #-} Vulkan.Core12.Promoted_From_VK_KHR_timeline_semaphore (TimelineSemaphoreSubmitInfo)
 import Vulkan.Exception (VulkanException(..))
 import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_win32_keyed_mutex (Win32KeyedMutexAcquireReleaseInfoKHR)
-import {-# SOURCE #-} Vulkan.Extensions.VK_NV_win32_keyed_mutex (Win32KeyedMutexAcquireReleaseInfoNV)
 import Vulkan.Core10.Enums.StructureType (StructureType(STRUCTURE_TYPE_SUBMIT_INFO))
 import Vulkan.Core10.Enums.Result (Result(SUCCESS))
 import Vulkan.Core10.Enums.PipelineStageFlagBits (PipelineStageFlagBits(..))
@@ -910,28 +905,28 @@ deviceWaitIdleSafe = deviceWaitIdleSafeOrUnsafe mkVkDeviceWaitIdleSafe
 --
 -- -   #VUID-VkSubmitInfo-pNext-09683# If the @pNext@ chain of this
 --     structure includes a
---     'Vulkan.Extensions.VK_ARM_tensors.FrameBoundaryTensorsARM' structure
---     then it /must/ also include a
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkFrameBoundaryTensorsARM VkFrameBoundaryTensorsARM>
+--     structure then it /must/ also include a
 --     'Vulkan.Extensions.VK_EXT_frame_boundary.FrameBoundaryEXT' structure
 --
 -- -   #VUID-VkSubmitInfo-pCommandBufferInfos-09942# If at least one
 --     'Vulkan.Core13.Promoted_From_VK_KHR_synchronization2.CommandBufferSubmitInfo'
 --     structure in @pCommandBufferInfos@ references a @commandBuffer@
 --     allocated from a pool that was created with a
---     'Vulkan.Extensions.VK_ARM_data_graph.DataGraphProcessingEngineCreateInfoARM'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDataGraphProcessingEngineCreateInfoARM VkDataGraphProcessingEngineCreateInfoARM>
 --     structure in the @pNext@ chain of
 --     'Vulkan.Core10.CommandPool.CommandPoolCreateInfo' that included a
 --     foreign data graph processing engine in its @pProcessingEngines@
 --     member, then @pWaitSemaphoreInfos@ and @pSignalSemaphoreInfos@
 --     /must/ only reference @semaphore@ objects that were created from
 --     external handle types reported as supported in a
---     'Vulkan.Extensions.VK_ARM_data_graph.QueueFamilyDataGraphProcessingEnginePropertiesARM'::@foreignSemaphoreHandleTypes@
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkQueueFamilyDataGraphProcessingEnginePropertiesARM VkQueueFamilyDataGraphProcessingEnginePropertiesARM>::@foreignSemaphoreHandleTypes@
 --     structure via
---     'Vulkan.Extensions.VK_ARM_data_graph.getPhysicalDeviceQueueFamilyDataGraphProcessingEnginePropertiesARM'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkGetPhysicalDeviceQueueFamilyDataGraphProcessingEnginePropertiesARM vkGetPhysicalDeviceQueueFamilyDataGraphProcessingEnginePropertiesARM>
 --     with a @queueFamilyIndex@ matching the one the command pool was
 --     created for, for all the foreign data graph processing engines that
 --     were part of the
---     'Vulkan.Extensions.VK_ARM_data_graph.DataGraphProcessingEngineCreateInfoARM'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDataGraphProcessingEngineCreateInfoARM VkDataGraphProcessingEngineCreateInfoARM>
 --     used to create the command pool
 --
 -- == Valid Usage (Implicit)
@@ -942,19 +937,19 @@ deviceWaitIdleSafe = deviceWaitIdleSafeOrUnsafe mkVkDeviceWaitIdleSafe
 -- -   #VUID-VkSubmitInfo-pNext-pNext# Each @pNext@ member of any structure
 --     (including this one) in the @pNext@ chain /must/ be either @NULL@ or
 --     a pointer to a valid instance of
---     'Vulkan.Extensions.VK_SEC_amigo_profiling.AmigoProfilingSubmitInfoSEC',
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAmigoProfilingSubmitInfoSEC VkAmigoProfilingSubmitInfoSEC>,
 --     'Vulkan.Extensions.VK_KHR_external_semaphore_win32.D3D12FenceSubmitInfoKHR',
 --     'Vulkan.Core11.Promoted_From_VK_KHR_device_group.DeviceGroupSubmitInfo',
 --     'Vulkan.Extensions.VK_EXT_frame_boundary.FrameBoundaryEXT',
---     'Vulkan.Extensions.VK_ARM_tensors.FrameBoundaryTensorsARM',
---     'Vulkan.Extensions.VK_NV_low_latency2.LatencySubmissionPresentIdNV',
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkFrameBoundaryTensorsARM VkFrameBoundaryTensorsARM>,
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkLatencySubmissionPresentIdNV VkLatencySubmissionPresentIdNV>,
 --     'Vulkan.Extensions.VK_KHR_performance_query.PerformanceQuerySubmitInfoKHR',
 --     'Vulkan.Core11.Originally_Based_On_VK_KHR_protected_memory.ProtectedSubmitInfo',
---     'Vulkan.Extensions.VK_SEC_throttle_hint.ThrottleHintSubmitInfoSEC',
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkThrottleHintSubmitInfoSEC VkThrottleHintSubmitInfoSEC>,
 --     'Vulkan.Core12.Promoted_From_VK_KHR_timeline_semaphore.TimelineSemaphoreSubmitInfo',
 --     'Vulkan.Extensions.VK_KHR_win32_keyed_mutex.Win32KeyedMutexAcquireReleaseInfoKHR',
 --     or
---     'Vulkan.Extensions.VK_NV_win32_keyed_mutex.Win32KeyedMutexAcquireReleaseInfoNV'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkWin32KeyedMutexAcquireReleaseInfoNV VkWin32KeyedMutexAcquireReleaseInfoNV>
 --
 -- -   #VUID-VkSubmitInfo-sType-unique# The @sType@ value of each structure
 --     in the @pNext@ chain /must/ be unique
@@ -1027,18 +1022,13 @@ instance Extensible SubmitInfo where
   getNext SubmitInfo{..} = next
   extends :: forall e b proxy. Typeable e => proxy e -> (Extends SubmitInfo e => b) -> Maybe b
   extends _ f
-    | Just Refl <- eqT @e @FrameBoundaryTensorsARM = Just f
-    | Just Refl <- eqT @e @ThrottleHintSubmitInfoSEC = Just f
-    | Just Refl <- eqT @e @LatencySubmissionPresentIdNV = Just f
     | Just Refl <- eqT @e @FrameBoundaryEXT = Just f
-    | Just Refl <- eqT @e @AmigoProfilingSubmitInfoSEC = Just f
     | Just Refl <- eqT @e @PerformanceQuerySubmitInfoKHR = Just f
     | Just Refl <- eqT @e @TimelineSemaphoreSubmitInfo = Just f
     | Just Refl <- eqT @e @ProtectedSubmitInfo = Just f
     | Just Refl <- eqT @e @DeviceGroupSubmitInfo = Just f
     | Just Refl <- eqT @e @D3D12FenceSubmitInfoKHR = Just f
     | Just Refl <- eqT @e @Win32KeyedMutexAcquireReleaseInfoKHR = Just f
-    | Just Refl <- eqT @e @Win32KeyedMutexAcquireReleaseInfoNV = Just f
     | otherwise = Nothing
 
 instance ( Extendss SubmitInfo es

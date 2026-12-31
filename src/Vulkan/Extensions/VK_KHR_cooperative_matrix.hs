@@ -97,7 +97,7 @@
 --
 -- == New Enums
 --
--- -   'Vulkan.Extensions.VK_NV_cooperative_vector.ComponentTypeKHR'
+-- -   'ComponentTypeKHR'
 --
 -- -   'ScopeKHR'
 --
@@ -160,11 +160,31 @@ module Vulkan.Extensions.VK_KHR_cooperative_matrix  ( getPhysicalDeviceCooperati
                                                               , SCOPE_QUEUE_FAMILY_KHR
                                                               , ..
                                                               )
+                                                    , ComponentTypeKHR( COMPONENT_TYPE_FLOAT16_KHR
+                                                                      , COMPONENT_TYPE_FLOAT32_KHR
+                                                                      , COMPONENT_TYPE_FLOAT64_KHR
+                                                                      , COMPONENT_TYPE_SINT8_KHR
+                                                                      , COMPONENT_TYPE_SINT16_KHR
+                                                                      , COMPONENT_TYPE_SINT32_KHR
+                                                                      , COMPONENT_TYPE_SINT64_KHR
+                                                                      , COMPONENT_TYPE_UINT8_KHR
+                                                                      , COMPONENT_TYPE_UINT16_KHR
+                                                                      , COMPONENT_TYPE_UINT32_KHR
+                                                                      , COMPONENT_TYPE_UINT64_KHR
+                                                                      , COMPONENT_TYPE_MXINT8_EXT
+                                                                      , COMPONENT_TYPE_FLOAT8_UNSIGNED_E8M0_EXT
+                                                                      , COMPONENT_TYPE_FLOAT4_E2M1_EXT
+                                                                      , COMPONENT_TYPE_FLOAT6_E3M2_EXT
+                                                                      , COMPONENT_TYPE_FLOAT6_E2M3_EXT
+                                                                      , COMPONENT_TYPE_FLOAT8_E5M2_EXT
+                                                                      , COMPONENT_TYPE_FLOAT8_E4M3_EXT
+                                                                      , COMPONENT_TYPE_BFLOAT16_KHR
+                                                                      , ..
+                                                                      )
                                                     , KHR_COOPERATIVE_MATRIX_SPEC_VERSION
                                                     , pattern KHR_COOPERATIVE_MATRIX_SPEC_VERSION
                                                     , KHR_COOPERATIVE_MATRIX_EXTENSION_NAME
                                                     , pattern KHR_COOPERATIVE_MATRIX_EXTENSION_NAME
-                                                    , ComponentTypeKHR(..)
                                                     ) where
 
 import Vulkan.Internal.Utils (enumReadPrec)
@@ -215,7 +235,6 @@ import Vulkan.Core10.FundamentalTypes (bool32ToBool)
 import Vulkan.Core10.FundamentalTypes (boolToBool32)
 import Vulkan.NamedType ((:::))
 import Vulkan.Core10.FundamentalTypes (Bool32)
-import Vulkan.Extensions.VK_NV_cooperative_vector (ComponentTypeKHR)
 import Vulkan.Dynamic (InstanceCmds(pVkGetPhysicalDeviceCooperativeMatrixPropertiesKHR))
 import Vulkan.Core10.Handles (PhysicalDevice)
 import Vulkan.Core10.Handles (PhysicalDevice(..))
@@ -230,7 +249,6 @@ import Vulkan.Core10.Enums.StructureType (StructureType(STRUCTURE_TYPE_COOPERATI
 import Vulkan.Core10.Enums.StructureType (StructureType(STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_MATRIX_FEATURES_KHR))
 import Vulkan.Core10.Enums.StructureType (StructureType(STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_MATRIX_PROPERTIES_KHR))
 import Vulkan.Core10.Enums.Result (Result(SUCCESS))
-import Vulkan.Extensions.VK_NV_cooperative_vector (ComponentTypeKHR(..))
 foreign import ccall
 #if !defined(SAFE_FOREIGN_CALLS)
   unsafe
@@ -434,9 +452,8 @@ instance Zero PhysicalDeviceCooperativeMatrixFeaturesKHR where
 -- = See Also
 --
 -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_KHR_cooperative_matrix VK_KHR_cooperative_matrix>,
--- 'Vulkan.Core10.FundamentalTypes.Bool32',
--- 'Vulkan.Extensions.VK_NV_cooperative_vector.ComponentTypeKHR',
--- 'ScopeKHR', 'Vulkan.Core10.Enums.StructureType.StructureType',
+-- 'Vulkan.Core10.FundamentalTypes.Bool32', 'ComponentTypeKHR', 'ScopeKHR',
+-- 'Vulkan.Core10.Enums.StructureType.StructureType',
 -- 'getPhysicalDeviceCooperativeMatrixPropertiesKHR'
 data CooperativeMatrixPropertiesKHR = CooperativeMatrixPropertiesKHR
   { -- | @MSize@ is the number of rows in matrices @A@, @C@, and
@@ -447,18 +464,14 @@ data CooperativeMatrixPropertiesKHR = CooperativeMatrixPropertiesKHR
     nSize :: Word32
   , -- | @KSize@ is the number of columns in matrix @A@ and rows in matrix @B@.
     kSize :: Word32
-  , -- | @AType@ is the component type of matrix @A@, of type
-    -- 'Vulkan.Extensions.VK_NV_cooperative_vector.ComponentTypeKHR'.
+  , -- | @AType@ is the component type of matrix @A@, of type 'ComponentTypeKHR'.
     aType :: ComponentTypeKHR
-  , -- | @BType@ is the component type of matrix @B@, of type
-    -- 'Vulkan.Extensions.VK_NV_cooperative_vector.ComponentTypeKHR'.
+  , -- | @BType@ is the component type of matrix @B@, of type 'ComponentTypeKHR'.
     bType :: ComponentTypeKHR
-  , -- | @CType@ is the component type of matrix @C@, of type
-    -- 'Vulkan.Extensions.VK_NV_cooperative_vector.ComponentTypeKHR'.
+  , -- | @CType@ is the component type of matrix @C@, of type 'ComponentTypeKHR'.
     cType :: ComponentTypeKHR
   , -- | @ResultType@ is the component type of matrix
-    -- 'Vulkan.Core10.Enums.Result.Result', of type
-    -- 'Vulkan.Extensions.VK_NV_cooperative_vector.ComponentTypeKHR'.
+    -- 'Vulkan.Core10.Enums.Result.Result', of type 'ComponentTypeKHR'.
     resultType :: ComponentTypeKHR
   , -- | @saturatingAccumulation@ indicates whether the @SaturatingAccumulation@
     -- operand to @OpCooperativeMatrixMulAddKHR@ /must/ be present or not. If
@@ -642,9 +655,9 @@ instance Zero PhysicalDeviceCooperativeMatrixPropertiesKHR where
 --
 -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_KHR_cooperative_matrix VK_KHR_cooperative_matrix>,
 -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_NV_cooperative_matrix VK_NV_cooperative_matrix>,
--- 'Vulkan.Extensions.VK_NV_cooperative_matrix2.CooperativeMatrixFlexibleDimensionsPropertiesNV',
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkCooperativeMatrixFlexibleDimensionsPropertiesNV VkCooperativeMatrixFlexibleDimensionsPropertiesNV>,
 -- 'CooperativeMatrixPropertiesKHR',
--- 'Vulkan.Extensions.VK_NV_cooperative_matrix.CooperativeMatrixPropertiesNV',
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkCooperativeMatrixPropertiesNV VkCooperativeMatrixPropertiesNV>,
 -- 'Vulkan.Extensions.VK_EXT_cooperative_matrix_maintenance1.PhysicalDeviceCooperativeMatrixInfo2EXT'
 newtype ScopeKHR = ScopeKHR Int32
   deriving newtype (Eq, Ord, Storable, Zero)
@@ -701,6 +714,238 @@ instance Read ScopeKHR where
       showTableScopeKHR
       conNameScopeKHR
       ScopeKHR
+
+-- | VkComponentTypeKHR - Specify SPIR-V cooperative matrix component type
+--
+-- = Description
+--
+-- -   'COMPONENT_TYPE_FLOAT16_KHR' corresponds to SPIR-V @OpTypeFloat@ 16.
+--
+-- -   'COMPONENT_TYPE_FLOAT32_KHR' corresponds to SPIR-V @OpTypeFloat@ 32.
+--
+-- -   'COMPONENT_TYPE_FLOAT64_KHR' corresponds to SPIR-V @OpTypeFloat@ 64.
+--
+-- -   'COMPONENT_TYPE_SINT8_KHR' corresponds to SPIR-V @OpTypeInt@ 8 0\/1.
+--
+-- -   'COMPONENT_TYPE_SINT16_KHR' corresponds to SPIR-V @OpTypeInt@ 16
+--     0\/1.
+--
+-- -   'COMPONENT_TYPE_SINT32_KHR' corresponds to SPIR-V @OpTypeInt@ 32
+--     0\/1.
+--
+-- -   'COMPONENT_TYPE_SINT64_KHR' corresponds to SPIR-V @OpTypeInt@ 64
+--     0\/1.
+--
+-- -   'COMPONENT_TYPE_UINT8_KHR' corresponds to SPIR-V @OpTypeInt@ 8 0\/1.
+--
+-- -   'COMPONENT_TYPE_UINT16_KHR' corresponds to SPIR-V @OpTypeInt@ 16
+--     0\/1.
+--
+-- -   'COMPONENT_TYPE_UINT32_KHR' corresponds to SPIR-V @OpTypeInt@ 32
+--     0\/1.
+--
+-- -   'COMPONENT_TYPE_UINT64_KHR' corresponds to SPIR-V @OpTypeInt@ 64
+--     0\/1.
+--
+-- -   'COMPONENT_TYPE_BFLOAT16_KHR' corresponds to SPIR-V @OpTypeFloat@ 16
+--     BFloat16KHR.
+--
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkComponentTypeNV VK_COMPONENT_TYPE_SINT8_PACKED_NV>
+--     corresponds to four 8-bit signed integers packed in a 32-bit
+--     unsigned integer.
+--
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkComponentTypeNV VK_COMPONENT_TYPE_UINT8_PACKED_NV>
+--     corresponds to four 8-bit unsigned integers packed in a 32-bit
+--     unsigned integer.
+--
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkComponentTypeNV VK_COMPONENT_TYPE_FLOAT_E4M3_NV>
+--     corresponds to a floating-point type with a sign bit in the most
+--     significant bit, followed by four exponent bits, followed by three
+--     mantissa bits.
+--
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkComponentTypeNV VK_COMPONENT_TYPE_FLOAT_E5M2_NV>
+--     corresponds to a floating-point type with a sign bit in the most
+--     significant bit, followed by five exponent bits, followed by two
+--     mantissa bits.
+--
+-- -   'COMPONENT_TYPE_FLOAT8_E4M3_EXT' corresponds to SPIR-V @OpTypeFloat@
+--     8 Float8E4M3EXT.
+--
+-- -   'COMPONENT_TYPE_FLOAT8_E5M2_EXT' corresponds to SPIR-V @OpTypeFloat@
+--     8 Float8E5M2EXT.
+--
+-- -   'COMPONENT_TYPE_FLOAT6_E2M3_EXT' corresponds to SPIR-V @OpTypeFloat@
+--     6 Float6E2M3EXT.
+--
+-- -   'COMPONENT_TYPE_FLOAT6_E3M2_EXT' corresponds to SPIR-V @OpTypeFloat@
+--     6 Float6E3M2EXT.
+--
+-- -   'COMPONENT_TYPE_FLOAT4_E2M1_EXT' corresponds to SPIR-V @OpTypeFloat@
+--     4 Float4E2M1EXT.
+--
+-- -   'COMPONENT_TYPE_FLOAT8_UNSIGNED_E8M0_EXT' corresponds to SPIR-V
+--     @OpTypeFloat@ 8 Float8UnsignedE8M0EXT.
+--
+-- -   'COMPONENT_TYPE_MXINT8_EXT' corresponds to SPIR-V @OpTypeFloat@ 8
+--     MXInt8EXT.
+--
+-- = See Also
+--
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_KHR_cooperative_matrix VK_KHR_cooperative_matrix>,
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_NV_cooperative_matrix VK_NV_cooperative_matrix>,
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_NV_cooperative_vector VK_NV_cooperative_vector>,
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkConvertCooperativeVectorMatrixInfoNV VkConvertCooperativeVectorMatrixInfoNV>,
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkCooperativeMatrixFlexibleDimensionsPropertiesNV VkCooperativeMatrixFlexibleDimensionsPropertiesNV>,
+-- 'Vulkan.Extensions.VK_EXT_cooperative_matrix_maintenance1.CooperativeMatrixProperties2EXT',
+-- 'CooperativeMatrixPropertiesKHR',
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkCooperativeMatrixPropertiesNV VkCooperativeMatrixPropertiesNV>,
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkCooperativeVectorPropertiesNV VkCooperativeVectorPropertiesNV>
+newtype ComponentTypeKHR = ComponentTypeKHR Int32
+  deriving newtype (Eq, Ord, Storable, Zero)
+
+-- No documentation found for Nested "VkComponentTypeKHR" "VK_COMPONENT_TYPE_FLOAT16_KHR"
+pattern COMPONENT_TYPE_FLOAT16_KHR = ComponentTypeKHR 0
+
+-- No documentation found for Nested "VkComponentTypeKHR" "VK_COMPONENT_TYPE_FLOAT32_KHR"
+pattern COMPONENT_TYPE_FLOAT32_KHR = ComponentTypeKHR 1
+
+-- No documentation found for Nested "VkComponentTypeKHR" "VK_COMPONENT_TYPE_FLOAT64_KHR"
+pattern COMPONENT_TYPE_FLOAT64_KHR = ComponentTypeKHR 2
+
+-- No documentation found for Nested "VkComponentTypeKHR" "VK_COMPONENT_TYPE_SINT8_KHR"
+pattern COMPONENT_TYPE_SINT8_KHR = ComponentTypeKHR 3
+
+-- No documentation found for Nested "VkComponentTypeKHR" "VK_COMPONENT_TYPE_SINT16_KHR"
+pattern COMPONENT_TYPE_SINT16_KHR = ComponentTypeKHR 4
+
+-- No documentation found for Nested "VkComponentTypeKHR" "VK_COMPONENT_TYPE_SINT32_KHR"
+pattern COMPONENT_TYPE_SINT32_KHR = ComponentTypeKHR 5
+
+-- No documentation found for Nested "VkComponentTypeKHR" "VK_COMPONENT_TYPE_SINT64_KHR"
+pattern COMPONENT_TYPE_SINT64_KHR = ComponentTypeKHR 6
+
+-- No documentation found for Nested "VkComponentTypeKHR" "VK_COMPONENT_TYPE_UINT8_KHR"
+pattern COMPONENT_TYPE_UINT8_KHR = ComponentTypeKHR 7
+
+-- No documentation found for Nested "VkComponentTypeKHR" "VK_COMPONENT_TYPE_UINT16_KHR"
+pattern COMPONENT_TYPE_UINT16_KHR = ComponentTypeKHR 8
+
+-- No documentation found for Nested "VkComponentTypeKHR" "VK_COMPONENT_TYPE_UINT32_KHR"
+pattern COMPONENT_TYPE_UINT32_KHR = ComponentTypeKHR 9
+
+-- No documentation found for Nested "VkComponentTypeKHR" "VK_COMPONENT_TYPE_UINT64_KHR"
+pattern COMPONENT_TYPE_UINT64_KHR = ComponentTypeKHR 10
+
+-- No documentation found for Nested "VkComponentTypeKHR" "VK_COMPONENT_TYPE_MXINT8_EXT"
+pattern COMPONENT_TYPE_MXINT8_EXT = ComponentTypeKHR 1000672004
+
+-- No documentation found for Nested "VkComponentTypeKHR" "VK_COMPONENT_TYPE_FLOAT8_UNSIGNED_E8M0_EXT"
+pattern COMPONENT_TYPE_FLOAT8_UNSIGNED_E8M0_EXT = ComponentTypeKHR 1000672003
+
+-- No documentation found for Nested "VkComponentTypeKHR" "VK_COMPONENT_TYPE_FLOAT4_E2M1_EXT"
+pattern COMPONENT_TYPE_FLOAT4_E2M1_EXT = ComponentTypeKHR 1000672002
+
+-- No documentation found for Nested "VkComponentTypeKHR" "VK_COMPONENT_TYPE_FLOAT6_E3M2_EXT"
+pattern COMPONENT_TYPE_FLOAT6_E3M2_EXT = ComponentTypeKHR 1000672001
+
+-- No documentation found for Nested "VkComponentTypeKHR" "VK_COMPONENT_TYPE_FLOAT6_E2M3_EXT"
+pattern COMPONENT_TYPE_FLOAT6_E2M3_EXT = ComponentTypeKHR 1000672000
+
+-- No documentation found for Nested "VkComponentTypeKHR" "VK_COMPONENT_TYPE_FLOAT8_E5M2_EXT"
+pattern COMPONENT_TYPE_FLOAT8_E5M2_EXT = ComponentTypeKHR 1000491003
+
+-- No documentation found for Nested "VkComponentTypeKHR" "VK_COMPONENT_TYPE_FLOAT8_E4M3_EXT"
+pattern COMPONENT_TYPE_FLOAT8_E4M3_EXT = ComponentTypeKHR 1000491002
+
+-- No documentation found for Nested "VkComponentTypeKHR" "VK_COMPONENT_TYPE_BFLOAT16_KHR"
+pattern COMPONENT_TYPE_BFLOAT16_KHR = ComponentTypeKHR 1000141000
+
+{-# COMPLETE
+  COMPONENT_TYPE_FLOAT16_KHR
+  , COMPONENT_TYPE_FLOAT32_KHR
+  , COMPONENT_TYPE_FLOAT64_KHR
+  , COMPONENT_TYPE_SINT8_KHR
+  , COMPONENT_TYPE_SINT16_KHR
+  , COMPONENT_TYPE_SINT32_KHR
+  , COMPONENT_TYPE_SINT64_KHR
+  , COMPONENT_TYPE_UINT8_KHR
+  , COMPONENT_TYPE_UINT16_KHR
+  , COMPONENT_TYPE_UINT32_KHR
+  , COMPONENT_TYPE_UINT64_KHR
+  , COMPONENT_TYPE_MXINT8_EXT
+  , COMPONENT_TYPE_FLOAT8_UNSIGNED_E8M0_EXT
+  , COMPONENT_TYPE_FLOAT4_E2M1_EXT
+  , COMPONENT_TYPE_FLOAT6_E3M2_EXT
+  , COMPONENT_TYPE_FLOAT6_E2M3_EXT
+  , COMPONENT_TYPE_FLOAT8_E5M2_EXT
+  , COMPONENT_TYPE_FLOAT8_E4M3_EXT
+  , COMPONENT_TYPE_BFLOAT16_KHR ::
+    ComponentTypeKHR
+  #-}
+
+conNameComponentTypeKHR :: String
+conNameComponentTypeKHR = "ComponentTypeKHR"
+
+enumPrefixComponentTypeKHR :: String
+enumPrefixComponentTypeKHR = "COMPONENT_TYPE_"
+
+showTableComponentTypeKHR :: [(ComponentTypeKHR, String)]
+showTableComponentTypeKHR =
+  [ (COMPONENT_TYPE_FLOAT16_KHR, "FLOAT16_KHR")
+  , (COMPONENT_TYPE_FLOAT32_KHR, "FLOAT32_KHR")
+  , (COMPONENT_TYPE_FLOAT64_KHR, "FLOAT64_KHR")
+  , (COMPONENT_TYPE_SINT8_KHR, "SINT8_KHR")
+  , (COMPONENT_TYPE_SINT16_KHR, "SINT16_KHR")
+  , (COMPONENT_TYPE_SINT32_KHR, "SINT32_KHR")
+  , (COMPONENT_TYPE_SINT64_KHR, "SINT64_KHR")
+  , (COMPONENT_TYPE_UINT8_KHR, "UINT8_KHR")
+  , (COMPONENT_TYPE_UINT16_KHR, "UINT16_KHR")
+  , (COMPONENT_TYPE_UINT32_KHR, "UINT32_KHR")
+  , (COMPONENT_TYPE_UINT64_KHR, "UINT64_KHR")
+  , (COMPONENT_TYPE_MXINT8_EXT, "MXINT8_EXT")
+  ,
+    ( COMPONENT_TYPE_FLOAT8_UNSIGNED_E8M0_EXT
+    , "FLOAT8_UNSIGNED_E8M0_EXT"
+    )
+  ,
+    ( COMPONENT_TYPE_FLOAT4_E2M1_EXT
+    , "FLOAT4_E2M1_EXT"
+    )
+  ,
+    ( COMPONENT_TYPE_FLOAT6_E3M2_EXT
+    , "FLOAT6_E3M2_EXT"
+    )
+  ,
+    ( COMPONENT_TYPE_FLOAT6_E2M3_EXT
+    , "FLOAT6_E2M3_EXT"
+    )
+  ,
+    ( COMPONENT_TYPE_FLOAT8_E5M2_EXT
+    , "FLOAT8_E5M2_EXT"
+    )
+  ,
+    ( COMPONENT_TYPE_FLOAT8_E4M3_EXT
+    , "FLOAT8_E4M3_EXT"
+    )
+  , (COMPONENT_TYPE_BFLOAT16_KHR, "BFLOAT16_KHR")
+  ]
+
+instance Show ComponentTypeKHR where
+  showsPrec =
+    enumShowsPrec
+      enumPrefixComponentTypeKHR
+      showTableComponentTypeKHR
+      conNameComponentTypeKHR
+      (\(ComponentTypeKHR x) -> x)
+      (showsPrec 11)
+
+instance Read ComponentTypeKHR where
+  readPrec =
+    enumReadPrec
+      enumPrefixComponentTypeKHR
+      showTableComponentTypeKHR
+      conNameComponentTypeKHR
+      ComponentTypeKHR
 
 type KHR_COOPERATIVE_MATRIX_SPEC_VERSION = 2
 

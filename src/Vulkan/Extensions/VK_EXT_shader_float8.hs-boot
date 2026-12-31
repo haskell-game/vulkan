@@ -87,11 +87,11 @@
 -- is supported:
 --
 -- -   Extending
---     'Vulkan.Extensions.VK_NV_cooperative_vector.ComponentTypeKHR':
+--     'Vulkan.Extensions.VK_KHR_cooperative_matrix.ComponentTypeKHR':
 --
---     -   'Vulkan.Extensions.VK_NV_cooperative_vector.COMPONENT_TYPE_FLOAT8_E4M3_EXT'
+--     -   'Vulkan.Extensions.VK_KHR_cooperative_matrix.COMPONENT_TYPE_FLOAT8_E4M3_EXT'
 --
---     -   'Vulkan.Extensions.VK_NV_cooperative_vector.COMPONENT_TYPE_FLOAT8_E5M2_EXT'
+--     -   'Vulkan.Extensions.VK_KHR_cooperative_matrix.COMPONENT_TYPE_FLOAT8_E5M2_EXT'
 --
 -- == New SPIR-V Capabilities
 --

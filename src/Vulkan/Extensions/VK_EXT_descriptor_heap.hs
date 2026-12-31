@@ -232,7 +232,7 @@
 -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_ARM_tensors VK_ARM_tensors>
 -- is supported:
 --
--- -   'getTensorOpaqueCaptureDataARM'
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkGetTensorOpaqueCaptureDataARM vkGetTensorOpaqueCaptureDataARM>
 --
 -- If
 -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_EXT_custom_border_color VK_EXT_custom_border_color>
@@ -274,7 +274,7 @@
 --
 -- -   'ResourceDescriptorInfoEXT'
 --
--- -   'Vulkan.Extensions.VK_ARM_tensors.TensorViewCreateInfoARM'
+-- -   'TensorViewCreateInfoARM'
 --
 -- -   'TexelBufferDescriptorInfoEXT'
 --
@@ -284,7 +284,7 @@
 --     -   'CommandBufferInheritanceDescriptorHeapInfoEXT'
 --
 -- -   Extending 'Vulkan.Core10.Image.ImageCreateInfo',
---     'Vulkan.Extensions.VK_ARM_tensors.TensorCreateInfoARM':
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkTensorCreateInfoARM VkTensorCreateInfoARM>:
 --
 --     -   'OpaqueCaptureDataCreateInfoEXT'
 --
@@ -312,7 +312,7 @@
 -- -   Extending
 --     'Vulkan.Core11.Promoted_From_VK_KHR_get_physical_device_properties2.PhysicalDeviceProperties2':
 --
---     -   'PhysicalDeviceDescriptorHeapTensorPropertiesARM'
+--     -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPhysicalDeviceDescriptorHeapTensorPropertiesARM VkPhysicalDeviceDescriptorHeapTensorPropertiesARM>
 --
 -- If
 -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_EXT_custom_border_color VK_EXT_custom_border_color>
@@ -336,9 +336,9 @@
 -- is supported:
 --
 -- -   Extending
---     'Vulkan.Extensions.VK_NV_device_generated_commands.IndirectCommandsLayoutTokenNV':
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkIndirectCommandsLayoutTokenNV VkIndirectCommandsLayoutTokenNV>:
 --
---     -   'IndirectCommandsLayoutPushDataTokenNV'
+--     -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkIndirectCommandsLayoutPushDataTokenNV VkIndirectCommandsLayoutPushDataTokenNV>
 --
 -- == New Unions
 --
@@ -356,7 +356,7 @@
 --
 -- -   'SpirvResourceTypeFlagsEXT'
 --
--- -   'Vulkan.Extensions.VK_ARM_tensors.TensorViewCreateFlagsARM'
+-- -   'TensorViewCreateFlagsARM'
 --
 -- == New Enum Constants
 --
@@ -420,16 +420,16 @@
 --
 -- -   Extending 'SpirvResourceTypeFlagBitsEXT':
 --
---     -   'SPIRV_RESOURCE_TYPE_TENSOR_BIT_ARM'
+--     -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkSpirvResourceTypeFlagBitsEXT VK_SPIRV_RESOURCE_TYPE_TENSOR_BIT_ARM>
 --
 -- -   Extending 'Vulkan.Core10.Enums.StructureType.StructureType':
 --
---     -   'Vulkan.Core10.Enums.StructureType.STRUCTURE_TYPE_PHYSICAL_DEVICE_DESCRIPTOR_HEAP_TENSOR_PROPERTIES_ARM'
+--     -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkStructureType VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_DESCRIPTOR_HEAP_TENSOR_PROPERTIES_ARM>
 --
 -- -   Extending
---     'Vulkan.Extensions.VK_ARM_tensors.TensorCreateFlagBitsARM':
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkTensorCreateFlagBitsARM VkTensorCreateFlagBitsARM>:
 --
---     -   'Vulkan.Extensions.VK_ARM_tensors.TENSOR_CREATE_DESCRIPTOR_HEAP_CAPTURE_REPLAY_BIT_ARM'
+--     -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkTensorCreateFlagBitsARM VK_TENSOR_CREATE_DESCRIPTOR_HEAP_CAPTURE_REPLAY_BIT_ARM>
 --
 -- If
 -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_EXT_custom_border_color VK_EXT_custom_border_color>
@@ -490,13 +490,13 @@
 -- is supported:
 --
 -- -   Extending
---     'Vulkan.Extensions.VK_NV_device_generated_commands.IndirectCommandsTokenTypeNV':
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkIndirectCommandsTokenTypeNV VkIndirectCommandsTokenTypeNV>:
 --
---     -   'Vulkan.Extensions.VK_NV_device_generated_commands.INDIRECT_COMMANDS_TOKEN_TYPE_PUSH_DATA_NV'
+--     -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkIndirectCommandsTokenTypeNV VK_INDIRECT_COMMANDS_TOKEN_TYPE_PUSH_DATA_NV>
 --
 -- -   Extending 'Vulkan.Core10.Enums.StructureType.StructureType':
 --
---     -   'Vulkan.Core10.Enums.StructureType.STRUCTURE_TYPE_INDIRECT_COMMANDS_LAYOUT_PUSH_DATA_TOKEN_NV'
+--     -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkStructureType VK_STRUCTURE_TYPE_INDIRECT_COMMANDS_LAYOUT_PUSH_DATA_TOKEN_NV>
 --
 -- == Version History
 --
@@ -524,7 +524,7 @@ module Vulkan.Extensions.VK_EXT_descriptor_heap  ( writeSamplerDescriptorsEXT
                                                  , unregisterCustomBorderColorEXT
                                                  , getImageOpaqueCaptureDataEXT
                                                  , getPhysicalDeviceDescriptorSizeEXT
-                                                 , getTensorOpaqueCaptureDataARM
+                                                 , TensorViewCreateInfoARM(..)
                                                  , HostAddressRangeEXT(..)
                                                  , HostAddressRangeConstEXT(..)
                                                  , TexelBufferDescriptorInfoEXT(..)
@@ -543,14 +543,14 @@ module Vulkan.Extensions.VK_EXT_descriptor_heap  ( writeSamplerDescriptorsEXT
                                                  , ShaderDescriptorSetAndBindingMappingInfoEXT(..)
                                                  , SamplerCustomBorderColorIndexCreateInfoEXT(..)
                                                  , OpaqueCaptureDataCreateInfoEXT(..)
-                                                 , IndirectCommandsLayoutPushDataTokenNV(..)
                                                  , SubsampledImageFormatPropertiesEXT(..)
                                                  , PhysicalDeviceDescriptorHeapFeaturesEXT(..)
                                                  , PhysicalDeviceDescriptorHeapPropertiesEXT(..)
                                                  , CommandBufferInheritanceDescriptorHeapInfoEXT(..)
-                                                 , PhysicalDeviceDescriptorHeapTensorPropertiesARM(..)
                                                  , ResourceDescriptorDataEXT(..)
                                                  , DescriptorMappingSourceDataEXT(..)
+                                                 , TensorViewCreateFlagsARM
+                                                 , TensorViewCreateFlagBitsARM(..)
                                                  , DescriptorMappingSourceEXT( DESCRIPTOR_MAPPING_SOURCE_HEAP_WITH_CONSTANT_OFFSET_EXT
                                                                              , DESCRIPTOR_MAPPING_SOURCE_HEAP_WITH_PUSH_INDEX_EXT
                                                                              , DESCRIPTOR_MAPPING_SOURCE_HEAP_WITH_INDIRECT_INDEX_EXT
@@ -574,7 +574,6 @@ module Vulkan.Extensions.VK_EXT_descriptor_heap  ( writeSamplerDescriptorsEXT
                                                                                , SPIRV_RESOURCE_TYPE_UNIFORM_BUFFER_BIT_EXT
                                                                                , SPIRV_RESOURCE_TYPE_READ_ONLY_STORAGE_BUFFER_BIT_EXT
                                                                                , SPIRV_RESOURCE_TYPE_READ_WRITE_STORAGE_BUFFER_BIT_EXT
-                                                                               , SPIRV_RESOURCE_TYPE_TENSOR_BIT_ARM
                                                                                , SPIRV_RESOURCE_TYPE_ACCELERATION_STRUCTURE_BIT_EXT
                                                                                , ..
                                                                                )
@@ -585,16 +584,10 @@ module Vulkan.Extensions.VK_EXT_descriptor_heap  ( writeSamplerDescriptorsEXT
                                                  , pattern EXT_DESCRIPTOR_HEAP_EXTENSION_NAME
                                                  , TensorARM(..)
                                                  , SamplerCustomBorderColorCreateInfoEXT(..)
-                                                 , TensorViewCreateInfoARM(..)
                                                  , DeviceAddressRangeKHR(..)
-                                                 , IndirectCommandsTokenTypeNV(..)
                                                  , IndirectCommandsTokenTypeEXT(..)
                                                  , ShaderCreateFlagBitsEXT(..)
                                                  , ShaderCreateFlagsEXT
-                                                 , TensorCreateFlagBitsARM(..)
-                                                 , TensorCreateFlagsARM
-                                                 , TensorViewCreateFlagBitsARM(..)
-                                                 , TensorViewCreateFlagsARM
                                                  ) where
 
 import Data.Bits (Bits)
@@ -682,7 +675,6 @@ import Vulkan.Dynamic (DeviceCmds(pVkCmdBindResourceHeapEXT))
 import Vulkan.Dynamic (DeviceCmds(pVkCmdBindSamplerHeapEXT))
 import Vulkan.Dynamic (DeviceCmds(pVkCmdPushDataEXT))
 import Vulkan.Dynamic (DeviceCmds(pVkGetImageOpaqueCaptureDataEXT))
-import Vulkan.Dynamic (DeviceCmds(pVkGetTensorOpaqueCaptureDataARM))
 import Vulkan.Dynamic (DeviceCmds(pVkRegisterCustomBorderColorEXT))
 import Vulkan.Dynamic (DeviceCmds(pVkUnregisterCustomBorderColorEXT))
 import Vulkan.Dynamic (DeviceCmds(pVkWriteResourceDescriptorsEXT))
@@ -693,12 +685,14 @@ import Vulkan.CStruct.Extends (Extends)
 import Vulkan.CStruct.Extends (Extendss)
 import Vulkan.CStruct.Extends (Extensible(..))
 import Vulkan.Core10.FundamentalTypes (Flags)
+import Vulkan.Core10.FundamentalTypes (Flags64)
 import Vulkan.Core10.Enums.Format (Format)
 import Vulkan.Core10.Handles (Image)
 import Vulkan.Core10.Handles (Image(..))
 import Vulkan.Core10.Enums.ImageLayout (ImageLayout)
 import Vulkan.Core10.ImageView (ImageViewCreateInfo)
 import Vulkan.Dynamic (InstanceCmds(pVkGetPhysicalDeviceDescriptorSizeEXT))
+import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_descriptor_buffer (OpaqueCaptureDescriptorDataCreateInfoEXT)
 import Vulkan.CStruct.Extends (PeekChain)
 import Vulkan.CStruct.Extends (PeekChain(..))
 import Vulkan.Core10.Handles (PhysicalDevice)
@@ -707,7 +701,6 @@ import Vulkan.Core10.Handles (PhysicalDevice(PhysicalDevice))
 import Vulkan.Core10.Handles (PhysicalDevice_T)
 import Vulkan.CStruct.Extends (PokeChain)
 import Vulkan.CStruct.Extends (PokeChain(..))
-import {-# SOURCE #-} Vulkan.Extensions.VK_NV_push_constant_bank (PushConstantBankInfoNV)
 import Vulkan.Core10.Enums.Result (Result)
 import Vulkan.Core10.Enums.Result (Result(..))
 import Vulkan.Core10.Sampler (SamplerCreateInfo)
@@ -716,37 +709,28 @@ import Vulkan.CStruct.Extends (SomeStruct)
 import Vulkan.CStruct.Extends (SomeStruct(..))
 import Vulkan.Core10.Enums.StructureType (StructureType)
 import Vulkan.Extensions.Handles (TensorARM)
-import Vulkan.Extensions.Handles (TensorARM(..))
-import Vulkan.Extensions.VK_ARM_tensors (TensorViewCreateInfoARM)
 import Vulkan.Exception (VulkanException(..))
 import Vulkan.Core10.Enums.StructureType (StructureType(STRUCTURE_TYPE_BIND_HEAP_INFO_EXT))
 import Vulkan.Core10.Enums.StructureType (StructureType(STRUCTURE_TYPE_COMMAND_BUFFER_INHERITANCE_DESCRIPTOR_HEAP_INFO_EXT))
 import Vulkan.Core10.Enums.StructureType (StructureType(STRUCTURE_TYPE_DESCRIPTOR_SET_AND_BINDING_MAPPING_EXT))
 import Vulkan.Core10.Enums.StructureType (StructureType(STRUCTURE_TYPE_IMAGE_DESCRIPTOR_INFO_EXT))
-import Vulkan.Core10.Enums.StructureType (StructureType(STRUCTURE_TYPE_INDIRECT_COMMANDS_LAYOUT_PUSH_DATA_TOKEN_NV))
 import Vulkan.Core10.Enums.StructureType (StructureType(STRUCTURE_TYPE_OPAQUE_CAPTURE_DATA_CREATE_INFO_EXT))
 import Vulkan.Core10.Enums.StructureType (StructureType(STRUCTURE_TYPE_PHYSICAL_DEVICE_DESCRIPTOR_HEAP_FEATURES_EXT))
 import Vulkan.Core10.Enums.StructureType (StructureType(STRUCTURE_TYPE_PHYSICAL_DEVICE_DESCRIPTOR_HEAP_PROPERTIES_EXT))
-import Vulkan.Core10.Enums.StructureType (StructureType(STRUCTURE_TYPE_PHYSICAL_DEVICE_DESCRIPTOR_HEAP_TENSOR_PROPERTIES_ARM))
 import Vulkan.Core10.Enums.StructureType (StructureType(STRUCTURE_TYPE_PUSH_DATA_INFO_EXT))
 import Vulkan.Core10.Enums.StructureType (StructureType(STRUCTURE_TYPE_RESOURCE_DESCRIPTOR_INFO_EXT))
 import Vulkan.Core10.Enums.StructureType (StructureType(STRUCTURE_TYPE_SAMPLER_CUSTOM_BORDER_COLOR_INDEX_CREATE_INFO_EXT))
 import Vulkan.Core10.Enums.StructureType (StructureType(STRUCTURE_TYPE_SHADER_DESCRIPTOR_SET_AND_BINDING_MAPPING_INFO_EXT))
 import Vulkan.Core10.Enums.StructureType (StructureType(STRUCTURE_TYPE_SUBSAMPLED_IMAGE_FORMAT_PROPERTIES_EXT))
+import Vulkan.Core10.Enums.StructureType (StructureType(STRUCTURE_TYPE_TENSOR_VIEW_CREATE_INFO_ARM))
 import Vulkan.Core10.Enums.StructureType (StructureType(STRUCTURE_TYPE_TEXEL_BUFFER_DESCRIPTOR_INFO_EXT))
 import Vulkan.Core10.Enums.Result (Result(SUCCESS))
 import Vulkan.Extensions.VK_KHR_device_address_commands (DeviceAddressRangeKHR(..))
 import Vulkan.Extensions.VK_EXT_device_generated_commands (IndirectCommandsTokenTypeEXT(..))
-import Vulkan.Extensions.VK_NV_device_generated_commands (IndirectCommandsTokenTypeNV(..))
 import Vulkan.Extensions.VK_EXT_custom_border_color (SamplerCustomBorderColorCreateInfoEXT(..))
 import Vulkan.Extensions.VK_EXT_shader_object (ShaderCreateFlagBitsEXT(..))
 import Vulkan.Extensions.VK_EXT_shader_object (ShaderCreateFlagsEXT)
 import Vulkan.Extensions.Handles (TensorARM(..))
-import Vulkan.Extensions.VK_ARM_tensors (TensorCreateFlagBitsARM(..))
-import Vulkan.Extensions.VK_ARM_tensors (TensorCreateFlagsARM)
-import Vulkan.Extensions.VK_ARM_tensors (TensorViewCreateFlagBitsARM(..))
-import Vulkan.Extensions.VK_ARM_tensors (TensorViewCreateFlagsARM)
-import Vulkan.Extensions.VK_ARM_tensors (TensorViewCreateInfoARM(..))
 foreign import ccall
 #if !defined(SAFE_FOREIGN_CALLS)
   unsafe
@@ -944,16 +928,14 @@ foreign import ccall
 -- be returned instead.
 --
 -- Tensor descriptors using the same @type@ and written using a fully
--- identical 'Vulkan.Extensions.VK_ARM_tensors.TensorViewCreateInfoARM'
--- other than
--- 'Vulkan.Extensions.VK_ARM_tensors.TensorViewCreateInfoARM'::@tensor@,
--- where tensor was successfully created with
--- 'OpaqueCaptureDataCreateInfoEXT' with
--- 'Vulkan.Extensions.VK_ARM_tensors.TENSOR_CREATE_DESCRIPTOR_HEAP_CAPTURE_REPLAY_BIT_ARM'
+-- identical 'TensorViewCreateInfoARM' other than
+-- 'TensorViewCreateInfoARM'::@tensor@, where tensor was successfully
+-- created with 'OpaqueCaptureDataCreateInfoEXT' with
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkTensorCreateFlagBitsARM VK_TENSOR_CREATE_DESCRIPTOR_HEAP_CAPTURE_REPLAY_BIT_ARM>
 -- and a 'OpaqueCaptureDataCreateInfoEXT' with data captured via
--- 'getTensorOpaqueCaptureDataARM' from a tensor used previously, will
--- write a descriptor with the same bit pattern if possible; if the same
--- bit pattern cannot be generated,
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkGetTensorOpaqueCaptureDataARM vkGetTensorOpaqueCaptureDataARM>
+-- from a tensor used previously, will write a descriptor with the same bit
+-- pattern if possible; if the same bit pattern cannot be generated,
 -- 'Vulkan.Core10.Enums.Result.ERROR_INVALID_OPAQUE_CAPTURE_ADDRESS' will
 -- be returned instead.
 --
@@ -1786,8 +1768,8 @@ foreign import ccall
 -- descriptors around. Additionally, those first N bytes are the only bytes
 -- that will be accessed when the descriptor is accessed in the shader. N
 -- will never be larger than the applicable limits in
--- 'PhysicalDeviceDescriptorHeapTensorPropertiesARM' or
--- 'PhysicalDeviceDescriptorHeapPropertiesEXT'.
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPhysicalDeviceDescriptorHeapTensorPropertiesARM VkPhysicalDeviceDescriptorHeapTensorPropertiesARM>
+-- or 'PhysicalDeviceDescriptorHeapPropertiesEXT'.
 --
 -- Values returned by this function may be non power-of-two.
 --
@@ -1833,106 +1815,170 @@ getPhysicalDeviceDescriptorSizeEXT physicalDevice descriptorType = liftIO $ do
   pure $ (r)
 
 
-foreign import ccall
-#if !defined(SAFE_FOREIGN_CALLS)
-  unsafe
-#endif
-  "dynamic" mkVkGetTensorOpaqueCaptureDataARM
-  :: FunPtr (Ptr Device_T -> Word32 -> Ptr TensorARM -> Ptr HostAddressRangeEXT -> IO Result) -> Ptr Device_T -> Word32 -> Ptr TensorARM -> Ptr HostAddressRangeEXT -> IO Result
-
--- | vkGetTensorOpaqueCaptureDataARM - Get tensor opaque capture descriptor
--- data for descriptor heap replay
+-- | VkTensorViewCreateInfoARM - Structure specifying parameters of a newly
+-- created tensor view
+--
+-- = Description
+--
+-- If @tensor@ was created with the
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkTensorCreateFlagBitsARM VK_TENSOR_CREATE_MUTABLE_FORMAT_BIT_ARM>
+-- flag, @format@ /can/ be different from the tensor’s format, but if they
+-- are not equal they /must/ be /compatible/. Tensor format compatibility
+-- is defined in the
+-- <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#formats-compatibility-classes Format Compatibility Classes>
+-- section. Views of compatible formats will have the same mapping between
+-- element locations irrespective of the @format@, with only the
+-- interpretation of the bit pattern changing.
+--
+-- Values intended to be used with one view format /may/ not be exactly
+-- preserved when written or read through a different format. For example,
+-- an integer value that happens to have the bit pattern of a
+-- floating-point denorm or NaN /may/ be flushed or canonicalized when
+-- written or read through a view with a floating-point format. Similarly,
+-- a value written through a signed normalized format that has a bit
+-- pattern exactly equal to -2b /may/ be changed to -2b + 1 as described in
+-- <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#fundamentals-fixedfpconv Conversion from Normalized Fixed-Point to Floating-Point>.
 --
 -- == Valid Usage
 --
--- -   #VUID-vkGetTensorOpaqueCaptureDataARM-descriptorHeapCaptureReplay-11391#
---     The
---     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#features-descriptorHeapCaptureReplay descriptorHeapCaptureReplay>
+-- -   #VUID-VkTensorViewCreateInfoARM-tensor-09743# If @tensor@ was not
+--     created with
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkTensorCreateFlagBitsARM VK_TENSOR_CREATE_MUTABLE_FORMAT_BIT_ARM>
+--     flag, @format@ /must/ be identical to the @format@ used to create
+--     @tensor@
+--
+-- -   #VUID-VkTensorViewCreateInfoARM-tensor-09744# If @tensor@ was
+--     created with
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkTensorCreateFlagBitsARM VK_TENSOR_CREATE_MUTABLE_FORMAT_BIT_ARM>
+--     flag, @format@ /must/ be compatible with the @format@ used to create
+--     @tensor@, as defined in
+--     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#formats-compatibility-classes Format Compatibility Classes>
+--
+-- -   #VUID-VkTensorViewCreateInfoARM-flags-09745# If @flags@ includes
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkTensorViewCreateFlagBitsARM VK_TENSOR_VIEW_CREATE_DESCRIPTOR_BUFFER_CAPTURE_REPLAY_BIT_ARM>,
+--     the
+--     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#features-descriptorBufferCaptureReplay descriptorBufferCaptureReplay>
 --     feature /must/ be enabled
 --
--- -   #VUID-vkGetTensorOpaqueCaptureDataARM-size-11392# The @size@ member
---     of each element of @pDatas@ /must/ be equal to
---     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#limits-tensorCaptureReplayOpaqueDataSize tensorCaptureReplayOpaqueDataSize>
+-- -   #VUID-VkTensorViewCreateInfoARM-pNext-09746# If the @pNext@ chain
+--     includes a
+--     'Vulkan.Extensions.VK_EXT_descriptor_buffer.OpaqueCaptureDescriptorDataCreateInfoEXT'
+--     structure, @flags@ /must/ contain
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkTensorViewCreateFlagBitsARM VK_TENSOR_VIEW_CREATE_DESCRIPTOR_BUFFER_CAPTURE_REPLAY_BIT_ARM>
 --
--- -   #VUID-vkGetTensorOpaqueCaptureDataARM-device-11393# If @device@ was
---     created with multiple physical devices, then the
---     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#features-bufferDeviceAddressMultiDevice bufferDeviceAddressMultiDevice>
---     feature /must/ be enabled
+-- -   #VUID-VkTensorViewCreateInfoARM-usage-09747# The @usage@ flags of
+--     @tensor@ /must/ have at least one of the following bits set:
 --
--- -   #VUID-vkGetTensorOpaqueCaptureDataARM-pTensors-11394# Each element
---     of @pTensors@ /must/ have been created with
---     'Vulkan.Extensions.VK_ARM_tensors.TENSOR_CREATE_DESCRIPTOR_HEAP_CAPTURE_REPLAY_BIT_ARM'
---     set in
---     'Vulkan.Extensions.VK_ARM_tensors.TensorCreateInfoARM'::@flags@
+--     -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkTensorUsageFlagBitsARM VK_TENSOR_USAGE_SHADER_BIT_ARM>
+--
+--     -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkTensorUsageFlagBitsARM VK_TENSOR_USAGE_DATA_GRAPH_BIT_ARM>
+--
+-- -   #VUID-VkTensorViewCreateInfoARM-usage-09748# The tensor view’s
+--     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#resources-tensor-view-format-features format features>
+--     /must/ contain the format feature flags required by the @usage@
+--     flags of @tensor@ for @format@ as indicated in the
+--     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#format-feature-dependent-usage-flags>
+--     section
+--
+-- -   #VUID-VkTensorViewCreateInfoARM-tensor-09749# If @tensor@ is
+--     non-sparse then it /must/ be bound completely and contiguously to a
+--     single 'Vulkan.Core10.Handles.DeviceMemory' object
 --
 -- == Valid Usage (Implicit)
 --
--- -   #VUID-vkGetTensorOpaqueCaptureDataARM-device-parameter# @device@
---     /must/ be a valid 'Vulkan.Core10.Handles.Device' handle
+-- -   #VUID-VkTensorViewCreateInfoARM-sType-sType# @sType@ /must/ be
+--     'Vulkan.Core10.Enums.StructureType.STRUCTURE_TYPE_TENSOR_VIEW_CREATE_INFO_ARM'
 --
--- -   #VUID-vkGetTensorOpaqueCaptureDataARM-pTensors-parameter# @pTensors@
---     /must/ be a valid pointer to an array of @tensorCount@ valid
---     'Vulkan.Extensions.Handles.TensorARM' handles
+-- -   #VUID-VkTensorViewCreateInfoARM-pNext-pNext# @pNext@ /must/ be
+--     @NULL@ or a pointer to a valid instance of
+--     'Vulkan.Extensions.VK_EXT_descriptor_buffer.OpaqueCaptureDescriptorDataCreateInfoEXT'
 --
--- -   #VUID-vkGetTensorOpaqueCaptureDataARM-pDatas-parameter# @pDatas@
---     /must/ be a valid pointer to an array of @tensorCount@
---     'HostAddressRangeEXT' structures
+-- -   #VUID-VkTensorViewCreateInfoARM-sType-unique# The @sType@ value of
+--     each structure in the @pNext@ chain /must/ be unique
 --
--- -   #VUID-vkGetTensorOpaqueCaptureDataARM-tensorCount-arraylength#
---     @tensorCount@ /must/ be greater than @0@
+-- -   #VUID-VkTensorViewCreateInfoARM-flags-parameter# If @flags@ is not
+--     @0@, @flags@ /must/ be a valid combination of
+--     'TensorViewCreateFlagBitsARM' values
 --
--- -   #VUID-vkGetTensorOpaqueCaptureDataARM-pTensors-parent# Each element
---     of @pTensors@ /must/ have been created, allocated, or retrieved from
---     @device@
+-- -   #VUID-VkTensorViewCreateInfoARM-tensor-parameter# @tensor@ /must/ be
+--     a valid 'Vulkan.Extensions.Handles.TensorARM' handle
 --
--- == Return Codes
---
--- [<https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#fundamentals-successcodes Success>]
---
---     -   'Vulkan.Core10.Enums.Result.SUCCESS'
---
--- [<https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#fundamentals-errorcodes Failure>]
---
---     -   'Vulkan.Core10.Enums.Result.ERROR_OUT_OF_DEVICE_MEMORY'
---
---     -   'Vulkan.Core10.Enums.Result.ERROR_OUT_OF_HOST_MEMORY'
---
---     -   'Vulkan.Core10.Enums.Result.ERROR_UNKNOWN'
---
---     -   'Vulkan.Core10.Enums.Result.ERROR_VALIDATION_FAILED'
+-- -   #VUID-VkTensorViewCreateInfoARM-format-parameter# @format@ /must/ be
+--     a valid 'Vulkan.Core10.Enums.Format.Format' value
 --
 -- = See Also
 --
 -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_ARM_tensors VK_ARM_tensors>,
 -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_EXT_descriptor_heap VK_EXT_descriptor_heap>,
--- 'Vulkan.Core10.Handles.Device', 'HostAddressRangeEXT',
--- 'Vulkan.Extensions.Handles.TensorARM'
-getTensorOpaqueCaptureDataARM :: forall io
-                               . (MonadIO io)
-                              => -- | @device@ is the logical device that gets the data.
-                                 Device
-                              -> -- | @pTensors@ is a pointer to an array of
-                                 -- 'Vulkan.Extensions.Handles.TensorARM' objects to retrieve the opaque
-                                 -- capture data from.
-                                 ("tensors" ::: Vector TensorARM)
-                              -> io (("datas" ::: Vector HostAddressRangeEXT))
-getTensorOpaqueCaptureDataARM device tensors = liftIO . evalContT $ do
-  let vkGetTensorOpaqueCaptureDataARMPtr = pVkGetTensorOpaqueCaptureDataARM (case device of Device{deviceCmds} -> deviceCmds)
-  lift $ unless (vkGetTensorOpaqueCaptureDataARMPtr /= nullFunPtr) $
-    throwIO $ IOError Nothing InvalidArgument "" "The function pointer for vkGetTensorOpaqueCaptureDataARM is null" Nothing Nothing
-  let vkGetTensorOpaqueCaptureDataARM' = mkVkGetTensorOpaqueCaptureDataARM vkGetTensorOpaqueCaptureDataARMPtr
-  pPTensors <- ContT $ allocaBytes @TensorARM ((Data.Vector.length (tensors)) * 8)
-  lift $ Data.Vector.imapM_ (\i e -> poke (pPTensors `plusPtr` (8 * (i)) :: Ptr TensorARM) (e)) (tensors)
-  pPDatas <- ContT $ bracket (callocBytes @HostAddressRangeEXT ((fromIntegral ((fromIntegral (Data.Vector.length $ (tensors)) :: Word32))) * 16)) free
-  _ <- traverse (\i -> ContT $ pokeZeroCStruct (pPDatas `advancePtrBytes` (i * 16) :: Ptr HostAddressRangeEXT) . ($ ())) [0..(fromIntegral ((fromIntegral (Data.Vector.length $ (tensors)) :: Word32))) - 1]
-  r <- lift $ traceAroundEvent "vkGetTensorOpaqueCaptureDataARM" (vkGetTensorOpaqueCaptureDataARM'
-                                                                    (deviceHandle (device))
-                                                                    ((fromIntegral (Data.Vector.length $ (tensors)) :: Word32))
-                                                                    (pPTensors)
-                                                                    ((pPDatas)))
-  lift $ when (r < SUCCESS) (throwIO (VulkanException r))
-  pDatas <- lift $ generateM (fromIntegral ((fromIntegral (Data.Vector.length $ (tensors)) :: Word32))) (\i -> peekCStruct @HostAddressRangeEXT (((pPDatas) `advancePtrBytes` (16 * (i)) :: Ptr HostAddressRangeEXT)))
-  pure $ (pDatas)
+-- 'Vulkan.Core10.Enums.Format.Format', 'ResourceDescriptorDataEXT',
+-- 'Vulkan.Core10.Enums.StructureType.StructureType',
+-- 'Vulkan.Extensions.Handles.TensorARM', 'TensorViewCreateFlagsARM',
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkCreateTensorViewARM vkCreateTensorViewARM>
+data TensorViewCreateInfoARM (es :: [Type]) = TensorViewCreateInfoARM
+  { -- | @pNext@ is @NULL@ or a pointer to a structure extending this structure.
+    next :: Chain es
+  , -- | @flags@ is reserved for future use.
+    flags :: TensorViewCreateFlagsARM
+  , -- | @tensor@ is a 'Vulkan.Extensions.Handles.TensorARM' on which the view
+    -- will be created.
+    tensor :: TensorARM
+  , -- | @format@ is a 'Vulkan.Core10.Enums.Format.Format' describing the format
+    -- and type used to interpret elements in the tensor.
+    format :: Format
+  }
+  deriving (Typeable)
+#if defined(GENERIC_INSTANCES)
+deriving instance Generic (TensorViewCreateInfoARM (es :: [Type]))
+#endif
+deriving instance Show (Chain es) => Show (TensorViewCreateInfoARM es)
+
+instance Extensible TensorViewCreateInfoARM where
+  extensibleTypeName = "TensorViewCreateInfoARM"
+  setNext TensorViewCreateInfoARM{..} next' = TensorViewCreateInfoARM{next = next', ..}
+  getNext TensorViewCreateInfoARM{..} = next
+  extends :: forall e b proxy. Typeable e => proxy e -> (Extends TensorViewCreateInfoARM e => b) -> Maybe b
+  extends _ f
+    | Just Refl <- eqT @e @OpaqueCaptureDescriptorDataCreateInfoEXT = Just f
+    | otherwise = Nothing
+
+instance ( Extendss TensorViewCreateInfoARM es
+         , PokeChain es ) => ToCStruct (TensorViewCreateInfoARM es) where
+  withCStruct x f = allocaBytes 40 $ \p -> pokeCStruct p x (f p)
+  pokeCStruct p TensorViewCreateInfoARM{..} f = evalContT $ do
+    lift $ poke ((p `plusPtr` 0 :: Ptr StructureType)) (STRUCTURE_TYPE_TENSOR_VIEW_CREATE_INFO_ARM)
+    pNext'' <- fmap castPtr . ContT $ withChain (next)
+    lift $ poke ((p `plusPtr` 8 :: Ptr (Ptr ()))) pNext''
+    lift $ poke ((p `plusPtr` 16 :: Ptr TensorViewCreateFlagsARM)) (flags)
+    lift $ poke ((p `plusPtr` 24 :: Ptr TensorARM)) (tensor)
+    lift $ poke ((p `plusPtr` 32 :: Ptr Format)) (format)
+    lift $ f
+  cStructSize = 40
+  cStructAlignment = 8
+  pokeZeroCStruct p f = evalContT $ do
+    lift $ poke ((p `plusPtr` 0 :: Ptr StructureType)) (STRUCTURE_TYPE_TENSOR_VIEW_CREATE_INFO_ARM)
+    pNext' <- fmap castPtr . ContT $ withZeroChain @es
+    lift $ poke ((p `plusPtr` 8 :: Ptr (Ptr ()))) pNext'
+    lift $ poke ((p `plusPtr` 24 :: Ptr TensorARM)) (zero)
+    lift $ poke ((p `plusPtr` 32 :: Ptr Format)) (zero)
+    lift $ f
+
+instance ( Extendss TensorViewCreateInfoARM es
+         , PeekChain es ) => FromCStruct (TensorViewCreateInfoARM es) where
+  peekCStruct p = do
+    pNext <- peek @(Ptr ()) ((p `plusPtr` 8 :: Ptr (Ptr ())))
+    next <- peekChain (castPtr pNext)
+    flags <- peek @TensorViewCreateFlagsARM ((p `plusPtr` 16 :: Ptr TensorViewCreateFlagsARM))
+    tensor <- peek @TensorARM ((p `plusPtr` 24 :: Ptr TensorARM))
+    format <- peek @Format ((p `plusPtr` 32 :: Ptr Format))
+    pure $ TensorViewCreateInfoARM
+             next flags tensor format
+
+instance es ~ '[] => Zero (TensorViewCreateInfoARM es) where
+  zero = TensorViewCreateInfoARM
+           ()
+           zero
+           zero
+           zero
 
 
 -- | VkHostAddressRangeEXT - Structure specifying a host address range
@@ -1942,7 +1988,8 @@ getTensorOpaqueCaptureDataARM device tensors = liftIO . evalContT $ do
 -- = See Also
 --
 -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_EXT_descriptor_heap VK_EXT_descriptor_heap>,
--- 'getImageOpaqueCaptureDataEXT', 'getTensorOpaqueCaptureDataARM',
+-- 'getImageOpaqueCaptureDataEXT',
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkGetTensorOpaqueCaptureDataARM vkGetTensorOpaqueCaptureDataARM>,
 -- 'writeResourceDescriptorsEXT', 'writeSamplerDescriptorsEXT'
 data HostAddressRangeEXT = HostAddressRangeEXT
   { -- | @address@ is a host memory address.
@@ -2238,7 +2285,7 @@ instance Zero ImageDescriptorInfoEXT where
 --
 -- If @type@ is
 -- 'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_ACCELERATION_STRUCTURE_KHR',
--- 'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_ACCELERATION_STRUCTURE_NV',
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDescriptorType VK_DESCRIPTOR_TYPE_ACCELERATION_STRUCTURE_NV>,
 -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDescriptorType VK_DESCRIPTOR_TYPE_PARTITIONED_ACCELERATION_STRUCTURE_NV>,
 -- 'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_UNIFORM_BUFFER', or
 -- 'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_STORAGE_BUFFER',
@@ -2254,12 +2301,12 @@ instance Zero ImageDescriptorInfoEXT where
 --
 -- If @type@ is
 -- 'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_SAMPLED_IMAGE',
--- 'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_BLOCK_MATCH_IMAGE_QCOM',
--- 'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_SAMPLE_WEIGHT_IMAGE_QCOM',
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDescriptorType VK_DESCRIPTOR_TYPE_BLOCK_MATCH_IMAGE_QCOM>,
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDescriptorType VK_DESCRIPTOR_TYPE_SAMPLE_WEIGHT_IMAGE_QCOM>,
 -- 'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_STORAGE_IMAGE', or
 -- 'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_INPUT_ATTACHMENT',
 -- @data->pImage@ is used to construct the descriptor. If @type@ is
--- 'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_TENSOR_ARM',
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDescriptorType VK_DESCRIPTOR_TYPE_TENSOR_ARM>,
 -- @data->pTensorARM@ is used to construct the descriptor.
 --
 -- If the
@@ -2296,12 +2343,13 @@ instance Zero ImageDescriptorInfoEXT where
 --     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_STORAGE_IMAGE',
 --     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_UNIFORM_TEXEL_BUFFER',
 --     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_STORAGE_TEXEL_BUFFER',
---     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_SAMPLE_WEIGHT_IMAGE_QCOM',
---     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_BLOCK_MATCH_IMAGE_QCOM',
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDescriptorType VK_DESCRIPTOR_TYPE_SAMPLE_WEIGHT_IMAGE_QCOM>,
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDescriptorType VK_DESCRIPTOR_TYPE_BLOCK_MATCH_IMAGE_QCOM>,
 --     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_ACCELERATION_STRUCTURE_KHR',
---     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_ACCELERATION_STRUCTURE_NV',
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDescriptorType VK_DESCRIPTOR_TYPE_ACCELERATION_STRUCTURE_NV>,
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDescriptorType VK_DESCRIPTOR_TYPE_PARTITIONED_ACCELERATION_STRUCTURE_NV>,
---     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_TENSOR_ARM', or
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDescriptorType VK_DESCRIPTOR_TYPE_TENSOR_ARM>,
+--     or
 --     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_INPUT_ATTACHMENT'
 --
 -- -   #VUID-VkResourceDescriptorInfoEXT-None-11211# If the
@@ -2313,8 +2361,8 @@ instance Zero ImageDescriptorInfoEXT where
 --     @data->pImage@ /must/ not be @NULL@
 --
 -- -   #VUID-VkResourceDescriptorInfoEXT-type-11469# If @type@ is
---     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_SAMPLE_WEIGHT_IMAGE_QCOM',
---     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_BLOCK_MATCH_IMAGE_QCOM',
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDescriptorType VK_DESCRIPTOR_TYPE_SAMPLE_WEIGHT_IMAGE_QCOM>,
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDescriptorType VK_DESCRIPTOR_TYPE_BLOCK_MATCH_IMAGE_QCOM>,
 --     or
 --     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_INPUT_ATTACHMENT',
 --     @data->pImage@ /must/ not be @NULL@
@@ -2331,7 +2379,7 @@ instance Zero ImageDescriptorInfoEXT where
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#features-nullDescriptor nullDescriptor>
 --     feature is not enabled, and @type@ is
 --     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_ACCELERATION_STRUCTURE_KHR',
---     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_ACCELERATION_STRUCTURE_NV',
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDescriptorType VK_DESCRIPTOR_TYPE_ACCELERATION_STRUCTURE_NV>,
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDescriptorType VK_DESCRIPTOR_TYPE_PARTITIONED_ACCELERATION_STRUCTURE_NV>,
 --     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_UNIFORM_BUFFER',
 --     or
@@ -2341,7 +2389,7 @@ instance Zero ImageDescriptorInfoEXT where
 -- -   #VUID-VkResourceDescriptorInfoEXT-None-11457# If the
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#features-nullDescriptor nullDescriptor>
 --     feature is not enabled, and @type@ is
---     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_TENSOR_ARM',
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDescriptorType VK_DESCRIPTOR_TYPE_TENSOR_ARM>,
 --     @data->pTensorARM@ /must/ not be @NULL@
 --
 -- -   #VUID-VkResourceDescriptorInfoEXT-type-12349# If @type@ is
@@ -2367,7 +2415,7 @@ instance Zero ImageDescriptorInfoEXT where
 --
 --     -   'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_ACCELERATION_STRUCTURE_KHR'
 --
---     -   'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_ACCELERATION_STRUCTURE_NV'
+--     -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDescriptorType VK_DESCRIPTOR_TYPE_ACCELERATION_STRUCTURE_NV>
 --
 --     -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDescriptorType VK_DESCRIPTOR_TYPE_PARTITIONED_ACCELERATION_STRUCTURE_NV>
 --
@@ -2392,8 +2440,8 @@ instance Zero ImageDescriptorInfoEXT where
 --     'Vulkan.Core10.Enums.ObjectType.OBJECT_TYPE_UNKNOWN'
 --
 -- -   #VUID-VkResourceDescriptorInfoEXT-type-11422# If @type@ is
---     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_SAMPLE_WEIGHT_IMAGE_QCOM',
---     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_BLOCK_MATCH_IMAGE_QCOM',
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDescriptorType VK_DESCRIPTOR_TYPE_SAMPLE_WEIGHT_IMAGE_QCOM>,
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDescriptorType VK_DESCRIPTOR_TYPE_BLOCK_MATCH_IMAGE_QCOM>,
 --     or
 --     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_INPUT_ATTACHMENT',
 --     @data.pImage->pView->image@ /must/ not have been created with an
@@ -2449,21 +2497,21 @@ instance Zero ImageDescriptorInfoEXT where
 --     usage flag
 --
 -- -   #VUID-VkResourceDescriptorInfoEXT-type-12498# If @type@ is
---     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_SAMPLE_WEIGHT_IMAGE_QCOM'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDescriptorType VK_DESCRIPTOR_TYPE_SAMPLE_WEIGHT_IMAGE_QCOM>
 --     and @data.pImage@ is not @NULL@, the
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#resources-image-inherited-usage effective usage>
 --     of the 'Vulkan.Core10.ImageView.ImageViewCreateInfo' /must/ include
 --     the
---     'Vulkan.Core10.Enums.ImageUsageFlagBits.IMAGE_USAGE_SAMPLE_WEIGHT_BIT_QCOM'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImageUsageFlagBits VK_IMAGE_USAGE_SAMPLE_WEIGHT_BIT_QCOM>
 --     usage flag
 --
 -- -   #VUID-VkResourceDescriptorInfoEXT-type-12499# If @type@ is
---     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_BLOCK_MATCH_IMAGE_QCOM'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDescriptorType VK_DESCRIPTOR_TYPE_BLOCK_MATCH_IMAGE_QCOM>
 --     and @data.pImage@ is not @NULL@, the
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#resources-image-inherited-usage effective usage>
 --     of the 'Vulkan.Core10.ImageView.ImageViewCreateInfo' /must/ include
 --     the
---     'Vulkan.Core10.Enums.ImageUsageFlagBits.IMAGE_USAGE_SAMPLE_BLOCK_MATCH_BIT_QCOM'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImageUsageFlagBits VK_IMAGE_USAGE_SAMPLE_BLOCK_MATCH_BIT_QCOM>
 --     usage flag
 --
 -- -   #VUID-VkResourceDescriptorInfoEXT-type-11461# If @type@ is
@@ -2520,15 +2568,15 @@ instance Zero ImageDescriptorInfoEXT where
 --     acceleration structure
 --
 -- -   #VUID-VkResourceDescriptorInfoEXT-type-11467# If @type@ is
---     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_ACCELERATION_STRUCTURE_NV'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDescriptorType VK_DESCRIPTOR_TYPE_ACCELERATION_STRUCTURE_NV>
 --     and @data.pAddressRange@ is not @NULL@,
 --     @data.pAddressRange->address@ /must/ be an acceleration structure
 --     handle retrieved from a
 --     'Vulkan.Extensions.Handles.AccelerationStructureNV' object via
---     'Vulkan.Extensions.VK_NV_ray_tracing.getAccelerationStructureHandleNV'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkGetAccelerationStructureHandleNV vkGetAccelerationStructureHandleNV>
 --
 -- -   #VUID-VkResourceDescriptorInfoEXT-type-11468# If @type@ is
---     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_ACCELERATION_STRUCTURE_NV'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDescriptorType VK_DESCRIPTOR_TYPE_ACCELERATION_STRUCTURE_NV>
 --     and @data.pAddressRange@ is not @NULL@, @data.pAddressRange->size@
 --     /must/ be 0
 --
@@ -2551,9 +2599,9 @@ instance Zero ImageDescriptorInfoEXT where
 --     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_SAMPLED_IMAGE',
 --     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_STORAGE_IMAGE',
 --     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_INPUT_ATTACHMENT',
---     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_BLOCK_MATCH_IMAGE_QCOM',
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDescriptorType VK_DESCRIPTOR_TYPE_BLOCK_MATCH_IMAGE_QCOM>,
 --     or
---     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_SAMPLE_WEIGHT_IMAGE_QCOM',
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDescriptorType VK_DESCRIPTOR_TYPE_SAMPLE_WEIGHT_IMAGE_QCOM>,
 --     and if @pImage@ is not @NULL@, the @pImage@ member of @data@ /must/
 --     be a valid pointer to a valid 'ImageDescriptorInfoEXT' structure
 --
@@ -2577,10 +2625,10 @@ instance Zero ImageDescriptorInfoEXT where
 --     structure
 --
 -- -   #VUID-VkResourceDescriptorInfoEXT-pTensorARM-parameter# If @type@ is
---     'Vulkan.Core10.Enums.DescriptorType.DESCRIPTOR_TYPE_TENSOR_ARM', and
---     if @pTensorARM@ is not @NULL@, the @pTensorARM@ member of @data@
---     /must/ be a valid pointer to a valid
---     'Vulkan.Extensions.VK_ARM_tensors.TensorViewCreateInfoARM' structure
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDescriptorType VK_DESCRIPTOR_TYPE_TENSOR_ARM>,
+--     and if @pTensorARM@ is not @NULL@, the @pTensorARM@ member of @data@
+--     /must/ be a valid pointer to a valid 'TensorViewCreateInfoARM'
+--     structure
 --
 -- = See Also
 --
@@ -2727,7 +2775,7 @@ instance Zero BindHeapInfoEXT where
 --
 -- -   #VUID-VkPushDataInfoEXT-pNext-pNext# @pNext@ /must/ be @NULL@ or a
 --     pointer to a valid instance of
---     'Vulkan.Extensions.VK_NV_push_constant_bank.PushConstantBankInfoNV'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPushConstantBankInfoNV VkPushConstantBankInfoNV>
 --
 -- -   #VUID-VkPushDataInfoEXT-sType-unique# The @sType@ value of each
 --     structure in the @pNext@ chain /must/ be unique
@@ -2761,7 +2809,6 @@ instance Extensible PushDataInfoEXT where
   getNext PushDataInfoEXT{..} = next
   extends :: forall e b proxy. Typeable e => proxy e -> (Extends PushDataInfoEXT e => b) -> Maybe b
   extends _ f
-    | Just Refl <- eqT @e @PushConstantBankInfoNV = Just f
     | otherwise = Nothing
 
 instance ( Extendss PushDataInfoEXT es
@@ -4219,7 +4266,7 @@ instance Zero DescriptorMappingSourceIndirectAddressEXT where
 --
 -- -   #VUID-VkDescriptorSetAndBindingMappingEXT-pNext-pNext# @pNext@
 --     /must/ be @NULL@ or a pointer to a valid instance of
---     'Vulkan.Extensions.VK_NV_push_constant_bank.PushConstantBankInfoNV'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPushConstantBankInfoNV VkPushConstantBankInfoNV>
 --
 -- -   #VUID-VkDescriptorSetAndBindingMappingEXT-sType-unique# The @sType@
 --     value of each structure in the @pNext@ chain /must/ be unique
@@ -4301,7 +4348,6 @@ instance Extensible DescriptorSetAndBindingMappingEXT where
   getNext DescriptorSetAndBindingMappingEXT{..} = next
   extends :: forall e b proxy. Typeable e => proxy e -> (Extends DescriptorSetAndBindingMappingEXT e => b) -> Maybe b
   extends _ f
-    | Just Refl <- eqT @e @PushConstantBankInfoNV = Just f
     | otherwise = Nothing
 
 instance ( Extendss DescriptorSetAndBindingMappingEXT es
@@ -4522,12 +4568,13 @@ instance Zero SamplerCustomBorderColorIndexCreateInfoEXT where
 -- 'Vulkan.Core10.Enums.Result.ERROR_INVALID_OPAQUE_CAPTURE_ADDRESS'.
 --
 -- When a tensor is created with
--- 'Vulkan.Extensions.VK_ARM_tensors.TENSOR_CREATE_DESCRIPTOR_HEAP_CAPTURE_REPLAY_BIT_ARM'
--- set in 'Vulkan.Extensions.VK_ARM_tensors.TensorCreateInfoARM'::@flags@,
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkTensorCreateFlagBitsARM VK_TENSOR_CREATE_DESCRIPTOR_HEAP_CAPTURE_REPLAY_BIT_ARM>
+-- set in
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkTensorCreateInfoARM VkTensorCreateInfoARM>::@flags@,
 -- if the @pNext@ chain of
--- 'Vulkan.Extensions.VK_ARM_tensors.TensorCreateInfoARM' includes this
--- structure, and @pData@ is not @NULL@, the implementation will attempt to
--- recreate the tensor such that descriptors written with
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkTensorCreateInfoARM VkTensorCreateInfoARM>
+-- includes this structure, and @pData@ is not @NULL@, the implementation
+-- will attempt to recreate the tensor such that descriptors written with
 -- 'writeResourceDescriptorsEXT' will be reproduced with the same bit
 -- pattern as during capture if possible. If the implementation is unable
 -- to recreate the tensor based on this data, tensor creation will fail and
@@ -4553,7 +4600,7 @@ instance Zero SamplerCustomBorderColorIndexCreateInfoEXT where
 --
 --     -   'Vulkan.Core10.Image.ImageCreateInfo'
 --
---     -   'Vulkan.Extensions.VK_ARM_tensors.TensorCreateInfoARM'
+--     -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkTensorCreateInfoARM VkTensorCreateInfoARM>
 --
 -- = See Also
 --
@@ -4597,99 +4644,6 @@ instance FromCStruct OpaqueCaptureDataCreateInfoEXT where
 instance Zero OpaqueCaptureDataCreateInfoEXT where
   zero = OpaqueCaptureDataCreateInfoEXT
            Nothing
-
-
--- | VkIndirectCommandsLayoutPushDataTokenNV - Struct specifying the details
--- of an indirect push data command layout token
---
--- = Description
---
--- If this structure is in the @pNext@ chain of
--- 'Vulkan.Extensions.VK_NV_device_generated_commands.IndirectCommandsLayoutTokenNV',
--- and
--- 'Vulkan.Extensions.VK_NV_device_generated_commands.IndirectCommandsLayoutTokenNV'::@tokenType@
--- is set to
--- 'Vulkan.Extensions.VK_NV_device_generated_commands.INDIRECT_COMMANDS_TOKEN_TYPE_PUSH_DATA_NV',
--- this structure defines a push data command layout token.
---
--- If this structure is not provided, it is equivalent to setting
--- @pushDataOffset@ and @pushDataSize@ to 0.
---
--- == Valid Usage
---
--- -   #VUID-VkIndirectCommandsLayoutPushDataTokenNV-pushDataOffset-11335#
---     The sum of @pushDataOffset@ and @pushDataSize@ /must/ be less than
---     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#limits-maxPushDataSize maxPushDataSize>
---
--- -   #VUID-VkIndirectCommandsLayoutPushDataTokenNV-pushDataOffset-11420#
---     @pushDataOffset@ /must/ be a multiple of 4
---
--- -   #VUID-VkIndirectCommandsLayoutPushDataTokenNV-pushDataSize-11421#
---     @pushDataSize@ /must/ be a multiple of 4
---
--- == Valid Usage (Implicit)
---
--- -   #VUID-VkIndirectCommandsLayoutPushDataTokenNV-sType-sType# @sType@
---     /must/ be
---     'Vulkan.Core10.Enums.StructureType.STRUCTURE_TYPE_INDIRECT_COMMANDS_LAYOUT_PUSH_DATA_TOKEN_NV'
---
--- == Structure Chaining
---
--- [<https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#fundamentals-validusage-pNext Extends the structure>]
---
---     -   'Vulkan.Extensions.VK_NV_device_generated_commands.IndirectCommandsLayoutTokenNV'
---
--- = See Also
---
--- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_EXT_descriptor_heap VK_EXT_descriptor_heap>,
--- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_NV_device_generated_commands VK_NV_device_generated_commands>,
--- 'Vulkan.Core10.Enums.StructureType.StructureType'
-data IndirectCommandsLayoutPushDataTokenNV = IndirectCommandsLayoutPushDataTokenNV
-  { -- | @pushDataOffset@ is the offset used for the push data command.
-    pushDataOffset :: Word32
-  , -- | @pushDataSize@ is the size used for the push data command.
-    pushDataSize :: Word32
-  }
-  deriving (Typeable, Eq)
-#if defined(GENERIC_INSTANCES)
-deriving instance Generic (IndirectCommandsLayoutPushDataTokenNV)
-#endif
-deriving instance Show IndirectCommandsLayoutPushDataTokenNV
-
-instance ToCStruct IndirectCommandsLayoutPushDataTokenNV where
-  withCStruct x f = allocaBytes 24 $ \p -> pokeCStruct p x (f p)
-  pokeCStruct p IndirectCommandsLayoutPushDataTokenNV{..} f = do
-    poke ((p `plusPtr` 0 :: Ptr StructureType)) (STRUCTURE_TYPE_INDIRECT_COMMANDS_LAYOUT_PUSH_DATA_TOKEN_NV)
-    poke ((p `plusPtr` 8 :: Ptr (Ptr ()))) (nullPtr)
-    poke ((p `plusPtr` 16 :: Ptr Word32)) (pushDataOffset)
-    poke ((p `plusPtr` 20 :: Ptr Word32)) (pushDataSize)
-    f
-  cStructSize = 24
-  cStructAlignment = 8
-  pokeZeroCStruct p f = do
-    poke ((p `plusPtr` 0 :: Ptr StructureType)) (STRUCTURE_TYPE_INDIRECT_COMMANDS_LAYOUT_PUSH_DATA_TOKEN_NV)
-    poke ((p `plusPtr` 8 :: Ptr (Ptr ()))) (nullPtr)
-    poke ((p `plusPtr` 16 :: Ptr Word32)) (zero)
-    poke ((p `plusPtr` 20 :: Ptr Word32)) (zero)
-    f
-
-instance FromCStruct IndirectCommandsLayoutPushDataTokenNV where
-  peekCStruct p = do
-    pushDataOffset <- peek @Word32 ((p `plusPtr` 16 :: Ptr Word32))
-    pushDataSize <- peek @Word32 ((p `plusPtr` 20 :: Ptr Word32))
-    pure $ IndirectCommandsLayoutPushDataTokenNV
-             pushDataOffset pushDataSize
-
-instance Storable IndirectCommandsLayoutPushDataTokenNV where
-  sizeOf ~_ = 24
-  alignment ~_ = 8
-  peek = peekCStruct
-  poke ptr poked = pokeCStruct ptr poked (pure ())
-
-instance Zero IndirectCommandsLayoutPushDataTokenNV where
-  zero = IndirectCommandsLayoutPushDataTokenNV
-           zero
-           zero
 
 
 -- | VkSubsampledImageFormatPropertiesEXT - Structure specifying image
@@ -5188,94 +5142,6 @@ instance Zero CommandBufferInheritanceDescriptorHeapInfoEXT where
            Nothing
 
 
--- | VkPhysicalDeviceDescriptorHeapTensorPropertiesARM - Structure describing
--- descriptor heap tensor properties supported by an implementation
---
--- = Description
---
--- If the 'PhysicalDeviceDescriptorHeapTensorPropertiesARM' structure is
--- included in the @pNext@ chain of the
--- 'Vulkan.Core11.Promoted_From_VK_KHR_get_physical_device_properties2.PhysicalDeviceProperties2'
--- structure passed to
--- 'Vulkan.Core11.Promoted_From_VK_KHR_get_physical_device_properties2.getPhysicalDeviceProperties2',
--- it is filled in with each corresponding implementation-dependent
--- property.
---
--- == Structure Chaining
---
--- [<https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#fundamentals-validusage-pNext Extends the structure>]
---
---     -   'Vulkan.Core11.Promoted_From_VK_KHR_get_physical_device_properties2.PhysicalDeviceProperties2'
---
--- = See Also
---
--- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_ARM_tensors VK_ARM_tensors>,
--- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_EXT_descriptor_heap VK_EXT_descriptor_heap>,
--- 'Vulkan.Core10.FundamentalTypes.DeviceSize',
--- 'Vulkan.Core10.Enums.StructureType.StructureType'
-data PhysicalDeviceDescriptorHeapTensorPropertiesARM = PhysicalDeviceDescriptorHeapTensorPropertiesARM
-  { -- | #limits-tensorDescriptorSize# @tensorDescriptorSize@ specifies the
-    -- maximum size of tensor descriptors written by
-    -- 'writeResourceDescriptorsEXT'.
-    tensorDescriptorSize :: DeviceSize
-  , -- | #limits-tensorDescriptorAlignment# @tensorDescriptorAlignment@ specifies
-    -- the required alignment of tensor descriptors within a resource heap. It
-    -- must be a power-of-two value, and less than or equal to
-    -- @tensorDescriptorSize@.
-    tensorDescriptorAlignment :: DeviceSize
-  , -- | #limits-tensorCaptureReplayOpaqueDataSize#
-    -- @tensorCaptureReplayOpaqueDataSize@ specifies the size of the opaque
-    -- capture\/replay data for an tensor.
-    tensorCaptureReplayOpaqueDataSize :: Word64
-  }
-  deriving (Typeable, Eq)
-#if defined(GENERIC_INSTANCES)
-deriving instance Generic (PhysicalDeviceDescriptorHeapTensorPropertiesARM)
-#endif
-deriving instance Show PhysicalDeviceDescriptorHeapTensorPropertiesARM
-
-instance ToCStruct PhysicalDeviceDescriptorHeapTensorPropertiesARM where
-  withCStruct x f = allocaBytes 40 $ \p -> pokeCStruct p x (f p)
-  pokeCStruct p PhysicalDeviceDescriptorHeapTensorPropertiesARM{..} f = do
-    poke ((p `plusPtr` 0 :: Ptr StructureType)) (STRUCTURE_TYPE_PHYSICAL_DEVICE_DESCRIPTOR_HEAP_TENSOR_PROPERTIES_ARM)
-    poke ((p `plusPtr` 8 :: Ptr (Ptr ()))) (nullPtr)
-    poke ((p `plusPtr` 16 :: Ptr DeviceSize)) (tensorDescriptorSize)
-    poke ((p `plusPtr` 24 :: Ptr DeviceSize)) (tensorDescriptorAlignment)
-    poke ((p `plusPtr` 32 :: Ptr CSize)) (CSize (tensorCaptureReplayOpaqueDataSize))
-    f
-  cStructSize = 40
-  cStructAlignment = 8
-  pokeZeroCStruct p f = do
-    poke ((p `plusPtr` 0 :: Ptr StructureType)) (STRUCTURE_TYPE_PHYSICAL_DEVICE_DESCRIPTOR_HEAP_TENSOR_PROPERTIES_ARM)
-    poke ((p `plusPtr` 8 :: Ptr (Ptr ()))) (nullPtr)
-    poke ((p `plusPtr` 16 :: Ptr DeviceSize)) (zero)
-    poke ((p `plusPtr` 24 :: Ptr DeviceSize)) (zero)
-    poke ((p `plusPtr` 32 :: Ptr CSize)) (CSize (zero))
-    f
-
-instance FromCStruct PhysicalDeviceDescriptorHeapTensorPropertiesARM where
-  peekCStruct p = do
-    tensorDescriptorSize <- peek @DeviceSize ((p `plusPtr` 16 :: Ptr DeviceSize))
-    tensorDescriptorAlignment <- peek @DeviceSize ((p `plusPtr` 24 :: Ptr DeviceSize))
-    tensorCaptureReplayOpaqueDataSize <- peek @CSize ((p `plusPtr` 32 :: Ptr CSize))
-    pure $ PhysicalDeviceDescriptorHeapTensorPropertiesARM
-             tensorDescriptorSize
-             tensorDescriptorAlignment
-             (coerce @CSize @Word64 tensorCaptureReplayOpaqueDataSize)
-
-instance Storable PhysicalDeviceDescriptorHeapTensorPropertiesARM where
-  sizeOf ~_ = 40
-  alignment ~_ = 8
-  peek = peekCStruct
-  poke ptr poked = pokeCStruct ptr poked (pure ())
-
-instance Zero PhysicalDeviceDescriptorHeapTensorPropertiesARM where
-  zero = PhysicalDeviceDescriptorHeapTensorPropertiesARM
-           zero
-           zero
-           zero
-
-
 data ResourceDescriptorDataEXT
   = AnImage (Maybe ImageDescriptorInfoEXT)
   | ATexelBuffer (Maybe TexelBufferDescriptorInfoEXT)
@@ -5353,6 +5219,53 @@ instance ToCStruct DescriptorMappingSourceDataEXT where
 instance Zero DescriptorMappingSourceDataEXT where
   zero = IndirectIndex zero
 
+
+type TensorViewCreateFlagsARM = TensorViewCreateFlagBitsARM
+
+-- | VkTensorViewCreateFlagBitsARM - Bitmask specifying additional parameters
+-- of an tensor view
+--
+-- = Description
+--
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkTensorViewCreateFlagBitsARM VK_TENSOR_VIEW_CREATE_DESCRIPTOR_BUFFER_CAPTURE_REPLAY_BIT_ARM>
+--     specifies that the tensor view /can/ be used with descriptor buffers
+--     when capturing and replaying (e.g. for trace capture and replay),
+--     see
+--     'Vulkan.Extensions.VK_EXT_descriptor_buffer.OpaqueCaptureDescriptorDataCreateInfoEXT'
+--     for more detail.
+--
+-- = See Also
+--
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_ARM_tensors VK_ARM_tensors>,
+-- 'TensorViewCreateFlagsARM'
+newtype TensorViewCreateFlagBitsARM = TensorViewCreateFlagBitsARM Flags64
+  deriving newtype (Eq, Ord, Storable, Zero, Bits, FiniteBits)
+
+conNameTensorViewCreateFlagBitsARM :: String
+conNameTensorViewCreateFlagBitsARM = "TensorViewCreateFlagBitsARM"
+
+enumPrefixTensorViewCreateFlagBitsARM :: String
+enumPrefixTensorViewCreateFlagBitsARM = ""
+
+showTableTensorViewCreateFlagBitsARM :: [(TensorViewCreateFlagBitsARM, String)]
+showTableTensorViewCreateFlagBitsARM = []
+
+instance Show TensorViewCreateFlagBitsARM where
+  showsPrec =
+    enumShowsPrec
+      enumPrefixTensorViewCreateFlagBitsARM
+      showTableTensorViewCreateFlagBitsARM
+      conNameTensorViewCreateFlagBitsARM
+      (\(TensorViewCreateFlagBitsARM x) -> x)
+      (\x -> showString "0x" . showHex x)
+
+instance Read TensorViewCreateFlagBitsARM where
+  readPrec =
+    enumReadPrec
+      enumPrefixTensorViewCreateFlagBitsARM
+      showTableTensorViewCreateFlagBitsARM
+      conNameTensorViewCreateFlagBitsARM
+      TensorViewCreateFlagBitsARM
 
 -- | VkDescriptorMappingSourceEXT - Specifies the mapping source for a shader
 -- binding
@@ -5574,8 +5487,8 @@ type SpirvResourceTypeFlagsEXT = SpirvResourceTypeFlagBitsEXT
 -- -   'SPIRV_RESOURCE_TYPE_ACCELERATION_STRUCTURE_BIT_EXT' specifies
 --     @OpTypeAccelerationStructureKHR@ variables
 --
--- -   'SPIRV_RESOURCE_TYPE_TENSOR_BIT_ARM' specifies @OpTypeTensorARM@
---     variables
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkSpirvResourceTypeFlagBitsEXT VK_SPIRV_RESOURCE_TYPE_TENSOR_BIT_ARM>
+--     specifies @OpTypeTensorARM@ variables
 --
 -- = See Also
 --
@@ -5610,9 +5523,6 @@ pattern SPIRV_RESOURCE_TYPE_READ_ONLY_STORAGE_BUFFER_BIT_EXT = SpirvResourceType
 
 -- No documentation found for Nested "VkSpirvResourceTypeFlagBitsEXT" "VK_SPIRV_RESOURCE_TYPE_READ_WRITE_STORAGE_BUFFER_BIT_EXT"
 pattern SPIRV_RESOURCE_TYPE_READ_WRITE_STORAGE_BUFFER_BIT_EXT = SpirvResourceTypeFlagBitsEXT 0x00000080
-
--- No documentation found for Nested "VkSpirvResourceTypeFlagBitsEXT" "VK_SPIRV_RESOURCE_TYPE_TENSOR_BIT_ARM"
-pattern SPIRV_RESOURCE_TYPE_TENSOR_BIT_ARM = SpirvResourceTypeFlagBitsEXT 0x00000200
 
 -- No documentation found for Nested "VkSpirvResourceTypeFlagBitsEXT" "VK_SPIRV_RESOURCE_TYPE_ACCELERATION_STRUCTURE_BIT_EXT"
 pattern SPIRV_RESOURCE_TYPE_ACCELERATION_STRUCTURE_BIT_EXT = SpirvResourceTypeFlagBitsEXT 0x00000100
@@ -5660,10 +5570,6 @@ showTableSpirvResourceTypeFlagBitsEXT =
   ,
     ( SPIRV_RESOURCE_TYPE_READ_WRITE_STORAGE_BUFFER_BIT_EXT
     , "READ_WRITE_STORAGE_BUFFER_BIT_EXT"
-    )
-  ,
-    ( SPIRV_RESOURCE_TYPE_TENSOR_BIT_ARM
-    , "TENSOR_BIT_ARM"
     )
   ,
     ( SPIRV_RESOURCE_TYPE_ACCELERATION_STRUCTURE_BIT_EXT

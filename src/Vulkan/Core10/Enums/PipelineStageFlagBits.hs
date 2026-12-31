@@ -58,7 +58,7 @@ type PipelineStageFlags = PipelineStageFlagBits
 --     pipeline where @VkDrawIndirect*@ \/ @VkDispatchIndirect*@ \/
 --     @VkTraceRaysIndirect*@ data structures are consumed. This stage also
 --     includes reading commands written by
---     'Vulkan.Extensions.VK_NV_device_generated_commands.cmdExecuteGeneratedCommandsNV'.
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkCmdExecuteGeneratedCommandsNV vkCmdExecuteGeneratedCommandsNV>.
 --     This stage also includes reading commands written by
 --     'Vulkan.Extensions.VK_EXT_device_generated_commands.cmdExecuteGeneratedCommandsEXT'.
 --
@@ -139,9 +139,9 @@ type PipelineStageFlags = PipelineStageFlagBits
 --
 -- -   'PIPELINE_STAGE_ACCELERATION_STRUCTURE_BUILD_BIT_KHR' specifies the
 --     execution of
---     'Vulkan.Extensions.VK_NV_ray_tracing.cmdBuildAccelerationStructureNV',
---     'Vulkan.Extensions.VK_NV_ray_tracing.cmdCopyAccelerationStructureNV',
---     'Vulkan.Extensions.VK_NV_ray_tracing.cmdWriteAccelerationStructuresPropertiesNV'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkCmdBuildAccelerationStructureNV vkCmdBuildAccelerationStructureNV>,
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkCmdCopyAccelerationStructureNV vkCmdCopyAccelerationStructureNV>,
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkCmdWriteAccelerationStructuresPropertiesNV vkCmdWriteAccelerationStructuresPropertiesNV>
 --     ,
 --     'Vulkan.Extensions.VK_KHR_acceleration_structure.cmdBuildAccelerationStructuresKHR',
 --     'Vulkan.Extensions.VK_KHR_acceleration_structure.cmdBuildAccelerationStructuresIndirectKHR',
@@ -153,8 +153,9 @@ type PipelineStageFlags = PipelineStageFlagBits
 --
 -- -   'PIPELINE_STAGE_RAY_TRACING_SHADER_BIT_KHR' specifies the execution
 --     of the ray tracing shader stages, via
---     'Vulkan.Extensions.VK_NV_ray_tracing.cmdTraceRaysNV' ,
---     'Vulkan.Extensions.VK_KHR_ray_tracing_pipeline.cmdTraceRaysKHR', or
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkCmdTraceRaysNV vkCmdTraceRaysNV>
+--     , 'Vulkan.Extensions.VK_KHR_ray_tracing_pipeline.cmdTraceRaysKHR',
+--     or
 --     'Vulkan.Extensions.VK_KHR_ray_tracing_pipeline.cmdTraceRaysIndirectKHR'
 --
 -- -   'Vulkan.Core13.Enums.PipelineStageFlags2.PIPELINE_STAGE_2_MEMORY_DECOMPRESSION_BIT_EXT'
@@ -209,10 +210,10 @@ type PipelineStageFlags = PipelineStageFlagBits
 --     the pipeline where vertex attribute output values are written to the
 --     transform feedback buffers.
 --
--- -   'Vulkan.Extensions.VK_NV_device_generated_commands.PIPELINE_STAGE_COMMAND_PREPROCESS_BIT_NV'
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPipelineStageFlagBits VK_PIPELINE_STAGE_COMMAND_PREPROCESS_BIT_NV>
 --     specifies the stage of the pipeline where device-side preprocessing
 --     for generated commands via
---     'Vulkan.Extensions.VK_NV_device_generated_commands.cmdPreprocessGeneratedCommandsNV'
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkCmdPreprocessGeneratedCommandsNV vkCmdPreprocessGeneratedCommandsNV>
 --     is handled.
 --
 -- -   'PIPELINE_STAGE_COMMAND_PREPROCESS_BIT_EXT' specifies the stage of
@@ -248,9 +249,9 @@ type PipelineStageFlags = PipelineStageFlagBits
 -- = See Also
 --
 -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_VERSION_1_0 VK_VERSION_1_0>,
--- 'Vulkan.Extensions.VK_NV_device_diagnostic_checkpoints.CheckpointDataNV',
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkCheckpointDataNV VkCheckpointDataNV>,
 -- 'PipelineStageFlags',
--- 'Vulkan.Extensions.VK_AMD_buffer_marker.cmdWriteBufferMarkerAMD',
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkCmdWriteBufferMarkerAMD vkCmdWriteBufferMarkerAMD>,
 -- 'Vulkan.Core10.CommandBufferBuilding.cmdWriteTimestamp'
 newtype PipelineStageFlagBits = PipelineStageFlagBits Flags
   deriving newtype (Eq, Ord, Storable, Zero, Bits, FiniteBits)

@@ -169,9 +169,9 @@
 --     'Vulkan.Core10.ImageView.ImageViewCreateInfo',
 --     'Vulkan.Core10.Sampler.SamplerCreateInfo',
 --     'Vulkan.Extensions.VK_KHR_acceleration_structure.AccelerationStructureCreateInfoKHR',
---     'Vulkan.Extensions.VK_NV_ray_tracing.AccelerationStructureCreateInfoNV',
---     'Vulkan.Extensions.VK_ARM_tensors.TensorCreateInfoARM',
---     'Vulkan.Extensions.VK_ARM_tensors.TensorViewCreateInfoARM',
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccelerationStructureCreateInfoNV VkAccelerationStructureCreateInfoNV>,
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkTensorCreateInfoARM VkTensorCreateInfoARM>,
+--     'Vulkan.Extensions.VK_EXT_descriptor_heap.TensorViewCreateInfoARM',
 --     'Vulkan.Extensions.VK_KHR_device_address_commands.AccelerationStructureCreateInfo2KHR':
 --
 --     -   'OpaqueCaptureDescriptorDataCreateInfoEXT'

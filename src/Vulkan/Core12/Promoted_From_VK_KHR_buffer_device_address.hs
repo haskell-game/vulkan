@@ -214,18 +214,18 @@ foreign import ccall
 --     or
 --     'Vulkan.Core14.Enums.BufferUsageFlags2.BUFFER_USAGE_2_RESOURCE_DESCRIPTOR_BUFFER_BIT_EXT'
 --
--- -   'Vulkan.Extensions.VK_VALVE_buffer_device_address_allocation_alignment.BufferDeviceAddressAlignmentAllocateInfoVALVE'::@alignment@
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkBufferDeviceAddressAlignmentAllocateInfoVALVE VkBufferDeviceAddressAlignmentAllocateInfoVALVE>::@alignment@
 --     if @pInfo->buffer@ was created without
 --     'Vulkan.Core10.Enums.BufferCreateFlagBits.BUFFER_CREATE_SPARSE_BINDING_BIT'
 --     and the bound 'Vulkan.Core10.Handles.DeviceMemory' was created with
 --     specified non-zero alignment of
---     'Vulkan.Extensions.VK_VALVE_buffer_device_address_allocation_alignment.BufferDeviceAddressAlignmentAllocateInfoVALVE'::@alignment@
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkBufferDeviceAddressAlignmentAllocateInfoVALVE VkBufferDeviceAddressAlignmentAllocateInfoVALVE>::@alignment@
 --
--- -   'Vulkan.Extensions.VK_VALVE_buffer_device_address_allocation_alignment.BufferDeviceAddressAlignmentAllocateInfoVALVE'::@alignment@
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkBufferDeviceAddressAlignmentAllocateInfoVALVE VkBufferDeviceAddressAlignmentAllocateInfoVALVE>::@alignment@
 --     if @pInfo->buffer@ was created with
 --     'Vulkan.Core10.Enums.BufferCreateFlagBits.BUFFER_CREATE_SPARSE_BINDING_BIT',
 --     and the buffer was created with non-zero
---     'Vulkan.Extensions.VK_VALVE_buffer_device_address_allocation_alignment.BufferDeviceAddressAlignmentAllocateInfoVALVE'::@alignment@
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkBufferDeviceAddressAlignmentAllocateInfoVALVE VkBufferDeviceAddressAlignmentAllocateInfoVALVE>::@alignment@
 --
 -- -   256, if @pInfo->buffer@ was created with
 --     'Vulkan.Core14.Enums.BufferUsageFlags2.BUFFER_USAGE_2_ACCELERATION_STRUCTURE_STORAGE_BIT_KHR',

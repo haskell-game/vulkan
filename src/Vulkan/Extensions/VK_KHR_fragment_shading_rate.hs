@@ -1662,9 +1662,9 @@ instance Zero RenderingFragmentShadingRateAttachmentInfoKHR where
 -- = See Also
 --
 -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_KHR_fragment_shading_rate VK_KHR_fragment_shading_rate>,
--- 'Vulkan.Extensions.VK_NV_fragment_shading_rate_enums.PipelineFragmentShadingRateEnumStateCreateInfoNV',
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPipelineFragmentShadingRateEnumStateCreateInfoNV VkPipelineFragmentShadingRateEnumStateCreateInfoNV>,
 -- 'PipelineFragmentShadingRateStateCreateInfoKHR',
--- 'Vulkan.Extensions.VK_NV_fragment_shading_rate_enums.cmdSetFragmentShadingRateEnumNV',
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkCmdSetFragmentShadingRateEnumNV vkCmdSetFragmentShadingRateEnumNV>,
 -- 'cmdSetFragmentShadingRateKHR'
 newtype FragmentShadingRateCombinerOpKHR = FragmentShadingRateCombinerOpKHR Int32
   deriving newtype (Eq, Ord, Storable, Zero)

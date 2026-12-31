@@ -232,7 +232,7 @@
 -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_ARM_tensors VK_ARM_tensors>
 -- is supported:
 --
--- -   'getTensorOpaqueCaptureDataARM'
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#vkGetTensorOpaqueCaptureDataARM vkGetTensorOpaqueCaptureDataARM>
 --
 -- If
 -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_EXT_custom_border_color VK_EXT_custom_border_color>
@@ -274,7 +274,7 @@
 --
 -- -   'ResourceDescriptorInfoEXT'
 --
--- -   'Vulkan.Extensions.VK_ARM_tensors.TensorViewCreateInfoARM'
+-- -   'TensorViewCreateInfoARM'
 --
 -- -   'TexelBufferDescriptorInfoEXT'
 --
@@ -284,7 +284,7 @@
 --     -   'CommandBufferInheritanceDescriptorHeapInfoEXT'
 --
 -- -   Extending 'Vulkan.Core10.Image.ImageCreateInfo',
---     'Vulkan.Extensions.VK_ARM_tensors.TensorCreateInfoARM':
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkTensorCreateInfoARM VkTensorCreateInfoARM>:
 --
 --     -   'OpaqueCaptureDataCreateInfoEXT'
 --
@@ -312,7 +312,7 @@
 -- -   Extending
 --     'Vulkan.Core11.Promoted_From_VK_KHR_get_physical_device_properties2.PhysicalDeviceProperties2':
 --
---     -   'PhysicalDeviceDescriptorHeapTensorPropertiesARM'
+--     -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPhysicalDeviceDescriptorHeapTensorPropertiesARM VkPhysicalDeviceDescriptorHeapTensorPropertiesARM>
 --
 -- If
 -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_EXT_custom_border_color VK_EXT_custom_border_color>
@@ -336,9 +336,9 @@
 -- is supported:
 --
 -- -   Extending
---     'Vulkan.Extensions.VK_NV_device_generated_commands.IndirectCommandsLayoutTokenNV':
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkIndirectCommandsLayoutTokenNV VkIndirectCommandsLayoutTokenNV>:
 --
---     -   'IndirectCommandsLayoutPushDataTokenNV'
+--     -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkIndirectCommandsLayoutPushDataTokenNV VkIndirectCommandsLayoutPushDataTokenNV>
 --
 -- == New Unions
 --
@@ -356,7 +356,7 @@
 --
 -- -   'SpirvResourceTypeFlagsEXT'
 --
--- -   'Vulkan.Extensions.VK_ARM_tensors.TensorViewCreateFlagsARM'
+-- -   'TensorViewCreateFlagsARM'
 --
 -- == New Enum Constants
 --
@@ -420,16 +420,16 @@
 --
 -- -   Extending 'SpirvResourceTypeFlagBitsEXT':
 --
---     -   'SPIRV_RESOURCE_TYPE_TENSOR_BIT_ARM'
+--     -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkSpirvResourceTypeFlagBitsEXT VK_SPIRV_RESOURCE_TYPE_TENSOR_BIT_ARM>
 --
 -- -   Extending 'Vulkan.Core10.Enums.StructureType.StructureType':
 --
---     -   'Vulkan.Core10.Enums.StructureType.STRUCTURE_TYPE_PHYSICAL_DEVICE_DESCRIPTOR_HEAP_TENSOR_PROPERTIES_ARM'
+--     -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkStructureType VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_DESCRIPTOR_HEAP_TENSOR_PROPERTIES_ARM>
 --
 -- -   Extending
---     'Vulkan.Extensions.VK_ARM_tensors.TensorCreateFlagBitsARM':
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkTensorCreateFlagBitsARM VkTensorCreateFlagBitsARM>:
 --
---     -   'Vulkan.Extensions.VK_ARM_tensors.TENSOR_CREATE_DESCRIPTOR_HEAP_CAPTURE_REPLAY_BIT_ARM'
+--     -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkTensorCreateFlagBitsARM VK_TENSOR_CREATE_DESCRIPTOR_HEAP_CAPTURE_REPLAY_BIT_ARM>
 --
 -- If
 -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_EXT_custom_border_color VK_EXT_custom_border_color>
@@ -490,13 +490,13 @@
 -- is supported:
 --
 -- -   Extending
---     'Vulkan.Extensions.VK_NV_device_generated_commands.IndirectCommandsTokenTypeNV':
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkIndirectCommandsTokenTypeNV VkIndirectCommandsTokenTypeNV>:
 --
---     -   'Vulkan.Extensions.VK_NV_device_generated_commands.INDIRECT_COMMANDS_TOKEN_TYPE_PUSH_DATA_NV'
+--     -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkIndirectCommandsTokenTypeNV VK_INDIRECT_COMMANDS_TOKEN_TYPE_PUSH_DATA_NV>
 --
 -- -   Extending 'Vulkan.Core10.Enums.StructureType.StructureType':
 --
---     -   'Vulkan.Core10.Enums.StructureType.STRUCTURE_TYPE_INDIRECT_COMMANDS_LAYOUT_PUSH_DATA_TOKEN_NV'
+--     -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkStructureType VK_STRUCTURE_TYPE_INDIRECT_COMMANDS_LAYOUT_PUSH_DATA_TOKEN_NV>
 --
 -- == Version History
 --
@@ -528,16 +528,15 @@ module Vulkan.Extensions.VK_EXT_descriptor_heap  ( BindHeapInfoEXT
                                                  , HostAddressRangeConstEXT
                                                  , HostAddressRangeEXT
                                                  , ImageDescriptorInfoEXT
-                                                 , IndirectCommandsLayoutPushDataTokenNV
                                                  , OpaqueCaptureDataCreateInfoEXT
                                                  , PhysicalDeviceDescriptorHeapFeaturesEXT
                                                  , PhysicalDeviceDescriptorHeapPropertiesEXT
-                                                 , PhysicalDeviceDescriptorHeapTensorPropertiesARM
                                                  , PushDataInfoEXT
                                                  , ResourceDescriptorInfoEXT
                                                  , SamplerCustomBorderColorIndexCreateInfoEXT
                                                  , ShaderDescriptorSetAndBindingMappingInfoEXT
                                                  , SubsampledImageFormatPropertiesEXT
+                                                 , TensorViewCreateInfoARM
                                                  , TexelBufferDescriptorInfoEXT
                                                  ) where
 
@@ -652,14 +651,6 @@ instance Show ImageDescriptorInfoEXT
 instance FromCStruct ImageDescriptorInfoEXT
 
 
-data IndirectCommandsLayoutPushDataTokenNV
-
-instance ToCStruct IndirectCommandsLayoutPushDataTokenNV
-instance Show IndirectCommandsLayoutPushDataTokenNV
-
-instance FromCStruct IndirectCommandsLayoutPushDataTokenNV
-
-
 data OpaqueCaptureDataCreateInfoEXT
 
 instance ToCStruct OpaqueCaptureDataCreateInfoEXT
@@ -682,14 +673,6 @@ instance ToCStruct PhysicalDeviceDescriptorHeapPropertiesEXT
 instance Show PhysicalDeviceDescriptorHeapPropertiesEXT
 
 instance FromCStruct PhysicalDeviceDescriptorHeapPropertiesEXT
-
-
-data PhysicalDeviceDescriptorHeapTensorPropertiesARM
-
-instance ToCStruct PhysicalDeviceDescriptorHeapTensorPropertiesARM
-instance Show PhysicalDeviceDescriptorHeapTensorPropertiesARM
-
-instance FromCStruct PhysicalDeviceDescriptorHeapTensorPropertiesARM
 
 
 type role PushDataInfoEXT nominal
@@ -731,6 +714,17 @@ instance ToCStruct SubsampledImageFormatPropertiesEXT
 instance Show SubsampledImageFormatPropertiesEXT
 
 instance FromCStruct SubsampledImageFormatPropertiesEXT
+
+
+type role TensorViewCreateInfoARM nominal
+data TensorViewCreateInfoARM (es :: [Type])
+
+instance ( Extendss TensorViewCreateInfoARM es
+         , PokeChain es ) => ToCStruct (TensorViewCreateInfoARM es)
+instance Show (Chain es) => Show (TensorViewCreateInfoARM es)
+
+instance ( Extendss TensorViewCreateInfoARM es
+         , PeekChain es ) => FromCStruct (TensorViewCreateInfoARM es)
 
 
 data TexelBufferDescriptorInfoEXT

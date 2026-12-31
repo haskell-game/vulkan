@@ -167,7 +167,7 @@ type FN_vkVoidFunction = IO ()
 --
 -- = See Also
 --
--- 'Vulkan.Extensions.VK_LUNARG_direct_driver_loading.PFN_vkGetInstanceProcAddrLUNARG',
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#PFN_vkGetInstanceProcAddrLUNARG PFN_vkGetInstanceProcAddrLUNARG>,
 -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_VERSION_1_0 VK_VERSION_1_0>,
 -- 'Vulkan.Core10.DeviceInitialization.getDeviceProcAddr',
 -- 'Vulkan.Core10.DeviceInitialization.getInstanceProcAddr'

@@ -12,10 +12,6 @@ module Vulkan.Core10.Enums.DescriptorType  (DescriptorType( DESCRIPTOR_TYPE_SAMP
                                                           , DESCRIPTOR_TYPE_STORAGE_BUFFER_DYNAMIC
                                                           , DESCRIPTOR_TYPE_INPUT_ATTACHMENT
                                                           , DESCRIPTOR_TYPE_MUTABLE_EXT
-                                                          , DESCRIPTOR_TYPE_TENSOR_ARM
-                                                          , DESCRIPTOR_TYPE_BLOCK_MATCH_IMAGE_QCOM
-                                                          , DESCRIPTOR_TYPE_SAMPLE_WEIGHT_IMAGE_QCOM
-                                                          , DESCRIPTOR_TYPE_ACCELERATION_STRUCTURE_NV
                                                           , DESCRIPTOR_TYPE_ACCELERATION_STRUCTURE_KHR
                                                           , DESCRIPTOR_TYPE_INLINE_UNIFORM_BLOCK
                                                           , ..
@@ -74,7 +70,8 @@ import GHC.Show (Show(showsPrec))
 -- -   'DESCRIPTOR_TYPE_ACCELERATION_STRUCTURE_KHR' specifies an
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#descriptors-accelerationstructure acceleration structure descriptor>.
 --
--- -   'DESCRIPTOR_TYPE_ACCELERATION_STRUCTURE_NV' specifies an
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDescriptorType VK_DESCRIPTOR_TYPE_ACCELERATION_STRUCTURE_NV>
+--     specifies an
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#descriptors-accelerationstructure acceleration structure descriptor>.
 --
 -- -   'DESCRIPTOR_TYPE_MUTABLE_EXT' specifies a
@@ -84,13 +81,16 @@ import GHC.Show (Show(showsPrec))
 --     specifies a
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#descriptors-partitionedaccelerationstructure partitioned acceleration structure descriptor>.
 --
--- -   'DESCRIPTOR_TYPE_SAMPLE_WEIGHT_IMAGE_QCOM' specifies a
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDescriptorType VK_DESCRIPTOR_TYPE_SAMPLE_WEIGHT_IMAGE_QCOM>
+--     specifies a
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#descriptors-weightimage sampled weight image descriptor>.
 --
--- -   'DESCRIPTOR_TYPE_BLOCK_MATCH_IMAGE_QCOM' specifies a
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDescriptorType VK_DESCRIPTOR_TYPE_BLOCK_MATCH_IMAGE_QCOM>
+--     specifies a
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#descriptors-blockmatch block matching image descriptor>.
 --
--- -   'DESCRIPTOR_TYPE_TENSOR_ARM' specifies a
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkDescriptorType VK_DESCRIPTOR_TYPE_TENSOR_ARM>
+--     specifies a
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#descriptors-storagetensor storage tensor descriptor>.
 --
 -- = See Also
@@ -100,7 +100,7 @@ import GHC.Show (Show(showsPrec))
 -- 'Vulkan.Core10.DescriptorSet.DescriptorPoolSize',
 -- 'Vulkan.Core10.DescriptorSet.DescriptorSetLayoutBinding',
 -- 'Vulkan.Core11.Promoted_From_VK_KHR_descriptor_update_template.DescriptorUpdateTemplateEntry',
--- 'Vulkan.Extensions.VK_NVX_image_view_handle.ImageViewHandleInfoNVX',
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImageViewHandleInfoNVX VkImageViewHandleInfoNVX>,
 -- 'Vulkan.Extensions.VK_EXT_mutable_descriptor_type.MutableDescriptorTypeListEXT',
 -- 'Vulkan.Extensions.VK_EXT_descriptor_heap.ResourceDescriptorInfoEXT',
 -- 'Vulkan.Core10.DescriptorSet.WriteDescriptorSet',
@@ -144,18 +144,6 @@ pattern DESCRIPTOR_TYPE_INPUT_ATTACHMENT = DescriptorType 10
 -- No documentation found for Nested "VkDescriptorType" "VK_DESCRIPTOR_TYPE_MUTABLE_EXT"
 pattern DESCRIPTOR_TYPE_MUTABLE_EXT = DescriptorType 1000351000
 
--- No documentation found for Nested "VkDescriptorType" "VK_DESCRIPTOR_TYPE_TENSOR_ARM"
-pattern DESCRIPTOR_TYPE_TENSOR_ARM = DescriptorType 1000460000
-
--- No documentation found for Nested "VkDescriptorType" "VK_DESCRIPTOR_TYPE_BLOCK_MATCH_IMAGE_QCOM"
-pattern DESCRIPTOR_TYPE_BLOCK_MATCH_IMAGE_QCOM = DescriptorType 1000440001
-
--- No documentation found for Nested "VkDescriptorType" "VK_DESCRIPTOR_TYPE_SAMPLE_WEIGHT_IMAGE_QCOM"
-pattern DESCRIPTOR_TYPE_SAMPLE_WEIGHT_IMAGE_QCOM = DescriptorType 1000440000
-
--- No documentation found for Nested "VkDescriptorType" "VK_DESCRIPTOR_TYPE_ACCELERATION_STRUCTURE_NV"
-pattern DESCRIPTOR_TYPE_ACCELERATION_STRUCTURE_NV = DescriptorType 1000165000
-
 -- No documentation found for Nested "VkDescriptorType" "VK_DESCRIPTOR_TYPE_ACCELERATION_STRUCTURE_KHR"
 pattern DESCRIPTOR_TYPE_ACCELERATION_STRUCTURE_KHR = DescriptorType 1000150000
 
@@ -175,10 +163,6 @@ pattern DESCRIPTOR_TYPE_INLINE_UNIFORM_BLOCK = DescriptorType 1000138000
   , DESCRIPTOR_TYPE_STORAGE_BUFFER_DYNAMIC
   , DESCRIPTOR_TYPE_INPUT_ATTACHMENT
   , DESCRIPTOR_TYPE_MUTABLE_EXT
-  , DESCRIPTOR_TYPE_TENSOR_ARM
-  , DESCRIPTOR_TYPE_BLOCK_MATCH_IMAGE_QCOM
-  , DESCRIPTOR_TYPE_SAMPLE_WEIGHT_IMAGE_QCOM
-  , DESCRIPTOR_TYPE_ACCELERATION_STRUCTURE_NV
   , DESCRIPTOR_TYPE_ACCELERATION_STRUCTURE_KHR
   , DESCRIPTOR_TYPE_INLINE_UNIFORM_BLOCK ::
     DescriptorType
@@ -222,19 +206,6 @@ showTableDescriptorType =
     , "INPUT_ATTACHMENT"
     )
   , (DESCRIPTOR_TYPE_MUTABLE_EXT, "MUTABLE_EXT")
-  , (DESCRIPTOR_TYPE_TENSOR_ARM, "TENSOR_ARM")
-  ,
-    ( DESCRIPTOR_TYPE_BLOCK_MATCH_IMAGE_QCOM
-    , "BLOCK_MATCH_IMAGE_QCOM"
-    )
-  ,
-    ( DESCRIPTOR_TYPE_SAMPLE_WEIGHT_IMAGE_QCOM
-    , "SAMPLE_WEIGHT_IMAGE_QCOM"
-    )
-  ,
-    ( DESCRIPTOR_TYPE_ACCELERATION_STRUCTURE_NV
-    , "ACCELERATION_STRUCTURE_NV"
-    )
   ,
     ( DESCRIPTOR_TYPE_ACCELERATION_STRUCTURE_KHR
     , "ACCELERATION_STRUCTURE_KHR"

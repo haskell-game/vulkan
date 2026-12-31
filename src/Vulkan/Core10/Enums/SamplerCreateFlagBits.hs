@@ -1,8 +1,7 @@
 {-# language CPP #-}
 -- No documentation found for Chapter "SamplerCreateFlagBits"
 module Vulkan.Core10.Enums.SamplerCreateFlagBits  ( SamplerCreateFlags
-                                                  , SamplerCreateFlagBits( SAMPLER_CREATE_IMAGE_PROCESSING_BIT_QCOM
-                                                                         , SAMPLER_CREATE_NON_SEAMLESS_CUBE_MAP_BIT_EXT
+                                                  , SamplerCreateFlagBits( SAMPLER_CREATE_NON_SEAMLESS_CUBE_MAP_BIT_EXT
                                                                          , SAMPLER_CREATE_DESCRIPTOR_BUFFER_CAPTURE_REPLAY_BIT_EXT
                                                                          , SAMPLER_CREATE_SUBSAMPLED_COARSE_RECONSTRUCTION_BIT_EXT
                                                                          , SAMPLER_CREATE_SUBSAMPLED_BIT_EXT
@@ -42,8 +41,8 @@ type SamplerCreateFlags = SamplerCreateFlagBits
 --     is not performed.
 --
 -- -   #samplers-imageprocessingsampler#
---     'SAMPLER_CREATE_IMAGE_PROCESSING_BIT_QCOM' specifies that the
---     sampler will read from images using only
+--     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkSamplerCreateFlagBits VK_SAMPLER_CREATE_IMAGE_PROCESSING_BIT_QCOM>
+--     specifies that the sampler will read from images using only
 --     @OpImageSampleWeightedQCOM@, @OpImageBoxFilterQCOM@,
 --     @OpImageBlockMatchGatherSSDQCOM@, @OpImageBlockMatchGatherSADQCOM@,
 --     @OpImageBlockMatchWindowSSDQCOM@, @OpImageBlockMatchWindowSADQCOM@,
@@ -69,9 +68,6 @@ type SamplerCreateFlags = SamplerCreateFlagBits
 newtype SamplerCreateFlagBits = SamplerCreateFlagBits Flags
   deriving newtype (Eq, Ord, Storable, Zero, Bits, FiniteBits)
 
--- No documentation found for Nested "VkSamplerCreateFlagBits" "VK_SAMPLER_CREATE_IMAGE_PROCESSING_BIT_QCOM"
-pattern SAMPLER_CREATE_IMAGE_PROCESSING_BIT_QCOM = SamplerCreateFlagBits 0x00000010
-
 -- No documentation found for Nested "VkSamplerCreateFlagBits" "VK_SAMPLER_CREATE_NON_SEAMLESS_CUBE_MAP_BIT_EXT"
 pattern SAMPLER_CREATE_NON_SEAMLESS_CUBE_MAP_BIT_EXT = SamplerCreateFlagBits 0x00000004
 
@@ -93,10 +89,6 @@ enumPrefixSamplerCreateFlagBits = "SAMPLER_CREATE_"
 showTableSamplerCreateFlagBits :: [(SamplerCreateFlagBits, String)]
 showTableSamplerCreateFlagBits =
   [
-    ( SAMPLER_CREATE_IMAGE_PROCESSING_BIT_QCOM
-    , "IMAGE_PROCESSING_BIT_QCOM"
-    )
-  ,
     ( SAMPLER_CREATE_NON_SEAMLESS_CUBE_MAP_BIT_EXT
     , "NON_SEAMLESS_CUBE_MAP_BIT_EXT"
     )

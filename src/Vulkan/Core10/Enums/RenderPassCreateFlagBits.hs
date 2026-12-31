@@ -1,10 +1,7 @@
 {-# language CPP #-}
 -- No documentation found for Chapter "RenderPassCreateFlagBits"
 module Vulkan.Core10.Enums.RenderPassCreateFlagBits  ( RenderPassCreateFlags
-                                                     , RenderPassCreateFlagBits( RENDER_PASS_CREATE_PER_LAYER_FRAGMENT_DENSITY_BIT_VALVE
-                                                                               , RENDER_PASS_CREATE_TRANSFORM_BIT_QCOM
-                                                                               , ..
-                                                                               )
+                                                     , RenderPassCreateFlagBits(..)
                                                      ) where
 
 import Data.Bits (Bits)
@@ -25,13 +22,13 @@ type RenderPassCreateFlags = RenderPassCreateFlagBits
 --
 -- = Description
 --
--- -   'RENDER_PASS_CREATE_TRANSFORM_BIT_QCOM' specifies that the created
---     render pass is compatible with
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkRenderPassCreateFlagBits VK_RENDER_PASS_CREATE_TRANSFORM_BIT_QCOM>
+--     specifies that the created render pass is compatible with
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#vertexpostproc-renderpass-transform render pass transform>.
 --
--- -   'RENDER_PASS_CREATE_PER_LAYER_FRAGMENT_DENSITY_BIT_VALVE' specifies
---     that the created render pass is usable with layered fragment density
---     maps.
+-- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkRenderPassCreateFlagBits VK_RENDER_PASS_CREATE_PER_LAYER_FRAGMENT_DENSITY_BIT_VALVE>
+--     specifies that the created render pass is usable with layered
+--     fragment density maps.
 --
 -- = See Also
 --
@@ -40,29 +37,14 @@ type RenderPassCreateFlags = RenderPassCreateFlagBits
 newtype RenderPassCreateFlagBits = RenderPassCreateFlagBits Flags
   deriving newtype (Eq, Ord, Storable, Zero, Bits, FiniteBits)
 
--- No documentation found for Nested "VkRenderPassCreateFlagBits" "VK_RENDER_PASS_CREATE_PER_LAYER_FRAGMENT_DENSITY_BIT_VALVE"
-pattern RENDER_PASS_CREATE_PER_LAYER_FRAGMENT_DENSITY_BIT_VALVE = RenderPassCreateFlagBits 0x00000004
-
--- No documentation found for Nested "VkRenderPassCreateFlagBits" "VK_RENDER_PASS_CREATE_TRANSFORM_BIT_QCOM"
-pattern RENDER_PASS_CREATE_TRANSFORM_BIT_QCOM = RenderPassCreateFlagBits 0x00000002
-
 conNameRenderPassCreateFlagBits :: String
 conNameRenderPassCreateFlagBits = "RenderPassCreateFlagBits"
 
 enumPrefixRenderPassCreateFlagBits :: String
-enumPrefixRenderPassCreateFlagBits = "RENDER_PASS_CREATE_"
+enumPrefixRenderPassCreateFlagBits = ""
 
 showTableRenderPassCreateFlagBits :: [(RenderPassCreateFlagBits, String)]
-showTableRenderPassCreateFlagBits =
-  [
-    ( RENDER_PASS_CREATE_PER_LAYER_FRAGMENT_DENSITY_BIT_VALVE
-    , "PER_LAYER_FRAGMENT_DENSITY_BIT_VALVE"
-    )
-  ,
-    ( RENDER_PASS_CREATE_TRANSFORM_BIT_QCOM
-    , "TRANSFORM_BIT_QCOM"
-    )
-  ]
+showTableRenderPassCreateFlagBits = []
 
 instance Show RenderPassCreateFlagBits where
   showsPrec =
