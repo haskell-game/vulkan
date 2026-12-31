@@ -48,10 +48,6 @@
 - unpack sdist elsewhere
 - build
 
-## Tag git revision
-
-This is done automatically on merge to the main branch
-
 ## gh-pages documentation
 
 (on my machine)
@@ -67,19 +63,10 @@ git push
 
 ## Upload to Hackage
 
-This will upload the release artifacts:
+Upload `vulkan` first, and then the packages that depend on it.
 
 ```bash
-tag=v3.8
-hub release download "refs/tags/$tag" |
-cut -d' ' -f2 |
-sort -r |
-while read f; do
-  if [[ "$f" =~ "-docs.tar.gz" ]]; then
-    cabal upload --publish --doc "$f"
-  else
-    cabal upload --publish "$f"
-  fi
-  rm "$f"
-done
+package=vulkan
+cabal upload --publish "$(nix-build --no-out-link nix/release.nix -A "$package")"/*.tar.gz
+cabal upload --publish --doc "$(nix-build --no-out-link nix/release.nix -A "docs.$package")"/*.tar.gz
 ```
