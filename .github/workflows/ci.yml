@@ -12,7 +12,7 @@ jobs:
 
     strategy:
       matrix:
-        ghc: ['9.2', '9.6', '9.14']
+        ghc: ['9.2', '9.6', '9.12', '9.14']
         os: [ubuntu-latest, macOS-latest, windows-latest]
       fail-fast: false
 
@@ -24,6 +24,7 @@ jobs:
       id: setup-haskell
       with:
         ghc-version: ${{ matrix.ghc }}
+        cabal-version: '3.16'
 
     - uses: actions/cache@v5
       with:
@@ -68,7 +69,7 @@ jobs:
 
         curl -LO https://github.com/kcat/openal-soft/releases/download/1.23.1/openal-soft-1.23.1-bin.zip
         sha256sum -c <<< "ea8bc36fd7fa05f64e13400d20886de753a227202a4ea3781913489a26b36fc6  openal-soft-1.23.1-bin.zip"
-        unzip -q openal-soft-1.23.1-bin.zip
+        7z x -bso0 openal-soft-1.23.1-bin.zip
         # ld links -lopenal straight against the DLL (auto-import); no
         # mingw import lib ships in the release, so give it the DLL name.
         cp openal-soft-1.23.1-bin/bin/Win64/soft_oal.dll openal-soft-1.23.1-bin/libs/Win64/openal.dll
@@ -112,10 +113,9 @@ jobs:
       run: |
         sed -ibak '/openxr/d' cabal.project
 
-    - name: Remove generator for all but 8.10 and 9.0
+    - name: Remove generator
       run: |
         sed -ibak '/generate-new/d' cabal.project
-      if: matrix.ghc != '8.10' || matrix.ghc != '9.0' # huh?
 
     - run: cabal update
 
@@ -169,7 +169,7 @@ jobs:
       with:
         stack-version: 'latest'
         enable-stack: true
-        ghc-version: '9.6.7' # huh?
+        ghc-version: '9.12.5'
 
     - name: Cache stack things
       uses: actions/cache@v5
@@ -211,7 +211,7 @@ jobs:
 
         curl -LO https://github.com/kcat/openal-soft/releases/download/1.23.1/openal-soft-1.23.1-bin.zip
         sha256sum -c <<< "ea8bc36fd7fa05f64e13400d20886de753a227202a4ea3781913489a26b36fc6  openal-soft-1.23.1-bin.zip"
-        unzip -q openal-soft-1.23.1-bin.zip
+        7z x -bso0 openal-soft-1.23.1-bin.zip
         # ld links -lopenal straight against the DLL (auto-import); no
         # mingw import lib ships in the release, so give it the DLL name.
         cp openal-soft-1.23.1-bin/bin/Win64/soft_oal.dll openal-soft-1.23.1-bin/libs/Win64/openal.dll
@@ -272,7 +272,7 @@ jobs:
 
     strategy:
       matrix:
-        ghc: ['"ghc92"'] # TODO: nixpkgs need bumping to get more than ghc94
+        ghc: ['"ghc912"']
       fail-fast: false
 
     steps:
