@@ -1,8 +1,23 @@
 # Change Log
 
+## WIP
+- Bump VMA to 3.5.0 and regenerate the bindings
+  - `AllocationCreateInfo` has a new field, `minAlignment`.
+  - `VulkanFunctions` matches the C struct again. It was 8 bytes short in 0.11.1.0.
+    The new fields are `vkGetMemoryWin32HandleKHR` and
+    `vkGetPhysicalDeviceProperties2KHR`.
+  - Add `copyMemoryToAllocation` and `copyAllocationToMemory`.
+  - Add `getAllocationInfo2` and `AllocationInfo2`.
+  - Add `allocateDedicatedMemory`, `createDedicatedBuffer` and
+    `createDedicatedImage`.
+  - Add allocator flags for `VK_KHR_maintenance4`, `VK_KHR_maintenance5`,
+    `VK_KHR_external_memory_win32` and `VK_KHR_extended_flags`.
+  - The functions that return Win32 handles are not included.
+
 ## [0.11.1.0] - 2026-06-13
 - Bump VMA to 3.3.0
-  - Upstream updated, with no API changes.
+  - The bindings were not regenerated and lack some of the additions, like
+    `vmaCopyMemoryToAllocation` and `vmaGetAllocationInfo2`.
 - Raise upper bound on `vulkan`
 
 ## [0.11.0.1] - 2023-10-17
