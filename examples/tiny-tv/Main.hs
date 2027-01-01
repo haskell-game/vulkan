@@ -1,111 +1,132 @@
+{-# LANGUAGE OverloadedLists #-}
 {-# LANGUAGE OverloadedRecordDot #-}
-{-# LANGUAGE QuasiQuotes #-}
 
 {-| Plays the H.264 video of an MP4 file on a tiny TV set.
 
 "Mp4" and "H264" read the file, "Reel" plans what to decode and when, "Decoder"
 decodes it with @vulkan-video@, and "Tv" draws it.
+
+"Recording" can save what the window shows. "Offline" makes a recording without
+the window.
 -}
 module Main where
 
-import Control.Monad (forM_)
+import Blit (blitToPresent)
+import Control.Monad (forM, when)
 import Control.Monad.IO.Class (liftIO)
-import Control.Monad.Trans.Resource (ResourceT, runResourceT)
+import Control.Monad.Trans.Resource (ReleaseKey, ResourceT, register, release, runResourceT)
 import qualified Data.ByteString as B
-import Data.IORef (IORef, modifyIORef', newIORef, readIORef, writeIORef)
-import Data.Text (Text)
+import Data.IORef (IORef, modifyIORef', newIORef, readIORef)
+import Data.List (isPrefixOf)
 import qualified Data.Vector as V
 import GHC.Clock (getMonotonicTime)
+import PingPong (PingPong)
+import qualified PingPong
+import Recording (Feed (..), Recording)
+import qualified Recording
 import System.Environment (getArgs)
 import System.Exit (die)
-import VideoBoot (Booted (..), VideoConfig (..), bootWindowed)
+import VideoBoot (Booted (..), VideoQueue (..), bootWindowed)
 import qualified Vulkan.Core10 as Vk
-import Vulkan.Core11.Promoted_From_VK_KHR_sampler_ycbcr_conversion (PhysicalDeviceSamplerYcbcrConversionFeatures)
-import qualified Vulkan.Core13 as Vk
 import Vulkan.Extensions.VK_KHR_surface (SurfaceFormatKHR (..))
 import Vulkan.Utils.Barrier (transitionColorAttachment, transitionPresent)
-import Vulkan.Utils.DynamicRendering (dynamicRenderingRequirements)
-import Vulkan.Utils.Frame (Frame (..), acquireFrameImage, allocateCommandPool, allocatePrimary, frameSubmitExtras, noExtras, presentFrameImage, recordCommands)
+import Vulkan.Utils.Frame (Frame (..), SubmitExtras (..), acquireFrameImage, allocateCommandPool, frameSubmitExtras, presentFrameImage, recordCommands)
 import qualified Vulkan.Utils.Init.GLFW.Window as Window
-import Vulkan.Utils.QueueAssignment (QueueFamilyIndex (..))
-import Vulkan.Utils.Queues (Queues (..))
-import Vulkan.Utils.Requirements.TH (reqs)
 import Vulkan.Utils.Swapchain (Swapchain (..), SwapchainConfig (..), defaultSwapchainConfig, srgbEncoding)
 import Vulkan.Utils.VulkanContext (RecycledResources (..), VulkanContext (..))
-import Vulkan.Utils.WindowLoop (WindowLoop (..), noOnExit, noOnFrame, noWindowState, runWindowLoop)
-import qualified Vulkan.Video as Vk
+import Vulkan.Utils.WindowLoop (WindowLoop (..), noOnExit, noOnFrame, runWindowLoop)
+import qualified VulkanMemoryAllocator as VMA
 
-import Decoder (Decoder (..))
-import qualified Decoder
+import Canvas (Canvas (..))
+import qualified Canvas
 import qualified Mp4
-import Reel (Picture (..), Playhead, Reel, Reference (..))
+import qualified Offline
+import Player (Player (..), Playing (..), Recorded (..))
+import qualified Player
+import Reel (Picture (..), Reel, Reference (..))
 import qualified Reel
-import Relay (Relay)
-import qualified Relay
-import Tv (Tv)
 import qualified Tv
 
 main :: IO ()
 main =
   getArgs >>= \case
-    [path] -> do
-      file <- B.readFile path
-      either die play (Mp4.parse file >>= Reel.fromMovie)
-    _ -> die "usage: tiny-tv FILE.mp4"
+    [path] -> play Nothing =<< load path
+    [path, "--live", copy] | copy /= path -> play (Just copy) =<< load path
+    [path, copy] | copy /= path, not ("-" `isPrefixOf` copy) -> Offline.render copy =<< load path
+    _ -> die "usage: tiny-tv FILE.mp4 [[--live] RECORDING.mp4]"
 
-appName :: Text
-appName = "Tiny TV"
+load :: FilePath -> IO Reel
+load path = do
+  file <- B.readFile path
+  either die pure (Mp4.parse file >>= Reel.fromMovie)
 
-play :: Reel -> IO ()
-play reel = runResourceT do
+-- | Show the TV in a window, and record it to the file if there is one.
+play :: Maybe FilePath -> Reel -> IO ()
+play path reel = runResourceT do
   Window.withGLFW
-  window <- Window.createWindow appName 1280 720
+  window <- Window.createWindow Player.appName (fromIntegral Player.frameSize.width) (fromIntegral Player.frameSize.height)
   Window.showWindow window
-  (booted, swapchain) <- bootWindowed videoConfig swapchainConfig (Window.glfwAdapter window)
+  (context, allocator, swapchain, decodeQueue, recording) <- case path of
+    Nothing -> do
+      (booted, swapchain) <- bootWindowed Player.playingConfig swapchainConfig (Window.glfwAdapter window)
+      pure (booted.context, booted.allocator, swapchain, booted.video.decode, Nothing)
+    Just file -> do
+      (booted, swapchain) <- bootWindowed Player.recordedConfig blittedSwapchain (Window.glfwAdapter window)
+      recording <- Recording.allocateRecording booted.context booted.allocator booted.video.encode file Player.frameSize
+      pure (booted.context, booted.allocator, swapchain, booted.video.decode, Just recording)
   let
-    device = booted.context.vcDevice
-    physical = booted.context.vcPhysicalDevice
-    QueueFamilyIndex decodeFamily = booted.videoFamily
-    QueueFamilyIndex drawFamily = fst booted.context.vcQueues.qGraphics
+    device = context.vcDevice
+    colorFormat = maybe swapchain.sFormat.format (const Canvas.format) recording
 
-  decoder <- Decoder.allocateDecoder physical device booted.allocator decodeFamily drawFamily reel
-  tv <- Tv.allocateTv device swapchain.sFormat.format reel decoder.output
-  relay <- Relay.allocateRelay device
+  player <- Player.allocatePlayer context allocator decodeQueue colorFormat reel
   now <- liftIO getMonotonicTime
   clock <- liftIO $ newIORef Clock{position = 0, readAt = now}
-  playhead <- liftIO $ newIORef (Reel.start reel)
+  submitted <- liftIO $ newIORef 0
 
   runWindowLoop
-    booted.context
+    context
     swapchain
     (Window.drawableSize window)
     (Window.shouldQuit window)
     WindowLoop
-      { wlMkState = noWindowState
-      , wlMkRecycled = \_ _ _ -> allocateCommandPool device decodeFamily
-      , wlRender = \() -> drawFrame booted Player{decoder, tv, relay, clock, playhead}
+      { wlMkState = allocateStage allocator device recording
+      , wlMkRecycled = \_ _ _ -> allocateCommandPool device decodeQueue.family
+      , wlRender = drawFrame context Live{player, clock, submitted}
       , wlOnFrame = noOnFrame
       , wlOnExit = noOnExit
       }
 
-videoConfig :: VideoConfig
-videoConfig =
-  VideoConfig
-    { appName = appName
-    , operation = Vk.VIDEO_CODEC_OPERATION_DECODE_H264_BIT_KHR
-    , extensions = [Vk.KHR_VIDEO_DECODE_QUEUE_EXTENSION_NAME, Vk.KHR_VIDEO_DECODE_H264_EXTENSION_NAME]
-    , deviceReqs = dynamicRenderingRequirements <> [reqs|PhysicalDeviceSamplerYcbcrConversionFeatures.samplerYcbcrConversion|]
-    }
-
 swapchainConfig :: SwapchainConfig
 swapchainConfig = defaultSwapchainConfig{scSurfaceFormatPreferences = [srgbEncoding]}
 
-data Player = Player
-  { decoder :: Decoder
-  , tv :: Tv
-  , relay :: Relay
+-- | A recorded frame is drawn on a canvas first.
+blittedSwapchain :: SwapchainConfig
+blittedSwapchain =
+  swapchainConfig
+    { scRequiredUsageFlags = [Vk.IMAGE_USAGE_TRANSFER_DST_BIT, Vk.IMAGE_USAGE_COLOR_ATTACHMENT_BIT]
+    , scRequiredFormatFeatures = [Vk.FORMAT_FEATURE_BLIT_DST_BIT]
+    }
+
+-- | Where a recorded frame is drawn. It follows the size of the window.
+data Stage = Stage
+  { canvases :: PingPong Canvas
+  , feed :: Feed
+  }
+
+allocateStage :: VMA.Allocator -> Vk.Device -> Maybe Recording -> Swapchain -> ResourceT IO (Maybe Stage, ReleaseKey)
+allocateStage allocator device recording swapchain = do
+  stage <- forM recording \to -> do
+    (canvases, canvasesKey) <- Canvas.allocateCanvases allocator device swapchain.sExtent
+    (feedKey, feed) <- Recording.allocateFeed to ((.shown) <$> canvases)
+    pure (Stage{canvases, feed}, release feedKey >> release canvasesKey)
+  key <- register $ mapM_ snd stage
+  pure (fst <$> stage, key)
+
+data Live = Live
+  { player :: Player
   , clock :: IORef Clock
-  , playhead :: IORef Playhead
+  , submitted :: IORef Int
+  -- ^ Frames whose commands reached the queue.
   }
 
 data Clock = Clock
@@ -123,30 +144,40 @@ tick clock = do
   where
     longestStep = 0.1
 
-drawFrame :: Booted Vk.CommandPool -> Player -> Frame Vk.CommandPool -> ResourceT IO ()
-drawFrame booted player frame = do
+drawFrame :: VulkanContext Vk.CommandPool -> Live -> Maybe Stage -> Frame Vk.CommandPool -> ResourceT IO ()
+drawFrame context live stage frame = do
   (acquired, imageIndex) <- acquireFrameImage context frame
-  now <- liftIO $ tick player.clock
-  (playhead, pictures, shown) <- liftIO $ Reel.advance now <$> readIORef player.playhead
-
-  forM_ pictures \picture -> do
-    commands <- allocatePrimary context.vcDevice frame.fRecycled.rrData
-    Decoder.record player.decoder picture commands
-    Vk.endCommandBuffer commands
-    liftIO $ Relay.submit player.relay booted.videoQueue Vk.PIPELINE_STAGE_2_VIDEO_DECODE_BIT_KHR noExtras commands
-  liftIO $ writeIORef player.playhead playhead
-
+  now <- liftIO $ tick live.clock
+  shown <- Player.watch player frame.fRecycled.rrData now
   let
     swapchain = frame.fSwapchain
+    extent = swapchain.sExtent
     image = swapchain.sImages V.! fromIntegral imageIndex
     view = swapchain.sImageViews V.! fromIntegral imageIndex
-  commands <- recordCommands context frame \commands -> do
-    transitionColorAttachment commands image
-    Tv.draw player.tv shown.self.slot (realToFrac now) swapchain.sExtent view commands
-    transitionPresent commands image
+    extras = frameSubmitExtras frame imageIndex
+  case stage of
+    Nothing -> do
+      commands <- recordCommands context frame \commands -> do
+        transitionColorAttachment commands image
+        Tv.draw player.tv shown.self.slot (realToFrac now) extent view commands
+        transitionPresent commands image
+      liftIO $ Player.submit player extras commands
+    Just Stage{canvases, feed} -> do
+      slot <- liftIO $ PingPong.slot <$> readIORef live.submitted
+      isRecorded <- liftIO $ Recording.hasRoom feed.recording slot
+      let canvas = PingPong.current slot canvases
+      commands <- recordCommands context frame \commands -> do
+        Player.drawOn canvas extent player shown now commands
+        when isRecorded $ Recording.convert feed slot commands
+        blitToPresent extent canvas.image image commands
+      liftIO
+        if isRecorded
+          then Recording.submit feed.recording slot now \rendered ->
+            Player.submit player extras{signals = rendered : extras.signals} commands
+          else Player.submit player extras commands
   liftIO do
-    Relay.submit player.relay (snd context.vcQueues.qGraphics) Tv.samplingStages (frameSubmitExtras frame imageIndex) commands
+    modifyIORef' live.submitted (+ 1)
     modifyIORef' frame.fGPUWork ((frame.fHostTimeline, frame.fIndex) :)
   presentFrameImage context frame acquired imageIndex
   where
-    context = booted.context
+    player = live.player

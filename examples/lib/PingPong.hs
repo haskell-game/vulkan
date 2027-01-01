@@ -1,9 +1,8 @@
 {-| The two frames in flight: one recording on the CPU while the other runs on
 the GPU.
 
-Whatever a frame writes and the next frame must not stomp lives in a 'PingPong'
-— the camera slots, the particle state buffers, the descriptor sets binding them
-— and is picked with the 'Slot' of the frame being recorded.
+Whatever a frame writes and the next frame must not stomp lives in a 'PingPong',
+and is picked with the 'Slot' of the frame being recorded.
 -}
 module PingPong
   ( PingPong (..)

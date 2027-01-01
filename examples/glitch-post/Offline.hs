@@ -16,16 +16,17 @@ import Data.IORef (modifyIORef')
 import qualified Data.Vector as V
 import VideoBoot (Booted (..), bootHeadless)
 import qualified Vulkan.Core10 as Vk
-import Vulkan.Utils.Frame (noExtras)
+import Vulkan.Utils.Frame (SubmitExtras (..), noExtras)
+import Vulkan.Utils.QueueAssignment (QueueFamilyIndex (..))
 import Vulkan.Utils.Queues (Queues (..))
 import Vulkan.Utils.VulkanContext (VulkanContext (..))
 
 import qualified Commands
-import Demo (Demo (..))
+import Demo (Demo (..), Encoding (..))
 import qualified Demo
 import qualified PingPong
 import qualified Recording
-import Targets (Targets (..))
+import Targets (Target (..), Targets (..))
 import qualified Targets
 
 framesPerSecond :: (Num a) => a
@@ -34,13 +35,15 @@ framesPerSecond = 60
 -- | Record this many seconds from the start of the tune.
 render :: FilePath -> Double -> IO ()
 render path seconds = runResourceT do
-  booted <- bootHeadless Recording.videoConfig
-  let device = booted.context.vcDevice
+  booted <- bootHeadless Demo.recordingConfig
+  let
+    device = booted.context.vcDevice
+    (QueueFamilyIndex drawFamily, drawQueue) = booted.context.vcQueues.qGraphics
   demo <- Demo.allocateDemo booted.allocator device
   (targets, _) <- Targets.allocateTargets booted.allocator device demo.glitch Demo.frameSize
-  commands <- Commands.allocateCommands device (fst booted.context.vcQueues.qGraphics)
-  recording <- Recording.allocateRecording booted path Demo.frameSize
-  (_, feed) <- Recording.allocateFeed recording ((.post) <$> targets)
+  commands <- Commands.allocateCommands device drawFamily
+  recording <- Recording.allocateRecording booted.context booted.allocator booted.video.encode path Demo.frameSize
+  (_, feed) <- Recording.allocateFeed recording ((.post.view) <$> targets)
   _ <- register (Vk.deviceWaitIdle device)
 
   liftIO $ forM_ (V.enumFromN 0 (round (seconds * framesPerSecond))) \number -> do
@@ -54,5 +57,6 @@ render path seconds = runResourceT do
     Commands.oneTime frame do
       Demo.render demo cue target Demo.frameSize frame
       Recording.convert feed slot frame
-    Recording.submit recording slot time noExtras frame
+    Recording.submit recording slot time \rendered ->
+      Commands.submit drawQueue noExtras{signals = [rendered]} frame
     modifyIORef' demo.submitted (+ 1)

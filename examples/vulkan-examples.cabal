@@ -46,8 +46,16 @@ library
   exposed-modules:
       Blit
       Buffer
+      Commands
       HeadlessBoot
       ImageReadback
+      PingPong
+      Recording
+      Recording.Encoder
+      Recording.H264
+      Recording.Mp4
+      Recording.Nv12
+      Recording.Nv12.Shader
       RenderTarget
       Triangle
       Utils
@@ -99,8 +107,10 @@ library
   build-depends:
       JuicyPixels
     , VulkanMemoryAllocator
+    , async
     , base <5
     , bytestring
+    , gl-block
     , lens
     , linear
     , mtl
@@ -116,6 +126,7 @@ library
     , vector
     , vulkan
     , vulkan-utils
+    , vulkan-utils-spirv
     , vulkan-video ==0.1.*
   default-language: Haskell2010
   if os(windows)
@@ -258,7 +269,6 @@ executable glitch-post
   main-is: Main.hs
   other-modules:
       Camera
-      Commands
       Demo
       Glitch
       Glitch.Grid
@@ -272,13 +282,6 @@ executable glitch-post
       Particles.Banner
       Particles.Grid
       Particles.Shader
-      PingPong
-      Recording
-      Recording.Encoder
-      Recording.H264
-      Recording.Mp4
-      Recording.Nv12
-      Recording.Nv12.Shader
       SongClock
       Targets
       Tune
@@ -329,7 +332,6 @@ executable glitch-post
   ghc-options: -Wall -threaded -rtsopts -with-rtsopts=-N
   build-depends:
       VulkanMemoryAllocator
-    , async
     , base <5
     , bytestring
     , geomancy
@@ -345,7 +347,6 @@ executable glitch-post
     , vulkan-init-glfw
     , vulkan-utils
     , vulkan-utils-spirv
-    , vulkan-video ==0.1.*
   default-language: Haskell2010
   if os(windows)
     ghc-options: -optl-mconsole
@@ -830,9 +831,12 @@ executable texture-reflect
 executable tiny-tv
   main-is: Main.hs
   other-modules:
+      Canvas
       Decoder
       H264
       Mp4
+      Offline
+      Player
       Reel
       Relay
       Tv
