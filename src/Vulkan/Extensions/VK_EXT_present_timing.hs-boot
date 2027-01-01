@@ -386,15 +386,12 @@
 --
 -- This page is a generated document. Fixes and changes should be made to
 -- the generator scripts, not directly.
-module Vulkan.Extensions.VK_EXT_present_timing  ( PastPresentationTimingEXT
-                                                , PastPresentationTimingInfoEXT
-                                                , PastPresentationTimingPropertiesEXT
-                                                , PhysicalDevicePresentTimingFeaturesEXT
-                                                , PresentStageTimeEXT
-                                                , PresentTimingInfoEXT
+module Vulkan.Extensions.VK_EXT_present_timing  ( PhysicalDevicePresentTimingFeaturesEXT
                                                 , PresentTimingSurfaceCapabilitiesEXT
                                                 , PresentTimingsInfoEXT
                                                 , SwapchainCalibratedTimestampInfoEXT
+                                                , PastPresentationTimingInfoEXT
+                                                , PastPresentationTimingPropertiesEXT
                                                 , SwapchainTimeDomainPropertiesEXT
                                                 , SwapchainTimingPropertiesEXT
                                                 , TimeDomainKHR
@@ -404,52 +401,12 @@ import Vulkan.CStruct (FromCStruct)
 import Vulkan.CStruct (ToCStruct)
 import Data.Kind (Type)
 
-data PastPresentationTimingEXT
-
-instance ToCStruct PastPresentationTimingEXT
-instance Show PastPresentationTimingEXT
-
-instance FromCStruct PastPresentationTimingEXT
-
-
-data PastPresentationTimingInfoEXT
-
-instance ToCStruct PastPresentationTimingInfoEXT
-instance Show PastPresentationTimingInfoEXT
-
-instance FromCStruct PastPresentationTimingInfoEXT
-
-
-data PastPresentationTimingPropertiesEXT
-
-instance ToCStruct PastPresentationTimingPropertiesEXT
-instance Show PastPresentationTimingPropertiesEXT
-
-instance FromCStruct PastPresentationTimingPropertiesEXT
-
-
 data PhysicalDevicePresentTimingFeaturesEXT
 
 instance ToCStruct PhysicalDevicePresentTimingFeaturesEXT
 instance Show PhysicalDevicePresentTimingFeaturesEXT
 
 instance FromCStruct PhysicalDevicePresentTimingFeaturesEXT
-
-
-data PresentStageTimeEXT
-
-instance ToCStruct PresentStageTimeEXT
-instance Show PresentStageTimeEXT
-
-instance FromCStruct PresentStageTimeEXT
-
-
-data PresentTimingInfoEXT
-
-instance ToCStruct PresentTimingInfoEXT
-instance Show PresentTimingInfoEXT
-
-instance FromCStruct PresentTimingInfoEXT
 
 
 data PresentTimingSurfaceCapabilitiesEXT
@@ -474,6 +431,22 @@ instance ToCStruct SwapchainCalibratedTimestampInfoEXT
 instance Show SwapchainCalibratedTimestampInfoEXT
 
 instance FromCStruct SwapchainCalibratedTimestampInfoEXT
+
+
+data PastPresentationTimingInfoEXT
+
+instance ToCStruct PastPresentationTimingInfoEXT
+instance Show PastPresentationTimingInfoEXT
+
+instance FromCStruct PastPresentationTimingInfoEXT
+
+
+data PastPresentationTimingPropertiesEXT
+
+instance ToCStruct PastPresentationTimingPropertiesEXT
+instance Show PastPresentationTimingPropertiesEXT
+
+instance FromCStruct PastPresentationTimingPropertiesEXT
 
 
 data SwapchainTimeDomainPropertiesEXT

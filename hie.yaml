@@ -10,6 +10,8 @@ cradle:
       component: "lib:vulkan"
     - path: "./src-manual/"
       component: "lib:vulkan"
+    - path: "./video/"
+      component: "lib:vulkan-video"
     - path: "./test/"
       component: "test:test"
     - path: "./VulkanMemoryAllocator/"

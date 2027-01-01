@@ -4,6 +4,7 @@ module Vulkan.Core10.Enums.BufferCreateFlagBits  ( BufferCreateFlags
                                                  , BufferCreateFlagBits( BUFFER_CREATE_SPARSE_BINDING_BIT
                                                                        , BUFFER_CREATE_SPARSE_RESIDENCY_BIT
                                                                        , BUFFER_CREATE_SPARSE_ALIASED_BIT
+                                                                       , BUFFER_CREATE_VIDEO_PROFILE_INDEPENDENT_BIT_KHR
                                                                        , BUFFER_CREATE_DESCRIPTOR_BUFFER_CAPTURE_REPLAY_BIT_EXT
                                                                        , BUFFER_CREATE_DEVICE_ADDRESS_CAPTURE_REPLAY_BIT
                                                                        , BUFFER_CREATE_PROTECTED_BIT
@@ -58,8 +59,8 @@ type BufferCreateFlags = BufferCreateFlagBits
 --     'Vulkan.Extensions.VK_EXT_descriptor_buffer.OpaqueCaptureDescriptorDataCreateInfoEXT'
 --     for more detail.
 --
--- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkBufferCreateFlagBits VK_BUFFER_CREATE_VIDEO_PROFILE_INDEPENDENT_BIT_KHR>
---     specifies that the buffer /can/ be used in
+-- -   'BUFFER_CREATE_VIDEO_PROFILE_INDEPENDENT_BIT_KHR' specifies that the
+--     buffer /can/ be used in
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#video-coding video coding operations>
 --     without having to specify at buffer creation time the set of video
 --     profiles the buffer will be used with.
@@ -85,6 +86,9 @@ pattern BUFFER_CREATE_SPARSE_RESIDENCY_BIT = BufferCreateFlagBits 0x00000002
 
 -- No documentation found for Nested "VkBufferCreateFlagBits" "VK_BUFFER_CREATE_SPARSE_ALIASED_BIT"
 pattern BUFFER_CREATE_SPARSE_ALIASED_BIT = BufferCreateFlagBits 0x00000004
+
+-- No documentation found for Nested "VkBufferCreateFlagBits" "VK_BUFFER_CREATE_VIDEO_PROFILE_INDEPENDENT_BIT_KHR"
+pattern BUFFER_CREATE_VIDEO_PROFILE_INDEPENDENT_BIT_KHR = BufferCreateFlagBits 0x00000040
 
 -- No documentation found for Nested "VkBufferCreateFlagBits" "VK_BUFFER_CREATE_DESCRIPTOR_BUFFER_CAPTURE_REPLAY_BIT_EXT"
 pattern BUFFER_CREATE_DESCRIPTOR_BUFFER_CAPTURE_REPLAY_BIT_EXT = BufferCreateFlagBits 0x00000020
@@ -114,6 +118,10 @@ showTableBufferCreateFlagBits =
   ,
     ( BUFFER_CREATE_SPARSE_ALIASED_BIT
     , "SPARSE_ALIASED_BIT"
+    )
+  ,
+    ( BUFFER_CREATE_VIDEO_PROFILE_INDEPENDENT_BIT_KHR
+    , "VIDEO_PROFILE_INDEPENDENT_BIT_KHR"
     )
   ,
     ( BUFFER_CREATE_DESCRIPTOR_BUFFER_CAPTURE_REPLAY_BIT_EXT

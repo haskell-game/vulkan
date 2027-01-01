@@ -157,8 +157,6 @@ import Vulkan.Extensions.VK_EXT_present_timing (TimeDomainKHR(TIME_DOMAIN_CLOCK_
 import Vulkan.Extensions.VK_EXT_present_timing (TimeDomainKHR(TIME_DOMAIN_CLOCK_MONOTONIC_RAW_KHR))
 import Vulkan.Extensions.VK_EXT_present_timing (TimeDomainKHR(TIME_DOMAIN_DEVICE_KHR))
 import Vulkan.Extensions.VK_EXT_present_timing (TimeDomainKHR(TIME_DOMAIN_QUERY_PERFORMANCE_COUNTER_KHR))
-import Vulkan.Extensions.VK_KHR_calibrated_timestamps (getCalibratedTimestampsKHR)
-import Vulkan.Extensions.VK_KHR_calibrated_timestamps (getPhysicalDeviceCalibrateableTimeDomainsKHR)
 import Vulkan.Extensions.VK_KHR_calibrated_timestamps (CalibratedTimestampInfoKHR(..))
 import Vulkan.Extensions.VK_EXT_present_timing (TimeDomainKHR(..))
 -- No documentation found for TopLevel "VK_STRUCTURE_TYPE_CALIBRATED_TIMESTAMP_INFO_EXT"

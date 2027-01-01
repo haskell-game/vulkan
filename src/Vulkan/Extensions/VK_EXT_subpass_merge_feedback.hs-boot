@@ -128,9 +128,7 @@
 module Vulkan.Extensions.VK_EXT_subpass_merge_feedback  ( PhysicalDeviceSubpassMergeFeedbackFeaturesEXT
                                                         , RenderPassCreationControlEXT
                                                         , RenderPassCreationFeedbackCreateInfoEXT
-                                                        , RenderPassCreationFeedbackInfoEXT
                                                         , RenderPassSubpassFeedbackCreateInfoEXT
-                                                        , RenderPassSubpassFeedbackInfoEXT
                                                         ) where
 
 import Vulkan.CStruct (FromCStruct)
@@ -161,26 +159,10 @@ instance Show RenderPassCreationFeedbackCreateInfoEXT
 instance FromCStruct RenderPassCreationFeedbackCreateInfoEXT
 
 
-data RenderPassCreationFeedbackInfoEXT
-
-instance ToCStruct RenderPassCreationFeedbackInfoEXT
-instance Show RenderPassCreationFeedbackInfoEXT
-
-instance FromCStruct RenderPassCreationFeedbackInfoEXT
-
-
 data RenderPassSubpassFeedbackCreateInfoEXT
 
 instance ToCStruct RenderPassSubpassFeedbackCreateInfoEXT
 instance Show RenderPassSubpassFeedbackCreateInfoEXT
 
 instance FromCStruct RenderPassSubpassFeedbackCreateInfoEXT
-
-
-data RenderPassSubpassFeedbackInfoEXT
-
-instance ToCStruct RenderPassSubpassFeedbackInfoEXT
-instance Show RenderPassSubpassFeedbackInfoEXT
-
-instance FromCStruct RenderPassSubpassFeedbackInfoEXT
 

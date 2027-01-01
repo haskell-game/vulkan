@@ -15,6 +15,7 @@ module OpenXR.CStruct.Extends  ( BaseInStructure(..)
                                , pokeSomeCStruct
                                , forgetExtensions
                                , Extensible(..)
+                               , SomeExtension(..)
                                , pattern (::&)
                                , pattern (:&)
                                , SomeChild(..)
@@ -54,23 +55,7 @@ import GHC.TypeLits (TypeError)
 import Data.Kind (Constraint)
 import Data.Kind (Type)
 import Control.Monad.Trans.Cont (ContT(..))
-import {-# SOURCE #-} OpenXR.Core10.Input (ActionCreateInfo)
-import {-# SOURCE #-} OpenXR.Core10.Input (ActionSetCreateInfo)
-import {-# SOURCE #-} OpenXR.Core10.Space (ActionSpaceCreateInfo)
-import {-# SOURCE #-} OpenXR.Core10.Input (ActionStateBoolean)
-import {-# SOURCE #-} OpenXR.Core10.Input (ActionStateFloat)
-import {-# SOURCE #-} OpenXR.Core10.Input (ActionStateGetInfo)
-import {-# SOURCE #-} OpenXR.Core10.Input (ActionStatePose)
-import {-# SOURCE #-} OpenXR.Core10.Input (ActionStateVector2f)
-import {-# SOURCE #-} OpenXR.Core10.Input (ActionSuggestedBinding)
-import {-# SOURCE #-} OpenXR.Core10.Input (ActionsSyncInfo)
-import {-# SOURCE #-} OpenXR.Core10.Input (ActiveActionSet)
-import {-# SOURCE #-} OpenXR.Core10.Instance (ApiLayerProperties)
-import {-# SOURCE #-} OpenXR.Core10.Instance (ApplicationInfo)
-import {-# SOURCE #-} OpenXR.Extensions.XR_KHR_binding_modification (BindingModificationBaseHeaderKHR)
 import {-# SOURCE #-} OpenXR.Extensions.XR_KHR_binding_modification (BindingModificationsKHR)
-import {-# SOURCE #-} OpenXR.Core10.Input (BoundSourcesForActionEnumerateInfo)
-import {-# SOURCE #-} OpenXR.Core10.OtherTypes (Color4f)
 import {-# SOURCE #-} OpenXR.Core10.OtherTypes (CompositionLayerBaseHeader)
 import {-# SOURCE #-} OpenXR.Extensions.XR_KHR_composition_layer_color_scale_bias (CompositionLayerColorScaleBiasKHR)
 import {-# SOURCE #-} OpenXR.Extensions.XR_KHR_composition_layer_cube (CompositionLayerCubeKHR)
@@ -81,17 +66,8 @@ import {-# SOURCE #-} OpenXR.Extensions.XR_KHR_composition_layer_equirect (Compo
 import {-# SOURCE #-} OpenXR.Core10.OtherTypes (CompositionLayerProjection)
 import {-# SOURCE #-} OpenXR.Core10.OtherTypes (CompositionLayerProjectionView)
 import {-# SOURCE #-} OpenXR.Core10.OtherTypes (CompositionLayerQuad)
-import {-# SOURCE #-} OpenXR.Extensions.XR_MSFT_controller_model (ControllerModelKeyStateMSFT)
-import {-# SOURCE #-} OpenXR.Extensions.XR_MSFT_controller_model (ControllerModelNodePropertiesMSFT)
-import {-# SOURCE #-} OpenXR.Extensions.XR_MSFT_controller_model (ControllerModelNodeStateMSFT)
-import {-# SOURCE #-} OpenXR.Extensions.XR_MSFT_controller_model (ControllerModelPropertiesMSFT)
-import {-# SOURCE #-} OpenXR.Extensions.XR_MSFT_controller_model (ControllerModelStateMSFT)
-import {-# SOURCE #-} OpenXR.Extensions.XR_EXT_debug_utils (DebugUtilsLabelEXT)
-import {-# SOURCE #-} OpenXR.Extensions.XR_EXT_debug_utils (DebugUtilsMessengerCallbackDataEXT)
 import {-# SOURCE #-} OpenXR.Extensions.XR_EXT_debug_utils (DebugUtilsMessengerCreateInfoEXT)
-import {-# SOURCE #-} OpenXR.Extensions.XR_EXT_debug_utils (DebugUtilsObjectNameInfoEXT)
 import {-# SOURCE #-} OpenXR.Core10.OtherTypes (EventDataBaseHeader)
-import {-# SOURCE #-} OpenXR.Core10.Instance (EventDataBuffer)
 import {-# SOURCE #-} OpenXR.Extensions.XR_FB_display_refresh_rate (EventDataDisplayRefreshRateChangedFB)
 import {-# SOURCE #-} OpenXR.Core10.OtherTypes (EventDataEventsLost)
 import {-# SOURCE #-} OpenXR.Core10.OtherTypes (EventDataInstanceLossPending)
@@ -101,15 +77,9 @@ import {-# SOURCE #-} OpenXR.Extensions.XR_EXT_performance_settings (EventDataPe
 import {-# SOURCE #-} OpenXR.Core10.OtherTypes (EventDataReferenceSpaceChangePending)
 import {-# SOURCE #-} OpenXR.Core10.OtherTypes (EventDataSessionStateChanged)
 import {-# SOURCE #-} OpenXR.Extensions.XR_KHR_visibility_mask (EventDataVisibilityMaskChangedKHR)
-import {-# SOURCE #-} OpenXR.Core10.Instance (ExtensionProperties)
-import {-# SOURCE #-} OpenXR.Core10.FundamentalTypes (Extent2Df)
-import {-# SOURCE #-} OpenXR.Core10.FundamentalTypes (Extent2Di)
 import {-# SOURCE #-} OpenXR.Extensions.XR_EXT_eye_gaze_interaction (EyeGazeSampleTimeEXT)
-import {-# SOURCE #-} OpenXR.Core10.OtherTypes (Fovf)
-import {-# SOURCE #-} OpenXR.Core10.DisplayTiming (FrameBeginInfo)
 import {-# SOURCE #-} OpenXR.Core10.DisplayTiming (FrameEndInfo)
 import {-# SOURCE #-} OpenXR.Core10.DisplayTiming (FrameState)
-import {-# SOURCE #-} OpenXR.Core10.DisplayTiming (FrameWaitInfo)
 import {-# SOURCE #-} OpenXR.Extensions.XR_KHR_D3D11_enable (GraphicsBindingD3D11KHR)
 import {-# SOURCE #-} OpenXR.Extensions.XR_KHR_D3D12_enable (GraphicsBindingD3D12KHR)
 import {-# SOURCE #-} OpenXR.Extensions.XR_MNDX_egl_enable (GraphicsBindingEGLMNDX)
@@ -119,95 +89,44 @@ import {-# SOURCE #-} OpenXR.Extensions.XR_KHR_opengl_enable (GraphicsBindingOpe
 import {-# SOURCE #-} OpenXR.Extensions.XR_KHR_opengl_enable (GraphicsBindingOpenGLXcbKHR)
 import {-# SOURCE #-} OpenXR.Extensions.XR_KHR_opengl_enable (GraphicsBindingOpenGLXlibKHR)
 import {-# SOURCE #-} OpenXR.Extensions.XR_KHR_vulkan_enable (GraphicsBindingVulkanKHR)
-import {-# SOURCE #-} OpenXR.Extensions.XR_KHR_D3D11_enable (GraphicsRequirementsD3D11KHR)
-import {-# SOURCE #-} OpenXR.Extensions.XR_KHR_D3D12_enable (GraphicsRequirementsD3D12KHR)
-import {-# SOURCE #-} OpenXR.Extensions.XR_KHR_opengl_es_enable (GraphicsRequirementsOpenGLESKHR)
-import {-# SOURCE #-} OpenXR.Extensions.XR_KHR_opengl_enable (GraphicsRequirementsOpenGLKHR)
-import {-# SOURCE #-} OpenXR.Extensions.XR_KHR_vulkan_enable (GraphicsRequirementsVulkanKHR)
-import {-# SOURCE #-} OpenXR.Extensions.XR_EXT_hand_tracking (HandJointLocationEXT)
 import {-# SOURCE #-} OpenXR.Extensions.XR_EXT_hand_tracking (HandJointLocationsEXT)
 import {-# SOURCE #-} OpenXR.Extensions.XR_EXT_hand_tracking (HandJointVelocitiesEXT)
-import {-# SOURCE #-} OpenXR.Extensions.XR_EXT_hand_tracking (HandJointVelocityEXT)
-import {-# SOURCE #-} OpenXR.Extensions.XR_EXT_hand_tracking (HandJointsLocateInfoEXT)
-import {-# SOURCE #-} OpenXR.Extensions.XR_MSFT_hand_tracking_mesh (HandMeshIndexBufferMSFT)
-import {-# SOURCE #-} OpenXR.Extensions.XR_MSFT_hand_tracking_mesh (HandMeshMSFT)
-import {-# SOURCE #-} OpenXR.Extensions.XR_MSFT_hand_tracking_mesh (HandMeshSpaceCreateInfoMSFT)
-import {-# SOURCE #-} OpenXR.Extensions.XR_MSFT_hand_tracking_mesh (HandMeshUpdateInfoMSFT)
-import {-# SOURCE #-} OpenXR.Extensions.XR_MSFT_hand_tracking_mesh (HandMeshVertexBufferMSFT)
-import {-# SOURCE #-} OpenXR.Extensions.XR_MSFT_hand_tracking_mesh (HandMeshVertexMSFT)
 import {-# SOURCE #-} OpenXR.Extensions.XR_MSFT_hand_tracking_mesh (HandPoseTypeInfoMSFT)
 import {-# SOURCE #-} OpenXR.Extensions.XR_EXT_hand_tracking (HandTrackerCreateInfoEXT)
-import {-# SOURCE #-} OpenXR.Core10.Haptics (HapticActionInfo)
 import {-# SOURCE #-} OpenXR.Core10.Haptics (HapticBaseHeader)
 import {-# SOURCE #-} OpenXR.Core10.OtherTypes (HapticVibration)
 import {-# SOURCE #-} OpenXR.Extensions.XR_MSFT_holographic_window_attachment (HolographicWindowAttachmentMSFT)
-import {-# SOURCE #-} OpenXR.Core10.Input (InputSourceLocalizedNameGetInfo)
 import {-# SOURCE #-} OpenXR.Core10.Instance (InstanceCreateInfo)
 import {-# SOURCE #-} OpenXR.Extensions.XR_KHR_android_create_instance (InstanceCreateInfoAndroidKHR)
-import {-# SOURCE #-} OpenXR.Core10.Instance (InstanceProperties)
 import {-# SOURCE #-} OpenXR.Extensions.XR_VALVE_analog_threshold (InteractionProfileAnalogThresholdVALVE)
-import {-# SOURCE #-} OpenXR.Core10.Input (InteractionProfileState)
 import {-# SOURCE #-} OpenXR.Core10.Input (InteractionProfileSuggestedBinding)
 import {-# SOURCE #-} OpenXR.Extensions.XR_KHR_loader_init_android (LoaderInitInfoAndroidKHR)
 import {-# SOURCE #-} OpenXR.Extensions.XR_KHR_loader_init (LoaderInitInfoBaseHeaderKHR)
-import {-# SOURCE #-} OpenXR.Core10.FundamentalTypes (Offset2Df)
-import {-# SOURCE #-} OpenXR.Core10.FundamentalTypes (Offset2Di)
-import {-# SOURCE #-} OpenXR.Core10.Space (Posef)
-import {-# SOURCE #-} OpenXR.Core10.Space (Quaternionf)
-import {-# SOURCE #-} OpenXR.Core10.FundamentalTypes (Rect2Df)
-import {-# SOURCE #-} OpenXR.Core10.FundamentalTypes (Rect2Di)
-import {-# SOURCE #-} OpenXR.Core10.Space (ReferenceSpaceCreateInfo)
 import {-# SOURCE #-} OpenXR.Extensions.XR_MSFT_secondary_view_configuration (SecondaryViewConfigurationFrameEndInfoMSFT)
 import {-# SOURCE #-} OpenXR.Extensions.XR_MSFT_secondary_view_configuration (SecondaryViewConfigurationFrameStateMSFT)
-import {-# SOURCE #-} OpenXR.Extensions.XR_MSFT_secondary_view_configuration (SecondaryViewConfigurationLayerInfoMSFT)
 import {-# SOURCE #-} OpenXR.Extensions.XR_MSFT_secondary_view_configuration (SecondaryViewConfigurationSessionBeginInfoMSFT)
-import {-# SOURCE #-} OpenXR.Extensions.XR_MSFT_secondary_view_configuration (SecondaryViewConfigurationStateMSFT)
 import {-# SOURCE #-} OpenXR.Extensions.XR_MSFT_secondary_view_configuration (SecondaryViewConfigurationSwapchainCreateInfoMSFT)
-import {-# SOURCE #-} OpenXR.Core10.Input (SessionActionSetsAttachInfo)
 import {-# SOURCE #-} OpenXR.Core10.Session (SessionBeginInfo)
 import {-# SOURCE #-} OpenXR.Core10.Device (SessionCreateInfo)
 import {-# SOURCE #-} OpenXR.Extensions.XR_EXTX_overlay (SessionCreateInfoOverlayEXTX)
 import {-# SOURCE #-} OpenXR.Core10.Space (SpaceLocation)
 import {-# SOURCE #-} OpenXR.Core10.Space (SpaceVelocity)
-import {-# SOURCE #-} OpenXR.Extensions.XR_MSFT_spatial_anchor (SpatialAnchorCreateInfoMSFT)
-import {-# SOURCE #-} OpenXR.Extensions.XR_MSFT_spatial_anchor (SpatialAnchorSpaceCreateInfoMSFT)
-import {-# SOURCE #-} OpenXR.Extensions.XR_MSFT_spatial_graph_bridge (SpatialGraphNodeSpaceCreateInfoMSFT)
 import OpenXR.Core10.Enums.StructureType (StructureType)
 import OpenXR.Core10.Enums.StructureType (StructureType(..))
 import {-# SOURCE #-} OpenXR.Core10.Image (SwapchainCreateInfo)
-import {-# SOURCE #-} OpenXR.Core10.Image (SwapchainImageAcquireInfo)
 import {-# SOURCE #-} OpenXR.Core10.Image (SwapchainImageBaseHeader)
 import {-# SOURCE #-} OpenXR.Extensions.XR_KHR_D3D11_enable (SwapchainImageD3D11KHR)
 import {-# SOURCE #-} OpenXR.Extensions.XR_KHR_D3D12_enable (SwapchainImageD3D12KHR)
 import {-# SOURCE #-} OpenXR.Extensions.XR_KHR_opengl_es_enable (SwapchainImageOpenGLESKHR)
 import {-# SOURCE #-} OpenXR.Extensions.XR_KHR_opengl_enable (SwapchainImageOpenGLKHR)
-import {-# SOURCE #-} OpenXR.Core10.Image (SwapchainImageReleaseInfo)
 import {-# SOURCE #-} OpenXR.Extensions.XR_KHR_vulkan_enable (SwapchainImageVulkanKHR)
-import {-# SOURCE #-} OpenXR.Core10.Image (SwapchainImageWaitInfo)
-import {-# SOURCE #-} OpenXR.Core10.OtherTypes (SwapchainSubImage)
-import {-# SOURCE #-} OpenXR.Extensions.XR_FB_color_space (SystemColorSpacePropertiesFB)
 import {-# SOURCE #-} OpenXR.Extensions.XR_EXT_eye_gaze_interaction (SystemEyeGazeInteractionPropertiesEXT)
-import {-# SOURCE #-} OpenXR.Core10.Device (SystemGetInfo)
-import {-# SOURCE #-} OpenXR.Core10.Device (SystemGraphicsProperties)
 import {-# SOURCE #-} OpenXR.Extensions.XR_MSFT_hand_tracking_mesh (SystemHandTrackingMeshPropertiesMSFT)
 import {-# SOURCE #-} OpenXR.Extensions.XR_EXT_hand_tracking (SystemHandTrackingPropertiesEXT)
 import {-# SOURCE #-} OpenXR.Core10.Device (SystemProperties)
-import {-# SOURCE #-} OpenXR.Core10.Device (SystemTrackingProperties)
-import {-# SOURCE #-} OpenXR.Core10.Input (Vector2f)
-import {-# SOURCE #-} OpenXR.Core10.Space (Vector3f)
-import {-# SOURCE #-} OpenXR.Core10.OtherTypes (Vector4f)
-import {-# SOURCE #-} OpenXR.Core10.DisplayTiming (View)
 import {-# SOURCE #-} OpenXR.Extensions.XR_EXT_view_configuration_depth_range (ViewConfigurationDepthRangeEXT)
-import {-# SOURCE #-} OpenXR.Core10.ViewConfigurations (ViewConfigurationProperties)
 import {-# SOURCE #-} OpenXR.Core10.ViewConfigurations (ViewConfigurationView)
 import {-# SOURCE #-} OpenXR.Extensions.XR_EPIC_view_configuration_fov (ViewConfigurationViewFovEPIC)
-import {-# SOURCE #-} OpenXR.Core10.DisplayTiming (ViewLocateInfo)
-import {-# SOURCE #-} OpenXR.Core10.DisplayTiming (ViewState)
-import {-# SOURCE #-} OpenXR.Extensions.XR_KHR_visibility_mask (VisibilityMaskKHR)
-import {-# SOURCE #-} OpenXR.Extensions.XR_KHR_vulkan_enable2 (VulkanDeviceCreateInfoKHR)
-import {-# SOURCE #-} OpenXR.Extensions.XR_KHR_vulkan_enable2 (VulkanGraphicsDeviceGetInfoKHR)
-import {-# SOURCE #-} OpenXR.Extensions.XR_KHR_vulkan_enable2 (VulkanInstanceCreateInfoKHR)
-import {-# SOURCE #-} OpenXR.Extensions.XR_KHR_vulkan_swapchain_format_list (VulkanSwapchainFormatListCreateInfoKHR)
 -- | XrBaseInStructure - Convenience type for iterating (read only)
 --
 -- == Member Descriptions
@@ -328,38 +247,41 @@ instance Zero BaseOutStructure where
            zero
 
 
-type family Extends (a :: [Type] -> Type) (b :: Type) :: Constraint where
-  Extends CompositionLayerBaseHeader CompositionLayerColorScaleBiasKHR = ()
-  Extends CompositionLayerProjectionView CompositionLayerDepthInfoKHR = ()
-  Extends FrameEndInfo SecondaryViewConfigurationFrameEndInfoMSFT = ()
-  Extends FrameState SecondaryViewConfigurationFrameStateMSFT = ()
-  Extends HandJointLocationsEXT HandJointVelocitiesEXT = ()
-  Extends HandTrackerCreateInfoEXT HandPoseTypeInfoMSFT = ()
-  Extends InstanceCreateInfo InstanceCreateInfoAndroidKHR = ()
-  Extends InstanceCreateInfo DebugUtilsMessengerCreateInfoEXT = ()
-  Extends InteractionProfileSuggestedBinding InteractionProfileAnalogThresholdVALVE = ()
-  Extends InteractionProfileSuggestedBinding BindingModificationsKHR = ()
-  Extends SessionBeginInfo SecondaryViewConfigurationSessionBeginInfoMSFT = ()
-  Extends SessionCreateInfo GraphicsBindingOpenGLWin32KHR = ()
-  Extends SessionCreateInfo GraphicsBindingOpenGLXlibKHR = ()
-  Extends SessionCreateInfo GraphicsBindingOpenGLXcbKHR = ()
-  Extends SessionCreateInfo GraphicsBindingOpenGLWaylandKHR = ()
-  Extends SessionCreateInfo GraphicsBindingD3D11KHR = ()
-  Extends SessionCreateInfo GraphicsBindingD3D12KHR = ()
-  Extends SessionCreateInfo GraphicsBindingOpenGLESAndroidKHR = ()
-  Extends SessionCreateInfo GraphicsBindingVulkanKHR = ()
-  Extends SessionCreateInfo SessionCreateInfoOverlayEXTX = ()
-  Extends SessionCreateInfo GraphicsBindingEGLMNDX = ()
-  Extends SessionCreateInfo HolographicWindowAttachmentMSFT = ()
-  Extends SpaceLocation SpaceVelocity = ()
-  Extends SpaceLocation EyeGazeSampleTimeEXT = ()
-  Extends SwapchainCreateInfo SecondaryViewConfigurationSwapchainCreateInfoMSFT = ()
-  Extends SystemProperties SystemEyeGazeInteractionPropertiesEXT = ()
-  Extends SystemProperties SystemHandTrackingPropertiesEXT = ()
-  Extends SystemProperties SystemHandTrackingMeshPropertiesMSFT = ()
-  Extends ViewConfigurationView ViewConfigurationDepthRangeEXT = ()
-  Extends ViewConfigurationView ViewConfigurationViewFovEPIC = ()
-  Extends a b = TypeError (ShowType a :<>: Text " is not extended by " :<>: ShowType b)
+-- | The structs which can be put in the @pNext@ chain of another
+class Extends (a :: [Type] -> Type) (b :: Type)
+
+instance {-# OVERLAPPABLE #-} TypeError (ShowType a :<>: Text " is not extended by " :<>: ShowType b) => Extends a b
+
+instance Extends CompositionLayerBaseHeader CompositionLayerColorScaleBiasKHR
+instance Extends CompositionLayerProjectionView CompositionLayerDepthInfoKHR
+instance Extends FrameEndInfo SecondaryViewConfigurationFrameEndInfoMSFT
+instance Extends FrameState SecondaryViewConfigurationFrameStateMSFT
+instance Extends HandJointLocationsEXT HandJointVelocitiesEXT
+instance Extends HandTrackerCreateInfoEXT HandPoseTypeInfoMSFT
+instance Extends InstanceCreateInfo InstanceCreateInfoAndroidKHR
+instance Extends InstanceCreateInfo DebugUtilsMessengerCreateInfoEXT
+instance Extends InteractionProfileSuggestedBinding InteractionProfileAnalogThresholdVALVE
+instance Extends InteractionProfileSuggestedBinding BindingModificationsKHR
+instance Extends SessionBeginInfo SecondaryViewConfigurationSessionBeginInfoMSFT
+instance Extends SessionCreateInfo GraphicsBindingOpenGLWin32KHR
+instance Extends SessionCreateInfo GraphicsBindingOpenGLXlibKHR
+instance Extends SessionCreateInfo GraphicsBindingOpenGLXcbKHR
+instance Extends SessionCreateInfo GraphicsBindingOpenGLWaylandKHR
+instance Extends SessionCreateInfo GraphicsBindingD3D11KHR
+instance Extends SessionCreateInfo GraphicsBindingD3D12KHR
+instance Extends SessionCreateInfo GraphicsBindingOpenGLESAndroidKHR
+instance Extends SessionCreateInfo GraphicsBindingVulkanKHR
+instance Extends SessionCreateInfo SessionCreateInfoOverlayEXTX
+instance Extends SessionCreateInfo GraphicsBindingEGLMNDX
+instance Extends SessionCreateInfo HolographicWindowAttachmentMSFT
+instance Extends SpaceLocation SpaceVelocity
+instance Extends SpaceLocation EyeGazeSampleTimeEXT
+instance Extends SwapchainCreateInfo SecondaryViewConfigurationSwapchainCreateInfoMSFT
+instance Extends SystemProperties SystemEyeGazeInteractionPropertiesEXT
+instance Extends SystemProperties SystemHandTrackingPropertiesEXT
+instance Extends SystemProperties SystemHandTrackingMeshPropertiesMSFT
+instance Extends ViewConfigurationView ViewConfigurationDepthRangeEXT
+instance Extends ViewConfigurationView ViewConfigurationViewFovEPIC
 
 data SomeStruct (a :: [Type] -> Type) where
   SomeStruct
@@ -491,7 +413,9 @@ peekChainHead ty p c = case ty of
   TYPE_SECONDARY_VIEW_CONFIGURATION_SWAPCHAIN_CREATE_INFO_MSFT -> go @SecondaryViewConfigurationSwapchainCreateInfoMSFT
   TYPE_HOLOGRAPHIC_WINDOW_ATTACHMENT_MSFT -> go @HolographicWindowAttachmentMSFT
   TYPE_COMPOSITION_LAYER_COLOR_SCALE_BIAS_KHR -> go @CompositionLayerColorScaleBiasKHR
-  t -> throwIO $ IOError Nothing InvalidArgument "peekChainHead" ("Unrecognized struct type: " <> show t) Nothing Nothing
+  t -> case extensionType @a t of
+    Just (SomeExtension @e) -> go @e
+    Nothing -> throwIO $ IOError Nothing InvalidArgument "peekChainHead" ("Unrecognized struct type: " <> show t) Nothing Nothing
  where
   go :: forall e . (Typeable e, FromCStruct e, ToCStruct e, Show e) => IO b
   go =
@@ -519,6 +443,14 @@ class Extensible (a :: [Type] -> Type) where
   getNext :: a es -> Chain es
   setNext :: a ds -> Chain es -> a es
   extends :: forall e b proxy. Typeable e => proxy e -> (Extends a e => b) -> Maybe b
+  extensionType :: StructureType -> Maybe SomeExtension
+  -- ^ Extensions packaged outside of @vulkan@, which peeking a chain
+  -- wouldn't know about otherwise
+  extensionType _ = Nothing
+
+data SomeExtension where
+  SomeExtension
+    :: forall e . (Typeable e, FromCStruct e, ToCStruct e, Show e) => SomeExtension
 
 type family Chain (xs :: [Type]) = (r :: Type) | r -> xs where
   Chain '[]    = ()
@@ -544,36 +476,7 @@ pattern (::&) :: Extensible a => a es' -> Chain es -> a es
 pattern a ::& es <- (\a -> (a, getNext a) -> (a, es))
   where a ::& es = setNext a es
 infix 6 ::&
-{-# complete (::&) :: GraphicsBindingOpenGLWin32KHR #-}
-{-# complete (::&) :: GraphicsBindingOpenGLXlibKHR #-}
-{-# complete (::&) :: GraphicsBindingOpenGLXcbKHR #-}
-{-# complete (::&) :: GraphicsBindingOpenGLWaylandKHR #-}
-{-# complete (::&) :: GraphicsBindingD3D11KHR #-}
-{-# complete (::&) :: GraphicsBindingD3D12KHR #-}
-{-# complete (::&) :: GraphicsBindingOpenGLESAndroidKHR #-}
-{-# complete (::&) :: GraphicsBindingVulkanKHR #-}
-{-# complete (::&) :: SpaceVelocity #-}
-{-# complete (::&) :: CompositionLayerDepthInfoKHR #-}
-{-# complete (::&) :: InstanceCreateInfoAndroidKHR #-}
-{-# complete (::&) :: DebugUtilsMessengerCreateInfoEXT #-}
-{-# complete (::&) :: SessionCreateInfoOverlayEXTX #-}
-{-# complete (::&) :: ViewConfigurationDepthRangeEXT #-}
-{-# complete (::&) :: ViewConfigurationViewFovEPIC #-}
-{-# complete (::&) :: InteractionProfileAnalogThresholdVALVE #-}
-{-# complete (::&) :: BindingModificationsKHR #-}
-{-# complete (::&) :: SystemEyeGazeInteractionPropertiesEXT #-}
-{-# complete (::&) :: EyeGazeSampleTimeEXT #-}
-{-# complete (::&) :: GraphicsBindingEGLMNDX #-}
-{-# complete (::&) :: SystemHandTrackingPropertiesEXT #-}
-{-# complete (::&) :: HandJointVelocitiesEXT #-}
-{-# complete (::&) :: SystemHandTrackingMeshPropertiesMSFT #-}
-{-# complete (::&) :: HandPoseTypeInfoMSFT #-}
-{-# complete (::&) :: SecondaryViewConfigurationSessionBeginInfoMSFT #-}
-{-# complete (::&) :: SecondaryViewConfigurationFrameStateMSFT #-}
-{-# complete (::&) :: SecondaryViewConfigurationFrameEndInfoMSFT #-}
-{-# complete (::&) :: SecondaryViewConfigurationSwapchainCreateInfoMSFT #-}
-{-# complete (::&) :: HolographicWindowAttachmentMSFT #-}
-{-# complete (::&) :: CompositionLayerColorScaleBiasKHR #-}
+{-# complete (::&) #-}
 
 -- | View the head and tail of a 'Chain', see '::&'
 --

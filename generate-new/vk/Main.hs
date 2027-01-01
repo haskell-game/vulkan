@@ -1,5 +1,6 @@
 module Main where
 
+import qualified Data.Text                     as T
 import           Data.Text.Extra                ( (<+>) )
 import           Data.Version
 import           Polysemy
@@ -23,9 +24,11 @@ import           Documentation.All
 import           Error
 import           Marshal
 import           Render.Aggregate
+import           Render.Element                 ( ModName(..) )
 import           Render.Element.Write
 import           Render.Names
 import           Render.SpecInfo
+import           Spec.Package
 import           Spec.Parse
 import           VK.Bracket
 
@@ -51,9 +54,11 @@ main =
       _            -> pure True
     specText <- timeItNamed "Reading spec"
       $ readFileBS "./Vulkan-Docs/xml/vk.xml"
+    videoText <- timeItNamed "Reading video spec"
+      $ readFileBS "./Vulkan-Docs/xml/video.xml"
 
     (spec@Spec {..}, getSize) <- timeItNamed "Parsing spec"
-      $ parseSpec @SpecVk specText
+      $ parseSpec @SpecVk specText (Just videoText)
 
     let allExtensionNames =
           toList (exName <$> specExtensions)
@@ -99,8 +104,15 @@ main =
             =<< assignBespokeModules renderElements
 
           timeItNamed "writing"
-            $   renderSegments getDocumentation "out"
-            =<< mergeElements groups
+            $   renderSegments getDocumentation modulePackage "out"
+            =<< mergeElements modulePackage groups
+
+modulePackage :: ModName -> Maybe Text
+modulePackage (ModName m) = case T.splitOn "." m of
+  ["Vulkan", "Extensions", ext] -> extensionPackage ext
+  "Vulkan" : component : _ ->
+    find (== component) (pkgName <$> splitPackages)
+  _ -> Nothing
 
 ----------------------------------------------------------------
 --

@@ -34,6 +34,7 @@ import           Haskell
 import           Render.Aggregate               ( noAggregateModules )
 import           Render.Element
 import           Render.SpecInfo
+import           Spec.Package
 import           Spec.Types
 
 import           Data.Char                      ( isUpper )
@@ -200,11 +201,18 @@ assign getExporter rel closedRel Spec {..} rs@RenderedSpec {..} = do
     extensionModulePrefix = modulePrefix <> "." <> "Extensions"
     forExtensionRequires
       :: (Text -> ModName -> Int -> ReqDeps -> Require -> Sem r ()) -> Sem r ()
-    forExtensionRequires f = forV_ specExtensions $ \Extension {..} ->
-      forRequires_
-          exRequires
-          (const $ extensionNameToModuleName extensionModulePrefix exName)
-        $ \modname -> f extensionModulePrefix modname exNumber
+    forExtensionRequires f =
+      forV_ (sortOn (extensionPackage . exName) (toList specExtensions))
+        $ \Extension {..} ->
+            let prefix = maybe extensionModulePrefix
+                               ((modulePrefix <> ".") <>)
+                               (extensionPackage exName)
+            in  forRequires_
+                    exRequires
+                    (const
+                    $ extensionNameToModuleName extensionModulePrefix exName
+                    )
+                  $ \modname -> f prefix modname exNumber
 
     -- | Map from extension name to its number, used to check if a
     -- conditional require references a later extension.
@@ -319,6 +327,10 @@ assign getExporter rel closedRel Spec {..} rs@RenderedSpec {..} = do
   ----------------------------------------------------------------
   constantModule <- mkModuleName ["Core10", "APIConstants"]
   forV_ rsAPIConstants $ \(i, _) -> export constantModule i
+
+  forV_ specVideoHeaders $ \VideoHeader {..} ->
+    forRequires_ vhRequires (const $ videoHeaderModuleName modulePrefix vhName)
+      $ \modname ReqDeps {..} _ -> forV_ directExporters $ export modname
 
   ----------------------------------------------------------------
   -- Explicit Enums, Handles and FuncPointers for each feature
@@ -491,6 +503,17 @@ reexport m i = modify' (IntMap.alter ins i)
 extensionNameToModuleName :: Text -> Text -> ModName
 extensionNameToModuleName extensionModulePrefix =
   ModName . ((extensionModulePrefix <> ".") <>)
+
+videoHeaderModuleName :: Text -> Text -> ModName
+videoHeaderModuleName prefix header =
+  ModName
+    . T.intercalate "."
+    $ [prefix, "Video", T.toUpper codec <> T.concat (T.upperCaseFirst <$> parts)]
+ where
+  (codec, parts) =
+    case T.splitOn "_" . T.replace "vulkan_video_codec_" "" $ header of
+      c : ps -> (T.replace "std" "" c, ps)
+      []     -> (header, [])
 
 featureCommentToModuleName :: Text -> Maybe Text -> ModName
 featureCommentToModuleName prefix = \case

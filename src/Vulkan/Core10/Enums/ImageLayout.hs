@@ -10,10 +10,17 @@ module Vulkan.Core10.Enums.ImageLayout  (ImageLayout( IMAGE_LAYOUT_UNDEFINED
                                                     , IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL
                                                     , IMAGE_LAYOUT_PREINITIALIZED
                                                     , IMAGE_LAYOUT_ZERO_INITIALIZED_EXT
+                                                    , IMAGE_LAYOUT_VIDEO_ENCODE_QUANTIZATION_MAP_KHR
                                                     , IMAGE_LAYOUT_ATTACHMENT_FEEDBACK_LOOP_OPTIMAL_EXT
+                                                    , IMAGE_LAYOUT_VIDEO_ENCODE_DPB_KHR
+                                                    , IMAGE_LAYOUT_VIDEO_ENCODE_SRC_KHR
+                                                    , IMAGE_LAYOUT_VIDEO_ENCODE_DST_KHR
                                                     , IMAGE_LAYOUT_FRAGMENT_SHADING_RATE_ATTACHMENT_OPTIMAL_KHR
                                                     , IMAGE_LAYOUT_FRAGMENT_DENSITY_MAP_OPTIMAL_EXT
                                                     , IMAGE_LAYOUT_SHARED_PRESENT_KHR
+                                                    , IMAGE_LAYOUT_VIDEO_DECODE_DPB_KHR
+                                                    , IMAGE_LAYOUT_VIDEO_DECODE_SRC_KHR
+                                                    , IMAGE_LAYOUT_VIDEO_DECODE_DST_KHR
                                                     , IMAGE_LAYOUT_PRESENT_SRC_KHR
                                                     , IMAGE_LAYOUT_RENDERING_LOCAL_READ
                                                     , IMAGE_LAYOUT_ATTACHMENT_OPTIMAL
@@ -181,21 +188,18 @@ import GHC.Show (Show(showsPrec))
 --     'Vulkan.Core10.Enums.ImageUsageFlagBits.IMAGE_USAGE_FRAGMENT_DENSITY_MAP_BIT_EXT'
 --     usage flag set.
 --
--- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImageLayout VK_IMAGE_LAYOUT_VIDEO_DECODE_DST_KHR>
---     /must/ only be used as a
+-- -   'IMAGE_LAYOUT_VIDEO_DECODE_DST_KHR' /must/ only be used as a
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#decode-output-picture decode output picture>
 --     in a
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#video-decode-operations video decode operation>.
 --     This layout is valid only for image subresources of images created
 --     with the
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImageUsageFlagBits VK_IMAGE_USAGE_VIDEO_DECODE_DST_BIT_KHR>
+--     'Vulkan.Core10.Enums.ImageUsageFlagBits.IMAGE_USAGE_VIDEO_DECODE_DST_BIT_KHR'
 --     usage flag set.
 --
--- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImageLayout VK_IMAGE_LAYOUT_VIDEO_DECODE_SRC_KHR>
---     is reserved for future use.
+-- -   'IMAGE_LAYOUT_VIDEO_DECODE_SRC_KHR' is reserved for future use.
 --
--- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImageLayout VK_IMAGE_LAYOUT_VIDEO_DECODE_DPB_KHR>
---     /must/ only be used as an output
+-- -   'IMAGE_LAYOUT_VIDEO_DECODE_DPB_KHR' /must/ only be used as an output
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#reconstructed-picture reconstructed picture>
 --     or an input
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#reference-picture reference picture>
@@ -203,24 +207,21 @@ import GHC.Show (Show(showsPrec))
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#video-decode-operations video decode operation>.
 --     This layout is valid only for image subresources of images created
 --     with the
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImageUsageFlagBits VK_IMAGE_USAGE_VIDEO_DECODE_DPB_BIT_KHR>
+--     'Vulkan.Core10.Enums.ImageUsageFlagBits.IMAGE_USAGE_VIDEO_DECODE_DPB_BIT_KHR'
 --     usage flag set.
 --
--- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImageLayout VK_IMAGE_LAYOUT_VIDEO_ENCODE_DST_KHR>
---     is reserved for future use.
+-- -   'IMAGE_LAYOUT_VIDEO_ENCODE_DST_KHR' is reserved for future use.
 --
--- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImageLayout VK_IMAGE_LAYOUT_VIDEO_ENCODE_SRC_KHR>
---     /must/ only be used as an
+-- -   'IMAGE_LAYOUT_VIDEO_ENCODE_SRC_KHR' /must/ only be used as an
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#encode-input-picture encode input picture>
 --     in a
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#video-encode-operations video encode operation>.
 --     This layout is valid only for image subresources of images created
 --     with the
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImageUsageFlagBits VK_IMAGE_USAGE_VIDEO_ENCODE_SRC_BIT_KHR>
+--     'Vulkan.Core10.Enums.ImageUsageFlagBits.IMAGE_USAGE_VIDEO_ENCODE_SRC_BIT_KHR'
 --     usage flag set.
 --
--- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImageLayout VK_IMAGE_LAYOUT_VIDEO_ENCODE_DPB_KHR>
---     /must/ only be used as an output
+-- -   'IMAGE_LAYOUT_VIDEO_ENCODE_DPB_KHR' /must/ only be used as an output
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#reconstructed-picture reconstructed picture>
 --     or an input
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#reference-picture reference picture>
@@ -228,7 +229,7 @@ import GHC.Show (Show(showsPrec))
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#video-encode-operations video encode operation>.
 --     This layout is valid only for image subresources of images created
 --     with the
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImageUsageFlagBits VK_IMAGE_USAGE_VIDEO_ENCODE_DPB_BIT_KHR>
+--     'Vulkan.Core10.Enums.ImageUsageFlagBits.IMAGE_USAGE_VIDEO_ENCODE_DPB_BIT_KHR'
 --     usage flag set.
 --
 -- -   'IMAGE_LAYOUT_ATTACHMENT_FEEDBACK_LOOP_OPTIMAL_EXT' /must/ only be
@@ -259,16 +260,16 @@ import GHC.Show (Show(showsPrec))
 --     'Vulkan.Core10.Enums.ImageUsageFlagBits.IMAGE_USAGE_DEPTH_STENCIL_ATTACHMENT_BIT'
 --     usage flags set.
 --
--- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImageLayout VK_IMAGE_LAYOUT_VIDEO_ENCODE_QUANTIZATION_MAP_KHR>
---     /must/ only be used as a
+-- -   'IMAGE_LAYOUT_VIDEO_ENCODE_QUANTIZATION_MAP_KHR' /must/ only be used
+--     as a
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#encode-quantization-map quantization map>
 --     in a
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#video-encode-operations video encode operation>.
 --     This layout is valid only for image subresources of images created
 --     with the
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImageUsageFlagBits VK_IMAGE_USAGE_VIDEO_ENCODE_QUANTIZATION_DELTA_MAP_BIT_KHR>
+--     'Vulkan.Core10.Enums.ImageUsageFlagBits.IMAGE_USAGE_VIDEO_ENCODE_QUANTIZATION_DELTA_MAP_BIT_KHR'
 --     or
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImageUsageFlagBits VK_IMAGE_USAGE_VIDEO_ENCODE_EMPHASIS_MAP_BIT_KHR>
+--     'Vulkan.Core10.Enums.ImageUsageFlagBits.IMAGE_USAGE_VIDEO_ENCODE_EMPHASIS_MAP_BIT_KHR'
 --     usage flags set.
 --
 -- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImageLayout VK_IMAGE_LAYOUT_TENSOR_ALIASING_ARM>
@@ -316,24 +317,19 @@ import GHC.Show (Show(showsPrec))
 --
 -- -   'IMAGE_LAYOUT_SHARED_PRESENT_KHR'
 --
--- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImageLayout VK_IMAGE_LAYOUT_VIDEO_DECODE_SRC_KHR>,
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImageLayout VK_IMAGE_LAYOUT_VIDEO_DECODE_DST_KHR>,
---     and
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImageLayout VK_IMAGE_LAYOUT_VIDEO_DECODE_DPB_KHR>
---     without the
+-- -   'IMAGE_LAYOUT_VIDEO_DECODE_SRC_KHR',
+--     'IMAGE_LAYOUT_VIDEO_DECODE_DST_KHR', and
+--     'IMAGE_LAYOUT_VIDEO_DECODE_DPB_KHR' without the
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#features-unifiedImageLayoutsVideo unifiedImageLayoutsVideo>
 --     feature
 --
--- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImageLayout VK_IMAGE_LAYOUT_VIDEO_ENCODE_SRC_KHR>,
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImageLayout VK_IMAGE_LAYOUT_VIDEO_ENCODE_DST_KHR>,
---     and
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImageLayout VK_IMAGE_LAYOUT_VIDEO_ENCODE_DPB_KHR>
---     without the
+-- -   'IMAGE_LAYOUT_VIDEO_ENCODE_SRC_KHR',
+--     'IMAGE_LAYOUT_VIDEO_ENCODE_DST_KHR', and
+--     'IMAGE_LAYOUT_VIDEO_ENCODE_DPB_KHR' without the
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#features-unifiedImageLayoutsVideo unifiedImageLayoutsVideo>
 --     feature
 --
--- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImageLayout VK_IMAGE_LAYOUT_VIDEO_ENCODE_QUANTIZATION_MAP_KHR>
---     without the
+-- -   'IMAGE_LAYOUT_VIDEO_ENCODE_QUANTIZATION_MAP_KHR' without the
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#features-unifiedImageLayoutsVideo unifiedImageLayoutsVideo>
 --     feature
 --
@@ -422,8 +418,20 @@ pattern IMAGE_LAYOUT_PREINITIALIZED = ImageLayout 8
 -- No documentation found for Nested "VkImageLayout" "VK_IMAGE_LAYOUT_ZERO_INITIALIZED_EXT"
 pattern IMAGE_LAYOUT_ZERO_INITIALIZED_EXT = ImageLayout 1000620000
 
+-- No documentation found for Nested "VkImageLayout" "VK_IMAGE_LAYOUT_VIDEO_ENCODE_QUANTIZATION_MAP_KHR"
+pattern IMAGE_LAYOUT_VIDEO_ENCODE_QUANTIZATION_MAP_KHR = ImageLayout 1000553000
+
 -- No documentation found for Nested "VkImageLayout" "VK_IMAGE_LAYOUT_ATTACHMENT_FEEDBACK_LOOP_OPTIMAL_EXT"
 pattern IMAGE_LAYOUT_ATTACHMENT_FEEDBACK_LOOP_OPTIMAL_EXT = ImageLayout 1000339000
+
+-- No documentation found for Nested "VkImageLayout" "VK_IMAGE_LAYOUT_VIDEO_ENCODE_DPB_KHR"
+pattern IMAGE_LAYOUT_VIDEO_ENCODE_DPB_KHR = ImageLayout 1000299002
+
+-- No documentation found for Nested "VkImageLayout" "VK_IMAGE_LAYOUT_VIDEO_ENCODE_SRC_KHR"
+pattern IMAGE_LAYOUT_VIDEO_ENCODE_SRC_KHR = ImageLayout 1000299001
+
+-- No documentation found for Nested "VkImageLayout" "VK_IMAGE_LAYOUT_VIDEO_ENCODE_DST_KHR"
+pattern IMAGE_LAYOUT_VIDEO_ENCODE_DST_KHR = ImageLayout 1000299000
 
 -- No documentation found for Nested "VkImageLayout" "VK_IMAGE_LAYOUT_FRAGMENT_SHADING_RATE_ATTACHMENT_OPTIMAL_KHR"
 pattern IMAGE_LAYOUT_FRAGMENT_SHADING_RATE_ATTACHMENT_OPTIMAL_KHR = ImageLayout 1000164003
@@ -433,6 +441,15 @@ pattern IMAGE_LAYOUT_FRAGMENT_DENSITY_MAP_OPTIMAL_EXT = ImageLayout 1000218000
 
 -- No documentation found for Nested "VkImageLayout" "VK_IMAGE_LAYOUT_SHARED_PRESENT_KHR"
 pattern IMAGE_LAYOUT_SHARED_PRESENT_KHR = ImageLayout 1000111000
+
+-- No documentation found for Nested "VkImageLayout" "VK_IMAGE_LAYOUT_VIDEO_DECODE_DPB_KHR"
+pattern IMAGE_LAYOUT_VIDEO_DECODE_DPB_KHR = ImageLayout 1000024002
+
+-- No documentation found for Nested "VkImageLayout" "VK_IMAGE_LAYOUT_VIDEO_DECODE_SRC_KHR"
+pattern IMAGE_LAYOUT_VIDEO_DECODE_SRC_KHR = ImageLayout 1000024001
+
+-- No documentation found for Nested "VkImageLayout" "VK_IMAGE_LAYOUT_VIDEO_DECODE_DST_KHR"
+pattern IMAGE_LAYOUT_VIDEO_DECODE_DST_KHR = ImageLayout 1000024000
 
 -- No documentation found for Nested "VkImageLayout" "VK_IMAGE_LAYOUT_PRESENT_SRC_KHR"
 pattern IMAGE_LAYOUT_PRESENT_SRC_KHR = ImageLayout 1000001002
@@ -475,10 +492,17 @@ pattern IMAGE_LAYOUT_DEPTH_READ_ONLY_STENCIL_ATTACHMENT_OPTIMAL = ImageLayout 10
   , IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL
   , IMAGE_LAYOUT_PREINITIALIZED
   , IMAGE_LAYOUT_ZERO_INITIALIZED_EXT
+  , IMAGE_LAYOUT_VIDEO_ENCODE_QUANTIZATION_MAP_KHR
   , IMAGE_LAYOUT_ATTACHMENT_FEEDBACK_LOOP_OPTIMAL_EXT
+  , IMAGE_LAYOUT_VIDEO_ENCODE_DPB_KHR
+  , IMAGE_LAYOUT_VIDEO_ENCODE_SRC_KHR
+  , IMAGE_LAYOUT_VIDEO_ENCODE_DST_KHR
   , IMAGE_LAYOUT_FRAGMENT_SHADING_RATE_ATTACHMENT_OPTIMAL_KHR
   , IMAGE_LAYOUT_FRAGMENT_DENSITY_MAP_OPTIMAL_EXT
   , IMAGE_LAYOUT_SHARED_PRESENT_KHR
+  , IMAGE_LAYOUT_VIDEO_DECODE_DPB_KHR
+  , IMAGE_LAYOUT_VIDEO_DECODE_SRC_KHR
+  , IMAGE_LAYOUT_VIDEO_DECODE_DST_KHR
   , IMAGE_LAYOUT_PRESENT_SRC_KHR
   , IMAGE_LAYOUT_RENDERING_LOCAL_READ
   , IMAGE_LAYOUT_ATTACHMENT_OPTIMAL
@@ -532,8 +556,24 @@ showTableImageLayout =
     , "ZERO_INITIALIZED_EXT"
     )
   ,
+    ( IMAGE_LAYOUT_VIDEO_ENCODE_QUANTIZATION_MAP_KHR
+    , "VIDEO_ENCODE_QUANTIZATION_MAP_KHR"
+    )
+  ,
     ( IMAGE_LAYOUT_ATTACHMENT_FEEDBACK_LOOP_OPTIMAL_EXT
     , "ATTACHMENT_FEEDBACK_LOOP_OPTIMAL_EXT"
+    )
+  ,
+    ( IMAGE_LAYOUT_VIDEO_ENCODE_DPB_KHR
+    , "VIDEO_ENCODE_DPB_KHR"
+    )
+  ,
+    ( IMAGE_LAYOUT_VIDEO_ENCODE_SRC_KHR
+    , "VIDEO_ENCODE_SRC_KHR"
+    )
+  ,
+    ( IMAGE_LAYOUT_VIDEO_ENCODE_DST_KHR
+    , "VIDEO_ENCODE_DST_KHR"
     )
   ,
     ( IMAGE_LAYOUT_FRAGMENT_SHADING_RATE_ATTACHMENT_OPTIMAL_KHR
@@ -544,6 +584,18 @@ showTableImageLayout =
     , "FRAGMENT_DENSITY_MAP_OPTIMAL_EXT"
     )
   , (IMAGE_LAYOUT_SHARED_PRESENT_KHR, "SHARED_PRESENT_KHR")
+  ,
+    ( IMAGE_LAYOUT_VIDEO_DECODE_DPB_KHR
+    , "VIDEO_DECODE_DPB_KHR"
+    )
+  ,
+    ( IMAGE_LAYOUT_VIDEO_DECODE_SRC_KHR
+    , "VIDEO_DECODE_SRC_KHR"
+    )
+  ,
+    ( IMAGE_LAYOUT_VIDEO_DECODE_DST_KHR
+    , "VIDEO_DECODE_DST_KHR"
+    )
   , (IMAGE_LAYOUT_PRESENT_SRC_KHR, "PRESENT_SRC_KHR")
   ,
     ( IMAGE_LAYOUT_RENDERING_LOCAL_READ

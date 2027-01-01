@@ -45,7 +45,7 @@ main =
       $ readFileBS "./OpenXR-Docs/specification/registry/xr.xml"
 
     (spec@Spec {..}, getSize) <- timeItNamed "Parsing spec"
-      $ parseSpec @SpecXr specText
+      $ parseSpec @SpecXr specText Nothing
 
     let allExtensionNames =
           toList (exName <$> specExtensions)
@@ -91,8 +91,8 @@ main =
             =<< assignBespokeModules renderElements
 
           timeItNamed "writing"
-            $   renderSegments getDocumentation "out-xr"
-            =<< mergeElements groups
+            $   renderSegments getDocumentation (const Nothing) "out-xr"
+            =<< mergeElements (const Nothing) groups
 
 ------------------------------------------------------------------
 ----

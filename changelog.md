@@ -2,6 +2,9 @@
 
 ## WIP
 
+- The `VK_KHR_video_*` extensions are available for the first time, in the new
+  `vulkan-video` package.
+- Matching on `::&` doesn't cause incomplete pattern warnings anymore.
 - `spirvExtensionRequirements` and `spirvCapabilityRequirements` list the
   required extensions and their features again. They were missing in 3.27.
 
@@ -12,6 +15,13 @@
   the remaining modules. Extensions that were promoted, such as
   `VK_NV_compute_shader_derivatives`, are available under their `KHR` or `EXT`
   names. Please open an issue if you need a vendor back.
+- `Extends` is a class instead of a closed type family, which makes it possible
+  to extend the structs from other packages. Constraints such as
+  `Extends DeviceCreateInfo a` stay the same.
+- `InstanceCmds` and `DeviceCmds` have a new second field, for the functions of
+  extensions from other packages. This only matters if you build them by hand.
+- Fixed arrays are padded with 0 when the value is shorter. The remaining bytes
+  used to be left uninitialized.
 - A few vendor types remain where `KHR` and `EXT` extensions refer to them.
   These are `AccelerationStructureNV`, `TensorARM` and `TensorViewCreateInfoARM`
   with its flags.

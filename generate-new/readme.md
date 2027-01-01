@@ -3,8 +3,9 @@
 ## The `vk` generator
 
 - Depends on documentation having been built in `Vulkan-Docs`
-- Outputs the `vulkan` source to a directory called `out`
-  - I usually symlink this to `../src`
+- Outputs the `vulkan` source to a directory called `out`, and the
+  `vulkan-video` source to `out-video`
+  - I usually symlink these to `../src` and `../video/src`
 - For faster iteration documentation generation can be disabled by setting
   `doLoadDocs` to `False` in `vk/Main.hs`
 
@@ -84,8 +85,6 @@ The docbook documentation will be in `docs/docbook`.
   for vectors and matricies. For example it would be nice to use `linear`s
   `Mat34` to set `VkAccelerationStructureInstanceKHR::transform`.
 
-- Don't peek the same value for every bitfield component
-
 - Use `selection` and `selector` attributes in the xml to generate the
   `UnionDiscriminator` table automatically.
 
@@ -93,16 +92,19 @@ The docbook documentation will be in `docs/docbook`.
 
 - Elide union tag
 
-## Video:
+## Split packages
 
-- Parse header files (this is already done for VMA, so the code is more or less
-  written)
-- Integrate these definitions in `parseSpec`
+`Spec.Package` lists the extensions which are generated into packages of their
+own, such as `vulkan-video`. Their output goes to `out-video`, next to `out`.
 
-The complication is that lots of the structs there use bitfields, so proper
-support for them needs to be done...
+A split package can refer to the main one, but not the other way around. The
+generator stops if that happens. These parts make it work:
 
-At the moment the extensions are disabled in Bespoke.hs
+- Instances of `Extends` are next to the structs, instead of in
+  `Vulkan.CStruct.Extends`.
+- The functions are in tables such as `VideoDeviceCmds`. They are loaded on the
+  first use and kept in `DeviceCmds`, see `Vulkan.Dynamic.Extension`.
+- New values of existing enums stay in the main package.
 
 ## To check
 

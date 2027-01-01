@@ -181,15 +181,15 @@
 --
 -- This page is a generated document. Fixes and changes should be made to
 -- the generator scripts, not directly.
-module Vulkan.Extensions.VK_KHR_device_fault  ( DeviceFaultAddressInfoKHR
-                                              , DeviceFaultDebugInfoKHR
-                                              , DeviceFaultInfoKHR
-                                              , DeviceFaultVendorBinaryHeaderVersionOneKHR
-                                              , DeviceFaultVendorInfoKHR
+module Vulkan.Extensions.VK_KHR_device_fault  ( DeviceFaultDebugInfoKHR
                                               , PhysicalDeviceFaultFeaturesKHR
                                               , PhysicalDeviceFaultPropertiesKHR
+                                              , DeviceFaultInfoKHR
                                               , DeviceFaultVendorBinaryHeaderVersionKHR
                                               , DeviceFaultAddressTypeKHR
+                                              , DeviceFaultAddressInfoKHR
+                                              , DeviceFaultVendorInfoKHR
+                                              , DeviceFaultVendorBinaryHeaderVersionOneKHR
                                               ) where
 
 import Vulkan.CStruct (FromCStruct)
@@ -199,14 +199,6 @@ import {-# SOURCE #-} Vulkan.CStruct.Extends (Chain)
 import {-# SOURCE #-} Vulkan.CStruct.Extends (Extendss)
 import {-# SOURCE #-} Vulkan.CStruct.Extends (PeekChain)
 import {-# SOURCE #-} Vulkan.CStruct.Extends (PokeChain)
-data DeviceFaultAddressInfoKHR
-
-instance ToCStruct DeviceFaultAddressInfoKHR
-instance Show DeviceFaultAddressInfoKHR
-
-instance FromCStruct DeviceFaultAddressInfoKHR
-
-
 type role DeviceFaultDebugInfoKHR nominal
 data DeviceFaultDebugInfoKHR (es :: [Type])
 
@@ -216,30 +208,6 @@ instance Show (Chain es) => Show (DeviceFaultDebugInfoKHR es)
 
 instance ( Extendss DeviceFaultDebugInfoKHR es
          , PeekChain es ) => FromCStruct (DeviceFaultDebugInfoKHR es)
-
-
-data DeviceFaultInfoKHR
-
-instance ToCStruct DeviceFaultInfoKHR
-instance Show DeviceFaultInfoKHR
-
-instance FromCStruct DeviceFaultInfoKHR
-
-
-data DeviceFaultVendorBinaryHeaderVersionOneKHR
-
-instance ToCStruct DeviceFaultVendorBinaryHeaderVersionOneKHR
-instance Show DeviceFaultVendorBinaryHeaderVersionOneKHR
-
-instance FromCStruct DeviceFaultVendorBinaryHeaderVersionOneKHR
-
-
-data DeviceFaultVendorInfoKHR
-
-instance ToCStruct DeviceFaultVendorInfoKHR
-instance Show DeviceFaultVendorInfoKHR
-
-instance FromCStruct DeviceFaultVendorInfoKHR
 
 
 data PhysicalDeviceFaultFeaturesKHR
@@ -258,8 +226,40 @@ instance Show PhysicalDeviceFaultPropertiesKHR
 instance FromCStruct PhysicalDeviceFaultPropertiesKHR
 
 
+data DeviceFaultInfoKHR
+
+instance ToCStruct DeviceFaultInfoKHR
+instance Show DeviceFaultInfoKHR
+
+instance FromCStruct DeviceFaultInfoKHR
+
+
 data DeviceFaultVendorBinaryHeaderVersionKHR
 
 
 data DeviceFaultAddressTypeKHR
+
+
+data DeviceFaultAddressInfoKHR
+
+instance ToCStruct DeviceFaultAddressInfoKHR
+instance Show DeviceFaultAddressInfoKHR
+
+instance FromCStruct DeviceFaultAddressInfoKHR
+
+
+data DeviceFaultVendorInfoKHR
+
+instance ToCStruct DeviceFaultVendorInfoKHR
+instance Show DeviceFaultVendorInfoKHR
+
+instance FromCStruct DeviceFaultVendorInfoKHR
+
+
+data DeviceFaultVendorBinaryHeaderVersionOneKHR
+
+instance ToCStruct DeviceFaultVendorBinaryHeaderVersionOneKHR
+instance Show DeviceFaultVendorBinaryHeaderVersionOneKHR
+
+instance FromCStruct DeviceFaultVendorBinaryHeaderVersionOneKHR
 

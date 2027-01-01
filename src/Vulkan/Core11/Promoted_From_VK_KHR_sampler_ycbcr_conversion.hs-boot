@@ -3,9 +3,9 @@
 module Vulkan.Core11.Promoted_From_VK_KHR_sampler_ycbcr_conversion  ( BindImagePlaneMemoryInfo
                                                                     , ImagePlaneMemoryRequirementsInfo
                                                                     , PhysicalDeviceSamplerYcbcrConversionFeatures
-                                                                    , SamplerYcbcrConversionCreateInfo
                                                                     , SamplerYcbcrConversionImageFormatProperties
                                                                     , SamplerYcbcrConversionInfo
+                                                                    , SamplerYcbcrConversionCreateInfo
                                                                     ) where
 
 import Vulkan.CStruct (FromCStruct)
@@ -39,17 +39,6 @@ instance Show PhysicalDeviceSamplerYcbcrConversionFeatures
 instance FromCStruct PhysicalDeviceSamplerYcbcrConversionFeatures
 
 
-type role SamplerYcbcrConversionCreateInfo nominal
-data SamplerYcbcrConversionCreateInfo (es :: [Type])
-
-instance ( Extendss SamplerYcbcrConversionCreateInfo es
-         , PokeChain es ) => ToCStruct (SamplerYcbcrConversionCreateInfo es)
-instance Show (Chain es) => Show (SamplerYcbcrConversionCreateInfo es)
-
-instance ( Extendss SamplerYcbcrConversionCreateInfo es
-         , PeekChain es ) => FromCStruct (SamplerYcbcrConversionCreateInfo es)
-
-
 data SamplerYcbcrConversionImageFormatProperties
 
 instance ToCStruct SamplerYcbcrConversionImageFormatProperties
@@ -64,4 +53,15 @@ instance ToCStruct SamplerYcbcrConversionInfo
 instance Show SamplerYcbcrConversionInfo
 
 instance FromCStruct SamplerYcbcrConversionInfo
+
+
+type role SamplerYcbcrConversionCreateInfo nominal
+data SamplerYcbcrConversionCreateInfo (es :: [Type])
+
+instance ( Extendss SamplerYcbcrConversionCreateInfo es
+         , PokeChain es ) => ToCStruct (SamplerYcbcrConversionCreateInfo es)
+instance Show (Chain es) => Show (SamplerYcbcrConversionCreateInfo es)
+
+instance ( Extendss SamplerYcbcrConversionCreateInfo es
+         , PeekChain es ) => FromCStruct (SamplerYcbcrConversionCreateInfo es)
 

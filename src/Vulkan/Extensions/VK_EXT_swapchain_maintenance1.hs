@@ -249,7 +249,6 @@ import Vulkan.Core10.Enums.StructureType (StructureType(STRUCTURE_TYPE_SWAPCHAIN
 import Vulkan.Core10.Enums.StructureType (StructureType(STRUCTURE_TYPE_SWAPCHAIN_PRESENT_SCALING_CREATE_INFO_KHR))
 import Vulkan.Extensions.VK_KHR_swapchain (SwapchainCreateFlagsKHR)
 import Vulkan.Extensions.VK_KHR_swapchain (SwapchainCreateFlagBitsKHR(SWAPCHAIN_CREATE_DEFERRED_MEMORY_ALLOCATION_BIT_KHR))
-import Vulkan.Extensions.VK_KHR_swapchain_maintenance1 (releaseSwapchainImagesKHR)
 import Vulkan.Extensions.VK_KHR_swapchain_maintenance1 (PhysicalDeviceSwapchainMaintenance1FeaturesKHR(..))
 import Vulkan.Extensions.VK_KHR_surface_maintenance1 (PresentGravityFlagBitsKHR(..))
 import Vulkan.Extensions.VK_KHR_surface_maintenance1 (PresentGravityFlagsKHR)

@@ -77,9 +77,7 @@ import Vulkan.Core10.Enums.StructureType (StructureType)
 import Vulkan.Exception (VulkanException(..))
 import Vulkan.Core10.Enums.StructureType (StructureType(STRUCTURE_TYPE_EVENT_CREATE_INFO))
 import Vulkan.Core10.Enums.Result (Result(SUCCESS))
-import Vulkan.Core10.Handles (Event(..))
 import Vulkan.Core10.Enums.EventCreateFlagBits (EventCreateFlagBits(..))
-import Vulkan.Core10.Enums.EventCreateFlagBits (EventCreateFlags)
 foreign import ccall
 #if !defined(SAFE_FOREIGN_CALLS)
   unsafe
@@ -97,8 +95,8 @@ foreign import ccall
 --
 -- -   #VUID-vkCreateEvent-device-09672# @device@ /must/ support at least
 --     one queue family with one of the
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkQueueFlagBits VK_QUEUE_VIDEO_ENCODE_BIT_KHR>,
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkQueueFlagBits VK_QUEUE_VIDEO_DECODE_BIT_KHR>,
+--     'Vulkan.Core10.Enums.QueueFlagBits.QUEUE_VIDEO_ENCODE_BIT_KHR',
+--     'Vulkan.Core10.Enums.QueueFlagBits.QUEUE_VIDEO_DECODE_BIT_KHR',
 --     'Vulkan.Core10.Enums.QueueFlagBits.QUEUE_COMPUTE_BIT', or
 --     'Vulkan.Core10.Enums.QueueFlagBits.QUEUE_GRAPHICS_BIT' capabilities
 --

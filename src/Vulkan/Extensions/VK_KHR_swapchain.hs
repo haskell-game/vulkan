@@ -1138,6 +1138,7 @@ import Data.Typeable (eqT)
 import Foreign.Marshal.Alloc (allocaBytes)
 import Foreign.Marshal.Alloc (callocBytes)
 import Foreign.Marshal.Alloc (free)
+import Foreign.Marshal.Utils (fillBytes)
 import GHC.Base (when)
 import GHC.IO (throwIO)
 import GHC.Ptr (castPtr)
@@ -1270,10 +1271,8 @@ import Vulkan.Extensions.VK_KHR_surface (ColorSpaceKHR(..))
 import Vulkan.Extensions.VK_KHR_surface (CompositeAlphaFlagBitsKHR(..))
 import Vulkan.Extensions.VK_KHR_surface (CompositeAlphaFlagsKHR)
 import Vulkan.Extensions.VK_KHR_surface (PresentModeKHR(..))
-import Vulkan.Extensions.Handles (SurfaceKHR(..))
 import Vulkan.Extensions.VK_KHR_surface (SurfaceTransformFlagBitsKHR(..))
 import Vulkan.Extensions.VK_KHR_surface (SurfaceTransformFlagsKHR)
-import Vulkan.Extensions.Handles (SwapchainKHR(..))
 foreign import ccall
 #if !defined(SAFE_FOREIGN_CALLS)
   unsafe
@@ -3496,9 +3495,11 @@ instance ToCStruct DeviceGroupPresentCapabilitiesKHR where
   pokeCStruct p DeviceGroupPresentCapabilitiesKHR{..} f = do
     poke ((p `plusPtr` 0 :: Ptr StructureType)) (STRUCTURE_TYPE_DEVICE_GROUP_PRESENT_CAPABILITIES_KHR)
     poke ((p `plusPtr` 8 :: Ptr (Ptr ()))) (nullPtr)
+    let pPresentMask = (p `plusPtr` 16 :: Ptr (FixedArray MAX_DEVICE_GROUP_SIZE Word32))
+    fillBytes pPresentMask 0 128
     unless ((Data.Vector.length $ (presentMask)) <= MAX_DEVICE_GROUP_SIZE) $
       throwIO $ IOError Nothing InvalidArgument "" "presentMask is too long, a maximum of MAX_DEVICE_GROUP_SIZE elements are allowed" Nothing Nothing
-    Data.Vector.imapM_ (\i e -> poke ((lowerArrayPtr ((p `plusPtr` 16 :: Ptr (FixedArray MAX_DEVICE_GROUP_SIZE Word32)))) `plusPtr` (4 * (i)) :: Ptr Word32) (e)) (presentMask)
+    Data.Vector.imapM_ (\i e -> poke ((lowerArrayPtr pPresentMask) `plusPtr` (4 * (i)) :: Ptr Word32) (e)) (presentMask)
     poke ((p `plusPtr` 144 :: Ptr DeviceGroupPresentModeFlagsKHR)) (modes)
     f
   cStructSize = 152

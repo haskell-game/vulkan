@@ -246,6 +246,7 @@ import Control.Monad.IO.Class (liftIO)
 import Foreign.Marshal.Alloc (allocaBytes)
 import Foreign.Marshal.Alloc (callocBytes)
 import Foreign.Marshal.Alloc (free)
+import Foreign.Marshal.Utils (fillBytes)
 import Foreign.Marshal.Utils (maybePeek)
 import GHC.Base (when)
 import GHC.IO (throwIO)
@@ -5546,12 +5547,16 @@ deriving instance Show TotalStatistics
 instance ToCStruct TotalStatistics where
   withCStruct x f = allocaBytes 3136 $ \p -> pokeCStruct p x (f p)
   pokeCStruct p TotalStatistics{..} f = do
+    let pMemoryType = (p `plusPtr` 0 :: Ptr (FixedArray MAX_MEMORY_TYPES DetailedStatistics))
+    fillBytes pMemoryType 0 2048
     unless ((Data.Vector.length $ (memoryType)) <= MAX_MEMORY_TYPES) $
       throwIO $ IOError Nothing InvalidArgument "" "memoryType is too long, a maximum of MAX_MEMORY_TYPES elements are allowed" Nothing Nothing
-    Data.Vector.imapM_ (\i e -> poke ((lowerArrayPtr ((p `plusPtr` 0 :: Ptr (FixedArray MAX_MEMORY_TYPES DetailedStatistics)))) `plusPtr` (64 * (i)) :: Ptr DetailedStatistics) (e)) (memoryType)
+    Data.Vector.imapM_ (\i e -> poke ((lowerArrayPtr pMemoryType) `plusPtr` (64 * (i)) :: Ptr DetailedStatistics) (e)) (memoryType)
+    let pMemoryHeap = (p `plusPtr` 2048 :: Ptr (FixedArray MAX_MEMORY_HEAPS DetailedStatistics))
+    fillBytes pMemoryHeap 0 1024
     unless ((Data.Vector.length $ (memoryHeap)) <= MAX_MEMORY_HEAPS) $
       throwIO $ IOError Nothing InvalidArgument "" "memoryHeap is too long, a maximum of MAX_MEMORY_HEAPS elements are allowed" Nothing Nothing
-    Data.Vector.imapM_ (\i e -> poke ((lowerArrayPtr ((p `plusPtr` 2048 :: Ptr (FixedArray MAX_MEMORY_HEAPS DetailedStatistics)))) `plusPtr` (64 * (i)) :: Ptr DetailedStatistics) (e)) (memoryHeap)
+    Data.Vector.imapM_ (\i e -> poke ((lowerArrayPtr pMemoryHeap) `plusPtr` (64 * (i)) :: Ptr DetailedStatistics) (e)) (memoryHeap)
     poke ((p `plusPtr` 3072 :: Ptr DetailedStatistics)) (total)
     f
   cStructSize = 3136

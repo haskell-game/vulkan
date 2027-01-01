@@ -48,11 +48,9 @@ import Vulkan.Core10.APIConstants (pattern MAX_GLOBAL_PRIORITY_SIZE)
 import Vulkan.Core10.Enums.StructureType (StructureType(STRUCTURE_TYPE_DEVICE_QUEUE_GLOBAL_PRIORITY_CREATE_INFO))
 import Vulkan.Core10.Enums.StructureType (StructureType(STRUCTURE_TYPE_PHYSICAL_DEVICE_GLOBAL_PRIORITY_QUERY_FEATURES))
 import Vulkan.Core10.Enums.StructureType (StructureType(STRUCTURE_TYPE_QUEUE_FAMILY_GLOBAL_PRIORITY_PROPERTIES))
-import Vulkan.Core10.APIConstants (MAX_GLOBAL_PRIORITY_SIZE)
 import Vulkan.Core14.Enums.QueueGlobalPriority (QueueGlobalPriority(..))
 import Vulkan.Core10.Enums.Result (Result(..))
 import Vulkan.Core10.Enums.StructureType (StructureType(..))
-import Vulkan.Core10.APIConstants (pattern MAX_GLOBAL_PRIORITY_SIZE)
 -- | VkDeviceQueueGlobalPriorityCreateInfo - Specify a system wide priority
 --
 -- = Description

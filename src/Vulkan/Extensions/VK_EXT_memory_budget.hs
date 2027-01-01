@@ -112,6 +112,7 @@ module Vulkan.Extensions.VK_EXT_memory_budget  ( PhysicalDeviceMemoryBudgetPrope
 import Vulkan.CStruct.Utils (FixedArray)
 import Control.Monad (unless)
 import Foreign.Marshal.Alloc (allocaBytes)
+import Foreign.Marshal.Utils (fillBytes)
 import GHC.IO (throwIO)
 import Foreign.Ptr (nullPtr)
 import Foreign.Ptr (plusPtr)
@@ -194,12 +195,16 @@ instance ToCStruct PhysicalDeviceMemoryBudgetPropertiesEXT where
   pokeCStruct p PhysicalDeviceMemoryBudgetPropertiesEXT{..} f = do
     poke ((p `plusPtr` 0 :: Ptr StructureType)) (STRUCTURE_TYPE_PHYSICAL_DEVICE_MEMORY_BUDGET_PROPERTIES_EXT)
     poke ((p `plusPtr` 8 :: Ptr (Ptr ()))) (nullPtr)
+    let pHeapBudget = (p `plusPtr` 16 :: Ptr (FixedArray MAX_MEMORY_HEAPS DeviceSize))
+    fillBytes pHeapBudget 0 128
     unless ((Data.Vector.length $ (heapBudget)) <= MAX_MEMORY_HEAPS) $
       throwIO $ IOError Nothing InvalidArgument "" "heapBudget is too long, a maximum of MAX_MEMORY_HEAPS elements are allowed" Nothing Nothing
-    Data.Vector.imapM_ (\i e -> poke ((lowerArrayPtr ((p `plusPtr` 16 :: Ptr (FixedArray MAX_MEMORY_HEAPS DeviceSize)))) `plusPtr` (8 * (i)) :: Ptr DeviceSize) (e)) (heapBudget)
+    Data.Vector.imapM_ (\i e -> poke ((lowerArrayPtr pHeapBudget) `plusPtr` (8 * (i)) :: Ptr DeviceSize) (e)) (heapBudget)
+    let pHeapUsage = (p `plusPtr` 144 :: Ptr (FixedArray MAX_MEMORY_HEAPS DeviceSize))
+    fillBytes pHeapUsage 0 128
     unless ((Data.Vector.length $ (heapUsage)) <= MAX_MEMORY_HEAPS) $
       throwIO $ IOError Nothing InvalidArgument "" "heapUsage is too long, a maximum of MAX_MEMORY_HEAPS elements are allowed" Nothing Nothing
-    Data.Vector.imapM_ (\i e -> poke ((lowerArrayPtr ((p `plusPtr` 144 :: Ptr (FixedArray MAX_MEMORY_HEAPS DeviceSize)))) `plusPtr` (8 * (i)) :: Ptr DeviceSize) (e)) (heapUsage)
+    Data.Vector.imapM_ (\i e -> poke ((lowerArrayPtr pHeapUsage) `plusPtr` (8 * (i)) :: Ptr DeviceSize) (e)) (heapUsage)
     f
   cStructSize = 272
   cStructAlignment = 8

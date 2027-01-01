@@ -597,7 +597,7 @@ foreign import ccall
 -- are not supported. Furthermore, if
 -- 'PhysicalDeviceImageFormatInfo2'::@usage@ includes any image usage flag
 -- not supported by the specified video profiles, then this command returns
--- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkResult VK_ERROR_IMAGE_USAGE_NOT_SUPPORTED_KHR>.
+-- 'Vulkan.Core10.Enums.Result.ERROR_IMAGE_USAGE_NOT_SUPPORTED_KHR'.
 --
 -- If the
 -- <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#features-hostImageCopy hostImageCopy>
@@ -664,7 +664,7 @@ foreign import ccall
 --
 --     -   'Vulkan.Core10.Enums.Result.ERROR_FORMAT_NOT_SUPPORTED'
 --
---     -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkResult VK_ERROR_IMAGE_USAGE_NOT_SUPPORTED_KHR>
+--     -   'Vulkan.Core10.Enums.Result.ERROR_IMAGE_USAGE_NOT_SUPPORTED_KHR'
 --
 --     -   'Vulkan.Core10.Enums.Result.ERROR_OUT_OF_DEVICE_MEMORY'
 --
@@ -674,13 +674,13 @@ foreign import ccall
 --
 --     -   'Vulkan.Core10.Enums.Result.ERROR_VALIDATION_FAILED'
 --
---     -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkResult VK_ERROR_VIDEO_PICTURE_LAYOUT_NOT_SUPPORTED_KHR>
+--     -   'Vulkan.Core10.Enums.Result.ERROR_VIDEO_PICTURE_LAYOUT_NOT_SUPPORTED_KHR'
 --
---     -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkResult VK_ERROR_VIDEO_PROFILE_CODEC_NOT_SUPPORTED_KHR>
+--     -   'Vulkan.Core10.Enums.Result.ERROR_VIDEO_PROFILE_CODEC_NOT_SUPPORTED_KHR'
 --
---     -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkResult VK_ERROR_VIDEO_PROFILE_FORMAT_NOT_SUPPORTED_KHR>
+--     -   'Vulkan.Core10.Enums.Result.ERROR_VIDEO_PROFILE_FORMAT_NOT_SUPPORTED_KHR'
 --
---     -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkResult VK_ERROR_VIDEO_PROFILE_OPERATION_NOT_SUPPORTED_KHR>
+--     -   'Vulkan.Core10.Enums.Result.ERROR_VIDEO_PROFILE_OPERATION_NOT_SUPPORTED_KHR'
 --
 -- = See Also
 --

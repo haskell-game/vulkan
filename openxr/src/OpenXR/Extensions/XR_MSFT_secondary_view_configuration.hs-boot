@@ -39,9 +39,7 @@
 -- the generator scripts, not directly.
 module OpenXR.Extensions.XR_MSFT_secondary_view_configuration  ( SecondaryViewConfigurationFrameEndInfoMSFT
                                                                , SecondaryViewConfigurationFrameStateMSFT
-                                                               , SecondaryViewConfigurationLayerInfoMSFT
                                                                , SecondaryViewConfigurationSessionBeginInfoMSFT
-                                                               , SecondaryViewConfigurationStateMSFT
                                                                , SecondaryViewConfigurationSwapchainCreateInfoMSFT
                                                                ) where
 
@@ -65,28 +63,12 @@ instance Show SecondaryViewConfigurationFrameStateMSFT
 instance FromCStruct SecondaryViewConfigurationFrameStateMSFT
 
 
-data SecondaryViewConfigurationLayerInfoMSFT
-
-instance ToCStruct SecondaryViewConfigurationLayerInfoMSFT
-instance Show SecondaryViewConfigurationLayerInfoMSFT
-
-instance FromCStruct SecondaryViewConfigurationLayerInfoMSFT
-
-
 data SecondaryViewConfigurationSessionBeginInfoMSFT
 
 instance ToCStruct SecondaryViewConfigurationSessionBeginInfoMSFT
 instance Show SecondaryViewConfigurationSessionBeginInfoMSFT
 
 instance FromCStruct SecondaryViewConfigurationSessionBeginInfoMSFT
-
-
-data SecondaryViewConfigurationStateMSFT
-
-instance ToCStruct SecondaryViewConfigurationStateMSFT
-instance Show SecondaryViewConfigurationStateMSFT
-
-instance FromCStruct SecondaryViewConfigurationStateMSFT
 
 
 data SecondaryViewConfigurationSwapchainCreateInfoMSFT

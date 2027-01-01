@@ -5,6 +5,7 @@ module Vulkan.Core10.Enums.QueryResultFlagBits  ( QueryResultFlags
                                                                      , QUERY_RESULT_WAIT_BIT
                                                                      , QUERY_RESULT_WITH_AVAILABILITY_BIT
                                                                      , QUERY_RESULT_PARTIAL_BIT
+                                                                     , QUERY_RESULT_WITH_STATUS_BIT_KHR
                                                                      , ..
                                                                      )
                                                 ) where
@@ -41,8 +42,8 @@ type QueryResultFlags = QueryResultFlagBits
 -- -   'QUERY_RESULT_PARTIAL_BIT' specifies that returning partial results
 --     is acceptable.
 --
--- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkQueryResultFlagBits VK_QUERY_RESULT_WITH_STATUS_BIT_KHR>
---     specifies that the last value returned in the query is a
+-- -   'QUERY_RESULT_WITH_STATUS_BIT_KHR' specifies that the last value
+--     returned in the query is a
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkQueryResultStatusKHR VkQueryResultStatusKHR>
 --     value. See
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#queries-result-status-only result status query>
@@ -68,6 +69,9 @@ pattern QUERY_RESULT_WITH_AVAILABILITY_BIT = QueryResultFlagBits 0x00000004
 -- No documentation found for Nested "VkQueryResultFlagBits" "VK_QUERY_RESULT_PARTIAL_BIT"
 pattern QUERY_RESULT_PARTIAL_BIT = QueryResultFlagBits 0x00000008
 
+-- No documentation found for Nested "VkQueryResultFlagBits" "VK_QUERY_RESULT_WITH_STATUS_BIT_KHR"
+pattern QUERY_RESULT_WITH_STATUS_BIT_KHR = QueryResultFlagBits 0x00000010
+
 conNameQueryResultFlagBits :: String
 conNameQueryResultFlagBits = "QueryResultFlagBits"
 
@@ -83,6 +87,10 @@ showTableQueryResultFlagBits =
     , "WITH_AVAILABILITY_BIT"
     )
   , (QUERY_RESULT_PARTIAL_BIT, "PARTIAL_BIT")
+  ,
+    ( QUERY_RESULT_WITH_STATUS_BIT_KHR
+    , "WITH_STATUS_BIT_KHR"
+    )
   ]
 
 instance Show QueryResultFlagBits where

@@ -408,25 +408,14 @@
 --
 -- This page is a generated document. Fixes and changes should be made to
 -- the generator scripts, not directly.
-module Vulkan.Extensions.VK_EXT_device_generated_commands  ( BindIndexBufferIndirectCommandEXT
-                                                           , BindVertexBufferIndirectCommandEXT
-                                                           , DrawIndirectCountIndirectCommandEXT
-                                                           , GeneratedCommandsInfoEXT
+module Vulkan.Extensions.VK_EXT_device_generated_commands  ( GeneratedCommandsInfoEXT
                                                            , GeneratedCommandsMemoryRequirementsInfoEXT
                                                            , GeneratedCommandsPipelineInfoEXT
                                                            , GeneratedCommandsShaderInfoEXT
-                                                           , IndirectCommandsExecutionSetTokenEXT
-                                                           , IndirectCommandsIndexBufferTokenEXT
                                                            , IndirectCommandsLayoutCreateInfoEXT
-                                                           , IndirectCommandsLayoutTokenEXT
-                                                           , IndirectCommandsPushConstantTokenEXT
-                                                           , IndirectCommandsVertexBufferTokenEXT
-                                                           , IndirectExecutionSetCreateInfoEXT
-                                                           , IndirectExecutionSetPipelineInfoEXT
-                                                           , IndirectExecutionSetShaderInfoEXT
-                                                           , IndirectExecutionSetShaderLayoutInfoEXT
                                                            , PhysicalDeviceDeviceGeneratedCommandsFeaturesEXT
                                                            , PhysicalDeviceDeviceGeneratedCommandsPropertiesEXT
+                                                           , IndirectExecutionSetCreateInfoEXT
                                                            , WriteIndirectExecutionSetPipelineEXT
                                                            , WriteIndirectExecutionSetShaderEXT
                                                            ) where
@@ -438,30 +427,6 @@ import {-# SOURCE #-} Vulkan.CStruct.Extends (Chain)
 import {-# SOURCE #-} Vulkan.CStruct.Extends (Extendss)
 import {-# SOURCE #-} Vulkan.CStruct.Extends (PeekChain)
 import {-# SOURCE #-} Vulkan.CStruct.Extends (PokeChain)
-data BindIndexBufferIndirectCommandEXT
-
-instance ToCStruct BindIndexBufferIndirectCommandEXT
-instance Show BindIndexBufferIndirectCommandEXT
-
-instance FromCStruct BindIndexBufferIndirectCommandEXT
-
-
-data BindVertexBufferIndirectCommandEXT
-
-instance ToCStruct BindVertexBufferIndirectCommandEXT
-instance Show BindVertexBufferIndirectCommandEXT
-
-instance FromCStruct BindVertexBufferIndirectCommandEXT
-
-
-data DrawIndirectCountIndirectCommandEXT
-
-instance ToCStruct DrawIndirectCountIndirectCommandEXT
-instance Show DrawIndirectCountIndirectCommandEXT
-
-instance FromCStruct DrawIndirectCountIndirectCommandEXT
-
-
 type role GeneratedCommandsInfoEXT nominal
 data GeneratedCommandsInfoEXT (es :: [Type])
 
@@ -500,82 +465,12 @@ instance Show GeneratedCommandsShaderInfoEXT
 instance FromCStruct GeneratedCommandsShaderInfoEXT
 
 
-data IndirectCommandsExecutionSetTokenEXT
-
-instance ToCStruct IndirectCommandsExecutionSetTokenEXT
-instance Show IndirectCommandsExecutionSetTokenEXT
-
-instance FromCStruct IndirectCommandsExecutionSetTokenEXT
-
-
-data IndirectCommandsIndexBufferTokenEXT
-
-instance ToCStruct IndirectCommandsIndexBufferTokenEXT
-instance Show IndirectCommandsIndexBufferTokenEXT
-
-instance FromCStruct IndirectCommandsIndexBufferTokenEXT
-
-
 type role IndirectCommandsLayoutCreateInfoEXT nominal
 data IndirectCommandsLayoutCreateInfoEXT (es :: [Type])
 
 instance ( Extendss IndirectCommandsLayoutCreateInfoEXT es
          , PokeChain es ) => ToCStruct (IndirectCommandsLayoutCreateInfoEXT es)
 instance Show (Chain es) => Show (IndirectCommandsLayoutCreateInfoEXT es)
-
-
-type role IndirectCommandsLayoutTokenEXT nominal
-data IndirectCommandsLayoutTokenEXT (es :: [Type])
-
-instance ( Extendss IndirectCommandsLayoutTokenEXT es
-         , PokeChain es ) => ToCStruct (IndirectCommandsLayoutTokenEXT es)
-instance Show (Chain es) => Show (IndirectCommandsLayoutTokenEXT es)
-
-
-data IndirectCommandsPushConstantTokenEXT
-
-instance ToCStruct IndirectCommandsPushConstantTokenEXT
-instance Show IndirectCommandsPushConstantTokenEXT
-
-instance FromCStruct IndirectCommandsPushConstantTokenEXT
-
-
-data IndirectCommandsVertexBufferTokenEXT
-
-instance ToCStruct IndirectCommandsVertexBufferTokenEXT
-instance Show IndirectCommandsVertexBufferTokenEXT
-
-instance FromCStruct IndirectCommandsVertexBufferTokenEXT
-
-
-data IndirectExecutionSetCreateInfoEXT
-
-instance ToCStruct IndirectExecutionSetCreateInfoEXT
-instance Show IndirectExecutionSetCreateInfoEXT
-
-
-data IndirectExecutionSetPipelineInfoEXT
-
-instance ToCStruct IndirectExecutionSetPipelineInfoEXT
-instance Show IndirectExecutionSetPipelineInfoEXT
-
-instance FromCStruct IndirectExecutionSetPipelineInfoEXT
-
-
-data IndirectExecutionSetShaderInfoEXT
-
-instance ToCStruct IndirectExecutionSetShaderInfoEXT
-instance Show IndirectExecutionSetShaderInfoEXT
-
-instance FromCStruct IndirectExecutionSetShaderInfoEXT
-
-
-data IndirectExecutionSetShaderLayoutInfoEXT
-
-instance ToCStruct IndirectExecutionSetShaderLayoutInfoEXT
-instance Show IndirectExecutionSetShaderLayoutInfoEXT
-
-instance FromCStruct IndirectExecutionSetShaderLayoutInfoEXT
 
 
 data PhysicalDeviceDeviceGeneratedCommandsFeaturesEXT
@@ -592,6 +487,12 @@ instance ToCStruct PhysicalDeviceDeviceGeneratedCommandsPropertiesEXT
 instance Show PhysicalDeviceDeviceGeneratedCommandsPropertiesEXT
 
 instance FromCStruct PhysicalDeviceDeviceGeneratedCommandsPropertiesEXT
+
+
+data IndirectExecutionSetCreateInfoEXT
+
+instance ToCStruct IndirectExecutionSetCreateInfoEXT
+instance Show IndirectExecutionSetCreateInfoEXT
 
 
 data WriteIndirectExecutionSetPipelineEXT

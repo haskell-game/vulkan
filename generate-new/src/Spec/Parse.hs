@@ -61,13 +61,20 @@ parseSpec
    . (KnownSpecFlavor t, HasErr r)
   => ByteString
   -- ^ The spec xml
+  -> Maybe ByteString
   -> Sem r (Spec t, CType -> Maybe (Int, Int))
   -- ^ Return the map from CType to size and alignment because it's useful later
-parseSpec bs = do
-  node <- fromEither (first show (parse bs))
+parseSpec bs videoBs = do
+  node  <- fromEither (first show (parse bs))
+  video <- traverse (fromEither . first show . parse) videoBs
   case name node of
     "registry" -> do
-      types     <- contents <$> oneChild "types" node
+      vkTypes    <- contents <$> oneChild "types" node
+      videoTypes <- maybe (pure []) (fmap contents . oneChild "types") video
+      let types         = withVideoTypes videoTypes vkTypes
+          videoContents = maybe [] contents video
+          registry      =
+            contents node <> [ e | e@(Element n) <- videoContents, name n == "enums" ]
       typeNames <- allTypeNames types
       runInputConst typeNames $ do
         specHeaderVersion <- parseHeaderVersion types
@@ -80,6 +87,7 @@ parseSpec bs = do
           parseExtensions NotDisabled . contents =<< oneChild "extensions" node
         specDisabledExtensions <-
           parseExtensions OnlyDisabled . contents =<< oneChild "extensions" node
+        specVideoHeaders <- parseVideoHeaders videoContents
         let namesRequiredBy f extensions features =
               S.fromList . V.toList $
                 foldMap (foldMap f . exRequires) extensions
@@ -135,7 +143,7 @@ parseSpec bs = do
           .   contents
           =<< oneChild "commands" node
         emptyBitmasks   <- parseEmptyBitmasks types
-        nonEmptyEnums   <- parseEnums types $ contents node
+        nonEmptyEnums   <- parseEnums types registry
         requires        <- allRequires NotDisabled $ contents node
         enumExtensions  <- parseEnumExtensions requires
         keptExtensions  <-
@@ -147,7 +155,7 @@ parseSpec bs = do
           (<>) <$> parseEnumAliases (fst <$> requires) <*> parseEnumAliases
             (V.fromList
               [ c
-              | Element c <- contents node
+              | Element c <- registry
               , "enums" == name c
               , maybe True (`S.notMember` disabledTypeByteNames)
                            (getAttr "name" c)
@@ -182,7 +190,10 @@ parseSpec bs = do
           SpecXr -> liftA2 (<>)
                            (parseAPIConstants (contents node))
                            (parseDefinedConstants types)
-        specExtensionConstants <- parseExtensionConstants (contents node)
+        specExtensionConstants <-
+          (<>)
+          <$> parseExtensionConstants (contents node)
+          <*> parseVideoConstants videoContents
         (specSPIRVExtensions, specSPIRVCapabilities) <- case sSpecFlavor @t of
           SSpecVk -> do
             let extensionNames es =
@@ -332,7 +343,7 @@ sizeAll typeSizes structAliases constantMap unions structs = do
           Left u -> for (sizeUnion g u) $ \u' -> do
             insertWithAliases (sName u') (sSize u', sAlignment u')
             pure (Left u')
-          Right s' -> for (structSizeOverrides s' <|> sizeStruct g s') $ \s'' -> do
+          Right s' -> for (sizeStruct g s') $ \s'' -> do
             insertWithAliases (sName s'') (sSize s'', sAlignment s'')
             pure (Right s'')
   (m, r) <- runState initial $ tryTwice both try
@@ -343,172 +354,62 @@ sizeAll typeSizes structAliases constantMap unions structs = do
   let (us, ss) = bimap V.fromList V.fromList $ partitionEithers succeeded
   pure (us, ss, getSize m)
 
--- Structs which are too tricky to size in code
--- Contains bitfields, TODO implement these properly
-structSizeOverrides
-  :: StructOrUnion AStruct WithoutSize sc
-  -> Maybe (StructOrUnion AStruct 'WithSize sc)
-structSizeOverrides = \case
-  -- This is provisional, so match exactly in case it changes
-  s@(Struct "VkAccelerationStructureInstanceKHR" ms () () _ _ _ _)
-    | ms == V.fromList
-      [ StructMember "transform"
-                     (TypeName "VkTransformMatrixKHR")
-                     mempty
-                     mempty
-                     mempty
-                     ()
-      , StructMember "instanceCustomIndex"
-                     (Bitfield (TypeName "uint32_t") 24)
-                     mempty
-                     mempty
-                     mempty
-                     ()
-      , StructMember "mask"
-                     (Bitfield (TypeName "uint32_t") 8)
-                     mempty
-                     mempty
-                     mempty
-                     ()
-      , StructMember "instanceShaderBindingTableRecordOffset"
-                     (Bitfield (TypeName "uint32_t") 24)
-                     mempty
-                     mempty
-                     mempty
-                     ()
-      , StructMember "flags"
-                     (Bitfield (TypeName "VkGeometryInstanceFlagsKHR") 8)
-                     mempty
-                     mempty
-                     (V.singleton True)
-                     ()
-      , StructMember "accelerationStructureReference"
-                     (TypeName "uint64_t")
-                     mempty
-                     mempty
-                     mempty
-                     ()
-      ]
-    -> Just s
-      { sSize      = 64
-      , sAlignment = 8
-      , sMembers   = V.zipWith (\o m -> m { smOffset = o })
-                               (V.fromList [0, 48, 48, 52, 52, 56])
-                               ms
-      }
-  s@(Struct "VkAccelerationStructureSRTMotionInstanceNV" ms () () _ _ _ _)
-    | ms == V.fromList
-      [ StructMember "transformT0"
-                     (TypeName "VkSRTDataNV")
-                     mempty
-                     mempty
-                     mempty
-                     ()
-      , StructMember "transformT1"
-                     (TypeName "VkSRTDataNV")
-                     mempty
-                     mempty
-                     mempty
-                     ()
-      , StructMember "instanceCustomIndex"
-                     (Bitfield (TypeName "uint32_t") 24)
-                     mempty
-                     mempty
-                     mempty
-                     ()
-      , StructMember "mask"
-                     (Bitfield (TypeName "uint32_t") 8)
-                     mempty
-                     mempty
-                     mempty
-                     ()
-      , StructMember "instanceShaderBindingTableRecordOffset"
-                     (Bitfield (TypeName "uint32_t") 24)
-                     mempty
-                     mempty
-                     mempty
-                     ()
-      , StructMember "flags"
-                     (Bitfield (TypeName "VkGeometryInstanceFlagsKHR") 8)
-                     mempty
-                     mempty
-                     (V.singleton True)
-                     ()
-      , StructMember "accelerationStructureReference"
-                     (TypeName "uint64_t")
-                     mempty
-                     mempty
-                     mempty
-                     ()
-      ]
-    -> Just s
-      { sSize      = 144
-      , sAlignment = 8
-      , sMembers   = V.zipWith (\o m -> m { smOffset = o })
-                               (V.fromList [0, 64, 128, 128, 132, 132, 136])
-                               ms
-      }
-  s@(Struct "VkAccelerationStructureMatrixMotionInstanceNV" ms () () _ _ _ _)
-    | ms == V.fromList
-      [ StructMember "transformT0"
-                     (TypeName "VkTransformMatrixKHR")
-                     mempty
-                     mempty
-                     mempty
-                     ()
-      , StructMember "transformT1"
-                     (TypeName "VkTransformMatrixKHR")
-                     mempty
-                     mempty
-                     mempty
-                     ()
-      , StructMember "instanceCustomIndex"
-                     (Bitfield (TypeName "uint32_t") 24)
-                     mempty
-                     mempty
-                     mempty
-                     ()
-      , StructMember "mask"
-                     (Bitfield (TypeName "uint32_t") 8)
-                     mempty
-                     mempty
-                     mempty
-                     ()
-      , StructMember "instanceShaderBindingTableRecordOffset"
-                     (Bitfield (TypeName "uint32_t") 24)
-                     mempty
-                     mempty
-                     mempty
-                     ()
-      , StructMember "flags"
-                     (Bitfield (TypeName "VkGeometryInstanceFlagsKHR") 8)
-                     mempty
-                     mempty
-                     (V.singleton True)
-                     ()
-      , StructMember "accelerationStructureReference"
-                     (TypeName "uint64_t")
-                     mempty
-                     mempty
-                     mempty
-                     ()
-      ]
-    -> Just s
-      { sSize      = 112
-      , sAlignment = 8
-      , sMembers   = V.zipWith (\o m -> m { smOffset = o })
-                               (V.fromList [0, 48, 96, 96, 100, 100, 104])
-                               ms
-      }
-  _ -> Nothing
+data StructLayout = StructLayout
+  { slSize        :: Int
+  , slAlignment   :: Int
+  , slBitfieldRun :: Maybe BitfieldRun
+  }
+
+data BitfieldRun = BitfieldRun
+  { brOffset   :: Int
+  , brSize     :: Int
+  , brUsedBits :: Int
+  }
 
 sizeStruct
-  :: Monad m
+  :: forall m sc
+   . Monad m
   => (CType -> m (Int, Int))
   -- ^ Size and alignment
   -> StructOrUnion AStruct WithoutSize sc
   -> m (StructOrUnion AStruct 'WithSize sc)
-sizeStruct = sizeGeneric roundToAlignment (\_ m o -> m + o)
+sizeStruct getTypeSize Struct {..} = do
+  (members, StructLayout {..}) <- usingStateT (StructLayout 0 1 Nothing)
+    $ traverse layoutMember sMembers
+  pure Struct
+    { sSize      = roundToAlignment slAlignment slSize
+    , sAlignment = slAlignment
+    , sMembers   = V.filter (not . isReservedBitfield) members
+    , ..
+    }
+ where
+  layoutMember
+    :: StructMember' WithoutSize -> StateT StructLayout m StructMember
+  layoutMember m = StateT $ \StructLayout {..} -> do
+    (size, alignment) <- getTypeSize (unBitfield (smType m))
+    let newOffset = roundToAlignment alignment slSize
+        placeAt offset run =
+          ( m { smOffset = offset }
+          , StructLayout { slSize        = max slSize (offset + size)
+                         , slAlignment   = max slAlignment alignment
+                         , slBitfieldRun = run
+                         }
+          )
+    pure $ case (smType m, slBitfieldRun) of
+      (Bitfield _ bits, Just BitfieldRun {..})
+        | brSize == size, brUsedBits + bits <= 8 * size -> placeAt
+          brOffset
+          (Just (BitfieldRun brOffset size (brUsedBits + bits)))
+      (Bitfield _ bits, _) ->
+        placeAt newOffset (Just (BitfieldRun newOffset size bits))
+      _ -> placeAt newOffset Nothing
+
+  isReservedBitfield StructMember {..} = case smType of
+    Bitfield _ _ -> isReservedName smName
+    _            -> False
+
+isReservedName :: CName -> Bool
+isReservedName = T.null . T.dropWhileEnd isDigit . T.replace "reserved" "" . unCName
 
 sizeUnion
   :: Monad m
@@ -516,21 +417,9 @@ sizeUnion
   -- ^ Size and alignment
   -> StructOrUnion AUnion WithoutSize sc
   -> m (StructOrUnion AUnion 'WithSize sc)
-sizeUnion = sizeGeneric (\_ _ -> 0) (\c m _ -> max c m)
-
-sizeGeneric
-  :: Monad m
-  => (Int -> Int -> Int)
-  -- ^ Member offset given member alignment and current size
-  -> (Int -> Int -> Int -> Int)
-  -- ^ Next size given current size, member size and offset
-  -> (CType -> m (Int, Int))
-  -- ^ Size and alignment
-  -> StructOrUnion t WithoutSize c
-  -> m (StructOrUnion t 'WithSize c)
-sizeGeneric getOffset getSize getTypeSize Struct {..} = do
-  (newSize, newAlign, memberOffsets) <- scanOffsets getOffset
-                                                    getSize
+sizeUnion getTypeSize Struct {..} = do
+  (newSize, newAlign, memberOffsets) <- scanOffsets (\_ _ -> 0)
+                                                    (\c m _ -> max c m)
                                                     (getTypeSize . smType)
                                                     sMembers
   pure Struct
@@ -539,7 +428,6 @@ sizeGeneric getOffset getSize getTypeSize Struct {..} = do
     , sMembers   = V.zipWith (\o m -> m { smOffset = o }) memberOffsets sMembers
     , ..
     }
-
 
 ----------------------------------------------------------------
 -- Assigning children
@@ -696,6 +584,95 @@ parseRequires parseDisabled n = V.fromList <$> traverseV
       ]
     let rEnumValueNames = V.fromList enums <> extraEnums'
     pure Require { .. }
+
+withVideoTypes :: [Content] -> [Content] -> [Content]
+withVideoTypes videoTypes vkTypes =
+  [ Element n | (_, n) <- definitions ]
+    <> [ c | c <- vkTypes, case c of
+           Element n -> maybe True (`S.notMember` defined) (getAttr "name" n)
+           _         -> True
+       ]
+ where
+  definitions = videoTypeDefinitions videoTypes
+  defined     = S.fromList (fst <$> definitions)
+
+videoTypeDefinitions :: [Content] -> [(ByteString, Node)]
+videoTypeDefinitions types =
+  [ (typeName, n)
+  | Element n     <- types
+  , Just category <- pure $ getAttr "category" n
+  , category `elem` ["struct", "enum"]
+  , Just typeName <- pure $ getAttr "name" n
+  ]
+
+videoHeaderNodes :: [Content] -> [Node]
+videoHeaderNodes video =
+  [ header
+  | Element es     <- video
+  , "extensions" == name es
+  , Element header <- contents es
+  , "extension" == name header
+  ]
+
+parseVideoHeaders :: [Content] -> P (Vector VideoHeader)
+parseVideoHeaders video = V.fromList
+  <$> traverseV parseVideoHeader (videoHeaderNodes video)
+ where
+  definedTypes = S.fromList
+    [ CName (decodeUtf8 n)
+    | Element types <- video
+    , "types" == name types
+    , (n, _)        <- videoTypeDefinitions (contents types)
+    ]
+  versionNames = S.map (CName . decodeUtf8) (Map.keysSet (videoVersions video))
+  parseVideoHeader n = do
+    vhName     <- decode =<< note "video header has no name" (getAttr "name" n)
+    requires   <- parseRequires Nothing n
+    let vhRequires = requires <&> \r -> r
+          { rTypeNames      = V.filter (`S.member` definedTypes) (rTypeNames r)
+          , rEnumValueNames = rEnumValueNames r
+            <> V.filter (`S.member` versionNames) (rTypeNames r)
+          }
+    pure VideoHeader { .. }
+
+parseVideoConstants :: [Content] -> P (Vector Constant)
+parseVideoConstants video = do
+  constants <- sequenceV
+    [ do
+        n' <- decode n
+        context n' (Constant (CName n') <$> constant v)
+    | header    <- videoHeaderNodes video
+    , Element r <- contents header
+    , "require" == name r
+    , (n, v)    <- someConstants r
+    ]
+  pure . V.fromList $ constants <>
+    [ Constant (CName (decodeUtf8 n)) (Word32Value v)
+    | (n, v) <- Map.toList versions
+    ]
+ where
+  versions = videoVersions video
+  constant v = case Map.lookup v versions of
+    Just version -> pure (Word32Value version)
+    Nothing      -> parseConstant v
+
+videoVersions :: [Content] -> Map.Map ByteString Word32
+videoVersions video = Map.fromList
+  [ (n, version)
+  | Element types <- video
+  , "types" == name types
+  , Element d     <- contents types
+  , Just "define" <- pure $ getAttr "category" d
+  , Just "VK_MAKE_VIDEO_STD_VERSION" <- pure $ elemText "type" d
+  , Just n        <- pure $ elemText "name" d
+  , let (_, arguments) = BS.break (== '(') (allText d)
+  , Just [major, minor, patch] <- pure
+    . traverse (readMaybe . BS.unpack . BS.strip)
+    . BS.split ','
+    . BS.takeWhile (/= ')')
+    $ BS.drop 1 arguments
+  , let version = (major `shiftL` 22) .|. (minor `shiftL` 12) .|. patch
+  ]
 
 ----------------------------------------------------------------
 -- Constants
@@ -1159,7 +1136,7 @@ parseStruct aliases =
         Just s  -> pure s
         Nothing -> context (unCName sName) $ do
           sMembers <-
-            fmap fromList
+            fmap (fromList . concatMap zeroReserved)
             . traverseV (parseStructMember sName)
             $ [ m | Element m <- contents n, name m == "member", notVulkanSC m ]
           let sSize        = ()
@@ -1172,6 +1149,21 @@ parseStruct aliases =
             fmap unAlias <$> listAttr (fmap CName . decode) "parentstruct" n
           pure Struct { .. }
  where
+
+  zeroReserved
+    :: StructMember' WithoutSize -> [StructMember' WithoutSize]
+  zeroReserved m
+    | not (isReservedName (smName m)) = [m]
+    | otherwise = case smType m of
+      Array _ (NumericArraySize n) t ->
+        [ m { smName   = CName (unCName (smName m) <> "_" <> show i)
+            , smType   = t
+            , smValues = V.singleton "0"
+            }
+        | i <- [0 .. n - 1]
+        ]
+      Bitfield _ _ -> [m]
+      _            -> [m { smValues = V.singleton "0" }]
 
   parseStructMember :: CName -> Node -> P (StructMember' WithoutSize)
   parseStructMember sName m = do
@@ -1385,6 +1377,8 @@ isForbidden :: CName -> Bool
 isForbidden n =
   (n `elem` (vkForbidden <> xrForbidden))
     ||             "VK_API_VERSION_"
+    `T.isPrefixOf` unCName n
+    ||             "vk_video/"
     `T.isPrefixOf` unCName n
  where
   vkForbidden =

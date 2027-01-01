@@ -1008,8 +1008,8 @@ foreign import ccall
 --     of @pResources@ specifies a
 --     'Vulkan.Core10.ImageView.ImageViewCreateInfo' structure, @device@
 --     /must/ support at least one queue family with one of the
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkQueueFlagBits VK_QUEUE_VIDEO_ENCODE_BIT_KHR>,
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkQueueFlagBits VK_QUEUE_VIDEO_DECODE_BIT_KHR>,
+--     'Vulkan.Core10.Enums.QueueFlagBits.QUEUE_VIDEO_ENCODE_BIT_KHR',
+--     'Vulkan.Core10.Enums.QueueFlagBits.QUEUE_VIDEO_DECODE_BIT_KHR',
 --     'Vulkan.Core10.Enums.QueueFlagBits.QUEUE_COMPUTE_BIT', or
 --     'Vulkan.Core10.Enums.QueueFlagBits.QUEUE_GRAPHICS_BIT' capabilities
 --

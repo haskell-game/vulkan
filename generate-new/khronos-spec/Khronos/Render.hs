@@ -40,6 +40,7 @@ import           Render.Stmts
 import           Render.Struct
 import           Render.Union
 import           Render.VkException
+import           Spec.Package
 import           Spec.Parse
 import qualified Data.HashMap.Strict as HashMap
 
@@ -157,7 +158,17 @@ renderSpec spec@Spec {..} getDoc brackets ss us cs = do
                )
              )
            SpecXr -> mempty
-      <> V.singleton (renderExtensionDepElements specExtensions)
+      <> V.singleton (renderExtensionDepElements Nothing specExtensions)
+      <> V.concatMap
+           (\Package {..} -> V.fromList
+             [ renderPackageLoader pkgName cs
+             , renderExtensionDepElements (Just pkgName) specExtensions
+             ]
+           )
+           (case specFlavor @t of
+             SpecVk -> V.fromList splitPackages
+             SpecXr -> mempty
+           )
     }
 
 -- | Render a command along with any associated bracketing function

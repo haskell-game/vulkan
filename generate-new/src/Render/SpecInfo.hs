@@ -15,6 +15,7 @@ import           Relude                  hiding ( Handle, first )
 import           Data.List.Extra                ( nubOrd )
 import qualified Data.Vector                   as V
 import           Render.Element
+import           Spec.Package
 import           Spec.Types
 
 type HasSpecInfo r = Member (Input SpecInfo) r
@@ -36,6 +37,7 @@ data SpecInfo = SpecInfo
   , siGetAliases                :: CName -> [CName]
   , siExtensionType             :: Text -> Maybe ExtensionType
   , siExtensionDeps             :: Text -> [Text]
+  , siPackage                   :: CName -> Maybe Text
   }
 
 instance Semigroup SpecInfo where
@@ -55,6 +57,7 @@ instance Semigroup SpecInfo where
     , siGetAliases                = applyBoth siGetAliases (liftA2 (<>))
     , siExtensionType             = first siExtensionType
     , siExtensionDeps             = applyBoth siExtensionDeps (liftA2 (<>))
+    , siPackage                   = first siPackage
     }
    where
     first :: (SpecInfo -> (a -> Maybe b)) -> a -> Maybe b
@@ -76,6 +79,7 @@ instance Monoid SpecInfo where
                     (const [])
                     (const Nothing)
                     (const [])
+                    (const Nothing)
 
 specSpecInfo :: Spec t -> (CType -> Maybe (Int, Int)) -> SpecInfo
 specSpecInfo Spec {..} siTypeSize =
@@ -164,6 +168,29 @@ specSpecInfo Spec {..} siTypeSize =
           in  concat (immediateDeps : (close <$> immediateDeps))
       in
         nubOrd . close
+    requiredNames =
+      concatMap (\Require {..} -> toList rTypeNames <> toList rCommandNames)
+    coreNames = Set.fromList
+      (  concat [ requiredNames fRequires | Feature {..} <- toList specFeatures ]
+      <> concat
+           [ requiredNames exRequires
+           | Extension {..} <- toList specExtensions
+           , isNothing (extensionPackage exName)
+           ]
+      )
+    packageNames = Map.fromList
+      (  [ (n, owner)
+         | Extension {..} <- toList specExtensions
+         , Just owner     <- pure (extensionPackage exName)
+         , n              <- requiredNames exRequires
+         , not (n `Set.member` coreNames)
+         ]
+      <> [ (n, pkgName videoPackage)
+         | VideoHeader {..} <- toList specVideoHeaders
+         , n                <- requiredNames vhRequires
+         ]
+      )
+    siPackage = (`Map.lookup` packageNames)
   in
     SpecInfo { .. }
 
@@ -175,6 +202,16 @@ withSpecInfo
   -> Sem r a
 withSpecInfo spec typeSize r =
   let si = specSpecInfo spec typeSize in runInputConst si r
+
+getPackage :: HasSpecInfo r => CName -> Sem r (Maybe Text)
+getPackage t = ($ t) <$> inputs siPackage
+
+isVisibleFrom :: HasSpecInfo r => CName -> CName -> Sem r Bool
+isVisibleFrom from n = do
+  fromPackage <- getPackage from
+  getPackage n <&> \case
+    Nothing -> True
+    package -> package == fromPackage
 
 getStruct :: HasSpecInfo r => CName -> Sem r (Maybe Struct)
 getStruct t = ($ t) <$> inputs siIsStruct
@@ -195,8 +232,15 @@ getDisabledCommand :: HasSpecInfo r => CName -> Sem r (Maybe Command)
 getDisabledCommand t = ($ t) <$> inputs siIsDisabledCommand
 
 getTypeSize :: (HasErr r, HasSpecInfo r) => CType -> Sem r (Int, Int)
-getTypeSize t =
-  note ("Unable to get size for " <> show t) . ($ t) =<< inputs siTypeSize
+getTypeSize t = do
+  typeSize <- inputs siTypeSize
+  let arraySize = \case
+        Array qualifier count element -> do
+          (elements   , _        ) <- typeSize (Array qualifier count Char)
+          (elementSize, alignment) <- typeSize element
+          pure (elements * elementSize, alignment)
+        _ -> Nothing
+  note ("Unable to get size for " <> show t) (typeSize t <|> arraySize t)
 
 appearsInPositivePosition :: HasSpecInfo r => CName -> Sem r Bool
 appearsInPositivePosition s = ($ s) <$> inputs siAppearsInPositivePosition

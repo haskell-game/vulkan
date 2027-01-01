@@ -1,7 +1,7 @@
 {-# language CPP #-}
 -- No documentation found for Chapter "ViewConfigurations"
-module OpenXR.Core10.ViewConfigurations  ( ViewConfigurationProperties
-                                         , ViewConfigurationView
+module OpenXR.Core10.ViewConfigurations  ( ViewConfigurationView
+                                         , ViewConfigurationProperties
                                          ) where
 
 import OpenXR.CStruct (FromCStruct)
@@ -11,14 +11,6 @@ import {-# SOURCE #-} OpenXR.CStruct.Extends (Chain)
 import {-# SOURCE #-} OpenXR.CStruct.Extends (Extendss)
 import {-# SOURCE #-} OpenXR.CStruct.Extends (PeekChain)
 import {-# SOURCE #-} OpenXR.CStruct.Extends (PokeChain)
-data ViewConfigurationProperties
-
-instance ToCStruct ViewConfigurationProperties
-instance Show ViewConfigurationProperties
-
-instance FromCStruct ViewConfigurationProperties
-
-
 type role ViewConfigurationView nominal
 data ViewConfigurationView (es :: [Type])
 
@@ -28,4 +20,12 @@ instance Show (Chain es) => Show (ViewConfigurationView es)
 
 instance ( Extendss ViewConfigurationView es
          , PeekChain es ) => FromCStruct (ViewConfigurationView es)
+
+
+data ViewConfigurationProperties
+
+instance ToCStruct ViewConfigurationProperties
+instance Show ViewConfigurationProperties
+
+instance FromCStruct ViewConfigurationProperties
 

@@ -1007,7 +1007,7 @@ foreign import ccall
 --
 -- -   #VUID-vkCmdBeginQueryIndexedEXT-queryType-07126# If the @queryType@
 --     used to create @queryPool@ was
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkQueryType VK_QUERY_TYPE_RESULT_STATUS_ONLY_KHR>,
+--     'Vulkan.Core10.Enums.QueryType.QUERY_TYPE_RESULT_STATUS_ONLY_KHR',
 --     then the 'Vulkan.Core10.Handles.CommandPool' that @commandBuffer@
 --     was allocated from /must/ have been created with a queue family
 --     index that supports
@@ -1026,7 +1026,7 @@ foreign import ccall
 --
 -- -   #VUID-vkCmdBeginQueryIndexedEXT-queryType-07128# If the @queryType@
 --     used to create @queryPool@ was
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkQueryType VK_QUERY_TYPE_RESULT_STATUS_ONLY_KHR>
+--     'Vulkan.Core10.Enums.QueryType.QUERY_TYPE_RESULT_STATUS_ONLY_KHR'
 --     and there is a bound video session, then @queryPool@ /must/ have
 --     been created with a
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkVideoProfileInfoKHR VkVideoProfileInfoKHR>
@@ -1038,12 +1038,12 @@ foreign import ccall
 --
 -- -   #VUID-vkCmdBeginQueryIndexedEXT-queryType-07129# If the @queryType@
 --     used to create @queryPool@ was
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkQueryType VK_QUERY_TYPE_VIDEO_ENCODE_FEEDBACK_KHR>,
+--     'Vulkan.Core10.Enums.QueryType.QUERY_TYPE_VIDEO_ENCODE_FEEDBACK_KHR',
 --     then there /must/ be a bound video session
 --
 -- -   #VUID-vkCmdBeginQueryIndexedEXT-queryType-07130# If the @queryType@
 --     used to create @queryPool@ was
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkQueryType VK_QUERY_TYPE_VIDEO_ENCODE_FEEDBACK_KHR>
+--     'Vulkan.Core10.Enums.QueryType.QUERY_TYPE_VIDEO_ENCODE_FEEDBACK_KHR'
 --     and there is a bound video session, then @queryPool@ /must/ have
 --     been created with a
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkVideoProfileInfoKHR VkVideoProfileInfoKHR>
@@ -1055,9 +1055,8 @@ foreign import ccall
 --
 -- -   #VUID-vkCmdBeginQueryIndexedEXT-queryType-07131# If the @queryType@
 --     used to create @queryPool@ was not
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkQueryType VK_QUERY_TYPE_RESULT_STATUS_ONLY_KHR>
---     or
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkQueryType VK_QUERY_TYPE_VIDEO_ENCODE_FEEDBACK_KHR>,
+--     'Vulkan.Core10.Enums.QueryType.QUERY_TYPE_RESULT_STATUS_ONLY_KHR' or
+--     'Vulkan.Core10.Enums.QueryType.QUERY_TYPE_VIDEO_ENCODE_FEEDBACK_KHR',
 --     then there /must/ be no bound video session
 --
 -- -   #VUID-vkCmdBeginQueryIndexedEXT-None-10681# This command /must/ not
@@ -1209,9 +1208,8 @@ foreign import ccall
 --     allocated from /must/ support
 --     'Vulkan.Core10.Enums.QueueFlagBits.QUEUE_COMPUTE_BIT',
 --     'Vulkan.Core10.Enums.QueueFlagBits.QUEUE_GRAPHICS_BIT',
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkQueueFlagBits VK_QUEUE_VIDEO_DECODE_BIT_KHR>,
---     or
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkQueueFlagBits VK_QUEUE_VIDEO_ENCODE_BIT_KHR>
+--     'Vulkan.Core10.Enums.QueueFlagBits.QUEUE_VIDEO_DECODE_BIT_KHR', or
+--     'Vulkan.Core10.Enums.QueueFlagBits.QUEUE_VIDEO_ENCODE_BIT_KHR'
 --     operations
 --
 -- -   #VUID-vkCmdBeginQueryIndexedEXT-suspended# This command /must/ not
@@ -1407,9 +1405,8 @@ foreign import ccall
 --     allocated from /must/ support
 --     'Vulkan.Core10.Enums.QueueFlagBits.QUEUE_COMPUTE_BIT',
 --     'Vulkan.Core10.Enums.QueueFlagBits.QUEUE_GRAPHICS_BIT',
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkQueueFlagBits VK_QUEUE_VIDEO_DECODE_BIT_KHR>,
---     or
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkQueueFlagBits VK_QUEUE_VIDEO_ENCODE_BIT_KHR>
+--     'Vulkan.Core10.Enums.QueueFlagBits.QUEUE_VIDEO_DECODE_BIT_KHR', or
+--     'Vulkan.Core10.Enums.QueueFlagBits.QUEUE_VIDEO_ENCODE_BIT_KHR'
 --     operations
 --
 -- -   #VUID-vkCmdEndQueryIndexedEXT-suspended# This command /must/ not be

@@ -15,6 +15,8 @@ module Vulkan.Core10.Enums.BufferUsageFlagBits  ( BufferUsageFlags
                                                                      , BUFFER_USAGE_PUSH_DESCRIPTORS_DESCRIPTOR_BUFFER_BIT_EXT
                                                                      , BUFFER_USAGE_RESOURCE_DESCRIPTOR_BUFFER_BIT_EXT
                                                                      , BUFFER_USAGE_SAMPLER_DESCRIPTOR_BUFFER_BIT_EXT
+                                                                     , BUFFER_USAGE_VIDEO_ENCODE_SRC_BIT_KHR
+                                                                     , BUFFER_USAGE_VIDEO_ENCODE_DST_BIT_KHR
                                                                      , BUFFER_USAGE_SHADER_BINDING_TABLE_BIT_KHR
                                                                      , BUFFER_USAGE_ACCELERATION_STRUCTURE_STORAGE_BIT_KHR
                                                                      , BUFFER_USAGE_ACCELERATION_STRUCTURE_BUILD_INPUT_READ_ONLY_BIT_KHR
@@ -22,6 +24,8 @@ module Vulkan.Core10.Enums.BufferUsageFlagBits  ( BufferUsageFlags
                                                                      , BUFFER_USAGE_CONDITIONAL_RENDERING_BIT_EXT
                                                                      , BUFFER_USAGE_TRANSFORM_FEEDBACK_COUNTER_BUFFER_BIT_EXT
                                                                      , BUFFER_USAGE_TRANSFORM_FEEDBACK_BUFFER_BIT_EXT
+                                                                     , BUFFER_USAGE_VIDEO_DECODE_DST_BIT_KHR
+                                                                     , BUFFER_USAGE_VIDEO_DECODE_SRC_BIT_KHR
                                                                      , BUFFER_USAGE_SHADER_DEVICE_ADDRESS_BIT
                                                                      , ..
                                                                      )
@@ -178,21 +182,17 @@ type BufferUsageFlags = BufferUsageFlagBits
 --     'Vulkan.Core12.Promoted_From_VK_KHR_buffer_device_address.getBufferDeviceAddress'
 --     and use that address to access the buffer’s memory from a shader.
 --
--- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkBufferUsageFlagBits VK_BUFFER_USAGE_VIDEO_DECODE_SRC_BIT_KHR>
---     specifies that the buffer /can/ be used as the source video
---     bitstream buffer in a
+-- -   'BUFFER_USAGE_VIDEO_DECODE_SRC_BIT_KHR' specifies that the buffer
+--     /can/ be used as the source video bitstream buffer in a
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#video-decode-operations video decode operation>.
 --
--- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkBufferUsageFlagBits VK_BUFFER_USAGE_VIDEO_DECODE_DST_BIT_KHR>
---     is reserved for future use.
+-- -   'BUFFER_USAGE_VIDEO_DECODE_DST_BIT_KHR' is reserved for future use.
 --
--- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkBufferUsageFlagBits VK_BUFFER_USAGE_VIDEO_ENCODE_DST_BIT_KHR>
---     specifies that the buffer /can/ be used as the destination video
---     bitstream buffer in a
+-- -   'BUFFER_USAGE_VIDEO_ENCODE_DST_BIT_KHR' specifies that the buffer
+--     /can/ be used as the destination video bitstream buffer in a
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#video-encode-operations video encode operation>.
 --
--- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkBufferUsageFlagBits VK_BUFFER_USAGE_VIDEO_ENCODE_SRC_BIT_KHR>
---     is reserved for future use.
+-- -   'BUFFER_USAGE_VIDEO_ENCODE_SRC_BIT_KHR' is reserved for future use.
 --
 -- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkBufferUsageFlagBits VK_BUFFER_USAGE_EXECUTION_GRAPH_SCRATCH_BIT_AMDX>
 --     specifies that the buffer /can/ be used for as scratch memory for
@@ -251,6 +251,12 @@ pattern BUFFER_USAGE_RESOURCE_DESCRIPTOR_BUFFER_BIT_EXT = BufferUsageFlagBits 0x
 -- No documentation found for Nested "VkBufferUsageFlagBits" "VK_BUFFER_USAGE_SAMPLER_DESCRIPTOR_BUFFER_BIT_EXT"
 pattern BUFFER_USAGE_SAMPLER_DESCRIPTOR_BUFFER_BIT_EXT = BufferUsageFlagBits 0x00200000
 
+-- No documentation found for Nested "VkBufferUsageFlagBits" "VK_BUFFER_USAGE_VIDEO_ENCODE_SRC_BIT_KHR"
+pattern BUFFER_USAGE_VIDEO_ENCODE_SRC_BIT_KHR = BufferUsageFlagBits 0x00010000
+
+-- No documentation found for Nested "VkBufferUsageFlagBits" "VK_BUFFER_USAGE_VIDEO_ENCODE_DST_BIT_KHR"
+pattern BUFFER_USAGE_VIDEO_ENCODE_DST_BIT_KHR = BufferUsageFlagBits 0x00008000
+
 -- No documentation found for Nested "VkBufferUsageFlagBits" "VK_BUFFER_USAGE_SHADER_BINDING_TABLE_BIT_KHR"
 pattern BUFFER_USAGE_SHADER_BINDING_TABLE_BIT_KHR = BufferUsageFlagBits 0x00000400
 
@@ -271,6 +277,12 @@ pattern BUFFER_USAGE_TRANSFORM_FEEDBACK_COUNTER_BUFFER_BIT_EXT = BufferUsageFlag
 
 -- No documentation found for Nested "VkBufferUsageFlagBits" "VK_BUFFER_USAGE_TRANSFORM_FEEDBACK_BUFFER_BIT_EXT"
 pattern BUFFER_USAGE_TRANSFORM_FEEDBACK_BUFFER_BIT_EXT = BufferUsageFlagBits 0x00000800
+
+-- No documentation found for Nested "VkBufferUsageFlagBits" "VK_BUFFER_USAGE_VIDEO_DECODE_DST_BIT_KHR"
+pattern BUFFER_USAGE_VIDEO_DECODE_DST_BIT_KHR = BufferUsageFlagBits 0x00004000
+
+-- No documentation found for Nested "VkBufferUsageFlagBits" "VK_BUFFER_USAGE_VIDEO_DECODE_SRC_BIT_KHR"
+pattern BUFFER_USAGE_VIDEO_DECODE_SRC_BIT_KHR = BufferUsageFlagBits 0x00002000
 
 -- No documentation found for Nested "VkBufferUsageFlagBits" "VK_BUFFER_USAGE_SHADER_DEVICE_ADDRESS_BIT"
 pattern BUFFER_USAGE_SHADER_DEVICE_ADDRESS_BIT = BufferUsageFlagBits 0x00020000
@@ -340,6 +352,14 @@ showTableBufferUsageFlagBits =
     , "SAMPLER_DESCRIPTOR_BUFFER_BIT_EXT"
     )
   ,
+    ( BUFFER_USAGE_VIDEO_ENCODE_SRC_BIT_KHR
+    , "VIDEO_ENCODE_SRC_BIT_KHR"
+    )
+  ,
+    ( BUFFER_USAGE_VIDEO_ENCODE_DST_BIT_KHR
+    , "VIDEO_ENCODE_DST_BIT_KHR"
+    )
+  ,
     ( BUFFER_USAGE_SHADER_BINDING_TABLE_BIT_KHR
     , "SHADER_BINDING_TABLE_BIT_KHR"
     )
@@ -366,6 +386,14 @@ showTableBufferUsageFlagBits =
   ,
     ( BUFFER_USAGE_TRANSFORM_FEEDBACK_BUFFER_BIT_EXT
     , "TRANSFORM_FEEDBACK_BUFFER_BIT_EXT"
+    )
+  ,
+    ( BUFFER_USAGE_VIDEO_DECODE_DST_BIT_KHR
+    , "VIDEO_DECODE_DST_BIT_KHR"
+    )
+  ,
+    ( BUFFER_USAGE_VIDEO_DECODE_SRC_BIT_KHR
+    , "VIDEO_DECODE_SRC_BIT_KHR"
     )
   ,
     ( BUFFER_USAGE_SHADER_DEVICE_ADDRESS_BIT

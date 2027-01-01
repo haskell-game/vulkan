@@ -87,8 +87,8 @@ brackets marshaledCommands handles = context "brackets" $ do
     , cdBracket "DebugUtilsMessengerEXT"
     , cdBracket "DeferredOperationKHR"
     , cdBracket "PrivateDataSlot"
-    -- , cdBracket "VideoSessionKHR"
-    -- , cdBracket "VideoSessionParametersKHR"
+    , cdBracket "VideoSessionKHR"
+    , cdBracket "VideoSessionParametersKHR"
     , cdBracket "MicromapEXT"
     , cdBracket "IndirectCommandsLayoutEXT"
     , cdBracket "IndirectExecutionSetEXT"
@@ -120,6 +120,7 @@ brackets marshaledCommands handles = context "brackets" $ do
     , cmdBeBracket "TransformFeedbackEXT"
     , cmdBeBracket "QueryIndexedEXT"
     , cmdBeBracket "Rendering"
+    , cmdBeBracket "VideoCodingKHR"
     , autoBracket' BracketCPS
                    "vkCreateShadersEXT"
                    "vkDestroyShaderEXT"

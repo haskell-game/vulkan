@@ -69,10 +69,11 @@ renderSegments
      , HasRenderParams r
      )
   => (Documentee -> Maybe Documentation)
+  -> (ModName -> Maybe Text)
   -> FilePath
   -> [Segment ModName RenderElement]
   -> Sem r ()
-renderSegments getDoc out segments = do
+renderSegments getDoc package out segments = do
   let exportMap :: Map.Map HName (Export, ModName)
       exportMap = Map.fromList
         [ (n, (e, m))
@@ -112,10 +113,11 @@ renderSegments getDoc out segments = do
 
       sourceImportNames = nubOrd
         [ n
-        | Segment _ res <- segments
+        | Segment m res <- segments
         , re            <- toList res
         , Import { importName = n, importSource = True } <- toList
           (reLocalImports re <> maybe mempty reLocalImports (reBoot re))
+        , fmap package (findLocalModule n) == Just (package m)
         ]
 
   -- TODO: do this segmentation properly, nubbing here is nasty
@@ -133,9 +135,10 @@ renderSegments getDoc out segments = do
   --
   -- Write the files
   --
-  traverseV_ (renderModule out False getDoc findModule findLocalModule) segments
-  traverseV_ (renderModule out True getDoc findModule findLocalModule)
-             requiredBootSegments
+  let render boot = traverseV_
+        (renderModule out boot getDoc package findModule findLocalModule)
+  render False segments
+  render True  requiredBootSegments
 
 renderModule
   :: ( Member (Embed IO) r
@@ -150,11 +153,12 @@ renderModule
   -> Bool
   -- ^ Is a boot file
   -> (Documentee -> Maybe Documentation)
+  -> (ModName -> Maybe Text)
   -> (Name -> Maybe ModName)
   -> (HName -> Maybe ModName)
   -> Segment ModName RenderElement
   -> Sem r ()
-renderModule out boot getDoc findModule findLocalModule (Segment modName unsortedElements)
+renderModule out boot getDoc package findModule findAnyModule (Segment modName unsortedElements)
   = do
     let exportsType = V.any (isTyConName . exportName) . reExports
         es          = fromList . sortOn exportsType . toList $ unsortedElements
@@ -163,8 +167,17 @@ renderModule out boot getDoc findModule findLocalModule (Segment modName unsorte
       ext = bool ".hs" ".hs-boot" boot
       f =
         toString
-          (out <> "/" <> T.unpack (T.replace "." "/" (unModName modName) <> ext)
+          (  out
+          <> maybe "" (("-" <>) . T.unpack . T.toLower) (package modName)
+          <> "/"
+          <> T.unpack (T.replace "." "/" (unModName modName) <> ext)
           )
+      isVisible m = isNothing (package m) || package m == package modName
+      findLocalModule n = find isVisible (findAnyModule n)
+      isAcrossPackages i =
+        fmap package (findLocalModule (importName i)) /= Just (package modName)
+      withinPackageSource i =
+        i { importSource = importSource i && not (isAcrossPackages i) }
       openImports = vsep
         ( fmap (\(ModName n) -> "import" <+> pretty n)
         . Set.toList
@@ -211,7 +224,10 @@ renderModule out boot getDoc findModule findLocalModule (Segment modName unsorte
                                 (allLocalImports <> allReexportImports)
     localImports <- vsep <$> traverseV
       (renderImport findLocalModule' unName nameNameSpace resolveAlias)
-      (importFilter parentedImports)
+      (  nubOrd
+      .  fmap withinPackageSource
+      $  importFilter parentedImports
+      )
     let
       locate :: CName -> DocumenteeLocation
       locate n =

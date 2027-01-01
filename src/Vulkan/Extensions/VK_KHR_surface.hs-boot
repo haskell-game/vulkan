@@ -368,14 +368,17 @@
 --
 -- This page is a generated document. Fixes and changes should be made to
 -- the generator scripts, not directly.
-module Vulkan.Extensions.VK_KHR_surface  ( SurfaceCapabilitiesKHR
+module Vulkan.Extensions.VK_KHR_surface  ( PresentModeKHR
+                                         , SurfaceCapabilitiesKHR
                                          , SurfaceFormatKHR
-                                         , PresentModeKHR
                                          ) where
 
 import Vulkan.CStruct (FromCStruct)
 import Vulkan.CStruct (ToCStruct)
 import Data.Kind (Type)
+
+data PresentModeKHR
+
 
 data SurfaceCapabilitiesKHR
 
@@ -391,7 +394,4 @@ instance ToCStruct SurfaceFormatKHR
 instance Show SurfaceFormatKHR
 
 instance FromCStruct SurfaceFormatKHR
-
-
-data PresentModeKHR
 

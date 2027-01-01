@@ -287,22 +287,13 @@
 --
 -- This page is a generated document. Fixes and changes should be made to
 -- the generator scripts, not directly.
-module Vulkan.Extensions.VK_EXT_mesh_shader  ( DrawMeshTasksIndirectCommandEXT
-                                             , PhysicalDeviceMeshShaderFeaturesEXT
+module Vulkan.Extensions.VK_EXT_mesh_shader  ( PhysicalDeviceMeshShaderFeaturesEXT
                                              , PhysicalDeviceMeshShaderPropertiesEXT
                                              ) where
 
 import Vulkan.CStruct (FromCStruct)
 import Vulkan.CStruct (ToCStruct)
 import Data.Kind (Type)
-
-data DrawMeshTasksIndirectCommandEXT
-
-instance ToCStruct DrawMeshTasksIndirectCommandEXT
-instance Show DrawMeshTasksIndirectCommandEXT
-
-instance FromCStruct DrawMeshTasksIndirectCommandEXT
-
 
 data PhysicalDeviceMeshShaderFeaturesEXT
 

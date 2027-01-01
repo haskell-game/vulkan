@@ -480,15 +480,15 @@
 --
 -- This page is a generated document. Fixes and changes should be made to
 -- the generator scripts, not directly.
-module Vulkan.Extensions.VK_EXT_debug_utils  ( DebugUtilsLabelEXT
-                                             , DebugUtilsMessengerCallbackDataEXT
+module Vulkan.Extensions.VK_EXT_debug_utils  ( DebugUtilsMessengerCallbackDataEXT
                                              , DebugUtilsMessengerCreateInfoEXT
                                              , DebugUtilsObjectNameInfoEXT
-                                             , DebugUtilsObjectTagInfoEXT
+                                             , DebugUtilsLabelEXT
                                              , DebugUtilsMessageSeverityFlagsEXT
                                              , DebugUtilsMessageSeverityFlagBitsEXT
                                              , DebugUtilsMessageTypeFlagsEXT
                                              , DebugUtilsMessageTypeFlagBitsEXT
+                                             , DebugUtilsObjectTagInfoEXT
                                              ) where
 
 import Vulkan.CStruct (FromCStruct)
@@ -498,14 +498,6 @@ import {-# SOURCE #-} Vulkan.CStruct.Extends (Chain)
 import {-# SOURCE #-} Vulkan.CStruct.Extends (Extendss)
 import {-# SOURCE #-} Vulkan.CStruct.Extends (PeekChain)
 import {-# SOURCE #-} Vulkan.CStruct.Extends (PokeChain)
-data DebugUtilsLabelEXT
-
-instance ToCStruct DebugUtilsLabelEXT
-instance Show DebugUtilsLabelEXT
-
-instance FromCStruct DebugUtilsLabelEXT
-
-
 type role DebugUtilsMessengerCallbackDataEXT nominal
 data DebugUtilsMessengerCallbackDataEXT (es :: [Type])
 
@@ -533,12 +525,12 @@ instance Show DebugUtilsObjectNameInfoEXT
 instance FromCStruct DebugUtilsObjectNameInfoEXT
 
 
-data DebugUtilsObjectTagInfoEXT
+data DebugUtilsLabelEXT
 
-instance ToCStruct DebugUtilsObjectTagInfoEXT
-instance Show DebugUtilsObjectTagInfoEXT
+instance ToCStruct DebugUtilsLabelEXT
+instance Show DebugUtilsLabelEXT
 
-instance FromCStruct DebugUtilsObjectTagInfoEXT
+instance FromCStruct DebugUtilsLabelEXT
 
 
 type DebugUtilsMessageSeverityFlagsEXT = DebugUtilsMessageSeverityFlagBitsEXT
@@ -549,4 +541,12 @@ data DebugUtilsMessageSeverityFlagBitsEXT
 type DebugUtilsMessageTypeFlagsEXT = DebugUtilsMessageTypeFlagBitsEXT
 
 data DebugUtilsMessageTypeFlagBitsEXT
+
+
+data DebugUtilsObjectTagInfoEXT
+
+instance ToCStruct DebugUtilsObjectTagInfoEXT
+instance Show DebugUtilsObjectTagInfoEXT
+
+instance FromCStruct DebugUtilsObjectTagInfoEXT
 

@@ -237,7 +237,6 @@
 -- This page is a generated document. Fixes and changes should be made to
 -- the generator scripts, not directly.
 module Vulkan.Extensions.VK_EXT_device_memory_report  ( DeviceDeviceMemoryReportCreateInfoEXT
-                                                      , DeviceMemoryReportCallbackDataEXT
                                                       , PhysicalDeviceDeviceMemoryReportFeaturesEXT
                                                       ) where
 
@@ -251,14 +250,6 @@ instance ToCStruct DeviceDeviceMemoryReportCreateInfoEXT
 instance Show DeviceDeviceMemoryReportCreateInfoEXT
 
 instance FromCStruct DeviceDeviceMemoryReportCreateInfoEXT
-
-
-data DeviceMemoryReportCallbackDataEXT
-
-instance ToCStruct DeviceMemoryReportCallbackDataEXT
-instance Show DeviceMemoryReportCallbackDataEXT
-
-instance FromCStruct DeviceMemoryReportCallbackDataEXT
 
 
 data PhysicalDeviceDeviceMemoryReportFeaturesEXT

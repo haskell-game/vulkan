@@ -2,8 +2,6 @@
 -- No documentation found for Chapter "ComputePipeline"
 module Vulkan.Core10.ComputePipeline  ( ComputePipelineCreateInfo
                                       , PipelineShaderStageCreateInfo
-                                      , SpecializationInfo
-                                      , SpecializationMapEntry
                                       ) where
 
 import Vulkan.CStruct (FromCStruct)
@@ -33,20 +31,4 @@ instance Show (Chain es) => Show (PipelineShaderStageCreateInfo es)
 
 instance ( Extendss PipelineShaderStageCreateInfo es
          , PeekChain es ) => FromCStruct (PipelineShaderStageCreateInfo es)
-
-
-data SpecializationInfo
-
-instance ToCStruct SpecializationInfo
-instance Show SpecializationInfo
-
-instance FromCStruct SpecializationInfo
-
-
-data SpecializationMapEntry
-
-instance ToCStruct SpecializationMapEntry
-instance Show SpecializationMapEntry
-
-instance FromCStruct SpecializationMapEntry
 

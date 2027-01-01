@@ -149,14 +149,22 @@
 --
 -- This page is a generated document. Fixes and changes should be made to
 -- the generator scripts, not directly.
-module Vulkan.Extensions.VK_EXT_cooperative_matrix_maintenance1  ( CooperativeMatrixProperties2EXT
+module Vulkan.Extensions.VK_EXT_cooperative_matrix_maintenance1  ( PhysicalDeviceCooperativeMatrixMaintenance1FeaturesEXT
+                                                                 , CooperativeMatrixProperties2EXT
                                                                  , PhysicalDeviceCooperativeMatrixInfo2EXT
-                                                                 , PhysicalDeviceCooperativeMatrixMaintenance1FeaturesEXT
                                                                  ) where
 
 import Vulkan.CStruct (FromCStruct)
 import Vulkan.CStruct (ToCStruct)
 import Data.Kind (Type)
+
+data PhysicalDeviceCooperativeMatrixMaintenance1FeaturesEXT
+
+instance ToCStruct PhysicalDeviceCooperativeMatrixMaintenance1FeaturesEXT
+instance Show PhysicalDeviceCooperativeMatrixMaintenance1FeaturesEXT
+
+instance FromCStruct PhysicalDeviceCooperativeMatrixMaintenance1FeaturesEXT
+
 
 data CooperativeMatrixProperties2EXT
 
@@ -172,12 +180,4 @@ instance ToCStruct PhysicalDeviceCooperativeMatrixInfo2EXT
 instance Show PhysicalDeviceCooperativeMatrixInfo2EXT
 
 instance FromCStruct PhysicalDeviceCooperativeMatrixInfo2EXT
-
-
-data PhysicalDeviceCooperativeMatrixMaintenance1FeaturesEXT
-
-instance ToCStruct PhysicalDeviceCooperativeMatrixMaintenance1FeaturesEXT
-instance Show PhysicalDeviceCooperativeMatrixMaintenance1FeaturesEXT
-
-instance FromCStruct PhysicalDeviceCooperativeMatrixMaintenance1FeaturesEXT
 

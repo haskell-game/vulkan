@@ -224,10 +224,6 @@ import Vulkan.Core10.Enums.StructureType (StructureType(STRUCTURE_TYPE_EXPORT_SE
 import Vulkan.Core10.Enums.StructureType (StructureType(STRUCTURE_TYPE_IMPORT_SEMAPHORE_WIN32_HANDLE_INFO_KHR))
 import Vulkan.Core10.Enums.StructureType (StructureType(STRUCTURE_TYPE_SEMAPHORE_GET_WIN32_HANDLE_INFO_KHR))
 import Vulkan.Core10.Enums.Result (Result(SUCCESS))
-import Vulkan.Extensions.VK_KHR_external_memory_win32 (DWORD)
-import Vulkan.Extensions.VK_KHR_external_memory_win32 (HANDLE)
-import Vulkan.Extensions.VK_KHR_external_memory_win32 (LPCWSTR)
-import Vulkan.Extensions.VK_KHR_external_memory_win32 (SECURITY_ATTRIBUTES)
 foreign import ccall
 #if !defined(SAFE_FOREIGN_CALLS)
   unsafe

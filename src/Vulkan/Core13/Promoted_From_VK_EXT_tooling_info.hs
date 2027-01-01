@@ -66,7 +66,6 @@ import Vulkan.Core10.Enums.StructureType (StructureType(STRUCTURE_TYPE_PHYSICAL_
 import Vulkan.Core10.Enums.Result (Result(SUCCESS))
 import Vulkan.Core10.Enums.StructureType (StructureType(..))
 import Vulkan.Core13.Enums.ToolPurposeFlagBits (ToolPurposeFlagBits(..))
-import Vulkan.Core13.Enums.ToolPurposeFlagBits (ToolPurposeFlags)
 foreign import ccall
 #if !defined(SAFE_FOREIGN_CALLS)
   unsafe

@@ -9,9 +9,17 @@ module Vulkan.Core10.Enums.ImageUsageFlagBits  ( ImageUsageFlags
                                                                    , IMAGE_USAGE_DEPTH_STENCIL_ATTACHMENT_BIT
                                                                    , IMAGE_USAGE_TRANSIENT_ATTACHMENT_BIT
                                                                    , IMAGE_USAGE_INPUT_ATTACHMENT_BIT
+                                                                   , IMAGE_USAGE_VIDEO_ENCODE_EMPHASIS_MAP_BIT_KHR
+                                                                   , IMAGE_USAGE_VIDEO_ENCODE_QUANTIZATION_DELTA_MAP_BIT_KHR
                                                                    , IMAGE_USAGE_ATTACHMENT_FEEDBACK_LOOP_BIT_EXT
+                                                                   , IMAGE_USAGE_VIDEO_ENCODE_DPB_BIT_KHR
+                                                                   , IMAGE_USAGE_VIDEO_ENCODE_SRC_BIT_KHR
+                                                                   , IMAGE_USAGE_VIDEO_ENCODE_DST_BIT_KHR
                                                                    , IMAGE_USAGE_FRAGMENT_SHADING_RATE_ATTACHMENT_BIT_KHR
                                                                    , IMAGE_USAGE_FRAGMENT_DENSITY_MAP_BIT_EXT
+                                                                   , IMAGE_USAGE_VIDEO_DECODE_DPB_BIT_KHR
+                                                                   , IMAGE_USAGE_VIDEO_DECODE_SRC_BIT_KHR
+                                                                   , IMAGE_USAGE_VIDEO_DECODE_DST_BIT_KHR
                                                                    , IMAGE_USAGE_HOST_TRANSFER_BIT
                                                                    , ..
                                                                    )
@@ -92,34 +100,32 @@ type ImageUsageFlags = ImageUsageFlagBits
 --     or
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#primsrast-shading-rate-image shading rate image>
 --
--- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImageUsageFlagBits VK_IMAGE_USAGE_VIDEO_DECODE_DST_BIT_KHR>
---     specifies that the image /can/ be used as a
+-- -   'IMAGE_USAGE_VIDEO_DECODE_DST_BIT_KHR' specifies that the image
+--     /can/ be used as a
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#decode-output-picture decode output picture>
 --     in a
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#video-decode-operations video decode operation>.
 --
--- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImageUsageFlagBits VK_IMAGE_USAGE_VIDEO_DECODE_SRC_BIT_KHR>
---     is reserved for future use.
+-- -   'IMAGE_USAGE_VIDEO_DECODE_SRC_BIT_KHR' is reserved for future use.
 --
--- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImageUsageFlagBits VK_IMAGE_USAGE_VIDEO_DECODE_DPB_BIT_KHR>
---     specifies that the image /can/ be used as an output
+-- -   'IMAGE_USAGE_VIDEO_DECODE_DPB_BIT_KHR' specifies that the image
+--     /can/ be used as an output
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#reconstructed-picture reconstructed picture>
 --     or an input
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#reference-picture reference picture>
 --     in a
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#video-decode-operations video decode operation>.
 --
--- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImageUsageFlagBits VK_IMAGE_USAGE_VIDEO_ENCODE_DST_BIT_KHR>
---     is reserved for future use.
+-- -   'IMAGE_USAGE_VIDEO_ENCODE_DST_BIT_KHR' is reserved for future use.
 --
--- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImageUsageFlagBits VK_IMAGE_USAGE_VIDEO_ENCODE_SRC_BIT_KHR>
---     specifies that the image /can/ be used as an
+-- -   'IMAGE_USAGE_VIDEO_ENCODE_SRC_BIT_KHR' specifies that the image
+--     /can/ be used as an
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#encode-input-picture encode input picture>
 --     in a
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#video-encode-operations video encode operation>.
 --
--- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImageUsageFlagBits VK_IMAGE_USAGE_VIDEO_ENCODE_DPB_BIT_KHR>
---     specifies that the image /can/ be used as an output
+-- -   'IMAGE_USAGE_VIDEO_ENCODE_DPB_BIT_KHR' specifies that the image
+--     /can/ be used as an output
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#reconstructed-picture reconstructed picture>
 --     or an input
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#reference-picture reference picture>
@@ -148,14 +154,14 @@ type ImageUsageFlags = ImageUsageFlagBits
 -- -   'IMAGE_USAGE_HOST_TRANSFER_BIT' specifies that the image /can/ be
 --     used with host copy commands and host layout transitions.
 --
--- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImageUsageFlagBits VK_IMAGE_USAGE_VIDEO_ENCODE_QUANTIZATION_DELTA_MAP_BIT_KHR>
---     specifies that the image /can/ be used as a
+-- -   'IMAGE_USAGE_VIDEO_ENCODE_QUANTIZATION_DELTA_MAP_BIT_KHR' specifies
+--     that the image /can/ be used as a
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#encode-quantization-delta-map quantization delta map>
 --     in a
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#video-encode-operations video encode operation>.
 --
--- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImageUsageFlagBits VK_IMAGE_USAGE_VIDEO_ENCODE_EMPHASIS_MAP_BIT_KHR>
---     specifies that the image /can/ be used as an
+-- -   'IMAGE_USAGE_VIDEO_ENCODE_EMPHASIS_MAP_BIT_KHR' specifies that the
+--     image /can/ be used as an
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#encode-emphasis-map emphasis map>
 --     in a
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#video-encode-operations video encode operation>.
@@ -198,14 +204,38 @@ pattern IMAGE_USAGE_TRANSIENT_ATTACHMENT_BIT = ImageUsageFlagBits 0x00000040
 -- No documentation found for Nested "VkImageUsageFlagBits" "VK_IMAGE_USAGE_INPUT_ATTACHMENT_BIT"
 pattern IMAGE_USAGE_INPUT_ATTACHMENT_BIT = ImageUsageFlagBits 0x00000080
 
+-- No documentation found for Nested "VkImageUsageFlagBits" "VK_IMAGE_USAGE_VIDEO_ENCODE_EMPHASIS_MAP_BIT_KHR"
+pattern IMAGE_USAGE_VIDEO_ENCODE_EMPHASIS_MAP_BIT_KHR = ImageUsageFlagBits 0x04000000
+
+-- No documentation found for Nested "VkImageUsageFlagBits" "VK_IMAGE_USAGE_VIDEO_ENCODE_QUANTIZATION_DELTA_MAP_BIT_KHR"
+pattern IMAGE_USAGE_VIDEO_ENCODE_QUANTIZATION_DELTA_MAP_BIT_KHR = ImageUsageFlagBits 0x02000000
+
 -- No documentation found for Nested "VkImageUsageFlagBits" "VK_IMAGE_USAGE_ATTACHMENT_FEEDBACK_LOOP_BIT_EXT"
 pattern IMAGE_USAGE_ATTACHMENT_FEEDBACK_LOOP_BIT_EXT = ImageUsageFlagBits 0x00080000
+
+-- No documentation found for Nested "VkImageUsageFlagBits" "VK_IMAGE_USAGE_VIDEO_ENCODE_DPB_BIT_KHR"
+pattern IMAGE_USAGE_VIDEO_ENCODE_DPB_BIT_KHR = ImageUsageFlagBits 0x00008000
+
+-- No documentation found for Nested "VkImageUsageFlagBits" "VK_IMAGE_USAGE_VIDEO_ENCODE_SRC_BIT_KHR"
+pattern IMAGE_USAGE_VIDEO_ENCODE_SRC_BIT_KHR = ImageUsageFlagBits 0x00004000
+
+-- No documentation found for Nested "VkImageUsageFlagBits" "VK_IMAGE_USAGE_VIDEO_ENCODE_DST_BIT_KHR"
+pattern IMAGE_USAGE_VIDEO_ENCODE_DST_BIT_KHR = ImageUsageFlagBits 0x00002000
 
 -- No documentation found for Nested "VkImageUsageFlagBits" "VK_IMAGE_USAGE_FRAGMENT_SHADING_RATE_ATTACHMENT_BIT_KHR"
 pattern IMAGE_USAGE_FRAGMENT_SHADING_RATE_ATTACHMENT_BIT_KHR = ImageUsageFlagBits 0x00000100
 
 -- No documentation found for Nested "VkImageUsageFlagBits" "VK_IMAGE_USAGE_FRAGMENT_DENSITY_MAP_BIT_EXT"
 pattern IMAGE_USAGE_FRAGMENT_DENSITY_MAP_BIT_EXT = ImageUsageFlagBits 0x00000200
+
+-- No documentation found for Nested "VkImageUsageFlagBits" "VK_IMAGE_USAGE_VIDEO_DECODE_DPB_BIT_KHR"
+pattern IMAGE_USAGE_VIDEO_DECODE_DPB_BIT_KHR = ImageUsageFlagBits 0x00001000
+
+-- No documentation found for Nested "VkImageUsageFlagBits" "VK_IMAGE_USAGE_VIDEO_DECODE_SRC_BIT_KHR"
+pattern IMAGE_USAGE_VIDEO_DECODE_SRC_BIT_KHR = ImageUsageFlagBits 0x00000800
+
+-- No documentation found for Nested "VkImageUsageFlagBits" "VK_IMAGE_USAGE_VIDEO_DECODE_DST_BIT_KHR"
+pattern IMAGE_USAGE_VIDEO_DECODE_DST_BIT_KHR = ImageUsageFlagBits 0x00000400
 
 -- No documentation found for Nested "VkImageUsageFlagBits" "VK_IMAGE_USAGE_HOST_TRANSFER_BIT"
 pattern IMAGE_USAGE_HOST_TRANSFER_BIT = ImageUsageFlagBits 0x00400000
@@ -245,8 +275,28 @@ showTableImageUsageFlagBits =
     , "INPUT_ATTACHMENT_BIT"
     )
   ,
+    ( IMAGE_USAGE_VIDEO_ENCODE_EMPHASIS_MAP_BIT_KHR
+    , "VIDEO_ENCODE_EMPHASIS_MAP_BIT_KHR"
+    )
+  ,
+    ( IMAGE_USAGE_VIDEO_ENCODE_QUANTIZATION_DELTA_MAP_BIT_KHR
+    , "VIDEO_ENCODE_QUANTIZATION_DELTA_MAP_BIT_KHR"
+    )
+  ,
     ( IMAGE_USAGE_ATTACHMENT_FEEDBACK_LOOP_BIT_EXT
     , "ATTACHMENT_FEEDBACK_LOOP_BIT_EXT"
+    )
+  ,
+    ( IMAGE_USAGE_VIDEO_ENCODE_DPB_BIT_KHR
+    , "VIDEO_ENCODE_DPB_BIT_KHR"
+    )
+  ,
+    ( IMAGE_USAGE_VIDEO_ENCODE_SRC_BIT_KHR
+    , "VIDEO_ENCODE_SRC_BIT_KHR"
+    )
+  ,
+    ( IMAGE_USAGE_VIDEO_ENCODE_DST_BIT_KHR
+    , "VIDEO_ENCODE_DST_BIT_KHR"
     )
   ,
     ( IMAGE_USAGE_FRAGMENT_SHADING_RATE_ATTACHMENT_BIT_KHR
@@ -255,6 +305,18 @@ showTableImageUsageFlagBits =
   ,
     ( IMAGE_USAGE_FRAGMENT_DENSITY_MAP_BIT_EXT
     , "FRAGMENT_DENSITY_MAP_BIT_EXT"
+    )
+  ,
+    ( IMAGE_USAGE_VIDEO_DECODE_DPB_BIT_KHR
+    , "VIDEO_DECODE_DPB_BIT_KHR"
+    )
+  ,
+    ( IMAGE_USAGE_VIDEO_DECODE_SRC_BIT_KHR
+    , "VIDEO_DECODE_SRC_BIT_KHR"
+    )
+  ,
+    ( IMAGE_USAGE_VIDEO_DECODE_DST_BIT_KHR
+    , "VIDEO_DECODE_DST_BIT_KHR"
     )
   ,
     ( IMAGE_USAGE_HOST_TRANSFER_BIT

@@ -170,8 +170,8 @@
 -- This page is a generated document. Fixes and changes should be made to
 -- the generator scripts, not directly.
 module Vulkan.Extensions.VK_EXT_external_memory_host  ( ImportMemoryHostPointerInfoEXT
-                                                      , MemoryHostPointerPropertiesEXT
                                                       , PhysicalDeviceExternalMemoryHostPropertiesEXT
+                                                      , MemoryHostPointerPropertiesEXT
                                                       ) where
 
 import Vulkan.CStruct (FromCStruct)
@@ -186,18 +186,18 @@ instance Show ImportMemoryHostPointerInfoEXT
 instance FromCStruct ImportMemoryHostPointerInfoEXT
 
 
-data MemoryHostPointerPropertiesEXT
-
-instance ToCStruct MemoryHostPointerPropertiesEXT
-instance Show MemoryHostPointerPropertiesEXT
-
-instance FromCStruct MemoryHostPointerPropertiesEXT
-
-
 data PhysicalDeviceExternalMemoryHostPropertiesEXT
 
 instance ToCStruct PhysicalDeviceExternalMemoryHostPropertiesEXT
 instance Show PhysicalDeviceExternalMemoryHostPropertiesEXT
 
 instance FromCStruct PhysicalDeviceExternalMemoryHostPropertiesEXT
+
+
+data MemoryHostPointerPropertiesEXT
+
+instance ToCStruct MemoryHostPointerPropertiesEXT
+instance Show MemoryHostPointerPropertiesEXT
+
+instance FromCStruct MemoryHostPointerPropertiesEXT
 

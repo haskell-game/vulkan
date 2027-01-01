@@ -86,9 +86,7 @@ import Vulkan.Core10.Enums.StructureType (StructureType)
 import Vulkan.Exception (VulkanException(..))
 import Vulkan.Core10.Enums.StructureType (StructureType(STRUCTURE_TYPE_FENCE_CREATE_INFO))
 import Vulkan.Core10.Enums.Result (Result(SUCCESS))
-import Vulkan.Core10.Handles (Fence(..))
 import Vulkan.Core10.Enums.FenceCreateFlagBits (FenceCreateFlagBits(..))
-import Vulkan.Core10.Enums.FenceCreateFlagBits (FenceCreateFlags)
 foreign import ccall
 #if !defined(SAFE_FOREIGN_CALLS)
   unsafe

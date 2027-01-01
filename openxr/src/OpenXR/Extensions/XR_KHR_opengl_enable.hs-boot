@@ -39,8 +39,8 @@ module OpenXR.Extensions.XR_KHR_opengl_enable  ( GraphicsBindingOpenGLWaylandKHR
                                                , GraphicsBindingOpenGLWin32KHR
                                                , GraphicsBindingOpenGLXcbKHR
                                                , GraphicsBindingOpenGLXlibKHR
-                                               , GraphicsRequirementsOpenGLKHR
                                                , SwapchainImageOpenGLKHR
+                                               , GraphicsRequirementsOpenGLKHR
                                                ) where
 
 import OpenXR.CStruct (FromCStruct)
@@ -79,18 +79,18 @@ instance Show GraphicsBindingOpenGLXlibKHR
 instance FromCStruct GraphicsBindingOpenGLXlibKHR
 
 
-data GraphicsRequirementsOpenGLKHR
-
-instance ToCStruct GraphicsRequirementsOpenGLKHR
-instance Show GraphicsRequirementsOpenGLKHR
-
-instance FromCStruct GraphicsRequirementsOpenGLKHR
-
-
 data SwapchainImageOpenGLKHR
 
 instance ToCStruct SwapchainImageOpenGLKHR
 instance Show SwapchainImageOpenGLKHR
 
 instance FromCStruct SwapchainImageOpenGLKHR
+
+
+data GraphicsRequirementsOpenGLKHR
+
+instance ToCStruct GraphicsRequirementsOpenGLKHR
+instance Show GraphicsRequirementsOpenGLKHR
+
+instance FromCStruct GraphicsRequirementsOpenGLKHR
 

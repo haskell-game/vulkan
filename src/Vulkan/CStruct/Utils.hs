@@ -6,15 +6,18 @@ module Vulkan.CStruct.Utils  ( pokeFixedLengthByteString
                              , callocFixedArray
                              , lowerArrayPtr
                              , advancePtrBytes
+                             , flagBit
                              , FixedArray
                              ) where
 
 import Foreign.Marshal.Alloc (callocBytes)
 import Foreign.Marshal.Array (allocaArray)
 import Foreign.Marshal.Utils (copyBytes)
+import Foreign.Marshal.Utils (fillBytes)
 import Foreign.Storable (peekElemOff)
 import Foreign.Storable (pokeElemOff)
 import Foreign.Storable (sizeOf)
+import GHC.Bits (bit)
 import GHC.Ptr (castPtr)
 import Foreign.Ptr (plusPtr)
 import GHC.TypeNats (natVal)
@@ -40,6 +43,7 @@ import Foreign.Ptr (Ptr)
 import GHC.TypeNats (type(<=))
 import GHC.TypeNats (KnownNat)
 import GHC.TypeNats (Nat)
+import Data.Word (Word32)
 import Data.Word (Word8)
 import Data.ByteString (ByteString)
 import Data.Kind (Type)
@@ -78,7 +82,7 @@ pokeFixedLengthNullTerminatedByteString to bs =
 -- | Store a 'ByteString' in a fixed amount of space, truncating if necessary.
 --
 -- If the 'ByteString' is not long enough to fill the space the remaining
--- bytes are unchanged
+-- bytes are set to 0
 pokeFixedLengthByteString
   :: forall n
    . KnownNat n
@@ -89,6 +93,7 @@ pokeFixedLengthByteString to bs = unsafeUseAsCString bs $ \from -> do
   let maxLength = fromIntegral (natVal (Proxy @n))
       len       = min maxLength (Data.ByteString.length bs)
   copyBytes (lowerArrayPtr to) (castPtr @CChar @Word8 from) len
+  fillBytes (lowerArrayPtr to `plusPtr` len) 0 (maxLength - len)
 
 -- | Peek a 'ByteString' from a fixed sized array of bytes
 peekByteStringFromSizedVectorPtr
@@ -117,4 +122,7 @@ lowerArrayPtr = castPtr
 -- | A type restricted 'plusPtr'
 advancePtrBytes :: Ptr a -> Int -> Ptr a
 advancePtrBytes = plusPtr
+
+flagBit :: Int -> Bool -> Word32
+flagBit index isSet = if isSet then bit index else 0
 

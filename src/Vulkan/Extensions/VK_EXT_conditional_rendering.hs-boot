@@ -161,8 +161,8 @@
 -- This page is a generated document. Fixes and changes should be made to
 -- the generator scripts, not directly.
 module Vulkan.Extensions.VK_EXT_conditional_rendering  ( CommandBufferInheritanceConditionalRenderingInfoEXT
-                                                       , ConditionalRenderingBeginInfoEXT
                                                        , PhysicalDeviceConditionalRenderingFeaturesEXT
+                                                       , ConditionalRenderingBeginInfoEXT
                                                        ) where
 
 import Vulkan.CStruct (FromCStruct)
@@ -177,18 +177,18 @@ instance Show CommandBufferInheritanceConditionalRenderingInfoEXT
 instance FromCStruct CommandBufferInheritanceConditionalRenderingInfoEXT
 
 
-data ConditionalRenderingBeginInfoEXT
-
-instance ToCStruct ConditionalRenderingBeginInfoEXT
-instance Show ConditionalRenderingBeginInfoEXT
-
-instance FromCStruct ConditionalRenderingBeginInfoEXT
-
-
 data PhysicalDeviceConditionalRenderingFeaturesEXT
 
 instance ToCStruct PhysicalDeviceConditionalRenderingFeaturesEXT
 instance Show PhysicalDeviceConditionalRenderingFeaturesEXT
 
 instance FromCStruct PhysicalDeviceConditionalRenderingFeaturesEXT
+
+
+data ConditionalRenderingBeginInfoEXT
+
+instance ToCStruct ConditionalRenderingBeginInfoEXT
+instance Show ConditionalRenderingBeginInfoEXT
+
+instance FromCStruct ConditionalRenderingBeginInfoEXT
 

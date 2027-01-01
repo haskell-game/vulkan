@@ -34,8 +34,8 @@
 -- This page is a generated document. Fixes and changes should be made to
 -- the generator scripts, not directly.
 module OpenXR.Extensions.XR_KHR_D3D11_enable  ( GraphicsBindingD3D11KHR
-                                              , GraphicsRequirementsD3D11KHR
                                               , SwapchainImageD3D11KHR
+                                              , GraphicsRequirementsD3D11KHR
                                               ) where
 
 import OpenXR.CStruct (FromCStruct)
@@ -50,18 +50,18 @@ instance Show GraphicsBindingD3D11KHR
 instance FromCStruct GraphicsBindingD3D11KHR
 
 
-data GraphicsRequirementsD3D11KHR
-
-instance ToCStruct GraphicsRequirementsD3D11KHR
-instance Show GraphicsRequirementsD3D11KHR
-
-instance FromCStruct GraphicsRequirementsD3D11KHR
-
-
 data SwapchainImageD3D11KHR
 
 instance ToCStruct SwapchainImageD3D11KHR
 instance Show SwapchainImageD3D11KHR
 
 instance FromCStruct SwapchainImageD3D11KHR
+
+
+data GraphicsRequirementsD3D11KHR
+
+instance ToCStruct GraphicsRequirementsD3D11KHR
+instance Show GraphicsRequirementsD3D11KHR
+
+instance FromCStruct GraphicsRequirementsD3D11KHR
 

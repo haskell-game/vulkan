@@ -151,10 +151,9 @@
 --
 -- This page is a generated document. Fixes and changes should be made to
 -- the generator scripts, not directly.
-module Vulkan.Extensions.VK_EXT_memory_decompression  ( DecompressMemoryInfoEXT
-                                                      , DecompressMemoryRegionEXT
-                                                      , PhysicalDeviceMemoryDecompressionFeaturesEXT
+module Vulkan.Extensions.VK_EXT_memory_decompression  ( PhysicalDeviceMemoryDecompressionFeaturesEXT
                                                       , PhysicalDeviceMemoryDecompressionPropertiesEXT
+                                                      , DecompressMemoryInfoEXT
                                                       , MemoryDecompressionMethodFlagsEXT
                                                       , MemoryDecompressionMethodFlagBitsEXT
                                                       ) where
@@ -162,22 +161,6 @@ module Vulkan.Extensions.VK_EXT_memory_decompression  ( DecompressMemoryInfoEXT
 import Vulkan.CStruct (FromCStruct)
 import Vulkan.CStruct (ToCStruct)
 import Data.Kind (Type)
-
-data DecompressMemoryInfoEXT
-
-instance ToCStruct DecompressMemoryInfoEXT
-instance Show DecompressMemoryInfoEXT
-
-instance FromCStruct DecompressMemoryInfoEXT
-
-
-data DecompressMemoryRegionEXT
-
-instance ToCStruct DecompressMemoryRegionEXT
-instance Show DecompressMemoryRegionEXT
-
-instance FromCStruct DecompressMemoryRegionEXT
-
 
 data PhysicalDeviceMemoryDecompressionFeaturesEXT
 
@@ -193,6 +176,14 @@ instance ToCStruct PhysicalDeviceMemoryDecompressionPropertiesEXT
 instance Show PhysicalDeviceMemoryDecompressionPropertiesEXT
 
 instance FromCStruct PhysicalDeviceMemoryDecompressionPropertiesEXT
+
+
+data DecompressMemoryInfoEXT
+
+instance ToCStruct DecompressMemoryInfoEXT
+instance Show DecompressMemoryInfoEXT
+
+instance FromCStruct DecompressMemoryInfoEXT
 
 
 type MemoryDecompressionMethodFlagsEXT = MemoryDecompressionMethodFlagBitsEXT

@@ -500,7 +500,6 @@
 -- This page is a generated document. Fixes and changes should be made to
 -- the generator scripts, not directly.
 module Vulkan.Extensions.VK_KHR_display  ( DisplayModeCreateInfoKHR
-                                         , DisplayModeParametersKHR
                                          , DisplayModePropertiesKHR
                                          , DisplayPlaneCapabilitiesKHR
                                          , DisplayPlanePropertiesKHR
@@ -521,14 +520,6 @@ instance ToCStruct DisplayModeCreateInfoKHR
 instance Show DisplayModeCreateInfoKHR
 
 instance FromCStruct DisplayModeCreateInfoKHR
-
-
-data DisplayModeParametersKHR
-
-instance ToCStruct DisplayModeParametersKHR
-instance Show DisplayModeParametersKHR
-
-instance FromCStruct DisplayModeParametersKHR
 
 
 data DisplayModePropertiesKHR

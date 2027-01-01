@@ -33,20 +33,8 @@
 --
 -- This page is a generated document. Fixes and changes should be made to
 -- the generator scripts, not directly.
-module OpenXR.Extensions.XR_FB_color_space  ( SystemColorSpacePropertiesFB
-                                            , ColorSpaceFB
-                                            ) where
+module OpenXR.Extensions.XR_FB_color_space  (ColorSpaceFB) where
 
-import OpenXR.CStruct (FromCStruct)
-import OpenXR.CStruct (ToCStruct)
-import Data.Kind (Type)
-
-data SystemColorSpacePropertiesFB
-
-instance ToCStruct SystemColorSpacePropertiesFB
-instance Show SystemColorSpacePropertiesFB
-
-instance FromCStruct SystemColorSpacePropertiesFB
 
 
 data ColorSpaceFB

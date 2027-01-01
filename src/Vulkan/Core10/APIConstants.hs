@@ -47,6 +47,10 @@ module Vulkan.Core10.APIConstants  ( pattern LOD_CLAMP_NONE
                                    , pattern MAX_SHADER_MODULE_IDENTIFIER_SIZE_EXT
                                    , MAX_PIPELINE_BINARY_KEY_SIZE_KHR
                                    , pattern MAX_PIPELINE_BINARY_KEY_SIZE_KHR
+                                   , MAX_VIDEO_AV1_REFERENCES_PER_FRAME_KHR
+                                   , pattern MAX_VIDEO_AV1_REFERENCES_PER_FRAME_KHR
+                                   , MAX_VIDEO_VP9_REFERENCES_PER_FRAME_KHR
+                                   , pattern MAX_VIDEO_VP9_REFERENCES_PER_FRAME_KHR
                                    , pattern NULL_HANDLE
                                    , IsHandle
                                    , HasObjectType(..)
@@ -336,6 +340,31 @@ type MAX_PIPELINE_BINARY_KEY_SIZE_KHR = 32
 -- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_KHR_pipeline_binary VK_KHR_pipeline_binary>
 pattern MAX_PIPELINE_BINARY_KEY_SIZE_KHR :: forall a . Integral a => a
 pattern MAX_PIPELINE_BINARY_KEY_SIZE_KHR = 32
+
+
+type MAX_VIDEO_AV1_REFERENCES_PER_FRAME_KHR = 7
+
+-- | VK_MAX_VIDEO_AV1_REFERENCES_PER_FRAME_KHR - Length of an array of
+-- supported queue priorities
+--
+-- = See Also
+--
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_KHR_video_decode_av1 VK_KHR_video_decode_av1>,
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_KHR_video_encode_av1 VK_KHR_video_encode_av1>
+pattern MAX_VIDEO_AV1_REFERENCES_PER_FRAME_KHR :: forall a . Integral a => a
+pattern MAX_VIDEO_AV1_REFERENCES_PER_FRAME_KHR = 7
+
+
+type MAX_VIDEO_VP9_REFERENCES_PER_FRAME_KHR = 3
+
+-- | VK_MAX_VIDEO_VP9_REFERENCES_PER_FRAME_KHR - Length of an array of
+-- supported queue priorities
+--
+-- = See Also
+--
+-- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VK_KHR_video_decode_vp9 VK_KHR_video_decode_vp9>
+pattern MAX_VIDEO_VP9_REFERENCES_PER_FRAME_KHR :: forall a . Integral a => a
+pattern MAX_VIDEO_VP9_REFERENCES_PER_FRAME_KHR = 3
 
 
 -- | VK_NULL_HANDLE - Reserved non-valid object handle

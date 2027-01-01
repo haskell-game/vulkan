@@ -1,8 +1,8 @@
 {-# language CPP #-}
 -- No documentation found for Chapter "Image"
 module OpenXR.Core10.Image  ( SwapchainCreateInfo
-                            , SwapchainImageAcquireInfo
                             , SwapchainImageBaseHeader
+                            , SwapchainImageAcquireInfo
                             , SwapchainImageReleaseInfo
                             , SwapchainImageWaitInfo
                             ) where
@@ -25,20 +25,20 @@ instance ( Extendss SwapchainCreateInfo es
          , PeekChain es ) => FromCStruct (SwapchainCreateInfo es)
 
 
-data SwapchainImageAcquireInfo
-
-instance ToCStruct SwapchainImageAcquireInfo
-instance Show SwapchainImageAcquireInfo
-
-instance FromCStruct SwapchainImageAcquireInfo
-
-
 data SwapchainImageBaseHeader
 
 instance ToCStruct SwapchainImageBaseHeader
 instance Show SwapchainImageBaseHeader
 
 instance FromCStruct SwapchainImageBaseHeader
+
+
+data SwapchainImageAcquireInfo
+
+instance ToCStruct SwapchainImageAcquireInfo
+instance Show SwapchainImageAcquireInfo
+
+instance FromCStruct SwapchainImageAcquireInfo
 
 
 data SwapchainImageReleaseInfo

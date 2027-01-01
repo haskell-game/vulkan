@@ -372,6 +372,10 @@
 -- This page is a generated document. Fixes and changes should be made to
 -- the generator scripts, not directly.
 module Vulkan.Extensions.VK_KHR_device_address_commands  ( AccelerationStructureCreateInfo2KHR
+                                                         , MemoryRangeBarriersInfoKHR
+                                                         , PhysicalDeviceDeviceAddressCommandsFeaturesKHR
+                                                         , AddressCommandFlagsKHR
+                                                         , AddressCommandFlagBitsKHR
                                                          , BindIndexBuffer3InfoKHR
                                                          , BindTransformFeedbackBuffer2InfoEXT
                                                          , BindVertexBuffer3InfoKHR
@@ -379,17 +383,10 @@ module Vulkan.Extensions.VK_KHR_device_address_commands  ( AccelerationStructure
                                                          , CopyDeviceMemoryImageInfoKHR
                                                          , CopyDeviceMemoryInfoKHR
                                                          , DeviceAddressRangeKHR
-                                                         , DeviceMemoryCopyKHR
-                                                         , DeviceMemoryImageCopyKHR
                                                          , DispatchIndirect2InfoKHR
                                                          , DrawIndirect2InfoKHR
                                                          , DrawIndirectCount2InfoKHR
-                                                         , MemoryRangeBarrierKHR
-                                                         , MemoryRangeBarriersInfoKHR
-                                                         , PhysicalDeviceDeviceAddressCommandsFeaturesKHR
                                                          , StridedDeviceAddressRangeKHR
-                                                         , AddressCommandFlagsKHR
-                                                         , AddressCommandFlagBitsKHR
                                                          ) where
 
 import Vulkan.CStruct (FromCStruct)
@@ -408,6 +405,30 @@ instance Show (Chain es) => Show (AccelerationStructureCreateInfo2KHR es)
 
 instance ( Extendss AccelerationStructureCreateInfo2KHR es
          , PeekChain es ) => FromCStruct (AccelerationStructureCreateInfo2KHR es)
+
+
+type role MemoryRangeBarriersInfoKHR nominal
+data MemoryRangeBarriersInfoKHR (es :: [Type])
+
+instance ( Extendss MemoryRangeBarriersInfoKHR es
+         , PokeChain es ) => ToCStruct (MemoryRangeBarriersInfoKHR es)
+instance Show (Chain es) => Show (MemoryRangeBarriersInfoKHR es)
+
+instance ( Extendss MemoryRangeBarriersInfoKHR es
+         , PeekChain es ) => FromCStruct (MemoryRangeBarriersInfoKHR es)
+
+
+data PhysicalDeviceDeviceAddressCommandsFeaturesKHR
+
+instance ToCStruct PhysicalDeviceDeviceAddressCommandsFeaturesKHR
+instance Show PhysicalDeviceDeviceAddressCommandsFeaturesKHR
+
+instance FromCStruct PhysicalDeviceDeviceAddressCommandsFeaturesKHR
+
+
+type AddressCommandFlagsKHR = AddressCommandFlagBitsKHR
+
+data AddressCommandFlagBitsKHR
 
 
 data BindIndexBuffer3InfoKHR
@@ -466,25 +487,6 @@ instance Show DeviceAddressRangeKHR
 instance FromCStruct DeviceAddressRangeKHR
 
 
-data DeviceMemoryCopyKHR
-
-instance ToCStruct DeviceMemoryCopyKHR
-instance Show DeviceMemoryCopyKHR
-
-instance FromCStruct DeviceMemoryCopyKHR
-
-
-type role DeviceMemoryImageCopyKHR nominal
-data DeviceMemoryImageCopyKHR (es :: [Type])
-
-instance ( Extendss DeviceMemoryImageCopyKHR es
-         , PokeChain es ) => ToCStruct (DeviceMemoryImageCopyKHR es)
-instance Show (Chain es) => Show (DeviceMemoryImageCopyKHR es)
-
-instance ( Extendss DeviceMemoryImageCopyKHR es
-         , PeekChain es ) => FromCStruct (DeviceMemoryImageCopyKHR es)
-
-
 data DispatchIndirect2InfoKHR
 
 instance ToCStruct DispatchIndirect2InfoKHR
@@ -509,42 +511,10 @@ instance Show DrawIndirectCount2InfoKHR
 instance FromCStruct DrawIndirectCount2InfoKHR
 
 
-data MemoryRangeBarrierKHR
-
-instance ToCStruct MemoryRangeBarrierKHR
-instance Show MemoryRangeBarrierKHR
-
-instance FromCStruct MemoryRangeBarrierKHR
-
-
-type role MemoryRangeBarriersInfoKHR nominal
-data MemoryRangeBarriersInfoKHR (es :: [Type])
-
-instance ( Extendss MemoryRangeBarriersInfoKHR es
-         , PokeChain es ) => ToCStruct (MemoryRangeBarriersInfoKHR es)
-instance Show (Chain es) => Show (MemoryRangeBarriersInfoKHR es)
-
-instance ( Extendss MemoryRangeBarriersInfoKHR es
-         , PeekChain es ) => FromCStruct (MemoryRangeBarriersInfoKHR es)
-
-
-data PhysicalDeviceDeviceAddressCommandsFeaturesKHR
-
-instance ToCStruct PhysicalDeviceDeviceAddressCommandsFeaturesKHR
-instance Show PhysicalDeviceDeviceAddressCommandsFeaturesKHR
-
-instance FromCStruct PhysicalDeviceDeviceAddressCommandsFeaturesKHR
-
-
 data StridedDeviceAddressRangeKHR
 
 instance ToCStruct StridedDeviceAddressRangeKHR
 instance Show StridedDeviceAddressRangeKHR
 
 instance FromCStruct StridedDeviceAddressRangeKHR
-
-
-type AddressCommandFlagsKHR = AddressCommandFlagBitsKHR
-
-data AddressCommandFlagBitsKHR
 

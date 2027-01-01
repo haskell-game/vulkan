@@ -74,7 +74,6 @@ import Vulkan.Core10.Enums.StructureType (StructureType(STRUCTURE_TYPE_MEMORY_MA
 import Vulkan.Core10.Enums.StructureType (StructureType(STRUCTURE_TYPE_MEMORY_UNMAP_INFO))
 import Vulkan.Core10.Enums.Result (Result(SUCCESS))
 import Vulkan.Core14.Enums.MemoryUnmapFlagBits (MemoryUnmapFlagBits(..))
-import Vulkan.Core14.Enums.MemoryUnmapFlagBits (MemoryUnmapFlags)
 import Vulkan.Core10.Enums.StructureType (StructureType(..))
 foreign import ccall
 #if !defined(SAFE_FOREIGN_CALLS)

@@ -37,6 +37,8 @@ module Vulkan.Core10.Enums.ObjectType  (ObjectType( OBJECT_TYPE_UNKNOWN
                                                   , OBJECT_TYPE_VALIDATION_CACHE_EXT
                                                   , OBJECT_TYPE_ACCELERATION_STRUCTURE_KHR
                                                   , OBJECT_TYPE_DEBUG_UTILS_MESSENGER_EXT
+                                                  , OBJECT_TYPE_VIDEO_SESSION_PARAMETERS_KHR
+                                                  , OBJECT_TYPE_VIDEO_SESSION_KHR
                                                   , OBJECT_TYPE_DEBUG_REPORT_CALLBACK_EXT
                                                   , OBJECT_TYPE_DISPLAY_MODE_KHR
                                                   , OBJECT_TYPE_DISPLAY_KHR
@@ -134,9 +136,9 @@ import GHC.Show (Show(showsPrec))
 -- +---------------------------------------------------------------------------------------------------------------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------+
 -- | 'OBJECT_TYPE_DEBUG_REPORT_CALLBACK_EXT'                                                                                                     | 'Vulkan.Extensions.Handles.DebugReportCallbackEXT'                                                                                              |
 -- +---------------------------------------------------------------------------------------------------------------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------+
--- | <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkObjectType VK_OBJECT_TYPE_VIDEO_SESSION_KHR>               | <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkVideoSessionKHR VkVideoSessionKHR>                             |
+-- | 'OBJECT_TYPE_VIDEO_SESSION_KHR'                                                                                                             | <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkVideoSessionKHR VkVideoSessionKHR>                             |
 -- +---------------------------------------------------------------------------------------------------------------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------+
--- | <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkObjectType VK_OBJECT_TYPE_VIDEO_SESSION_PARAMETERS_KHR>    | <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkVideoSessionParametersKHR VkVideoSessionParametersKHR>         |
+-- | 'OBJECT_TYPE_VIDEO_SESSION_PARAMETERS_KHR'                                                                                                  | <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkVideoSessionParametersKHR VkVideoSessionParametersKHR>         |
 -- +---------------------------------------------------------------------------------------------------------------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------+
 -- | 'OBJECT_TYPE_DEBUG_UTILS_MESSENGER_EXT'                                                                                                     | 'Vulkan.Extensions.Handles.DebugUtilsMessengerEXT'                                                                                              |
 -- +---------------------------------------------------------------------------------------------------------------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------+
@@ -297,6 +299,12 @@ pattern OBJECT_TYPE_ACCELERATION_STRUCTURE_KHR = ObjectType 1000150000
 -- No documentation found for Nested "VkObjectType" "VK_OBJECT_TYPE_DEBUG_UTILS_MESSENGER_EXT"
 pattern OBJECT_TYPE_DEBUG_UTILS_MESSENGER_EXT = ObjectType 1000128000
 
+-- No documentation found for Nested "VkObjectType" "VK_OBJECT_TYPE_VIDEO_SESSION_PARAMETERS_KHR"
+pattern OBJECT_TYPE_VIDEO_SESSION_PARAMETERS_KHR = ObjectType 1000023001
+
+-- No documentation found for Nested "VkObjectType" "VK_OBJECT_TYPE_VIDEO_SESSION_KHR"
+pattern OBJECT_TYPE_VIDEO_SESSION_KHR = ObjectType 1000023000
+
 -- No documentation found for Nested "VkObjectType" "VK_OBJECT_TYPE_DEBUG_REPORT_CALLBACK_EXT"
 pattern OBJECT_TYPE_DEBUG_REPORT_CALLBACK_EXT = ObjectType 1000011000
 
@@ -359,6 +367,8 @@ pattern OBJECT_TYPE_DESCRIPTOR_UPDATE_TEMPLATE = ObjectType 1000085000
   , OBJECT_TYPE_VALIDATION_CACHE_EXT
   , OBJECT_TYPE_ACCELERATION_STRUCTURE_KHR
   , OBJECT_TYPE_DEBUG_UTILS_MESSENGER_EXT
+  , OBJECT_TYPE_VIDEO_SESSION_PARAMETERS_KHR
+  , OBJECT_TYPE_VIDEO_SESSION_KHR
   , OBJECT_TYPE_DEBUG_REPORT_CALLBACK_EXT
   , OBJECT_TYPE_DISPLAY_MODE_KHR
   , OBJECT_TYPE_DISPLAY_KHR
@@ -439,6 +449,11 @@ showTableObjectType =
     ( OBJECT_TYPE_DEBUG_UTILS_MESSENGER_EXT
     , "DEBUG_UTILS_MESSENGER_EXT"
     )
+  ,
+    ( OBJECT_TYPE_VIDEO_SESSION_PARAMETERS_KHR
+    , "VIDEO_SESSION_PARAMETERS_KHR"
+    )
+  , (OBJECT_TYPE_VIDEO_SESSION_KHR, "VIDEO_SESSION_KHR")
   ,
     ( OBJECT_TYPE_DEBUG_REPORT_CALLBACK_EXT
     , "DEBUG_REPORT_CALLBACK_EXT"

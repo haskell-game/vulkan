@@ -1,9 +1,9 @@
 {-# language CPP #-}
 -- No documentation found for Chapter "Promoted_From_VK_KHR_get_memory_requirements2"
-module Vulkan.Core11.Promoted_From_VK_KHR_get_memory_requirements2  ( BufferMemoryRequirementsInfo2
-                                                                    , ImageMemoryRequirementsInfo2
-                                                                    , ImageSparseMemoryRequirementsInfo2
+module Vulkan.Core11.Promoted_From_VK_KHR_get_memory_requirements2  ( ImageMemoryRequirementsInfo2
                                                                     , MemoryRequirements2
+                                                                    , BufferMemoryRequirementsInfo2
+                                                                    , ImageSparseMemoryRequirementsInfo2
                                                                     , SparseImageMemoryRequirements2
                                                                     ) where
 
@@ -14,14 +14,6 @@ import {-# SOURCE #-} Vulkan.CStruct.Extends (Chain)
 import {-# SOURCE #-} Vulkan.CStruct.Extends (Extendss)
 import {-# SOURCE #-} Vulkan.CStruct.Extends (PeekChain)
 import {-# SOURCE #-} Vulkan.CStruct.Extends (PokeChain)
-data BufferMemoryRequirementsInfo2
-
-instance ToCStruct BufferMemoryRequirementsInfo2
-instance Show BufferMemoryRequirementsInfo2
-
-instance FromCStruct BufferMemoryRequirementsInfo2
-
-
 type role ImageMemoryRequirementsInfo2 nominal
 data ImageMemoryRequirementsInfo2 (es :: [Type])
 
@@ -33,14 +25,6 @@ instance ( Extendss ImageMemoryRequirementsInfo2 es
          , PeekChain es ) => FromCStruct (ImageMemoryRequirementsInfo2 es)
 
 
-data ImageSparseMemoryRequirementsInfo2
-
-instance ToCStruct ImageSparseMemoryRequirementsInfo2
-instance Show ImageSparseMemoryRequirementsInfo2
-
-instance FromCStruct ImageSparseMemoryRequirementsInfo2
-
-
 type role MemoryRequirements2 nominal
 data MemoryRequirements2 (es :: [Type])
 
@@ -50,6 +34,22 @@ instance Show (Chain es) => Show (MemoryRequirements2 es)
 
 instance ( Extendss MemoryRequirements2 es
          , PeekChain es ) => FromCStruct (MemoryRequirements2 es)
+
+
+data BufferMemoryRequirementsInfo2
+
+instance ToCStruct BufferMemoryRequirementsInfo2
+instance Show BufferMemoryRequirementsInfo2
+
+instance FromCStruct BufferMemoryRequirementsInfo2
+
+
+data ImageSparseMemoryRequirementsInfo2
+
+instance ToCStruct ImageSparseMemoryRequirementsInfo2
+instance Show ImageSparseMemoryRequirementsInfo2
+
+instance FromCStruct ImageSparseMemoryRequirementsInfo2
 
 
 data SparseImageMemoryRequirements2

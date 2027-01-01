@@ -9,6 +9,7 @@ module Vulkan.Core10.Enums.ImageCreateFlagBits  ( pattern IMAGE_CREATE_SPLIT_INS
                                                                      , IMAGE_CREATE_CUBE_COMPATIBLE_BIT
                                                                      , IMAGE_CREATE_ALIAS_SINGLE_LAYER_DESCRIPTOR_BIT_KHR
                                                                      , IMAGE_CREATE_FRAGMENT_DENSITY_MAP_OFFSET_BIT_EXT
+                                                                     , IMAGE_CREATE_VIDEO_PROFILE_INDEPENDENT_BIT_KHR
                                                                      , IMAGE_CREATE_2D_VIEW_COMPATIBLE_BIT_EXT
                                                                      , IMAGE_CREATE_MULTISAMPLED_RENDER_TO_SINGLE_SAMPLED_BIT_EXT
                                                                      , IMAGE_CREATE_SUBSAMPLED_BIT_EXT
@@ -216,8 +217,8 @@ type ImageCreateFlags = ImageCreateFlagBits
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#formats-multiplanar multi-planar format>
 --     /can/ not alias like this.
 --
--- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImageCreateFlagBits VK_IMAGE_CREATE_VIDEO_PROFILE_INDEPENDENT_BIT_KHR>
---     specifies that the image /can/ be used in
+-- -   'IMAGE_CREATE_VIDEO_PROFILE_INDEPENDENT_BIT_KHR' specifies that the
+--     image /can/ be used in
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#video-coding video coding operations>
 --     without having to specify at image creation time the set of video
 --     profiles the image will be used with, except for images used only as
@@ -236,9 +237,9 @@ type ImageCreateFlags = ImageCreateFlagBits
 --         regardless of the video profile used to consume them.
 --
 --     This includes images created with both
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImageUsageFlagBits VK_IMAGE_USAGE_VIDEO_DECODE_DST_BIT_KHR>
+--     'Vulkan.Core10.Enums.ImageUsageFlagBits.IMAGE_USAGE_VIDEO_DECODE_DST_BIT_KHR'
 --     and
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImageUsageFlagBits VK_IMAGE_USAGE_VIDEO_DECODE_DPB_BIT_KHR>,
+--     'Vulkan.Core10.Enums.ImageUsageFlagBits.IMAGE_USAGE_VIDEO_DECODE_DPB_BIT_KHR',
 --     which is necessary to use the same video picture as the
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#reconstructed-picture reconstructed picture>
 --     and
@@ -290,6 +291,9 @@ pattern IMAGE_CREATE_ALIAS_SINGLE_LAYER_DESCRIPTOR_BIT_KHR = ImageCreateFlagBits
 
 -- No documentation found for Nested "VkImageCreateFlagBits" "VK_IMAGE_CREATE_FRAGMENT_DENSITY_MAP_OFFSET_BIT_EXT"
 pattern IMAGE_CREATE_FRAGMENT_DENSITY_MAP_OFFSET_BIT_EXT = ImageCreateFlagBits 0x00008000
+
+-- No documentation found for Nested "VkImageCreateFlagBits" "VK_IMAGE_CREATE_VIDEO_PROFILE_INDEPENDENT_BIT_KHR"
+pattern IMAGE_CREATE_VIDEO_PROFILE_INDEPENDENT_BIT_KHR = ImageCreateFlagBits 0x00100000
 
 -- No documentation found for Nested "VkImageCreateFlagBits" "VK_IMAGE_CREATE_2D_VIEW_COMPATIBLE_BIT_EXT"
 pattern IMAGE_CREATE_2D_VIEW_COMPATIBLE_BIT_EXT = ImageCreateFlagBits 0x00020000
@@ -362,6 +366,10 @@ showTableImageCreateFlagBits =
   ,
     ( IMAGE_CREATE_FRAGMENT_DENSITY_MAP_OFFSET_BIT_EXT
     , "FRAGMENT_DENSITY_MAP_OFFSET_BIT_EXT"
+    )
+  ,
+    ( IMAGE_CREATE_VIDEO_PROFILE_INDEPENDENT_BIT_KHR
+    , "VIDEO_PROFILE_INDEPENDENT_BIT_KHR"
     )
   ,
     ( IMAGE_CREATE_2D_VIEW_COMPATIBLE_BIT_EXT

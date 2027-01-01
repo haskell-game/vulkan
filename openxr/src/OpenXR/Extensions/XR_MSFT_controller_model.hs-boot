@@ -39,17 +39,18 @@
 --
 -- This page is a generated document. Fixes and changes should be made to
 -- the generator scripts, not directly.
-module OpenXR.Extensions.XR_MSFT_controller_model  ( ControllerModelKeyStateMSFT
-                                                   , ControllerModelNodePropertiesMSFT
-                                                   , ControllerModelNodeStateMSFT
+module OpenXR.Extensions.XR_MSFT_controller_model  ( ControllerModelKeyMSFT
+                                                   , ControllerModelKeyStateMSFT
                                                    , ControllerModelPropertiesMSFT
                                                    , ControllerModelStateMSFT
-                                                   , ControllerModelKeyMSFT
                                                    ) where
 
 import OpenXR.CStruct (FromCStruct)
 import OpenXR.CStruct (ToCStruct)
 import Data.Kind (Type)
+
+data ControllerModelKeyMSFT
+
 
 data ControllerModelKeyStateMSFT
 
@@ -57,22 +58,6 @@ instance ToCStruct ControllerModelKeyStateMSFT
 instance Show ControllerModelKeyStateMSFT
 
 instance FromCStruct ControllerModelKeyStateMSFT
-
-
-data ControllerModelNodePropertiesMSFT
-
-instance ToCStruct ControllerModelNodePropertiesMSFT
-instance Show ControllerModelNodePropertiesMSFT
-
-instance FromCStruct ControllerModelNodePropertiesMSFT
-
-
-data ControllerModelNodeStateMSFT
-
-instance ToCStruct ControllerModelNodeStateMSFT
-instance Show ControllerModelNodeStateMSFT
-
-instance FromCStruct ControllerModelNodeStateMSFT
 
 
 data ControllerModelPropertiesMSFT
@@ -89,7 +74,4 @@ instance ToCStruct ControllerModelStateMSFT
 instance Show ControllerModelStateMSFT
 
 instance FromCStruct ControllerModelStateMSFT
-
-
-data ControllerModelKeyMSFT
 

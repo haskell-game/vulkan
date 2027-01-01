@@ -29,7 +29,6 @@ import Vulkan.Core13.Enums.PipelineCreationFeedbackFlagBits (PipelineCreationFee
 import Vulkan.Core10.Enums.StructureType (StructureType)
 import Vulkan.Core10.Enums.StructureType (StructureType(STRUCTURE_TYPE_PIPELINE_CREATION_FEEDBACK_CREATE_INFO))
 import Vulkan.Core13.Enums.PipelineCreationFeedbackFlagBits (PipelineCreationFeedbackFlagBits(..))
-import Vulkan.Core13.Enums.PipelineCreationFeedbackFlagBits (PipelineCreationFeedbackFlags)
 import Vulkan.Core10.Enums.StructureType (StructureType(..))
 -- | VkPipelineCreationFeedback - Feedback about the creation of a pipeline
 -- or pipeline stage

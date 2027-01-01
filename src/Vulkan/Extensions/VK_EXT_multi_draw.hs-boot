@@ -128,31 +128,15 @@
 --
 -- This page is a generated document. Fixes and changes should be made to
 -- the generator scripts, not directly.
-module Vulkan.Extensions.VK_EXT_multi_draw  ( MultiDrawIndexedInfoEXT
-                                            , MultiDrawInfoEXT
-                                            , PhysicalDeviceMultiDrawFeaturesEXT
+module Vulkan.Extensions.VK_EXT_multi_draw  ( PhysicalDeviceMultiDrawFeaturesEXT
                                             , PhysicalDeviceMultiDrawPropertiesEXT
+                                            , MultiDrawIndexedInfoEXT
+                                            , MultiDrawInfoEXT
                                             ) where
 
 import Vulkan.CStruct (FromCStruct)
 import Vulkan.CStruct (ToCStruct)
 import Data.Kind (Type)
-
-data MultiDrawIndexedInfoEXT
-
-instance ToCStruct MultiDrawIndexedInfoEXT
-instance Show MultiDrawIndexedInfoEXT
-
-instance FromCStruct MultiDrawIndexedInfoEXT
-
-
-data MultiDrawInfoEXT
-
-instance ToCStruct MultiDrawInfoEXT
-instance Show MultiDrawInfoEXT
-
-instance FromCStruct MultiDrawInfoEXT
-
 
 data PhysicalDeviceMultiDrawFeaturesEXT
 
@@ -168,4 +152,20 @@ instance ToCStruct PhysicalDeviceMultiDrawPropertiesEXT
 instance Show PhysicalDeviceMultiDrawPropertiesEXT
 
 instance FromCStruct PhysicalDeviceMultiDrawPropertiesEXT
+
+
+data MultiDrawIndexedInfoEXT
+
+instance ToCStruct MultiDrawIndexedInfoEXT
+instance Show MultiDrawIndexedInfoEXT
+
+instance FromCStruct MultiDrawIndexedInfoEXT
+
+
+data MultiDrawInfoEXT
+
+instance ToCStruct MultiDrawInfoEXT
+instance Show MultiDrawInfoEXT
+
+instance FromCStruct MultiDrawInfoEXT
 

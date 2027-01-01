@@ -60,7 +60,6 @@ import Data.Kind (Type)
 import OpenXR.Extensions.XR_MSFT_perception_anchor_interop (IUnknown)
 import OpenXR.Core10.Enums.StructureType (StructureType)
 import OpenXR.Core10.Enums.StructureType (StructureType(TYPE_HOLOGRAPHIC_WINDOW_ATTACHMENT_MSFT))
-import OpenXR.Extensions.XR_MSFT_perception_anchor_interop (IUnknown)
 -- | XrHolographicWindowAttachmentMSFT - The holographic window binding
 -- structure which can be passed at session creation
 --

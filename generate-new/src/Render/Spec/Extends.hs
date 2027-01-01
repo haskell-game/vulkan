@@ -1,6 +1,8 @@
 {-# language QuasiQuotes #-}
 module Render.Spec.Extends
   ( structExtends
+  , extendsInstance
+  , extensionHsType
   ) where
 
 import           Prettyprinter
@@ -38,48 +40,62 @@ structExtends
 structExtends spec = genRe "Extends type family" $ do
   tellExplicitModule =<< mkModuleName ["CStruct", "Extends"]
   tellNotReexportable
-  typeFamily spec
+  extendsClass spec
   classes spec
   case specFlavor @t of
     SpecVk -> pure ()
     SpecXr -> inheritanceClasses spec
 
-typeFamily
+extendsClass
   :: forall r t
    . (HasErr r, HasRenderParams r, HasSpecInfo r, HasRenderElem r)
   => Spec t
   -> Sem r ()
-typeFamily Spec {..} = do
-  RenderParams {..} <- input
+extendsClass Spec {..} = do
   tellExport (EType (TyConName "Extends"))
   tellImport ''Relude.Type
   tellImport ''TypeError
-  tellImport ''Constraint
   tellImportWithAll ''ErrorMessage
-  cases <-
-    fmap (fmap snd . sortOn fst . concat)
-    $ forV (toList specStructs)
-    $ \child -> do
-        let cName = mkTyName (sName child)
-        cTyDoc <- if V.null (sExtendedBy child)
-          then renderTypeHighPrecSource (ConT (typeName cName))
-          else renderTypeHighPrecSource (ConT (typeName cName) :@ PromotedNilT)
-        forV (toList (sExtends child)) $ \parent -> do
-          let pName = mkTyName parent
-          tellSourceImport pName
-          pTyDoc <- renderTypeHighPrecSource (ConT (typeName pName))
-          pure (parent, "Extends" <+> pTyDoc <+> cTyDoc <+> "= ()")
-  tellDoc
-    $ "type family Extends (a :: [Type] -> Type) (b :: Type) :: Constraint where"
-    <> line
-    <> indent
-         2
-         (vsep
-           (cases
-           <> [ "Extends a b = TypeError (ShowType a :<>: Text \" is not extended by \" :<>: ShowType b)"
-              ]
-           )
-         )
+  pairs <- filterM
+    (\(parent, child) -> (&&) <$> isCore parent <*> isCore child)
+    (sortOn
+      fst
+      [ (parent, sName child)
+      | child  <- toList specStructs
+      , parent <- toList (sExtends child)
+      ]
+    )
+  instances <- traverse (uncurry extendsInstance) pairs
+  tellDoc [qqi|
+    -- | The structs which can be put in the @pNext@ chain of another
+    class Extends (a :: [Type] -> Type) (b :: Type)
+
+    instance \{-# OVERLAPPABLE #-} TypeError (ShowType a :<>: Text " is not extended by " :<>: ShowType b) => Extends a b
+
+    {vsep instances}
+  |]
+
+isCore :: HasSpecInfo r => CName -> Sem r Bool
+isCore = fmap isNothing . getPackage
+
+extendsInstance
+  :: (HasErr r, HasRenderParams r, HasSpecInfo r, HasRenderElem r)
+  => CName
+  -> CName
+  -> Sem r (Doc ())
+extendsInstance parentName childName = do
+  RenderParams {..} <- input
+  child             <- note "Unable to find child struct"
+    =<< getStruct childName
+  parentDoc <- renderTypeHighPrecSource (ConT (typeName (mkTyName parentName)))
+  childDoc  <- renderTypeHighPrecSource =<< extensionHsType child
+  pure $ "instance Extends" <+> parentDoc <+> childDoc
+
+extensionHsType :: HasRenderParams r => Struct -> Sem r Haskell.Type
+extensionHsType Struct {..} = do
+  RenderParams {..} <- input
+  let con = ConT (typeName (mkTyName sName))
+  pure $ if V.null sExtendedBy then con else con :@ PromotedNilT
 
 classes
   :: forall r t
@@ -100,6 +116,7 @@ classes Spec {..} = do
   tellExport (ETerm (TermName "pokeSomeCStruct"))
   tellExport (ETerm (TermName "forgetExtensions"))
   tellExport (EClass (TyConName "Extensible"))
+  tellExport (EData (TyConName "SomeExtension"))
   tellExport (EPat (ConName "::&"))
   tellExport (EPat (ConName ":&"))
   tellImport (TyConName "Extends")
@@ -128,7 +145,8 @@ classes Spec {..} = do
   estt <- maybe (throw "No extensible structure type tag type")
                 pure
                 extensibleStructTypeType
-  peekChainCases <- fmap (V.mapMaybe id) . forV specStructs $ \Struct {..} ->
+  coreStructs    <- V.filterM (isCore . sName) specStructs
+  peekChainCases <- fmap (V.mapMaybe id) . forV coreStructs $ \Struct {..} ->
     if V.null sExtends
       then pure Nothing
       else Just <$> case sMembers V.!? 0 of
@@ -169,13 +187,6 @@ classes Spec {..} = do
                       <>  ") and can't be safely peeked\") Nothing Nothing"
               _ -> throw "Multiple values for sType"
         _ -> throw $ "Unable to find sType member in " <> show sName
-  completeStructTailPragmas <-
-    fmap (V.mapMaybe id) . forV specStructs $ \Struct {..} -> if V.null sExtends
-      then pure Nothing
-      else Just <$> do
-        let n = mkTyName sName
-        tellSourceImport n
-        pure $ "{-# complete (::&) ::" <+> pretty n <+> "#-}"
   tellBoot $ do
     tellExport (EType (TyConName "Extendss"))
     tellExport (EType (TyConName "PeekChain"))
@@ -186,7 +197,7 @@ classes Spec {..} = do
     tellDoc [qqi|
       class PeekChain (xs :: [Type])
       class PokeChain (xs :: [Type])
-      type family Extends (p :: [Type] -> Type) (x :: Type) :: Constraint where ..
+      class Extends (p :: [Type] -> Type) (x :: Type)
       type family Extendss (p :: [Type] -> Type) (xs :: [Type]) :: Constraint where
         Extendss p '[]      = ()
         Extendss p (x : xs) = (Extends p x, Extendss p xs)
@@ -299,7 +310,9 @@ classes Spec {..} = do
       -> IO b
     peekChainHead ty p c = case ty of
     {indent 2 (vsep (toList peekChainCases))}
-      t -> throwIO $ IOError Nothing InvalidArgument "peekChainHead" ("Unrecognized struct type: " <> show t) Nothing Nothing
+      t -> case extensionType @a t of
+        Just (SomeExtension @e) -> go @e
+        Nothing -> throwIO $ IOError Nothing InvalidArgument "peekChainHead" ("Unrecognized struct type: " <> show t) Nothing Nothing
      where
       go :: forall e . (Typeable e, FromCStruct e, ToCStruct e, Show e) => IO b
       go =
@@ -327,6 +340,14 @@ classes Spec {..} = do
       getNext :: a es -> Chain es
       setNext :: a ds -> Chain es -> a es
       extends :: forall e b proxy. Typeable e => proxy e -> (Extends a e => b) -> Maybe b
+      extensionType :: StructureType -> Maybe SomeExtension
+      -- ^ Extensions packaged outside of @vulkan@, which peeking a chain
+      -- wouldn't know about otherwise
+      extensionType _ = Nothing
+
+    data SomeExtension where
+      SomeExtension
+        :: forall e . (Typeable e, FromCStruct e, ToCStruct e, Show e) => SomeExtension
 
     type family Chain (xs :: [Type]) = (r :: Type) | r -> xs where
       Chain '[]    = ()
@@ -352,7 +373,7 @@ classes Spec {..} = do
     pattern a ::& es <- (\\a -> (a, getNext a) -> (a, es))
       where a ::& es = setNext a es
     infix 6 ::&
-    {vsep (toList completeStructTailPragmas)}
+    \{-# complete (::&) #-}
 
     -- | View the head and tail of a 'Chain', see '::&'
     --

@@ -463,42 +463,18 @@
 --
 -- This page is a generated document. Fixes and changes should be made to
 -- the generator scripts, not directly.
-module Vulkan.Extensions.VK_KHR_performance_query  ( AcquireProfilingLockInfoKHR
-                                                   , PerformanceCounterDescriptionKHR
-                                                   , PerformanceCounterKHR
-                                                   , PerformanceQuerySubmitInfoKHR
+module Vulkan.Extensions.VK_KHR_performance_query  ( PerformanceQuerySubmitInfoKHR
                                                    , PhysicalDevicePerformanceQueryFeaturesKHR
                                                    , PhysicalDevicePerformanceQueryPropertiesKHR
                                                    , QueryPoolPerformanceCreateInfoKHR
+                                                   , AcquireProfilingLockInfoKHR
+                                                   , PerformanceCounterDescriptionKHR
+                                                   , PerformanceCounterKHR
                                                    ) where
 
 import Vulkan.CStruct (FromCStruct)
 import Vulkan.CStruct (ToCStruct)
 import Data.Kind (Type)
-
-data AcquireProfilingLockInfoKHR
-
-instance ToCStruct AcquireProfilingLockInfoKHR
-instance Show AcquireProfilingLockInfoKHR
-
-instance FromCStruct AcquireProfilingLockInfoKHR
-
-
-data PerformanceCounterDescriptionKHR
-
-instance ToCStruct PerformanceCounterDescriptionKHR
-instance Show PerformanceCounterDescriptionKHR
-
-instance FromCStruct PerformanceCounterDescriptionKHR
-
-
-data PerformanceCounterKHR
-
-instance ToCStruct PerformanceCounterKHR
-instance Show PerformanceCounterKHR
-
-instance FromCStruct PerformanceCounterKHR
-
 
 data PerformanceQuerySubmitInfoKHR
 
@@ -530,4 +506,28 @@ instance ToCStruct QueryPoolPerformanceCreateInfoKHR
 instance Show QueryPoolPerformanceCreateInfoKHR
 
 instance FromCStruct QueryPoolPerformanceCreateInfoKHR
+
+
+data AcquireProfilingLockInfoKHR
+
+instance ToCStruct AcquireProfilingLockInfoKHR
+instance Show AcquireProfilingLockInfoKHR
+
+instance FromCStruct AcquireProfilingLockInfoKHR
+
+
+data PerformanceCounterDescriptionKHR
+
+instance ToCStruct PerformanceCounterDescriptionKHR
+instance Show PerformanceCounterDescriptionKHR
+
+instance FromCStruct PerformanceCounterDescriptionKHR
+
+
+data PerformanceCounterKHR
+
+instance ToCStruct PerformanceCounterKHR
+instance Show PerformanceCounterKHR
+
+instance FromCStruct PerformanceCounterKHR
 

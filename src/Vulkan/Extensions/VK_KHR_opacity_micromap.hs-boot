@@ -422,12 +422,11 @@
 -- the generator scripts, not directly.
 module Vulkan.Extensions.VK_KHR_opacity_micromap  ( AccelerationStructureGeometryMicromapDataKHR
                                                   , AccelerationStructureTrianglesOpacityMicromapKHR
-                                                  , MicromapTriangleKHR
-                                                  , MicromapUsageKHR
                                                   , PhysicalDeviceOpacityMicromapFeaturesKHR
                                                   , PhysicalDeviceOpacityMicromapPropertiesKHR
                                                   , OpacityMicromapFormatKHR
                                                   , OpacityMicromapSpecialIndexKHR
+                                                  , MicromapTriangleKHR
                                                   ) where
 
 import Vulkan.CStruct (FromCStruct)
@@ -450,22 +449,6 @@ instance Show AccelerationStructureTrianglesOpacityMicromapKHR
 instance FromCStruct AccelerationStructureTrianglesOpacityMicromapKHR
 
 
-data MicromapTriangleKHR
-
-instance ToCStruct MicromapTriangleKHR
-instance Show MicromapTriangleKHR
-
-instance FromCStruct MicromapTriangleKHR
-
-
-data MicromapUsageKHR
-
-instance ToCStruct MicromapUsageKHR
-instance Show MicromapUsageKHR
-
-instance FromCStruct MicromapUsageKHR
-
-
 data PhysicalDeviceOpacityMicromapFeaturesKHR
 
 instance ToCStruct PhysicalDeviceOpacityMicromapFeaturesKHR
@@ -486,4 +469,12 @@ data OpacityMicromapFormatKHR
 
 
 data OpacityMicromapSpecialIndexKHR
+
+
+data MicromapTriangleKHR
+
+instance ToCStruct MicromapTriangleKHR
+instance Show MicromapTriangleKHR
+
+instance FromCStruct MicromapTriangleKHR
 

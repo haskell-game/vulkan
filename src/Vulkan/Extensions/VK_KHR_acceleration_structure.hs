@@ -1252,8 +1252,6 @@ module Vulkan.Extensions.VK_KHR_acceleration_structure  ( destroyAccelerationStr
 
 import Data.Bits (Bits)
 import Data.Bits (FiniteBits)
-import Data.Bits (shiftL)
-import Data.Bits (shiftR)
 import Vulkan.CStruct.Utils (FixedArray)
 import Vulkan.Internal.Utils (enumReadPrec)
 import Vulkan.Internal.Utils (enumShowsPrec)
@@ -1268,6 +1266,8 @@ import Foreign.Marshal.Alloc (allocaBytes)
 import Foreign.Marshal.Alloc (callocBytes)
 import Foreign.Marshal.Alloc (free)
 import GHC.Base (when)
+import GHC.Bits (shiftL)
+import GHC.Bits (shiftR)
 import GHC.IO (throwIO)
 import GHC.Ptr (castPtr)
 import GHC.Ptr (nullFunPtr)
@@ -1405,9 +1405,7 @@ import Vulkan.Core10.Enums.StructureType (StructureType(STRUCTURE_TYPE_PHYSICAL_
 import Vulkan.Core10.Enums.StructureType (StructureType(STRUCTURE_TYPE_WRITE_DESCRIPTOR_SET_ACCELERATION_STRUCTURE_KHR))
 import Vulkan.Core10.Enums.Result (Result(SUCCESS))
 import Vulkan.Core10.APIConstants (pattern UUID_SIZE)
-import Vulkan.Extensions.Handles (AccelerationStructureKHR(..))
 import Vulkan.Extensions.VK_EXT_debug_report (DebugReportObjectTypeEXT(..))
-import Vulkan.Extensions.Handles (DeferredOperationKHR(..))
 foreign import ccall
 #if !defined(SAFE_FOREIGN_CALLS)
   unsafe
@@ -7996,8 +7994,10 @@ instance ToCStruct AccelerationStructureInstanceKHR where
   withCStruct x f = allocaBytes 64 $ \p -> pokeCStruct p x (f p)
   pokeCStruct p AccelerationStructureInstanceKHR{..} f = do
     poke ((p `plusPtr` 0 :: Ptr TransformMatrixKHR)) (transform)
-    poke ((p `plusPtr` 48 :: Ptr Word32)) (((coerce @_ @Word32 (mask)) `shiftL` 24) .|. (instanceCustomIndex))
-    poke ((p `plusPtr` 52 :: Ptr Word32)) (((coerce @_ @Word32 (flags)) `shiftL` 24) .|. (instanceShaderBindingTableRecordOffset))
+    poke ((p `plusPtr` 48 :: Ptr Word32)) ((((coerce @_ @Word32 (instanceCustomIndex))) .|.
+                                            ((coerce @_ @Word32 (mask)) `shiftL` 24)))
+    poke ((p `plusPtr` 52 :: Ptr Word32)) ((((coerce @_ @Word32 (instanceShaderBindingTableRecordOffset))) .|.
+                                            ((coerce @_ @Word32 (flags)) `shiftL` 24)))
     poke ((p `plusPtr` 56 :: Ptr Word64)) (accelerationStructureReference)
     f
   cStructSize = 64
@@ -8010,21 +8010,20 @@ instance ToCStruct AccelerationStructureInstanceKHR where
 instance FromCStruct AccelerationStructureInstanceKHR where
   peekCStruct p = do
     transform <- peekCStruct @TransformMatrixKHR ((p `plusPtr` 0 :: Ptr TransformMatrixKHR))
-    instanceCustomIndex <- peek @Word32 ((p `plusPtr` 48 :: Ptr Word32))
-    let instanceCustomIndex' = ((instanceCustomIndex .&. coerce @Word32 0xffffff))
-    mask <- peek @Word32 ((p `plusPtr` 48 :: Ptr Word32))
-    let mask' = ((((mask `shiftR` 24)) .&. coerce @Word32 0xff))
-    instanceShaderBindingTableRecordOffset <- peek @Word32 ((p `plusPtr` 52 :: Ptr Word32))
-    let instanceShaderBindingTableRecordOffset' = ((instanceShaderBindingTableRecordOffset .&. coerce @Word32 0xffffff))
-    flags <- peek @GeometryInstanceFlagsKHR ((p `plusPtr` 52 :: Ptr GeometryInstanceFlagsKHR))
-    let flags' = ((((flags `shiftR` 24)) .&. coerce @Word32 0xff))
+    bits <- peek @Word32 ((p `plusPtr` 48 :: Ptr Word32))
+    let instanceCustomIndex = bits .&. coerce @Word32 0xffffff
+    let mask = (bits `shiftR` 24) .&. coerce @Word32 0xff
+    bits' <- peek @Word32 ((p `plusPtr` 52 :: Ptr Word32))
+    let instanceShaderBindingTableRecordOffset = bits' .&. coerce @Word32 0xffffff
+    bits'' <- peek @GeometryInstanceFlagsKHR ((p `plusPtr` 52 :: Ptr GeometryInstanceFlagsKHR))
+    let flags = (bits'' `shiftR` 24) .&. coerce @Word32 0xff
     accelerationStructureReference <- peek @Word64 ((p `plusPtr` 56 :: Ptr Word64))
     pure $ AccelerationStructureInstanceKHR
              transform
-             instanceCustomIndex'
-             mask'
-             instanceShaderBindingTableRecordOffset'
-             flags'
+             instanceCustomIndex
+             mask
+             instanceShaderBindingTableRecordOffset
+             flags
              accelerationStructureReference
 
 instance Storable AccelerationStructureInstanceKHR where

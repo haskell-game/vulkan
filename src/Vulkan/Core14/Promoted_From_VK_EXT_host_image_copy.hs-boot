@@ -1,20 +1,52 @@
 {-# language CPP #-}
 -- No documentation found for Chapter "Promoted_From_VK_EXT_host_image_copy"
-module Vulkan.Core14.Promoted_From_VK_EXT_host_image_copy  ( CopyImageToImageInfo
-                                                           , CopyImageToMemoryInfo
-                                                           , CopyMemoryToImageInfo
-                                                           , HostImageCopyDevicePerformanceQuery
-                                                           , HostImageLayoutTransitionInfo
-                                                           , ImageToMemoryCopy
-                                                           , MemoryToImageCopy
+module Vulkan.Core14.Promoted_From_VK_EXT_host_image_copy  ( HostImageCopyDevicePerformanceQuery
                                                            , PhysicalDeviceHostImageCopyFeatures
                                                            , PhysicalDeviceHostImageCopyProperties
                                                            , SubresourceHostMemcpySize
+                                                           , CopyImageToImageInfo
+                                                           , CopyImageToMemoryInfo
+                                                           , CopyMemoryToImageInfo
+                                                           , HostImageLayoutTransitionInfo
+                                                           , MemoryToImageCopy
+                                                           , ImageToMemoryCopy
                                                            ) where
 
 import Vulkan.CStruct (FromCStruct)
 import Vulkan.CStruct (ToCStruct)
 import Data.Kind (Type)
+
+data HostImageCopyDevicePerformanceQuery
+
+instance ToCStruct HostImageCopyDevicePerformanceQuery
+instance Show HostImageCopyDevicePerformanceQuery
+
+instance FromCStruct HostImageCopyDevicePerformanceQuery
+
+
+data PhysicalDeviceHostImageCopyFeatures
+
+instance ToCStruct PhysicalDeviceHostImageCopyFeatures
+instance Show PhysicalDeviceHostImageCopyFeatures
+
+instance FromCStruct PhysicalDeviceHostImageCopyFeatures
+
+
+data PhysicalDeviceHostImageCopyProperties
+
+instance ToCStruct PhysicalDeviceHostImageCopyProperties
+instance Show PhysicalDeviceHostImageCopyProperties
+
+instance FromCStruct PhysicalDeviceHostImageCopyProperties
+
+
+data SubresourceHostMemcpySize
+
+instance ToCStruct SubresourceHostMemcpySize
+instance Show SubresourceHostMemcpySize
+
+instance FromCStruct SubresourceHostMemcpySize
+
 
 data CopyImageToImageInfo
 
@@ -40,28 +72,12 @@ instance Show CopyMemoryToImageInfo
 instance FromCStruct CopyMemoryToImageInfo
 
 
-data HostImageCopyDevicePerformanceQuery
-
-instance ToCStruct HostImageCopyDevicePerformanceQuery
-instance Show HostImageCopyDevicePerformanceQuery
-
-instance FromCStruct HostImageCopyDevicePerformanceQuery
-
-
 data HostImageLayoutTransitionInfo
 
 instance ToCStruct HostImageLayoutTransitionInfo
 instance Show HostImageLayoutTransitionInfo
 
 instance FromCStruct HostImageLayoutTransitionInfo
-
-
-data ImageToMemoryCopy
-
-instance ToCStruct ImageToMemoryCopy
-instance Show ImageToMemoryCopy
-
-instance FromCStruct ImageToMemoryCopy
 
 
 data MemoryToImageCopy
@@ -72,26 +88,10 @@ instance Show MemoryToImageCopy
 instance FromCStruct MemoryToImageCopy
 
 
-data PhysicalDeviceHostImageCopyFeatures
+data ImageToMemoryCopy
 
-instance ToCStruct PhysicalDeviceHostImageCopyFeatures
-instance Show PhysicalDeviceHostImageCopyFeatures
+instance ToCStruct ImageToMemoryCopy
+instance Show ImageToMemoryCopy
 
-instance FromCStruct PhysicalDeviceHostImageCopyFeatures
-
-
-data PhysicalDeviceHostImageCopyProperties
-
-instance ToCStruct PhysicalDeviceHostImageCopyProperties
-instance Show PhysicalDeviceHostImageCopyProperties
-
-instance FromCStruct PhysicalDeviceHostImageCopyProperties
-
-
-data SubresourceHostMemcpySize
-
-instance ToCStruct SubresourceHostMemcpySize
-instance Show SubresourceHostMemcpySize
-
-instance FromCStruct SubresourceHostMemcpySize
+instance FromCStruct ImageToMemoryCopy
 

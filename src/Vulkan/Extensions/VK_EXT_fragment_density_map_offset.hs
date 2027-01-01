@@ -192,7 +192,6 @@ import Vulkan.Core10.Enums.StructureType (StructureType(STRUCTURE_TYPE_PHYSICAL_
 import Vulkan.Core10.Enums.StructureType (StructureType(STRUCTURE_TYPE_PHYSICAL_DEVICE_FRAGMENT_DENSITY_MAP_OFFSET_PROPERTIES_EXT))
 import Vulkan.Core10.Enums.StructureType (StructureType(STRUCTURE_TYPE_RENDERING_END_INFO_KHR))
 import Vulkan.Core10.Enums.StructureType (StructureType(STRUCTURE_TYPE_RENDER_PASS_FRAGMENT_DENSITY_MAP_OFFSET_END_INFO_EXT))
-import Vulkan.Extensions.VK_KHR_maintenance10 (cmdEndRendering2KHR)
 import Vulkan.Extensions.VK_KHR_maintenance10 (RenderingEndInfoKHR(..))
 -- No documentation found for TopLevel "VK_STRUCTURE_TYPE_RENDERING_END_INFO_EXT"
 pattern STRUCTURE_TYPE_RENDERING_END_INFO_EXT = STRUCTURE_TYPE_RENDERING_END_INFO_KHR

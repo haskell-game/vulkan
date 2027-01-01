@@ -159,14 +159,22 @@
 --
 -- This page is a generated document. Fixes and changes should be made to
 -- the generator scripts, not directly.
-module Vulkan.Extensions.VK_EXT_device_fault  ( DeviceFaultCountsEXT
+module Vulkan.Extensions.VK_EXT_device_fault  ( PhysicalDeviceFaultFeaturesEXT
+                                              , DeviceFaultCountsEXT
                                               , DeviceFaultInfoEXT
-                                              , PhysicalDeviceFaultFeaturesEXT
                                               ) where
 
 import Vulkan.CStruct (FromCStruct)
 import Vulkan.CStruct (ToCStruct)
 import Data.Kind (Type)
+
+data PhysicalDeviceFaultFeaturesEXT
+
+instance ToCStruct PhysicalDeviceFaultFeaturesEXT
+instance Show PhysicalDeviceFaultFeaturesEXT
+
+instance FromCStruct PhysicalDeviceFaultFeaturesEXT
+
 
 data DeviceFaultCountsEXT
 
@@ -182,12 +190,4 @@ instance ToCStruct DeviceFaultInfoEXT
 instance Show DeviceFaultInfoEXT
 
 instance FromCStruct DeviceFaultInfoEXT
-
-
-data PhysicalDeviceFaultFeaturesEXT
-
-instance ToCStruct PhysicalDeviceFaultFeaturesEXT
-instance Show PhysicalDeviceFaultFeaturesEXT
-
-instance FromCStruct PhysicalDeviceFaultFeaturesEXT
 

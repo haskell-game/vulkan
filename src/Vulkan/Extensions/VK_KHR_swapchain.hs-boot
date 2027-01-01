@@ -1073,14 +1073,14 @@
 --
 -- This page is a generated document. Fixes and changes should be made to
 -- the generator scripts, not directly.
-module Vulkan.Extensions.VK_KHR_swapchain  ( AcquireNextImageInfoKHR
-                                           , BindImageMemorySwapchainInfoKHR
-                                           , DeviceGroupPresentCapabilitiesKHR
+module Vulkan.Extensions.VK_KHR_swapchain  ( BindImageMemorySwapchainInfoKHR
                                            , DeviceGroupPresentInfoKHR
                                            , DeviceGroupSwapchainCreateInfoKHR
                                            , ImageSwapchainCreateInfoKHR
                                            , PresentInfoKHR
                                            , SwapchainCreateInfoKHR
+                                           , AcquireNextImageInfoKHR
+                                           , DeviceGroupPresentCapabilitiesKHR
                                            , DeviceGroupPresentModeFlagsKHR
                                            , DeviceGroupPresentModeFlagBitsKHR
                                            ) where
@@ -1092,28 +1092,12 @@ import {-# SOURCE #-} Vulkan.CStruct.Extends (Chain)
 import {-# SOURCE #-} Vulkan.CStruct.Extends (Extendss)
 import {-# SOURCE #-} Vulkan.CStruct.Extends (PeekChain)
 import {-# SOURCE #-} Vulkan.CStruct.Extends (PokeChain)
-data AcquireNextImageInfoKHR
-
-instance ToCStruct AcquireNextImageInfoKHR
-instance Show AcquireNextImageInfoKHR
-
-instance FromCStruct AcquireNextImageInfoKHR
-
-
 data BindImageMemorySwapchainInfoKHR
 
 instance ToCStruct BindImageMemorySwapchainInfoKHR
 instance Show BindImageMemorySwapchainInfoKHR
 
 instance FromCStruct BindImageMemorySwapchainInfoKHR
-
-
-data DeviceGroupPresentCapabilitiesKHR
-
-instance ToCStruct DeviceGroupPresentCapabilitiesKHR
-instance Show DeviceGroupPresentCapabilitiesKHR
-
-instance FromCStruct DeviceGroupPresentCapabilitiesKHR
 
 
 data DeviceGroupPresentInfoKHR
@@ -1160,6 +1144,22 @@ instance Show (Chain es) => Show (SwapchainCreateInfoKHR es)
 
 instance ( Extendss SwapchainCreateInfoKHR es
          , PeekChain es ) => FromCStruct (SwapchainCreateInfoKHR es)
+
+
+data AcquireNextImageInfoKHR
+
+instance ToCStruct AcquireNextImageInfoKHR
+instance Show AcquireNextImageInfoKHR
+
+instance FromCStruct AcquireNextImageInfoKHR
+
+
+data DeviceGroupPresentCapabilitiesKHR
+
+instance ToCStruct DeviceGroupPresentCapabilitiesKHR
+instance Show DeviceGroupPresentCapabilitiesKHR
+
+instance FromCStruct DeviceGroupPresentCapabilitiesKHR
 
 
 type DeviceGroupPresentModeFlagsKHR = DeviceGroupPresentModeFlagBitsKHR

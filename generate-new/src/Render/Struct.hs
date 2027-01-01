@@ -34,6 +34,9 @@ import           Render.Element
 import           Render.Names
 import           Render.Peek
 import           Render.Scheme
+import           Render.Spec.Extends            ( extendsInstance
+                                                , extensionHsType
+                                                )
 import           Render.SpecInfo
 import           Render.State
 import           Render.Stmts
@@ -136,18 +139,20 @@ renderExtensibleInstance MarshaledStruct {..} = do
   let n          = mkTyName (sName msStruct)
       con        = mkConName (sName msStruct) (sName msStruct)
       isExtended = not (V.null (sExtendedBy msStruct))
+  renderPackageExtends msStruct
   when isExtended $ do
     tellImportWithAll (TyConName "Extensible")
     tellImport (TyConName "Extends")
     tellImport ''Typeable
     tellImportWith ''(:~:) 'Refl
     tellImport 'eqT
-    children <- catMaybes <$> traverse getStruct (toList (sExtendedBy msStruct))
+    children         <- visibleChildren msStruct
+    package          <- getPackage msName
+    extensionTypeDef <- if isNothing package
+      then pure []
+      else renderExtensionType children
     matches  <- forV children $ \child -> do
-      let childName = sName child
-      childTDoc <- renderTypeHighPrecSource $ if V.null (sExtendedBy child)
-        then ConT (typeName (mkTyName childName))
-        else ConT (typeName (mkTyName childName)) :@ PromotedNilT
+      childTDoc <- renderTypeHighPrecSource =<< extensionHsType child
       pure $ "| Just Refl <- eqT @e @" <> childTDoc <+> "= Just f"
     let noMatch = "| otherwise = Nothing"
         cases   = matches ++ [noMatch]
@@ -156,7 +161,7 @@ renderExtensibleInstance MarshaledStruct {..} = do
             == toList (smName . msmStructMember <$> msMembers)
     tellDoc $ "instance Extensible" <+> pretty n <+> "where" <> line <> indent
       2
-      (vsep
+      (vsep $
         [ "extensibleTypeName =" <+> dquotes (pretty n)
         , if onlyHasNext
           then "setNext _" <+> "next' =" <+> pretty con <> "{next = next'}"
@@ -173,7 +178,48 @@ renderExtensibleInstance MarshaledStruct {..} = do
         <+> "e => b) -> Maybe b"
         , "extends _ f" <> line <> indent 2 (vsep cases)
         ]
+      <> extensionTypeDef
       )
+
+visibleChildren :: HasSpecInfo r => Struct -> Sem r [Struct]
+visibleChildren s =
+  fmap catMaybes
+    .   traverse getStruct
+    =<< filterM (isVisibleFrom (sName s)) (toList (sExtendedBy s))
+
+renderPackageExtends
+  :: (HasErr r, HasRenderParams r, HasRenderElem r, HasSpecInfo r)
+  => Struct
+  -> Sem r ()
+renderPackageExtends s = getPackage (sName s) >>= \case
+  Nothing -> pure ()
+  package -> do
+    let samePackage = fmap (== package) . getPackage
+    parents  <- filterM (fmap not . samePackage) (toList (sExtends s))
+    children <- visibleChildren s
+    instances <- traverse (uncurry extendsInstance)
+      $ ((, sName s) <$> parents) <> ((sName s, ) . sName <$> children)
+    unless (null instances) $ do
+      tellImport (TyConName "Extends")
+      tellDoc (vsep instances)
+
+renderExtensionType
+  :: (HasErr r, HasRenderParams r, HasRenderElem r, HasSpecInfo r)
+  => [Struct]
+  -> Sem r [Doc ()]
+renderExtensionType children = do
+  RenderParams {..} <- input
+  cases             <- forV children $ \child -> do
+    tag   <- mkPatternName <$> getStructTypeTag child
+    tyDoc <- renderTypeHighPrecSource =<< extensionHsType child
+    tellImport tag
+    pure $ pretty tag <+> "-> Just (SomeExtension @" <> tyDoc <> ")"
+  tellImportWithAll (TyConName "SomeExtension")
+  pure
+    [ "extensionType = \\case"
+      <> line
+      <> indent 2 (vsep (cases <> ["_ -> Nothing"]))
+    ]
 
 ----------------------------------------------------------------
 -- Inheriting

@@ -262,11 +262,11 @@
 -- the generator scripts, not directly.
 module Vulkan.Extensions.VK_KHR_fragment_shading_rate  ( FragmentShadingRateAttachmentInfoKHR
                                                        , PhysicalDeviceFragmentShadingRateFeaturesKHR
-                                                       , PhysicalDeviceFragmentShadingRateKHR
                                                        , PhysicalDeviceFragmentShadingRatePropertiesKHR
                                                        , PipelineFragmentShadingRateStateCreateInfoKHR
                                                        , RenderingFragmentShadingRateAttachmentInfoKHR
                                                        , FragmentShadingRateCombinerOpKHR
+                                                       , PhysicalDeviceFragmentShadingRateKHR
                                                        ) where
 
 import Vulkan.CStruct (FromCStruct)
@@ -287,14 +287,6 @@ instance ToCStruct PhysicalDeviceFragmentShadingRateFeaturesKHR
 instance Show PhysicalDeviceFragmentShadingRateFeaturesKHR
 
 instance FromCStruct PhysicalDeviceFragmentShadingRateFeaturesKHR
-
-
-data PhysicalDeviceFragmentShadingRateKHR
-
-instance ToCStruct PhysicalDeviceFragmentShadingRateKHR
-instance Show PhysicalDeviceFragmentShadingRateKHR
-
-instance FromCStruct PhysicalDeviceFragmentShadingRateKHR
 
 
 data PhysicalDeviceFragmentShadingRatePropertiesKHR
@@ -322,4 +314,12 @@ instance FromCStruct RenderingFragmentShadingRateAttachmentInfoKHR
 
 
 data FragmentShadingRateCombinerOpKHR
+
+
+data PhysicalDeviceFragmentShadingRateKHR
+
+instance ToCStruct PhysicalDeviceFragmentShadingRateKHR
+instance Show PhysicalDeviceFragmentShadingRateKHR
+
+instance FromCStruct PhysicalDeviceFragmentShadingRateKHR
 

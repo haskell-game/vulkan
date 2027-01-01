@@ -178,10 +178,7 @@ import Vulkan.Exception (VulkanException(..))
 import Vulkan.Core10.Enums.StructureType (StructureType(STRUCTURE_TYPE_SURFACE_CAPABILITIES_2_EXT))
 import Vulkan.Core10.Enums.Result (Result(SUCCESS))
 import Vulkan.Extensions.VK_KHR_surface (CompositeAlphaFlagBitsKHR(..))
-import Vulkan.Extensions.VK_KHR_surface (CompositeAlphaFlagsKHR)
-import Vulkan.Extensions.Handles (SurfaceKHR(..))
 import Vulkan.Extensions.VK_KHR_surface (SurfaceTransformFlagBitsKHR(..))
-import Vulkan.Extensions.VK_KHR_surface (SurfaceTransformFlagsKHR)
 foreign import ccall
 #if !defined(SAFE_FOREIGN_CALLS)
   unsafe

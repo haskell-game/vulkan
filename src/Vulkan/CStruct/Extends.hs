@@ -15,6 +15,7 @@ module Vulkan.CStruct.Extends  ( BaseOutStructure(..)
                                , pokeSomeCStruct
                                , forgetExtensions
                                , Extensible(..)
+                               , SomeExtension(..)
                                , pattern (::&)
                                , pattern (:&)
                                ) where
@@ -49,211 +50,78 @@ import GHC.TypeLits (TypeError)
 import Data.Kind (Constraint)
 import Data.Kind (Type)
 import Control.Monad.Trans.Cont (ContT(..))
-import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_acceleration_structure (AabbPositionsKHR)
-import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_acceleration_structure (AccelerationStructureBuildGeometryInfoKHR)
-import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_acceleration_structure (AccelerationStructureBuildRangeInfoKHR)
-import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_acceleration_structure (AccelerationStructureBuildSizesInfoKHR)
-import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_descriptor_buffer (AccelerationStructureCaptureDescriptorDataInfoEXT)
 import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_device_address_commands (AccelerationStructureCreateInfo2KHR)
 import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_acceleration_structure (AccelerationStructureCreateInfoKHR)
-import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_acceleration_structure (AccelerationStructureDeviceAddressInfoKHR)
-import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_acceleration_structure (AccelerationStructureGeometryAabbsDataKHR)
-import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_acceleration_structure (AccelerationStructureGeometryInstancesDataKHR)
 import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_acceleration_structure (AccelerationStructureGeometryKHR)
 import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_opacity_micromap (AccelerationStructureGeometryMicromapDataKHR)
 import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_acceleration_structure (AccelerationStructureGeometryTrianglesDataKHR)
-import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_acceleration_structure (AccelerationStructureInstanceKHR)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_opacity_micromap (AccelerationStructureTrianglesOpacityMicromapEXT)
 import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_opacity_micromap (AccelerationStructureTrianglesOpacityMicromapKHR)
-import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_acceleration_structure (AccelerationStructureVersionInfoKHR)
-import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_swapchain (AcquireNextImageInfoKHR)
-import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_performance_query (AcquireProfilingLockInfoKHR)
-import {-# SOURCE #-} Vulkan.Core10.AllocationCallbacks (AllocationCallbacks)
-import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_android_surface (AndroidSurfaceCreateInfoKHR)
-import {-# SOURCE #-} Vulkan.Core10.DeviceInitialization (ApplicationInfo)
-import {-# SOURCE #-} Vulkan.Core10.Pass (AttachmentDescription)
 import {-# SOURCE #-} Vulkan.Core12.Promoted_From_VK_KHR_create_renderpass2 (AttachmentDescription2)
 import {-# SOURCE #-} Vulkan.Core12.Promoted_From_VK_KHR_separate_depth_stencil_layouts (AttachmentDescriptionStencilLayout)
 import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_unified_image_layouts (AttachmentFeedbackLoopInfoEXT)
-import {-# SOURCE #-} Vulkan.Core10.Pass (AttachmentReference)
 import {-# SOURCE #-} Vulkan.Core12.Promoted_From_VK_KHR_create_renderpass2 (AttachmentReference2)
 import {-# SOURCE #-} Vulkan.Core12.Promoted_From_VK_KHR_separate_depth_stencil_layouts (AttachmentReferenceStencilLayout)
-import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_sample_locations (AttachmentSampleLocationsEXT)
-import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_custom_resolve (BeginCustomResolveInfoEXT)
 import {-# SOURCE #-} Vulkan.Core11.Promoted_From_VK_KHR_device_groupAndVK_KHR_bind_memory2 (BindBufferMemoryDeviceGroupInfo)
 import {-# SOURCE #-} Vulkan.Core11.Promoted_From_VK_KHR_bind_memory2 (BindBufferMemoryInfo)
 import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_maintenance6 (BindDescriptorBufferEmbeddedSamplersInfoEXT)
 import {-# SOURCE #-} Vulkan.Core14.Promoted_From_VK_KHR_maintenance6 (BindDescriptorSetsInfo)
-import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_descriptor_heap (BindHeapInfoEXT)
 import {-# SOURCE #-} Vulkan.Core11.Promoted_From_VK_KHR_device_groupAndVK_KHR_bind_memory2 (BindImageMemoryDeviceGroupInfo)
 import {-# SOURCE #-} Vulkan.Core11.Promoted_From_VK_KHR_bind_memory2 (BindImageMemoryInfo)
 import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_swapchain (BindImageMemorySwapchainInfoKHR)
 import {-# SOURCE #-} Vulkan.Core11.Promoted_From_VK_KHR_sampler_ycbcr_conversion (BindImagePlaneMemoryInfo)
-import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_device_address_commands (BindIndexBuffer3InfoKHR)
-import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_device_generated_commands (BindIndexBufferIndirectCommandEXT)
 import {-# SOURCE #-} Vulkan.Core14.Promoted_From_VK_KHR_maintenance6 (BindMemoryStatus)
 import {-# SOURCE #-} Vulkan.Core10.SparseResourceMemoryManagement (BindSparseInfo)
-import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_device_address_commands (BindTransformFeedbackBuffer2InfoEXT)
-import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_device_address_commands (BindVertexBuffer3InfoKHR)
-import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_device_generated_commands (BindVertexBufferIndirectCommandEXT)
-import {-# SOURCE #-} Vulkan.Core13.Promoted_From_VK_KHR_copy_commands2 (BlitImageInfo2)
-import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_descriptor_buffer (BufferCaptureDescriptorDataInfoEXT)
-import {-# SOURCE #-} Vulkan.Core10.CommandBufferBuilding (BufferCopy)
-import {-# SOURCE #-} Vulkan.Core13.Promoted_From_VK_KHR_copy_commands2 (BufferCopy2)
 import {-# SOURCE #-} Vulkan.Core10.Buffer (BufferCreateInfo)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_buffer_device_address (BufferDeviceAddressCreateInfoEXT)
-import {-# SOURCE #-} Vulkan.Core12.Promoted_From_VK_KHR_buffer_device_address (BufferDeviceAddressInfo)
-import {-# SOURCE #-} Vulkan.Core10.CommandBufferBuilding (BufferImageCopy)
-import {-# SOURCE #-} Vulkan.Core13.Promoted_From_VK_KHR_copy_commands2 (BufferImageCopy2)
 import {-# SOURCE #-} Vulkan.Core10.CommandBufferBuilding (BufferMemoryBarrier)
 import {-# SOURCE #-} Vulkan.Core13.Promoted_From_VK_KHR_synchronization2 (BufferMemoryBarrier2)
-import {-# SOURCE #-} Vulkan.Core11.Promoted_From_VK_KHR_get_memory_requirements2 (BufferMemoryRequirementsInfo2)
 import {-# SOURCE #-} Vulkan.Core12.Promoted_From_VK_KHR_buffer_device_address (BufferOpaqueCaptureAddressCreateInfo)
 import {-# SOURCE #-} Vulkan.Core14.Promoted_From_VK_KHR_maintenance5 (BufferUsageFlags2CreateInfo)
 import {-# SOURCE #-} Vulkan.Core10.BufferView (BufferViewCreateInfo)
 import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_calibrated_timestamps (CalibratedTimestampInfoKHR)
-import {-# SOURCE #-} Vulkan.Core10.CommandBufferBuilding (ClearAttachment)
-import {-# SOURCE #-} Vulkan.Core10.CommandBufferBuilding (ClearDepthStencilValue)
-import {-# SOURCE #-} Vulkan.Core10.CommandBufferBuilding (ClearRect)
-import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_extended_dynamic_state3 (ColorBlendAdvancedEXT)
-import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_extended_dynamic_state3 (ColorBlendEquationEXT)
-import {-# SOURCE #-} Vulkan.Core10.CommandBuffer (CommandBufferAllocateInfo)
 import {-# SOURCE #-} Vulkan.Core10.CommandBuffer (CommandBufferBeginInfo)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_conditional_rendering (CommandBufferInheritanceConditionalRenderingInfoEXT)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_descriptor_heap (CommandBufferInheritanceDescriptorHeapInfoEXT)
 import {-# SOURCE #-} Vulkan.Core10.CommandBuffer (CommandBufferInheritanceInfo)
 import {-# SOURCE #-} Vulkan.Core13.Promoted_From_VK_KHR_dynamic_rendering (CommandBufferInheritanceRenderingInfo)
-import {-# SOURCE #-} Vulkan.Core13.Promoted_From_VK_KHR_synchronization2 (CommandBufferSubmitInfo)
-import {-# SOURCE #-} Vulkan.Core10.CommandPool (CommandPoolCreateInfo)
-import {-# SOURCE #-} Vulkan.Core10.ImageView (ComponentMapping)
 import {-# SOURCE #-} Vulkan.Core10.ComputePipeline (ComputePipelineCreateInfo)
-import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_device_address_commands (ConditionalRenderingBeginInfo2EXT)
-import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_conditional_rendering (ConditionalRenderingBeginInfoEXT)
-import {-# SOURCE #-} Vulkan.Core12.Promoted_From_VK_KHR_driver_properties (ConformanceVersion)
-import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_cooperative_matrix_maintenance1 (CooperativeMatrixProperties2EXT)
-import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_cooperative_matrix (CooperativeMatrixPropertiesKHR)
-import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_acceleration_structure (CopyAccelerationStructureInfoKHR)
-import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_acceleration_structure (CopyAccelerationStructureToMemoryInfoKHR)
-import {-# SOURCE #-} Vulkan.Core13.Promoted_From_VK_KHR_copy_commands2 (CopyBufferInfo2)
-import {-# SOURCE #-} Vulkan.Core13.Promoted_From_VK_KHR_copy_commands2 (CopyBufferToImageInfo2)
-import {-# SOURCE #-} Vulkan.Core10.DescriptorSet (CopyDescriptorSet)
-import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_device_address_commands (CopyDeviceMemoryImageInfoKHR)
-import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_device_address_commands (CopyDeviceMemoryInfoKHR)
-import {-# SOURCE #-} Vulkan.Core13.Promoted_From_VK_KHR_copy_commands2 (CopyImageInfo2)
-import {-# SOURCE #-} Vulkan.Core13.Promoted_From_VK_KHR_copy_commands2 (CopyImageToBufferInfo2)
-import {-# SOURCE #-} Vulkan.Core14.Promoted_From_VK_EXT_host_image_copy (CopyImageToImageInfo)
-import {-# SOURCE #-} Vulkan.Core14.Promoted_From_VK_EXT_host_image_copy (CopyImageToMemoryInfo)
-import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_copy_memory_indirect (CopyMemoryIndirectCommandKHR)
-import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_copy_memory_indirect (CopyMemoryIndirectInfoKHR)
-import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_acceleration_structure (CopyMemoryToAccelerationStructureInfoKHR)
-import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_copy_memory_indirect (CopyMemoryToImageIndirectCommandKHR)
-import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_copy_memory_indirect (CopyMemoryToImageIndirectInfoKHR)
-import {-# SOURCE #-} Vulkan.Core14.Promoted_From_VK_EXT_host_image_copy (CopyMemoryToImageInfo)
-import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_opacity_micromap (CopyMemoryToMicromapInfoEXT)
-import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_opacity_micromap (CopyMicromapInfoEXT)
-import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_opacity_micromap (CopyMicromapToMemoryInfoEXT)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_custom_resolve (CustomResolveCreateInfoEXT)
 import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_external_semaphore_win32 (D3D12FenceSubmitInfoKHR)
-import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_debug_marker (DebugMarkerMarkerInfoEXT)
-import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_debug_marker (DebugMarkerObjectNameInfoEXT)
-import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_debug_marker (DebugMarkerObjectTagInfoEXT)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_debug_report (DebugReportCallbackCreateInfoEXT)
-import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_debug_utils (DebugUtilsLabelEXT)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_debug_utils (DebugUtilsMessengerCallbackDataEXT)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_debug_utils (DebugUtilsMessengerCreateInfoEXT)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_debug_utils (DebugUtilsObjectNameInfoEXT)
-import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_debug_utils (DebugUtilsObjectTagInfoEXT)
-import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_memory_decompression (DecompressMemoryInfoEXT)
-import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_memory_decompression (DecompressMemoryRegionEXT)
 import {-# SOURCE #-} Vulkan.Core13.Promoted_From_VK_KHR_synchronization2 (DependencyInfo)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_depth_bias_control (DepthBiasInfoEXT)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_depth_bias_control (DepthBiasRepresentationInfoEXT)
-import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_depth_clamp_control (DepthClampRangeEXT)
-import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_descriptor_buffer (DescriptorAddressInfoEXT)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_descriptor_buffer (DescriptorBufferBindingInfoEXT)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_descriptor_buffer (DescriptorBufferBindingPushDescriptorBufferHandleEXT)
-import {-# SOURCE #-} Vulkan.Core10.DescriptorSet (DescriptorBufferInfo)
-import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_descriptor_buffer (DescriptorGetInfoEXT)
-import {-# SOURCE #-} Vulkan.Core10.DescriptorSet (DescriptorImageInfo)
-import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_descriptor_heap (DescriptorMappingSourceConstantOffsetEXT)
-import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_descriptor_heap (DescriptorMappingSourceHeapDataEXT)
-import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_descriptor_heap (DescriptorMappingSourceIndirectAddressEXT)
-import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_descriptor_heap (DescriptorMappingSourceIndirectIndexArrayEXT)
-import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_descriptor_heap (DescriptorMappingSourceIndirectIndexEXT)
-import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_descriptor_heap (DescriptorMappingSourcePushIndexEXT)
-import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_descriptor_heap (DescriptorMappingSourceShaderRecordIndexEXT)
 import {-# SOURCE #-} Vulkan.Core10.DescriptorSet (DescriptorPoolCreateInfo)
 import {-# SOURCE #-} Vulkan.Core13.Promoted_From_VK_EXT_inline_uniform_block (DescriptorPoolInlineUniformBlockCreateInfo)
-import {-# SOURCE #-} Vulkan.Core10.DescriptorSet (DescriptorPoolSize)
 import {-# SOURCE #-} Vulkan.Core10.DescriptorSet (DescriptorSetAllocateInfo)
-import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_descriptor_heap (DescriptorSetAndBindingMappingEXT)
-import {-# SOURCE #-} Vulkan.Core10.DescriptorSet (DescriptorSetLayoutBinding)
 import {-# SOURCE #-} Vulkan.Core12.Promoted_From_VK_EXT_descriptor_indexing (DescriptorSetLayoutBindingFlagsCreateInfo)
 import {-# SOURCE #-} Vulkan.Core10.DescriptorSet (DescriptorSetLayoutCreateInfo)
 import {-# SOURCE #-} Vulkan.Core11.Promoted_From_VK_KHR_maintenance3 (DescriptorSetLayoutSupport)
 import {-# SOURCE #-} Vulkan.Core12.Promoted_From_VK_EXT_descriptor_indexing (DescriptorSetVariableDescriptorCountAllocateInfo)
 import {-# SOURCE #-} Vulkan.Core12.Promoted_From_VK_EXT_descriptor_indexing (DescriptorSetVariableDescriptorCountLayoutSupport)
-import {-# SOURCE #-} Vulkan.Core11.Promoted_From_VK_KHR_descriptor_update_template (DescriptorUpdateTemplateCreateInfo)
-import {-# SOURCE #-} Vulkan.Core11.Promoted_From_VK_KHR_descriptor_update_template (DescriptorUpdateTemplateEntry)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_device_address_binding_report (DeviceAddressBindingCallbackDataEXT)
-import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_device_address_commands (DeviceAddressRangeKHR)
-import {-# SOURCE #-} Vulkan.Core13.Promoted_From_VK_KHR_maintenance4 (DeviceBufferMemoryRequirements)
 import {-# SOURCE #-} Vulkan.Core10.Device (DeviceCreateInfo)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_device_memory_report (DeviceDeviceMemoryReportCreateInfoEXT)
-import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_display_control (DeviceEventInfoEXT)
-import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_device_fault (DeviceFaultAddressInfoKHR)
-import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_device_fault (DeviceFaultCountsEXT)
 import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_device_fault (DeviceFaultDebugInfoKHR)
-import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_device_fault (DeviceFaultInfoEXT)
-import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_device_fault (DeviceFaultInfoKHR)
 import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_shader_abort (DeviceFaultShaderAbortMessageInfoKHR)
-import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_device_fault (DeviceFaultVendorBinaryHeaderVersionOneKHR)
-import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_device_fault (DeviceFaultVendorInfoKHR)
 import {-# SOURCE #-} Vulkan.Core11.Promoted_From_VK_KHR_device_group (DeviceGroupBindSparseInfo)
 import {-# SOURCE #-} Vulkan.Core11.Promoted_From_VK_KHR_device_group (DeviceGroupCommandBufferBeginInfo)
 import {-# SOURCE #-} Vulkan.Core11.Promoted_From_VK_KHR_device_group_creation (DeviceGroupDeviceCreateInfo)
-import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_swapchain (DeviceGroupPresentCapabilitiesKHR)
 import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_swapchain (DeviceGroupPresentInfoKHR)
 import {-# SOURCE #-} Vulkan.Core11.Promoted_From_VK_KHR_device_group (DeviceGroupRenderPassBeginInfo)
 import {-# SOURCE #-} Vulkan.Core11.Promoted_From_VK_KHR_device_group (DeviceGroupSubmitInfo)
 import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_swapchain (DeviceGroupSwapchainCreateInfoKHR)
-import {-# SOURCE #-} Vulkan.Core13.Promoted_From_VK_KHR_maintenance4 (DeviceImageMemoryRequirements)
-import {-# SOURCE #-} Vulkan.Core14.Promoted_From_VK_KHR_maintenance5 (DeviceImageSubresourceInfo)
-import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_device_address_commands (DeviceMemoryCopyKHR)
-import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_device_address_commands (DeviceMemoryImageCopyKHR)
-import {-# SOURCE #-} Vulkan.Core12.Promoted_From_VK_KHR_buffer_device_address (DeviceMemoryOpaqueCaptureAddressInfo)
-import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_device_memory_report (DeviceMemoryReportCallbackDataEXT)
 import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_pipeline_binary (DevicePipelineBinaryInternalCacheControlKHR)
 import {-# SOURCE #-} Vulkan.Core13.Promoted_From_VK_EXT_private_data (DevicePrivateDataCreateInfo)
 import {-# SOURCE #-} Vulkan.Core10.Device (DeviceQueueCreateInfo)
 import {-# SOURCE #-} Vulkan.Core14.Promoted_From_VK_KHR_global_priority (DeviceQueueGlobalPriorityCreateInfo)
-import {-# SOURCE #-} Vulkan.Core11.Originally_Based_On_VK_KHR_protected_memory (DeviceQueueInfo2)
-import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_directfb_surface (DirectFBSurfaceCreateInfoEXT)
-import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_device_address_commands (DispatchIndirect2InfoKHR)
-import {-# SOURCE #-} Vulkan.Core10.OtherTypes (DispatchIndirectCommand)
-import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_display_control (DisplayEventInfoEXT)
-import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_display (DisplayModeCreateInfoKHR)
-import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_display (DisplayModeParametersKHR)
-import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_get_display_properties2 (DisplayModeProperties2KHR)
-import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_display (DisplayModePropertiesKHR)
-import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_get_display_properties2 (DisplayPlaneCapabilities2KHR)
-import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_display (DisplayPlaneCapabilitiesKHR)
-import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_get_display_properties2 (DisplayPlaneInfo2KHR)
-import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_get_display_properties2 (DisplayPlaneProperties2KHR)
-import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_display (DisplayPlanePropertiesKHR)
-import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_display_control (DisplayPowerInfoEXT)
 import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_display_swapchain (DisplayPresentInfoKHR)
-import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_get_display_properties2 (DisplayProperties2KHR)
-import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_display (DisplayPropertiesKHR)
-import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_display (DisplaySurfaceCreateInfoKHR)
-import {-# SOURCE #-} Vulkan.Core10.OtherTypes (DrawIndexedIndirectCommand)
-import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_device_address_commands (DrawIndirect2InfoKHR)
-import {-# SOURCE #-} Vulkan.Core10.OtherTypes (DrawIndirectCommand)
-import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_device_address_commands (DrawIndirectCount2InfoKHR)
-import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_device_generated_commands (DrawIndirectCountIndirectCommandEXT)
-import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_mesh_shader (DrawMeshTasksIndirectCommandEXT)
-import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_image_drm_format_modifier (DrmFormatModifierProperties2EXT)
-import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_image_drm_format_modifier (DrmFormatModifierPropertiesEXT)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_image_drm_format_modifier (DrmFormatModifierPropertiesList2EXT)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_image_drm_format_modifier (DrmFormatModifierPropertiesListEXT)
 import {-# SOURCE #-} Vulkan.Core10.Event (EventCreateInfo)
@@ -271,22 +139,12 @@ import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_metal_objects (ExportMetalSharedE
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_metal_objects (ExportMetalTextureInfoEXT)
 import {-# SOURCE #-} Vulkan.Core11.Promoted_From_VK_KHR_external_semaphore (ExportSemaphoreCreateInfo)
 import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_external_semaphore_win32 (ExportSemaphoreWin32HandleInfoKHR)
-import {-# SOURCE #-} Vulkan.Core10.ExtensionDiscovery (ExtensionProperties)
-import {-# SOURCE #-} Vulkan.Core10.FundamentalTypes (Extent2D)
-import {-# SOURCE #-} Vulkan.Core10.FundamentalTypes (Extent3D)
-import {-# SOURCE #-} Vulkan.Core11.Promoted_From_VK_KHR_external_memory_capabilities (ExternalBufferProperties)
-import {-# SOURCE #-} Vulkan.Core11.Promoted_From_VK_KHR_external_fence_capabilities (ExternalFenceProperties)
 import {-# SOURCE #-} Vulkan.Core11.Promoted_From_VK_KHR_external_memory_capabilities (ExternalImageFormatProperties)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_external_memory_acquire_unmodified (ExternalMemoryAcquireUnmodifiedEXT)
 import {-# SOURCE #-} Vulkan.Core11.Promoted_From_VK_KHR_external_memory (ExternalMemoryBufferCreateInfo)
 import {-# SOURCE #-} Vulkan.Core11.Promoted_From_VK_KHR_external_memory (ExternalMemoryImageCreateInfo)
-import {-# SOURCE #-} Vulkan.Core11.Promoted_From_VK_KHR_external_memory_capabilities (ExternalMemoryProperties)
-import {-# SOURCE #-} Vulkan.Core11.Promoted_From_VK_KHR_external_semaphore_capabilities (ExternalSemaphoreProperties)
 import {-# SOURCE #-} Vulkan.Core10.Fence (FenceCreateInfo)
-import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_external_fence_fd (FenceGetFdInfoKHR)
-import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_external_fence_win32 (FenceGetWin32HandleInfoKHR)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_filter_cubic (FilterCubicImageViewImageFormatPropertiesEXT)
-import {-# SOURCE #-} Vulkan.Core10.DeviceInitialization (FormatProperties)
 import {-# SOURCE #-} Vulkan.Core11.Promoted_From_VK_KHR_get_physical_device_properties2 (FormatProperties2)
 import {-# SOURCE #-} Vulkan.Core13.Promoted_From_VK_KHR_format_feature_flags2 (FormatProperties3)
 import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_extended_flags (FormatProperties4KHR)
@@ -301,54 +159,30 @@ import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_device_generated_commands (Genera
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_device_generated_commands (GeneratedCommandsShaderInfoEXT)
 import {-# SOURCE #-} Vulkan.Core10.GraphicsPipeline (GraphicsPipelineCreateInfo)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_graphics_pipeline_library (GraphicsPipelineLibraryCreateInfoEXT)
-import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_hdr_metadata (HdrMetadataEXT)
-import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_headless_surface (HeadlessSurfaceCreateInfoEXT)
-import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_descriptor_heap (HostAddressRangeConstEXT)
-import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_descriptor_heap (HostAddressRangeEXT)
 import {-# SOURCE #-} Vulkan.Core14.Promoted_From_VK_EXT_host_image_copy (HostImageCopyDevicePerformanceQuery)
-import {-# SOURCE #-} Vulkan.Core14.Promoted_From_VK_EXT_host_image_copy (HostImageLayoutTransitionInfo)
-import {-# SOURCE #-} Vulkan.Core10.CommandBufferBuilding (ImageBlit)
-import {-# SOURCE #-} Vulkan.Core13.Promoted_From_VK_KHR_copy_commands2 (ImageBlit2)
-import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_descriptor_buffer (ImageCaptureDescriptorDataInfoEXT)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_image_compression_control (ImageCompressionControlEXT)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_image_compression_control (ImageCompressionPropertiesEXT)
-import {-# SOURCE #-} Vulkan.Core10.CommandBufferBuilding (ImageCopy)
-import {-# SOURCE #-} Vulkan.Core13.Promoted_From_VK_KHR_copy_commands2 (ImageCopy2)
 import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_extended_flags (ImageCreateFlags2CreateInfoKHR)
 import {-# SOURCE #-} Vulkan.Core10.Image (ImageCreateInfo)
-import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_descriptor_heap (ImageDescriptorInfoEXT)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_image_drm_format_modifier (ImageDrmFormatModifierExplicitCreateInfoEXT)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_image_drm_format_modifier (ImageDrmFormatModifierListCreateInfoEXT)
-import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_image_drm_format_modifier (ImageDrmFormatModifierPropertiesEXT)
 import {-# SOURCE #-} Vulkan.Core12.Promoted_From_VK_KHR_image_format_list (ImageFormatListCreateInfo)
-import {-# SOURCE #-} Vulkan.Core10.DeviceInitialization (ImageFormatProperties)
 import {-# SOURCE #-} Vulkan.Core11.Promoted_From_VK_KHR_get_physical_device_properties2 (ImageFormatProperties2)
 import {-# SOURCE #-} Vulkan.Core10.CommandBufferBuilding (ImageMemoryBarrier)
 import {-# SOURCE #-} Vulkan.Core13.Promoted_From_VK_KHR_synchronization2 (ImageMemoryBarrier2)
 import {-# SOURCE #-} Vulkan.Core11.Promoted_From_VK_KHR_get_memory_requirements2 (ImageMemoryRequirementsInfo2)
 import {-# SOURCE #-} Vulkan.Core11.Promoted_From_VK_KHR_sampler_ycbcr_conversion (ImagePlaneMemoryRequirementsInfo)
-import {-# SOURCE #-} Vulkan.Core10.CommandBufferBuilding (ImageResolve)
-import {-# SOURCE #-} Vulkan.Core13.Promoted_From_VK_KHR_copy_commands2 (ImageResolve2)
-import {-# SOURCE #-} Vulkan.Core11.Promoted_From_VK_KHR_get_memory_requirements2 (ImageSparseMemoryRequirementsInfo2)
 import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_extended_flags (ImageStencilUsage2CreateInfoKHR)
 import {-# SOURCE #-} Vulkan.Core12.Promoted_From_VK_EXT_separate_stencil_usage (ImageStencilUsageCreateInfo)
-import {-# SOURCE #-} Vulkan.Core10.SparseResourceMemoryManagement (ImageSubresource)
-import {-# SOURCE #-} Vulkan.Core14.Promoted_From_VK_KHR_maintenance5 (ImageSubresource2)
-import {-# SOURCE #-} Vulkan.Core10.CommandBufferBuilding (ImageSubresourceLayers)
-import {-# SOURCE #-} Vulkan.Core10.ImageView (ImageSubresourceRange)
 import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_swapchain (ImageSwapchainCreateInfoKHR)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_image_tiling_control (ImageTilingControlCreateInfoEXT)
-import {-# SOURCE #-} Vulkan.Core14.Promoted_From_VK_EXT_host_image_copy (ImageToMemoryCopy)
 import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_extended_flags (ImageUsageFlags2CreateInfoKHR)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_astc_decode_mode (ImageViewASTCDecodeModeEXT)
-import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_descriptor_buffer (ImageViewCaptureDescriptorDataInfoEXT)
 import {-# SOURCE #-} Vulkan.Core10.ImageView (ImageViewCreateInfo)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_image_view_min_lod (ImageViewMinLodCreateInfoEXT)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_image_sliced_view_of_3d (ImageViewSlicedCreateInfoEXT)
 import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_extended_flags (ImageViewUsage2CreateInfoKHR)
 import {-# SOURCE #-} Vulkan.Core11.Promoted_From_VK_KHR_maintenance2 (ImageViewUsageCreateInfo)
-import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_external_fence_fd (ImportFenceFdInfoKHR)
-import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_external_fence_win32 (ImportFenceWin32HandleInfoKHR)
 import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_external_memory_fd (ImportMemoryFdInfoKHR)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_external_memory_host (ImportMemoryHostPointerInfoEXT)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_external_memory_metal (ImportMemoryMetalHandleInfoEXT)
@@ -357,73 +191,25 @@ import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_metal_objects (ImportMetalBufferI
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_metal_objects (ImportMetalIOSurfaceInfoEXT)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_metal_objects (ImportMetalSharedEventInfoEXT)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_metal_objects (ImportMetalTextureInfoEXT)
-import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_external_semaphore_fd (ImportSemaphoreFdInfoKHR)
-import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_external_semaphore_win32 (ImportSemaphoreWin32HandleInfoKHR)
-import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_device_generated_commands (IndirectCommandsExecutionSetTokenEXT)
-import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_device_generated_commands (IndirectCommandsIndexBufferTokenEXT)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_device_generated_commands (IndirectCommandsLayoutCreateInfoEXT)
-import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_device_generated_commands (IndirectCommandsLayoutTokenEXT)
-import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_device_generated_commands (IndirectCommandsPushConstantTokenEXT)
-import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_device_generated_commands (IndirectCommandsVertexBufferTokenEXT)
-import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_device_generated_commands (IndirectExecutionSetCreateInfoEXT)
-import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_device_generated_commands (IndirectExecutionSetPipelineInfoEXT)
-import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_device_generated_commands (IndirectExecutionSetShaderInfoEXT)
-import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_device_generated_commands (IndirectExecutionSetShaderLayoutInfoEXT)
-import {-# SOURCE #-} Vulkan.Core11.Promoted_From_VK_KHR_maintenance2 (InputAttachmentAspectReference)
 import {-# SOURCE #-} Vulkan.Core10.DeviceInitialization (InstanceCreateInfo)
-import {-# SOURCE #-} Vulkan.Core10.LayerDiscovery (LayerProperties)
-import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_layer_settings (LayerSettingEXT)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_layer_settings (LayerSettingsCreateInfoEXT)
-import {-# SOURCE #-} Vulkan.Core10.Memory (MappedMemoryRange)
 import {-# SOURCE #-} Vulkan.Core11.Promoted_From_VK_KHR_device_group (MemoryAllocateFlagsInfo)
 import {-# SOURCE #-} Vulkan.Core10.Memory (MemoryAllocateInfo)
-import {-# SOURCE #-} Vulkan.Core10.CommandBufferBuilding (MemoryBarrier)
 import {-# SOURCE #-} Vulkan.Core13.Promoted_From_VK_KHR_synchronization2 (MemoryBarrier2)
 import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_maintenance8 (MemoryBarrierAccessFlags3KHR)
 import {-# SOURCE #-} Vulkan.Core11.Promoted_From_VK_KHR_dedicated_allocation (MemoryDedicatedAllocateInfo)
 import {-# SOURCE #-} Vulkan.Core11.Promoted_From_VK_KHR_dedicated_allocation (MemoryDedicatedRequirements)
-import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_external_memory_fd (MemoryFdPropertiesKHR)
-import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_external_memory_fd (MemoryGetFdInfoKHR)
-import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_external_memory_metal (MemoryGetMetalHandleInfoEXT)
-import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_external_memory_win32 (MemoryGetWin32HandleInfoKHR)
-import {-# SOURCE #-} Vulkan.Core10.DeviceInitialization (MemoryHeap)
-import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_external_memory_host (MemoryHostPointerPropertiesEXT)
 import {-# SOURCE #-} Vulkan.Core14.Promoted_From_VK_KHR_map_memory2 (MemoryMapInfo)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_map_memory_placed (MemoryMapPlacedInfoEXT)
-import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_external_memory_metal (MemoryMetalHandlePropertiesEXT)
 import {-# SOURCE #-} Vulkan.Core12.Promoted_From_VK_KHR_buffer_device_address (MemoryOpaqueCaptureAddressAllocateInfo)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_memory_priority (MemoryPriorityAllocateInfoEXT)
-import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_device_address_commands (MemoryRangeBarrierKHR)
 import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_device_address_commands (MemoryRangeBarriersInfoKHR)
-import {-# SOURCE #-} Vulkan.Core10.MemoryManagement (MemoryRequirements)
 import {-# SOURCE #-} Vulkan.Core11.Promoted_From_VK_KHR_get_memory_requirements2 (MemoryRequirements2)
-import {-# SOURCE #-} Vulkan.Core14.Promoted_From_VK_EXT_host_image_copy (MemoryToImageCopy)
-import {-# SOURCE #-} Vulkan.Core10.DeviceInitialization (MemoryType)
-import {-# SOURCE #-} Vulkan.Core14.Promoted_From_VK_KHR_map_memory2 (MemoryUnmapInfo)
-import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_external_memory_win32 (MemoryWin32HandlePropertiesKHR)
-import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_metal_surface (MetalSurfaceCreateInfoEXT)
-import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_opacity_micromap (MicromapBuildInfoEXT)
-import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_opacity_micromap (MicromapBuildSizesInfoEXT)
-import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_opacity_micromap (MicromapCreateInfoEXT)
-import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_opacity_micromap (MicromapTriangleKHR)
-import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_opacity_micromap (MicromapUsageEXT)
-import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_opacity_micromap (MicromapUsageKHR)
-import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_opacity_micromap (MicromapVersionInfoEXT)
-import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_multi_draw (MultiDrawIndexedInfoEXT)
-import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_multi_draw (MultiDrawInfoEXT)
-import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_sample_locations (MultisamplePropertiesEXT)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_multisampled_render_to_single_sampled (MultisampledRenderToSingleSampledInfoEXT)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_mutable_descriptor_type (MutableDescriptorTypeCreateInfoEXT)
-import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_mutable_descriptor_type (MutableDescriptorTypeListEXT)
-import {-# SOURCE #-} Vulkan.Core10.FundamentalTypes (Offset2D)
-import {-# SOURCE #-} Vulkan.Core10.FundamentalTypes (Offset3D)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_descriptor_heap (OpaqueCaptureDataCreateInfoEXT)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_descriptor_buffer (OpaqueCaptureDescriptorDataCreateInfoEXT)
-import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_present_timing (PastPresentationTimingEXT)
-import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_present_timing (PastPresentationTimingInfoEXT)
-import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_present_timing (PastPresentationTimingPropertiesEXT)
-import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_performance_query (PerformanceCounterDescriptionKHR)
-import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_performance_query (PerformanceCounterKHR)
 import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_performance_query (PerformanceQuerySubmitInfoKHR)
 import {-# SOURCE #-} Vulkan.Core11.Promoted_From_VK_KHR_16bit_storage (PhysicalDevice16BitStorageFeatures)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_4444_formats (PhysicalDevice4444FormatsFeaturesEXT)
@@ -445,7 +231,6 @@ import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_compute_shader_derivatives (Physi
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_conditional_rendering (PhysicalDeviceConditionalRenderingFeaturesEXT)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_conservative_rasterization (PhysicalDeviceConservativeRasterizationPropertiesEXT)
 import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_cooperative_matrix (PhysicalDeviceCooperativeMatrixFeaturesKHR)
-import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_cooperative_matrix_maintenance1 (PhysicalDeviceCooperativeMatrixInfo2EXT)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_cooperative_matrix_maintenance1 (PhysicalDeviceCooperativeMatrixMaintenance1FeaturesEXT)
 import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_cooperative_matrix (PhysicalDeviceCooperativeMatrixPropertiesKHR)
 import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_copy_memory_indirect (PhysicalDeviceCopyMemoryIndirectFeaturesKHR)
@@ -482,14 +267,12 @@ import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_extended_dynamic_state3 (Physical
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_extended_dynamic_state (PhysicalDeviceExtendedDynamicStateFeaturesEXT)
 import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_extended_flags (PhysicalDeviceExtendedFlagsFeaturesKHR)
 import {-# SOURCE #-} Vulkan.Core11.Promoted_From_VK_KHR_external_memory_capabilities (PhysicalDeviceExternalBufferInfo)
-import {-# SOURCE #-} Vulkan.Core11.Promoted_From_VK_KHR_external_fence_capabilities (PhysicalDeviceExternalFenceInfo)
 import {-# SOURCE #-} Vulkan.Core11.Promoted_From_VK_KHR_external_memory_capabilities (PhysicalDeviceExternalImageFormatInfo)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_external_memory_host (PhysicalDeviceExternalMemoryHostPropertiesEXT)
 import {-# SOURCE #-} Vulkan.Core11.Promoted_From_VK_KHR_external_semaphore_capabilities (PhysicalDeviceExternalSemaphoreInfo)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_device_fault (PhysicalDeviceFaultFeaturesEXT)
 import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_device_fault (PhysicalDeviceFaultFeaturesKHR)
 import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_device_fault (PhysicalDeviceFaultPropertiesKHR)
-import {-# SOURCE #-} Vulkan.Core10.DeviceInitialization (PhysicalDeviceFeatures)
 import {-# SOURCE #-} Vulkan.Core11.Promoted_From_VK_KHR_get_physical_device_properties2 (PhysicalDeviceFeatures2)
 import {-# SOURCE #-} Vulkan.Core12.Promoted_From_VK_KHR_shader_float_controls (PhysicalDeviceFloatControlsProperties)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_fragment_density_map2 (PhysicalDeviceFragmentDensityMap2FeaturesEXT)
@@ -502,13 +285,11 @@ import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_fragment_shader_barycentric (Phys
 import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_fragment_shader_barycentric (PhysicalDeviceFragmentShaderBarycentricPropertiesKHR)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_fragment_shader_interlock (PhysicalDeviceFragmentShaderInterlockFeaturesEXT)
 import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_fragment_shading_rate (PhysicalDeviceFragmentShadingRateFeaturesKHR)
-import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_fragment_shading_rate (PhysicalDeviceFragmentShadingRateKHR)
 import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_fragment_shading_rate (PhysicalDeviceFragmentShadingRatePropertiesKHR)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_frame_boundary (PhysicalDeviceFrameBoundaryFeaturesEXT)
 import {-# SOURCE #-} Vulkan.Core14.Promoted_From_VK_KHR_global_priority (PhysicalDeviceGlobalPriorityQueryFeatures)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_graphics_pipeline_library (PhysicalDeviceGraphicsPipelineLibraryFeaturesEXT)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_graphics_pipeline_library (PhysicalDeviceGraphicsPipelineLibraryPropertiesEXT)
-import {-# SOURCE #-} Vulkan.Core11.Promoted_From_VK_KHR_device_group_creation (PhysicalDeviceGroupProperties)
 import {-# SOURCE #-} Vulkan.Core14.Promoted_From_VK_EXT_host_image_copy (PhysicalDeviceHostImageCopyFeatures)
 import {-# SOURCE #-} Vulkan.Core14.Promoted_From_VK_EXT_host_image_copy (PhysicalDeviceHostImageCopyProperties)
 import {-# SOURCE #-} Vulkan.Core12.Promoted_From_VK_EXT_host_query_reset (PhysicalDeviceHostQueryResetFeatures)
@@ -534,7 +315,6 @@ import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_maintenance7 (PhysicalDeviceLayer
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_legacy_dithering (PhysicalDeviceLegacyDitheringFeaturesEXT)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_legacy_vertex_attributes (PhysicalDeviceLegacyVertexAttributesFeaturesEXT)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_legacy_vertex_attributes (PhysicalDeviceLegacyVertexAttributesPropertiesEXT)
-import {-# SOURCE #-} Vulkan.Core10.DeviceInitialization (PhysicalDeviceLimits)
 import {-# SOURCE #-} Vulkan.Core14.Promoted_From_VK_KHR_line_rasterization (PhysicalDeviceLineRasterizationFeatures)
 import {-# SOURCE #-} Vulkan.Core14.Promoted_From_VK_KHR_line_rasterization (PhysicalDeviceLineRasterizationProperties)
 import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_maintenance10 (PhysicalDeviceMaintenance10FeaturesKHR)
@@ -558,7 +338,6 @@ import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_memory_budget (PhysicalDeviceMemo
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_memory_decompression (PhysicalDeviceMemoryDecompressionFeaturesEXT)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_memory_decompression (PhysicalDeviceMemoryDecompressionPropertiesEXT)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_memory_priority (PhysicalDeviceMemoryPriorityFeaturesEXT)
-import {-# SOURCE #-} Vulkan.Core10.DeviceInitialization (PhysicalDeviceMemoryProperties)
 import {-# SOURCE #-} Vulkan.Core11.Promoted_From_VK_KHR_get_physical_device_properties2 (PhysicalDeviceMemoryProperties2)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_mesh_shader (PhysicalDeviceMeshShaderFeaturesEXT)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_mesh_shader (PhysicalDeviceMeshShaderPropertiesEXT)
@@ -602,7 +381,6 @@ import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_primitive_restart_index (Physical
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_primitive_topology_list_restart (PhysicalDevicePrimitiveTopologyListRestartFeaturesEXT)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_primitives_generated_query (PhysicalDevicePrimitivesGeneratedQueryFeaturesEXT)
 import {-# SOURCE #-} Vulkan.Core13.Promoted_From_VK_EXT_private_data (PhysicalDevicePrivateDataFeatures)
-import {-# SOURCE #-} Vulkan.Core10.DeviceInitialization (PhysicalDeviceProperties)
 import {-# SOURCE #-} Vulkan.Core11.Promoted_From_VK_KHR_get_physical_device_properties2 (PhysicalDeviceProperties2)
 import {-# SOURCE #-} Vulkan.Core11.Originally_Based_On_VK_KHR_protected_memory (PhysicalDeviceProtectedMemoryFeatures)
 import {-# SOURCE #-} Vulkan.Core11.Originally_Based_On_VK_KHR_protected_memory (PhysicalDeviceProtectedMemoryProperties)
@@ -667,7 +445,6 @@ import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_shader_tile_image (PhysicalDevice
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_shader_uniform_buffer_unsized_array (PhysicalDeviceShaderUniformBufferUnsizedArrayFeaturesEXT)
 import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_shader_untyped_pointers (PhysicalDeviceShaderUntypedPointersFeaturesKHR)
 import {-# SOURCE #-} Vulkan.Core11.Promoted_From_VK_KHR_get_physical_device_properties2 (PhysicalDeviceSparseImageFormatInfo2)
-import {-# SOURCE #-} Vulkan.Core10.DeviceInitialization (PhysicalDeviceSparseProperties)
 import {-# SOURCE #-} Vulkan.Core11.Originally_Based_On_VK_KHR_subgroup (PhysicalDeviceSubgroupProperties)
 import {-# SOURCE #-} Vulkan.Core13.Promoted_From_VK_EXT_subgroup_size_control (PhysicalDeviceSubgroupSizeControlFeatures)
 import {-# SOURCE #-} Vulkan.Core13.Promoted_From_VK_EXT_subgroup_size_control (PhysicalDeviceSubgroupSizeControlProperties)
@@ -681,7 +458,6 @@ import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_texture_compression_astc_3d (Phys
 import {-# SOURCE #-} Vulkan.Core13.Promoted_From_VK_EXT_texture_compression_astc_hdr (PhysicalDeviceTextureCompressionASTCHDRFeatures)
 import {-# SOURCE #-} Vulkan.Core12.Promoted_From_VK_KHR_timeline_semaphore (PhysicalDeviceTimelineSemaphoreFeatures)
 import {-# SOURCE #-} Vulkan.Core12.Promoted_From_VK_KHR_timeline_semaphore (PhysicalDeviceTimelineSemaphoreProperties)
-import {-# SOURCE #-} Vulkan.Core13.Promoted_From_VK_EXT_tooling_info (PhysicalDeviceToolProperties)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_transform_feedback (PhysicalDeviceTransformFeedbackFeaturesEXT)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_transform_feedback (PhysicalDeviceTransformFeedbackPropertiesEXT)
 import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_unified_image_layouts (PhysicalDeviceUnifiedImageLayoutsFeaturesKHR)
@@ -706,37 +482,17 @@ import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_ycbcr_2plane_444_formats (Physica
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_ycbcr_image_arrays (PhysicalDeviceYcbcrImageArraysFeaturesEXT)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_zero_initialize_device_memory (PhysicalDeviceZeroInitializeDeviceMemoryFeaturesEXT)
 import {-# SOURCE #-} Vulkan.Core13.Promoted_From_VK_KHR_zero_initialize_workgroup_memory (PhysicalDeviceZeroInitializeWorkgroupMemoryFeatures)
-import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_pipeline_binary (PipelineBinaryCreateInfoKHR)
-import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_pipeline_binary (PipelineBinaryDataInfoKHR)
-import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_pipeline_binary (PipelineBinaryDataKHR)
-import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_pipeline_binary (PipelineBinaryHandlesInfoKHR)
 import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_pipeline_binary (PipelineBinaryInfoKHR)
-import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_pipeline_binary (PipelineBinaryKeyKHR)
-import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_pipeline_binary (PipelineBinaryKeysAndDataKHR)
-import {-# SOURCE #-} Vulkan.Core10.PipelineCache (PipelineCacheCreateInfo)
-import {-# SOURCE #-} Vulkan.Core10.OtherTypes (PipelineCacheHeaderVersionOne)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_blend_operation_advanced (PipelineColorBlendAdvancedStateCreateInfoEXT)
-import {-# SOURCE #-} Vulkan.Core10.GraphicsPipeline (PipelineColorBlendAttachmentState)
 import {-# SOURCE #-} Vulkan.Core10.GraphicsPipeline (PipelineColorBlendStateCreateInfo)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_color_write_enable (PipelineColorWriteCreateInfoEXT)
 import {-# SOURCE #-} Vulkan.Core14.Promoted_From_VK_KHR_maintenance5 (PipelineCreateFlags2CreateInfo)
-import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_pipeline_binary (PipelineCreateInfoKHR)
-import {-# SOURCE #-} Vulkan.Core13.Promoted_From_VK_EXT_pipeline_creation_feedback (PipelineCreationFeedback)
 import {-# SOURCE #-} Vulkan.Core13.Promoted_From_VK_EXT_pipeline_creation_feedback (PipelineCreationFeedbackCreateInfo)
-import {-# SOURCE #-} Vulkan.Core10.GraphicsPipeline (PipelineDepthStencilStateCreateInfo)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_discard_rectangles (PipelineDiscardRectangleStateCreateInfoEXT)
-import {-# SOURCE #-} Vulkan.Core10.GraphicsPipeline (PipelineDynamicStateCreateInfo)
-import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_pipeline_executable_properties (PipelineExecutableInfoKHR)
-import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_pipeline_executable_properties (PipelineExecutableInternalRepresentationKHR)
-import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_pipeline_executable_properties (PipelineExecutablePropertiesKHR)
-import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_pipeline_executable_properties (PipelineExecutableStatisticKHR)
 import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_fragment_shading_rate (PipelineFragmentShadingRateStateCreateInfoKHR)
-import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_pipeline_executable_properties (PipelineInfoKHR)
-import {-# SOURCE #-} Vulkan.Core10.GraphicsPipeline (PipelineInputAssemblyStateCreateInfo)
 import {-# SOURCE #-} Vulkan.Core10.PipelineLayout (PipelineLayoutCreateInfo)
 import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_pipeline_library (PipelineLibraryCreateInfoKHR)
 import {-# SOURCE #-} Vulkan.Core10.GraphicsPipeline (PipelineMultisampleStateCreateInfo)
-import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_pipeline_properties (PipelinePropertiesIdentifierEXT)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_conservative_rasterization (PipelineRasterizationConservativeStateCreateInfoEXT)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_depth_clip_enable (PipelineRasterizationDepthClipStateCreateInfoEXT)
 import {-# SOURCE #-} Vulkan.Core14.Promoted_From_VK_KHR_line_rasterization (PipelineRasterizationLineStateCreateInfo)
@@ -759,18 +515,11 @@ import {-# SOURCE #-} Vulkan.Core10.GraphicsPipeline (PipelineViewportStateCreat
 import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_present_id2 (PresentId2KHR)
 import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_present_id (PresentIdKHR)
 import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_swapchain (PresentInfoKHR)
-import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_incremental_present (PresentRegionKHR)
 import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_incremental_present (PresentRegionsKHR)
-import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_present_timing (PresentStageTimeEXT)
-import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_present_timing (PresentTimingInfoEXT)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_present_timing (PresentTimingSurfaceCapabilitiesEXT)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_present_timing (PresentTimingsInfoEXT)
-import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_present_wait2 (PresentWait2InfoKHR)
-import {-# SOURCE #-} Vulkan.Core13.Promoted_From_VK_EXT_private_data (PrivateDataSlotCreateInfo)
 import {-# SOURCE #-} Vulkan.Core11.Originally_Based_On_VK_KHR_protected_memory (ProtectedSubmitInfo)
-import {-# SOURCE #-} Vulkan.Core10.PipelineLayout (PushConstantRange)
 import {-# SOURCE #-} Vulkan.Core14.Promoted_From_VK_KHR_maintenance6 (PushConstantsInfo)
-import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_descriptor_heap (PushDataInfoEXT)
 import {-# SOURCE #-} Vulkan.Core14.Promoted_From_VK_KHR_maintenance6 (PushDescriptorSetInfo)
 import {-# SOURCE #-} Vulkan.Core14.Promoted_From_VK_KHR_maintenance6 (PushDescriptorSetWithTemplateInfo)
 import {-# SOURCE #-} Vulkan.Core10.Query (QueryPoolCreateInfo)
@@ -778,30 +527,20 @@ import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_performance_query (QueryPoolPerfo
 import {-# SOURCE #-} Vulkan.Core14.Promoted_From_VK_KHR_global_priority (QueueFamilyGlobalPriorityProperties)
 import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_maintenance11 (QueueFamilyOptimalImageTransferGranularityPropertiesKHR)
 import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_maintenance9 (QueueFamilyOwnershipTransferPropertiesKHR)
-import {-# SOURCE #-} Vulkan.Core10.DeviceInitialization (QueueFamilyProperties)
 import {-# SOURCE #-} Vulkan.Core11.Promoted_From_VK_KHR_get_physical_device_properties2 (QueueFamilyProperties2)
 import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_ray_tracing_pipeline (RayTracingPipelineCreateInfoKHR)
-import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_ray_tracing_pipeline (RayTracingPipelineInterfaceCreateInfoKHR)
-import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_ray_tracing_pipeline (RayTracingShaderGroupCreateInfoKHR)
-import {-# SOURCE #-} Vulkan.Core10.FundamentalTypes (Rect2D)
-import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_incremental_present (RectLayerKHR)
-import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_pipeline_binary (ReleaseCapturedPipelineDataInfoKHR)
-import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_swapchain_maintenance1 (ReleaseSwapchainImagesInfoKHR)
 import {-# SOURCE #-} Vulkan.Core12.Promoted_From_VK_KHR_imageless_framebuffer (RenderPassAttachmentBeginInfo)
 import {-# SOURCE #-} Vulkan.Core10.CommandBufferBuilding (RenderPassBeginInfo)
 import {-# SOURCE #-} Vulkan.Core10.Pass (RenderPassCreateInfo)
 import {-# SOURCE #-} Vulkan.Core12.Promoted_From_VK_KHR_create_renderpass2 (RenderPassCreateInfo2)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_subpass_merge_feedback (RenderPassCreationControlEXT)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_subpass_merge_feedback (RenderPassCreationFeedbackCreateInfoEXT)
-import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_subpass_merge_feedback (RenderPassCreationFeedbackInfoEXT)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_fragment_density_map (RenderPassFragmentDensityMapCreateInfoEXT)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_fragment_density_map_offset (RenderPassFragmentDensityMapOffsetEndInfoEXT)
 import {-# SOURCE #-} Vulkan.Core11.Promoted_From_VK_KHR_maintenance2 (RenderPassInputAttachmentAspectCreateInfo)
 import {-# SOURCE #-} Vulkan.Core11.Promoted_From_VK_KHR_multiview (RenderPassMultiviewCreateInfo)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_sample_locations (RenderPassSampleLocationsBeginInfoEXT)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_subpass_merge_feedback (RenderPassSubpassFeedbackCreateInfoEXT)
-import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_subpass_merge_feedback (RenderPassSubpassFeedbackInfoEXT)
-import {-# SOURCE #-} Vulkan.Core14.Promoted_From_VK_KHR_maintenance5 (RenderingAreaInfo)
 import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_maintenance10 (RenderingAttachmentFlagsInfoKHR)
 import {-# SOURCE #-} Vulkan.Core13.Promoted_From_VK_KHR_dynamic_rendering (RenderingAttachmentInfo)
 import {-# SOURCE #-} Vulkan.Core14.Promoted_From_VK_KHR_dynamic_rendering_local_read (RenderingAttachmentLocationInfo)
@@ -813,71 +552,40 @@ import {-# SOURCE #-} Vulkan.Core14.Promoted_From_VK_KHR_dynamic_rendering_local
 import {-# SOURCE #-} Vulkan.Core13.Promoted_From_VK_KHR_copy_commands2 (ResolveImageInfo2)
 import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_maintenance10 (ResolveImageModeInfoKHR)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_descriptor_heap (ResourceDescriptorInfoEXT)
-import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_sample_locations (SampleLocationEXT)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_sample_locations (SampleLocationsInfoEXT)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_border_color_swizzle (SamplerBorderColorComponentMappingCreateInfoEXT)
-import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_descriptor_buffer (SamplerCaptureDescriptorDataInfoEXT)
 import {-# SOURCE #-} Vulkan.Core10.Sampler (SamplerCreateInfo)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_custom_border_color (SamplerCustomBorderColorCreateInfoEXT)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_descriptor_heap (SamplerCustomBorderColorIndexCreateInfoEXT)
 import {-# SOURCE #-} Vulkan.Core12.Promoted_From_VK_EXT_sampler_filter_minmax (SamplerReductionModeCreateInfo)
-import {-# SOURCE #-} Vulkan.Core11.Promoted_From_VK_KHR_sampler_ycbcr_conversion (SamplerYcbcrConversionCreateInfo)
 import {-# SOURCE #-} Vulkan.Core11.Promoted_From_VK_KHR_sampler_ycbcr_conversion (SamplerYcbcrConversionImageFormatProperties)
 import {-# SOURCE #-} Vulkan.Core11.Promoted_From_VK_KHR_sampler_ycbcr_conversion (SamplerYcbcrConversionInfo)
 import {-# SOURCE #-} Vulkan.Core10.QueueSemaphore (SemaphoreCreateInfo)
-import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_external_semaphore_fd (SemaphoreGetFdInfoKHR)
-import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_external_semaphore_win32 (SemaphoreGetWin32HandleInfoKHR)
-import {-# SOURCE #-} Vulkan.Core12.Promoted_From_VK_KHR_timeline_semaphore (SemaphoreSignalInfo)
-import {-# SOURCE #-} Vulkan.Core13.Promoted_From_VK_KHR_synchronization2 (SemaphoreSubmitInfo)
 import {-# SOURCE #-} Vulkan.Core12.Promoted_From_VK_KHR_timeline_semaphore (SemaphoreTypeCreateInfo)
-import {-# SOURCE #-} Vulkan.Core12.Promoted_From_VK_KHR_timeline_semaphore (SemaphoreWaitInfo)
 import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_maintenance6 (SetDescriptorBufferOffsetsInfoEXT)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_shader_object (ShaderCreateInfoEXT)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_descriptor_heap (ShaderDescriptorSetAndBindingMappingInfoEXT)
 import {-# SOURCE #-} Vulkan.Core10.Shader (ShaderModuleCreateInfo)
-import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_shader_module_identifier (ShaderModuleIdentifierEXT)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_validation_cache (ShaderModuleValidationCacheCreateInfoEXT)
 import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_extended_flags (SharedPresentSurfaceCapabilities2KHR)
 import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_shared_presentable_image (SharedPresentSurfaceCapabilitiesKHR)
-import {-# SOURCE #-} Vulkan.Core10.SparseResourceMemoryManagement (SparseBufferMemoryBindInfo)
-import {-# SOURCE #-} Vulkan.Core10.SparseResourceMemoryManagement (SparseImageFormatProperties)
-import {-# SOURCE #-} Vulkan.Core11.Promoted_From_VK_KHR_get_physical_device_properties2 (SparseImageFormatProperties2)
-import {-# SOURCE #-} Vulkan.Core10.SparseResourceMemoryManagement (SparseImageMemoryBind)
-import {-# SOURCE #-} Vulkan.Core10.SparseResourceMemoryManagement (SparseImageMemoryBindInfo)
-import {-# SOURCE #-} Vulkan.Core10.SparseResourceMemoryManagement (SparseImageMemoryRequirements)
-import {-# SOURCE #-} Vulkan.Core11.Promoted_From_VK_KHR_get_memory_requirements2 (SparseImageMemoryRequirements2)
-import {-# SOURCE #-} Vulkan.Core10.SparseResourceMemoryManagement (SparseImageOpaqueMemoryBindInfo)
-import {-# SOURCE #-} Vulkan.Core10.SparseResourceMemoryManagement (SparseMemoryBind)
-import {-# SOURCE #-} Vulkan.Core10.ComputePipeline (SpecializationInfo)
-import {-# SOURCE #-} Vulkan.Core10.ComputePipeline (SpecializationMapEntry)
-import {-# SOURCE #-} Vulkan.Core10.GraphicsPipeline (StencilOpState)
-import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_device_address_commands (StridedDeviceAddressRangeKHR)
-import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_ray_tracing_pipeline (StridedDeviceAddressRegionKHR)
 import Vulkan.Core10.Enums.StructureType (StructureType)
 import Vulkan.Core10.Enums.StructureType (StructureType(..))
 import {-# SOURCE #-} Vulkan.Core10.Queue (SubmitInfo)
 import {-# SOURCE #-} Vulkan.Core13.Promoted_From_VK_KHR_synchronization2 (SubmitInfo2)
-import {-# SOURCE #-} Vulkan.Core12.Promoted_From_VK_KHR_create_renderpass2 (SubpassBeginInfo)
-import {-# SOURCE #-} Vulkan.Core10.Pass (SubpassDependency)
 import {-# SOURCE #-} Vulkan.Core12.Promoted_From_VK_KHR_create_renderpass2 (SubpassDependency2)
-import {-# SOURCE #-} Vulkan.Core10.Pass (SubpassDescription)
 import {-# SOURCE #-} Vulkan.Core12.Promoted_From_VK_KHR_create_renderpass2 (SubpassDescription2)
 import {-# SOURCE #-} Vulkan.Core12.Promoted_From_VK_KHR_depth_stencil_resolve (SubpassDescriptionDepthStencilResolve)
 import {-# SOURCE #-} Vulkan.Core12.Promoted_From_VK_KHR_create_renderpass2 (SubpassEndInfo)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_multisampled_render_to_single_sampled (SubpassResolvePerformanceQueryEXT)
-import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_sample_locations (SubpassSampleLocationsEXT)
 import {-# SOURCE #-} Vulkan.Core14.Promoted_From_VK_EXT_host_image_copy (SubresourceHostMemcpySize)
-import {-# SOURCE #-} Vulkan.Core10.Image (SubresourceLayout)
 import {-# SOURCE #-} Vulkan.Core14.Promoted_From_VK_KHR_maintenance5 (SubresourceLayout2)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_descriptor_heap (SubsampledImageFormatPropertiesEXT)
-import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_display_surface_counter (SurfaceCapabilities2EXT)
 import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_get_surface_capabilities2 (SurfaceCapabilities2KHR)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_full_screen_exclusive (SurfaceCapabilitiesFullScreenExclusiveEXT)
-import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_surface (SurfaceCapabilitiesKHR)
 import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_present_id2 (SurfaceCapabilitiesPresentId2KHR)
 import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_present_wait2 (SurfaceCapabilitiesPresentWait2KHR)
 import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_get_surface_capabilities2 (SurfaceFormat2KHR)
-import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_surface (SurfaceFormatKHR)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_full_screen_exclusive (SurfaceFullScreenExclusiveInfoEXT)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_full_screen_exclusive (SurfaceFullScreenExclusiveWin32InfoEXT)
 import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_surface_maintenance1 (SurfacePresentModeCompatibilityKHR)
@@ -892,34 +600,14 @@ import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_swapchain_maintenance1 (Swapchain
 import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_swapchain_maintenance1 (SwapchainPresentModeInfoKHR)
 import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_swapchain_maintenance1 (SwapchainPresentModesCreateInfoKHR)
 import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_swapchain_maintenance1 (SwapchainPresentScalingCreateInfoKHR)
-import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_present_timing (SwapchainTimeDomainPropertiesEXT)
-import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_present_timing (SwapchainTimingPropertiesEXT)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_descriptor_heap (TensorViewCreateInfoARM)
-import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_descriptor_heap (TexelBufferDescriptorInfoEXT)
 import {-# SOURCE #-} Vulkan.Core12.Promoted_From_VK_KHR_timeline_semaphore (TimelineSemaphoreSubmitInfo)
-import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_ray_tracing_maintenance1 (TraceRaysIndirectCommand2KHR)
-import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_ray_tracing_pipeline (TraceRaysIndirectCommandKHR)
-import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_acceleration_structure (TransformMatrixKHR)
-import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_validation_cache (ValidationCacheCreateInfoEXT)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_validation_features (ValidationFeaturesEXT)
 import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_validation_flags (ValidationFlagsEXT)
-import {-# SOURCE #-} Vulkan.Core10.GraphicsPipeline (VertexInputAttributeDescription)
-import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_vertex_input_dynamic_state (VertexInputAttributeDescription2EXT)
-import {-# SOURCE #-} Vulkan.Core10.GraphicsPipeline (VertexInputBindingDescription)
-import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_vertex_input_dynamic_state (VertexInputBindingDescription2EXT)
-import {-# SOURCE #-} Vulkan.Core14.Promoted_From_VK_KHR_vertex_attribute_divisor (VertexInputBindingDivisorDescription)
-import {-# SOURCE #-} Vulkan.Core10.GraphicsPipeline (Viewport)
-import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_wayland_surface (WaylandSurfaceCreateInfoKHR)
 import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_win32_keyed_mutex (Win32KeyedMutexAcquireReleaseInfoKHR)
-import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_win32_surface (Win32SurfaceCreateInfoKHR)
 import {-# SOURCE #-} Vulkan.Core10.DescriptorSet (WriteDescriptorSet)
 import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_acceleration_structure (WriteDescriptorSetAccelerationStructureKHR)
 import {-# SOURCE #-} Vulkan.Core13.Promoted_From_VK_EXT_inline_uniform_block (WriteDescriptorSetInlineUniformBlock)
-import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_device_generated_commands (WriteIndirectExecutionSetPipelineEXT)
-import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_device_generated_commands (WriteIndirectExecutionSetShaderEXT)
-import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_hdr_metadata (XYColorEXT)
-import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_xcb_surface (XcbSurfaceCreateInfoKHR)
-import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_xlib_surface (XlibSurfaceCreateInfoKHR)
 -- | VkBaseOutStructure - Base structure for a read-only pointer chain
 --
 -- = Description
@@ -1032,735 +720,738 @@ instance Zero BaseInStructure where
            zero
 
 
-type family Extends (a :: [Type] -> Type) (b :: Type) :: Constraint where
-  Extends AccelerationStructureCreateInfo2KHR OpaqueCaptureDescriptorDataCreateInfoEXT = ()
-  Extends AccelerationStructureCreateInfoKHR OpaqueCaptureDescriptorDataCreateInfoEXT = ()
-  Extends AccelerationStructureGeometryKHR AccelerationStructureGeometryMicromapDataKHR = ()
-  Extends AccelerationStructureGeometryTrianglesDataKHR AccelerationStructureTrianglesOpacityMicromapKHR = ()
-  Extends AccelerationStructureGeometryTrianglesDataKHR AccelerationStructureTrianglesOpacityMicromapEXT = ()
-  Extends AttachmentDescription2 AttachmentDescriptionStencilLayout = ()
-  Extends AttachmentReference2 AttachmentReferenceStencilLayout = ()
-  Extends BindBufferMemoryInfo BindBufferMemoryDeviceGroupInfo = ()
-  Extends BindBufferMemoryInfo BindMemoryStatus = ()
-  Extends BindDescriptorBufferEmbeddedSamplersInfoEXT PipelineLayoutCreateInfo = ()
-  Extends BindDescriptorSetsInfo PipelineLayoutCreateInfo = ()
-  Extends BindImageMemoryInfo BindImageMemoryDeviceGroupInfo = ()
-  Extends BindImageMemoryInfo BindImageMemorySwapchainInfoKHR = ()
-  Extends BindImageMemoryInfo BindImagePlaneMemoryInfo = ()
-  Extends BindImageMemoryInfo BindMemoryStatus = ()
-  Extends BindSparseInfo DeviceGroupBindSparseInfo = ()
-  Extends BindSparseInfo TimelineSemaphoreSubmitInfo = ()
-  Extends BindSparseInfo FrameBoundaryEXT = ()
-  Extends BufferCreateInfo BufferUsageFlags2CreateInfo = ()
-  Extends BufferCreateInfo ExternalMemoryBufferCreateInfo = ()
-  Extends BufferCreateInfo BufferOpaqueCaptureAddressCreateInfo = ()
-  Extends BufferCreateInfo BufferDeviceAddressCreateInfoEXT = ()
-  Extends BufferCreateInfo OpaqueCaptureDescriptorDataCreateInfoEXT = ()
-  Extends BufferMemoryBarrier ExternalMemoryAcquireUnmodifiedEXT = ()
-  Extends BufferMemoryBarrier2 MemoryBarrierAccessFlags3KHR = ()
-  Extends BufferMemoryBarrier2 ExternalMemoryAcquireUnmodifiedEXT = ()
-  Extends BufferViewCreateInfo BufferUsageFlags2CreateInfo = ()
-  Extends BufferViewCreateInfo ExportMetalObjectCreateInfoEXT = ()
-  Extends CalibratedTimestampInfoKHR SwapchainCalibratedTimestampInfoEXT = ()
-  Extends CommandBufferBeginInfo DeviceGroupCommandBufferBeginInfo = ()
-  Extends CommandBufferInheritanceInfo CommandBufferInheritanceConditionalRenderingInfoEXT = ()
-  Extends CommandBufferInheritanceInfo CustomResolveCreateInfoEXT = ()
-  Extends CommandBufferInheritanceInfo CommandBufferInheritanceRenderingInfo = ()
-  Extends CommandBufferInheritanceInfo RenderingAttachmentLocationInfo = ()
-  Extends CommandBufferInheritanceInfo RenderingInputAttachmentIndexInfo = ()
-  Extends CommandBufferInheritanceInfo CommandBufferInheritanceDescriptorHeapInfoEXT = ()
-  Extends ComputePipelineCreateInfo PipelineCreateFlags2CreateInfo = ()
-  Extends ComputePipelineCreateInfo PipelineBinaryInfoKHR = ()
-  Extends ComputePipelineCreateInfo ValidationFeaturesEXT = ()
-  Extends ComputePipelineCreateInfo PipelineCreationFeedbackCreateInfo = ()
-  Extends ComputePipelineCreateInfo PipelineRobustnessCreateInfo = ()
-  Extends DebugUtilsMessengerCallbackDataEXT DeviceAddressBindingCallbackDataEXT = ()
-  Extends DependencyInfo (MemoryRangeBarriersInfoKHR '[]) = ()
-  Extends DepthBiasInfoEXT DepthBiasRepresentationInfoEXT = ()
-  Extends DescriptorBufferBindingInfoEXT BufferUsageFlags2CreateInfo = ()
-  Extends DescriptorBufferBindingInfoEXT DescriptorBufferBindingPushDescriptorBufferHandleEXT = ()
-  Extends DescriptorPoolCreateInfo DescriptorPoolInlineUniformBlockCreateInfo = ()
-  Extends DescriptorPoolCreateInfo MutableDescriptorTypeCreateInfoEXT = ()
-  Extends DescriptorSetAllocateInfo DescriptorSetVariableDescriptorCountAllocateInfo = ()
-  Extends DescriptorSetLayoutCreateInfo DescriptorSetLayoutBindingFlagsCreateInfo = ()
-  Extends DescriptorSetLayoutCreateInfo MutableDescriptorTypeCreateInfoEXT = ()
-  Extends DescriptorSetLayoutSupport DescriptorSetVariableDescriptorCountLayoutSupport = ()
-  Extends DeviceCreateInfo DevicePrivateDataCreateInfo = ()
-  Extends DeviceCreateInfo PhysicalDevicePrivateDataFeatures = ()
-  Extends DeviceCreateInfo (PhysicalDeviceFeatures2 '[]) = ()
-  Extends DeviceCreateInfo PhysicalDeviceVariablePointersFeatures = ()
-  Extends DeviceCreateInfo PhysicalDeviceMultiviewFeatures = ()
-  Extends DeviceCreateInfo DeviceGroupDeviceCreateInfo = ()
-  Extends DeviceCreateInfo PhysicalDevicePresentIdFeaturesKHR = ()
-  Extends DeviceCreateInfo PhysicalDevicePresentId2FeaturesKHR = ()
-  Extends DeviceCreateInfo PhysicalDevicePresentWaitFeaturesKHR = ()
-  Extends DeviceCreateInfo PhysicalDevicePresentWait2FeaturesKHR = ()
-  Extends DeviceCreateInfo PhysicalDevicePresentTimingFeaturesEXT = ()
-  Extends DeviceCreateInfo PhysicalDevice16BitStorageFeatures = ()
-  Extends DeviceCreateInfo PhysicalDeviceShaderSubgroupExtendedTypesFeatures = ()
-  Extends DeviceCreateInfo PhysicalDeviceSamplerYcbcrConversionFeatures = ()
-  Extends DeviceCreateInfo PhysicalDeviceProtectedMemoryFeatures = ()
-  Extends DeviceCreateInfo PhysicalDeviceBlendOperationAdvancedFeaturesEXT = ()
-  Extends DeviceCreateInfo PhysicalDeviceMultiDrawFeaturesEXT = ()
-  Extends DeviceCreateInfo PhysicalDeviceInlineUniformBlockFeatures = ()
-  Extends DeviceCreateInfo PhysicalDeviceMaintenance4Features = ()
-  Extends DeviceCreateInfo PhysicalDeviceMaintenance5Features = ()
-  Extends DeviceCreateInfo PhysicalDeviceMaintenance6Features = ()
-  Extends DeviceCreateInfo PhysicalDeviceMaintenance7FeaturesKHR = ()
-  Extends DeviceCreateInfo PhysicalDeviceMaintenance8FeaturesKHR = ()
-  Extends DeviceCreateInfo PhysicalDeviceMaintenance9FeaturesKHR = ()
-  Extends DeviceCreateInfo PhysicalDeviceMaintenance11FeaturesKHR = ()
-  Extends DeviceCreateInfo PhysicalDeviceMaintenance10FeaturesKHR = ()
-  Extends DeviceCreateInfo PhysicalDeviceShaderDrawParametersFeatures = ()
-  Extends DeviceCreateInfo PhysicalDeviceShaderFloat16Int8Features = ()
-  Extends DeviceCreateInfo PhysicalDeviceHostQueryResetFeatures = ()
-  Extends DeviceCreateInfo PhysicalDeviceGlobalPriorityQueryFeatures = ()
-  Extends DeviceCreateInfo PhysicalDeviceDeviceMemoryReportFeaturesEXT = ()
-  Extends DeviceCreateInfo DeviceDeviceMemoryReportCreateInfoEXT = ()
-  Extends DeviceCreateInfo PhysicalDeviceDescriptorIndexingFeatures = ()
-  Extends DeviceCreateInfo PhysicalDeviceTimelineSemaphoreFeatures = ()
-  Extends DeviceCreateInfo PhysicalDevice8BitStorageFeatures = ()
-  Extends DeviceCreateInfo PhysicalDeviceConditionalRenderingFeaturesEXT = ()
-  Extends DeviceCreateInfo PhysicalDeviceVulkanMemoryModelFeatures = ()
-  Extends DeviceCreateInfo PhysicalDeviceShaderAtomicInt64Features = ()
-  Extends DeviceCreateInfo PhysicalDeviceShaderAtomicFloatFeaturesEXT = ()
-  Extends DeviceCreateInfo PhysicalDeviceShaderAtomicFloat2FeaturesEXT = ()
-  Extends DeviceCreateInfo PhysicalDeviceVertexAttributeDivisorFeatures = ()
-  Extends DeviceCreateInfo PhysicalDeviceASTCDecodeFeaturesEXT = ()
-  Extends DeviceCreateInfo PhysicalDeviceTransformFeedbackFeaturesEXT = ()
-  Extends DeviceCreateInfo PhysicalDeviceComputeShaderDerivativesFeaturesKHR = ()
-  Extends DeviceCreateInfo PhysicalDeviceCopyMemoryIndirectFeaturesKHR = ()
-  Extends DeviceCreateInfo PhysicalDeviceMemoryDecompressionFeaturesEXT = ()
-  Extends DeviceCreateInfo PhysicalDeviceMeshShaderFeaturesEXT = ()
-  Extends DeviceCreateInfo PhysicalDeviceAccelerationStructureFeaturesKHR = ()
-  Extends DeviceCreateInfo PhysicalDeviceRayTracingPipelineFeaturesKHR = ()
-  Extends DeviceCreateInfo PhysicalDeviceRayQueryFeaturesKHR = ()
-  Extends DeviceCreateInfo PhysicalDeviceRayTracingMaintenance1FeaturesKHR = ()
-  Extends DeviceCreateInfo PhysicalDeviceFragmentDensityMapFeaturesEXT = ()
-  Extends DeviceCreateInfo PhysicalDeviceFragmentDensityMap2FeaturesEXT = ()
-  Extends DeviceCreateInfo PhysicalDeviceFragmentDensityMapOffsetFeaturesEXT = ()
-  Extends DeviceCreateInfo PhysicalDeviceScalarBlockLayoutFeatures = ()
-  Extends DeviceCreateInfo PhysicalDeviceUniformBufferStandardLayoutFeatures = ()
-  Extends DeviceCreateInfo PhysicalDeviceDepthClipEnableFeaturesEXT = ()
-  Extends DeviceCreateInfo PhysicalDeviceMemoryPriorityFeaturesEXT = ()
-  Extends DeviceCreateInfo PhysicalDevicePageableDeviceLocalMemoryFeaturesEXT = ()
-  Extends DeviceCreateInfo PhysicalDeviceBufferDeviceAddressFeatures = ()
-  Extends DeviceCreateInfo PhysicalDeviceBufferDeviceAddressFeaturesEXT = ()
-  Extends DeviceCreateInfo PhysicalDeviceImagelessFramebufferFeatures = ()
-  Extends DeviceCreateInfo PhysicalDeviceTextureCompressionASTCHDRFeatures = ()
-  Extends DeviceCreateInfo PhysicalDeviceYcbcrImageArraysFeaturesEXT = ()
-  Extends DeviceCreateInfo PhysicalDevicePerformanceQueryFeaturesKHR = ()
-  Extends DeviceCreateInfo PhysicalDeviceShaderClockFeaturesKHR = ()
-  Extends DeviceCreateInfo PhysicalDeviceIndexTypeUint8Features = ()
-  Extends DeviceCreateInfo PhysicalDeviceFragmentShaderInterlockFeaturesEXT = ()
-  Extends DeviceCreateInfo PhysicalDeviceSeparateDepthStencilLayoutsFeatures = ()
-  Extends DeviceCreateInfo PhysicalDevicePrimitiveTopologyListRestartFeaturesEXT = ()
-  Extends DeviceCreateInfo PhysicalDevicePipelineExecutablePropertiesFeaturesKHR = ()
-  Extends DeviceCreateInfo PhysicalDeviceShaderDemoteToHelperInvocationFeatures = ()
-  Extends DeviceCreateInfo PhysicalDeviceTexelBufferAlignmentFeaturesEXT = ()
-  Extends DeviceCreateInfo PhysicalDeviceSubgroupSizeControlFeatures = ()
-  Extends DeviceCreateInfo PhysicalDeviceLineRasterizationFeatures = ()
-  Extends DeviceCreateInfo PhysicalDevicePipelineCreationCacheControlFeatures = ()
-  Extends DeviceCreateInfo PhysicalDeviceVulkan11Features = ()
-  Extends DeviceCreateInfo PhysicalDeviceVulkan12Features = ()
-  Extends DeviceCreateInfo PhysicalDeviceVulkan13Features = ()
-  Extends DeviceCreateInfo PhysicalDeviceVulkan14Features = ()
-  Extends DeviceCreateInfo PhysicalDeviceCustomBorderColorFeaturesEXT = ()
-  Extends DeviceCreateInfo PhysicalDeviceBorderColorSwizzleFeaturesEXT = ()
-  Extends DeviceCreateInfo PhysicalDeviceExtendedDynamicStateFeaturesEXT = ()
-  Extends DeviceCreateInfo PhysicalDeviceExtendedDynamicState2FeaturesEXT = ()
-  Extends DeviceCreateInfo PhysicalDeviceExtendedDynamicState3FeaturesEXT = ()
-  Extends DeviceCreateInfo PhysicalDeviceExtendedFlagsFeaturesKHR = ()
-  Extends DeviceCreateInfo PhysicalDeviceZeroInitializeWorkgroupMemoryFeatures = ()
-  Extends DeviceCreateInfo PhysicalDeviceShaderSubgroupUniformControlFlowFeaturesKHR = ()
-  Extends DeviceCreateInfo PhysicalDeviceRobustness2FeaturesKHR = ()
-  Extends DeviceCreateInfo PhysicalDeviceImageRobustnessFeatures = ()
-  Extends DeviceCreateInfo PhysicalDeviceWorkgroupMemoryExplicitLayoutFeaturesKHR = ()
-  Extends DeviceCreateInfo PhysicalDevicePortabilitySubsetFeaturesKHR = ()
-  Extends DeviceCreateInfo PhysicalDevice4444FormatsFeaturesEXT = ()
-  Extends DeviceCreateInfo PhysicalDeviceShaderImageAtomicInt64FeaturesEXT = ()
-  Extends DeviceCreateInfo PhysicalDeviceFragmentShadingRateFeaturesKHR = ()
-  Extends DeviceCreateInfo PhysicalDeviceShaderTerminateInvocationFeatures = ()
-  Extends DeviceCreateInfo PhysicalDeviceImage2DViewOf3DFeaturesEXT = ()
-  Extends DeviceCreateInfo PhysicalDeviceImageSlicedViewOf3DFeaturesEXT = ()
-  Extends DeviceCreateInfo PhysicalDeviceAttachmentFeedbackLoopDynamicStateFeaturesEXT = ()
-  Extends DeviceCreateInfo PhysicalDeviceLegacyVertexAttributesFeaturesEXT = ()
-  Extends DeviceCreateInfo PhysicalDeviceMutableDescriptorTypeFeaturesEXT = ()
-  Extends DeviceCreateInfo PhysicalDeviceDepthClipControlFeaturesEXT = ()
-  Extends DeviceCreateInfo PhysicalDeviceZeroInitializeDeviceMemoryFeaturesEXT = ()
-  Extends DeviceCreateInfo PhysicalDeviceCustomResolveFeaturesEXT = ()
-  Extends DeviceCreateInfo PhysicalDeviceDeviceGeneratedCommandsFeaturesEXT = ()
-  Extends DeviceCreateInfo PhysicalDeviceDepthClampControlFeaturesEXT = ()
-  Extends DeviceCreateInfo PhysicalDeviceVertexInputDynamicStateFeaturesEXT = ()
-  Extends DeviceCreateInfo PhysicalDeviceShaderRelaxedExtendedInstructionFeaturesKHR = ()
-  Extends DeviceCreateInfo PhysicalDeviceColorWriteEnableFeaturesEXT = ()
-  Extends DeviceCreateInfo PhysicalDeviceSynchronization2Features = ()
-  Extends DeviceCreateInfo PhysicalDeviceUnifiedImageLayoutsFeaturesKHR = ()
-  Extends DeviceCreateInfo PhysicalDeviceHostImageCopyFeatures = ()
-  Extends DeviceCreateInfo PhysicalDevicePrimitivesGeneratedQueryFeaturesEXT = ()
-  Extends DeviceCreateInfo PhysicalDeviceLegacyDitheringFeaturesEXT = ()
-  Extends DeviceCreateInfo PhysicalDeviceMultisampledRenderToSingleSampledFeaturesEXT = ()
-  Extends DeviceCreateInfo PhysicalDeviceMultisampledRenderToSwapchainFeaturesEXT = ()
-  Extends DeviceCreateInfo PhysicalDevicePipelineProtectedAccessFeatures = ()
-  Extends DeviceCreateInfo PhysicalDeviceYcbcr2Plane444FormatsFeaturesEXT = ()
-  Extends DeviceCreateInfo PhysicalDeviceProvokingVertexFeaturesEXT = ()
-  Extends DeviceCreateInfo PhysicalDeviceDescriptorBufferFeaturesEXT = ()
-  Extends DeviceCreateInfo PhysicalDeviceShaderIntegerDotProductFeatures = ()
-  Extends DeviceCreateInfo PhysicalDeviceFragmentShaderBarycentricFeaturesKHR = ()
-  Extends DeviceCreateInfo PhysicalDeviceShaderFmaFeaturesKHR = ()
-  Extends DeviceCreateInfo PhysicalDeviceRGBA10X6FormatsFeaturesEXT = ()
-  Extends DeviceCreateInfo PhysicalDeviceDynamicRenderingFeatures = ()
-  Extends DeviceCreateInfo PhysicalDeviceImageViewMinLodFeaturesEXT = ()
-  Extends DeviceCreateInfo PhysicalDeviceRasterizationOrderAttachmentAccessFeaturesEXT = ()
-  Extends DeviceCreateInfo PhysicalDeviceGraphicsPipelineLibraryFeaturesEXT = ()
-  Extends DeviceCreateInfo PhysicalDevicePipelineBinaryFeaturesKHR = ()
-  Extends DeviceCreateInfo DevicePipelineBinaryInternalCacheControlKHR = ()
-  Extends DeviceCreateInfo PhysicalDeviceNestedCommandBufferFeaturesEXT = ()
-  Extends DeviceCreateInfo PhysicalDeviceShaderModuleIdentifierFeaturesEXT = ()
-  Extends DeviceCreateInfo PhysicalDeviceImageCompressionControlFeaturesEXT = ()
-  Extends DeviceCreateInfo PhysicalDeviceImageCompressionControlSwapchainFeaturesEXT = ()
-  Extends DeviceCreateInfo PhysicalDeviceSubpassMergeFeedbackFeaturesEXT = ()
-  Extends DeviceCreateInfo PhysicalDeviceOpacityMicromapFeaturesKHR = ()
-  Extends DeviceCreateInfo PhysicalDeviceOpacityMicromapFeaturesEXT = ()
-  Extends DeviceCreateInfo PhysicalDevicePipelinePropertiesFeaturesEXT = ()
-  Extends DeviceCreateInfo PhysicalDeviceNonSeamlessCubeMapFeaturesEXT = ()
-  Extends DeviceCreateInfo PhysicalDevicePipelineRobustnessFeatures = ()
-  Extends DeviceCreateInfo PhysicalDeviceAttachmentFeedbackLoopLayoutFeaturesEXT = ()
-  Extends DeviceCreateInfo PhysicalDeviceAddressBindingReportFeaturesEXT = ()
-  Extends DeviceCreateInfo PhysicalDeviceFaultFeaturesEXT = ()
-  Extends DeviceCreateInfo PhysicalDeviceFaultFeaturesKHR = ()
-  Extends DeviceCreateInfo PhysicalDevicePipelineLibraryGroupHandlesFeaturesKHR = ()
-  Extends DeviceCreateInfo PhysicalDeviceFrameBoundaryFeaturesEXT = ()
-  Extends DeviceCreateInfo PhysicalDeviceDynamicRenderingUnusedAttachmentsFeaturesEXT = ()
-  Extends DeviceCreateInfo PhysicalDeviceInternallySynchronizedQueuesFeaturesKHR = ()
-  Extends DeviceCreateInfo PhysicalDeviceSwapchainMaintenance1FeaturesKHR = ()
-  Extends DeviceCreateInfo PhysicalDeviceDepthBiasControlFeaturesEXT = ()
-  Extends DeviceCreateInfo PhysicalDeviceRayTracingInvocationReorderFeaturesEXT = ()
-  Extends DeviceCreateInfo PhysicalDeviceRayTracingPositionFetchFeaturesKHR = ()
-  Extends DeviceCreateInfo PhysicalDeviceShaderObjectFeaturesEXT = ()
-  Extends DeviceCreateInfo PhysicalDeviceShaderTileImageFeaturesEXT = ()
-  Extends DeviceCreateInfo PhysicalDeviceCooperativeMatrixFeaturesKHR = ()
-  Extends DeviceCreateInfo PhysicalDeviceShaderMaximalReconvergenceFeaturesKHR = ()
-  Extends DeviceCreateInfo PhysicalDeviceShaderSubgroupRotateFeatures = ()
-  Extends DeviceCreateInfo PhysicalDeviceShaderExpectAssumeFeatures = ()
-  Extends DeviceCreateInfo PhysicalDeviceShaderFloatControls2Features = ()
-  Extends DeviceCreateInfo PhysicalDeviceDynamicRenderingLocalReadFeatures = ()
-  Extends DeviceCreateInfo PhysicalDeviceShaderQuadControlFeaturesKHR = ()
-  Extends DeviceCreateInfo PhysicalDeviceMapMemoryPlacedFeaturesEXT = ()
-  Extends DeviceCreateInfo PhysicalDeviceShaderBfloat16FeaturesKHR = ()
-  Extends DeviceCreateInfo PhysicalDeviceShaderReplicatedCompositesFeaturesEXT = ()
-  Extends DeviceCreateInfo PhysicalDevicePresentModeFifoLatestReadyFeaturesKHR = ()
-  Extends DeviceCreateInfo PhysicalDeviceVertexAttributeRobustnessFeaturesEXT = ()
-  Extends DeviceCreateInfo PhysicalDeviceDepthClampZeroOneFeaturesKHR = ()
-  Extends DeviceCreateInfo PhysicalDeviceShaderUniformBufferUnsizedArrayFeaturesEXT = ()
-  Extends DeviceCreateInfo PhysicalDevicePrimitiveRestartIndexFeaturesEXT = ()
-  Extends DeviceCreateInfo PhysicalDeviceShaderFloat8FeaturesEXT = ()
-  Extends DeviceCreateInfo PhysicalDeviceShaderUntypedPointersFeaturesKHR = ()
-  Extends DeviceCreateInfo PhysicalDeviceShader64BitIndexingFeaturesEXT = ()
-  Extends DeviceCreateInfo PhysicalDeviceShaderLongVectorFeaturesEXT = ()
-  Extends DeviceCreateInfo PhysicalDeviceTextureCompressionASTC3DFeaturesEXT = ()
-  Extends DeviceCreateInfo PhysicalDeviceShaderSubgroupPartitionedFeaturesEXT = ()
-  Extends DeviceCreateInfo PhysicalDeviceShaderSplitBarrierFeaturesEXT = ()
-  Extends DeviceCreateInfo PhysicalDeviceDescriptorHeapFeaturesEXT = ()
-  Extends DeviceCreateInfo PhysicalDeviceDeviceAddressCommandsFeaturesKHR = ()
-  Extends DeviceCreateInfo PhysicalDeviceShaderConstantDataFeaturesKHR = ()
-  Extends DeviceCreateInfo PhysicalDeviceShaderAbortFeaturesKHR = ()
-  Extends DeviceCreateInfo PhysicalDeviceImageTilingControlFeaturesEXT = ()
-  Extends DeviceCreateInfo PhysicalDeviceShaderOCPMicroscalingTypesFeaturesEXT = ()
-  Extends DeviceCreateInfo PhysicalDeviceCooperativeMatrixMaintenance1FeaturesEXT = ()
-  Extends DeviceFaultDebugInfoKHR DeviceFaultShaderAbortMessageInfoKHR = ()
-  Extends DeviceQueueCreateInfo DeviceQueueGlobalPriorityCreateInfo = ()
-  Extends EventCreateInfo ExportMetalObjectCreateInfoEXT = ()
-  Extends EventCreateInfo ImportMetalSharedEventInfoEXT = ()
-  Extends ExportMetalObjectsInfoEXT ExportMetalDeviceInfoEXT = ()
-  Extends ExportMetalObjectsInfoEXT ExportMetalCommandQueueInfoEXT = ()
-  Extends ExportMetalObjectsInfoEXT ExportMetalBufferInfoEXT = ()
-  Extends ExportMetalObjectsInfoEXT ExportMetalTextureInfoEXT = ()
-  Extends ExportMetalObjectsInfoEXT ExportMetalIOSurfaceInfoEXT = ()
-  Extends ExportMetalObjectsInfoEXT ExportMetalSharedEventInfoEXT = ()
-  Extends FenceCreateInfo ExportFenceCreateInfo = ()
-  Extends FenceCreateInfo ExportFenceWin32HandleInfoKHR = ()
-  Extends FormatProperties2 DrmFormatModifierPropertiesListEXT = ()
-  Extends FormatProperties2 SubpassResolvePerformanceQueryEXT = ()
-  Extends FormatProperties2 FormatProperties3 = ()
-  Extends FormatProperties2 FormatProperties4KHR = ()
-  Extends FormatProperties2 DrmFormatModifierPropertiesList2EXT = ()
-  Extends FramebufferAttachmentImageInfo ImageCreateFlags2CreateInfoKHR = ()
-  Extends FramebufferAttachmentImageInfo ImageUsageFlags2CreateInfoKHR = ()
-  Extends FramebufferCreateInfo FramebufferAttachmentsCreateInfo = ()
-  Extends GeneratedCommandsInfoEXT GeneratedCommandsPipelineInfoEXT = ()
-  Extends GeneratedCommandsInfoEXT GeneratedCommandsShaderInfoEXT = ()
-  Extends GeneratedCommandsMemoryRequirementsInfoEXT GeneratedCommandsPipelineInfoEXT = ()
-  Extends GeneratedCommandsMemoryRequirementsInfoEXT GeneratedCommandsShaderInfoEXT = ()
-  Extends GraphicsPipelineCreateInfo PipelineCreateFlags2CreateInfo = ()
-  Extends GraphicsPipelineCreateInfo PipelineBinaryInfoKHR = ()
-  Extends GraphicsPipelineCreateInfo ValidationFeaturesEXT = ()
-  Extends GraphicsPipelineCreateInfo PipelineDiscardRectangleStateCreateInfoEXT = ()
-  Extends GraphicsPipelineCreateInfo PipelineCreationFeedbackCreateInfo = ()
-  Extends GraphicsPipelineCreateInfo PipelineLibraryCreateInfoKHR = ()
-  Extends GraphicsPipelineCreateInfo PipelineFragmentShadingRateStateCreateInfoKHR = ()
-  Extends GraphicsPipelineCreateInfo CustomResolveCreateInfoEXT = ()
-  Extends GraphicsPipelineCreateInfo PipelineRenderingCreateInfo = ()
-  Extends GraphicsPipelineCreateInfo GraphicsPipelineLibraryCreateInfoEXT = ()
-  Extends GraphicsPipelineCreateInfo PipelineRobustnessCreateInfo = ()
-  Extends GraphicsPipelineCreateInfo RenderingAttachmentLocationInfo = ()
-  Extends GraphicsPipelineCreateInfo RenderingInputAttachmentIndexInfo = ()
-  Extends ImageCreateInfo ImageCreateFlags2CreateInfoKHR = ()
-  Extends ImageCreateInfo ImageUsageFlags2CreateInfoKHR = ()
-  Extends ImageCreateInfo ExternalMemoryImageCreateInfo = ()
-  Extends ImageCreateInfo ImageSwapchainCreateInfoKHR = ()
-  Extends ImageCreateInfo ImageFormatListCreateInfo = ()
-  Extends ImageCreateInfo ImageDrmFormatModifierListCreateInfoEXT = ()
-  Extends ImageCreateInfo ImageDrmFormatModifierExplicitCreateInfoEXT = ()
-  Extends ImageCreateInfo ImageStencilUsageCreateInfo = ()
-  Extends ImageCreateInfo ImageStencilUsage2CreateInfoKHR = ()
-  Extends ImageCreateInfo OpaqueCaptureDescriptorDataCreateInfoEXT = ()
-  Extends ImageCreateInfo ImageCompressionControlEXT = ()
-  Extends ImageCreateInfo ExportMetalObjectCreateInfoEXT = ()
-  Extends ImageCreateInfo ImportMetalTextureInfoEXT = ()
-  Extends ImageCreateInfo ImportMetalIOSurfaceInfoEXT = ()
-  Extends ImageCreateInfo OpaqueCaptureDataCreateInfoEXT = ()
-  Extends ImageCreateInfo ImageTilingControlCreateInfoEXT = ()
-  Extends ImageFormatProperties2 ExternalImageFormatProperties = ()
-  Extends ImageFormatProperties2 SamplerYcbcrConversionImageFormatProperties = ()
-  Extends ImageFormatProperties2 FilterCubicImageViewImageFormatPropertiesEXT = ()
-  Extends ImageFormatProperties2 HostImageCopyDevicePerformanceQuery = ()
-  Extends ImageFormatProperties2 ImageCompressionPropertiesEXT = ()
-  Extends ImageFormatProperties2 SubsampledImageFormatPropertiesEXT = ()
-  Extends ImageMemoryBarrier SampleLocationsInfoEXT = ()
-  Extends ImageMemoryBarrier ExternalMemoryAcquireUnmodifiedEXT = ()
-  Extends ImageMemoryBarrier2 SampleLocationsInfoEXT = ()
-  Extends ImageMemoryBarrier2 MemoryBarrierAccessFlags3KHR = ()
-  Extends ImageMemoryBarrier2 ExternalMemoryAcquireUnmodifiedEXT = ()
-  Extends ImageMemoryRequirementsInfo2 ImagePlaneMemoryRequirementsInfo = ()
-  Extends ImageViewCreateInfo ImageViewUsageCreateInfo = ()
-  Extends ImageViewCreateInfo ImageViewUsage2CreateInfoKHR = ()
-  Extends ImageViewCreateInfo ImageViewSlicedCreateInfoEXT = ()
-  Extends ImageViewCreateInfo SamplerYcbcrConversionInfo = ()
-  Extends ImageViewCreateInfo ImageViewASTCDecodeModeEXT = ()
-  Extends ImageViewCreateInfo OpaqueCaptureDescriptorDataCreateInfoEXT = ()
-  Extends ImageViewCreateInfo ImageViewMinLodCreateInfoEXT = ()
-  Extends ImageViewCreateInfo ExportMetalObjectCreateInfoEXT = ()
-  Extends IndirectCommandsLayoutCreateInfoEXT PipelineLayoutCreateInfo = ()
-  Extends InstanceCreateInfo DebugReportCallbackCreateInfoEXT = ()
-  Extends InstanceCreateInfo ValidationFlagsEXT = ()
-  Extends InstanceCreateInfo ValidationFeaturesEXT = ()
-  Extends InstanceCreateInfo LayerSettingsCreateInfoEXT = ()
-  Extends InstanceCreateInfo DebugUtilsMessengerCreateInfoEXT = ()
-  Extends InstanceCreateInfo ExportMetalObjectCreateInfoEXT = ()
-  Extends MemoryAllocateInfo ExportMemoryAllocateInfo = ()
-  Extends MemoryAllocateInfo ImportMemoryWin32HandleInfoKHR = ()
-  Extends MemoryAllocateInfo ExportMemoryWin32HandleInfoKHR = ()
-  Extends MemoryAllocateInfo ImportMemoryFdInfoKHR = ()
-  Extends MemoryAllocateInfo ImportMemoryMetalHandleInfoEXT = ()
-  Extends MemoryAllocateInfo MemoryAllocateFlagsInfo = ()
-  Extends MemoryAllocateInfo MemoryDedicatedAllocateInfo = ()
-  Extends MemoryAllocateInfo ImportMemoryHostPointerInfoEXT = ()
-  Extends MemoryAllocateInfo MemoryPriorityAllocateInfoEXT = ()
-  Extends MemoryAllocateInfo MemoryOpaqueCaptureAddressAllocateInfo = ()
-  Extends MemoryAllocateInfo ExportMetalObjectCreateInfoEXT = ()
-  Extends MemoryAllocateInfo ImportMetalBufferInfoEXT = ()
-  Extends MemoryMapInfo MemoryMapPlacedInfoEXT = ()
-  Extends MemoryRangeBarriersInfoKHR MemoryBarrierAccessFlags3KHR = ()
-  Extends MemoryRequirements2 MemoryDedicatedRequirements = ()
-  Extends PhysicalDeviceExternalBufferInfo BufferUsageFlags2CreateInfo = ()
-  Extends PhysicalDeviceExternalSemaphoreInfo SemaphoreTypeCreateInfo = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDevicePrivateDataFeatures = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceVariablePointersFeatures = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceMultiviewFeatures = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDevicePresentIdFeaturesKHR = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDevicePresentId2FeaturesKHR = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDevicePresentWaitFeaturesKHR = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDevicePresentWait2FeaturesKHR = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDevicePresentTimingFeaturesEXT = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDevice16BitStorageFeatures = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceShaderSubgroupExtendedTypesFeatures = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceSamplerYcbcrConversionFeatures = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceProtectedMemoryFeatures = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceBlendOperationAdvancedFeaturesEXT = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceMultiDrawFeaturesEXT = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceInlineUniformBlockFeatures = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceMaintenance4Features = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceMaintenance5Features = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceMaintenance6Features = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceMaintenance7FeaturesKHR = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceMaintenance8FeaturesKHR = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceMaintenance9FeaturesKHR = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceMaintenance11FeaturesKHR = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceMaintenance10FeaturesKHR = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceShaderDrawParametersFeatures = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceShaderFloat16Int8Features = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceHostQueryResetFeatures = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceGlobalPriorityQueryFeatures = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceDeviceMemoryReportFeaturesEXT = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceDescriptorIndexingFeatures = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceTimelineSemaphoreFeatures = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDevice8BitStorageFeatures = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceConditionalRenderingFeaturesEXT = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceVulkanMemoryModelFeatures = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceShaderAtomicInt64Features = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceShaderAtomicFloatFeaturesEXT = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceShaderAtomicFloat2FeaturesEXT = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceVertexAttributeDivisorFeatures = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceASTCDecodeFeaturesEXT = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceTransformFeedbackFeaturesEXT = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceComputeShaderDerivativesFeaturesKHR = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceCopyMemoryIndirectFeaturesKHR = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceMemoryDecompressionFeaturesEXT = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceMeshShaderFeaturesEXT = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceAccelerationStructureFeaturesKHR = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceRayTracingPipelineFeaturesKHR = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceRayQueryFeaturesKHR = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceRayTracingMaintenance1FeaturesKHR = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceFragmentDensityMapFeaturesEXT = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceFragmentDensityMap2FeaturesEXT = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceFragmentDensityMapOffsetFeaturesEXT = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceScalarBlockLayoutFeatures = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceUniformBufferStandardLayoutFeatures = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceDepthClipEnableFeaturesEXT = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceMemoryPriorityFeaturesEXT = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDevicePageableDeviceLocalMemoryFeaturesEXT = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceBufferDeviceAddressFeatures = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceBufferDeviceAddressFeaturesEXT = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceImagelessFramebufferFeatures = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceTextureCompressionASTCHDRFeatures = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceYcbcrImageArraysFeaturesEXT = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDevicePerformanceQueryFeaturesKHR = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceShaderClockFeaturesKHR = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceIndexTypeUint8Features = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceFragmentShaderInterlockFeaturesEXT = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceSeparateDepthStencilLayoutsFeatures = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDevicePrimitiveTopologyListRestartFeaturesEXT = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDevicePipelineExecutablePropertiesFeaturesKHR = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceShaderDemoteToHelperInvocationFeatures = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceTexelBufferAlignmentFeaturesEXT = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceSubgroupSizeControlFeatures = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceLineRasterizationFeatures = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDevicePipelineCreationCacheControlFeatures = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceVulkan11Features = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceVulkan12Features = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceVulkan13Features = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceVulkan14Features = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceCustomBorderColorFeaturesEXT = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceBorderColorSwizzleFeaturesEXT = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceExtendedDynamicStateFeaturesEXT = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceExtendedDynamicState2FeaturesEXT = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceExtendedDynamicState3FeaturesEXT = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceExtendedFlagsFeaturesKHR = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceZeroInitializeWorkgroupMemoryFeatures = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceShaderSubgroupUniformControlFlowFeaturesKHR = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceRobustness2FeaturesKHR = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceImageRobustnessFeatures = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceWorkgroupMemoryExplicitLayoutFeaturesKHR = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDevicePortabilitySubsetFeaturesKHR = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDevice4444FormatsFeaturesEXT = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceShaderImageAtomicInt64FeaturesEXT = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceFragmentShadingRateFeaturesKHR = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceShaderTerminateInvocationFeatures = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceImage2DViewOf3DFeaturesEXT = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceImageSlicedViewOf3DFeaturesEXT = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceAttachmentFeedbackLoopDynamicStateFeaturesEXT = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceLegacyVertexAttributesFeaturesEXT = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceMutableDescriptorTypeFeaturesEXT = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceDepthClipControlFeaturesEXT = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceZeroInitializeDeviceMemoryFeaturesEXT = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceCustomResolveFeaturesEXT = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceDeviceGeneratedCommandsFeaturesEXT = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceDepthClampControlFeaturesEXT = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceVertexInputDynamicStateFeaturesEXT = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceShaderRelaxedExtendedInstructionFeaturesKHR = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceColorWriteEnableFeaturesEXT = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceSynchronization2Features = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceUnifiedImageLayoutsFeaturesKHR = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceHostImageCopyFeatures = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDevicePrimitivesGeneratedQueryFeaturesEXT = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceLegacyDitheringFeaturesEXT = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceMultisampledRenderToSingleSampledFeaturesEXT = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceMultisampledRenderToSwapchainFeaturesEXT = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDevicePipelineProtectedAccessFeatures = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceYcbcr2Plane444FormatsFeaturesEXT = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceProvokingVertexFeaturesEXT = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceDescriptorBufferFeaturesEXT = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceShaderIntegerDotProductFeatures = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceFragmentShaderBarycentricFeaturesKHR = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceShaderFmaFeaturesKHR = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceRGBA10X6FormatsFeaturesEXT = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceDynamicRenderingFeatures = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceImageViewMinLodFeaturesEXT = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceRasterizationOrderAttachmentAccessFeaturesEXT = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceGraphicsPipelineLibraryFeaturesEXT = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDevicePipelineBinaryFeaturesKHR = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceNestedCommandBufferFeaturesEXT = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceShaderModuleIdentifierFeaturesEXT = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceImageCompressionControlFeaturesEXT = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceImageCompressionControlSwapchainFeaturesEXT = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceSubpassMergeFeedbackFeaturesEXT = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceOpacityMicromapFeaturesKHR = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceOpacityMicromapFeaturesEXT = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDevicePipelinePropertiesFeaturesEXT = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceNonSeamlessCubeMapFeaturesEXT = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDevicePipelineRobustnessFeatures = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceAttachmentFeedbackLoopLayoutFeaturesEXT = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceAddressBindingReportFeaturesEXT = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceFaultFeaturesEXT = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceFaultFeaturesKHR = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDevicePipelineLibraryGroupHandlesFeaturesKHR = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceFrameBoundaryFeaturesEXT = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceDynamicRenderingUnusedAttachmentsFeaturesEXT = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceInternallySynchronizedQueuesFeaturesKHR = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceSwapchainMaintenance1FeaturesKHR = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceDepthBiasControlFeaturesEXT = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceRayTracingInvocationReorderFeaturesEXT = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceRayTracingPositionFetchFeaturesKHR = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceShaderObjectFeaturesEXT = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceShaderTileImageFeaturesEXT = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceCooperativeMatrixFeaturesKHR = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceShaderMaximalReconvergenceFeaturesKHR = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceShaderSubgroupRotateFeatures = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceShaderExpectAssumeFeatures = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceShaderFloatControls2Features = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceDynamicRenderingLocalReadFeatures = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceShaderQuadControlFeaturesKHR = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceMapMemoryPlacedFeaturesEXT = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceShaderBfloat16FeaturesKHR = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceShaderReplicatedCompositesFeaturesEXT = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDevicePresentModeFifoLatestReadyFeaturesKHR = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceVertexAttributeRobustnessFeaturesEXT = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceDepthClampZeroOneFeaturesKHR = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceShaderUniformBufferUnsizedArrayFeaturesEXT = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDevicePrimitiveRestartIndexFeaturesEXT = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceShaderFloat8FeaturesEXT = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceShaderUntypedPointersFeaturesKHR = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceShader64BitIndexingFeaturesEXT = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceShaderLongVectorFeaturesEXT = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceTextureCompressionASTC3DFeaturesEXT = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceShaderSubgroupPartitionedFeaturesEXT = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceShaderSplitBarrierFeaturesEXT = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceDescriptorHeapFeaturesEXT = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceDeviceAddressCommandsFeaturesKHR = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceShaderConstantDataFeaturesKHR = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceShaderAbortFeaturesKHR = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceImageTilingControlFeaturesEXT = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceShaderOCPMicroscalingTypesFeaturesEXT = ()
-  Extends PhysicalDeviceFeatures2 PhysicalDeviceCooperativeMatrixMaintenance1FeaturesEXT = ()
-  Extends PhysicalDeviceImageFormatInfo2 ImageCreateFlags2CreateInfoKHR = ()
-  Extends PhysicalDeviceImageFormatInfo2 ImageUsageFlags2CreateInfoKHR = ()
-  Extends PhysicalDeviceImageFormatInfo2 PhysicalDeviceExternalImageFormatInfo = ()
-  Extends PhysicalDeviceImageFormatInfo2 ImageFormatListCreateInfo = ()
-  Extends PhysicalDeviceImageFormatInfo2 PhysicalDeviceImageDrmFormatModifierInfoEXT = ()
-  Extends PhysicalDeviceImageFormatInfo2 ImageStencilUsageCreateInfo = ()
-  Extends PhysicalDeviceImageFormatInfo2 ImageStencilUsage2CreateInfoKHR = ()
-  Extends PhysicalDeviceImageFormatInfo2 PhysicalDeviceImageViewImageFormatInfoEXT = ()
-  Extends PhysicalDeviceImageFormatInfo2 ImageCompressionControlEXT = ()
-  Extends PhysicalDeviceLayeredApiPropertiesKHR PhysicalDeviceLayeredApiVulkanPropertiesKHR = ()
-  Extends PhysicalDeviceMemoryProperties2 PhysicalDeviceMemoryBudgetPropertiesEXT = ()
-  Extends PhysicalDeviceProperties2 PhysicalDeviceMultiDrawPropertiesEXT = ()
-  Extends PhysicalDeviceProperties2 PhysicalDevicePushDescriptorProperties = ()
-  Extends PhysicalDeviceProperties2 PhysicalDeviceDriverProperties = ()
-  Extends PhysicalDeviceProperties2 PhysicalDeviceIDProperties = ()
-  Extends PhysicalDeviceProperties2 PhysicalDeviceMultiviewProperties = ()
-  Extends PhysicalDeviceProperties2 PhysicalDeviceDiscardRectanglePropertiesEXT = ()
-  Extends PhysicalDeviceProperties2 PhysicalDeviceSubgroupProperties = ()
-  Extends PhysicalDeviceProperties2 PhysicalDevicePointClippingProperties = ()
-  Extends PhysicalDeviceProperties2 PhysicalDeviceProtectedMemoryProperties = ()
-  Extends PhysicalDeviceProperties2 PhysicalDeviceSamplerFilterMinmaxProperties = ()
-  Extends PhysicalDeviceProperties2 PhysicalDeviceSampleLocationsPropertiesEXT = ()
-  Extends PhysicalDeviceProperties2 PhysicalDeviceBlendOperationAdvancedPropertiesEXT = ()
-  Extends PhysicalDeviceProperties2 PhysicalDeviceInlineUniformBlockProperties = ()
-  Extends PhysicalDeviceProperties2 PhysicalDeviceMaintenance3Properties = ()
-  Extends PhysicalDeviceProperties2 PhysicalDeviceMaintenance4Properties = ()
-  Extends PhysicalDeviceProperties2 PhysicalDeviceMaintenance5Properties = ()
-  Extends PhysicalDeviceProperties2 PhysicalDeviceMaintenance6Properties = ()
-  Extends PhysicalDeviceProperties2 PhysicalDeviceMaintenance7PropertiesKHR = ()
-  Extends PhysicalDeviceProperties2 PhysicalDeviceLayeredApiPropertiesListKHR = ()
-  Extends PhysicalDeviceProperties2 PhysicalDeviceMaintenance9PropertiesKHR = ()
-  Extends PhysicalDeviceProperties2 PhysicalDeviceMaintenance10PropertiesKHR = ()
-  Extends PhysicalDeviceProperties2 PhysicalDeviceFloatControlsProperties = ()
-  Extends PhysicalDeviceProperties2 PhysicalDeviceExternalMemoryHostPropertiesEXT = ()
-  Extends PhysicalDeviceProperties2 PhysicalDeviceConservativeRasterizationPropertiesEXT = ()
-  Extends PhysicalDeviceProperties2 PhysicalDeviceDescriptorIndexingProperties = ()
-  Extends PhysicalDeviceProperties2 PhysicalDeviceTimelineSemaphoreProperties = ()
-  Extends PhysicalDeviceProperties2 PhysicalDeviceVertexAttributeDivisorPropertiesEXT = ()
-  Extends PhysicalDeviceProperties2 PhysicalDeviceVertexAttributeDivisorProperties = ()
-  Extends PhysicalDeviceProperties2 PhysicalDevicePCIBusInfoPropertiesEXT = ()
-  Extends PhysicalDeviceProperties2 PhysicalDeviceDepthStencilResolveProperties = ()
-  Extends PhysicalDeviceProperties2 PhysicalDeviceTransformFeedbackPropertiesEXT = ()
-  Extends PhysicalDeviceProperties2 PhysicalDeviceComputeShaderDerivativesPropertiesKHR = ()
-  Extends PhysicalDeviceProperties2 PhysicalDeviceCopyMemoryIndirectPropertiesKHR = ()
-  Extends PhysicalDeviceProperties2 PhysicalDeviceMemoryDecompressionPropertiesEXT = ()
-  Extends PhysicalDeviceProperties2 PhysicalDeviceMeshShaderPropertiesEXT = ()
-  Extends PhysicalDeviceProperties2 PhysicalDeviceAccelerationStructurePropertiesKHR = ()
-  Extends PhysicalDeviceProperties2 PhysicalDeviceRayTracingPipelinePropertiesKHR = ()
-  Extends PhysicalDeviceProperties2 PhysicalDeviceFragmentDensityMapPropertiesEXT = ()
-  Extends PhysicalDeviceProperties2 PhysicalDeviceFragmentDensityMap2PropertiesEXT = ()
-  Extends PhysicalDeviceProperties2 PhysicalDeviceFragmentDensityMapOffsetPropertiesEXT = ()
-  Extends PhysicalDeviceProperties2 PhysicalDevicePerformanceQueryPropertiesKHR = ()
-  Extends PhysicalDeviceProperties2 PhysicalDeviceTexelBufferAlignmentProperties = ()
-  Extends PhysicalDeviceProperties2 PhysicalDeviceSubgroupSizeControlProperties = ()
-  Extends PhysicalDeviceProperties2 PhysicalDeviceLineRasterizationProperties = ()
-  Extends PhysicalDeviceProperties2 PhysicalDeviceVulkan11Properties = ()
-  Extends PhysicalDeviceProperties2 PhysicalDeviceVulkan12Properties = ()
-  Extends PhysicalDeviceProperties2 PhysicalDeviceVulkan13Properties = ()
-  Extends PhysicalDeviceProperties2 PhysicalDeviceVulkan14Properties = ()
-  Extends PhysicalDeviceProperties2 PhysicalDeviceCustomBorderColorPropertiesEXT = ()
-  Extends PhysicalDeviceProperties2 PhysicalDeviceExtendedDynamicState3PropertiesEXT = ()
-  Extends PhysicalDeviceProperties2 PhysicalDeviceRobustness2PropertiesKHR = ()
-  Extends PhysicalDeviceProperties2 PhysicalDevicePortabilitySubsetPropertiesKHR = ()
-  Extends PhysicalDeviceProperties2 PhysicalDeviceFragmentShadingRatePropertiesKHR = ()
-  Extends PhysicalDeviceProperties2 PhysicalDeviceLegacyVertexAttributesPropertiesEXT = ()
-  Extends PhysicalDeviceProperties2 PhysicalDeviceDeviceGeneratedCommandsPropertiesEXT = ()
-  Extends PhysicalDeviceProperties2 PhysicalDeviceHostImageCopyProperties = ()
-  Extends PhysicalDeviceProperties2 PhysicalDeviceProvokingVertexPropertiesEXT = ()
-  Extends PhysicalDeviceProperties2 PhysicalDeviceDescriptorBufferPropertiesEXT = ()
-  Extends PhysicalDeviceProperties2 PhysicalDeviceDescriptorBufferDensityMapPropertiesEXT = ()
-  Extends PhysicalDeviceProperties2 PhysicalDeviceShaderIntegerDotProductProperties = ()
-  Extends PhysicalDeviceProperties2 PhysicalDeviceDrmPropertiesEXT = ()
-  Extends PhysicalDeviceProperties2 PhysicalDeviceFragmentShaderBarycentricPropertiesKHR = ()
-  Extends PhysicalDeviceProperties2 PhysicalDevicePipelineBinaryPropertiesKHR = ()
-  Extends PhysicalDeviceProperties2 PhysicalDeviceGraphicsPipelineLibraryPropertiesEXT = ()
-  Extends PhysicalDeviceProperties2 PhysicalDeviceNestedCommandBufferPropertiesEXT = ()
-  Extends PhysicalDeviceProperties2 PhysicalDeviceShaderModuleIdentifierPropertiesEXT = ()
-  Extends PhysicalDeviceProperties2 PhysicalDeviceOpacityMicromapPropertiesKHR = ()
-  Extends PhysicalDeviceProperties2 PhysicalDeviceOpacityMicromapPropertiesEXT = ()
-  Extends PhysicalDeviceProperties2 PhysicalDevicePipelineRobustnessProperties = ()
-  Extends PhysicalDeviceProperties2 PhysicalDeviceFaultPropertiesKHR = ()
-  Extends PhysicalDeviceProperties2 PhysicalDeviceRayTracingInvocationReorderPropertiesEXT = ()
-  Extends PhysicalDeviceProperties2 PhysicalDeviceShaderObjectPropertiesEXT = ()
-  Extends PhysicalDeviceProperties2 PhysicalDeviceShaderTileImagePropertiesEXT = ()
-  Extends PhysicalDeviceProperties2 PhysicalDeviceCooperativeMatrixPropertiesKHR = ()
-  Extends PhysicalDeviceProperties2 PhysicalDeviceMapMemoryPlacedPropertiesEXT = ()
-  Extends PhysicalDeviceProperties2 PhysicalDeviceShaderLongVectorPropertiesEXT = ()
-  Extends PhysicalDeviceProperties2 PhysicalDeviceShaderSplitBarrierPropertiesEXT = ()
-  Extends PhysicalDeviceProperties2 PhysicalDeviceDescriptorHeapPropertiesEXT = ()
-  Extends PhysicalDeviceProperties2 PhysicalDeviceShaderAbortPropertiesKHR = ()
-  Extends PhysicalDeviceSparseImageFormatInfo2 ImageUsageFlags2CreateInfoKHR = ()
-  Extends PhysicalDeviceSurfaceInfo2KHR SurfaceFullScreenExclusiveInfoEXT = ()
-  Extends PhysicalDeviceSurfaceInfo2KHR SurfaceFullScreenExclusiveWin32InfoEXT = ()
-  Extends PhysicalDeviceSurfaceInfo2KHR SurfacePresentModeKHR = ()
-  Extends PipelineColorBlendStateCreateInfo PipelineColorBlendAdvancedStateCreateInfoEXT = ()
-  Extends PipelineColorBlendStateCreateInfo PipelineColorWriteCreateInfoEXT = ()
-  Extends PipelineMultisampleStateCreateInfo PipelineSampleLocationsStateCreateInfoEXT = ()
-  Extends PipelineRasterizationStateCreateInfo PipelineRasterizationConservativeStateCreateInfoEXT = ()
-  Extends PipelineRasterizationStateCreateInfo PipelineRasterizationStateStreamCreateInfoEXT = ()
-  Extends PipelineRasterizationStateCreateInfo PipelineRasterizationDepthClipStateCreateInfoEXT = ()
-  Extends PipelineRasterizationStateCreateInfo PipelineRasterizationLineStateCreateInfo = ()
-  Extends PipelineRasterizationStateCreateInfo PipelineRasterizationProvokingVertexStateCreateInfoEXT = ()
-  Extends PipelineRasterizationStateCreateInfo DepthBiasRepresentationInfoEXT = ()
-  Extends PipelineShaderStageCreateInfo (ShaderModuleCreateInfo '[]) = ()
-  Extends PipelineShaderStageCreateInfo ValidationFeaturesEXT = ()
-  Extends PipelineShaderStageCreateInfo ShaderModuleValidationCacheCreateInfoEXT = ()
-  Extends PipelineShaderStageCreateInfo DebugUtilsObjectNameInfoEXT = ()
-  Extends PipelineShaderStageCreateInfo PipelineShaderStageRequiredSubgroupSizeCreateInfo = ()
-  Extends PipelineShaderStageCreateInfo PipelineShaderStageModuleIdentifierCreateInfoEXT = ()
-  Extends PipelineShaderStageCreateInfo PipelineRobustnessCreateInfo = ()
-  Extends PipelineShaderStageCreateInfo ShaderDescriptorSetAndBindingMappingInfoEXT = ()
-  Extends PipelineTessellationStateCreateInfo PipelineTessellationDomainOriginStateCreateInfo = ()
-  Extends PipelineVertexInputStateCreateInfo PipelineVertexInputDivisorStateCreateInfo = ()
-  Extends PipelineViewportStateCreateInfo PipelineViewportDepthClipControlCreateInfoEXT = ()
-  Extends PipelineViewportStateCreateInfo PipelineViewportDepthClampControlCreateInfoEXT = ()
-  Extends PresentInfoKHR DisplayPresentInfoKHR = ()
-  Extends PresentInfoKHR PresentRegionsKHR = ()
-  Extends PresentInfoKHR DeviceGroupPresentInfoKHR = ()
-  Extends PresentInfoKHR PresentIdKHR = ()
-  Extends PresentInfoKHR PresentId2KHR = ()
-  Extends PresentInfoKHR PresentTimingsInfoEXT = ()
-  Extends PresentInfoKHR FrameBoundaryEXT = ()
-  Extends PresentInfoKHR SwapchainPresentFenceInfoKHR = ()
-  Extends PresentInfoKHR SwapchainPresentModeInfoKHR = ()
-  Extends PushConstantsInfo PipelineLayoutCreateInfo = ()
-  Extends PushDescriptorSetInfo PipelineLayoutCreateInfo = ()
-  Extends PushDescriptorSetWithTemplateInfo PipelineLayoutCreateInfo = ()
-  Extends QueryPoolCreateInfo QueryPoolPerformanceCreateInfoKHR = ()
-  Extends QueueFamilyProperties2 QueueFamilyOwnershipTransferPropertiesKHR = ()
-  Extends QueueFamilyProperties2 QueueFamilyOptimalImageTransferGranularityPropertiesKHR = ()
-  Extends QueueFamilyProperties2 QueueFamilyGlobalPriorityProperties = ()
-  Extends RayTracingPipelineCreateInfoKHR PipelineCreateFlags2CreateInfo = ()
-  Extends RayTracingPipelineCreateInfoKHR PipelineBinaryInfoKHR = ()
-  Extends RayTracingPipelineCreateInfoKHR ValidationFeaturesEXT = ()
-  Extends RayTracingPipelineCreateInfoKHR PipelineCreationFeedbackCreateInfo = ()
-  Extends RayTracingPipelineCreateInfoKHR PipelineRobustnessCreateInfo = ()
-  Extends RenderPassBeginInfo DeviceGroupRenderPassBeginInfo = ()
-  Extends RenderPassBeginInfo RenderPassSampleLocationsBeginInfoEXT = ()
-  Extends RenderPassBeginInfo RenderPassAttachmentBeginInfo = ()
-  Extends RenderPassCreateInfo RenderPassMultiviewCreateInfo = ()
-  Extends RenderPassCreateInfo RenderPassInputAttachmentAspectCreateInfo = ()
-  Extends RenderPassCreateInfo RenderPassFragmentDensityMapCreateInfoEXT = ()
-  Extends RenderPassCreateInfo2 RenderPassFragmentDensityMapCreateInfoEXT = ()
-  Extends RenderPassCreateInfo2 RenderPassCreationControlEXT = ()
-  Extends RenderPassCreateInfo2 RenderPassCreationFeedbackCreateInfoEXT = ()
-  Extends RenderingAttachmentInfo AttachmentFeedbackLoopInfoEXT = ()
-  Extends RenderingAttachmentInfo RenderingAttachmentFlagsInfoKHR = ()
-  Extends RenderingEndInfoKHR RenderPassFragmentDensityMapOffsetEndInfoEXT = ()
-  Extends RenderingInfo DeviceGroupRenderPassBeginInfo = ()
-  Extends RenderingInfo MultisampledRenderToSingleSampledInfoEXT = ()
-  Extends RenderingInfo RenderingFragmentShadingRateAttachmentInfoKHR = ()
-  Extends RenderingInfo RenderingFragmentDensityMapAttachmentInfoEXT = ()
-  Extends ResolveImageInfo2 ResolveImageModeInfoKHR = ()
-  Extends ResourceDescriptorInfoEXT DebugUtilsObjectNameInfoEXT = ()
-  Extends SamplerCreateInfo SamplerYcbcrConversionInfo = ()
-  Extends SamplerCreateInfo SamplerReductionModeCreateInfo = ()
-  Extends SamplerCreateInfo DebugUtilsObjectNameInfoEXT = ()
-  Extends SamplerCreateInfo SamplerCustomBorderColorCreateInfoEXT = ()
-  Extends SamplerCreateInfo SamplerBorderColorComponentMappingCreateInfoEXT = ()
-  Extends SamplerCreateInfo OpaqueCaptureDescriptorDataCreateInfoEXT = ()
-  Extends SamplerCreateInfo SamplerCustomBorderColorIndexCreateInfoEXT = ()
-  Extends SemaphoreCreateInfo ExportSemaphoreCreateInfo = ()
-  Extends SemaphoreCreateInfo ExportSemaphoreWin32HandleInfoKHR = ()
-  Extends SemaphoreCreateInfo SemaphoreTypeCreateInfo = ()
-  Extends SemaphoreCreateInfo ExportMetalObjectCreateInfoEXT = ()
-  Extends SemaphoreCreateInfo ImportMetalSharedEventInfoEXT = ()
-  Extends SetDescriptorBufferOffsetsInfoEXT PipelineLayoutCreateInfo = ()
-  Extends ShaderCreateInfoEXT ValidationFeaturesEXT = ()
-  Extends ShaderCreateInfoEXT PipelineShaderStageRequiredSubgroupSizeCreateInfo = ()
-  Extends ShaderCreateInfoEXT CustomResolveCreateInfoEXT = ()
-  Extends ShaderCreateInfoEXT ShaderDescriptorSetAndBindingMappingInfoEXT = ()
-  Extends ShaderModuleCreateInfo ValidationFeaturesEXT = ()
-  Extends ShaderModuleCreateInfo ShaderModuleValidationCacheCreateInfoEXT = ()
-  Extends SubmitInfo Win32KeyedMutexAcquireReleaseInfoKHR = ()
-  Extends SubmitInfo D3D12FenceSubmitInfoKHR = ()
-  Extends SubmitInfo DeviceGroupSubmitInfo = ()
-  Extends SubmitInfo ProtectedSubmitInfo = ()
-  Extends SubmitInfo TimelineSemaphoreSubmitInfo = ()
-  Extends SubmitInfo PerformanceQuerySubmitInfoKHR = ()
-  Extends SubmitInfo FrameBoundaryEXT = ()
-  Extends SubmitInfo2 Win32KeyedMutexAcquireReleaseInfoKHR = ()
-  Extends SubmitInfo2 PerformanceQuerySubmitInfoKHR = ()
-  Extends SubmitInfo2 FrameBoundaryEXT = ()
-  Extends SubpassDependency2 MemoryBarrier2 = ()
-  Extends SubpassDependency2 MemoryBarrierAccessFlags3KHR = ()
-  Extends SubpassDescription2 SubpassDescriptionDepthStencilResolve = ()
-  Extends SubpassDescription2 FragmentShadingRateAttachmentInfoKHR = ()
-  Extends SubpassDescription2 MultisampledRenderToSingleSampledInfoEXT = ()
-  Extends SubpassDescription2 RenderPassCreationControlEXT = ()
-  Extends SubpassDescription2 RenderPassSubpassFeedbackCreateInfoEXT = ()
-  Extends SubpassEndInfo RenderPassFragmentDensityMapOffsetEndInfoEXT = ()
-  Extends SubresourceLayout2 SubresourceHostMemcpySize = ()
-  Extends SubresourceLayout2 ImageCompressionPropertiesEXT = ()
-  Extends SurfaceCapabilities2KHR ImageUsageFlags2CreateInfoKHR = ()
-  Extends SurfaceCapabilities2KHR PresentTimingSurfaceCapabilitiesEXT = ()
-  Extends SurfaceCapabilities2KHR SharedPresentSurfaceCapabilitiesKHR = ()
-  Extends SurfaceCapabilities2KHR SwapchainFlagsSurfaceCapabilitiesEXT = ()
-  Extends SurfaceCapabilities2KHR SharedPresentSurfaceCapabilities2KHR = ()
-  Extends SurfaceCapabilities2KHR SurfaceProtectedCapabilitiesKHR = ()
-  Extends SurfaceCapabilities2KHR SurfaceCapabilitiesFullScreenExclusiveEXT = ()
-  Extends SurfaceCapabilities2KHR SurfaceCapabilitiesPresentId2KHR = ()
-  Extends SurfaceCapabilities2KHR SurfaceCapabilitiesPresentWait2KHR = ()
-  Extends SurfaceCapabilities2KHR SurfacePresentScalingCapabilitiesKHR = ()
-  Extends SurfaceCapabilities2KHR SurfacePresentModeCompatibilityKHR = ()
-  Extends SurfaceFormat2KHR ImageCompressionPropertiesEXT = ()
-  Extends SwapchainCreateInfoKHR ImageUsageFlags2CreateInfoKHR = ()
-  Extends SwapchainCreateInfoKHR SwapchainCounterCreateInfoEXT = ()
-  Extends SwapchainCreateInfoKHR DeviceGroupSwapchainCreateInfoKHR = ()
-  Extends SwapchainCreateInfoKHR ImageFormatListCreateInfo = ()
-  Extends SwapchainCreateInfoKHR SurfaceFullScreenExclusiveInfoEXT = ()
-  Extends SwapchainCreateInfoKHR SurfaceFullScreenExclusiveWin32InfoEXT = ()
-  Extends SwapchainCreateInfoKHR ImageCompressionControlEXT = ()
-  Extends SwapchainCreateInfoKHR SwapchainPresentModesCreateInfoKHR = ()
-  Extends SwapchainCreateInfoKHR SwapchainPresentScalingCreateInfoKHR = ()
-  Extends TensorViewCreateInfoARM OpaqueCaptureDescriptorDataCreateInfoEXT = ()
-  Extends WriteDescriptorSet WriteDescriptorSetInlineUniformBlock = ()
-  Extends WriteDescriptorSet WriteDescriptorSetAccelerationStructureKHR = ()
-  Extends a b = TypeError (ShowType a :<>: Text " is not extended by " :<>: ShowType b)
+-- | The structs which can be put in the @pNext@ chain of another
+class Extends (a :: [Type] -> Type) (b :: Type)
+
+instance {-# OVERLAPPABLE #-} TypeError (ShowType a :<>: Text " is not extended by " :<>: ShowType b) => Extends a b
+
+instance Extends AccelerationStructureCreateInfo2KHR OpaqueCaptureDescriptorDataCreateInfoEXT
+instance Extends AccelerationStructureCreateInfoKHR OpaqueCaptureDescriptorDataCreateInfoEXT
+instance Extends AccelerationStructureGeometryKHR AccelerationStructureGeometryMicromapDataKHR
+instance Extends AccelerationStructureGeometryTrianglesDataKHR AccelerationStructureTrianglesOpacityMicromapKHR
+instance Extends AccelerationStructureGeometryTrianglesDataKHR AccelerationStructureTrianglesOpacityMicromapEXT
+instance Extends AttachmentDescription2 AttachmentDescriptionStencilLayout
+instance Extends AttachmentReference2 AttachmentReferenceStencilLayout
+instance Extends BindBufferMemoryInfo BindBufferMemoryDeviceGroupInfo
+instance Extends BindBufferMemoryInfo BindMemoryStatus
+instance Extends BindDescriptorBufferEmbeddedSamplersInfoEXT PipelineLayoutCreateInfo
+instance Extends BindDescriptorSetsInfo PipelineLayoutCreateInfo
+instance Extends BindImageMemoryInfo BindImageMemoryDeviceGroupInfo
+instance Extends BindImageMemoryInfo BindImageMemorySwapchainInfoKHR
+instance Extends BindImageMemoryInfo BindImagePlaneMemoryInfo
+instance Extends BindImageMemoryInfo BindMemoryStatus
+instance Extends BindSparseInfo DeviceGroupBindSparseInfo
+instance Extends BindSparseInfo TimelineSemaphoreSubmitInfo
+instance Extends BindSparseInfo FrameBoundaryEXT
+instance Extends BufferCreateInfo BufferUsageFlags2CreateInfo
+instance Extends BufferCreateInfo ExternalMemoryBufferCreateInfo
+instance Extends BufferCreateInfo BufferOpaqueCaptureAddressCreateInfo
+instance Extends BufferCreateInfo BufferDeviceAddressCreateInfoEXT
+instance Extends BufferCreateInfo OpaqueCaptureDescriptorDataCreateInfoEXT
+instance Extends BufferMemoryBarrier ExternalMemoryAcquireUnmodifiedEXT
+instance Extends BufferMemoryBarrier2 MemoryBarrierAccessFlags3KHR
+instance Extends BufferMemoryBarrier2 ExternalMemoryAcquireUnmodifiedEXT
+instance Extends BufferViewCreateInfo BufferUsageFlags2CreateInfo
+instance Extends BufferViewCreateInfo ExportMetalObjectCreateInfoEXT
+instance Extends CalibratedTimestampInfoKHR SwapchainCalibratedTimestampInfoEXT
+instance Extends CommandBufferBeginInfo DeviceGroupCommandBufferBeginInfo
+instance Extends CommandBufferInheritanceInfo CommandBufferInheritanceConditionalRenderingInfoEXT
+instance Extends CommandBufferInheritanceInfo CustomResolveCreateInfoEXT
+instance Extends CommandBufferInheritanceInfo CommandBufferInheritanceRenderingInfo
+instance Extends CommandBufferInheritanceInfo RenderingAttachmentLocationInfo
+instance Extends CommandBufferInheritanceInfo RenderingInputAttachmentIndexInfo
+instance Extends CommandBufferInheritanceInfo CommandBufferInheritanceDescriptorHeapInfoEXT
+instance Extends ComputePipelineCreateInfo PipelineCreateFlags2CreateInfo
+instance Extends ComputePipelineCreateInfo PipelineBinaryInfoKHR
+instance Extends ComputePipelineCreateInfo ValidationFeaturesEXT
+instance Extends ComputePipelineCreateInfo PipelineCreationFeedbackCreateInfo
+instance Extends ComputePipelineCreateInfo PipelineRobustnessCreateInfo
+instance Extends DebugUtilsMessengerCallbackDataEXT DeviceAddressBindingCallbackDataEXT
+instance Extends DependencyInfo (MemoryRangeBarriersInfoKHR '[])
+instance Extends DepthBiasInfoEXT DepthBiasRepresentationInfoEXT
+instance Extends DescriptorBufferBindingInfoEXT BufferUsageFlags2CreateInfo
+instance Extends DescriptorBufferBindingInfoEXT DescriptorBufferBindingPushDescriptorBufferHandleEXT
+instance Extends DescriptorPoolCreateInfo DescriptorPoolInlineUniformBlockCreateInfo
+instance Extends DescriptorPoolCreateInfo MutableDescriptorTypeCreateInfoEXT
+instance Extends DescriptorSetAllocateInfo DescriptorSetVariableDescriptorCountAllocateInfo
+instance Extends DescriptorSetLayoutCreateInfo DescriptorSetLayoutBindingFlagsCreateInfo
+instance Extends DescriptorSetLayoutCreateInfo MutableDescriptorTypeCreateInfoEXT
+instance Extends DescriptorSetLayoutSupport DescriptorSetVariableDescriptorCountLayoutSupport
+instance Extends DeviceCreateInfo DevicePrivateDataCreateInfo
+instance Extends DeviceCreateInfo PhysicalDevicePrivateDataFeatures
+instance Extends DeviceCreateInfo (PhysicalDeviceFeatures2 '[])
+instance Extends DeviceCreateInfo PhysicalDeviceVariablePointersFeatures
+instance Extends DeviceCreateInfo PhysicalDeviceMultiviewFeatures
+instance Extends DeviceCreateInfo DeviceGroupDeviceCreateInfo
+instance Extends DeviceCreateInfo PhysicalDevicePresentIdFeaturesKHR
+instance Extends DeviceCreateInfo PhysicalDevicePresentId2FeaturesKHR
+instance Extends DeviceCreateInfo PhysicalDevicePresentWaitFeaturesKHR
+instance Extends DeviceCreateInfo PhysicalDevicePresentWait2FeaturesKHR
+instance Extends DeviceCreateInfo PhysicalDevicePresentTimingFeaturesEXT
+instance Extends DeviceCreateInfo PhysicalDevice16BitStorageFeatures
+instance Extends DeviceCreateInfo PhysicalDeviceShaderSubgroupExtendedTypesFeatures
+instance Extends DeviceCreateInfo PhysicalDeviceSamplerYcbcrConversionFeatures
+instance Extends DeviceCreateInfo PhysicalDeviceProtectedMemoryFeatures
+instance Extends DeviceCreateInfo PhysicalDeviceBlendOperationAdvancedFeaturesEXT
+instance Extends DeviceCreateInfo PhysicalDeviceMultiDrawFeaturesEXT
+instance Extends DeviceCreateInfo PhysicalDeviceInlineUniformBlockFeatures
+instance Extends DeviceCreateInfo PhysicalDeviceMaintenance4Features
+instance Extends DeviceCreateInfo PhysicalDeviceMaintenance5Features
+instance Extends DeviceCreateInfo PhysicalDeviceMaintenance6Features
+instance Extends DeviceCreateInfo PhysicalDeviceMaintenance7FeaturesKHR
+instance Extends DeviceCreateInfo PhysicalDeviceMaintenance8FeaturesKHR
+instance Extends DeviceCreateInfo PhysicalDeviceMaintenance9FeaturesKHR
+instance Extends DeviceCreateInfo PhysicalDeviceMaintenance11FeaturesKHR
+instance Extends DeviceCreateInfo PhysicalDeviceMaintenance10FeaturesKHR
+instance Extends DeviceCreateInfo PhysicalDeviceShaderDrawParametersFeatures
+instance Extends DeviceCreateInfo PhysicalDeviceShaderFloat16Int8Features
+instance Extends DeviceCreateInfo PhysicalDeviceHostQueryResetFeatures
+instance Extends DeviceCreateInfo PhysicalDeviceGlobalPriorityQueryFeatures
+instance Extends DeviceCreateInfo PhysicalDeviceDeviceMemoryReportFeaturesEXT
+instance Extends DeviceCreateInfo DeviceDeviceMemoryReportCreateInfoEXT
+instance Extends DeviceCreateInfo PhysicalDeviceDescriptorIndexingFeatures
+instance Extends DeviceCreateInfo PhysicalDeviceTimelineSemaphoreFeatures
+instance Extends DeviceCreateInfo PhysicalDevice8BitStorageFeatures
+instance Extends DeviceCreateInfo PhysicalDeviceConditionalRenderingFeaturesEXT
+instance Extends DeviceCreateInfo PhysicalDeviceVulkanMemoryModelFeatures
+instance Extends DeviceCreateInfo PhysicalDeviceShaderAtomicInt64Features
+instance Extends DeviceCreateInfo PhysicalDeviceShaderAtomicFloatFeaturesEXT
+instance Extends DeviceCreateInfo PhysicalDeviceShaderAtomicFloat2FeaturesEXT
+instance Extends DeviceCreateInfo PhysicalDeviceVertexAttributeDivisorFeatures
+instance Extends DeviceCreateInfo PhysicalDeviceASTCDecodeFeaturesEXT
+instance Extends DeviceCreateInfo PhysicalDeviceTransformFeedbackFeaturesEXT
+instance Extends DeviceCreateInfo PhysicalDeviceComputeShaderDerivativesFeaturesKHR
+instance Extends DeviceCreateInfo PhysicalDeviceCopyMemoryIndirectFeaturesKHR
+instance Extends DeviceCreateInfo PhysicalDeviceMemoryDecompressionFeaturesEXT
+instance Extends DeviceCreateInfo PhysicalDeviceMeshShaderFeaturesEXT
+instance Extends DeviceCreateInfo PhysicalDeviceAccelerationStructureFeaturesKHR
+instance Extends DeviceCreateInfo PhysicalDeviceRayTracingPipelineFeaturesKHR
+instance Extends DeviceCreateInfo PhysicalDeviceRayQueryFeaturesKHR
+instance Extends DeviceCreateInfo PhysicalDeviceRayTracingMaintenance1FeaturesKHR
+instance Extends DeviceCreateInfo PhysicalDeviceFragmentDensityMapFeaturesEXT
+instance Extends DeviceCreateInfo PhysicalDeviceFragmentDensityMap2FeaturesEXT
+instance Extends DeviceCreateInfo PhysicalDeviceFragmentDensityMapOffsetFeaturesEXT
+instance Extends DeviceCreateInfo PhysicalDeviceScalarBlockLayoutFeatures
+instance Extends DeviceCreateInfo PhysicalDeviceUniformBufferStandardLayoutFeatures
+instance Extends DeviceCreateInfo PhysicalDeviceDepthClipEnableFeaturesEXT
+instance Extends DeviceCreateInfo PhysicalDeviceMemoryPriorityFeaturesEXT
+instance Extends DeviceCreateInfo PhysicalDevicePageableDeviceLocalMemoryFeaturesEXT
+instance Extends DeviceCreateInfo PhysicalDeviceBufferDeviceAddressFeatures
+instance Extends DeviceCreateInfo PhysicalDeviceBufferDeviceAddressFeaturesEXT
+instance Extends DeviceCreateInfo PhysicalDeviceImagelessFramebufferFeatures
+instance Extends DeviceCreateInfo PhysicalDeviceTextureCompressionASTCHDRFeatures
+instance Extends DeviceCreateInfo PhysicalDeviceYcbcrImageArraysFeaturesEXT
+instance Extends DeviceCreateInfo PhysicalDevicePerformanceQueryFeaturesKHR
+instance Extends DeviceCreateInfo PhysicalDeviceShaderClockFeaturesKHR
+instance Extends DeviceCreateInfo PhysicalDeviceIndexTypeUint8Features
+instance Extends DeviceCreateInfo PhysicalDeviceFragmentShaderInterlockFeaturesEXT
+instance Extends DeviceCreateInfo PhysicalDeviceSeparateDepthStencilLayoutsFeatures
+instance Extends DeviceCreateInfo PhysicalDevicePrimitiveTopologyListRestartFeaturesEXT
+instance Extends DeviceCreateInfo PhysicalDevicePipelineExecutablePropertiesFeaturesKHR
+instance Extends DeviceCreateInfo PhysicalDeviceShaderDemoteToHelperInvocationFeatures
+instance Extends DeviceCreateInfo PhysicalDeviceTexelBufferAlignmentFeaturesEXT
+instance Extends DeviceCreateInfo PhysicalDeviceSubgroupSizeControlFeatures
+instance Extends DeviceCreateInfo PhysicalDeviceLineRasterizationFeatures
+instance Extends DeviceCreateInfo PhysicalDevicePipelineCreationCacheControlFeatures
+instance Extends DeviceCreateInfo PhysicalDeviceVulkan11Features
+instance Extends DeviceCreateInfo PhysicalDeviceVulkan12Features
+instance Extends DeviceCreateInfo PhysicalDeviceVulkan13Features
+instance Extends DeviceCreateInfo PhysicalDeviceVulkan14Features
+instance Extends DeviceCreateInfo PhysicalDeviceCustomBorderColorFeaturesEXT
+instance Extends DeviceCreateInfo PhysicalDeviceBorderColorSwizzleFeaturesEXT
+instance Extends DeviceCreateInfo PhysicalDeviceExtendedDynamicStateFeaturesEXT
+instance Extends DeviceCreateInfo PhysicalDeviceExtendedDynamicState2FeaturesEXT
+instance Extends DeviceCreateInfo PhysicalDeviceExtendedDynamicState3FeaturesEXT
+instance Extends DeviceCreateInfo PhysicalDeviceExtendedFlagsFeaturesKHR
+instance Extends DeviceCreateInfo PhysicalDeviceZeroInitializeWorkgroupMemoryFeatures
+instance Extends DeviceCreateInfo PhysicalDeviceShaderSubgroupUniformControlFlowFeaturesKHR
+instance Extends DeviceCreateInfo PhysicalDeviceRobustness2FeaturesKHR
+instance Extends DeviceCreateInfo PhysicalDeviceImageRobustnessFeatures
+instance Extends DeviceCreateInfo PhysicalDeviceWorkgroupMemoryExplicitLayoutFeaturesKHR
+instance Extends DeviceCreateInfo PhysicalDevicePortabilitySubsetFeaturesKHR
+instance Extends DeviceCreateInfo PhysicalDevice4444FormatsFeaturesEXT
+instance Extends DeviceCreateInfo PhysicalDeviceShaderImageAtomicInt64FeaturesEXT
+instance Extends DeviceCreateInfo PhysicalDeviceFragmentShadingRateFeaturesKHR
+instance Extends DeviceCreateInfo PhysicalDeviceShaderTerminateInvocationFeatures
+instance Extends DeviceCreateInfo PhysicalDeviceImage2DViewOf3DFeaturesEXT
+instance Extends DeviceCreateInfo PhysicalDeviceImageSlicedViewOf3DFeaturesEXT
+instance Extends DeviceCreateInfo PhysicalDeviceAttachmentFeedbackLoopDynamicStateFeaturesEXT
+instance Extends DeviceCreateInfo PhysicalDeviceLegacyVertexAttributesFeaturesEXT
+instance Extends DeviceCreateInfo PhysicalDeviceMutableDescriptorTypeFeaturesEXT
+instance Extends DeviceCreateInfo PhysicalDeviceDepthClipControlFeaturesEXT
+instance Extends DeviceCreateInfo PhysicalDeviceZeroInitializeDeviceMemoryFeaturesEXT
+instance Extends DeviceCreateInfo PhysicalDeviceCustomResolveFeaturesEXT
+instance Extends DeviceCreateInfo PhysicalDeviceDeviceGeneratedCommandsFeaturesEXT
+instance Extends DeviceCreateInfo PhysicalDeviceDepthClampControlFeaturesEXT
+instance Extends DeviceCreateInfo PhysicalDeviceVertexInputDynamicStateFeaturesEXT
+instance Extends DeviceCreateInfo PhysicalDeviceShaderRelaxedExtendedInstructionFeaturesKHR
+instance Extends DeviceCreateInfo PhysicalDeviceColorWriteEnableFeaturesEXT
+instance Extends DeviceCreateInfo PhysicalDeviceSynchronization2Features
+instance Extends DeviceCreateInfo PhysicalDeviceUnifiedImageLayoutsFeaturesKHR
+instance Extends DeviceCreateInfo PhysicalDeviceHostImageCopyFeatures
+instance Extends DeviceCreateInfo PhysicalDevicePrimitivesGeneratedQueryFeaturesEXT
+instance Extends DeviceCreateInfo PhysicalDeviceLegacyDitheringFeaturesEXT
+instance Extends DeviceCreateInfo PhysicalDeviceMultisampledRenderToSingleSampledFeaturesEXT
+instance Extends DeviceCreateInfo PhysicalDeviceMultisampledRenderToSwapchainFeaturesEXT
+instance Extends DeviceCreateInfo PhysicalDevicePipelineProtectedAccessFeatures
+instance Extends DeviceCreateInfo PhysicalDeviceYcbcr2Plane444FormatsFeaturesEXT
+instance Extends DeviceCreateInfo PhysicalDeviceProvokingVertexFeaturesEXT
+instance Extends DeviceCreateInfo PhysicalDeviceDescriptorBufferFeaturesEXT
+instance Extends DeviceCreateInfo PhysicalDeviceShaderIntegerDotProductFeatures
+instance Extends DeviceCreateInfo PhysicalDeviceFragmentShaderBarycentricFeaturesKHR
+instance Extends DeviceCreateInfo PhysicalDeviceShaderFmaFeaturesKHR
+instance Extends DeviceCreateInfo PhysicalDeviceRGBA10X6FormatsFeaturesEXT
+instance Extends DeviceCreateInfo PhysicalDeviceDynamicRenderingFeatures
+instance Extends DeviceCreateInfo PhysicalDeviceImageViewMinLodFeaturesEXT
+instance Extends DeviceCreateInfo PhysicalDeviceRasterizationOrderAttachmentAccessFeaturesEXT
+instance Extends DeviceCreateInfo PhysicalDeviceGraphicsPipelineLibraryFeaturesEXT
+instance Extends DeviceCreateInfo PhysicalDevicePipelineBinaryFeaturesKHR
+instance Extends DeviceCreateInfo DevicePipelineBinaryInternalCacheControlKHR
+instance Extends DeviceCreateInfo PhysicalDeviceNestedCommandBufferFeaturesEXT
+instance Extends DeviceCreateInfo PhysicalDeviceShaderModuleIdentifierFeaturesEXT
+instance Extends DeviceCreateInfo PhysicalDeviceImageCompressionControlFeaturesEXT
+instance Extends DeviceCreateInfo PhysicalDeviceImageCompressionControlSwapchainFeaturesEXT
+instance Extends DeviceCreateInfo PhysicalDeviceSubpassMergeFeedbackFeaturesEXT
+instance Extends DeviceCreateInfo PhysicalDeviceOpacityMicromapFeaturesKHR
+instance Extends DeviceCreateInfo PhysicalDeviceOpacityMicromapFeaturesEXT
+instance Extends DeviceCreateInfo PhysicalDevicePipelinePropertiesFeaturesEXT
+instance Extends DeviceCreateInfo PhysicalDeviceNonSeamlessCubeMapFeaturesEXT
+instance Extends DeviceCreateInfo PhysicalDevicePipelineRobustnessFeatures
+instance Extends DeviceCreateInfo PhysicalDeviceAttachmentFeedbackLoopLayoutFeaturesEXT
+instance Extends DeviceCreateInfo PhysicalDeviceAddressBindingReportFeaturesEXT
+instance Extends DeviceCreateInfo PhysicalDeviceFaultFeaturesEXT
+instance Extends DeviceCreateInfo PhysicalDeviceFaultFeaturesKHR
+instance Extends DeviceCreateInfo PhysicalDevicePipelineLibraryGroupHandlesFeaturesKHR
+instance Extends DeviceCreateInfo PhysicalDeviceFrameBoundaryFeaturesEXT
+instance Extends DeviceCreateInfo PhysicalDeviceDynamicRenderingUnusedAttachmentsFeaturesEXT
+instance Extends DeviceCreateInfo PhysicalDeviceInternallySynchronizedQueuesFeaturesKHR
+instance Extends DeviceCreateInfo PhysicalDeviceSwapchainMaintenance1FeaturesKHR
+instance Extends DeviceCreateInfo PhysicalDeviceDepthBiasControlFeaturesEXT
+instance Extends DeviceCreateInfo PhysicalDeviceRayTracingInvocationReorderFeaturesEXT
+instance Extends DeviceCreateInfo PhysicalDeviceRayTracingPositionFetchFeaturesKHR
+instance Extends DeviceCreateInfo PhysicalDeviceShaderObjectFeaturesEXT
+instance Extends DeviceCreateInfo PhysicalDeviceShaderTileImageFeaturesEXT
+instance Extends DeviceCreateInfo PhysicalDeviceCooperativeMatrixFeaturesKHR
+instance Extends DeviceCreateInfo PhysicalDeviceShaderMaximalReconvergenceFeaturesKHR
+instance Extends DeviceCreateInfo PhysicalDeviceShaderSubgroupRotateFeatures
+instance Extends DeviceCreateInfo PhysicalDeviceShaderExpectAssumeFeatures
+instance Extends DeviceCreateInfo PhysicalDeviceShaderFloatControls2Features
+instance Extends DeviceCreateInfo PhysicalDeviceDynamicRenderingLocalReadFeatures
+instance Extends DeviceCreateInfo PhysicalDeviceShaderQuadControlFeaturesKHR
+instance Extends DeviceCreateInfo PhysicalDeviceMapMemoryPlacedFeaturesEXT
+instance Extends DeviceCreateInfo PhysicalDeviceShaderBfloat16FeaturesKHR
+instance Extends DeviceCreateInfo PhysicalDeviceShaderReplicatedCompositesFeaturesEXT
+instance Extends DeviceCreateInfo PhysicalDevicePresentModeFifoLatestReadyFeaturesKHR
+instance Extends DeviceCreateInfo PhysicalDeviceVertexAttributeRobustnessFeaturesEXT
+instance Extends DeviceCreateInfo PhysicalDeviceDepthClampZeroOneFeaturesKHR
+instance Extends DeviceCreateInfo PhysicalDeviceShaderUniformBufferUnsizedArrayFeaturesEXT
+instance Extends DeviceCreateInfo PhysicalDevicePrimitiveRestartIndexFeaturesEXT
+instance Extends DeviceCreateInfo PhysicalDeviceShaderFloat8FeaturesEXT
+instance Extends DeviceCreateInfo PhysicalDeviceShaderUntypedPointersFeaturesKHR
+instance Extends DeviceCreateInfo PhysicalDeviceShader64BitIndexingFeaturesEXT
+instance Extends DeviceCreateInfo PhysicalDeviceShaderLongVectorFeaturesEXT
+instance Extends DeviceCreateInfo PhysicalDeviceTextureCompressionASTC3DFeaturesEXT
+instance Extends DeviceCreateInfo PhysicalDeviceShaderSubgroupPartitionedFeaturesEXT
+instance Extends DeviceCreateInfo PhysicalDeviceShaderSplitBarrierFeaturesEXT
+instance Extends DeviceCreateInfo PhysicalDeviceDescriptorHeapFeaturesEXT
+instance Extends DeviceCreateInfo PhysicalDeviceDeviceAddressCommandsFeaturesKHR
+instance Extends DeviceCreateInfo PhysicalDeviceShaderConstantDataFeaturesKHR
+instance Extends DeviceCreateInfo PhysicalDeviceShaderAbortFeaturesKHR
+instance Extends DeviceCreateInfo PhysicalDeviceImageTilingControlFeaturesEXT
+instance Extends DeviceCreateInfo PhysicalDeviceShaderOCPMicroscalingTypesFeaturesEXT
+instance Extends DeviceCreateInfo PhysicalDeviceCooperativeMatrixMaintenance1FeaturesEXT
+instance Extends DeviceFaultDebugInfoKHR DeviceFaultShaderAbortMessageInfoKHR
+instance Extends DeviceQueueCreateInfo DeviceQueueGlobalPriorityCreateInfo
+instance Extends EventCreateInfo ExportMetalObjectCreateInfoEXT
+instance Extends EventCreateInfo ImportMetalSharedEventInfoEXT
+instance Extends ExportMetalObjectsInfoEXT ExportMetalDeviceInfoEXT
+instance Extends ExportMetalObjectsInfoEXT ExportMetalCommandQueueInfoEXT
+instance Extends ExportMetalObjectsInfoEXT ExportMetalBufferInfoEXT
+instance Extends ExportMetalObjectsInfoEXT ExportMetalTextureInfoEXT
+instance Extends ExportMetalObjectsInfoEXT ExportMetalIOSurfaceInfoEXT
+instance Extends ExportMetalObjectsInfoEXT ExportMetalSharedEventInfoEXT
+instance Extends FenceCreateInfo ExportFenceCreateInfo
+instance Extends FenceCreateInfo ExportFenceWin32HandleInfoKHR
+instance Extends FormatProperties2 DrmFormatModifierPropertiesListEXT
+instance Extends FormatProperties2 SubpassResolvePerformanceQueryEXT
+instance Extends FormatProperties2 FormatProperties3
+instance Extends FormatProperties2 FormatProperties4KHR
+instance Extends FormatProperties2 DrmFormatModifierPropertiesList2EXT
+instance Extends FramebufferAttachmentImageInfo ImageCreateFlags2CreateInfoKHR
+instance Extends FramebufferAttachmentImageInfo ImageUsageFlags2CreateInfoKHR
+instance Extends FramebufferCreateInfo FramebufferAttachmentsCreateInfo
+instance Extends GeneratedCommandsInfoEXT GeneratedCommandsPipelineInfoEXT
+instance Extends GeneratedCommandsInfoEXT GeneratedCommandsShaderInfoEXT
+instance Extends GeneratedCommandsMemoryRequirementsInfoEXT GeneratedCommandsPipelineInfoEXT
+instance Extends GeneratedCommandsMemoryRequirementsInfoEXT GeneratedCommandsShaderInfoEXT
+instance Extends GraphicsPipelineCreateInfo PipelineCreateFlags2CreateInfo
+instance Extends GraphicsPipelineCreateInfo PipelineBinaryInfoKHR
+instance Extends GraphicsPipelineCreateInfo ValidationFeaturesEXT
+instance Extends GraphicsPipelineCreateInfo PipelineDiscardRectangleStateCreateInfoEXT
+instance Extends GraphicsPipelineCreateInfo PipelineCreationFeedbackCreateInfo
+instance Extends GraphicsPipelineCreateInfo PipelineLibraryCreateInfoKHR
+instance Extends GraphicsPipelineCreateInfo PipelineFragmentShadingRateStateCreateInfoKHR
+instance Extends GraphicsPipelineCreateInfo CustomResolveCreateInfoEXT
+instance Extends GraphicsPipelineCreateInfo PipelineRenderingCreateInfo
+instance Extends GraphicsPipelineCreateInfo GraphicsPipelineLibraryCreateInfoEXT
+instance Extends GraphicsPipelineCreateInfo PipelineRobustnessCreateInfo
+instance Extends GraphicsPipelineCreateInfo RenderingAttachmentLocationInfo
+instance Extends GraphicsPipelineCreateInfo RenderingInputAttachmentIndexInfo
+instance Extends ImageCreateInfo ImageCreateFlags2CreateInfoKHR
+instance Extends ImageCreateInfo ImageUsageFlags2CreateInfoKHR
+instance Extends ImageCreateInfo ExternalMemoryImageCreateInfo
+instance Extends ImageCreateInfo ImageSwapchainCreateInfoKHR
+instance Extends ImageCreateInfo ImageFormatListCreateInfo
+instance Extends ImageCreateInfo ImageDrmFormatModifierListCreateInfoEXT
+instance Extends ImageCreateInfo ImageDrmFormatModifierExplicitCreateInfoEXT
+instance Extends ImageCreateInfo ImageStencilUsageCreateInfo
+instance Extends ImageCreateInfo ImageStencilUsage2CreateInfoKHR
+instance Extends ImageCreateInfo OpaqueCaptureDescriptorDataCreateInfoEXT
+instance Extends ImageCreateInfo ImageCompressionControlEXT
+instance Extends ImageCreateInfo ExportMetalObjectCreateInfoEXT
+instance Extends ImageCreateInfo ImportMetalTextureInfoEXT
+instance Extends ImageCreateInfo ImportMetalIOSurfaceInfoEXT
+instance Extends ImageCreateInfo OpaqueCaptureDataCreateInfoEXT
+instance Extends ImageCreateInfo ImageTilingControlCreateInfoEXT
+instance Extends ImageFormatProperties2 ExternalImageFormatProperties
+instance Extends ImageFormatProperties2 SamplerYcbcrConversionImageFormatProperties
+instance Extends ImageFormatProperties2 FilterCubicImageViewImageFormatPropertiesEXT
+instance Extends ImageFormatProperties2 HostImageCopyDevicePerformanceQuery
+instance Extends ImageFormatProperties2 ImageCompressionPropertiesEXT
+instance Extends ImageFormatProperties2 SubsampledImageFormatPropertiesEXT
+instance Extends ImageMemoryBarrier SampleLocationsInfoEXT
+instance Extends ImageMemoryBarrier ExternalMemoryAcquireUnmodifiedEXT
+instance Extends ImageMemoryBarrier2 SampleLocationsInfoEXT
+instance Extends ImageMemoryBarrier2 MemoryBarrierAccessFlags3KHR
+instance Extends ImageMemoryBarrier2 ExternalMemoryAcquireUnmodifiedEXT
+instance Extends ImageMemoryRequirementsInfo2 ImagePlaneMemoryRequirementsInfo
+instance Extends ImageViewCreateInfo ImageViewUsageCreateInfo
+instance Extends ImageViewCreateInfo ImageViewUsage2CreateInfoKHR
+instance Extends ImageViewCreateInfo ImageViewSlicedCreateInfoEXT
+instance Extends ImageViewCreateInfo SamplerYcbcrConversionInfo
+instance Extends ImageViewCreateInfo ImageViewASTCDecodeModeEXT
+instance Extends ImageViewCreateInfo OpaqueCaptureDescriptorDataCreateInfoEXT
+instance Extends ImageViewCreateInfo ImageViewMinLodCreateInfoEXT
+instance Extends ImageViewCreateInfo ExportMetalObjectCreateInfoEXT
+instance Extends IndirectCommandsLayoutCreateInfoEXT PipelineLayoutCreateInfo
+instance Extends InstanceCreateInfo DebugReportCallbackCreateInfoEXT
+instance Extends InstanceCreateInfo ValidationFlagsEXT
+instance Extends InstanceCreateInfo ValidationFeaturesEXT
+instance Extends InstanceCreateInfo LayerSettingsCreateInfoEXT
+instance Extends InstanceCreateInfo DebugUtilsMessengerCreateInfoEXT
+instance Extends InstanceCreateInfo ExportMetalObjectCreateInfoEXT
+instance Extends MemoryAllocateInfo ExportMemoryAllocateInfo
+instance Extends MemoryAllocateInfo ImportMemoryWin32HandleInfoKHR
+instance Extends MemoryAllocateInfo ExportMemoryWin32HandleInfoKHR
+instance Extends MemoryAllocateInfo ImportMemoryFdInfoKHR
+instance Extends MemoryAllocateInfo ImportMemoryMetalHandleInfoEXT
+instance Extends MemoryAllocateInfo MemoryAllocateFlagsInfo
+instance Extends MemoryAllocateInfo MemoryDedicatedAllocateInfo
+instance Extends MemoryAllocateInfo ImportMemoryHostPointerInfoEXT
+instance Extends MemoryAllocateInfo MemoryPriorityAllocateInfoEXT
+instance Extends MemoryAllocateInfo MemoryOpaqueCaptureAddressAllocateInfo
+instance Extends MemoryAllocateInfo ExportMetalObjectCreateInfoEXT
+instance Extends MemoryAllocateInfo ImportMetalBufferInfoEXT
+instance Extends MemoryMapInfo MemoryMapPlacedInfoEXT
+instance Extends MemoryRangeBarriersInfoKHR MemoryBarrierAccessFlags3KHR
+instance Extends MemoryRequirements2 MemoryDedicatedRequirements
+instance Extends PhysicalDeviceExternalBufferInfo BufferUsageFlags2CreateInfo
+instance Extends PhysicalDeviceExternalSemaphoreInfo SemaphoreTypeCreateInfo
+instance Extends PhysicalDeviceFeatures2 PhysicalDevicePrivateDataFeatures
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceVariablePointersFeatures
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceMultiviewFeatures
+instance Extends PhysicalDeviceFeatures2 PhysicalDevicePresentIdFeaturesKHR
+instance Extends PhysicalDeviceFeatures2 PhysicalDevicePresentId2FeaturesKHR
+instance Extends PhysicalDeviceFeatures2 PhysicalDevicePresentWaitFeaturesKHR
+instance Extends PhysicalDeviceFeatures2 PhysicalDevicePresentWait2FeaturesKHR
+instance Extends PhysicalDeviceFeatures2 PhysicalDevicePresentTimingFeaturesEXT
+instance Extends PhysicalDeviceFeatures2 PhysicalDevice16BitStorageFeatures
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceShaderSubgroupExtendedTypesFeatures
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceSamplerYcbcrConversionFeatures
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceProtectedMemoryFeatures
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceBlendOperationAdvancedFeaturesEXT
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceMultiDrawFeaturesEXT
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceInlineUniformBlockFeatures
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceMaintenance4Features
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceMaintenance5Features
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceMaintenance6Features
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceMaintenance7FeaturesKHR
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceMaintenance8FeaturesKHR
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceMaintenance9FeaturesKHR
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceMaintenance11FeaturesKHR
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceMaintenance10FeaturesKHR
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceShaderDrawParametersFeatures
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceShaderFloat16Int8Features
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceHostQueryResetFeatures
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceGlobalPriorityQueryFeatures
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceDeviceMemoryReportFeaturesEXT
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceDescriptorIndexingFeatures
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceTimelineSemaphoreFeatures
+instance Extends PhysicalDeviceFeatures2 PhysicalDevice8BitStorageFeatures
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceConditionalRenderingFeaturesEXT
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceVulkanMemoryModelFeatures
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceShaderAtomicInt64Features
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceShaderAtomicFloatFeaturesEXT
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceShaderAtomicFloat2FeaturesEXT
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceVertexAttributeDivisorFeatures
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceASTCDecodeFeaturesEXT
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceTransformFeedbackFeaturesEXT
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceComputeShaderDerivativesFeaturesKHR
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceCopyMemoryIndirectFeaturesKHR
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceMemoryDecompressionFeaturesEXT
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceMeshShaderFeaturesEXT
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceAccelerationStructureFeaturesKHR
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceRayTracingPipelineFeaturesKHR
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceRayQueryFeaturesKHR
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceRayTracingMaintenance1FeaturesKHR
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceFragmentDensityMapFeaturesEXT
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceFragmentDensityMap2FeaturesEXT
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceFragmentDensityMapOffsetFeaturesEXT
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceScalarBlockLayoutFeatures
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceUniformBufferStandardLayoutFeatures
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceDepthClipEnableFeaturesEXT
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceMemoryPriorityFeaturesEXT
+instance Extends PhysicalDeviceFeatures2 PhysicalDevicePageableDeviceLocalMemoryFeaturesEXT
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceBufferDeviceAddressFeatures
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceBufferDeviceAddressFeaturesEXT
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceImagelessFramebufferFeatures
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceTextureCompressionASTCHDRFeatures
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceYcbcrImageArraysFeaturesEXT
+instance Extends PhysicalDeviceFeatures2 PhysicalDevicePerformanceQueryFeaturesKHR
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceShaderClockFeaturesKHR
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceIndexTypeUint8Features
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceFragmentShaderInterlockFeaturesEXT
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceSeparateDepthStencilLayoutsFeatures
+instance Extends PhysicalDeviceFeatures2 PhysicalDevicePrimitiveTopologyListRestartFeaturesEXT
+instance Extends PhysicalDeviceFeatures2 PhysicalDevicePipelineExecutablePropertiesFeaturesKHR
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceShaderDemoteToHelperInvocationFeatures
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceTexelBufferAlignmentFeaturesEXT
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceSubgroupSizeControlFeatures
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceLineRasterizationFeatures
+instance Extends PhysicalDeviceFeatures2 PhysicalDevicePipelineCreationCacheControlFeatures
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceVulkan11Features
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceVulkan12Features
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceVulkan13Features
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceVulkan14Features
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceCustomBorderColorFeaturesEXT
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceBorderColorSwizzleFeaturesEXT
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceExtendedDynamicStateFeaturesEXT
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceExtendedDynamicState2FeaturesEXT
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceExtendedDynamicState3FeaturesEXT
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceExtendedFlagsFeaturesKHR
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceZeroInitializeWorkgroupMemoryFeatures
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceShaderSubgroupUniformControlFlowFeaturesKHR
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceRobustness2FeaturesKHR
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceImageRobustnessFeatures
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceWorkgroupMemoryExplicitLayoutFeaturesKHR
+instance Extends PhysicalDeviceFeatures2 PhysicalDevicePortabilitySubsetFeaturesKHR
+instance Extends PhysicalDeviceFeatures2 PhysicalDevice4444FormatsFeaturesEXT
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceShaderImageAtomicInt64FeaturesEXT
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceFragmentShadingRateFeaturesKHR
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceShaderTerminateInvocationFeatures
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceImage2DViewOf3DFeaturesEXT
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceImageSlicedViewOf3DFeaturesEXT
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceAttachmentFeedbackLoopDynamicStateFeaturesEXT
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceLegacyVertexAttributesFeaturesEXT
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceMutableDescriptorTypeFeaturesEXT
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceDepthClipControlFeaturesEXT
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceZeroInitializeDeviceMemoryFeaturesEXT
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceCustomResolveFeaturesEXT
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceDeviceGeneratedCommandsFeaturesEXT
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceDepthClampControlFeaturesEXT
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceVertexInputDynamicStateFeaturesEXT
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceShaderRelaxedExtendedInstructionFeaturesKHR
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceColorWriteEnableFeaturesEXT
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceSynchronization2Features
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceUnifiedImageLayoutsFeaturesKHR
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceHostImageCopyFeatures
+instance Extends PhysicalDeviceFeatures2 PhysicalDevicePrimitivesGeneratedQueryFeaturesEXT
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceLegacyDitheringFeaturesEXT
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceMultisampledRenderToSingleSampledFeaturesEXT
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceMultisampledRenderToSwapchainFeaturesEXT
+instance Extends PhysicalDeviceFeatures2 PhysicalDevicePipelineProtectedAccessFeatures
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceYcbcr2Plane444FormatsFeaturesEXT
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceProvokingVertexFeaturesEXT
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceDescriptorBufferFeaturesEXT
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceShaderIntegerDotProductFeatures
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceFragmentShaderBarycentricFeaturesKHR
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceShaderFmaFeaturesKHR
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceRGBA10X6FormatsFeaturesEXT
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceDynamicRenderingFeatures
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceImageViewMinLodFeaturesEXT
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceRasterizationOrderAttachmentAccessFeaturesEXT
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceGraphicsPipelineLibraryFeaturesEXT
+instance Extends PhysicalDeviceFeatures2 PhysicalDevicePipelineBinaryFeaturesKHR
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceNestedCommandBufferFeaturesEXT
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceShaderModuleIdentifierFeaturesEXT
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceImageCompressionControlFeaturesEXT
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceImageCompressionControlSwapchainFeaturesEXT
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceSubpassMergeFeedbackFeaturesEXT
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceOpacityMicromapFeaturesKHR
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceOpacityMicromapFeaturesEXT
+instance Extends PhysicalDeviceFeatures2 PhysicalDevicePipelinePropertiesFeaturesEXT
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceNonSeamlessCubeMapFeaturesEXT
+instance Extends PhysicalDeviceFeatures2 PhysicalDevicePipelineRobustnessFeatures
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceAttachmentFeedbackLoopLayoutFeaturesEXT
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceAddressBindingReportFeaturesEXT
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceFaultFeaturesEXT
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceFaultFeaturesKHR
+instance Extends PhysicalDeviceFeatures2 PhysicalDevicePipelineLibraryGroupHandlesFeaturesKHR
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceFrameBoundaryFeaturesEXT
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceDynamicRenderingUnusedAttachmentsFeaturesEXT
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceInternallySynchronizedQueuesFeaturesKHR
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceSwapchainMaintenance1FeaturesKHR
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceDepthBiasControlFeaturesEXT
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceRayTracingInvocationReorderFeaturesEXT
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceRayTracingPositionFetchFeaturesKHR
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceShaderObjectFeaturesEXT
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceShaderTileImageFeaturesEXT
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceCooperativeMatrixFeaturesKHR
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceShaderMaximalReconvergenceFeaturesKHR
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceShaderSubgroupRotateFeatures
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceShaderExpectAssumeFeatures
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceShaderFloatControls2Features
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceDynamicRenderingLocalReadFeatures
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceShaderQuadControlFeaturesKHR
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceMapMemoryPlacedFeaturesEXT
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceShaderBfloat16FeaturesKHR
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceShaderReplicatedCompositesFeaturesEXT
+instance Extends PhysicalDeviceFeatures2 PhysicalDevicePresentModeFifoLatestReadyFeaturesKHR
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceVertexAttributeRobustnessFeaturesEXT
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceDepthClampZeroOneFeaturesKHR
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceShaderUniformBufferUnsizedArrayFeaturesEXT
+instance Extends PhysicalDeviceFeatures2 PhysicalDevicePrimitiveRestartIndexFeaturesEXT
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceShaderFloat8FeaturesEXT
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceShaderUntypedPointersFeaturesKHR
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceShader64BitIndexingFeaturesEXT
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceShaderLongVectorFeaturesEXT
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceTextureCompressionASTC3DFeaturesEXT
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceShaderSubgroupPartitionedFeaturesEXT
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceShaderSplitBarrierFeaturesEXT
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceDescriptorHeapFeaturesEXT
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceDeviceAddressCommandsFeaturesKHR
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceShaderConstantDataFeaturesKHR
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceShaderAbortFeaturesKHR
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceImageTilingControlFeaturesEXT
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceShaderOCPMicroscalingTypesFeaturesEXT
+instance Extends PhysicalDeviceFeatures2 PhysicalDeviceCooperativeMatrixMaintenance1FeaturesEXT
+instance Extends PhysicalDeviceImageFormatInfo2 ImageCreateFlags2CreateInfoKHR
+instance Extends PhysicalDeviceImageFormatInfo2 ImageUsageFlags2CreateInfoKHR
+instance Extends PhysicalDeviceImageFormatInfo2 PhysicalDeviceExternalImageFormatInfo
+instance Extends PhysicalDeviceImageFormatInfo2 ImageFormatListCreateInfo
+instance Extends PhysicalDeviceImageFormatInfo2 PhysicalDeviceImageDrmFormatModifierInfoEXT
+instance Extends PhysicalDeviceImageFormatInfo2 ImageStencilUsageCreateInfo
+instance Extends PhysicalDeviceImageFormatInfo2 ImageStencilUsage2CreateInfoKHR
+instance Extends PhysicalDeviceImageFormatInfo2 PhysicalDeviceImageViewImageFormatInfoEXT
+instance Extends PhysicalDeviceImageFormatInfo2 ImageCompressionControlEXT
+instance Extends PhysicalDeviceLayeredApiPropertiesKHR PhysicalDeviceLayeredApiVulkanPropertiesKHR
+instance Extends PhysicalDeviceMemoryProperties2 PhysicalDeviceMemoryBudgetPropertiesEXT
+instance Extends PhysicalDeviceProperties2 PhysicalDeviceMultiDrawPropertiesEXT
+instance Extends PhysicalDeviceProperties2 PhysicalDevicePushDescriptorProperties
+instance Extends PhysicalDeviceProperties2 PhysicalDeviceDriverProperties
+instance Extends PhysicalDeviceProperties2 PhysicalDeviceIDProperties
+instance Extends PhysicalDeviceProperties2 PhysicalDeviceMultiviewProperties
+instance Extends PhysicalDeviceProperties2 PhysicalDeviceDiscardRectanglePropertiesEXT
+instance Extends PhysicalDeviceProperties2 PhysicalDeviceSubgroupProperties
+instance Extends PhysicalDeviceProperties2 PhysicalDevicePointClippingProperties
+instance Extends PhysicalDeviceProperties2 PhysicalDeviceProtectedMemoryProperties
+instance Extends PhysicalDeviceProperties2 PhysicalDeviceSamplerFilterMinmaxProperties
+instance Extends PhysicalDeviceProperties2 PhysicalDeviceSampleLocationsPropertiesEXT
+instance Extends PhysicalDeviceProperties2 PhysicalDeviceBlendOperationAdvancedPropertiesEXT
+instance Extends PhysicalDeviceProperties2 PhysicalDeviceInlineUniformBlockProperties
+instance Extends PhysicalDeviceProperties2 PhysicalDeviceMaintenance3Properties
+instance Extends PhysicalDeviceProperties2 PhysicalDeviceMaintenance4Properties
+instance Extends PhysicalDeviceProperties2 PhysicalDeviceMaintenance5Properties
+instance Extends PhysicalDeviceProperties2 PhysicalDeviceMaintenance6Properties
+instance Extends PhysicalDeviceProperties2 PhysicalDeviceMaintenance7PropertiesKHR
+instance Extends PhysicalDeviceProperties2 PhysicalDeviceLayeredApiPropertiesListKHR
+instance Extends PhysicalDeviceProperties2 PhysicalDeviceMaintenance9PropertiesKHR
+instance Extends PhysicalDeviceProperties2 PhysicalDeviceMaintenance10PropertiesKHR
+instance Extends PhysicalDeviceProperties2 PhysicalDeviceFloatControlsProperties
+instance Extends PhysicalDeviceProperties2 PhysicalDeviceExternalMemoryHostPropertiesEXT
+instance Extends PhysicalDeviceProperties2 PhysicalDeviceConservativeRasterizationPropertiesEXT
+instance Extends PhysicalDeviceProperties2 PhysicalDeviceDescriptorIndexingProperties
+instance Extends PhysicalDeviceProperties2 PhysicalDeviceTimelineSemaphoreProperties
+instance Extends PhysicalDeviceProperties2 PhysicalDeviceVertexAttributeDivisorPropertiesEXT
+instance Extends PhysicalDeviceProperties2 PhysicalDeviceVertexAttributeDivisorProperties
+instance Extends PhysicalDeviceProperties2 PhysicalDevicePCIBusInfoPropertiesEXT
+instance Extends PhysicalDeviceProperties2 PhysicalDeviceDepthStencilResolveProperties
+instance Extends PhysicalDeviceProperties2 PhysicalDeviceTransformFeedbackPropertiesEXT
+instance Extends PhysicalDeviceProperties2 PhysicalDeviceComputeShaderDerivativesPropertiesKHR
+instance Extends PhysicalDeviceProperties2 PhysicalDeviceCopyMemoryIndirectPropertiesKHR
+instance Extends PhysicalDeviceProperties2 PhysicalDeviceMemoryDecompressionPropertiesEXT
+instance Extends PhysicalDeviceProperties2 PhysicalDeviceMeshShaderPropertiesEXT
+instance Extends PhysicalDeviceProperties2 PhysicalDeviceAccelerationStructurePropertiesKHR
+instance Extends PhysicalDeviceProperties2 PhysicalDeviceRayTracingPipelinePropertiesKHR
+instance Extends PhysicalDeviceProperties2 PhysicalDeviceFragmentDensityMapPropertiesEXT
+instance Extends PhysicalDeviceProperties2 PhysicalDeviceFragmentDensityMap2PropertiesEXT
+instance Extends PhysicalDeviceProperties2 PhysicalDeviceFragmentDensityMapOffsetPropertiesEXT
+instance Extends PhysicalDeviceProperties2 PhysicalDevicePerformanceQueryPropertiesKHR
+instance Extends PhysicalDeviceProperties2 PhysicalDeviceTexelBufferAlignmentProperties
+instance Extends PhysicalDeviceProperties2 PhysicalDeviceSubgroupSizeControlProperties
+instance Extends PhysicalDeviceProperties2 PhysicalDeviceLineRasterizationProperties
+instance Extends PhysicalDeviceProperties2 PhysicalDeviceVulkan11Properties
+instance Extends PhysicalDeviceProperties2 PhysicalDeviceVulkan12Properties
+instance Extends PhysicalDeviceProperties2 PhysicalDeviceVulkan13Properties
+instance Extends PhysicalDeviceProperties2 PhysicalDeviceVulkan14Properties
+instance Extends PhysicalDeviceProperties2 PhysicalDeviceCustomBorderColorPropertiesEXT
+instance Extends PhysicalDeviceProperties2 PhysicalDeviceExtendedDynamicState3PropertiesEXT
+instance Extends PhysicalDeviceProperties2 PhysicalDeviceRobustness2PropertiesKHR
+instance Extends PhysicalDeviceProperties2 PhysicalDevicePortabilitySubsetPropertiesKHR
+instance Extends PhysicalDeviceProperties2 PhysicalDeviceFragmentShadingRatePropertiesKHR
+instance Extends PhysicalDeviceProperties2 PhysicalDeviceLegacyVertexAttributesPropertiesEXT
+instance Extends PhysicalDeviceProperties2 PhysicalDeviceDeviceGeneratedCommandsPropertiesEXT
+instance Extends PhysicalDeviceProperties2 PhysicalDeviceHostImageCopyProperties
+instance Extends PhysicalDeviceProperties2 PhysicalDeviceProvokingVertexPropertiesEXT
+instance Extends PhysicalDeviceProperties2 PhysicalDeviceDescriptorBufferPropertiesEXT
+instance Extends PhysicalDeviceProperties2 PhysicalDeviceDescriptorBufferDensityMapPropertiesEXT
+instance Extends PhysicalDeviceProperties2 PhysicalDeviceShaderIntegerDotProductProperties
+instance Extends PhysicalDeviceProperties2 PhysicalDeviceDrmPropertiesEXT
+instance Extends PhysicalDeviceProperties2 PhysicalDeviceFragmentShaderBarycentricPropertiesKHR
+instance Extends PhysicalDeviceProperties2 PhysicalDevicePipelineBinaryPropertiesKHR
+instance Extends PhysicalDeviceProperties2 PhysicalDeviceGraphicsPipelineLibraryPropertiesEXT
+instance Extends PhysicalDeviceProperties2 PhysicalDeviceNestedCommandBufferPropertiesEXT
+instance Extends PhysicalDeviceProperties2 PhysicalDeviceShaderModuleIdentifierPropertiesEXT
+instance Extends PhysicalDeviceProperties2 PhysicalDeviceOpacityMicromapPropertiesKHR
+instance Extends PhysicalDeviceProperties2 PhysicalDeviceOpacityMicromapPropertiesEXT
+instance Extends PhysicalDeviceProperties2 PhysicalDevicePipelineRobustnessProperties
+instance Extends PhysicalDeviceProperties2 PhysicalDeviceFaultPropertiesKHR
+instance Extends PhysicalDeviceProperties2 PhysicalDeviceRayTracingInvocationReorderPropertiesEXT
+instance Extends PhysicalDeviceProperties2 PhysicalDeviceShaderObjectPropertiesEXT
+instance Extends PhysicalDeviceProperties2 PhysicalDeviceShaderTileImagePropertiesEXT
+instance Extends PhysicalDeviceProperties2 PhysicalDeviceCooperativeMatrixPropertiesKHR
+instance Extends PhysicalDeviceProperties2 PhysicalDeviceMapMemoryPlacedPropertiesEXT
+instance Extends PhysicalDeviceProperties2 PhysicalDeviceShaderLongVectorPropertiesEXT
+instance Extends PhysicalDeviceProperties2 PhysicalDeviceShaderSplitBarrierPropertiesEXT
+instance Extends PhysicalDeviceProperties2 PhysicalDeviceDescriptorHeapPropertiesEXT
+instance Extends PhysicalDeviceProperties2 PhysicalDeviceShaderAbortPropertiesKHR
+instance Extends PhysicalDeviceSparseImageFormatInfo2 ImageUsageFlags2CreateInfoKHR
+instance Extends PhysicalDeviceSurfaceInfo2KHR SurfaceFullScreenExclusiveInfoEXT
+instance Extends PhysicalDeviceSurfaceInfo2KHR SurfaceFullScreenExclusiveWin32InfoEXT
+instance Extends PhysicalDeviceSurfaceInfo2KHR SurfacePresentModeKHR
+instance Extends PipelineColorBlendStateCreateInfo PipelineColorBlendAdvancedStateCreateInfoEXT
+instance Extends PipelineColorBlendStateCreateInfo PipelineColorWriteCreateInfoEXT
+instance Extends PipelineMultisampleStateCreateInfo PipelineSampleLocationsStateCreateInfoEXT
+instance Extends PipelineRasterizationStateCreateInfo PipelineRasterizationConservativeStateCreateInfoEXT
+instance Extends PipelineRasterizationStateCreateInfo PipelineRasterizationStateStreamCreateInfoEXT
+instance Extends PipelineRasterizationStateCreateInfo PipelineRasterizationDepthClipStateCreateInfoEXT
+instance Extends PipelineRasterizationStateCreateInfo PipelineRasterizationLineStateCreateInfo
+instance Extends PipelineRasterizationStateCreateInfo PipelineRasterizationProvokingVertexStateCreateInfoEXT
+instance Extends PipelineRasterizationStateCreateInfo DepthBiasRepresentationInfoEXT
+instance Extends PipelineShaderStageCreateInfo (ShaderModuleCreateInfo '[])
+instance Extends PipelineShaderStageCreateInfo ValidationFeaturesEXT
+instance Extends PipelineShaderStageCreateInfo ShaderModuleValidationCacheCreateInfoEXT
+instance Extends PipelineShaderStageCreateInfo DebugUtilsObjectNameInfoEXT
+instance Extends PipelineShaderStageCreateInfo PipelineShaderStageRequiredSubgroupSizeCreateInfo
+instance Extends PipelineShaderStageCreateInfo PipelineShaderStageModuleIdentifierCreateInfoEXT
+instance Extends PipelineShaderStageCreateInfo PipelineRobustnessCreateInfo
+instance Extends PipelineShaderStageCreateInfo ShaderDescriptorSetAndBindingMappingInfoEXT
+instance Extends PipelineTessellationStateCreateInfo PipelineTessellationDomainOriginStateCreateInfo
+instance Extends PipelineVertexInputStateCreateInfo PipelineVertexInputDivisorStateCreateInfo
+instance Extends PipelineViewportStateCreateInfo PipelineViewportDepthClipControlCreateInfoEXT
+instance Extends PipelineViewportStateCreateInfo PipelineViewportDepthClampControlCreateInfoEXT
+instance Extends PresentInfoKHR DisplayPresentInfoKHR
+instance Extends PresentInfoKHR PresentRegionsKHR
+instance Extends PresentInfoKHR DeviceGroupPresentInfoKHR
+instance Extends PresentInfoKHR PresentIdKHR
+instance Extends PresentInfoKHR PresentId2KHR
+instance Extends PresentInfoKHR PresentTimingsInfoEXT
+instance Extends PresentInfoKHR FrameBoundaryEXT
+instance Extends PresentInfoKHR SwapchainPresentFenceInfoKHR
+instance Extends PresentInfoKHR SwapchainPresentModeInfoKHR
+instance Extends PushConstantsInfo PipelineLayoutCreateInfo
+instance Extends PushDescriptorSetInfo PipelineLayoutCreateInfo
+instance Extends PushDescriptorSetWithTemplateInfo PipelineLayoutCreateInfo
+instance Extends QueryPoolCreateInfo QueryPoolPerformanceCreateInfoKHR
+instance Extends QueueFamilyProperties2 QueueFamilyOwnershipTransferPropertiesKHR
+instance Extends QueueFamilyProperties2 QueueFamilyOptimalImageTransferGranularityPropertiesKHR
+instance Extends QueueFamilyProperties2 QueueFamilyGlobalPriorityProperties
+instance Extends RayTracingPipelineCreateInfoKHR PipelineCreateFlags2CreateInfo
+instance Extends RayTracingPipelineCreateInfoKHR PipelineBinaryInfoKHR
+instance Extends RayTracingPipelineCreateInfoKHR ValidationFeaturesEXT
+instance Extends RayTracingPipelineCreateInfoKHR PipelineCreationFeedbackCreateInfo
+instance Extends RayTracingPipelineCreateInfoKHR PipelineRobustnessCreateInfo
+instance Extends RenderPassBeginInfo DeviceGroupRenderPassBeginInfo
+instance Extends RenderPassBeginInfo RenderPassSampleLocationsBeginInfoEXT
+instance Extends RenderPassBeginInfo RenderPassAttachmentBeginInfo
+instance Extends RenderPassCreateInfo RenderPassMultiviewCreateInfo
+instance Extends RenderPassCreateInfo RenderPassInputAttachmentAspectCreateInfo
+instance Extends RenderPassCreateInfo RenderPassFragmentDensityMapCreateInfoEXT
+instance Extends RenderPassCreateInfo2 RenderPassFragmentDensityMapCreateInfoEXT
+instance Extends RenderPassCreateInfo2 RenderPassCreationControlEXT
+instance Extends RenderPassCreateInfo2 RenderPassCreationFeedbackCreateInfoEXT
+instance Extends RenderingAttachmentInfo AttachmentFeedbackLoopInfoEXT
+instance Extends RenderingAttachmentInfo RenderingAttachmentFlagsInfoKHR
+instance Extends RenderingEndInfoKHR RenderPassFragmentDensityMapOffsetEndInfoEXT
+instance Extends RenderingInfo DeviceGroupRenderPassBeginInfo
+instance Extends RenderingInfo MultisampledRenderToSingleSampledInfoEXT
+instance Extends RenderingInfo RenderingFragmentShadingRateAttachmentInfoKHR
+instance Extends RenderingInfo RenderingFragmentDensityMapAttachmentInfoEXT
+instance Extends ResolveImageInfo2 ResolveImageModeInfoKHR
+instance Extends ResourceDescriptorInfoEXT DebugUtilsObjectNameInfoEXT
+instance Extends SamplerCreateInfo SamplerYcbcrConversionInfo
+instance Extends SamplerCreateInfo SamplerReductionModeCreateInfo
+instance Extends SamplerCreateInfo DebugUtilsObjectNameInfoEXT
+instance Extends SamplerCreateInfo SamplerCustomBorderColorCreateInfoEXT
+instance Extends SamplerCreateInfo SamplerBorderColorComponentMappingCreateInfoEXT
+instance Extends SamplerCreateInfo OpaqueCaptureDescriptorDataCreateInfoEXT
+instance Extends SamplerCreateInfo SamplerCustomBorderColorIndexCreateInfoEXT
+instance Extends SemaphoreCreateInfo ExportSemaphoreCreateInfo
+instance Extends SemaphoreCreateInfo ExportSemaphoreWin32HandleInfoKHR
+instance Extends SemaphoreCreateInfo SemaphoreTypeCreateInfo
+instance Extends SemaphoreCreateInfo ExportMetalObjectCreateInfoEXT
+instance Extends SemaphoreCreateInfo ImportMetalSharedEventInfoEXT
+instance Extends SetDescriptorBufferOffsetsInfoEXT PipelineLayoutCreateInfo
+instance Extends ShaderCreateInfoEXT ValidationFeaturesEXT
+instance Extends ShaderCreateInfoEXT PipelineShaderStageRequiredSubgroupSizeCreateInfo
+instance Extends ShaderCreateInfoEXT CustomResolveCreateInfoEXT
+instance Extends ShaderCreateInfoEXT ShaderDescriptorSetAndBindingMappingInfoEXT
+instance Extends ShaderModuleCreateInfo ValidationFeaturesEXT
+instance Extends ShaderModuleCreateInfo ShaderModuleValidationCacheCreateInfoEXT
+instance Extends SubmitInfo Win32KeyedMutexAcquireReleaseInfoKHR
+instance Extends SubmitInfo D3D12FenceSubmitInfoKHR
+instance Extends SubmitInfo DeviceGroupSubmitInfo
+instance Extends SubmitInfo ProtectedSubmitInfo
+instance Extends SubmitInfo TimelineSemaphoreSubmitInfo
+instance Extends SubmitInfo PerformanceQuerySubmitInfoKHR
+instance Extends SubmitInfo FrameBoundaryEXT
+instance Extends SubmitInfo2 Win32KeyedMutexAcquireReleaseInfoKHR
+instance Extends SubmitInfo2 PerformanceQuerySubmitInfoKHR
+instance Extends SubmitInfo2 FrameBoundaryEXT
+instance Extends SubpassDependency2 MemoryBarrier2
+instance Extends SubpassDependency2 MemoryBarrierAccessFlags3KHR
+instance Extends SubpassDescription2 SubpassDescriptionDepthStencilResolve
+instance Extends SubpassDescription2 FragmentShadingRateAttachmentInfoKHR
+instance Extends SubpassDescription2 MultisampledRenderToSingleSampledInfoEXT
+instance Extends SubpassDescription2 RenderPassCreationControlEXT
+instance Extends SubpassDescription2 RenderPassSubpassFeedbackCreateInfoEXT
+instance Extends SubpassEndInfo RenderPassFragmentDensityMapOffsetEndInfoEXT
+instance Extends SubresourceLayout2 SubresourceHostMemcpySize
+instance Extends SubresourceLayout2 ImageCompressionPropertiesEXT
+instance Extends SurfaceCapabilities2KHR ImageUsageFlags2CreateInfoKHR
+instance Extends SurfaceCapabilities2KHR PresentTimingSurfaceCapabilitiesEXT
+instance Extends SurfaceCapabilities2KHR SharedPresentSurfaceCapabilitiesKHR
+instance Extends SurfaceCapabilities2KHR SwapchainFlagsSurfaceCapabilitiesEXT
+instance Extends SurfaceCapabilities2KHR SharedPresentSurfaceCapabilities2KHR
+instance Extends SurfaceCapabilities2KHR SurfaceProtectedCapabilitiesKHR
+instance Extends SurfaceCapabilities2KHR SurfaceCapabilitiesFullScreenExclusiveEXT
+instance Extends SurfaceCapabilities2KHR SurfaceCapabilitiesPresentId2KHR
+instance Extends SurfaceCapabilities2KHR SurfaceCapabilitiesPresentWait2KHR
+instance Extends SurfaceCapabilities2KHR SurfacePresentScalingCapabilitiesKHR
+instance Extends SurfaceCapabilities2KHR SurfacePresentModeCompatibilityKHR
+instance Extends SurfaceFormat2KHR ImageCompressionPropertiesEXT
+instance Extends SwapchainCreateInfoKHR ImageUsageFlags2CreateInfoKHR
+instance Extends SwapchainCreateInfoKHR SwapchainCounterCreateInfoEXT
+instance Extends SwapchainCreateInfoKHR DeviceGroupSwapchainCreateInfoKHR
+instance Extends SwapchainCreateInfoKHR ImageFormatListCreateInfo
+instance Extends SwapchainCreateInfoKHR SurfaceFullScreenExclusiveInfoEXT
+instance Extends SwapchainCreateInfoKHR SurfaceFullScreenExclusiveWin32InfoEXT
+instance Extends SwapchainCreateInfoKHR ImageCompressionControlEXT
+instance Extends SwapchainCreateInfoKHR SwapchainPresentModesCreateInfoKHR
+instance Extends SwapchainCreateInfoKHR SwapchainPresentScalingCreateInfoKHR
+instance Extends TensorViewCreateInfoARM OpaqueCaptureDescriptorDataCreateInfoEXT
+instance Extends WriteDescriptorSet WriteDescriptorSetInlineUniformBlock
+instance Extends WriteDescriptorSet WriteDescriptorSetAccelerationStructureKHR
 
 data SomeStruct (a :: [Type] -> Type) where
   SomeStruct
@@ -2323,7 +2014,9 @@ peekChainHead ty p c = case ty of
   STRUCTURE_TYPE_IMAGE_TILING_CONTROL_CREATE_INFO_EXT -> go @ImageTilingControlCreateInfoEXT
   STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_OCP_MICROSCALING_TYPES_FEATURES_EXT -> go @PhysicalDeviceShaderOCPMicroscalingTypesFeaturesEXT
   STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_MATRIX_MAINTENANCE_1_FEATURES_EXT -> go @PhysicalDeviceCooperativeMatrixMaintenance1FeaturesEXT
-  t -> throwIO $ IOError Nothing InvalidArgument "peekChainHead" ("Unrecognized struct type: " <> show t) Nothing Nothing
+  t -> case extensionType @a t of
+    Just (SomeExtension @e) -> go @e
+    Nothing -> throwIO $ IOError Nothing InvalidArgument "peekChainHead" ("Unrecognized struct type: " <> show t) Nothing Nothing
  where
   go :: forall e . (Typeable e, FromCStruct e, ToCStruct e, Show e) => IO b
   go =
@@ -2351,6 +2044,14 @@ class Extensible (a :: [Type] -> Type) where
   getNext :: a es -> Chain es
   setNext :: a ds -> Chain es -> a es
   extends :: forall e b proxy. Typeable e => proxy e -> (Extends a e => b) -> Maybe b
+  extensionType :: StructureType -> Maybe SomeExtension
+  -- ^ Extensions packaged outside of @vulkan@, which peeking a chain
+  -- wouldn't know about otherwise
+  extensionType _ = Nothing
+
+data SomeExtension where
+  SomeExtension
+    :: forall e . (Typeable e, FromCStruct e, ToCStruct e, Show e) => SomeExtension
 
 type family Chain (xs :: [Type]) = (r :: Type) | r -> xs where
   Chain '[]    = ()
@@ -2376,467 +2077,7 @@ pattern (::&) :: Extensible a => a es' -> Chain es -> a es
 pattern a ::& es <- (\a -> (a, getNext a) -> (a, es))
   where a ::& es = setNext a es
 infix 6 ::&
-{-# complete (::&) :: BufferUsageFlags2CreateInfo #-}
-{-# complete (::&) :: ImageCreateFlags2CreateInfoKHR #-}
-{-# complete (::&) :: ImageUsageFlags2CreateInfoKHR #-}
-{-# complete (::&) :: ShaderModuleCreateInfo #-}
-{-# complete (::&) :: PipelineCreateFlags2CreateInfo #-}
-{-# complete (::&) :: PipelineBinaryInfoKHR #-}
-{-# complete (::&) :: PipelineLayoutCreateInfo #-}
-{-# complete (::&) :: DisplayPresentInfoKHR #-}
-{-# complete (::&) :: DebugReportCallbackCreateInfoEXT #-}
-{-# complete (::&) :: ValidationFlagsEXT #-}
-{-# complete (::&) :: ValidationFeaturesEXT #-}
-{-# complete (::&) :: LayerSettingsCreateInfoEXT #-}
-{-# complete (::&) :: DevicePrivateDataCreateInfo #-}
-{-# complete (::&) :: PhysicalDevicePrivateDataFeatures #-}
-{-# complete (::&) :: PhysicalDeviceMultiDrawPropertiesEXT #-}
-{-# complete (::&) :: PhysicalDeviceFeatures2 #-}
-{-# complete (::&) :: PhysicalDevicePushDescriptorProperties #-}
-{-# complete (::&) :: PhysicalDeviceDriverProperties #-}
-{-# complete (::&) :: PresentRegionsKHR #-}
-{-# complete (::&) :: PhysicalDeviceVariablePointersFeatures #-}
-{-# complete (::&) :: PhysicalDeviceExternalImageFormatInfo #-}
-{-# complete (::&) :: ExternalImageFormatProperties #-}
-{-# complete (::&) :: PhysicalDeviceIDProperties #-}
-{-# complete (::&) :: ExternalMemoryImageCreateInfo #-}
-{-# complete (::&) :: ExternalMemoryBufferCreateInfo #-}
-{-# complete (::&) :: ExportMemoryAllocateInfo #-}
-{-# complete (::&) :: ImportMemoryWin32HandleInfoKHR #-}
-{-# complete (::&) :: ExportMemoryWin32HandleInfoKHR #-}
-{-# complete (::&) :: ImportMemoryFdInfoKHR #-}
-{-# complete (::&) :: Win32KeyedMutexAcquireReleaseInfoKHR #-}
-{-# complete (::&) :: ImportMemoryMetalHandleInfoEXT #-}
-{-# complete (::&) :: ExportSemaphoreCreateInfo #-}
-{-# complete (::&) :: ExportSemaphoreWin32HandleInfoKHR #-}
-{-# complete (::&) :: D3D12FenceSubmitInfoKHR #-}
-{-# complete (::&) :: ExportFenceCreateInfo #-}
-{-# complete (::&) :: ExportFenceWin32HandleInfoKHR #-}
-{-# complete (::&) :: PhysicalDeviceMultiviewFeatures #-}
-{-# complete (::&) :: PhysicalDeviceMultiviewProperties #-}
-{-# complete (::&) :: RenderPassMultiviewCreateInfo #-}
-{-# complete (::&) :: SwapchainCounterCreateInfoEXT #-}
-{-# complete (::&) :: MemoryAllocateFlagsInfo #-}
-{-# complete (::&) :: BindBufferMemoryDeviceGroupInfo #-}
-{-# complete (::&) :: BindImageMemoryDeviceGroupInfo #-}
-{-# complete (::&) :: DeviceGroupRenderPassBeginInfo #-}
-{-# complete (::&) :: DeviceGroupCommandBufferBeginInfo #-}
-{-# complete (::&) :: DeviceGroupSubmitInfo #-}
-{-# complete (::&) :: DeviceGroupBindSparseInfo #-}
-{-# complete (::&) :: ImageSwapchainCreateInfoKHR #-}
-{-# complete (::&) :: BindImageMemorySwapchainInfoKHR #-}
-{-# complete (::&) :: DeviceGroupPresentInfoKHR #-}
-{-# complete (::&) :: DeviceGroupDeviceCreateInfo #-}
-{-# complete (::&) :: DeviceGroupSwapchainCreateInfoKHR #-}
-{-# complete (::&) :: PhysicalDevicePresentIdFeaturesKHR #-}
-{-# complete (::&) :: PresentIdKHR #-}
-{-# complete (::&) :: PhysicalDevicePresentId2FeaturesKHR #-}
-{-# complete (::&) :: PresentId2KHR #-}
-{-# complete (::&) :: PhysicalDevicePresentWaitFeaturesKHR #-}
-{-# complete (::&) :: PhysicalDevicePresentWait2FeaturesKHR #-}
-{-# complete (::&) :: PhysicalDevicePresentTimingFeaturesEXT #-}
-{-# complete (::&) :: PresentTimingSurfaceCapabilitiesEXT #-}
-{-# complete (::&) :: PresentTimingsInfoEXT #-}
-{-# complete (::&) :: SwapchainCalibratedTimestampInfoEXT #-}
-{-# complete (::&) :: PhysicalDeviceDiscardRectanglePropertiesEXT #-}
-{-# complete (::&) :: PipelineDiscardRectangleStateCreateInfoEXT #-}
-{-# complete (::&) :: RenderPassInputAttachmentAspectCreateInfo #-}
-{-# complete (::&) :: SharedPresentSurfaceCapabilitiesKHR #-}
-{-# complete (::&) :: SwapchainFlagsSurfaceCapabilitiesEXT #-}
-{-# complete (::&) :: SharedPresentSurfaceCapabilities2KHR #-}
-{-# complete (::&) :: PhysicalDevice16BitStorageFeatures #-}
-{-# complete (::&) :: PhysicalDeviceSubgroupProperties #-}
-{-# complete (::&) :: PhysicalDeviceShaderSubgroupExtendedTypesFeatures #-}
-{-# complete (::&) :: PhysicalDevicePointClippingProperties #-}
-{-# complete (::&) :: MemoryDedicatedRequirements #-}
-{-# complete (::&) :: MemoryDedicatedAllocateInfo #-}
-{-# complete (::&) :: ImageViewUsageCreateInfo #-}
-{-# complete (::&) :: ImageViewUsage2CreateInfoKHR #-}
-{-# complete (::&) :: ImageViewSlicedCreateInfoEXT #-}
-{-# complete (::&) :: PipelineTessellationDomainOriginStateCreateInfo #-}
-{-# complete (::&) :: SamplerYcbcrConversionInfo #-}
-{-# complete (::&) :: BindImagePlaneMemoryInfo #-}
-{-# complete (::&) :: ImagePlaneMemoryRequirementsInfo #-}
-{-# complete (::&) :: PhysicalDeviceSamplerYcbcrConversionFeatures #-}
-{-# complete (::&) :: SamplerYcbcrConversionImageFormatProperties #-}
-{-# complete (::&) :: ProtectedSubmitInfo #-}
-{-# complete (::&) :: PhysicalDeviceProtectedMemoryFeatures #-}
-{-# complete (::&) :: PhysicalDeviceProtectedMemoryProperties #-}
-{-# complete (::&) :: PhysicalDeviceSamplerFilterMinmaxProperties #-}
-{-# complete (::&) :: SampleLocationsInfoEXT #-}
-{-# complete (::&) :: RenderPassSampleLocationsBeginInfoEXT #-}
-{-# complete (::&) :: PipelineSampleLocationsStateCreateInfoEXT #-}
-{-# complete (::&) :: PhysicalDeviceSampleLocationsPropertiesEXT #-}
-{-# complete (::&) :: SamplerReductionModeCreateInfo #-}
-{-# complete (::&) :: PhysicalDeviceBlendOperationAdvancedFeaturesEXT #-}
-{-# complete (::&) :: PhysicalDeviceMultiDrawFeaturesEXT #-}
-{-# complete (::&) :: PhysicalDeviceBlendOperationAdvancedPropertiesEXT #-}
-{-# complete (::&) :: PipelineColorBlendAdvancedStateCreateInfoEXT #-}
-{-# complete (::&) :: PhysicalDeviceInlineUniformBlockFeatures #-}
-{-# complete (::&) :: PhysicalDeviceInlineUniformBlockProperties #-}
-{-# complete (::&) :: WriteDescriptorSetInlineUniformBlock #-}
-{-# complete (::&) :: DescriptorPoolInlineUniformBlockCreateInfo #-}
-{-# complete (::&) :: ImageFormatListCreateInfo #-}
-{-# complete (::&) :: ShaderModuleValidationCacheCreateInfoEXT #-}
-{-# complete (::&) :: PhysicalDeviceMaintenance3Properties #-}
-{-# complete (::&) :: PhysicalDeviceMaintenance4Features #-}
-{-# complete (::&) :: PhysicalDeviceMaintenance4Properties #-}
-{-# complete (::&) :: PhysicalDeviceMaintenance5Features #-}
-{-# complete (::&) :: PhysicalDeviceMaintenance5Properties #-}
-{-# complete (::&) :: PhysicalDeviceMaintenance6Features #-}
-{-# complete (::&) :: PhysicalDeviceMaintenance6Properties #-}
-{-# complete (::&) :: PhysicalDeviceMaintenance7FeaturesKHR #-}
-{-# complete (::&) :: PhysicalDeviceMaintenance7PropertiesKHR #-}
-{-# complete (::&) :: PhysicalDeviceLayeredApiPropertiesListKHR #-}
-{-# complete (::&) :: PhysicalDeviceLayeredApiVulkanPropertiesKHR #-}
-{-# complete (::&) :: PhysicalDeviceMaintenance8FeaturesKHR #-}
-{-# complete (::&) :: PhysicalDeviceMaintenance9FeaturesKHR #-}
-{-# complete (::&) :: PhysicalDeviceMaintenance9PropertiesKHR #-}
-{-# complete (::&) :: PhysicalDeviceMaintenance11FeaturesKHR #-}
-{-# complete (::&) :: PhysicalDeviceMaintenance10PropertiesKHR #-}
-{-# complete (::&) :: PhysicalDeviceMaintenance10FeaturesKHR #-}
-{-# complete (::&) :: QueueFamilyOwnershipTransferPropertiesKHR #-}
-{-# complete (::&) :: QueueFamilyOptimalImageTransferGranularityPropertiesKHR #-}
-{-# complete (::&) :: PhysicalDeviceShaderDrawParametersFeatures #-}
-{-# complete (::&) :: PhysicalDeviceShaderFloat16Int8Features #-}
-{-# complete (::&) :: PhysicalDeviceFloatControlsProperties #-}
-{-# complete (::&) :: PhysicalDeviceHostQueryResetFeatures #-}
-{-# complete (::&) :: DeviceQueueGlobalPriorityCreateInfo #-}
-{-# complete (::&) :: PhysicalDeviceGlobalPriorityQueryFeatures #-}
-{-# complete (::&) :: QueueFamilyGlobalPriorityProperties #-}
-{-# complete (::&) :: DebugUtilsObjectNameInfoEXT #-}
-{-# complete (::&) :: DebugUtilsMessengerCreateInfoEXT #-}
-{-# complete (::&) :: PhysicalDeviceDeviceMemoryReportFeaturesEXT #-}
-{-# complete (::&) :: DeviceDeviceMemoryReportCreateInfoEXT #-}
-{-# complete (::&) :: ImportMemoryHostPointerInfoEXT #-}
-{-# complete (::&) :: PhysicalDeviceExternalMemoryHostPropertiesEXT #-}
-{-# complete (::&) :: PhysicalDeviceConservativeRasterizationPropertiesEXT #-}
-{-# complete (::&) :: PipelineRasterizationConservativeStateCreateInfoEXT #-}
-{-# complete (::&) :: PhysicalDeviceDescriptorIndexingFeatures #-}
-{-# complete (::&) :: PhysicalDeviceDescriptorIndexingProperties #-}
-{-# complete (::&) :: DescriptorSetLayoutBindingFlagsCreateInfo #-}
-{-# complete (::&) :: DescriptorSetVariableDescriptorCountAllocateInfo #-}
-{-# complete (::&) :: DescriptorSetVariableDescriptorCountLayoutSupport #-}
-{-# complete (::&) :: PhysicalDeviceTimelineSemaphoreFeatures #-}
-{-# complete (::&) :: PhysicalDeviceTimelineSemaphoreProperties #-}
-{-# complete (::&) :: SemaphoreTypeCreateInfo #-}
-{-# complete (::&) :: TimelineSemaphoreSubmitInfo #-}
-{-# complete (::&) :: PipelineVertexInputDivisorStateCreateInfo #-}
-{-# complete (::&) :: PhysicalDeviceVertexAttributeDivisorPropertiesEXT #-}
-{-# complete (::&) :: PhysicalDeviceVertexAttributeDivisorProperties #-}
-{-# complete (::&) :: PhysicalDevicePCIBusInfoPropertiesEXT #-}
-{-# complete (::&) :: CommandBufferInheritanceConditionalRenderingInfoEXT #-}
-{-# complete (::&) :: PhysicalDevice8BitStorageFeatures #-}
-{-# complete (::&) :: PhysicalDeviceConditionalRenderingFeaturesEXT #-}
-{-# complete (::&) :: PhysicalDeviceVulkanMemoryModelFeatures #-}
-{-# complete (::&) :: PhysicalDeviceShaderAtomicInt64Features #-}
-{-# complete (::&) :: PhysicalDeviceShaderAtomicFloatFeaturesEXT #-}
-{-# complete (::&) :: PhysicalDeviceShaderAtomicFloat2FeaturesEXT #-}
-{-# complete (::&) :: PhysicalDeviceVertexAttributeDivisorFeatures #-}
-{-# complete (::&) :: PhysicalDeviceDepthStencilResolveProperties #-}
-{-# complete (::&) :: SubpassDescriptionDepthStencilResolve #-}
-{-# complete (::&) :: ImageViewASTCDecodeModeEXT #-}
-{-# complete (::&) :: PhysicalDeviceASTCDecodeFeaturesEXT #-}
-{-# complete (::&) :: PhysicalDeviceTransformFeedbackFeaturesEXT #-}
-{-# complete (::&) :: PhysicalDeviceTransformFeedbackPropertiesEXT #-}
-{-# complete (::&) :: PipelineRasterizationStateStreamCreateInfoEXT #-}
-{-# complete (::&) :: PhysicalDeviceComputeShaderDerivativesFeaturesKHR #-}
-{-# complete (::&) :: PhysicalDeviceComputeShaderDerivativesPropertiesKHR #-}
-{-# complete (::&) :: PhysicalDeviceCopyMemoryIndirectFeaturesKHR #-}
-{-# complete (::&) :: PhysicalDeviceCopyMemoryIndirectPropertiesKHR #-}
-{-# complete (::&) :: PhysicalDeviceMemoryDecompressionFeaturesEXT #-}
-{-# complete (::&) :: PhysicalDeviceMemoryDecompressionPropertiesEXT #-}
-{-# complete (::&) :: PhysicalDeviceMeshShaderFeaturesEXT #-}
-{-# complete (::&) :: PhysicalDeviceMeshShaderPropertiesEXT #-}
-{-# complete (::&) :: WriteDescriptorSetAccelerationStructureKHR #-}
-{-# complete (::&) :: PhysicalDeviceAccelerationStructureFeaturesKHR #-}
-{-# complete (::&) :: PhysicalDeviceRayTracingPipelineFeaturesKHR #-}
-{-# complete (::&) :: PhysicalDeviceRayQueryFeaturesKHR #-}
-{-# complete (::&) :: PhysicalDeviceAccelerationStructurePropertiesKHR #-}
-{-# complete (::&) :: PhysicalDeviceRayTracingPipelinePropertiesKHR #-}
-{-# complete (::&) :: PhysicalDeviceRayTracingMaintenance1FeaturesKHR #-}
-{-# complete (::&) :: DrmFormatModifierPropertiesListEXT #-}
-{-# complete (::&) :: PhysicalDeviceImageDrmFormatModifierInfoEXT #-}
-{-# complete (::&) :: ImageDrmFormatModifierListCreateInfoEXT #-}
-{-# complete (::&) :: ImageDrmFormatModifierExplicitCreateInfoEXT #-}
-{-# complete (::&) :: ImageStencilUsageCreateInfo #-}
-{-# complete (::&) :: ImageStencilUsage2CreateInfoKHR #-}
-{-# complete (::&) :: PhysicalDeviceFragmentDensityMapFeaturesEXT #-}
-{-# complete (::&) :: PhysicalDeviceFragmentDensityMap2FeaturesEXT #-}
-{-# complete (::&) :: PhysicalDeviceFragmentDensityMapOffsetFeaturesEXT #-}
-{-# complete (::&) :: PhysicalDeviceFragmentDensityMapPropertiesEXT #-}
-{-# complete (::&) :: PhysicalDeviceFragmentDensityMap2PropertiesEXT #-}
-{-# complete (::&) :: PhysicalDeviceFragmentDensityMapOffsetPropertiesEXT #-}
-{-# complete (::&) :: RenderPassFragmentDensityMapCreateInfoEXT #-}
-{-# complete (::&) :: RenderPassFragmentDensityMapOffsetEndInfoEXT #-}
-{-# complete (::&) :: PhysicalDeviceScalarBlockLayoutFeatures #-}
-{-# complete (::&) :: SurfaceProtectedCapabilitiesKHR #-}
-{-# complete (::&) :: PhysicalDeviceUniformBufferStandardLayoutFeatures #-}
-{-# complete (::&) :: PhysicalDeviceDepthClipEnableFeaturesEXT #-}
-{-# complete (::&) :: PipelineRasterizationDepthClipStateCreateInfoEXT #-}
-{-# complete (::&) :: PhysicalDeviceMemoryBudgetPropertiesEXT #-}
-{-# complete (::&) :: PhysicalDeviceMemoryPriorityFeaturesEXT #-}
-{-# complete (::&) :: MemoryPriorityAllocateInfoEXT #-}
-{-# complete (::&) :: PhysicalDevicePageableDeviceLocalMemoryFeaturesEXT #-}
-{-# complete (::&) :: PhysicalDeviceBufferDeviceAddressFeatures #-}
-{-# complete (::&) :: PhysicalDeviceBufferDeviceAddressFeaturesEXT #-}
-{-# complete (::&) :: BufferOpaqueCaptureAddressCreateInfo #-}
-{-# complete (::&) :: BufferDeviceAddressCreateInfoEXT #-}
-{-# complete (::&) :: PhysicalDeviceImageViewImageFormatInfoEXT #-}
-{-# complete (::&) :: FilterCubicImageViewImageFormatPropertiesEXT #-}
-{-# complete (::&) :: PhysicalDeviceImagelessFramebufferFeatures #-}
-{-# complete (::&) :: FramebufferAttachmentsCreateInfo #-}
-{-# complete (::&) :: RenderPassAttachmentBeginInfo #-}
-{-# complete (::&) :: PhysicalDeviceTextureCompressionASTCHDRFeatures #-}
-{-# complete (::&) :: PhysicalDeviceYcbcrImageArraysFeaturesEXT #-}
-{-# complete (::&) :: PipelineCreationFeedbackCreateInfo #-}
-{-# complete (::&) :: SurfaceFullScreenExclusiveInfoEXT #-}
-{-# complete (::&) :: SurfaceFullScreenExclusiveWin32InfoEXT #-}
-{-# complete (::&) :: SurfaceCapabilitiesFullScreenExclusiveEXT #-}
-{-# complete (::&) :: PhysicalDevicePerformanceQueryFeaturesKHR #-}
-{-# complete (::&) :: PhysicalDevicePerformanceQueryPropertiesKHR #-}
-{-# complete (::&) :: QueryPoolPerformanceCreateInfoKHR #-}
-{-# complete (::&) :: PerformanceQuerySubmitInfoKHR #-}
-{-# complete (::&) :: PhysicalDeviceShaderClockFeaturesKHR #-}
-{-# complete (::&) :: PhysicalDeviceIndexTypeUint8Features #-}
-{-# complete (::&) :: PhysicalDeviceFragmentShaderInterlockFeaturesEXT #-}
-{-# complete (::&) :: PhysicalDeviceSeparateDepthStencilLayoutsFeatures #-}
-{-# complete (::&) :: AttachmentReferenceStencilLayout #-}
-{-# complete (::&) :: PhysicalDevicePrimitiveTopologyListRestartFeaturesEXT #-}
-{-# complete (::&) :: AttachmentDescriptionStencilLayout #-}
-{-# complete (::&) :: PhysicalDevicePipelineExecutablePropertiesFeaturesKHR #-}
-{-# complete (::&) :: PhysicalDeviceShaderDemoteToHelperInvocationFeatures #-}
-{-# complete (::&) :: PhysicalDeviceTexelBufferAlignmentFeaturesEXT #-}
-{-# complete (::&) :: PhysicalDeviceTexelBufferAlignmentProperties #-}
-{-# complete (::&) :: PhysicalDeviceSubgroupSizeControlFeatures #-}
-{-# complete (::&) :: PhysicalDeviceSubgroupSizeControlProperties #-}
-{-# complete (::&) :: PipelineShaderStageRequiredSubgroupSizeCreateInfo #-}
-{-# complete (::&) :: MemoryOpaqueCaptureAddressAllocateInfo #-}
-{-# complete (::&) :: PhysicalDeviceLineRasterizationFeatures #-}
-{-# complete (::&) :: PhysicalDeviceLineRasterizationProperties #-}
-{-# complete (::&) :: PipelineRasterizationLineStateCreateInfo #-}
-{-# complete (::&) :: PhysicalDevicePipelineCreationCacheControlFeatures #-}
-{-# complete (::&) :: PhysicalDeviceVulkan11Features #-}
-{-# complete (::&) :: PhysicalDeviceVulkan11Properties #-}
-{-# complete (::&) :: PhysicalDeviceVulkan12Features #-}
-{-# complete (::&) :: PhysicalDeviceVulkan12Properties #-}
-{-# complete (::&) :: PhysicalDeviceVulkan13Features #-}
-{-# complete (::&) :: PhysicalDeviceVulkan13Properties #-}
-{-# complete (::&) :: PhysicalDeviceVulkan14Features #-}
-{-# complete (::&) :: PhysicalDeviceVulkan14Properties #-}
-{-# complete (::&) :: SamplerCustomBorderColorCreateInfoEXT #-}
-{-# complete (::&) :: PhysicalDeviceCustomBorderColorPropertiesEXT #-}
-{-# complete (::&) :: PhysicalDeviceCustomBorderColorFeaturesEXT #-}
-{-# complete (::&) :: SamplerBorderColorComponentMappingCreateInfoEXT #-}
-{-# complete (::&) :: PhysicalDeviceBorderColorSwizzleFeaturesEXT #-}
-{-# complete (::&) :: PipelineLibraryCreateInfoKHR #-}
-{-# complete (::&) :: PhysicalDeviceExtendedDynamicStateFeaturesEXT #-}
-{-# complete (::&) :: PhysicalDeviceExtendedDynamicState2FeaturesEXT #-}
-{-# complete (::&) :: PhysicalDeviceExtendedDynamicState3FeaturesEXT #-}
-{-# complete (::&) :: PhysicalDeviceExtendedDynamicState3PropertiesEXT #-}
-{-# complete (::&) :: PhysicalDeviceExtendedFlagsFeaturesKHR #-}
-{-# complete (::&) :: PhysicalDeviceZeroInitializeWorkgroupMemoryFeatures #-}
-{-# complete (::&) :: PhysicalDeviceShaderSubgroupUniformControlFlowFeaturesKHR #-}
-{-# complete (::&) :: PhysicalDeviceRobustness2FeaturesKHR #-}
-{-# complete (::&) :: PhysicalDeviceRobustness2PropertiesKHR #-}
-{-# complete (::&) :: PhysicalDeviceImageRobustnessFeatures #-}
-{-# complete (::&) :: PhysicalDeviceWorkgroupMemoryExplicitLayoutFeaturesKHR #-}
-{-# complete (::&) :: PhysicalDevicePortabilitySubsetFeaturesKHR #-}
-{-# complete (::&) :: PhysicalDevicePortabilitySubsetPropertiesKHR #-}
-{-# complete (::&) :: PhysicalDevice4444FormatsFeaturesEXT #-}
-{-# complete (::&) :: PhysicalDeviceShaderImageAtomicInt64FeaturesEXT #-}
-{-# complete (::&) :: FragmentShadingRateAttachmentInfoKHR #-}
-{-# complete (::&) :: PipelineFragmentShadingRateStateCreateInfoKHR #-}
-{-# complete (::&) :: PhysicalDeviceFragmentShadingRateFeaturesKHR #-}
-{-# complete (::&) :: PhysicalDeviceFragmentShadingRatePropertiesKHR #-}
-{-# complete (::&) :: PhysicalDeviceShaderTerminateInvocationFeatures #-}
-{-# complete (::&) :: PhysicalDeviceImage2DViewOf3DFeaturesEXT #-}
-{-# complete (::&) :: PhysicalDeviceImageSlicedViewOf3DFeaturesEXT #-}
-{-# complete (::&) :: PhysicalDeviceAttachmentFeedbackLoopDynamicStateFeaturesEXT #-}
-{-# complete (::&) :: PhysicalDeviceLegacyVertexAttributesFeaturesEXT #-}
-{-# complete (::&) :: PhysicalDeviceLegacyVertexAttributesPropertiesEXT #-}
-{-# complete (::&) :: PhysicalDeviceMutableDescriptorTypeFeaturesEXT #-}
-{-# complete (::&) :: MutableDescriptorTypeCreateInfoEXT #-}
-{-# complete (::&) :: PhysicalDeviceDepthClipControlFeaturesEXT #-}
-{-# complete (::&) :: PhysicalDeviceZeroInitializeDeviceMemoryFeaturesEXT #-}
-{-# complete (::&) :: PhysicalDeviceCustomResolveFeaturesEXT #-}
-{-# complete (::&) :: CustomResolveCreateInfoEXT #-}
-{-# complete (::&) :: PhysicalDeviceDeviceGeneratedCommandsFeaturesEXT #-}
-{-# complete (::&) :: PhysicalDeviceDeviceGeneratedCommandsPropertiesEXT #-}
-{-# complete (::&) :: GeneratedCommandsPipelineInfoEXT #-}
-{-# complete (::&) :: GeneratedCommandsShaderInfoEXT #-}
-{-# complete (::&) :: PipelineViewportDepthClipControlCreateInfoEXT #-}
-{-# complete (::&) :: PhysicalDeviceDepthClampControlFeaturesEXT #-}
-{-# complete (::&) :: PipelineViewportDepthClampControlCreateInfoEXT #-}
-{-# complete (::&) :: PhysicalDeviceVertexInputDynamicStateFeaturesEXT #-}
-{-# complete (::&) :: PhysicalDeviceShaderRelaxedExtendedInstructionFeaturesKHR #-}
-{-# complete (::&) :: PhysicalDeviceColorWriteEnableFeaturesEXT #-}
-{-# complete (::&) :: PipelineColorWriteCreateInfoEXT #-}
-{-# complete (::&) :: MemoryBarrier2 #-}
-{-# complete (::&) :: MemoryBarrierAccessFlags3KHR #-}
-{-# complete (::&) :: PhysicalDeviceSynchronization2Features #-}
-{-# complete (::&) :: PhysicalDeviceUnifiedImageLayoutsFeaturesKHR #-}
-{-# complete (::&) :: PhysicalDeviceHostImageCopyFeatures #-}
-{-# complete (::&) :: PhysicalDeviceHostImageCopyProperties #-}
-{-# complete (::&) :: SubresourceHostMemcpySize #-}
-{-# complete (::&) :: HostImageCopyDevicePerformanceQuery #-}
-{-# complete (::&) :: PhysicalDevicePrimitivesGeneratedQueryFeaturesEXT #-}
-{-# complete (::&) :: PhysicalDeviceLegacyDitheringFeaturesEXT #-}
-{-# complete (::&) :: PhysicalDeviceMultisampledRenderToSingleSampledFeaturesEXT #-}
-{-# complete (::&) :: SurfaceCapabilitiesPresentId2KHR #-}
-{-# complete (::&) :: SurfaceCapabilitiesPresentWait2KHR #-}
-{-# complete (::&) :: SubpassResolvePerformanceQueryEXT #-}
-{-# complete (::&) :: MultisampledRenderToSingleSampledInfoEXT #-}
-{-# complete (::&) :: PhysicalDeviceMultisampledRenderToSwapchainFeaturesEXT #-}
-{-# complete (::&) :: PhysicalDevicePipelineProtectedAccessFeatures #-}
-{-# complete (::&) :: PhysicalDeviceYcbcr2Plane444FormatsFeaturesEXT #-}
-{-# complete (::&) :: PhysicalDeviceProvokingVertexFeaturesEXT #-}
-{-# complete (::&) :: PhysicalDeviceProvokingVertexPropertiesEXT #-}
-{-# complete (::&) :: PipelineRasterizationProvokingVertexStateCreateInfoEXT #-}
-{-# complete (::&) :: PhysicalDeviceDescriptorBufferFeaturesEXT #-}
-{-# complete (::&) :: PhysicalDeviceDescriptorBufferPropertiesEXT #-}
-{-# complete (::&) :: PhysicalDeviceDescriptorBufferDensityMapPropertiesEXT #-}
-{-# complete (::&) :: DescriptorBufferBindingPushDescriptorBufferHandleEXT #-}
-{-# complete (::&) :: OpaqueCaptureDescriptorDataCreateInfoEXT #-}
-{-# complete (::&) :: PhysicalDeviceShaderIntegerDotProductFeatures #-}
-{-# complete (::&) :: PhysicalDeviceShaderIntegerDotProductProperties #-}
-{-# complete (::&) :: PhysicalDeviceDrmPropertiesEXT #-}
-{-# complete (::&) :: PhysicalDeviceFragmentShaderBarycentricFeaturesKHR #-}
-{-# complete (::&) :: PhysicalDeviceFragmentShaderBarycentricPropertiesKHR #-}
-{-# complete (::&) :: PhysicalDeviceShaderFmaFeaturesKHR #-}
-{-# complete (::&) :: PhysicalDeviceRGBA10X6FormatsFeaturesEXT #-}
-{-# complete (::&) :: FormatProperties3 #-}
-{-# complete (::&) :: FormatProperties4KHR #-}
-{-# complete (::&) :: DrmFormatModifierPropertiesList2EXT #-}
-{-# complete (::&) :: PipelineRenderingCreateInfo #-}
-{-# complete (::&) :: RenderingFragmentShadingRateAttachmentInfoKHR #-}
-{-# complete (::&) :: RenderingFragmentDensityMapAttachmentInfoEXT #-}
-{-# complete (::&) :: PhysicalDeviceDynamicRenderingFeatures #-}
-{-# complete (::&) :: CommandBufferInheritanceRenderingInfo #-}
-{-# complete (::&) :: PhysicalDeviceImageViewMinLodFeaturesEXT #-}
-{-# complete (::&) :: ImageViewMinLodCreateInfoEXT #-}
-{-# complete (::&) :: PhysicalDeviceRasterizationOrderAttachmentAccessFeaturesEXT #-}
-{-# complete (::&) :: PhysicalDeviceGraphicsPipelineLibraryFeaturesEXT #-}
-{-# complete (::&) :: PhysicalDevicePipelineBinaryFeaturesKHR #-}
-{-# complete (::&) :: DevicePipelineBinaryInternalCacheControlKHR #-}
-{-# complete (::&) :: PhysicalDevicePipelineBinaryPropertiesKHR #-}
-{-# complete (::&) :: PhysicalDeviceGraphicsPipelineLibraryPropertiesEXT #-}
-{-# complete (::&) :: GraphicsPipelineLibraryCreateInfoEXT #-}
-{-# complete (::&) :: PhysicalDeviceNestedCommandBufferFeaturesEXT #-}
-{-# complete (::&) :: PhysicalDeviceNestedCommandBufferPropertiesEXT #-}
-{-# complete (::&) :: PhysicalDeviceShaderModuleIdentifierFeaturesEXT #-}
-{-# complete (::&) :: PhysicalDeviceShaderModuleIdentifierPropertiesEXT #-}
-{-# complete (::&) :: PipelineShaderStageModuleIdentifierCreateInfoEXT #-}
-{-# complete (::&) :: ImageCompressionControlEXT #-}
-{-# complete (::&) :: PhysicalDeviceImageCompressionControlFeaturesEXT #-}
-{-# complete (::&) :: ImageCompressionPropertiesEXT #-}
-{-# complete (::&) :: PhysicalDeviceImageCompressionControlSwapchainFeaturesEXT #-}
-{-# complete (::&) :: RenderPassCreationControlEXT #-}
-{-# complete (::&) :: RenderPassCreationFeedbackCreateInfoEXT #-}
-{-# complete (::&) :: RenderPassSubpassFeedbackCreateInfoEXT #-}
-{-# complete (::&) :: PhysicalDeviceSubpassMergeFeedbackFeaturesEXT #-}
-{-# complete (::&) :: AccelerationStructureGeometryMicromapDataKHR #-}
-{-# complete (::&) :: PhysicalDeviceOpacityMicromapFeaturesKHR #-}
-{-# complete (::&) :: PhysicalDeviceOpacityMicromapFeaturesEXT #-}
-{-# complete (::&) :: PhysicalDeviceOpacityMicromapPropertiesKHR #-}
-{-# complete (::&) :: PhysicalDeviceOpacityMicromapPropertiesEXT #-}
-{-# complete (::&) :: AccelerationStructureTrianglesOpacityMicromapKHR #-}
-{-# complete (::&) :: AccelerationStructureTrianglesOpacityMicromapEXT #-}
-{-# complete (::&) :: PhysicalDevicePipelinePropertiesFeaturesEXT #-}
-{-# complete (::&) :: ExternalMemoryAcquireUnmodifiedEXT #-}
-{-# complete (::&) :: ExportMetalObjectCreateInfoEXT #-}
-{-# complete (::&) :: ExportMetalDeviceInfoEXT #-}
-{-# complete (::&) :: ExportMetalCommandQueueInfoEXT #-}
-{-# complete (::&) :: ExportMetalBufferInfoEXT #-}
-{-# complete (::&) :: ImportMetalBufferInfoEXT #-}
-{-# complete (::&) :: ExportMetalTextureInfoEXT #-}
-{-# complete (::&) :: ImportMetalTextureInfoEXT #-}
-{-# complete (::&) :: ExportMetalIOSurfaceInfoEXT #-}
-{-# complete (::&) :: ImportMetalIOSurfaceInfoEXT #-}
-{-# complete (::&) :: ExportMetalSharedEventInfoEXT #-}
-{-# complete (::&) :: ImportMetalSharedEventInfoEXT #-}
-{-# complete (::&) :: PhysicalDeviceNonSeamlessCubeMapFeaturesEXT #-}
-{-# complete (::&) :: PhysicalDevicePipelineRobustnessFeatures #-}
-{-# complete (::&) :: PipelineRobustnessCreateInfo #-}
-{-# complete (::&) :: PhysicalDevicePipelineRobustnessProperties #-}
-{-# complete (::&) :: PhysicalDeviceAttachmentFeedbackLoopLayoutFeaturesEXT #-}
-{-# complete (::&) :: AttachmentFeedbackLoopInfoEXT #-}
-{-# complete (::&) :: PhysicalDeviceAddressBindingReportFeaturesEXT #-}
-{-# complete (::&) :: RenderingAttachmentFlagsInfoKHR #-}
-{-# complete (::&) :: ResolveImageModeInfoKHR #-}
-{-# complete (::&) :: DeviceAddressBindingCallbackDataEXT #-}
-{-# complete (::&) :: PhysicalDeviceFaultFeaturesEXT #-}
-{-# complete (::&) :: PhysicalDeviceFaultFeaturesKHR #-}
-{-# complete (::&) :: PhysicalDeviceFaultPropertiesKHR #-}
-{-# complete (::&) :: PhysicalDevicePipelineLibraryGroupHandlesFeaturesKHR #-}
-{-# complete (::&) :: DepthBiasRepresentationInfoEXT #-}
-{-# complete (::&) :: FrameBoundaryEXT #-}
-{-# complete (::&) :: PhysicalDeviceFrameBoundaryFeaturesEXT #-}
-{-# complete (::&) :: PhysicalDeviceDynamicRenderingUnusedAttachmentsFeaturesEXT #-}
-{-# complete (::&) :: PhysicalDeviceInternallySynchronizedQueuesFeaturesKHR #-}
-{-# complete (::&) :: SurfacePresentModeKHR #-}
-{-# complete (::&) :: SurfacePresentScalingCapabilitiesKHR #-}
-{-# complete (::&) :: SurfacePresentModeCompatibilityKHR #-}
-{-# complete (::&) :: PhysicalDeviceSwapchainMaintenance1FeaturesKHR #-}
-{-# complete (::&) :: SwapchainPresentFenceInfoKHR #-}
-{-# complete (::&) :: SwapchainPresentModesCreateInfoKHR #-}
-{-# complete (::&) :: SwapchainPresentModeInfoKHR #-}
-{-# complete (::&) :: SwapchainPresentScalingCreateInfoKHR #-}
-{-# complete (::&) :: PhysicalDeviceDepthBiasControlFeaturesEXT #-}
-{-# complete (::&) :: PhysicalDeviceRayTracingInvocationReorderFeaturesEXT #-}
-{-# complete (::&) :: PhysicalDeviceRayTracingInvocationReorderPropertiesEXT #-}
-{-# complete (::&) :: PhysicalDeviceRayTracingPositionFetchFeaturesKHR #-}
-{-# complete (::&) :: PhysicalDeviceShaderObjectFeaturesEXT #-}
-{-# complete (::&) :: PhysicalDeviceShaderObjectPropertiesEXT #-}
-{-# complete (::&) :: PhysicalDeviceShaderTileImageFeaturesEXT #-}
-{-# complete (::&) :: PhysicalDeviceShaderTileImagePropertiesEXT #-}
-{-# complete (::&) :: PhysicalDeviceCooperativeMatrixFeaturesKHR #-}
-{-# complete (::&) :: PhysicalDeviceCooperativeMatrixPropertiesKHR #-}
-{-# complete (::&) :: BindMemoryStatus #-}
-{-# complete (::&) :: PhysicalDeviceShaderMaximalReconvergenceFeaturesKHR #-}
-{-# complete (::&) :: PhysicalDeviceShaderSubgroupRotateFeatures #-}
-{-# complete (::&) :: PhysicalDeviceShaderExpectAssumeFeatures #-}
-{-# complete (::&) :: PhysicalDeviceShaderFloatControls2Features #-}
-{-# complete (::&) :: PhysicalDeviceDynamicRenderingLocalReadFeatures #-}
-{-# complete (::&) :: RenderingAttachmentLocationInfo #-}
-{-# complete (::&) :: RenderingInputAttachmentIndexInfo #-}
-{-# complete (::&) :: PhysicalDeviceShaderQuadControlFeaturesKHR #-}
-{-# complete (::&) :: PhysicalDeviceMapMemoryPlacedFeaturesEXT #-}
-{-# complete (::&) :: PhysicalDeviceMapMemoryPlacedPropertiesEXT #-}
-{-# complete (::&) :: MemoryMapPlacedInfoEXT #-}
-{-# complete (::&) :: PhysicalDeviceShaderBfloat16FeaturesKHR #-}
-{-# complete (::&) :: PhysicalDeviceShaderReplicatedCompositesFeaturesEXT #-}
-{-# complete (::&) :: PhysicalDevicePresentModeFifoLatestReadyFeaturesKHR #-}
-{-# complete (::&) :: PhysicalDeviceVertexAttributeRobustnessFeaturesEXT #-}
-{-# complete (::&) :: PhysicalDeviceDepthClampZeroOneFeaturesKHR #-}
-{-# complete (::&) :: PhysicalDeviceShaderUniformBufferUnsizedArrayFeaturesEXT #-}
-{-# complete (::&) :: PhysicalDevicePrimitiveRestartIndexFeaturesEXT #-}
-{-# complete (::&) :: PhysicalDeviceShaderFloat8FeaturesEXT #-}
-{-# complete (::&) :: PhysicalDeviceShaderUntypedPointersFeaturesKHR #-}
-{-# complete (::&) :: PhysicalDeviceShader64BitIndexingFeaturesEXT #-}
-{-# complete (::&) :: PhysicalDeviceShaderLongVectorFeaturesEXT #-}
-{-# complete (::&) :: PhysicalDeviceShaderLongVectorPropertiesEXT #-}
-{-# complete (::&) :: PhysicalDeviceTextureCompressionASTC3DFeaturesEXT #-}
-{-# complete (::&) :: PhysicalDeviceShaderSubgroupPartitionedFeaturesEXT #-}
-{-# complete (::&) :: ShaderDescriptorSetAndBindingMappingInfoEXT #-}
-{-# complete (::&) :: SamplerCustomBorderColorIndexCreateInfoEXT #-}
-{-# complete (::&) :: OpaqueCaptureDataCreateInfoEXT #-}
-{-# complete (::&) :: SubsampledImageFormatPropertiesEXT #-}
-{-# complete (::&) :: PhysicalDeviceShaderSplitBarrierFeaturesEXT #-}
-{-# complete (::&) :: PhysicalDeviceShaderSplitBarrierPropertiesEXT #-}
-{-# complete (::&) :: PhysicalDeviceDescriptorHeapFeaturesEXT #-}
-{-# complete (::&) :: PhysicalDeviceDescriptorHeapPropertiesEXT #-}
-{-# complete (::&) :: CommandBufferInheritanceDescriptorHeapInfoEXT #-}
-{-# complete (::&) :: MemoryRangeBarriersInfoKHR #-}
-{-# complete (::&) :: PhysicalDeviceDeviceAddressCommandsFeaturesKHR #-}
-{-# complete (::&) :: PhysicalDeviceShaderConstantDataFeaturesKHR #-}
-{-# complete (::&) :: PhysicalDeviceShaderAbortFeaturesKHR #-}
-{-# complete (::&) :: PhysicalDeviceShaderAbortPropertiesKHR #-}
-{-# complete (::&) :: DeviceFaultShaderAbortMessageInfoKHR #-}
-{-# complete (::&) :: PhysicalDeviceImageTilingControlFeaturesEXT #-}
-{-# complete (::&) :: ImageTilingControlCreateInfoEXT #-}
-{-# complete (::&) :: PhysicalDeviceShaderOCPMicroscalingTypesFeaturesEXT #-}
-{-# complete (::&) :: PhysicalDeviceCooperativeMatrixMaintenance1FeaturesEXT #-}
+{-# complete (::&) #-}
 
 -- | View the head and tail of a 'Chain', see '::&'
 --

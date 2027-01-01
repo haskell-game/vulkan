@@ -181,11 +181,11 @@
 -- This page is a generated document. Fixes and changes should be made to
 -- the generator scripts, not directly.
 module Vulkan.Extensions.VK_KHR_swapchain_maintenance1  ( PhysicalDeviceSwapchainMaintenance1FeaturesKHR
-                                                        , ReleaseSwapchainImagesInfoKHR
                                                         , SwapchainPresentFenceInfoKHR
                                                         , SwapchainPresentModeInfoKHR
                                                         , SwapchainPresentModesCreateInfoKHR
                                                         , SwapchainPresentScalingCreateInfoKHR
+                                                        , ReleaseSwapchainImagesInfoKHR
                                                         ) where
 
 import Vulkan.CStruct (FromCStruct)
@@ -198,14 +198,6 @@ instance ToCStruct PhysicalDeviceSwapchainMaintenance1FeaturesKHR
 instance Show PhysicalDeviceSwapchainMaintenance1FeaturesKHR
 
 instance FromCStruct PhysicalDeviceSwapchainMaintenance1FeaturesKHR
-
-
-data ReleaseSwapchainImagesInfoKHR
-
-instance ToCStruct ReleaseSwapchainImagesInfoKHR
-instance Show ReleaseSwapchainImagesInfoKHR
-
-instance FromCStruct ReleaseSwapchainImagesInfoKHR
 
 
 data SwapchainPresentFenceInfoKHR
@@ -238,4 +230,12 @@ instance ToCStruct SwapchainPresentScalingCreateInfoKHR
 instance Show SwapchainPresentScalingCreateInfoKHR
 
 instance FromCStruct SwapchainPresentScalingCreateInfoKHR
+
+
+data ReleaseSwapchainImagesInfoKHR
+
+instance ToCStruct ReleaseSwapchainImagesInfoKHR
+instance Show ReleaseSwapchainImagesInfoKHR
+
+instance FromCStruct ReleaseSwapchainImagesInfoKHR
 

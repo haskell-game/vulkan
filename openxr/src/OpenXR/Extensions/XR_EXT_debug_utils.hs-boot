@@ -38,35 +38,19 @@
 --
 -- This page is a generated document. Fixes and changes should be made to
 -- the generator scripts, not directly.
-module OpenXR.Extensions.XR_EXT_debug_utils  ( DebugUtilsLabelEXT
-                                             , DebugUtilsMessengerCallbackDataEXT
-                                             , DebugUtilsMessengerCreateInfoEXT
-                                             , DebugUtilsObjectNameInfoEXT
+module OpenXR.Extensions.XR_EXT_debug_utils  ( DebugUtilsMessengerCreateInfoEXT
+                                             , DebugUtilsLabelEXT
                                              , DebugUtilsMessageSeverityFlagsEXT
                                              , DebugUtilsMessageSeverityFlagBitsEXT
                                              , DebugUtilsMessageTypeFlagsEXT
                                              , DebugUtilsMessageTypeFlagBitsEXT
+                                             , DebugUtilsMessengerCallbackDataEXT
+                                             , DebugUtilsObjectNameInfoEXT
                                              ) where
 
 import OpenXR.CStruct (FromCStruct)
 import OpenXR.CStruct (ToCStruct)
 import Data.Kind (Type)
-
-data DebugUtilsLabelEXT
-
-instance ToCStruct DebugUtilsLabelEXT
-instance Show DebugUtilsLabelEXT
-
-instance FromCStruct DebugUtilsLabelEXT
-
-
-data DebugUtilsMessengerCallbackDataEXT
-
-instance ToCStruct DebugUtilsMessengerCallbackDataEXT
-instance Show DebugUtilsMessengerCallbackDataEXT
-
-instance FromCStruct DebugUtilsMessengerCallbackDataEXT
-
 
 data DebugUtilsMessengerCreateInfoEXT
 
@@ -76,12 +60,12 @@ instance Show DebugUtilsMessengerCreateInfoEXT
 instance FromCStruct DebugUtilsMessengerCreateInfoEXT
 
 
-data DebugUtilsObjectNameInfoEXT
+data DebugUtilsLabelEXT
 
-instance ToCStruct DebugUtilsObjectNameInfoEXT
-instance Show DebugUtilsObjectNameInfoEXT
+instance ToCStruct DebugUtilsLabelEXT
+instance Show DebugUtilsLabelEXT
 
-instance FromCStruct DebugUtilsObjectNameInfoEXT
+instance FromCStruct DebugUtilsLabelEXT
 
 
 type DebugUtilsMessageSeverityFlagsEXT = DebugUtilsMessageSeverityFlagBitsEXT
@@ -92,4 +76,20 @@ data DebugUtilsMessageSeverityFlagBitsEXT
 type DebugUtilsMessageTypeFlagsEXT = DebugUtilsMessageTypeFlagBitsEXT
 
 data DebugUtilsMessageTypeFlagBitsEXT
+
+
+data DebugUtilsMessengerCallbackDataEXT
+
+instance ToCStruct DebugUtilsMessengerCallbackDataEXT
+instance Show DebugUtilsMessengerCallbackDataEXT
+
+instance FromCStruct DebugUtilsMessengerCallbackDataEXT
+
+
+data DebugUtilsObjectNameInfoEXT
+
+instance ToCStruct DebugUtilsObjectNameInfoEXT
+instance Show DebugUtilsObjectNameInfoEXT
+
+instance FromCStruct DebugUtilsObjectNameInfoEXT
 

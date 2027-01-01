@@ -142,23 +142,15 @@
 --
 -- This page is a generated document. Fixes and changes should be made to
 -- the generator scripts, not directly.
-module Vulkan.Extensions.VK_EXT_depth_clamp_control  ( DepthClampRangeEXT
-                                                     , PhysicalDeviceDepthClampControlFeaturesEXT
+module Vulkan.Extensions.VK_EXT_depth_clamp_control  ( PhysicalDeviceDepthClampControlFeaturesEXT
                                                      , PipelineViewportDepthClampControlCreateInfoEXT
                                                      , DepthClampModeEXT
+                                                     , DepthClampRangeEXT
                                                      ) where
 
 import Vulkan.CStruct (FromCStruct)
 import Vulkan.CStruct (ToCStruct)
 import Data.Kind (Type)
-
-data DepthClampRangeEXT
-
-instance ToCStruct DepthClampRangeEXT
-instance Show DepthClampRangeEXT
-
-instance FromCStruct DepthClampRangeEXT
-
 
 data PhysicalDeviceDepthClampControlFeaturesEXT
 
@@ -177,4 +169,12 @@ instance FromCStruct PipelineViewportDepthClampControlCreateInfoEXT
 
 
 data DepthClampModeEXT
+
+
+data DepthClampRangeEXT
+
+instance ToCStruct DepthClampRangeEXT
+instance Show DepthClampRangeEXT
+
+instance FromCStruct DepthClampRangeEXT
 

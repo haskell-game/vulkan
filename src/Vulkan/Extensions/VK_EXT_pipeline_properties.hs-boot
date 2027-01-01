@@ -147,9 +147,7 @@
 --
 -- This page is a generated document. Fixes and changes should be made to
 -- the generator scripts, not directly.
-module Vulkan.Extensions.VK_EXT_pipeline_properties  ( PhysicalDevicePipelinePropertiesFeaturesEXT
-                                                     , PipelinePropertiesIdentifierEXT
-                                                     ) where
+module Vulkan.Extensions.VK_EXT_pipeline_properties  (PhysicalDevicePipelinePropertiesFeaturesEXT) where
 
 import Vulkan.CStruct (FromCStruct)
 import Vulkan.CStruct (ToCStruct)
@@ -161,12 +159,4 @@ instance ToCStruct PhysicalDevicePipelinePropertiesFeaturesEXT
 instance Show PhysicalDevicePipelinePropertiesFeaturesEXT
 
 instance FromCStruct PhysicalDevicePipelinePropertiesFeaturesEXT
-
-
-data PipelinePropertiesIdentifierEXT
-
-instance ToCStruct PipelinePropertiesIdentifierEXT
-instance Show PipelinePropertiesIdentifierEXT
-
-instance FromCStruct PipelinePropertiesIdentifierEXT
 

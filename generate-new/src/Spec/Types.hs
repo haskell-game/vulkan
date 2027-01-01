@@ -35,6 +35,7 @@ data Spec t = Spec
   , specFeatures           :: Vector Feature
   , specExtensions         :: Vector Extension
   , specDisabledExtensions :: Vector Extension
+  , specVideoHeaders       :: Vector VideoHeader
   , specAPIConstants       :: Vector Constant
   , specExtensionConstants :: Vector Constant
   , specSPIRVExtensions    :: Vector SPIRVExtension
@@ -69,6 +70,12 @@ data Extension = Extension
   , exSupported    :: Text
   , exType         :: ExtensionType
   , exDependencies :: Vector Text
+  }
+  deriving Show
+
+data VideoHeader = VideoHeader
+  { vhName     :: Text
+  , vhRequires :: Vector Require
   }
   deriving Show
 

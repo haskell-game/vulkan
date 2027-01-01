@@ -137,9 +137,9 @@
 -- the generator scripts, not directly.
 module Vulkan.Extensions.VK_KHR_external_memory_win32  ( ExportMemoryWin32HandleInfoKHR
                                                        , ImportMemoryWin32HandleInfoKHR
+                                                       , HANDLE
                                                        , MemoryGetWin32HandleInfoKHR
                                                        , MemoryWin32HandlePropertiesKHR
-                                                       , HANDLE
                                                        ) where
 
 import Vulkan.CStruct (FromCStruct)
@@ -163,6 +163,9 @@ instance Show ImportMemoryWin32HandleInfoKHR
 instance FromCStruct ImportMemoryWin32HandleInfoKHR
 
 
+type HANDLE = Ptr ()
+
+
 data MemoryGetWin32HandleInfoKHR
 
 instance ToCStruct MemoryGetWin32HandleInfoKHR
@@ -177,7 +180,4 @@ instance ToCStruct MemoryWin32HandlePropertiesKHR
 instance Show MemoryWin32HandlePropertiesKHR
 
 instance FromCStruct MemoryWin32HandlePropertiesKHR
-
-
-type HANDLE = Ptr ()
 

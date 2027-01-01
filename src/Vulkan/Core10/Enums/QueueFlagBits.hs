@@ -5,6 +5,8 @@ module Vulkan.Core10.Enums.QueueFlagBits  ( QueueFlags
                                                          , QUEUE_COMPUTE_BIT
                                                          , QUEUE_TRANSFER_BIT
                                                          , QUEUE_SPARSE_BINDING_BIT
+                                                         , QUEUE_VIDEO_ENCODE_BIT_KHR
+                                                         , QUEUE_VIDEO_DECODE_BIT_KHR
                                                          , QUEUE_PROTECTED_BIT
                                                          , ..
                                                          )
@@ -43,12 +45,12 @@ type QueueFlags = QueueFlagBits
 --     If any of the sparse resource features are supported, then at least
 --     one queue family /must/ support this bit.
 --
--- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkQueueFlagBits VK_QUEUE_VIDEO_DECODE_BIT_KHR>
---     specifies that queues in this queue family support
+-- -   'QUEUE_VIDEO_DECODE_BIT_KHR' specifies that queues in this queue
+--     family support
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#video-decode-operations video decode operations>.
 --
--- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkQueueFlagBits VK_QUEUE_VIDEO_ENCODE_BIT_KHR>
---     specifies that queues in this queue family support
+-- -   'QUEUE_VIDEO_ENCODE_BIT_KHR' specifies that queues in this queue
+--     family support
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#video-encode-operations video encode operations>.
 --
 -- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkQueueFlagBits VK_QUEUE_OPTICAL_FLOW_BIT_NV>
@@ -121,6 +123,12 @@ pattern QUEUE_TRANSFER_BIT = QueueFlagBits 0x00000004
 -- No documentation found for Nested "VkQueueFlagBits" "VK_QUEUE_SPARSE_BINDING_BIT"
 pattern QUEUE_SPARSE_BINDING_BIT = QueueFlagBits 0x00000008
 
+-- No documentation found for Nested "VkQueueFlagBits" "VK_QUEUE_VIDEO_ENCODE_BIT_KHR"
+pattern QUEUE_VIDEO_ENCODE_BIT_KHR = QueueFlagBits 0x00000040
+
+-- No documentation found for Nested "VkQueueFlagBits" "VK_QUEUE_VIDEO_DECODE_BIT_KHR"
+pattern QUEUE_VIDEO_DECODE_BIT_KHR = QueueFlagBits 0x00000020
+
 -- No documentation found for Nested "VkQueueFlagBits" "VK_QUEUE_PROTECTED_BIT"
 pattern QUEUE_PROTECTED_BIT = QueueFlagBits 0x00000010
 
@@ -136,6 +144,8 @@ showTableQueueFlagBits =
   , (QUEUE_COMPUTE_BIT, "COMPUTE_BIT")
   , (QUEUE_TRANSFER_BIT, "TRANSFER_BIT")
   , (QUEUE_SPARSE_BINDING_BIT, "SPARSE_BINDING_BIT")
+  , (QUEUE_VIDEO_ENCODE_BIT_KHR, "VIDEO_ENCODE_BIT_KHR")
+  , (QUEUE_VIDEO_DECODE_BIT_KHR, "VIDEO_DECODE_BIT_KHR")
   , (QUEUE_PROTECTED_BIT, "PROTECTED_BIT")
   ]
 

@@ -1,8 +1,8 @@
 {-# language CPP #-}
 -- No documentation found for Chapter "CommandBuffer"
-module Vulkan.Core10.CommandBuffer  ( CommandBufferAllocateInfo
-                                    , CommandBufferBeginInfo
+module Vulkan.Core10.CommandBuffer  ( CommandBufferBeginInfo
                                     , CommandBufferInheritanceInfo
+                                    , CommandBufferAllocateInfo
                                     ) where
 
 import Vulkan.CStruct (FromCStruct)
@@ -12,14 +12,6 @@ import {-# SOURCE #-} Vulkan.CStruct.Extends (Chain)
 import {-# SOURCE #-} Vulkan.CStruct.Extends (Extendss)
 import {-# SOURCE #-} Vulkan.CStruct.Extends (PeekChain)
 import {-# SOURCE #-} Vulkan.CStruct.Extends (PokeChain)
-data CommandBufferAllocateInfo
-
-instance ToCStruct CommandBufferAllocateInfo
-instance Show CommandBufferAllocateInfo
-
-instance FromCStruct CommandBufferAllocateInfo
-
-
 type role CommandBufferBeginInfo nominal
 data CommandBufferBeginInfo (es :: [Type])
 
@@ -40,4 +32,12 @@ instance Show (Chain es) => Show (CommandBufferInheritanceInfo es)
 
 instance ( Extendss CommandBufferInheritanceInfo es
          , PeekChain es ) => FromCStruct (CommandBufferInheritanceInfo es)
+
+
+data CommandBufferAllocateInfo
+
+instance ToCStruct CommandBufferAllocateInfo
+instance Show CommandBufferAllocateInfo
+
+instance FromCStruct CommandBufferAllocateInfo
 

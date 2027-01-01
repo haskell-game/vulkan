@@ -137,7 +137,6 @@ import Vulkan.Extensions.VK_KHR_swapchain (SwapchainCreateFlagsKHR)
 import Vulkan.Core10.Enums.StructureType (StructureType(STRUCTURE_TYPE_PHYSICAL_DEVICE_MULTISAMPLED_RENDER_TO_SWAPCHAIN_FEATURES_EXT))
 import Vulkan.Core10.Enums.StructureType (StructureType(STRUCTURE_TYPE_SWAPCHAIN_FLAGS_SURFACE_CAPABILITIES_EXT))
 import Vulkan.Extensions.VK_KHR_swapchain (SwapchainCreateFlagBitsKHR(..))
-import Vulkan.Extensions.VK_KHR_swapchain (SwapchainCreateFlagsKHR)
 -- | VkSwapchainFlagsSurfaceCapabilitiesEXT - Structure describing supported
 -- swapchain create flags for a surface
 --

@@ -83,7 +83,6 @@ import {-# SOURCE #-} Vulkan.Extensions.VK_EXT_validation_features (ValidationFe
 import Vulkan.Exception (VulkanException(..))
 import Vulkan.Core10.Enums.StructureType (StructureType(STRUCTURE_TYPE_SHADER_MODULE_CREATE_INFO))
 import Vulkan.Core10.Enums.Result (Result(SUCCESS))
-import Vulkan.Core10.Handles (ShaderModule(..))
 import Vulkan.Core10.Enums.ShaderModuleCreateFlags (ShaderModuleCreateFlags(..))
 foreign import ccall
 #if !defined(SAFE_FOREIGN_CALLS)

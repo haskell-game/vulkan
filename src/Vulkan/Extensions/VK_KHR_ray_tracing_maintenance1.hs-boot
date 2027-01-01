@@ -223,9 +223,7 @@
 --
 -- This page is a generated document. Fixes and changes should be made to
 -- the generator scripts, not directly.
-module Vulkan.Extensions.VK_KHR_ray_tracing_maintenance1  ( PhysicalDeviceRayTracingMaintenance1FeaturesKHR
-                                                          , TraceRaysIndirectCommand2KHR
-                                                          ) where
+module Vulkan.Extensions.VK_KHR_ray_tracing_maintenance1  (PhysicalDeviceRayTracingMaintenance1FeaturesKHR) where
 
 import Vulkan.CStruct (FromCStruct)
 import Vulkan.CStruct (ToCStruct)
@@ -237,12 +235,4 @@ instance ToCStruct PhysicalDeviceRayTracingMaintenance1FeaturesKHR
 instance Show PhysicalDeviceRayTracingMaintenance1FeaturesKHR
 
 instance FromCStruct PhysicalDeviceRayTracingMaintenance1FeaturesKHR
-
-
-data TraceRaysIndirectCommand2KHR
-
-instance ToCStruct TraceRaysIndirectCommand2KHR
-instance Show TraceRaysIndirectCommand2KHR
-
-instance FromCStruct TraceRaysIndirectCommand2KHR
 

@@ -133,7 +133,7 @@ isDefaultableForeignType t =
 
 -- TODO: These shouldn't be defaultable, probably a spec oversight
 hasUnknownEnum :: CType -> Bool
-hasUnknownEnum = (`elem` [TypeName "VkFormat", TypeName "VkObjectType"])
+hasUnknownEnum = (`elem` [TypeName "VkFormat", TypeName "VkObjectType", TypeName "VkVideoEncodeTuningModeKHR"])
 
 -- | Embedded structs that are marked optional="true" but have no Maybe representation;
 -- the zeroed value is the "absent" form. Add new spec entries here when needed.

@@ -69,11 +69,9 @@ import Vulkan.Core10.APIConstants (pattern MAX_DEVICE_GROUP_SIZE)
 import Vulkan.Core10.Enums.StructureType (StructureType(STRUCTURE_TYPE_DEVICE_GROUP_DEVICE_CREATE_INFO))
 import Vulkan.Core10.Enums.StructureType (StructureType(STRUCTURE_TYPE_PHYSICAL_DEVICE_GROUP_PROPERTIES))
 import Vulkan.Core10.Enums.Result (Result(SUCCESS))
-import Vulkan.Core10.APIConstants (MAX_DEVICE_GROUP_SIZE)
 import Vulkan.Core10.Enums.MemoryHeapFlagBits (MemoryHeapFlagBits(..))
 import Vulkan.Core10.Enums.MemoryHeapFlagBits (MemoryHeapFlags)
 import Vulkan.Core10.Enums.StructureType (StructureType(..))
-import Vulkan.Core10.APIConstants (pattern MAX_DEVICE_GROUP_SIZE)
 foreign import ccall
 #if !defined(SAFE_FOREIGN_CALLS)
   unsafe
