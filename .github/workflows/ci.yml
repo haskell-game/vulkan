@@ -29,7 +29,7 @@ jobs:
         ghc-version: ${{ matrix.ghc }}
         cabal-version: '3.16'
 
-    - uses: actions/cache@v5
+    - uses: actions/cache@v6
       with:
         path: |
           ${{ steps.setup-haskell.outputs.cabal-store }}
@@ -178,7 +178,7 @@ jobs:
         ghc-version: '9.12.5'
 
     - name: Cache stack things
-      uses: actions/cache@v5
+      uses: actions/cache@v6
       with:
         path: |
           ~/.stack
