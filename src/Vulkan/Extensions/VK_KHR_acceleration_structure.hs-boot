@@ -1138,27 +1138,22 @@
 --
 -- This page is a generated document. Fixes and changes should be made to
 -- the generator scripts, not directly.
-module Vulkan.Extensions.VK_KHR_acceleration_structure  ( AabbPositionsKHR
+module Vulkan.Extensions.VK_KHR_acceleration_structure  ( AccelerationStructureCreateInfoKHR
+                                                        , AccelerationStructureGeometryKHR
+                                                        , AccelerationStructureGeometryTrianglesDataKHR
+                                                        , PhysicalDeviceAccelerationStructureFeaturesKHR
+                                                        , PhysicalDeviceAccelerationStructurePropertiesKHR
+                                                        , WriteDescriptorSetAccelerationStructureKHR
                                                         , AccelerationStructureBuildGeometryInfoKHR
                                                         , AccelerationStructureBuildRangeInfoKHR
                                                         , AccelerationStructureBuildSizesInfoKHR
-                                                        , AccelerationStructureCreateInfoKHR
+                                                        , AccelerationStructureBuildTypeKHR
+                                                        , AccelerationStructureCompatibilityKHR
                                                         , AccelerationStructureDeviceAddressInfoKHR
-                                                        , AccelerationStructureGeometryAabbsDataKHR
-                                                        , AccelerationStructureGeometryInstancesDataKHR
-                                                        , AccelerationStructureGeometryKHR
-                                                        , AccelerationStructureGeometryTrianglesDataKHR
-                                                        , AccelerationStructureInstanceKHR
                                                         , AccelerationStructureVersionInfoKHR
                                                         , CopyAccelerationStructureInfoKHR
                                                         , CopyAccelerationStructureToMemoryInfoKHR
                                                         , CopyMemoryToAccelerationStructureInfoKHR
-                                                        , PhysicalDeviceAccelerationStructureFeaturesKHR
-                                                        , PhysicalDeviceAccelerationStructurePropertiesKHR
-                                                        , TransformMatrixKHR
-                                                        , WriteDescriptorSetAccelerationStructureKHR
-                                                        , AccelerationStructureBuildTypeKHR
-                                                        , AccelerationStructureCompatibilityKHR
                                                         ) where
 
 import Vulkan.CStruct (FromCStruct)
@@ -1168,12 +1163,55 @@ import {-# SOURCE #-} Vulkan.CStruct.Extends (Chain)
 import {-# SOURCE #-} Vulkan.CStruct.Extends (Extendss)
 import {-# SOURCE #-} Vulkan.CStruct.Extends (PeekChain)
 import {-# SOURCE #-} Vulkan.CStruct.Extends (PokeChain)
-data AabbPositionsKHR
+type role AccelerationStructureCreateInfoKHR nominal
+data AccelerationStructureCreateInfoKHR (es :: [Type])
 
-instance ToCStruct AabbPositionsKHR
-instance Show AabbPositionsKHR
+instance ( Extendss AccelerationStructureCreateInfoKHR es
+         , PokeChain es ) => ToCStruct (AccelerationStructureCreateInfoKHR es)
+instance Show (Chain es) => Show (AccelerationStructureCreateInfoKHR es)
 
-instance FromCStruct AabbPositionsKHR
+instance ( Extendss AccelerationStructureCreateInfoKHR es
+         , PeekChain es ) => FromCStruct (AccelerationStructureCreateInfoKHR es)
+
+
+type role AccelerationStructureGeometryKHR nominal
+data AccelerationStructureGeometryKHR (es :: [Type])
+
+instance ( Extendss AccelerationStructureGeometryKHR es
+         , PokeChain es ) => ToCStruct (AccelerationStructureGeometryKHR es)
+instance Show (Chain es) => Show (AccelerationStructureGeometryKHR es)
+
+
+type role AccelerationStructureGeometryTrianglesDataKHR nominal
+data AccelerationStructureGeometryTrianglesDataKHR (es :: [Type])
+
+instance ( Extendss AccelerationStructureGeometryTrianglesDataKHR es
+         , PokeChain es ) => ToCStruct (AccelerationStructureGeometryTrianglesDataKHR es)
+instance Show (Chain es) => Show (AccelerationStructureGeometryTrianglesDataKHR es)
+
+
+data PhysicalDeviceAccelerationStructureFeaturesKHR
+
+instance ToCStruct PhysicalDeviceAccelerationStructureFeaturesKHR
+instance Show PhysicalDeviceAccelerationStructureFeaturesKHR
+
+instance FromCStruct PhysicalDeviceAccelerationStructureFeaturesKHR
+
+
+data PhysicalDeviceAccelerationStructurePropertiesKHR
+
+instance ToCStruct PhysicalDeviceAccelerationStructurePropertiesKHR
+instance Show PhysicalDeviceAccelerationStructurePropertiesKHR
+
+instance FromCStruct PhysicalDeviceAccelerationStructurePropertiesKHR
+
+
+data WriteDescriptorSetAccelerationStructureKHR
+
+instance ToCStruct WriteDescriptorSetAccelerationStructureKHR
+instance Show WriteDescriptorSetAccelerationStructureKHR
+
+instance FromCStruct WriteDescriptorSetAccelerationStructureKHR
 
 
 data AccelerationStructureBuildGeometryInfoKHR
@@ -1198,15 +1236,10 @@ instance Show AccelerationStructureBuildSizesInfoKHR
 instance FromCStruct AccelerationStructureBuildSizesInfoKHR
 
 
-type role AccelerationStructureCreateInfoKHR nominal
-data AccelerationStructureCreateInfoKHR (es :: [Type])
+data AccelerationStructureBuildTypeKHR
 
-instance ( Extendss AccelerationStructureCreateInfoKHR es
-         , PokeChain es ) => ToCStruct (AccelerationStructureCreateInfoKHR es)
-instance Show (Chain es) => Show (AccelerationStructureCreateInfoKHR es)
 
-instance ( Extendss AccelerationStructureCreateInfoKHR es
-         , PeekChain es ) => FromCStruct (AccelerationStructureCreateInfoKHR es)
+data AccelerationStructureCompatibilityKHR
 
 
 data AccelerationStructureDeviceAddressInfoKHR
@@ -1215,42 +1248,6 @@ instance ToCStruct AccelerationStructureDeviceAddressInfoKHR
 instance Show AccelerationStructureDeviceAddressInfoKHR
 
 instance FromCStruct AccelerationStructureDeviceAddressInfoKHR
-
-
-data AccelerationStructureGeometryAabbsDataKHR
-
-instance ToCStruct AccelerationStructureGeometryAabbsDataKHR
-instance Show AccelerationStructureGeometryAabbsDataKHR
-
-
-data AccelerationStructureGeometryInstancesDataKHR
-
-instance ToCStruct AccelerationStructureGeometryInstancesDataKHR
-instance Show AccelerationStructureGeometryInstancesDataKHR
-
-
-type role AccelerationStructureGeometryKHR nominal
-data AccelerationStructureGeometryKHR (es :: [Type])
-
-instance ( Extendss AccelerationStructureGeometryKHR es
-         , PokeChain es ) => ToCStruct (AccelerationStructureGeometryKHR es)
-instance Show (Chain es) => Show (AccelerationStructureGeometryKHR es)
-
-
-type role AccelerationStructureGeometryTrianglesDataKHR nominal
-data AccelerationStructureGeometryTrianglesDataKHR (es :: [Type])
-
-instance ( Extendss AccelerationStructureGeometryTrianglesDataKHR es
-         , PokeChain es ) => ToCStruct (AccelerationStructureGeometryTrianglesDataKHR es)
-instance Show (Chain es) => Show (AccelerationStructureGeometryTrianglesDataKHR es)
-
-
-data AccelerationStructureInstanceKHR
-
-instance ToCStruct AccelerationStructureInstanceKHR
-instance Show AccelerationStructureInstanceKHR
-
-instance FromCStruct AccelerationStructureInstanceKHR
 
 
 data AccelerationStructureVersionInfoKHR
@@ -1279,42 +1276,4 @@ data CopyMemoryToAccelerationStructureInfoKHR
 
 instance ToCStruct CopyMemoryToAccelerationStructureInfoKHR
 instance Show CopyMemoryToAccelerationStructureInfoKHR
-
-
-data PhysicalDeviceAccelerationStructureFeaturesKHR
-
-instance ToCStruct PhysicalDeviceAccelerationStructureFeaturesKHR
-instance Show PhysicalDeviceAccelerationStructureFeaturesKHR
-
-instance FromCStruct PhysicalDeviceAccelerationStructureFeaturesKHR
-
-
-data PhysicalDeviceAccelerationStructurePropertiesKHR
-
-instance ToCStruct PhysicalDeviceAccelerationStructurePropertiesKHR
-instance Show PhysicalDeviceAccelerationStructurePropertiesKHR
-
-instance FromCStruct PhysicalDeviceAccelerationStructurePropertiesKHR
-
-
-data TransformMatrixKHR
-
-instance ToCStruct TransformMatrixKHR
-instance Show TransformMatrixKHR
-
-instance FromCStruct TransformMatrixKHR
-
-
-data WriteDescriptorSetAccelerationStructureKHR
-
-instance ToCStruct WriteDescriptorSetAccelerationStructureKHR
-instance Show WriteDescriptorSetAccelerationStructureKHR
-
-instance FromCStruct WriteDescriptorSetAccelerationStructureKHR
-
-
-data AccelerationStructureBuildTypeKHR
-
-
-data AccelerationStructureCompatibilityKHR
 

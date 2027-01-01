@@ -1,10 +1,7 @@
 {-# language CPP #-}
 -- No documentation found for Chapter "Instance"
-module OpenXR.Core10.Instance  ( ApiLayerProperties
-                               , ApplicationInfo
+module OpenXR.Core10.Instance  ( InstanceCreateInfo
                                , EventDataBuffer
-                               , ExtensionProperties
-                               , InstanceCreateInfo
                                , InstanceProperties
                                ) where
 
@@ -15,38 +12,6 @@ import {-# SOURCE #-} OpenXR.CStruct.Extends (Chain)
 import {-# SOURCE #-} OpenXR.CStruct.Extends (Extendss)
 import {-# SOURCE #-} OpenXR.CStruct.Extends (PeekChain)
 import {-# SOURCE #-} OpenXR.CStruct.Extends (PokeChain)
-data ApiLayerProperties
-
-instance ToCStruct ApiLayerProperties
-instance Show ApiLayerProperties
-
-instance FromCStruct ApiLayerProperties
-
-
-data ApplicationInfo
-
-instance ToCStruct ApplicationInfo
-instance Show ApplicationInfo
-
-instance FromCStruct ApplicationInfo
-
-
-data EventDataBuffer
-
-instance ToCStruct EventDataBuffer
-instance Show EventDataBuffer
-
-instance FromCStruct EventDataBuffer
-
-
-data ExtensionProperties
-
-instance ToCStruct ExtensionProperties
-instance Show ExtensionProperties
-
-instance FromCStruct ExtensionProperties
-
-
 type role InstanceCreateInfo nominal
 data InstanceCreateInfo (es :: [Type])
 
@@ -56,6 +21,14 @@ instance Show (Chain es) => Show (InstanceCreateInfo es)
 
 instance ( Extendss InstanceCreateInfo es
          , PeekChain es ) => FromCStruct (InstanceCreateInfo es)
+
+
+data EventDataBuffer
+
+instance ToCStruct EventDataBuffer
+instance Show EventDataBuffer
+
+instance FromCStruct EventDataBuffer
 
 
 data InstanceProperties

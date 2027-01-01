@@ -1,11 +1,6 @@
 {-# language CPP #-}
 -- No documentation found for Chapter "FundamentalTypes"
 module OpenXR.Core10.FundamentalTypes  ( Extent2Df
-                                       , Extent2Di
-                                       , Offset2Df
-                                       , Offset2Di
-                                       , Rect2Df
-                                       , Rect2Di
                                        , Time
                                        ) where
 
@@ -20,46 +15,6 @@ instance ToCStruct Extent2Df
 instance Show Extent2Df
 
 instance FromCStruct Extent2Df
-
-
-data Extent2Di
-
-instance ToCStruct Extent2Di
-instance Show Extent2Di
-
-instance FromCStruct Extent2Di
-
-
-data Offset2Df
-
-instance ToCStruct Offset2Df
-instance Show Offset2Df
-
-instance FromCStruct Offset2Df
-
-
-data Offset2Di
-
-instance ToCStruct Offset2Di
-instance Show Offset2Di
-
-instance FromCStruct Offset2Di
-
-
-data Rect2Df
-
-instance ToCStruct Rect2Df
-instance Show Rect2Df
-
-instance FromCStruct Rect2Df
-
-
-data Rect2Di
-
-instance ToCStruct Rect2Di
-instance Show Rect2Di
-
-instance FromCStruct Rect2Di
 
 
 -- | XrTime - Basic type for time

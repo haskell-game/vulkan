@@ -203,13 +203,11 @@
 module Vulkan.Extensions.VK_KHR_pipeline_binary  ( DevicePipelineBinaryInternalCacheControlKHR
                                                  , PhysicalDevicePipelineBinaryFeaturesKHR
                                                  , PhysicalDevicePipelineBinaryPropertiesKHR
+                                                 , PipelineBinaryInfoKHR
                                                  , PipelineBinaryCreateInfoKHR
                                                  , PipelineBinaryDataInfoKHR
-                                                 , PipelineBinaryDataKHR
                                                  , PipelineBinaryHandlesInfoKHR
-                                                 , PipelineBinaryInfoKHR
                                                  , PipelineBinaryKeyKHR
-                                                 , PipelineBinaryKeysAndDataKHR
                                                  , PipelineCreateInfoKHR
                                                  , ReleaseCapturedPipelineDataInfoKHR
                                                  ) where
@@ -242,6 +240,14 @@ instance Show PhysicalDevicePipelineBinaryPropertiesKHR
 instance FromCStruct PhysicalDevicePipelineBinaryPropertiesKHR
 
 
+data PipelineBinaryInfoKHR
+
+instance ToCStruct PipelineBinaryInfoKHR
+instance Show PipelineBinaryInfoKHR
+
+instance FromCStruct PipelineBinaryInfoKHR
+
+
 data PipelineBinaryCreateInfoKHR
 
 instance ToCStruct PipelineBinaryCreateInfoKHR
@@ -258,14 +264,6 @@ instance Show PipelineBinaryDataInfoKHR
 instance FromCStruct PipelineBinaryDataInfoKHR
 
 
-data PipelineBinaryDataKHR
-
-instance ToCStruct PipelineBinaryDataKHR
-instance Show PipelineBinaryDataKHR
-
-instance FromCStruct PipelineBinaryDataKHR
-
-
 data PipelineBinaryHandlesInfoKHR
 
 instance ToCStruct PipelineBinaryHandlesInfoKHR
@@ -274,28 +272,12 @@ instance Show PipelineBinaryHandlesInfoKHR
 instance FromCStruct PipelineBinaryHandlesInfoKHR
 
 
-data PipelineBinaryInfoKHR
-
-instance ToCStruct PipelineBinaryInfoKHR
-instance Show PipelineBinaryInfoKHR
-
-instance FromCStruct PipelineBinaryInfoKHR
-
-
 data PipelineBinaryKeyKHR
 
 instance ToCStruct PipelineBinaryKeyKHR
 instance Show PipelineBinaryKeyKHR
 
 instance FromCStruct PipelineBinaryKeyKHR
-
-
-data PipelineBinaryKeysAndDataKHR
-
-instance ToCStruct PipelineBinaryKeysAndDataKHR
-instance Show PipelineBinaryKeysAndDataKHR
-
-instance FromCStruct PipelineBinaryKeysAndDataKHR
 
 
 data PipelineCreateInfoKHR

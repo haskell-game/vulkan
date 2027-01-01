@@ -23,6 +23,7 @@ module Vulkan.Core10.Enums.Result  (Result( SUCCESS
                                           , PIPELINE_BINARY_MISSING_KHR
                                           , INCOMPATIBLE_SHADER_BINARY_EXT
                                           , ERROR_COMPRESSION_EXHAUSTED_EXT
+                                          , ERROR_INVALID_VIDEO_STD_PARAMETERS_KHR
                                           , OPERATION_NOT_DEFERRED_KHR
                                           , OPERATION_DEFERRED_KHR
                                           , THREAD_DONE_KHR
@@ -30,6 +31,12 @@ module Vulkan.Core10.Enums.Result  (Result( SUCCESS
                                           , ERROR_FULL_SCREEN_EXCLUSIVE_MODE_LOST_EXT
                                           , ERROR_PRESENT_TIMING_QUEUE_FULL_EXT
                                           , ERROR_INVALID_DRM_FORMAT_MODIFIER_PLANE_LAYOUT_EXT
+                                          , ERROR_VIDEO_STD_VERSION_NOT_SUPPORTED_KHR
+                                          , ERROR_VIDEO_PROFILE_CODEC_NOT_SUPPORTED_KHR
+                                          , ERROR_VIDEO_PROFILE_FORMAT_NOT_SUPPORTED_KHR
+                                          , ERROR_VIDEO_PROFILE_OPERATION_NOT_SUPPORTED_KHR
+                                          , ERROR_VIDEO_PICTURE_LAYOUT_NOT_SUPPORTED_KHR
+                                          , ERROR_IMAGE_USAGE_NOT_SUPPORTED_KHR
                                           , ERROR_INCOMPATIBLE_DISPLAY_KHR
                                           , ERROR_OUT_OF_DATE_KHR
                                           , SUBOPTIMAL_KHR
@@ -211,38 +218,37 @@ import GHC.Show (Show(showsPrec))
 --     internal resources required for compression are exhausted. This
 --     /must/ only be returned when fixed-rate compression is requested.
 --
--- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkResult VK_ERROR_IMAGE_USAGE_NOT_SUPPORTED_KHR>
---     The requested
+-- -   'ERROR_IMAGE_USAGE_NOT_SUPPORTED_KHR' The requested
 --     'Vulkan.Core10.Enums.ImageUsageFlagBits.ImageUsageFlags' are not
 --     supported.
 --
--- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkResult VK_ERROR_VIDEO_PICTURE_LAYOUT_NOT_SUPPORTED_KHR>
---     The requested video picture layout is not supported.
+-- -   'ERROR_VIDEO_PICTURE_LAYOUT_NOT_SUPPORTED_KHR' The requested video
+--     picture layout is not supported.
 --
--- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkResult VK_ERROR_VIDEO_PROFILE_OPERATION_NOT_SUPPORTED_KHR>
---     A video profile operation specified via
+-- -   'ERROR_VIDEO_PROFILE_OPERATION_NOT_SUPPORTED_KHR' A video profile
+--     operation specified via
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkVideoProfileInfoKHR VkVideoProfileInfoKHR>::@videoCodecOperation@
 --     is not supported.
 --
--- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkResult VK_ERROR_VIDEO_PROFILE_FORMAT_NOT_SUPPORTED_KHR>
---     Format parameters in a requested
+-- -   'ERROR_VIDEO_PROFILE_FORMAT_NOT_SUPPORTED_KHR' Format parameters in
+--     a requested
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkVideoProfileInfoKHR VkVideoProfileInfoKHR>
 --     chain are not supported.
 --
--- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkResult VK_ERROR_VIDEO_PROFILE_CODEC_NOT_SUPPORTED_KHR>
---     Codec-specific parameters in a requested
+-- -   'ERROR_VIDEO_PROFILE_CODEC_NOT_SUPPORTED_KHR' Codec-specific
+--     parameters in a requested
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkVideoProfileInfoKHR VkVideoProfileInfoKHR>
 --     chain are not supported.
 --
--- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkResult VK_ERROR_VIDEO_STD_VERSION_NOT_SUPPORTED_KHR>
---     The specified video Std header version is not supported.
+-- -   'ERROR_VIDEO_STD_VERSION_NOT_SUPPORTED_KHR' The specified video Std
+--     header version is not supported.
 --
--- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkResult VK_ERROR_INVALID_VIDEO_STD_PARAMETERS_KHR>
---     The specified Video Std parameters do not adhere to the syntactic or
---     semantic requirements of the used video compression standard, or
---     values derived from parameters according to the rules defined by the
---     used video compression standard do not adhere to the capabilities of
---     the video compression standard or the implementation.
+-- -   'ERROR_INVALID_VIDEO_STD_PARAMETERS_KHR' The specified Video Std
+--     parameters do not adhere to the syntactic or semantic requirements
+--     of the used video compression standard, or values derived from
+--     parameters according to the rules defined by the used video
+--     compression standard do not adhere to the capabilities of the video
+--     compression standard or the implementation.
 --
 -- -   'ERROR_NOT_PERMITTED' The driver implementation has denied a request
 --     to acquire a priority above the default priority
@@ -375,6 +381,9 @@ pattern INCOMPATIBLE_SHADER_BINARY_EXT = Result 1000482000
 -- No documentation found for Nested "VkResult" "VK_ERROR_COMPRESSION_EXHAUSTED_EXT"
 pattern ERROR_COMPRESSION_EXHAUSTED_EXT = Result (-1000338000)
 
+-- No documentation found for Nested "VkResult" "VK_ERROR_INVALID_VIDEO_STD_PARAMETERS_KHR"
+pattern ERROR_INVALID_VIDEO_STD_PARAMETERS_KHR = Result (-1000299000)
+
 -- No documentation found for Nested "VkResult" "VK_OPERATION_NOT_DEFERRED_KHR"
 pattern OPERATION_NOT_DEFERRED_KHR = Result 1000268003
 
@@ -395,6 +404,24 @@ pattern ERROR_PRESENT_TIMING_QUEUE_FULL_EXT = Result (-1000208000)
 
 -- No documentation found for Nested "VkResult" "VK_ERROR_INVALID_DRM_FORMAT_MODIFIER_PLANE_LAYOUT_EXT"
 pattern ERROR_INVALID_DRM_FORMAT_MODIFIER_PLANE_LAYOUT_EXT = Result (-1000158000)
+
+-- No documentation found for Nested "VkResult" "VK_ERROR_VIDEO_STD_VERSION_NOT_SUPPORTED_KHR"
+pattern ERROR_VIDEO_STD_VERSION_NOT_SUPPORTED_KHR = Result (-1000023005)
+
+-- No documentation found for Nested "VkResult" "VK_ERROR_VIDEO_PROFILE_CODEC_NOT_SUPPORTED_KHR"
+pattern ERROR_VIDEO_PROFILE_CODEC_NOT_SUPPORTED_KHR = Result (-1000023004)
+
+-- No documentation found for Nested "VkResult" "VK_ERROR_VIDEO_PROFILE_FORMAT_NOT_SUPPORTED_KHR"
+pattern ERROR_VIDEO_PROFILE_FORMAT_NOT_SUPPORTED_KHR = Result (-1000023003)
+
+-- No documentation found for Nested "VkResult" "VK_ERROR_VIDEO_PROFILE_OPERATION_NOT_SUPPORTED_KHR"
+pattern ERROR_VIDEO_PROFILE_OPERATION_NOT_SUPPORTED_KHR = Result (-1000023002)
+
+-- No documentation found for Nested "VkResult" "VK_ERROR_VIDEO_PICTURE_LAYOUT_NOT_SUPPORTED_KHR"
+pattern ERROR_VIDEO_PICTURE_LAYOUT_NOT_SUPPORTED_KHR = Result (-1000023001)
+
+-- No documentation found for Nested "VkResult" "VK_ERROR_IMAGE_USAGE_NOT_SUPPORTED_KHR"
+pattern ERROR_IMAGE_USAGE_NOT_SUPPORTED_KHR = Result (-1000023000)
 
 -- No documentation found for Nested "VkResult" "VK_ERROR_INCOMPATIBLE_DISPLAY_KHR"
 pattern ERROR_INCOMPATIBLE_DISPLAY_KHR = Result (-1000003001)
@@ -462,6 +489,7 @@ pattern ERROR_VALIDATION_FAILED = Result (-1000011001)
   , PIPELINE_BINARY_MISSING_KHR
   , INCOMPATIBLE_SHADER_BINARY_EXT
   , ERROR_COMPRESSION_EXHAUSTED_EXT
+  , ERROR_INVALID_VIDEO_STD_PARAMETERS_KHR
   , OPERATION_NOT_DEFERRED_KHR
   , OPERATION_DEFERRED_KHR
   , THREAD_DONE_KHR
@@ -469,6 +497,12 @@ pattern ERROR_VALIDATION_FAILED = Result (-1000011001)
   , ERROR_FULL_SCREEN_EXCLUSIVE_MODE_LOST_EXT
   , ERROR_PRESENT_TIMING_QUEUE_FULL_EXT
   , ERROR_INVALID_DRM_FORMAT_MODIFIER_PLANE_LAYOUT_EXT
+  , ERROR_VIDEO_STD_VERSION_NOT_SUPPORTED_KHR
+  , ERROR_VIDEO_PROFILE_CODEC_NOT_SUPPORTED_KHR
+  , ERROR_VIDEO_PROFILE_FORMAT_NOT_SUPPORTED_KHR
+  , ERROR_VIDEO_PROFILE_OPERATION_NOT_SUPPORTED_KHR
+  , ERROR_VIDEO_PICTURE_LAYOUT_NOT_SUPPORTED_KHR
+  , ERROR_IMAGE_USAGE_NOT_SUPPORTED_KHR
   , ERROR_INCOMPATIBLE_DISPLAY_KHR
   , ERROR_OUT_OF_DATE_KHR
   , SUBOPTIMAL_KHR
@@ -523,6 +557,10 @@ showTableResult =
     ( ERROR_COMPRESSION_EXHAUSTED_EXT
     , "ERROR_COMPRESSION_EXHAUSTED_EXT"
     )
+  ,
+    ( ERROR_INVALID_VIDEO_STD_PARAMETERS_KHR
+    , "ERROR_INVALID_VIDEO_STD_PARAMETERS_KHR"
+    )
   , (OPERATION_NOT_DEFERRED_KHR, "OPERATION_NOT_DEFERRED_KHR")
   , (OPERATION_DEFERRED_KHR, "OPERATION_DEFERRED_KHR")
   , (THREAD_DONE_KHR, "THREAD_DONE_KHR")
@@ -538,6 +576,30 @@ showTableResult =
   ,
     ( ERROR_INVALID_DRM_FORMAT_MODIFIER_PLANE_LAYOUT_EXT
     , "ERROR_INVALID_DRM_FORMAT_MODIFIER_PLANE_LAYOUT_EXT"
+    )
+  ,
+    ( ERROR_VIDEO_STD_VERSION_NOT_SUPPORTED_KHR
+    , "ERROR_VIDEO_STD_VERSION_NOT_SUPPORTED_KHR"
+    )
+  ,
+    ( ERROR_VIDEO_PROFILE_CODEC_NOT_SUPPORTED_KHR
+    , "ERROR_VIDEO_PROFILE_CODEC_NOT_SUPPORTED_KHR"
+    )
+  ,
+    ( ERROR_VIDEO_PROFILE_FORMAT_NOT_SUPPORTED_KHR
+    , "ERROR_VIDEO_PROFILE_FORMAT_NOT_SUPPORTED_KHR"
+    )
+  ,
+    ( ERROR_VIDEO_PROFILE_OPERATION_NOT_SUPPORTED_KHR
+    , "ERROR_VIDEO_PROFILE_OPERATION_NOT_SUPPORTED_KHR"
+    )
+  ,
+    ( ERROR_VIDEO_PICTURE_LAYOUT_NOT_SUPPORTED_KHR
+    , "ERROR_VIDEO_PICTURE_LAYOUT_NOT_SUPPORTED_KHR"
+    )
+  ,
+    ( ERROR_IMAGE_USAGE_NOT_SUPPORTED_KHR
+    , "ERROR_IMAGE_USAGE_NOT_SUPPORTED_KHR"
     )
   ,
     ( ERROR_INCOMPATIBLE_DISPLAY_KHR

@@ -103,7 +103,6 @@ import Vulkan.Core10.Enums.Result (Result(SUCCESS))
 import Vulkan.Core13.Enums.FormatFeatureFlags2 (FormatFeatureFlagBits2(..))
 import Vulkan.Core13.Enums.FormatFeatureFlags2 (FormatFeatureFlags2)
 import Vulkan.Core14.Enums.HostImageCopyFlagBits (HostImageCopyFlagBits(..))
-import Vulkan.Core14.Enums.HostImageCopyFlagBits (HostImageCopyFlags)
 import Vulkan.Core10.Enums.ImageUsageFlagBits (ImageUsageFlagBits(..))
 import Vulkan.Core10.Enums.ImageUsageFlagBits (ImageUsageFlags)
 import Vulkan.Core10.Enums.StructureType (StructureType(..))
@@ -2762,53 +2761,53 @@ instance Zero CopyImageToImageInfo where
 --
 -- -   #VUID-VkHostImageLayoutTransitionInfo-srcQueueFamilyIndex-07120# If
 --     @oldLayout@ or @newLayout@ is
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImageLayout VK_IMAGE_LAYOUT_VIDEO_DECODE_SRC_KHR>
+--     'Vulkan.Core10.Enums.ImageLayout.IMAGE_LAYOUT_VIDEO_DECODE_SRC_KHR'
 --     then @image@ /must/ have been created with the
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImageUsageFlagBits VK_IMAGE_USAGE_VIDEO_DECODE_SRC_BIT_KHR>
+--     'Vulkan.Core10.Enums.ImageUsageFlagBits.IMAGE_USAGE_VIDEO_DECODE_SRC_BIT_KHR'
 --     usage flag set
 --
 -- -   #VUID-VkHostImageLayoutTransitionInfo-srcQueueFamilyIndex-07121# If
 --     @oldLayout@ or @newLayout@ is
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImageLayout VK_IMAGE_LAYOUT_VIDEO_DECODE_DST_KHR>
+--     'Vulkan.Core10.Enums.ImageLayout.IMAGE_LAYOUT_VIDEO_DECODE_DST_KHR'
 --     then @image@ /must/ have been created with the
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImageUsageFlagBits VK_IMAGE_USAGE_VIDEO_DECODE_DST_BIT_KHR>
+--     'Vulkan.Core10.Enums.ImageUsageFlagBits.IMAGE_USAGE_VIDEO_DECODE_DST_BIT_KHR'
 --     usage flag set
 --
 -- -   #VUID-VkHostImageLayoutTransitionInfo-srcQueueFamilyIndex-07122# If
 --     @oldLayout@ or @newLayout@ is
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImageLayout VK_IMAGE_LAYOUT_VIDEO_DECODE_DPB_KHR>
+--     'Vulkan.Core10.Enums.ImageLayout.IMAGE_LAYOUT_VIDEO_DECODE_DPB_KHR'
 --     then @image@ /must/ have been created with the
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImageUsageFlagBits VK_IMAGE_USAGE_VIDEO_DECODE_DPB_BIT_KHR>
+--     'Vulkan.Core10.Enums.ImageUsageFlagBits.IMAGE_USAGE_VIDEO_DECODE_DPB_BIT_KHR'
 --     usage flag set
 --
 -- -   #VUID-VkHostImageLayoutTransitionInfo-srcQueueFamilyIndex-07123# If
 --     @oldLayout@ or @newLayout@ is
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImageLayout VK_IMAGE_LAYOUT_VIDEO_ENCODE_SRC_KHR>
+--     'Vulkan.Core10.Enums.ImageLayout.IMAGE_LAYOUT_VIDEO_ENCODE_SRC_KHR'
 --     then @image@ /must/ have been created with the
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImageUsageFlagBits VK_IMAGE_USAGE_VIDEO_ENCODE_SRC_BIT_KHR>
+--     'Vulkan.Core10.Enums.ImageUsageFlagBits.IMAGE_USAGE_VIDEO_ENCODE_SRC_BIT_KHR'
 --     usage flag set
 --
 -- -   #VUID-VkHostImageLayoutTransitionInfo-srcQueueFamilyIndex-07124# If
 --     @oldLayout@ or @newLayout@ is
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImageLayout VK_IMAGE_LAYOUT_VIDEO_ENCODE_DST_KHR>
+--     'Vulkan.Core10.Enums.ImageLayout.IMAGE_LAYOUT_VIDEO_ENCODE_DST_KHR'
 --     then @image@ /must/ have been created with the
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImageUsageFlagBits VK_IMAGE_USAGE_VIDEO_ENCODE_DST_BIT_KHR>
+--     'Vulkan.Core10.Enums.ImageUsageFlagBits.IMAGE_USAGE_VIDEO_ENCODE_DST_BIT_KHR'
 --     usage flag set
 --
 -- -   #VUID-VkHostImageLayoutTransitionInfo-srcQueueFamilyIndex-07125# If
 --     @oldLayout@ or @newLayout@ is
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImageLayout VK_IMAGE_LAYOUT_VIDEO_ENCODE_DPB_KHR>
+--     'Vulkan.Core10.Enums.ImageLayout.IMAGE_LAYOUT_VIDEO_ENCODE_DPB_KHR'
 --     then @image@ /must/ have been created with the
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImageUsageFlagBits VK_IMAGE_USAGE_VIDEO_ENCODE_DPB_BIT_KHR>
+--     'Vulkan.Core10.Enums.ImageUsageFlagBits.IMAGE_USAGE_VIDEO_ENCODE_DPB_BIT_KHR'
 --     usage flag set
 --
 -- -   #VUID-VkHostImageLayoutTransitionInfo-srcQueueFamilyIndex-10287# If
 --     @oldLayout@ or @newLayout@ is
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImageLayout VK_IMAGE_LAYOUT_VIDEO_ENCODE_QUANTIZATION_MAP_KHR>
+--     'Vulkan.Core10.Enums.ImageLayout.IMAGE_LAYOUT_VIDEO_ENCODE_QUANTIZATION_MAP_KHR'
 --     then @image@ /must/ have been created with the
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImageUsageFlagBits VK_IMAGE_USAGE_VIDEO_ENCODE_QUANTIZATION_DELTA_MAP_BIT_KHR>
+--     'Vulkan.Core10.Enums.ImageUsageFlagBits.IMAGE_USAGE_VIDEO_ENCODE_QUANTIZATION_DELTA_MAP_BIT_KHR'
 --     or
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImageUsageFlagBits VK_IMAGE_USAGE_VIDEO_ENCODE_EMPHASIS_MAP_BIT_KHR>
+--     'Vulkan.Core10.Enums.ImageUsageFlagBits.IMAGE_USAGE_VIDEO_ENCODE_EMPHASIS_MAP_BIT_KHR'
 --     usage flags set
 --
 -- -   #VUID-VkHostImageLayoutTransitionInfo-srcQueueFamilyIndex-07006# If

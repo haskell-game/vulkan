@@ -59,7 +59,7 @@ data MarshalScheme a
     ElidedVoid
   | -- | A pointer to void, on the Haskell side left as (Ptr ())
     VoidPtr
-  | -- | An array of @char@, @uint8_t@ or @int8_t@ on the C side
+  | -- | An array of @char@ or @uint8_t@ on the C side
     ByteString
   | -- | Any other scheme, but optional on the C side, This usually means it's
     -- represented as 0 (integral 0 or NULL) there
@@ -580,6 +580,11 @@ innerType wes wdh t = do
             pure (Tupled n i)
            | Array _ (NumericArraySize n) tElem <- pure t
            ]
+        <> [ if isByteArrayElem tElem
+              then pure ByteString
+              else Vector NotNullable <$> raise (innerType wes wdh tElem)
+           | Array _ (SymbolicArraySize _) tElem <- pure t
+           ]
 
   pure $ fromMaybe (Normal t) r
 
@@ -638,7 +643,7 @@ getSizedWith lengthName = V.filter $ \v -> case lengths v of
 
 -- | Element types for which arrays of should be translated into @ByteString@s
 isByteArrayElem :: CType -> Bool
-isByteArrayElem = (`elem` [Void, Char, TypeName "uint8_t", TypeName "int8_t"])
+isByteArrayElem = (`elem` [Void, Char, TypeName "uint8_t"])
 
 isElided :: MarshalScheme a -> Bool
 isElided = \case

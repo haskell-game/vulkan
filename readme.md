@@ -326,6 +326,7 @@ this repo.
 attribute for each of the following packages:
 
 - `vulkan`, the main package of this repository
+- `vulkan-video`, bindings to the video extensions
 - `VulkanMemoryAllocator`, bindings to VMA
 - `vulkan-utils`, a small selection of utility functions for using `vulkan`
 - `vulkan-examples`, some examples, this package is dependency-heavy
@@ -469,19 +470,10 @@ All the core Vulkan 1.0, 1.1, 1.2, 1.3 and 1.4 functionality is here, as well as
 the `KHR` and `EXT` extensions. Extensions from other vendors are not generated.
 Please open an issue if you need one of them.
 
-The video extensions listed below are also disabled in the generator:
+The `VK_KHR_video_*` extensions are in a package of their own,
+[`vulkan-video`](./video).
 
-- `VK_KHR_video_queue`
-- `VK_KHR_video_decode_queue`
-- `VK_KHR_video_encode_queue`
-- `VK_KHR_video_decode_av1`
-- `VK_KHR_video_decode_h264`, `VK_EXT_video_decode_h264`
-- `VK_KHR_video_encode_h264`, `VK_EXT_video_encode_h264`
-- `VK_KHR_video_decode_h265`, `VK_EXT_video_decode_h265`
-- `VK_KHR_video_encode_h265`, `VK_EXT_video_encode_h265`
-- `VK_KHR_video_maintenance1`
-
-The lists are `forceDisabledExtensions` and `enabledVulkanVendors` in
+The vendors are listed in `enabledVulkanVendors` in
 [`generate-new/src/Bespoke.hs`](./generate-new/src/Bespoke.hs).
 
 This is currently a 64 bit only library.

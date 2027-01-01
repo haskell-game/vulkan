@@ -9,6 +9,8 @@ module Vulkan.Dynamic  ( InstanceCmds(..)
                        ) where
 
 import Vulkan.CStruct.Utils (FixedArray)
+import Vulkan.Dynamic.Extension (ExtensionCmds)
+import qualified Vulkan.Dynamic.Extension (new)
 import Foreign.Ptr (castFunPtr)
 import GHC.Ptr (nullFunPtr)
 import Foreign.Ptr (nullPtr)
@@ -425,6 +427,7 @@ import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_xcb_surface (Xcb_visualid_t)
 import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_xlib_surface (XlibSurfaceCreateInfoKHR)
 data InstanceCmds = InstanceCmds
   { instanceCmdsHandle :: Ptr Instance_T
+  , instanceExtensionCmds :: ExtensionCmds
   , pVkDestroyInstance :: FunPtr (Ptr Instance_T -> ("pAllocator" ::: Ptr AllocationCallbacks) -> IO ())
   , pVkEnumeratePhysicalDevices :: FunPtr (Ptr Instance_T -> ("pPhysicalDeviceCount" ::: Ptr Word32) -> ("pPhysicalDevices" ::: Ptr (Ptr PhysicalDevice_T)) -> IO Result)
   , pVkGetInstanceProcAddr :: FunPtr (Ptr Instance_T -> ("pName" ::: Ptr CChar) -> IO PFN_vkVoidFunction)
@@ -510,6 +513,7 @@ deriving instance Show InstanceCmds
 instance Zero InstanceCmds where
   zero = InstanceCmds
     nullPtr
+    zero
     nullFunPtr
     nullFunPtr
     nullFunPtr
@@ -581,7 +585,13 @@ instance Zero InstanceCmds where
     nullFunPtr
     nullFunPtr
     nullFunPtr
-    nullFunPtr nullFunPtr nullFunPtr nullFunPtr nullFunPtr nullFunPtr nullFunPtr
+    nullFunPtr
+    nullFunPtr
+    nullFunPtr
+    nullFunPtr
+    nullFunPtr
+    nullFunPtr
+    nullFunPtr
 
 -- | A version of 'getInstanceProcAddr' which can be called
 -- with a null pointer for the instance.
@@ -600,6 +610,7 @@ initInstanceCmds handle = do
           if p /= nullFunPtr
             then pure p
             else getFirstInstanceProcAddr xs
+  extensionCmds <- Vulkan.Dynamic.Extension.new (fmap castFunPtr . getInstanceProcAddr' handle)
   vkDestroyInstance <- getInstanceProcAddr' handle (Ptr "vkDestroyInstance"#)
   vkEnumeratePhysicalDevices <- getInstanceProcAddr' handle (Ptr "vkEnumeratePhysicalDevices"#)
   vkGetInstanceProcAddr <- getInstanceProcAddr' handle (Ptr "vkGetInstanceProcAddr"#)
@@ -691,7 +702,7 @@ initInstanceCmds handle = do
   vkGetPhysicalDeviceCooperativeMatrixPropertiesKHR <- getInstanceProcAddr' handle (Ptr "vkGetPhysicalDeviceCooperativeMatrixPropertiesKHR"#)
   vkGetPhysicalDeviceCooperativeMatrixProperties2EXT <- getInstanceProcAddr' handle (Ptr "vkGetPhysicalDeviceCooperativeMatrixProperties2EXT"#)
   vkGetPhysicalDeviceDescriptorSizeEXT <- getInstanceProcAddr' handle (Ptr "vkGetPhysicalDeviceDescriptorSizeEXT"#)
-  pure $ InstanceCmds handle
+  pure $ InstanceCmds handle extensionCmds
     (castFunPtr @_ @(Ptr Instance_T -> ("pAllocator" ::: Ptr AllocationCallbacks) -> IO ()) vkDestroyInstance)
     (castFunPtr @_ @(Ptr Instance_T -> ("pPhysicalDeviceCount" ::: Ptr Word32) -> ("pPhysicalDevices" ::: Ptr (Ptr PhysicalDevice_T)) -> IO Result) vkEnumeratePhysicalDevices)
     (castFunPtr @_ @(Ptr Instance_T -> ("pName" ::: Ptr CChar) -> IO PFN_vkVoidFunction) vkGetInstanceProcAddr)
@@ -773,6 +784,7 @@ initInstanceCmds handle = do
 
 data DeviceCmds = DeviceCmds
   { deviceCmdsHandle :: Ptr Device_T
+  , deviceExtensionCmds :: ExtensionCmds
   , pVkGetDeviceProcAddr :: FunPtr (Ptr Device_T -> ("pName" ::: Ptr CChar) -> IO PFN_vkVoidFunction)
   , pVkDestroyDevice :: FunPtr (Ptr Device_T -> ("pAllocator" ::: Ptr AllocationCallbacks) -> IO ())
   , pVkGetDeviceQueue :: FunPtr (Ptr Device_T -> ("queueFamilyIndex" ::: Word32) -> ("queueIndex" ::: Word32) -> ("pQueue" ::: Ptr (Ptr Queue_T)) -> IO ())
@@ -1213,6 +1225,7 @@ deriving instance Show DeviceCmds
 instance Zero DeviceCmds where
   zero = DeviceCmds
     nullPtr
+    zero
     nullFunPtr
     nullFunPtr
     nullFunPtr
@@ -1643,8 +1656,7 @@ instance Zero DeviceCmds where
     nullFunPtr
     nullFunPtr
     nullFunPtr
-    nullFunPtr
-    nullFunPtr nullFunPtr
+    nullFunPtr nullFunPtr nullFunPtr
 
 foreign import ccall
 #if !defined(SAFE_FOREIGN_CALLS)
@@ -1665,6 +1677,7 @@ initDeviceCmds instanceCmds handle = do
           if p /= nullFunPtr
             then pure p
             else getFirstDeviceProcAddr xs
+  extensionCmds <- Vulkan.Dynamic.Extension.new (fmap castFunPtr . getDeviceProcAddr' handle)
   vkGetDeviceProcAddr <- getDeviceProcAddr' handle (Ptr "vkGetDeviceProcAddr"#)
   vkDestroyDevice <- getDeviceProcAddr' handle (Ptr "vkDestroyDevice"#)
   vkGetDeviceQueue <- getDeviceProcAddr' handle (Ptr "vkGetDeviceQueue"#)
@@ -2187,7 +2200,7 @@ initDeviceCmds instanceCmds handle = do
   vkCmdDrawMeshTasksIndirectCount2EXT <- getDeviceProcAddr' handle (Ptr "vkCmdDrawMeshTasksIndirectCount2EXT"#)
   vkCmdDispatchIndirect2KHR <- getDeviceProcAddr' handle (Ptr "vkCmdDispatchIndirect2KHR"#)
   vkCreateAccelerationStructure2KHR <- getDeviceProcAddr' handle (Ptr "vkCreateAccelerationStructure2KHR"#)
-  pure $ DeviceCmds handle
+  pure $ DeviceCmds handle extensionCmds
     (castFunPtr @_ @(Ptr Device_T -> ("pName" ::: Ptr CChar) -> IO PFN_vkVoidFunction) vkGetDeviceProcAddr)
     (castFunPtr @_ @(Ptr Device_T -> ("pAllocator" ::: Ptr AllocationCallbacks) -> IO ()) vkDestroyDevice)
     (castFunPtr @_ @(Ptr Device_T -> ("queueFamilyIndex" ::: Word32) -> ("queueIndex" ::: Word32) -> ("pQueue" ::: Ptr (Ptr Queue_T)) -> IO ()) vkGetDeviceQueue)

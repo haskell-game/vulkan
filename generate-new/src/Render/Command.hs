@@ -900,11 +900,19 @@ getCCallDynamic c = do
             "case" <+> pretty paramName <+> "of" <+> pretty con
               <> "{" <> cmdsMember <> "}" <+> "->" <+> cmdsMember
         nameRef "cmds" cmdsRef
+        package <- getPackage (cName c)
         stmt Nothing (Just (unCName (cName c) <> "Ptr")) $ do
           let memberName = mkFuncPointerMemberName (cName c)
-          tellImportWith ptrRecTyName memberName
           CmdsDoc cmds <- use cmdsRef
-          pure . Pure InlineOnce $ pretty memberName <+> cmds
+          case package of
+            Nothing -> do
+              tellImportWith (TyConName ptrRecTyName) memberName
+              pure . Pure InlineOnce $ pretty memberName <+> cmds
+            Just p -> do
+              let getter = TermName ("get" <> p <> ptrRecTyName)
+              tellImportWith (TyConName (p <> ptrRecTyName)) memberName
+              tellImport getter
+              pure . IOAction $ pretty memberName <+> "<$>" <+> pretty getter <+> cmds
 
   ptr <- commandHandle c >>= \case
     Nothing                            -> noHandlePtr
@@ -913,11 +921,11 @@ getCCallDynamic c = do
         withImport member = do
           tellImportWithAll (mkTyName hName)
           pure $ pretty (member :: Text)
-        instanceHandle = cmdsFunPtr (TyConName "InstanceCmds")
+        instanceHandle = cmdsFunPtr "InstanceCmds"
                                     (withImport "instanceCmds")
                                     paramName
                                     pType
-        deviceHandle = cmdsFunPtr (TyConName "DeviceCmds")
+        deviceHandle = cmdsFunPtr "DeviceCmds"
                                   (withImport "deviceCmds")
                                   paramName
                                   pType

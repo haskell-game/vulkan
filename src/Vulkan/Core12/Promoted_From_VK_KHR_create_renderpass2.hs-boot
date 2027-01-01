@@ -3,10 +3,10 @@
 module Vulkan.Core12.Promoted_From_VK_KHR_create_renderpass2  ( AttachmentDescription2
                                                               , AttachmentReference2
                                                               , RenderPassCreateInfo2
-                                                              , SubpassBeginInfo
                                                               , SubpassDependency2
                                                               , SubpassDescription2
                                                               , SubpassEndInfo
+                                                              , SubpassBeginInfo
                                                               ) where
 
 import Vulkan.CStruct (FromCStruct)
@@ -49,14 +49,6 @@ instance ( Extendss RenderPassCreateInfo2 es
          , PeekChain es ) => FromCStruct (RenderPassCreateInfo2 es)
 
 
-data SubpassBeginInfo
-
-instance ToCStruct SubpassBeginInfo
-instance Show SubpassBeginInfo
-
-instance FromCStruct SubpassBeginInfo
-
-
 type role SubpassDependency2 nominal
 data SubpassDependency2 (es :: [Type])
 
@@ -88,4 +80,12 @@ instance Show (Chain es) => Show (SubpassEndInfo es)
 
 instance ( Extendss SubpassEndInfo es
          , PeekChain es ) => FromCStruct (SubpassEndInfo es)
+
+
+data SubpassBeginInfo
+
+instance ToCStruct SubpassBeginInfo
+instance Show SubpassBeginInfo
+
+instance FromCStruct SubpassBeginInfo
 

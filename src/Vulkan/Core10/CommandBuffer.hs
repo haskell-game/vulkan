@@ -116,14 +116,9 @@ import Vulkan.Core10.Enums.StructureType (StructureType(STRUCTURE_TYPE_COMMAND_B
 import Vulkan.Core10.Enums.StructureType (StructureType(STRUCTURE_TYPE_COMMAND_BUFFER_BEGIN_INFO))
 import Vulkan.Core10.Enums.StructureType (StructureType(STRUCTURE_TYPE_COMMAND_BUFFER_INHERITANCE_INFO))
 import Vulkan.Core10.Enums.Result (Result(SUCCESS))
-import Vulkan.Core10.Handles (CommandBuffer(..))
 import Vulkan.Core10.Enums.CommandBufferLevel (CommandBufferLevel(..))
-import Vulkan.Core10.Enums.CommandBufferResetFlagBits (CommandBufferResetFlagBits(..))
-import Vulkan.Core10.Enums.CommandBufferResetFlagBits (CommandBufferResetFlags)
 import Vulkan.Core10.Enums.CommandBufferUsageFlagBits (CommandBufferUsageFlagBits(..))
-import Vulkan.Core10.Enums.CommandBufferUsageFlagBits (CommandBufferUsageFlags)
 import Vulkan.Core10.Enums.QueryControlFlagBits (QueryControlFlagBits(..))
-import Vulkan.Core10.Enums.QueryControlFlagBits (QueryControlFlags)
 foreign import ccall
 #if !defined(SAFE_FOREIGN_CALLS)
   unsafe
@@ -453,7 +448,7 @@ foreign import ccall
 -- In case the application recorded one or more
 -- <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#video-encode-operations video encode operations>
 -- into the command buffer, implementations /may/ return the
--- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkResult VK_ERROR_INVALID_VIDEO_STD_PARAMETERS_KHR>
+-- 'Vulkan.Core10.Enums.Result.ERROR_INVALID_VIDEO_STD_PARAMETERS_KHR'
 -- error if any of the specified Video Std parameters do not adhere to the
 -- syntactic or semantic requirements of the used video compression
 -- standard, or if values derived from parameters according to the rules
@@ -461,7 +456,7 @@ foreign import ccall
 -- capabilities of the video compression standard or the implementation.
 --
 -- Applications /should/ not rely on the
--- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkResult VK_ERROR_INVALID_VIDEO_STD_PARAMETERS_KHR>
+-- 'Vulkan.Core10.Enums.Result.ERROR_INVALID_VIDEO_STD_PARAMETERS_KHR'
 -- error being returned by any command as a means to verify Video Std
 -- parameters, as implementations are not required to report the error in
 -- any specific set of cases.
@@ -526,7 +521,7 @@ foreign import ccall
 --
 -- [<https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#fundamentals-errorcodes Failure>]
 --
---     -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkResult VK_ERROR_INVALID_VIDEO_STD_PARAMETERS_KHR>
+--     -   'Vulkan.Core10.Enums.Result.ERROR_INVALID_VIDEO_STD_PARAMETERS_KHR'
 --
 --     -   'Vulkan.Core10.Enums.Result.ERROR_OUT_OF_DEVICE_MEMORY'
 --

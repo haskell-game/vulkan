@@ -139,7 +139,6 @@
 -- This page is a generated document. Fixes and changes should be made to
 -- the generator scripts, not directly.
 module Vulkan.Extensions.VK_EXT_mutable_descriptor_type  ( MutableDescriptorTypeCreateInfoEXT
-                                                         , MutableDescriptorTypeListEXT
                                                          , PhysicalDeviceMutableDescriptorTypeFeaturesEXT
                                                          ) where
 
@@ -153,14 +152,6 @@ instance ToCStruct MutableDescriptorTypeCreateInfoEXT
 instance Show MutableDescriptorTypeCreateInfoEXT
 
 instance FromCStruct MutableDescriptorTypeCreateInfoEXT
-
-
-data MutableDescriptorTypeListEXT
-
-instance ToCStruct MutableDescriptorTypeListEXT
-instance Show MutableDescriptorTypeListEXT
-
-instance FromCStruct MutableDescriptorTypeListEXT
 
 
 data PhysicalDeviceMutableDescriptorTypeFeaturesEXT

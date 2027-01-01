@@ -1,19 +1,12 @@
 {-# language CPP #-}
 -- No documentation found for Chapter "GraphicsPipeline"
 module Vulkan.Core10.GraphicsPipeline  ( GraphicsPipelineCreateInfo
-                                       , PipelineColorBlendAttachmentState
                                        , PipelineColorBlendStateCreateInfo
-                                       , PipelineDepthStencilStateCreateInfo
-                                       , PipelineDynamicStateCreateInfo
-                                       , PipelineInputAssemblyStateCreateInfo
                                        , PipelineMultisampleStateCreateInfo
                                        , PipelineRasterizationStateCreateInfo
                                        , PipelineTessellationStateCreateInfo
                                        , PipelineVertexInputStateCreateInfo
                                        , PipelineViewportStateCreateInfo
-                                       , StencilOpState
-                                       , VertexInputAttributeDescription
-                                       , VertexInputBindingDescription
                                        , Viewport
                                        ) where
 
@@ -35,14 +28,6 @@ instance ( Extendss GraphicsPipelineCreateInfo es
          , PeekChain es ) => FromCStruct (GraphicsPipelineCreateInfo es)
 
 
-data PipelineColorBlendAttachmentState
-
-instance ToCStruct PipelineColorBlendAttachmentState
-instance Show PipelineColorBlendAttachmentState
-
-instance FromCStruct PipelineColorBlendAttachmentState
-
-
 type role PipelineColorBlendStateCreateInfo nominal
 data PipelineColorBlendStateCreateInfo (es :: [Type])
 
@@ -52,30 +37,6 @@ instance Show (Chain es) => Show (PipelineColorBlendStateCreateInfo es)
 
 instance ( Extendss PipelineColorBlendStateCreateInfo es
          , PeekChain es ) => FromCStruct (PipelineColorBlendStateCreateInfo es)
-
-
-data PipelineDepthStencilStateCreateInfo
-
-instance ToCStruct PipelineDepthStencilStateCreateInfo
-instance Show PipelineDepthStencilStateCreateInfo
-
-instance FromCStruct PipelineDepthStencilStateCreateInfo
-
-
-data PipelineDynamicStateCreateInfo
-
-instance ToCStruct PipelineDynamicStateCreateInfo
-instance Show PipelineDynamicStateCreateInfo
-
-instance FromCStruct PipelineDynamicStateCreateInfo
-
-
-data PipelineInputAssemblyStateCreateInfo
-
-instance ToCStruct PipelineInputAssemblyStateCreateInfo
-instance Show PipelineInputAssemblyStateCreateInfo
-
-instance FromCStruct PipelineInputAssemblyStateCreateInfo
 
 
 type role PipelineMultisampleStateCreateInfo nominal
@@ -131,30 +92,6 @@ instance Show (Chain es) => Show (PipelineViewportStateCreateInfo es)
 
 instance ( Extendss PipelineViewportStateCreateInfo es
          , PeekChain es ) => FromCStruct (PipelineViewportStateCreateInfo es)
-
-
-data StencilOpState
-
-instance ToCStruct StencilOpState
-instance Show StencilOpState
-
-instance FromCStruct StencilOpState
-
-
-data VertexInputAttributeDescription
-
-instance ToCStruct VertexInputAttributeDescription
-instance Show VertexInputAttributeDescription
-
-instance FromCStruct VertexInputAttributeDescription
-
-
-data VertexInputBindingDescription
-
-instance ToCStruct VertexInputBindingDescription
-instance Show VertexInputBindingDescription
-
-instance FromCStruct VertexInputBindingDescription
 
 
 data Viewport

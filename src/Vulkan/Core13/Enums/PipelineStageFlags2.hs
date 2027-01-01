@@ -40,6 +40,8 @@ module Vulkan.Core13.Enums.PipelineStageFlags2  ( pattern PIPELINE_STAGE_2_TRANS
                                                                         , PIPELINE_STAGE_2_COMMAND_PREPROCESS_BIT_EXT
                                                                         , PIPELINE_STAGE_2_CONDITIONAL_RENDERING_BIT_EXT
                                                                         , PIPELINE_STAGE_2_TRANSFORM_FEEDBACK_BIT_EXT
+                                                                        , PIPELINE_STAGE_2_VIDEO_ENCODE_BIT_KHR
+                                                                        , PIPELINE_STAGE_2_VIDEO_DECODE_BIT_KHR
                                                                         , ..
                                                                         )
                                                 ) where
@@ -285,12 +287,10 @@ type PipelineStageFlags2 = PipelineStageFlagBits2
 --     specifies the stage of the pipeline where the invocation mask image
 --     is read by the implementation to optimize the ray dispatch.
 --
--- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPipelineStageFlagBits2KHR VK_PIPELINE_STAGE_2_VIDEO_DECODE_BIT_KHR>
---     specifies the execution of
+-- -   'PIPELINE_STAGE_2_VIDEO_DECODE_BIT_KHR' specifies the execution of
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#video-decode-operations video decode operations>.
 --
--- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPipelineStageFlagBits2KHR VK_PIPELINE_STAGE_2_VIDEO_ENCODE_BIT_KHR>
---     specifies the execution of
+-- -   'PIPELINE_STAGE_2_VIDEO_ENCODE_BIT_KHR' specifies the execution of
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#video-encode-operations video encode operations>.
 --
 -- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPipelineStageFlagBits2KHR VK_PIPELINE_STAGE_2_OPTICAL_FLOW_BIT_NV>
@@ -460,6 +460,12 @@ pattern PIPELINE_STAGE_2_CONDITIONAL_RENDERING_BIT_EXT = PipelineStageFlagBits2 
 -- No documentation found for Nested "VkPipelineStageFlagBits2" "VK_PIPELINE_STAGE_2_TRANSFORM_FEEDBACK_BIT_EXT"
 pattern PIPELINE_STAGE_2_TRANSFORM_FEEDBACK_BIT_EXT = PipelineStageFlagBits2 0x0000000001000000
 
+-- No documentation found for Nested "VkPipelineStageFlagBits2" "VK_PIPELINE_STAGE_2_VIDEO_ENCODE_BIT_KHR"
+pattern PIPELINE_STAGE_2_VIDEO_ENCODE_BIT_KHR = PipelineStageFlagBits2 0x0000000008000000
+
+-- No documentation found for Nested "VkPipelineStageFlagBits2" "VK_PIPELINE_STAGE_2_VIDEO_DECODE_BIT_KHR"
+pattern PIPELINE_STAGE_2_VIDEO_DECODE_BIT_KHR = PipelineStageFlagBits2 0x0000000004000000
+
 conNamePipelineStageFlagBits2 :: String
 conNamePipelineStageFlagBits2 = "PipelineStageFlagBits2"
 
@@ -604,6 +610,14 @@ showTablePipelineStageFlagBits2 =
   ,
     ( PIPELINE_STAGE_2_TRANSFORM_FEEDBACK_BIT_EXT
     , "TRANSFORM_FEEDBACK_BIT_EXT"
+    )
+  ,
+    ( PIPELINE_STAGE_2_VIDEO_ENCODE_BIT_KHR
+    , "VIDEO_ENCODE_BIT_KHR"
+    )
+  ,
+    ( PIPELINE_STAGE_2_VIDEO_DECODE_BIT_KHR
+    , "VIDEO_DECODE_BIT_KHR"
     )
   ]
 

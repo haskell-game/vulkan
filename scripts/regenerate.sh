@@ -60,9 +60,10 @@ vk_docs() {
 
 vk_reset() {
   echo "Cleaning src"
-  git rm --quiet -r src/Vulkan src/Vulkan.hs
-  mkdir -p src
+  git rm --quiet -r src/Vulkan src/Vulkan.hs video/src
+  mkdir -p src video/src
   test -f generate-new/out || test -L generate-new/out || ln -s ../src generate-new/out
+  test -f generate-new/out-video || test -L generate-new/out-video || ln -s ../video/src generate-new/out-video
 }
 
 vk_generate() {
@@ -72,8 +73,8 @@ vk_generate() {
 }
 
 vk_save() {
-  git add src
-  nix-shell -p haskellPackages.hpack --run hpack
+  git add src video/src
+  nix-shell -p haskellPackages.hpack --run 'hpack && hpack video'
 }
 
 vk_all() {

@@ -162,22 +162,11 @@
 --
 -- This page is a generated document. Fixes and changes should be made to
 -- the generator scripts, not directly.
-module Vulkan.Extensions.VK_KHR_incremental_present  ( PresentRegionKHR
-                                                     , PresentRegionsKHR
-                                                     , RectLayerKHR
-                                                     ) where
+module Vulkan.Extensions.VK_KHR_incremental_present  (PresentRegionsKHR) where
 
 import Vulkan.CStruct (FromCStruct)
 import Vulkan.CStruct (ToCStruct)
 import Data.Kind (Type)
-
-data PresentRegionKHR
-
-instance ToCStruct PresentRegionKHR
-instance Show PresentRegionKHR
-
-instance FromCStruct PresentRegionKHR
-
 
 data PresentRegionsKHR
 
@@ -185,12 +174,4 @@ instance ToCStruct PresentRegionsKHR
 instance Show PresentRegionsKHR
 
 instance FromCStruct PresentRegionsKHR
-
-
-data RectLayerKHR
-
-instance ToCStruct RectLayerKHR
-instance Show RectLayerKHR
-
-instance FromCStruct RectLayerKHR
 

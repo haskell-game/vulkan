@@ -65,7 +65,6 @@ import Vulkan.Core10.Enums.StructureType (StructureType)
 import Vulkan.Exception (VulkanException(..))
 import Vulkan.Core10.Enums.StructureType (StructureType(STRUCTURE_TYPE_PIPELINE_LAYOUT_CREATE_INFO))
 import Vulkan.Core10.Enums.Result (Result(SUCCESS))
-import Vulkan.Core10.Handles (PipelineLayout(..))
 foreign import ccall
 #if !defined(SAFE_FOREIGN_CALLS)
   unsafe

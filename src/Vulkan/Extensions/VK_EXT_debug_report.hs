@@ -461,7 +461,6 @@ import Vulkan.Exception (VulkanException(..))
 import Vulkan.Core10.Enums.Result (Result(ERROR_VALIDATION_FAILED))
 import Vulkan.Core10.Enums.StructureType (StructureType(STRUCTURE_TYPE_DEBUG_REPORT_CALLBACK_CREATE_INFO_EXT))
 import Vulkan.Core10.Enums.Result (Result(SUCCESS))
-import Vulkan.Extensions.Handles (DebugReportCallbackEXT(..))
 foreign import ccall
 #if !defined(SAFE_FOREIGN_CALLS)
   unsafe

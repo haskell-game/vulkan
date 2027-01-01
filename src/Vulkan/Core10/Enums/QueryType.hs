@@ -9,10 +9,12 @@ module Vulkan.Core10.Enums.QueryType  (QueryType( QUERY_TYPE_OCCLUSION
                                                 , QUERY_TYPE_ACCELERATION_STRUCTURE_SERIALIZATION_BOTTOM_LEVEL_POINTERS_KHR
                                                 , QUERY_TYPE_PRIMITIVES_GENERATED_EXT
                                                 , QUERY_TYPE_MESH_PRIMITIVES_GENERATED_EXT
+                                                , QUERY_TYPE_VIDEO_ENCODE_FEEDBACK_KHR
                                                 , QUERY_TYPE_ACCELERATION_STRUCTURE_SERIALIZATION_SIZE_KHR
                                                 , QUERY_TYPE_ACCELERATION_STRUCTURE_COMPACTED_SIZE_KHR
                                                 , QUERY_TYPE_PERFORMANCE_QUERY_KHR
                                                 , QUERY_TYPE_TRANSFORM_FEEDBACK_STREAM_EXT
+                                                , QUERY_TYPE_RESULT_STATUS_ONLY_KHR
                                                 , ..
                                                 )) where
 
@@ -79,12 +81,10 @@ import GHC.Show (Show(showsPrec))
 --     specifies a
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#queries-performance-intel Intel performance query>.
 --
--- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkQueryType VK_QUERY_TYPE_RESULT_STATUS_ONLY_KHR>
---     specifies a
+-- -   'QUERY_TYPE_RESULT_STATUS_ONLY_KHR' specifies a
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#queries-result-status-only result status query>.
 --
--- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkQueryType VK_QUERY_TYPE_VIDEO_ENCODE_FEEDBACK_KHR>
---     specifies a
+-- -   'QUERY_TYPE_VIDEO_ENCODE_FEEDBACK_KHR' specifies a
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#queries-video-encode-feedback video encode feedback query>.
 --
 -- -   'QUERY_TYPE_MESH_PRIMITIVES_GENERATED_EXT' specifies a
@@ -139,6 +139,9 @@ pattern QUERY_TYPE_PRIMITIVES_GENERATED_EXT = QueryType 1000382000
 -- No documentation found for Nested "VkQueryType" "VK_QUERY_TYPE_MESH_PRIMITIVES_GENERATED_EXT"
 pattern QUERY_TYPE_MESH_PRIMITIVES_GENERATED_EXT = QueryType 1000328000
 
+-- No documentation found for Nested "VkQueryType" "VK_QUERY_TYPE_VIDEO_ENCODE_FEEDBACK_KHR"
+pattern QUERY_TYPE_VIDEO_ENCODE_FEEDBACK_KHR = QueryType 1000299000
+
 -- No documentation found for Nested "VkQueryType" "VK_QUERY_TYPE_ACCELERATION_STRUCTURE_SERIALIZATION_SIZE_KHR"
 pattern QUERY_TYPE_ACCELERATION_STRUCTURE_SERIALIZATION_SIZE_KHR = QueryType 1000150001
 
@@ -151,6 +154,9 @@ pattern QUERY_TYPE_PERFORMANCE_QUERY_KHR = QueryType 1000116000
 -- No documentation found for Nested "VkQueryType" "VK_QUERY_TYPE_TRANSFORM_FEEDBACK_STREAM_EXT"
 pattern QUERY_TYPE_TRANSFORM_FEEDBACK_STREAM_EXT = QueryType 1000028004
 
+-- No documentation found for Nested "VkQueryType" "VK_QUERY_TYPE_RESULT_STATUS_ONLY_KHR"
+pattern QUERY_TYPE_RESULT_STATUS_ONLY_KHR = QueryType 1000023000
+
 {-# COMPLETE
   QUERY_TYPE_OCCLUSION
   , QUERY_TYPE_PIPELINE_STATISTICS
@@ -161,10 +167,12 @@ pattern QUERY_TYPE_TRANSFORM_FEEDBACK_STREAM_EXT = QueryType 1000028004
   , QUERY_TYPE_ACCELERATION_STRUCTURE_SERIALIZATION_BOTTOM_LEVEL_POINTERS_KHR
   , QUERY_TYPE_PRIMITIVES_GENERATED_EXT
   , QUERY_TYPE_MESH_PRIMITIVES_GENERATED_EXT
+  , QUERY_TYPE_VIDEO_ENCODE_FEEDBACK_KHR
   , QUERY_TYPE_ACCELERATION_STRUCTURE_SERIALIZATION_SIZE_KHR
   , QUERY_TYPE_ACCELERATION_STRUCTURE_COMPACTED_SIZE_KHR
   , QUERY_TYPE_PERFORMANCE_QUERY_KHR
-  , QUERY_TYPE_TRANSFORM_FEEDBACK_STREAM_EXT ::
+  , QUERY_TYPE_TRANSFORM_FEEDBACK_STREAM_EXT
+  , QUERY_TYPE_RESULT_STATUS_ONLY_KHR ::
     QueryType
   #-}
 
@@ -204,6 +212,10 @@ showTableQueryType =
     , "MESH_PRIMITIVES_GENERATED_EXT"
     )
   ,
+    ( QUERY_TYPE_VIDEO_ENCODE_FEEDBACK_KHR
+    , "VIDEO_ENCODE_FEEDBACK_KHR"
+    )
+  ,
     ( QUERY_TYPE_ACCELERATION_STRUCTURE_SERIALIZATION_SIZE_KHR
     , "ACCELERATION_STRUCTURE_SERIALIZATION_SIZE_KHR"
     )
@@ -218,6 +230,10 @@ showTableQueryType =
   ,
     ( QUERY_TYPE_TRANSFORM_FEEDBACK_STREAM_EXT
     , "TRANSFORM_FEEDBACK_STREAM_EXT"
+    )
+  ,
+    ( QUERY_TYPE_RESULT_STATUS_ONLY_KHR
+    , "RESULT_STATUS_ONLY_KHR"
     )
   ]
 

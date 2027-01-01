@@ -82,13 +82,13 @@ git add generate-new/Vulkan-Docs
 
 if ! "$DIR/regenerate.sh"; then
   echo "Failed to regenerate vulkan source"
-  git restore --staged src/Vulkan src/Vulkan.hs
-  git checkout src/Vulkan src/Vulkan.hs
+  git restore --staged src/Vulkan src/Vulkan.hs video/src
+  git checkout src/Vulkan src/Vulkan.hs video/src
   exit 1
 fi
 
-git add src
-git add vulkan.cabal
+git add src video/src
+git add vulkan.cabal video/vulkan-video.cabal
 
 if git diff --cached --no-ext-diff --quiet --exit-code; then
   echo "no changes"

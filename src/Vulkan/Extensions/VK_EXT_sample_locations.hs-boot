@@ -172,35 +172,16 @@
 --
 -- This page is a generated document. Fixes and changes should be made to
 -- the generator scripts, not directly.
-module Vulkan.Extensions.VK_EXT_sample_locations  ( AttachmentSampleLocationsEXT
-                                                  , MultisamplePropertiesEXT
-                                                  , PhysicalDeviceSampleLocationsPropertiesEXT
+module Vulkan.Extensions.VK_EXT_sample_locations  ( PhysicalDeviceSampleLocationsPropertiesEXT
                                                   , PipelineSampleLocationsStateCreateInfoEXT
                                                   , RenderPassSampleLocationsBeginInfoEXT
-                                                  , SampleLocationEXT
                                                   , SampleLocationsInfoEXT
-                                                  , SubpassSampleLocationsEXT
+                                                  , MultisamplePropertiesEXT
                                                   ) where
 
 import Vulkan.CStruct (FromCStruct)
 import Vulkan.CStruct (ToCStruct)
 import Data.Kind (Type)
-
-data AttachmentSampleLocationsEXT
-
-instance ToCStruct AttachmentSampleLocationsEXT
-instance Show AttachmentSampleLocationsEXT
-
-instance FromCStruct AttachmentSampleLocationsEXT
-
-
-data MultisamplePropertiesEXT
-
-instance ToCStruct MultisamplePropertiesEXT
-instance Show MultisamplePropertiesEXT
-
-instance FromCStruct MultisamplePropertiesEXT
-
 
 data PhysicalDeviceSampleLocationsPropertiesEXT
 
@@ -226,14 +207,6 @@ instance Show RenderPassSampleLocationsBeginInfoEXT
 instance FromCStruct RenderPassSampleLocationsBeginInfoEXT
 
 
-data SampleLocationEXT
-
-instance ToCStruct SampleLocationEXT
-instance Show SampleLocationEXT
-
-instance FromCStruct SampleLocationEXT
-
-
 data SampleLocationsInfoEXT
 
 instance ToCStruct SampleLocationsInfoEXT
@@ -242,10 +215,10 @@ instance Show SampleLocationsInfoEXT
 instance FromCStruct SampleLocationsInfoEXT
 
 
-data SubpassSampleLocationsEXT
+data MultisamplePropertiesEXT
 
-instance ToCStruct SubpassSampleLocationsEXT
-instance Show SubpassSampleLocationsEXT
+instance ToCStruct MultisamplePropertiesEXT
+instance Show MultisamplePropertiesEXT
 
-instance FromCStruct SubpassSampleLocationsEXT
+instance FromCStruct MultisamplePropertiesEXT
 

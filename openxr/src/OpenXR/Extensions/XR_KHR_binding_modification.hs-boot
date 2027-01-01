@@ -32,21 +32,11 @@
 --
 -- This page is a generated document. Fixes and changes should be made to
 -- the generator scripts, not directly.
-module OpenXR.Extensions.XR_KHR_binding_modification  ( BindingModificationBaseHeaderKHR
-                                                      , BindingModificationsKHR
-                                                      ) where
+module OpenXR.Extensions.XR_KHR_binding_modification  (BindingModificationsKHR) where
 
 import OpenXR.CStruct (FromCStruct)
 import OpenXR.CStruct (ToCStruct)
 import Data.Kind (Type)
-
-data BindingModificationBaseHeaderKHR
-
-instance ToCStruct BindingModificationBaseHeaderKHR
-instance Show BindingModificationBaseHeaderKHR
-
-instance FromCStruct BindingModificationBaseHeaderKHR
-
 
 data BindingModificationsKHR
 

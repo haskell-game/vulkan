@@ -31,10 +31,16 @@ module Vulkan.Core13.Enums.FormatFeatureFlags2  ( FormatFeatureFlags2
                                                                         , FORMAT_FEATURE_2_STENCIL_COPY_ON_COMPUTE_QUEUE_BIT_KHR
                                                                         , FORMAT_FEATURE_2_DEPTH_COPY_ON_TRANSFER_QUEUE_BIT_KHR
                                                                         , FORMAT_FEATURE_2_DEPTH_COPY_ON_COMPUTE_QUEUE_BIT_KHR
+                                                                        , FORMAT_FEATURE_2_VIDEO_ENCODE_EMPHASIS_MAP_BIT_KHR
+                                                                        , FORMAT_FEATURE_2_VIDEO_ENCODE_QUANTIZATION_DELTA_MAP_BIT_KHR
                                                                         , FORMAT_FEATURE_2_COPY_IMAGE_INDIRECT_DST_BIT_KHR
+                                                                        , FORMAT_FEATURE_2_VIDEO_ENCODE_DPB_BIT_KHR
+                                                                        , FORMAT_FEATURE_2_VIDEO_ENCODE_INPUT_BIT_KHR
                                                                         , FORMAT_FEATURE_2_FRAGMENT_SHADING_RATE_ATTACHMENT_BIT_KHR
                                                                         , FORMAT_FEATURE_2_FRAGMENT_DENSITY_MAP_BIT_EXT
                                                                         , FORMAT_FEATURE_2_ACCELERATION_STRUCTURE_VERTEX_BUFFER_BIT_KHR
+                                                                        , FORMAT_FEATURE_2_VIDEO_DECODE_DPB_BIT_KHR
+                                                                        , FORMAT_FEATURE_2_VIDEO_DECODE_OUTPUT_BIT_KHR
                                                                         , FORMAT_FEATURE_2_HOST_IMAGE_TRANSFER_BIT
                                                                         , FORMAT_FEATURE_2_SAMPLED_IMAGE_FILTER_CUBIC_BIT
                                                                         , ..
@@ -226,30 +232,28 @@ type FormatFeatureFlags2 = FormatFeatureFlagBits2
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#formats-numericformat numeric format>
 --     other than @UINT@, or set it as a buffer feature.
 --
--- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkFormatFeatureFlagBits2KHR VK_FORMAT_FEATURE_2_VIDEO_DECODE_OUTPUT_BIT_KHR>
---     specifies that an image view with this format /can/ be used as a
+-- -   'FORMAT_FEATURE_2_VIDEO_DECODE_OUTPUT_BIT_KHR' specifies that an
+--     image view with this format /can/ be used as a
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#decode-output-picture decode output picture>
 --     in
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#video-decode-operations video decode operations>.
 --
--- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkFormatFeatureFlagBits2KHR VK_FORMAT_FEATURE_2_VIDEO_DECODE_DPB_BIT_KHR>
---     specifies that an image view with this format /can/ be used as an
---     output
+-- -   'FORMAT_FEATURE_2_VIDEO_DECODE_DPB_BIT_KHR' specifies that an image
+--     view with this format /can/ be used as an output
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#reconstructed-picture reconstructed picture>
 --     or an input
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#reference-picture reference picture>
 --     in
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#video-decode-operations video decode operations>.
 --
--- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkFormatFeatureFlagBits2KHR VK_FORMAT_FEATURE_2_VIDEO_ENCODE_INPUT_BIT_KHR>
---     specifies that an image view with this format /can/ be used as an
+-- -   'FORMAT_FEATURE_2_VIDEO_ENCODE_INPUT_BIT_KHR' specifies that an
+--     image view with this format /can/ be used as an
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#encode-input-picture encode input picture>
 --     in
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#video-encode-operations video encode operations>.
 --
--- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkFormatFeatureFlagBits2KHR VK_FORMAT_FEATURE_2_VIDEO_ENCODE_DPB_BIT_KHR>
---     specifies that an image view with this format /can/ be used as an
---     output
+-- -   'FORMAT_FEATURE_2_VIDEO_ENCODE_DPB_BIT_KHR' specifies that an image
+--     view with this format /can/ be used as an output
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#reconstructed-picture reconstructed picture>
 --     or an input
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#reference-picture reference picture>
@@ -351,14 +355,14 @@ type FormatFeatureFlags2 = FormatFeatureFlagBits2
 --     'Vulkan.Core10.Handles.Image' /can/ be used as destination for
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#indirect-copies indirect copies>.
 --
--- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkFormatFeatureFlagBits2KHR VK_FORMAT_FEATURE_2_VIDEO_ENCODE_QUANTIZATION_DELTA_MAP_BIT_KHR>
+-- -   'FORMAT_FEATURE_2_VIDEO_ENCODE_QUANTIZATION_DELTA_MAP_BIT_KHR'
 --     specifies that an image view with this format /can/ be used as a
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#encode-quantization-delta-map quantization delta map>
 --     in
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#video-encode-operations video encode operations>.
 --
--- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkFormatFeatureFlagBits2KHR VK_FORMAT_FEATURE_2_VIDEO_ENCODE_EMPHASIS_MAP_BIT_KHR>
---     specifies that an image view with this format /can/ be used as an
+-- -   'FORMAT_FEATURE_2_VIDEO_ENCODE_EMPHASIS_MAP_BIT_KHR' specifies that
+--     an image view with this format /can/ be used as an
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#encode-emphasis-map emphasis map>
 --     in
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#video-encode-operations video encode operations>.
@@ -571,8 +575,20 @@ pattern FORMAT_FEATURE_2_DEPTH_COPY_ON_TRANSFER_QUEUE_BIT_KHR = FormatFeatureFla
 -- No documentation found for Nested "VkFormatFeatureFlagBits2" "VK_FORMAT_FEATURE_2_DEPTH_COPY_ON_COMPUTE_QUEUE_BIT_KHR"
 pattern FORMAT_FEATURE_2_DEPTH_COPY_ON_COMPUTE_QUEUE_BIT_KHR = FormatFeatureFlagBits2 0x0010000000000000
 
+-- No documentation found for Nested "VkFormatFeatureFlagBits2" "VK_FORMAT_FEATURE_2_VIDEO_ENCODE_EMPHASIS_MAP_BIT_KHR"
+pattern FORMAT_FEATURE_2_VIDEO_ENCODE_EMPHASIS_MAP_BIT_KHR = FormatFeatureFlagBits2 0x0004000000000000
+
+-- No documentation found for Nested "VkFormatFeatureFlagBits2" "VK_FORMAT_FEATURE_2_VIDEO_ENCODE_QUANTIZATION_DELTA_MAP_BIT_KHR"
+pattern FORMAT_FEATURE_2_VIDEO_ENCODE_QUANTIZATION_DELTA_MAP_BIT_KHR = FormatFeatureFlagBits2 0x0002000000000000
+
 -- No documentation found for Nested "VkFormatFeatureFlagBits2" "VK_FORMAT_FEATURE_2_COPY_IMAGE_INDIRECT_DST_BIT_KHR"
 pattern FORMAT_FEATURE_2_COPY_IMAGE_INDIRECT_DST_BIT_KHR = FormatFeatureFlagBits2 0x0800000000000000
+
+-- No documentation found for Nested "VkFormatFeatureFlagBits2" "VK_FORMAT_FEATURE_2_VIDEO_ENCODE_DPB_BIT_KHR"
+pattern FORMAT_FEATURE_2_VIDEO_ENCODE_DPB_BIT_KHR = FormatFeatureFlagBits2 0x0000000010000000
+
+-- No documentation found for Nested "VkFormatFeatureFlagBits2" "VK_FORMAT_FEATURE_2_VIDEO_ENCODE_INPUT_BIT_KHR"
+pattern FORMAT_FEATURE_2_VIDEO_ENCODE_INPUT_BIT_KHR = FormatFeatureFlagBits2 0x0000000008000000
 
 -- No documentation found for Nested "VkFormatFeatureFlagBits2" "VK_FORMAT_FEATURE_2_FRAGMENT_SHADING_RATE_ATTACHMENT_BIT_KHR"
 pattern FORMAT_FEATURE_2_FRAGMENT_SHADING_RATE_ATTACHMENT_BIT_KHR = FormatFeatureFlagBits2 0x0000000040000000
@@ -582,6 +598,12 @@ pattern FORMAT_FEATURE_2_FRAGMENT_DENSITY_MAP_BIT_EXT = FormatFeatureFlagBits2 0
 
 -- No documentation found for Nested "VkFormatFeatureFlagBits2" "VK_FORMAT_FEATURE_2_ACCELERATION_STRUCTURE_VERTEX_BUFFER_BIT_KHR"
 pattern FORMAT_FEATURE_2_ACCELERATION_STRUCTURE_VERTEX_BUFFER_BIT_KHR = FormatFeatureFlagBits2 0x0000000020000000
+
+-- No documentation found for Nested "VkFormatFeatureFlagBits2" "VK_FORMAT_FEATURE_2_VIDEO_DECODE_DPB_BIT_KHR"
+pattern FORMAT_FEATURE_2_VIDEO_DECODE_DPB_BIT_KHR = FormatFeatureFlagBits2 0x0000000004000000
+
+-- No documentation found for Nested "VkFormatFeatureFlagBits2" "VK_FORMAT_FEATURE_2_VIDEO_DECODE_OUTPUT_BIT_KHR"
+pattern FORMAT_FEATURE_2_VIDEO_DECODE_OUTPUT_BIT_KHR = FormatFeatureFlagBits2 0x0000000002000000
 
 -- No documentation found for Nested "VkFormatFeatureFlagBits2" "VK_FORMAT_FEATURE_2_HOST_IMAGE_TRANSFER_BIT"
 pattern FORMAT_FEATURE_2_HOST_IMAGE_TRANSFER_BIT = FormatFeatureFlagBits2 0x0000400000000000
@@ -718,8 +740,24 @@ showTableFormatFeatureFlagBits2 =
     , "DEPTH_COPY_ON_COMPUTE_QUEUE_BIT_KHR"
     )
   ,
+    ( FORMAT_FEATURE_2_VIDEO_ENCODE_EMPHASIS_MAP_BIT_KHR
+    , "VIDEO_ENCODE_EMPHASIS_MAP_BIT_KHR"
+    )
+  ,
+    ( FORMAT_FEATURE_2_VIDEO_ENCODE_QUANTIZATION_DELTA_MAP_BIT_KHR
+    , "VIDEO_ENCODE_QUANTIZATION_DELTA_MAP_BIT_KHR"
+    )
+  ,
     ( FORMAT_FEATURE_2_COPY_IMAGE_INDIRECT_DST_BIT_KHR
     , "COPY_IMAGE_INDIRECT_DST_BIT_KHR"
+    )
+  ,
+    ( FORMAT_FEATURE_2_VIDEO_ENCODE_DPB_BIT_KHR
+    , "VIDEO_ENCODE_DPB_BIT_KHR"
+    )
+  ,
+    ( FORMAT_FEATURE_2_VIDEO_ENCODE_INPUT_BIT_KHR
+    , "VIDEO_ENCODE_INPUT_BIT_KHR"
     )
   ,
     ( FORMAT_FEATURE_2_FRAGMENT_SHADING_RATE_ATTACHMENT_BIT_KHR
@@ -732,6 +770,14 @@ showTableFormatFeatureFlagBits2 =
   ,
     ( FORMAT_FEATURE_2_ACCELERATION_STRUCTURE_VERTEX_BUFFER_BIT_KHR
     , "ACCELERATION_STRUCTURE_VERTEX_BUFFER_BIT_KHR"
+    )
+  ,
+    ( FORMAT_FEATURE_2_VIDEO_DECODE_DPB_BIT_KHR
+    , "VIDEO_DECODE_DPB_BIT_KHR"
+    )
+  ,
+    ( FORMAT_FEATURE_2_VIDEO_DECODE_OUTPUT_BIT_KHR
+    , "VIDEO_DECODE_OUTPUT_BIT_KHR"
     )
   ,
     ( FORMAT_FEATURE_2_HOST_IMAGE_TRANSFER_BIT

@@ -182,7 +182,6 @@ import OpenXR.Core10.Enums.StructureType (StructureType(TYPE_HAND_JOINT_VELOCITI
 import OpenXR.Core10.Enums.StructureType (StructureType(TYPE_HAND_TRACKER_CREATE_INFO_EXT))
 import OpenXR.Core10.Enums.StructureType (StructureType(TYPE_SYSTEM_HAND_TRACKING_PROPERTIES_EXT))
 import OpenXR.Core10.APIConstants (HAND_JOINT_COUNT_EXT)
-import OpenXR.Extensions.Handles (HandTrackerEXT(..))
 import OpenXR.Core10.APIConstants (pattern HAND_JOINT_COUNT_EXT)
 foreign import ccall
 #if !defined(SAFE_FOREIGN_CALLS)

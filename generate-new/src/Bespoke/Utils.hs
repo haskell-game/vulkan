@@ -5,6 +5,7 @@ module Bespoke.Utils
   ) where
 
 import           Prettyprinter
+import           Data.Bits
 import           Foreign.C.Types
 import           Foreign.Ptr
 import           Polysemy
@@ -51,6 +52,8 @@ marshalUtils = genRe "marshal utils" $ do
   traverseV_
     tellImport
     [ ''Word8
+    , ''Word32
+    , 'bit
     , ''BS.ByteString
     , 'BS.take
     , 'BS.unpack
@@ -61,6 +64,7 @@ marshalUtils = genRe "marshal utils" $ do
     , 'V.ifoldr
     , 'allocaArray
     , 'copyBytes
+    , 'fillBytes
     , ''Ptr
     , 'castPtr
     , ''Storable
@@ -99,6 +103,7 @@ marshalUtils = genRe "marshal utils" $ do
     , "callocFixedArray"
     , "lowerArrayPtr"
     , "advancePtrBytes"
+    , "flagBit"
     ]
   tellExport (EType (TyConName "FixedArray"))
 
@@ -135,7 +140,7 @@ marshalUtils = genRe "marshal utils" $ do
     -- | Store a 'ByteString' in a fixed amount of space, truncating if necessary.
     --
     -- If the 'ByteString' is not long enough to fill the space the remaining
-    -- bytes are unchanged
+    -- bytes are set to 0
     pokeFixedLengthByteString
       :: forall n
        . KnownNat n
@@ -146,6 +151,7 @@ marshalUtils = genRe "marshal utils" $ do
       let maxLength = fromIntegral (natVal (Proxy @n))
           len       = min maxLength (Data.ByteString.length bs)
       copyBytes (lowerArrayPtr to) (castPtr @CChar @Word8 from) len
+      fillBytes (lowerArrayPtr to `plusPtr` len) 0 (maxLength - len)
 
     -- | Peek a 'ByteString' from a fixed sized array of bytes
     peekByteStringFromSizedVectorPtr
@@ -174,4 +180,7 @@ marshalUtils = genRe "marshal utils" $ do
     -- | A type restricted 'plusPtr'
     advancePtrBytes :: Ptr a -> Int -> Ptr a
     advancePtrBytes = plusPtr
+
+    flagBit :: Int -> Bool -> Word32
+    flagBit index isSet = if isSet then bit index else 0
   |]

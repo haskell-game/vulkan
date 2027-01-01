@@ -232,10 +232,6 @@ import Vulkan.Core10.Enums.StructureType (StructureType(STRUCTURE_TYPE_BUFFER_ME
 import Vulkan.Core10.Enums.StructureType (StructureType(STRUCTURE_TYPE_IMAGE_MEMORY_BARRIER))
 import Vulkan.Core10.Enums.StructureType (StructureType(STRUCTURE_TYPE_MEMORY_BARRIER))
 import Vulkan.Core10.Enums.StructureType (StructureType(STRUCTURE_TYPE_RENDER_PASS_BEGIN_INFO))
-import Vulkan.Core10.Enums.IndexType (IndexType(..))
-import Vulkan.Core10.Enums.StencilFaceFlagBits (StencilFaceFlagBits(..))
-import Vulkan.Core10.Enums.StencilFaceFlagBits (StencilFaceFlags)
-import Vulkan.Core10.Enums.SubpassContents (SubpassContents(..))
 foreign import ccall
 #if !defined(SAFE_FOREIGN_CALLS)
   unsafe
@@ -26350,9 +26346,8 @@ foreign import ccall
 --     allocated from /must/ support
 --     'Vulkan.Core10.Enums.QueueFlagBits.QUEUE_COMPUTE_BIT',
 --     'Vulkan.Core10.Enums.QueueFlagBits.QUEUE_GRAPHICS_BIT',
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkQueueFlagBits VK_QUEUE_VIDEO_DECODE_BIT_KHR>,
---     or
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkQueueFlagBits VK_QUEUE_VIDEO_ENCODE_BIT_KHR>
+--     'Vulkan.Core10.Enums.QueueFlagBits.QUEUE_VIDEO_DECODE_BIT_KHR', or
+--     'Vulkan.Core10.Enums.QueueFlagBits.QUEUE_VIDEO_ENCODE_BIT_KHR'
 --     operations
 --
 -- -   #VUID-vkCmdSetEvent-renderpass# This command /must/ only be called
@@ -26546,9 +26541,8 @@ foreign import ccall
 --     allocated from /must/ support
 --     'Vulkan.Core10.Enums.QueueFlagBits.QUEUE_COMPUTE_BIT',
 --     'Vulkan.Core10.Enums.QueueFlagBits.QUEUE_GRAPHICS_BIT',
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkQueueFlagBits VK_QUEUE_VIDEO_DECODE_BIT_KHR>,
---     or
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkQueueFlagBits VK_QUEUE_VIDEO_ENCODE_BIT_KHR>
+--     'Vulkan.Core10.Enums.QueueFlagBits.QUEUE_VIDEO_DECODE_BIT_KHR', or
+--     'Vulkan.Core10.Enums.QueueFlagBits.QUEUE_VIDEO_ENCODE_BIT_KHR'
 --     operations
 --
 -- -   #VUID-vkCmdResetEvent-renderpass# This command /must/ only be called
@@ -27071,9 +27065,8 @@ cmdWaitEventsSafeOrUnsafe mkVkCmdWaitEvents commandBuffer
 --     allocated from /must/ support
 --     'Vulkan.Core10.Enums.QueueFlagBits.QUEUE_COMPUTE_BIT',
 --     'Vulkan.Core10.Enums.QueueFlagBits.QUEUE_GRAPHICS_BIT',
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkQueueFlagBits VK_QUEUE_VIDEO_DECODE_BIT_KHR>,
---     or
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkQueueFlagBits VK_QUEUE_VIDEO_ENCODE_BIT_KHR>
+--     'Vulkan.Core10.Enums.QueueFlagBits.QUEUE_VIDEO_DECODE_BIT_KHR', or
+--     'Vulkan.Core10.Enums.QueueFlagBits.QUEUE_VIDEO_ENCODE_BIT_KHR'
 --     operations
 --
 -- -   #VUID-vkCmdWaitEvents-suspended# This command /must/ not be called
@@ -27678,9 +27671,8 @@ foreign import ccall
 --     'Vulkan.Core10.Enums.QueueFlagBits.QUEUE_COMPUTE_BIT',
 --     'Vulkan.Core10.Enums.QueueFlagBits.QUEUE_GRAPHICS_BIT',
 --     'Vulkan.Core10.Enums.QueueFlagBits.QUEUE_TRANSFER_BIT',
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkQueueFlagBits VK_QUEUE_VIDEO_DECODE_BIT_KHR>,
---     or
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkQueueFlagBits VK_QUEUE_VIDEO_ENCODE_BIT_KHR>
+--     'Vulkan.Core10.Enums.QueueFlagBits.QUEUE_VIDEO_DECODE_BIT_KHR', or
+--     'Vulkan.Core10.Enums.QueueFlagBits.QUEUE_VIDEO_ENCODE_BIT_KHR'
 --     operations
 --
 -- -   #VUID-vkCmdPipelineBarrier-suspended# This command /must/ not be
@@ -27929,7 +27921,7 @@ foreign import ccall
 --
 -- -   #VUID-vkCmdBeginQuery-queryType-07126# If the @queryType@ used to
 --     create @queryPool@ was
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkQueryType VK_QUERY_TYPE_RESULT_STATUS_ONLY_KHR>,
+--     'Vulkan.Core10.Enums.QueryType.QUERY_TYPE_RESULT_STATUS_ONLY_KHR',
 --     then the 'Vulkan.Core10.Handles.CommandPool' that @commandBuffer@
 --     was allocated from /must/ have been created with a queue family
 --     index that supports
@@ -27948,7 +27940,7 @@ foreign import ccall
 --
 -- -   #VUID-vkCmdBeginQuery-queryType-07128# If the @queryType@ used to
 --     create @queryPool@ was
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkQueryType VK_QUERY_TYPE_RESULT_STATUS_ONLY_KHR>
+--     'Vulkan.Core10.Enums.QueryType.QUERY_TYPE_RESULT_STATUS_ONLY_KHR'
 --     and there is a bound video session, then @queryPool@ /must/ have
 --     been created with a
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkVideoProfileInfoKHR VkVideoProfileInfoKHR>
@@ -27960,12 +27952,12 @@ foreign import ccall
 --
 -- -   #VUID-vkCmdBeginQuery-queryType-07129# If the @queryType@ used to
 --     create @queryPool@ was
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkQueryType VK_QUERY_TYPE_VIDEO_ENCODE_FEEDBACK_KHR>,
+--     'Vulkan.Core10.Enums.QueryType.QUERY_TYPE_VIDEO_ENCODE_FEEDBACK_KHR',
 --     then there /must/ be a bound video session
 --
 -- -   #VUID-vkCmdBeginQuery-queryType-07130# If the @queryType@ used to
 --     create @queryPool@ was
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkQueryType VK_QUERY_TYPE_VIDEO_ENCODE_FEEDBACK_KHR>
+--     'Vulkan.Core10.Enums.QueryType.QUERY_TYPE_VIDEO_ENCODE_FEEDBACK_KHR'
 --     and there is a bound video session, then @queryPool@ /must/ have
 --     been created with a
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkVideoProfileInfoKHR VkVideoProfileInfoKHR>
@@ -27977,9 +27969,8 @@ foreign import ccall
 --
 -- -   #VUID-vkCmdBeginQuery-queryType-07131# If the @queryType@ used to
 --     create @queryPool@ was not
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkQueryType VK_QUERY_TYPE_RESULT_STATUS_ONLY_KHR>
---     or
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkQueryType VK_QUERY_TYPE_VIDEO_ENCODE_FEEDBACK_KHR>,
+--     'Vulkan.Core10.Enums.QueryType.QUERY_TYPE_RESULT_STATUS_ONLY_KHR' or
+--     'Vulkan.Core10.Enums.QueryType.QUERY_TYPE_VIDEO_ENCODE_FEEDBACK_KHR',
 --     then there /must/ be no bound video session
 --
 -- -   #VUID-vkCmdBeginQuery-None-10681# This command /must/ not be
@@ -28105,9 +28096,8 @@ foreign import ccall
 --     allocated from /must/ support
 --     'Vulkan.Core10.Enums.QueueFlagBits.QUEUE_COMPUTE_BIT',
 --     'Vulkan.Core10.Enums.QueueFlagBits.QUEUE_GRAPHICS_BIT',
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkQueueFlagBits VK_QUEUE_VIDEO_DECODE_BIT_KHR>,
---     or
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkQueueFlagBits VK_QUEUE_VIDEO_ENCODE_BIT_KHR>
+--     'Vulkan.Core10.Enums.QueueFlagBits.QUEUE_VIDEO_DECODE_BIT_KHR', or
+--     'Vulkan.Core10.Enums.QueueFlagBits.QUEUE_VIDEO_ENCODE_BIT_KHR'
 --     operations
 --
 -- -   #VUID-vkCmdBeginQuery-suspended# This command /must/ not be called
@@ -28291,9 +28281,8 @@ foreign import ccall
 --     allocated from /must/ support
 --     'Vulkan.Core10.Enums.QueueFlagBits.QUEUE_COMPUTE_BIT',
 --     'Vulkan.Core10.Enums.QueueFlagBits.QUEUE_GRAPHICS_BIT',
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkQueueFlagBits VK_QUEUE_VIDEO_DECODE_BIT_KHR>,
---     or
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkQueueFlagBits VK_QUEUE_VIDEO_ENCODE_BIT_KHR>
+--     'Vulkan.Core10.Enums.QueueFlagBits.QUEUE_VIDEO_DECODE_BIT_KHR', or
+--     'Vulkan.Core10.Enums.QueueFlagBits.QUEUE_VIDEO_ENCODE_BIT_KHR'
 --     operations
 --
 -- -   #VUID-vkCmdEndQuery-suspended# This command /must/ not be called
@@ -28445,9 +28434,8 @@ foreign import ccall
 --     'Vulkan.Core10.Enums.QueueFlagBits.QUEUE_COMPUTE_BIT',
 --     'Vulkan.Core10.Enums.QueueFlagBits.QUEUE_GRAPHICS_BIT',
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkQueueFlagBits VK_QUEUE_OPTICAL_FLOW_BIT_NV>,
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkQueueFlagBits VK_QUEUE_VIDEO_DECODE_BIT_KHR>,
---     or
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkQueueFlagBits VK_QUEUE_VIDEO_ENCODE_BIT_KHR>
+--     'Vulkan.Core10.Enums.QueueFlagBits.QUEUE_VIDEO_DECODE_BIT_KHR', or
+--     'Vulkan.Core10.Enums.QueueFlagBits.QUEUE_VIDEO_ENCODE_BIT_KHR'
 --     operations
 --
 -- -   #VUID-vkCmdResetQueryPool-renderpass# This command /must/ only be
@@ -28696,9 +28684,8 @@ foreign import ccall
 --     'Vulkan.Core10.Enums.QueueFlagBits.QUEUE_GRAPHICS_BIT',
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkQueueFlagBits VK_QUEUE_OPTICAL_FLOW_BIT_NV>,
 --     'Vulkan.Core10.Enums.QueueFlagBits.QUEUE_TRANSFER_BIT',
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkQueueFlagBits VK_QUEUE_VIDEO_DECODE_BIT_KHR>,
---     or
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkQueueFlagBits VK_QUEUE_VIDEO_ENCODE_BIT_KHR>
+--     'Vulkan.Core10.Enums.QueueFlagBits.QUEUE_VIDEO_DECODE_BIT_KHR', or
+--     'Vulkan.Core10.Enums.QueueFlagBits.QUEUE_VIDEO_ENCODE_BIT_KHR'
 --     operations
 --
 -- -   #VUID-vkCmdWriteTimestamp-suspended# This command /must/ not be
@@ -28797,7 +28784,7 @@ foreign import ccall
 -- and results are available.
 --
 -- If
--- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkQueryResultFlagBits VK_QUERY_RESULT_WITH_STATUS_BIT_KHR>
+-- 'Vulkan.Core10.Enums.QueryResultFlagBits.QUERY_RESULT_WITH_STATUS_BIT_KHR'
 -- is set, results for all queries in @queryPool@ identified by
 -- @firstQuery@ and @queryCount@ are copied to @dstBuffer@, along with an
 -- extra status value written directly after the results of each query and
@@ -28897,14 +28884,14 @@ foreign import ccall
 --     @flags@ /must/ not contain
 --     'Vulkan.Core10.Enums.QueryResultFlagBits.QUERY_RESULT_PARTIAL_BIT'
 --     or
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkQueryResultFlagBits VK_QUERY_RESULT_WITH_STATUS_BIT_KHR>
+--     'Vulkan.Core10.Enums.QueryResultFlagBits.QUERY_RESULT_WITH_STATUS_BIT_KHR'
 --
 -- -   #VUID-vkCmdCopyQueryPoolResults-queryType-09440# If the @queryType@
 --     used to create @queryPool@ was
 --     'Vulkan.Core10.Enums.QueryType.QUERY_TYPE_PERFORMANCE_QUERY_KHR',
 --     @flags@ /must/ not contain
 --     'Vulkan.Core10.Enums.QueryResultFlagBits.QUERY_RESULT_WITH_AVAILABILITY_BIT',
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkQueryResultFlagBits VK_QUERY_RESULT_WITH_STATUS_BIT_KHR>,
+--     'Vulkan.Core10.Enums.QueryResultFlagBits.QUERY_RESULT_WITH_STATUS_BIT_KHR',
 --     'Vulkan.Core10.Enums.QueryResultFlagBits.QUERY_RESULT_PARTIAL_BIT',
 --     or 'Vulkan.Core10.Enums.QueryResultFlagBits.QUERY_RESULT_64_BIT'
 --
@@ -28917,20 +28904,19 @@ foreign import ccall
 --
 -- -   #VUID-vkCmdCopyQueryPoolResults-queryType-11874# If the @queryType@
 --     used to create @queryPool@ was not
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkQueryType VK_QUERY_TYPE_RESULT_STATUS_ONLY_KHR>
---     or
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkQueryType VK_QUERY_TYPE_VIDEO_ENCODE_FEEDBACK_KHR>,
+--     'Vulkan.Core10.Enums.QueryType.QUERY_TYPE_RESULT_STATUS_ONLY_KHR' or
+--     'Vulkan.Core10.Enums.QueryType.QUERY_TYPE_VIDEO_ENCODE_FEEDBACK_KHR',
 --     then @flags@ /must/ not include
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkQueryResultFlagBits VK_QUERY_RESULT_WITH_STATUS_BIT_KHR>
+--     'Vulkan.Core10.Enums.QueryResultFlagBits.QUERY_RESULT_WITH_STATUS_BIT_KHR'
 --
 -- -   #VUID-vkCmdCopyQueryPoolResults-queryType-09442# If the @queryType@
 --     used to create @queryPool@ was
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkQueryType VK_QUERY_TYPE_RESULT_STATUS_ONLY_KHR>,
+--     'Vulkan.Core10.Enums.QueryType.QUERY_TYPE_RESULT_STATUS_ONLY_KHR',
 --     then @flags@ /must/ include
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkQueryResultFlagBits VK_QUERY_RESULT_WITH_STATUS_BIT_KHR>
+--     'Vulkan.Core10.Enums.QueryResultFlagBits.QUERY_RESULT_WITH_STATUS_BIT_KHR'
 --
 -- -   #VUID-vkCmdCopyQueryPoolResults-flags-09443# If @flags@ includes
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkQueryResultFlagBits VK_QUERY_RESULT_WITH_STATUS_BIT_KHR>,
+--     'Vulkan.Core10.Enums.QueryResultFlagBits.QUERY_RESULT_WITH_STATUS_BIT_KHR',
 --     then it /must/ not include
 --     'Vulkan.Core10.Enums.QueryResultFlagBits.QUERY_RESULT_WITH_AVAILABILITY_BIT'
 --
@@ -31753,59 +31739,59 @@ instance es ~ '[] => Zero (BufferMemoryBarrier es) where
 -- -   #VUID-VkImageMemoryBarrier-srcQueueFamilyIndex-07120# If
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#synchronization-image-barrier-ignored-layout layouts are not ignored>,
 --     @oldLayout@ or @newLayout@ is
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImageLayout VK_IMAGE_LAYOUT_VIDEO_DECODE_SRC_KHR>
+--     'Vulkan.Core10.Enums.ImageLayout.IMAGE_LAYOUT_VIDEO_DECODE_SRC_KHR'
 --     then @image@ /must/ have been created with the
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImageUsageFlagBits VK_IMAGE_USAGE_VIDEO_DECODE_SRC_BIT_KHR>
+--     'Vulkan.Core10.Enums.ImageUsageFlagBits.IMAGE_USAGE_VIDEO_DECODE_SRC_BIT_KHR'
 --     usage flag set
 --
 -- -   #VUID-VkImageMemoryBarrier-srcQueueFamilyIndex-07121# If
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#synchronization-image-barrier-ignored-layout layouts are not ignored>,
 --     @oldLayout@ or @newLayout@ is
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImageLayout VK_IMAGE_LAYOUT_VIDEO_DECODE_DST_KHR>
+--     'Vulkan.Core10.Enums.ImageLayout.IMAGE_LAYOUT_VIDEO_DECODE_DST_KHR'
 --     then @image@ /must/ have been created with the
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImageUsageFlagBits VK_IMAGE_USAGE_VIDEO_DECODE_DST_BIT_KHR>
+--     'Vulkan.Core10.Enums.ImageUsageFlagBits.IMAGE_USAGE_VIDEO_DECODE_DST_BIT_KHR'
 --     usage flag set
 --
 -- -   #VUID-VkImageMemoryBarrier-srcQueueFamilyIndex-07122# If
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#synchronization-image-barrier-ignored-layout layouts are not ignored>,
 --     @oldLayout@ or @newLayout@ is
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImageLayout VK_IMAGE_LAYOUT_VIDEO_DECODE_DPB_KHR>
+--     'Vulkan.Core10.Enums.ImageLayout.IMAGE_LAYOUT_VIDEO_DECODE_DPB_KHR'
 --     then @image@ /must/ have been created with the
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImageUsageFlagBits VK_IMAGE_USAGE_VIDEO_DECODE_DPB_BIT_KHR>
+--     'Vulkan.Core10.Enums.ImageUsageFlagBits.IMAGE_USAGE_VIDEO_DECODE_DPB_BIT_KHR'
 --     usage flag set
 --
 -- -   #VUID-VkImageMemoryBarrier-srcQueueFamilyIndex-07123# If
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#synchronization-image-barrier-ignored-layout layouts are not ignored>,
 --     @oldLayout@ or @newLayout@ is
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImageLayout VK_IMAGE_LAYOUT_VIDEO_ENCODE_SRC_KHR>
+--     'Vulkan.Core10.Enums.ImageLayout.IMAGE_LAYOUT_VIDEO_ENCODE_SRC_KHR'
 --     then @image@ /must/ have been created with the
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImageUsageFlagBits VK_IMAGE_USAGE_VIDEO_ENCODE_SRC_BIT_KHR>
+--     'Vulkan.Core10.Enums.ImageUsageFlagBits.IMAGE_USAGE_VIDEO_ENCODE_SRC_BIT_KHR'
 --     usage flag set
 --
 -- -   #VUID-VkImageMemoryBarrier-srcQueueFamilyIndex-07124# If
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#synchronization-image-barrier-ignored-layout layouts are not ignored>,
 --     @oldLayout@ or @newLayout@ is
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImageLayout VK_IMAGE_LAYOUT_VIDEO_ENCODE_DST_KHR>
+--     'Vulkan.Core10.Enums.ImageLayout.IMAGE_LAYOUT_VIDEO_ENCODE_DST_KHR'
 --     then @image@ /must/ have been created with the
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImageUsageFlagBits VK_IMAGE_USAGE_VIDEO_ENCODE_DST_BIT_KHR>
+--     'Vulkan.Core10.Enums.ImageUsageFlagBits.IMAGE_USAGE_VIDEO_ENCODE_DST_BIT_KHR'
 --     usage flag set
 --
 -- -   #VUID-VkImageMemoryBarrier-srcQueueFamilyIndex-07125# If
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#synchronization-image-barrier-ignored-layout layouts are not ignored>,
 --     @oldLayout@ or @newLayout@ is
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImageLayout VK_IMAGE_LAYOUT_VIDEO_ENCODE_DPB_KHR>
+--     'Vulkan.Core10.Enums.ImageLayout.IMAGE_LAYOUT_VIDEO_ENCODE_DPB_KHR'
 --     then @image@ /must/ have been created with the
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImageUsageFlagBits VK_IMAGE_USAGE_VIDEO_ENCODE_DPB_BIT_KHR>
+--     'Vulkan.Core10.Enums.ImageUsageFlagBits.IMAGE_USAGE_VIDEO_ENCODE_DPB_BIT_KHR'
 --     usage flag set
 --
 -- -   #VUID-VkImageMemoryBarrier-srcQueueFamilyIndex-10287# If
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#synchronization-image-barrier-ignored-layout layouts are not ignored>,
 --     @oldLayout@ or @newLayout@ is
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImageLayout VK_IMAGE_LAYOUT_VIDEO_ENCODE_QUANTIZATION_MAP_KHR>
+--     'Vulkan.Core10.Enums.ImageLayout.IMAGE_LAYOUT_VIDEO_ENCODE_QUANTIZATION_MAP_KHR'
 --     then @image@ /must/ have been created with the
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImageUsageFlagBits VK_IMAGE_USAGE_VIDEO_ENCODE_QUANTIZATION_DELTA_MAP_BIT_KHR>
+--     'Vulkan.Core10.Enums.ImageUsageFlagBits.IMAGE_USAGE_VIDEO_ENCODE_QUANTIZATION_DELTA_MAP_BIT_KHR'
 --     or
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImageUsageFlagBits VK_IMAGE_USAGE_VIDEO_ENCODE_EMPHASIS_MAP_BIT_KHR>
+--     'Vulkan.Core10.Enums.ImageUsageFlagBits.IMAGE_USAGE_VIDEO_ENCODE_EMPHASIS_MAP_BIT_KHR'
 --     usage flags set
 --
 -- -   #VUID-VkImageMemoryBarrier-srcQueueFamilyIndex-07006# If

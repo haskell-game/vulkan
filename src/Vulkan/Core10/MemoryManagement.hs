@@ -57,7 +57,6 @@ import Vulkan.Core10.Enums.Result (Result)
 import Vulkan.Core10.Enums.Result (Result(..))
 import Vulkan.Exception (VulkanException(..))
 import Vulkan.Core10.Enums.Result (Result(SUCCESS))
-import Vulkan.Core10.Handles (DeviceMemory(..))
 foreign import ccall
 #if !defined(SAFE_FOREIGN_CALLS)
   unsafe

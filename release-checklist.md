@@ -10,21 +10,25 @@
 
 - Bump versions
   - Bump version on `vulkan` in `package.yaml`
+  - Bump version on `vulkan-video`
   - Bump version on `VulkanMemoryAllocator`
   - Bump version on `utils`
   - Bump version on `openxr`
 - Bump dependency versions
+  - Bump version bounds of `vulkan` dependency in `vulkan-video`
   - Bump version bounds of `vulkan` dependency in `VulkanMemoryAllocator`
   - Bump version bounds of `vulkan` dependency in `utils`
   - Bump version bounds of `vulkan` dependency in `openxr`
 - Run hpack in
   - `.`
+  - `./video`
   - `./VulkanMemoryAllocator`
   - `./utils`
   - `./openxr`
 
 - Make sure changelogs are up to date
   - `./changelog.md`
+  - `./video/changelog.md`
   - `./VulkanMemoryAllocator/changelog.md`
   - `./utils/changelog.md`
   - `./openxr/changelog.md`

@@ -727,11 +727,8 @@
 module Vulkan.Extensions.VK_KHR_ray_tracing_pipeline  ( PhysicalDeviceRayTracingPipelineFeaturesKHR
                                                       , PhysicalDeviceRayTracingPipelinePropertiesKHR
                                                       , RayTracingPipelineCreateInfoKHR
-                                                      , RayTracingPipelineInterfaceCreateInfoKHR
-                                                      , RayTracingShaderGroupCreateInfoKHR
-                                                      , StridedDeviceAddressRegionKHR
-                                                      , TraceRaysIndirectCommandKHR
                                                       , ShaderGroupShaderKHR
+                                                      , StridedDeviceAddressRegionKHR
                                                       ) where
 
 import Vulkan.CStruct (FromCStruct)
@@ -768,20 +765,7 @@ instance ( Extendss RayTracingPipelineCreateInfoKHR es
          , PeekChain es ) => FromCStruct (RayTracingPipelineCreateInfoKHR es)
 
 
-data RayTracingPipelineInterfaceCreateInfoKHR
-
-instance ToCStruct RayTracingPipelineInterfaceCreateInfoKHR
-instance Show RayTracingPipelineInterfaceCreateInfoKHR
-
-instance FromCStruct RayTracingPipelineInterfaceCreateInfoKHR
-
-
-data RayTracingShaderGroupCreateInfoKHR
-
-instance ToCStruct RayTracingShaderGroupCreateInfoKHR
-instance Show RayTracingShaderGroupCreateInfoKHR
-
-instance FromCStruct RayTracingShaderGroupCreateInfoKHR
+data ShaderGroupShaderKHR
 
 
 data StridedDeviceAddressRegionKHR
@@ -790,15 +774,4 @@ instance ToCStruct StridedDeviceAddressRegionKHR
 instance Show StridedDeviceAddressRegionKHR
 
 instance FromCStruct StridedDeviceAddressRegionKHR
-
-
-data TraceRaysIndirectCommandKHR
-
-instance ToCStruct TraceRaysIndirectCommandKHR
-instance Show TraceRaysIndirectCommandKHR
-
-instance FromCStruct TraceRaysIndirectCommandKHR
-
-
-data ShaderGroupShaderKHR
 

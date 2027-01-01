@@ -93,8 +93,6 @@ import {-# SOURCE #-} Vulkan.Extensions.VK_KHR_win32_keyed_mutex (Win32KeyedMute
 import Vulkan.Core10.Enums.StructureType (StructureType(STRUCTURE_TYPE_SUBMIT_INFO))
 import Vulkan.Core10.Enums.Result (Result(SUCCESS))
 import Vulkan.Core10.Enums.PipelineStageFlagBits (PipelineStageFlagBits(..))
-import Vulkan.Core10.Enums.PipelineStageFlagBits (PipelineStageFlags)
-import Vulkan.Core10.Handles (Queue(..))
 foreign import ccall
 #if !defined(SAFE_FOREIGN_CALLS)
   unsafe

@@ -1,10 +1,8 @@
 {-# language CPP #-}
 -- No documentation found for Chapter "Device"
 module OpenXR.Core10.Device  ( SessionCreateInfo
-                             , SystemGetInfo
-                             , SystemGraphicsProperties
                              , SystemProperties
-                             , SystemTrackingProperties
+                             , SystemGetInfo
                              , SystemId
                              ) where
 
@@ -26,22 +24,6 @@ instance ( Extendss SessionCreateInfo es
          , PeekChain es ) => FromCStruct (SessionCreateInfo es)
 
 
-data SystemGetInfo
-
-instance ToCStruct SystemGetInfo
-instance Show SystemGetInfo
-
-instance FromCStruct SystemGetInfo
-
-
-data SystemGraphicsProperties
-
-instance ToCStruct SystemGraphicsProperties
-instance Show SystemGraphicsProperties
-
-instance FromCStruct SystemGraphicsProperties
-
-
 type role SystemProperties nominal
 data SystemProperties (es :: [Type])
 
@@ -53,12 +35,12 @@ instance ( Extendss SystemProperties es
          , PeekChain es ) => FromCStruct (SystemProperties es)
 
 
-data SystemTrackingProperties
+data SystemGetInfo
 
-instance ToCStruct SystemTrackingProperties
-instance Show SystemTrackingProperties
+instance ToCStruct SystemGetInfo
+instance Show SystemGetInfo
 
-instance FromCStruct SystemTrackingProperties
+instance FromCStruct SystemGetInfo
 
 
 data SystemId

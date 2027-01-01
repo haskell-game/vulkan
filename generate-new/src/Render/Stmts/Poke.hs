@@ -47,7 +47,9 @@ import           Foreign.Ptr
 
 import           CType                         as C
 import           Error
-import           Foreign.Marshal.Utils          ( with )
+import           Foreign.Marshal.Utils          ( fillBytes
+                                                , with
+                                                )
 import           Haskell
 import           Marshal.Marshalable
 import           Marshal.Scheme
@@ -85,7 +87,21 @@ getPokeIndirect
   -> Ref s ValueDoc
   -> Ref s AddrDoc
   -> Stmt s r (Ref s ValueDoc)
-getPokeIndirect a = getPokeIndirect' (name a) (type' a)
+getPokeIndirect a scheme value addr = case (type' a, scheme) of
+  (Array _ (SymbolicArraySize _) _, Vector _ _) | V.null (lengths a) -> do
+    (size, _) <- getTypeSize (type' a)
+    padding   <- unitStmt $ do
+      tellImport 'fillBytes
+      AddrDoc addrDoc <- use addr
+      pure . IOAction . ValueDoc $ "fillBytes" <+> addrDoc <+> "0" <+> viaShow
+        size
+    elements <- poke
+    unitStmt $ do
+      after padding
+      after elements
+      pure . Pure AlwaysInline . ValueDoc $ "()"
+  _ -> poke
+  where poke = getPokeIndirect' (name a) (type' a) scheme value addr
 
 -- | Generate a poke action which puts the given value at the given memory
 -- address
@@ -871,10 +887,12 @@ fixedArrayIndirect
   -> Stmt s r (Ref s ValueDoc)
 fixedArrayIndirect cName size toElem fromElem valueRef addrRef = do
   RenderParams {..} <- input
-  checkLength       <- lenRefFromSibling @a cName >>= \case
-    Nothing            -> pure Nothing
-    Just siblingLenRef -> fmap Just . stmtC Nothing cName $ do
-      len     <- use siblingLenRef
+  lenRef            <- stmt Nothing (Just (unCName cName <> "Length")) $ do
+    tellQualImport 'V.length
+    ValueDoc vec <- use valueRef
+    pure $ Pure InlineOnce ("Data.Vector.length $" <+> vec :: Doc ())
+  checkLength <- stmtC Nothing cName $ do
+      len     <- use lenRef
       maxSize <-
         let arraySizeDoc = \case
               NumericArraySize  n -> pure $ viaShow n
@@ -906,7 +924,7 @@ fixedArrayIndirect cName size toElem fromElem valueRef addrRef = do
   stmtC Nothing cName $ do
     -- TODO: the interface in Stmts doesn't actually define the ordering here,
     -- however we need checkLength to come first.
-    traverse_ after checkLength
+    after checkLength
     after pokeVector
     pure $ Pure AlwaysInline (ValueDoc "()")
 

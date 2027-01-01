@@ -37,13 +37,11 @@
 --
 -- This page is a generated document. Fixes and changes should be made to
 -- the generator scripts, not directly.
-module OpenXR.Extensions.XR_EXT_hand_tracking  ( HandJointLocationEXT
-                                               , HandJointLocationsEXT
+module OpenXR.Extensions.XR_EXT_hand_tracking  ( HandJointLocationsEXT
                                                , HandJointVelocitiesEXT
-                                               , HandJointVelocityEXT
-                                               , HandJointsLocateInfoEXT
                                                , HandTrackerCreateInfoEXT
                                                , SystemHandTrackingPropertiesEXT
+                                               , HandJointsLocateInfoEXT
                                                ) where
 
 import OpenXR.CStruct (FromCStruct)
@@ -53,14 +51,6 @@ import {-# SOURCE #-} OpenXR.CStruct.Extends (Chain)
 import {-# SOURCE #-} OpenXR.CStruct.Extends (Extendss)
 import {-# SOURCE #-} OpenXR.CStruct.Extends (PeekChain)
 import {-# SOURCE #-} OpenXR.CStruct.Extends (PokeChain)
-data HandJointLocationEXT
-
-instance ToCStruct HandJointLocationEXT
-instance Show HandJointLocationEXT
-
-instance FromCStruct HandJointLocationEXT
-
-
 type role HandJointLocationsEXT nominal
 data HandJointLocationsEXT (es :: [Type])
 
@@ -80,22 +70,6 @@ instance Show HandJointVelocitiesEXT
 instance FromCStruct HandJointVelocitiesEXT
 
 
-data HandJointVelocityEXT
-
-instance ToCStruct HandJointVelocityEXT
-instance Show HandJointVelocityEXT
-
-instance FromCStruct HandJointVelocityEXT
-
-
-data HandJointsLocateInfoEXT
-
-instance ToCStruct HandJointsLocateInfoEXT
-instance Show HandJointsLocateInfoEXT
-
-instance FromCStruct HandJointsLocateInfoEXT
-
-
 type role HandTrackerCreateInfoEXT nominal
 data HandTrackerCreateInfoEXT (es :: [Type])
 
@@ -113,4 +87,12 @@ instance ToCStruct SystemHandTrackingPropertiesEXT
 instance Show SystemHandTrackingPropertiesEXT
 
 instance FromCStruct SystemHandTrackingPropertiesEXT
+
+
+data HandJointsLocateInfoEXT
+
+instance ToCStruct HandJointsLocateInfoEXT
+instance Show HandJointsLocateInfoEXT
+
+instance FromCStruct HandJointsLocateInfoEXT
 

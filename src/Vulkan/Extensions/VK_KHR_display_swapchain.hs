@@ -301,7 +301,6 @@ import Vulkan.Extensions.VK_KHR_surface (SurfaceTransformFlagsKHR)
 import Vulkan.Extensions.VK_KHR_swapchain (SwapchainCreateFlagBitsKHR(..))
 import Vulkan.Extensions.VK_KHR_swapchain (SwapchainCreateFlagsKHR)
 import Vulkan.Extensions.VK_KHR_swapchain (SwapchainCreateInfoKHR(..))
-import Vulkan.Extensions.Handles (SwapchainKHR(..))
 foreign import ccall
 #if !defined(SAFE_FOREIGN_CALLS)
   unsafe

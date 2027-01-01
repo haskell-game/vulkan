@@ -82,8 +82,6 @@ import OpenXR.Extensions.Handles (SpatialAnchorMSFT(..))
 import OpenXR.Extensions.Handles (SpatialAnchorMSFT(SpatialAnchorMSFT))
 import OpenXR.Extensions.Handles (SpatialAnchorMSFT_T)
 import OpenXR.Core10.Enums.Result (Result(SUCCESS))
-import OpenXR.Extensions.XR_MSFT_spatial_anchor (destroySpatialAnchorMSFT)
-import OpenXR.Extensions.Handles (SpatialAnchorMSFT(..))
 foreign import ccall
 #if !defined(SAFE_FOREIGN_CALLS)
   unsafe

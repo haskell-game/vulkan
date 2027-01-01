@@ -94,7 +94,6 @@ import Vulkan.Core10.Enums.StructureType (StructureType(STRUCTURE_TYPE_RENDERING
 import Vulkan.Core10.Enums.StructureType (StructureType(STRUCTURE_TYPE_RENDERING_INFO))
 import Vulkan.Core10.Enums.AttachmentStoreOp (AttachmentStoreOp(..))
 import Vulkan.Core13.Enums.RenderingFlagBits (RenderingFlagBits(..))
-import Vulkan.Core13.Enums.RenderingFlagBits (RenderingFlags)
 import Vulkan.Core10.Enums.StructureType (StructureType(..))
 foreign import ccall
 #if !defined(SAFE_FOREIGN_CALLS)

@@ -14,10 +14,14 @@ module Vulkan.Core10.Enums.FormatFeatureFlagBits  ( FormatFeatureFlags
                                                                          , FORMAT_FEATURE_BLIT_SRC_BIT
                                                                          , FORMAT_FEATURE_BLIT_DST_BIT
                                                                          , FORMAT_FEATURE_SAMPLED_IMAGE_FILTER_LINEAR_BIT
+                                                                         , FORMAT_FEATURE_VIDEO_ENCODE_DPB_BIT_KHR
+                                                                         , FORMAT_FEATURE_VIDEO_ENCODE_INPUT_BIT_KHR
                                                                          , FORMAT_FEATURE_FRAGMENT_SHADING_RATE_ATTACHMENT_BIT_KHR
                                                                          , FORMAT_FEATURE_FRAGMENT_DENSITY_MAP_BIT_EXT
                                                                          , FORMAT_FEATURE_SAMPLED_IMAGE_FILTER_CUBIC_BIT_EXT
                                                                          , FORMAT_FEATURE_ACCELERATION_STRUCTURE_VERTEX_BUFFER_BIT_KHR
+                                                                         , FORMAT_FEATURE_VIDEO_DECODE_DPB_BIT_KHR
+                                                                         , FORMAT_FEATURE_VIDEO_DECODE_OUTPUT_BIT_KHR
                                                                          , FORMAT_FEATURE_SAMPLED_IMAGE_FILTER_MINMAX_BIT
                                                                          , FORMAT_FEATURE_COSITED_CHROMA_SAMPLES_BIT
                                                                          , FORMAT_FEATURE_DISJOINT_BIT
@@ -228,30 +232,28 @@ type FormatFeatureFlags = FormatFeatureFlagBits
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#formats-numericformat numeric format>
 --     other than @UINT@, or set it as a buffer feature.
 --
--- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkFormatFeatureFlagBits VK_FORMAT_FEATURE_VIDEO_DECODE_OUTPUT_BIT_KHR>
---     specifies that an image view with this format /can/ be used as a
+-- -   'FORMAT_FEATURE_VIDEO_DECODE_OUTPUT_BIT_KHR' specifies that an image
+--     view with this format /can/ be used as a
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#decode-output-picture decode output picture>
 --     in
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#video-decode-operations video decode operations>.
 --
--- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkFormatFeatureFlagBits VK_FORMAT_FEATURE_VIDEO_DECODE_DPB_BIT_KHR>
---     specifies that an image view with this format /can/ be used as an
---     output
+-- -   'FORMAT_FEATURE_VIDEO_DECODE_DPB_BIT_KHR' specifies that an image
+--     view with this format /can/ be used as an output
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#reconstructed-picture reconstructed picture>
 --     or an input
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#reference-picture reference picture>
 --     in
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#video-decode-operations video decode operations>.
 --
--- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkFormatFeatureFlagBits VK_FORMAT_FEATURE_VIDEO_ENCODE_INPUT_BIT_KHR>
---     specifies that an image view with this format /can/ be used as an
+-- -   'FORMAT_FEATURE_VIDEO_ENCODE_INPUT_BIT_KHR' specifies that an image
+--     view with this format /can/ be used as an
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#encode-input-picture encode input picture>
 --     in
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#video-encode-operations video encode operations>.
 --
--- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkFormatFeatureFlagBits VK_FORMAT_FEATURE_VIDEO_ENCODE_DPB_BIT_KHR>
---     specifies that an image view with this format /can/ be used as an
---     output
+-- -   'FORMAT_FEATURE_VIDEO_ENCODE_DPB_BIT_KHR' specifies that an image
+--     view with this format /can/ be used as an output
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#reconstructed-picture reconstructed picture>
 --     or an input
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#reference-picture reference picture>
@@ -351,6 +353,12 @@ pattern FORMAT_FEATURE_BLIT_DST_BIT = FormatFeatureFlagBits 0x00000800
 -- No documentation found for Nested "VkFormatFeatureFlagBits" "VK_FORMAT_FEATURE_SAMPLED_IMAGE_FILTER_LINEAR_BIT"
 pattern FORMAT_FEATURE_SAMPLED_IMAGE_FILTER_LINEAR_BIT = FormatFeatureFlagBits 0x00001000
 
+-- No documentation found for Nested "VkFormatFeatureFlagBits" "VK_FORMAT_FEATURE_VIDEO_ENCODE_DPB_BIT_KHR"
+pattern FORMAT_FEATURE_VIDEO_ENCODE_DPB_BIT_KHR = FormatFeatureFlagBits 0x10000000
+
+-- No documentation found for Nested "VkFormatFeatureFlagBits" "VK_FORMAT_FEATURE_VIDEO_ENCODE_INPUT_BIT_KHR"
+pattern FORMAT_FEATURE_VIDEO_ENCODE_INPUT_BIT_KHR = FormatFeatureFlagBits 0x08000000
+
 -- No documentation found for Nested "VkFormatFeatureFlagBits" "VK_FORMAT_FEATURE_FRAGMENT_SHADING_RATE_ATTACHMENT_BIT_KHR"
 pattern FORMAT_FEATURE_FRAGMENT_SHADING_RATE_ATTACHMENT_BIT_KHR = FormatFeatureFlagBits 0x40000000
 
@@ -362,6 +370,12 @@ pattern FORMAT_FEATURE_SAMPLED_IMAGE_FILTER_CUBIC_BIT_EXT = FormatFeatureFlagBit
 
 -- No documentation found for Nested "VkFormatFeatureFlagBits" "VK_FORMAT_FEATURE_ACCELERATION_STRUCTURE_VERTEX_BUFFER_BIT_KHR"
 pattern FORMAT_FEATURE_ACCELERATION_STRUCTURE_VERTEX_BUFFER_BIT_KHR = FormatFeatureFlagBits 0x20000000
+
+-- No documentation found for Nested "VkFormatFeatureFlagBits" "VK_FORMAT_FEATURE_VIDEO_DECODE_DPB_BIT_KHR"
+pattern FORMAT_FEATURE_VIDEO_DECODE_DPB_BIT_KHR = FormatFeatureFlagBits 0x04000000
+
+-- No documentation found for Nested "VkFormatFeatureFlagBits" "VK_FORMAT_FEATURE_VIDEO_DECODE_OUTPUT_BIT_KHR"
+pattern FORMAT_FEATURE_VIDEO_DECODE_OUTPUT_BIT_KHR = FormatFeatureFlagBits 0x02000000
 
 -- No documentation found for Nested "VkFormatFeatureFlagBits" "VK_FORMAT_FEATURE_SAMPLED_IMAGE_FILTER_MINMAX_BIT"
 pattern FORMAT_FEATURE_SAMPLED_IMAGE_FILTER_MINMAX_BIT = FormatFeatureFlagBits 0x00010000
@@ -448,6 +462,14 @@ showTableFormatFeatureFlagBits =
     , "SAMPLED_IMAGE_FILTER_LINEAR_BIT"
     )
   ,
+    ( FORMAT_FEATURE_VIDEO_ENCODE_DPB_BIT_KHR
+    , "VIDEO_ENCODE_DPB_BIT_KHR"
+    )
+  ,
+    ( FORMAT_FEATURE_VIDEO_ENCODE_INPUT_BIT_KHR
+    , "VIDEO_ENCODE_INPUT_BIT_KHR"
+    )
+  ,
     ( FORMAT_FEATURE_FRAGMENT_SHADING_RATE_ATTACHMENT_BIT_KHR
     , "FRAGMENT_SHADING_RATE_ATTACHMENT_BIT_KHR"
     )
@@ -462,6 +484,14 @@ showTableFormatFeatureFlagBits =
   ,
     ( FORMAT_FEATURE_ACCELERATION_STRUCTURE_VERTEX_BUFFER_BIT_KHR
     , "ACCELERATION_STRUCTURE_VERTEX_BUFFER_BIT_KHR"
+    )
+  ,
+    ( FORMAT_FEATURE_VIDEO_DECODE_DPB_BIT_KHR
+    , "VIDEO_DECODE_DPB_BIT_KHR"
+    )
+  ,
+    ( FORMAT_FEATURE_VIDEO_DECODE_OUTPUT_BIT_KHR
+    , "VIDEO_DECODE_OUTPUT_BIT_KHR"
     )
   ,
     ( FORMAT_FEATURE_SAMPLED_IMAGE_FILTER_MINMAX_BIT

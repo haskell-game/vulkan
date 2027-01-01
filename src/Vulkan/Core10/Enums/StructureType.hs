@@ -100,6 +100,13 @@ module Vulkan.Core10.Enums.StructureType  ( pattern STRUCTURE_TYPE_BIND_BUFFER_M
                                                          , STRUCTURE_TYPE_MEMORY_GET_METAL_HANDLE_INFO_EXT
                                                          , STRUCTURE_TYPE_MEMORY_METAL_HANDLE_PROPERTIES_EXT
                                                          , STRUCTURE_TYPE_IMPORT_MEMORY_METAL_HANDLE_INFO_EXT
+                                                         , STRUCTURE_TYPE_QUERY_POOL_VIDEO_ENCODE_PER_PARTITION_FEEDBACK_CREATE_INFO_KHR
+                                                         , STRUCTURE_TYPE_VIDEO_ENCODE_FEEDBACK_2_CAPABILITIES_KHR
+                                                         , STRUCTURE_TYPE_PHYSICAL_DEVICE_VIDEO_ENCODE_FEEDBACK_2_FEATURES_KHR
+                                                         , STRUCTURE_TYPE_VIDEO_DECODE_AV1_INLINE_SESSION_PARAMETERS_INFO_KHR
+                                                         , STRUCTURE_TYPE_VIDEO_DECODE_H265_INLINE_SESSION_PARAMETERS_INFO_KHR
+                                                         , STRUCTURE_TYPE_VIDEO_DECODE_H264_INLINE_SESSION_PARAMETERS_INFO_KHR
+                                                         , STRUCTURE_TYPE_PHYSICAL_DEVICE_VIDEO_MAINTENANCE_2_FEATURES_KHR
                                                          , STRUCTURE_TYPE_QUEUE_FAMILY_OWNERSHIP_TRANSFER_PROPERTIES_KHR
                                                          , STRUCTURE_TYPE_PHYSICAL_DEVICE_MAINTENANCE_9_PROPERTIES_KHR
                                                          , STRUCTURE_TYPE_PHYSICAL_DEVICE_MAINTENANCE_9_FEATURES_KHR
@@ -136,6 +143,21 @@ module Vulkan.Core10.Enums.StructureType  ( pattern STRUCTURE_TYPE_BIND_BUFFER_M
                                                          , STRUCTURE_TYPE_PHYSICAL_DEVICE_MAINTENANCE_7_PROPERTIES_KHR
                                                          , STRUCTURE_TYPE_PHYSICAL_DEVICE_MAINTENANCE_7_FEATURES_KHR
                                                          , STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_RELAXED_EXTENDED_INSTRUCTION_FEATURES_KHR
+                                                         , STRUCTURE_TYPE_VIDEO_FORMAT_AV1_QUANTIZATION_MAP_PROPERTIES_KHR
+                                                         , STRUCTURE_TYPE_VIDEO_ENCODE_AV1_QUANTIZATION_MAP_CAPABILITIES_KHR
+                                                         , STRUCTURE_TYPE_VIDEO_FORMAT_H265_QUANTIZATION_MAP_PROPERTIES_KHR
+                                                         , STRUCTURE_TYPE_VIDEO_ENCODE_H265_QUANTIZATION_MAP_CAPABILITIES_KHR
+                                                         , STRUCTURE_TYPE_VIDEO_ENCODE_H264_QUANTIZATION_MAP_CAPABILITIES_KHR
+                                                         , STRUCTURE_TYPE_PHYSICAL_DEVICE_VIDEO_ENCODE_QUANTIZATION_MAP_FEATURES_KHR
+                                                         , STRUCTURE_TYPE_VIDEO_ENCODE_QUANTIZATION_MAP_SESSION_PARAMETERS_CREATE_INFO_KHR
+                                                         , STRUCTURE_TYPE_VIDEO_ENCODE_QUANTIZATION_MAP_INFO_KHR
+                                                         , STRUCTURE_TYPE_VIDEO_FORMAT_QUANTIZATION_MAP_PROPERTIES_KHR
+                                                         , STRUCTURE_TYPE_VIDEO_ENCODE_QUANTIZATION_MAP_CAPABILITIES_KHR
+                                                         , STRUCTURE_TYPE_PHYSICAL_DEVICE_VIDEO_ENCODE_INTRA_REFRESH_FEATURES_KHR
+                                                         , STRUCTURE_TYPE_VIDEO_REFERENCE_INTRA_REFRESH_INFO_KHR
+                                                         , STRUCTURE_TYPE_VIDEO_ENCODE_INTRA_REFRESH_INFO_KHR
+                                                         , STRUCTURE_TYPE_VIDEO_ENCODE_SESSION_INTRA_REFRESH_CREATE_INFO_KHR
+                                                         , STRUCTURE_TYPE_VIDEO_ENCODE_INTRA_REFRESH_CAPABILITIES_KHR
                                                          , STRUCTURE_TYPE_DECOMPRESS_MEMORY_INFO_EXT
                                                          , STRUCTURE_TYPE_PHYSICAL_DEVICE_MEMORY_DECOMPRESSION_PROPERTIES_EXT
                                                          , STRUCTURE_TYPE_PHYSICAL_DEVICE_MEMORY_DECOMPRESSION_FEATURES_EXT
@@ -149,6 +171,28 @@ module Vulkan.Core10.Enums.StructureType  ( pattern STRUCTURE_TYPE_BIND_BUFFER_M
                                                          , STRUCTURE_TYPE_ATTACHMENT_FEEDBACK_LOOP_INFO_EXT
                                                          , STRUCTURE_TYPE_PHYSICAL_DEVICE_UNIFIED_IMAGE_LAYOUTS_FEATURES_KHR
                                                          , STRUCTURE_TYPE_PHYSICAL_DEVICE_ATTACHMENT_FEEDBACK_LOOP_DYNAMIC_STATE_FEATURES_EXT
+                                                         , STRUCTURE_TYPE_VIDEO_INLINE_QUERY_INFO_KHR
+                                                         , STRUCTURE_TYPE_PHYSICAL_DEVICE_VIDEO_MAINTENANCE_1_FEATURES_KHR
+                                                         , STRUCTURE_TYPE_VIDEO_DECODE_VP9_PROFILE_INFO_KHR
+                                                         , STRUCTURE_TYPE_VIDEO_DECODE_VP9_PICTURE_INFO_KHR
+                                                         , STRUCTURE_TYPE_VIDEO_DECODE_VP9_CAPABILITIES_KHR
+                                                         , STRUCTURE_TYPE_PHYSICAL_DEVICE_VIDEO_DECODE_VP9_FEATURES_KHR
+                                                         , STRUCTURE_TYPE_VIDEO_ENCODE_AV1_GOP_REMAINING_FRAME_INFO_KHR
+                                                         , STRUCTURE_TYPE_VIDEO_ENCODE_AV1_SESSION_CREATE_INFO_KHR
+                                                         , STRUCTURE_TYPE_VIDEO_ENCODE_AV1_QUALITY_LEVEL_PROPERTIES_KHR
+                                                         , STRUCTURE_TYPE_VIDEO_ENCODE_AV1_RATE_CONTROL_LAYER_INFO_KHR
+                                                         , STRUCTURE_TYPE_VIDEO_ENCODE_AV1_RATE_CONTROL_INFO_KHR
+                                                         , STRUCTURE_TYPE_VIDEO_ENCODE_AV1_PROFILE_INFO_KHR
+                                                         , STRUCTURE_TYPE_PHYSICAL_DEVICE_VIDEO_ENCODE_AV1_FEATURES_KHR
+                                                         , STRUCTURE_TYPE_VIDEO_ENCODE_AV1_DPB_SLOT_INFO_KHR
+                                                         , STRUCTURE_TYPE_VIDEO_ENCODE_AV1_PICTURE_INFO_KHR
+                                                         , STRUCTURE_TYPE_VIDEO_ENCODE_AV1_SESSION_PARAMETERS_CREATE_INFO_KHR
+                                                         , STRUCTURE_TYPE_VIDEO_ENCODE_AV1_CAPABILITIES_KHR
+                                                         , STRUCTURE_TYPE_VIDEO_DECODE_AV1_DPB_SLOT_INFO_KHR
+                                                         , STRUCTURE_TYPE_VIDEO_DECODE_AV1_SESSION_PARAMETERS_CREATE_INFO_KHR
+                                                         , STRUCTURE_TYPE_VIDEO_DECODE_AV1_PROFILE_INFO_KHR
+                                                         , STRUCTURE_TYPE_VIDEO_DECODE_AV1_PICTURE_INFO_KHR
+                                                         , STRUCTURE_TYPE_VIDEO_DECODE_AV1_CAPABILITIES_KHR
                                                          , STRUCTURE_TYPE_PHYSICAL_DEVICE_COMPUTE_SHADER_DERIVATIVES_PROPERTIES_KHR
                                                          , STRUCTURE_TYPE_PHYSICAL_DEVICE_COMPUTE_SHADER_DERIVATIVES_FEATURES_KHR
                                                          , STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_MATRIX_PROPERTIES_KHR
@@ -316,6 +360,17 @@ module Vulkan.Core10.Enums.StructureType  ( pattern STRUCTURE_TYPE_BIND_BUFFER_M
                                                          , STRUCTURE_TYPE_EXPORT_METAL_OBJECT_CREATE_INFO_EXT
                                                          , STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_SPLIT_BARRIER_PROPERTIES_EXT
                                                          , STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_SPLIT_BARRIER_FEATURES_EXT
+                                                         , STRUCTURE_TYPE_VIDEO_ENCODE_SESSION_PARAMETERS_FEEDBACK_INFO_KHR
+                                                         , STRUCTURE_TYPE_VIDEO_ENCODE_SESSION_PARAMETERS_GET_INFO_KHR
+                                                         , STRUCTURE_TYPE_VIDEO_ENCODE_QUALITY_LEVEL_INFO_KHR
+                                                         , STRUCTURE_TYPE_VIDEO_ENCODE_QUALITY_LEVEL_PROPERTIES_KHR
+                                                         , STRUCTURE_TYPE_PHYSICAL_DEVICE_VIDEO_ENCODE_QUALITY_LEVEL_INFO_KHR
+                                                         , STRUCTURE_TYPE_QUERY_POOL_VIDEO_ENCODE_FEEDBACK_CREATE_INFO_KHR
+                                                         , STRUCTURE_TYPE_VIDEO_ENCODE_USAGE_INFO_KHR
+                                                         , STRUCTURE_TYPE_VIDEO_ENCODE_CAPABILITIES_KHR
+                                                         , STRUCTURE_TYPE_VIDEO_ENCODE_RATE_CONTROL_LAYER_INFO_KHR
+                                                         , STRUCTURE_TYPE_VIDEO_ENCODE_RATE_CONTROL_INFO_KHR
+                                                         , STRUCTURE_TYPE_VIDEO_ENCODE_INFO_KHR
                                                          , STRUCTURE_TYPE_PHYSICAL_DEVICE_PRESENT_ID_FEATURES_KHR
                                                          , STRUCTURE_TYPE_PRESENT_ID_KHR
                                                          , STRUCTURE_TYPE_PIPELINE_LIBRARY_CREATE_INFO_KHR
@@ -388,6 +443,12 @@ module Vulkan.Core10.Enums.StructureType  ( pattern STRUCTURE_TYPE_BIND_BUFFER_M
                                                          , STRUCTURE_TYPE_SWAPCHAIN_TIMING_PROPERTIES_EXT
                                                          , STRUCTURE_TYPE_PHYSICAL_DEVICE_PRESENT_TIMING_FEATURES_EXT
                                                          , STRUCTURE_TYPE_PHYSICAL_DEVICE_VERTEX_ATTRIBUTE_DIVISOR_PROPERTIES_EXT
+                                                         , STRUCTURE_TYPE_VIDEO_DECODE_H265_DPB_SLOT_INFO_KHR
+                                                         , STRUCTURE_TYPE_VIDEO_DECODE_H265_PICTURE_INFO_KHR
+                                                         , STRUCTURE_TYPE_VIDEO_DECODE_H265_PROFILE_INFO_KHR
+                                                         , STRUCTURE_TYPE_VIDEO_DECODE_H265_SESSION_PARAMETERS_ADD_INFO_KHR
+                                                         , STRUCTURE_TYPE_VIDEO_DECODE_H265_SESSION_PARAMETERS_CREATE_INFO_KHR
+                                                         , STRUCTURE_TYPE_VIDEO_DECODE_H265_CAPABILITIES_KHR
                                                          , STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_CLOCK_FEATURES_KHR
                                                          , STRUCTURE_TYPE_PHYSICAL_DEVICE_EXTERNAL_MEMORY_HOST_PROPERTIES_EXT
                                                          , STRUCTURE_TYPE_MEMORY_HOST_POINTER_PROPERTIES_EXT
@@ -506,9 +567,63 @@ module Vulkan.Core10.Enums.StructureType  ( pattern STRUCTURE_TYPE_BIND_BUFFER_M
                                                          , STRUCTURE_TYPE_PHYSICAL_DEVICE_ASTC_DECODE_FEATURES_EXT
                                                          , STRUCTURE_TYPE_IMAGE_VIEW_ASTC_DECODE_MODE_EXT
                                                          , STRUCTURE_TYPE_VALIDATION_FLAGS_EXT
+                                                         , STRUCTURE_TYPE_VIDEO_DECODE_H264_DPB_SLOT_INFO_KHR
+                                                         , STRUCTURE_TYPE_VIDEO_DECODE_H264_SESSION_PARAMETERS_ADD_INFO_KHR
+                                                         , STRUCTURE_TYPE_VIDEO_DECODE_H264_SESSION_PARAMETERS_CREATE_INFO_KHR
+                                                         , STRUCTURE_TYPE_VIDEO_DECODE_H264_PROFILE_INFO_KHR
+                                                         , STRUCTURE_TYPE_VIDEO_DECODE_H264_PICTURE_INFO_KHR
+                                                         , STRUCTURE_TYPE_VIDEO_DECODE_H264_CAPABILITIES_KHR
+                                                         , STRUCTURE_TYPE_VIDEO_ENCODE_H265_SESSION_PARAMETERS_FEEDBACK_INFO_KHR
+                                                         , STRUCTURE_TYPE_VIDEO_ENCODE_H265_SESSION_PARAMETERS_GET_INFO_KHR
+                                                         , STRUCTURE_TYPE_VIDEO_ENCODE_H265_QUALITY_LEVEL_PROPERTIES_KHR
+                                                         , STRUCTURE_TYPE_VIDEO_ENCODE_H265_SESSION_CREATE_INFO_KHR
+                                                         , STRUCTURE_TYPE_VIDEO_ENCODE_H265_RATE_CONTROL_LAYER_INFO_KHR
+                                                         , STRUCTURE_TYPE_VIDEO_ENCODE_H265_RATE_CONTROL_INFO_KHR
+                                                         , STRUCTURE_TYPE_VIDEO_ENCODE_H265_PROFILE_INFO_KHR
+                                                         , STRUCTURE_TYPE_VIDEO_ENCODE_H265_GOP_REMAINING_FRAME_INFO_KHR
+                                                         , STRUCTURE_TYPE_VIDEO_ENCODE_H265_NALU_SLICE_SEGMENT_INFO_KHR
+                                                         , STRUCTURE_TYPE_VIDEO_ENCODE_H265_DPB_SLOT_INFO_KHR
+                                                         , STRUCTURE_TYPE_VIDEO_ENCODE_H265_PICTURE_INFO_KHR
+                                                         , STRUCTURE_TYPE_VIDEO_ENCODE_H265_SESSION_PARAMETERS_ADD_INFO_KHR
+                                                         , STRUCTURE_TYPE_VIDEO_ENCODE_H265_SESSION_PARAMETERS_CREATE_INFO_KHR
+                                                         , STRUCTURE_TYPE_VIDEO_ENCODE_H265_CAPABILITIES_KHR
+                                                         , STRUCTURE_TYPE_VIDEO_ENCODE_H264_SESSION_PARAMETERS_FEEDBACK_INFO_KHR
+                                                         , STRUCTURE_TYPE_VIDEO_ENCODE_H264_SESSION_PARAMETERS_GET_INFO_KHR
+                                                         , STRUCTURE_TYPE_VIDEO_ENCODE_H264_QUALITY_LEVEL_PROPERTIES_KHR
+                                                         , STRUCTURE_TYPE_VIDEO_ENCODE_H264_SESSION_CREATE_INFO_KHR
+                                                         , STRUCTURE_TYPE_VIDEO_ENCODE_H264_RATE_CONTROL_LAYER_INFO_KHR
+                                                         , STRUCTURE_TYPE_VIDEO_ENCODE_H264_RATE_CONTROL_INFO_KHR
+                                                         , STRUCTURE_TYPE_VIDEO_ENCODE_H264_PROFILE_INFO_KHR
+                                                         , STRUCTURE_TYPE_VIDEO_ENCODE_H264_GOP_REMAINING_FRAME_INFO_KHR
+                                                         , STRUCTURE_TYPE_VIDEO_ENCODE_H264_NALU_SLICE_INFO_KHR
+                                                         , STRUCTURE_TYPE_VIDEO_ENCODE_H264_DPB_SLOT_INFO_KHR
+                                                         , STRUCTURE_TYPE_VIDEO_ENCODE_H264_PICTURE_INFO_KHR
+                                                         , STRUCTURE_TYPE_VIDEO_ENCODE_H264_SESSION_PARAMETERS_ADD_INFO_KHR
+                                                         , STRUCTURE_TYPE_VIDEO_ENCODE_H264_SESSION_PARAMETERS_CREATE_INFO_KHR
+                                                         , STRUCTURE_TYPE_VIDEO_ENCODE_H264_CAPABILITIES_KHR
                                                          , STRUCTURE_TYPE_PIPELINE_RASTERIZATION_STATE_STREAM_CREATE_INFO_EXT
                                                          , STRUCTURE_TYPE_PHYSICAL_DEVICE_TRANSFORM_FEEDBACK_PROPERTIES_EXT
                                                          , STRUCTURE_TYPE_PHYSICAL_DEVICE_TRANSFORM_FEEDBACK_FEATURES_EXT
+                                                         , STRUCTURE_TYPE_VIDEO_DECODE_USAGE_INFO_KHR
+                                                         , STRUCTURE_TYPE_VIDEO_DECODE_CAPABILITIES_KHR
+                                                         , STRUCTURE_TYPE_VIDEO_DECODE_INFO_KHR
+                                                         , STRUCTURE_TYPE_QUEUE_FAMILY_QUERY_RESULT_STATUS_PROPERTIES_KHR
+                                                         , STRUCTURE_TYPE_VIDEO_FORMAT_PROPERTIES_KHR
+                                                         , STRUCTURE_TYPE_PHYSICAL_DEVICE_VIDEO_FORMAT_INFO_KHR
+                                                         , STRUCTURE_TYPE_VIDEO_PROFILE_LIST_INFO_KHR
+                                                         , STRUCTURE_TYPE_QUEUE_FAMILY_VIDEO_PROPERTIES_KHR
+                                                         , STRUCTURE_TYPE_VIDEO_REFERENCE_SLOT_INFO_KHR
+                                                         , STRUCTURE_TYPE_VIDEO_CODING_CONTROL_INFO_KHR
+                                                         , STRUCTURE_TYPE_VIDEO_END_CODING_INFO_KHR
+                                                         , STRUCTURE_TYPE_VIDEO_BEGIN_CODING_INFO_KHR
+                                                         , STRUCTURE_TYPE_VIDEO_SESSION_PARAMETERS_UPDATE_INFO_KHR
+                                                         , STRUCTURE_TYPE_VIDEO_SESSION_PARAMETERS_CREATE_INFO_KHR
+                                                         , STRUCTURE_TYPE_VIDEO_SESSION_CREATE_INFO_KHR
+                                                         , STRUCTURE_TYPE_BIND_VIDEO_SESSION_MEMORY_INFO_KHR
+                                                         , STRUCTURE_TYPE_VIDEO_SESSION_MEMORY_REQUIREMENTS_KHR
+                                                         , STRUCTURE_TYPE_VIDEO_PICTURE_RESOURCE_INFO_KHR
+                                                         , STRUCTURE_TYPE_VIDEO_CAPABILITIES_KHR
+                                                         , STRUCTURE_TYPE_VIDEO_PROFILE_INFO_KHR
                                                          , STRUCTURE_TYPE_DEBUG_MARKER_MARKER_INFO_EXT
                                                          , STRUCTURE_TYPE_DEBUG_MARKER_OBJECT_TAG_INFO_EXT
                                                          , STRUCTURE_TYPE_DEBUG_MARKER_OBJECT_NAME_INFO_EXT
@@ -2338,6 +2453,27 @@ pattern STRUCTURE_TYPE_MEMORY_METAL_HANDLE_PROPERTIES_EXT = StructureType 100060
 -- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_IMPORT_MEMORY_METAL_HANDLE_INFO_EXT"
 pattern STRUCTURE_TYPE_IMPORT_MEMORY_METAL_HANDLE_INFO_EXT = StructureType 1000602000
 
+-- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_QUERY_POOL_VIDEO_ENCODE_PER_PARTITION_FEEDBACK_CREATE_INFO_KHR"
+pattern STRUCTURE_TYPE_QUERY_POOL_VIDEO_ENCODE_PER_PARTITION_FEEDBACK_CREATE_INFO_KHR = StructureType 1000598002
+
+-- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_VIDEO_ENCODE_FEEDBACK_2_CAPABILITIES_KHR"
+pattern STRUCTURE_TYPE_VIDEO_ENCODE_FEEDBACK_2_CAPABILITIES_KHR = StructureType 1000598001
+
+-- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VIDEO_ENCODE_FEEDBACK_2_FEATURES_KHR"
+pattern STRUCTURE_TYPE_PHYSICAL_DEVICE_VIDEO_ENCODE_FEEDBACK_2_FEATURES_KHR = StructureType 1000598000
+
+-- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_VIDEO_DECODE_AV1_INLINE_SESSION_PARAMETERS_INFO_KHR"
+pattern STRUCTURE_TYPE_VIDEO_DECODE_AV1_INLINE_SESSION_PARAMETERS_INFO_KHR = StructureType 1000586003
+
+-- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_VIDEO_DECODE_H265_INLINE_SESSION_PARAMETERS_INFO_KHR"
+pattern STRUCTURE_TYPE_VIDEO_DECODE_H265_INLINE_SESSION_PARAMETERS_INFO_KHR = StructureType 1000586002
+
+-- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_VIDEO_DECODE_H264_INLINE_SESSION_PARAMETERS_INFO_KHR"
+pattern STRUCTURE_TYPE_VIDEO_DECODE_H264_INLINE_SESSION_PARAMETERS_INFO_KHR = StructureType 1000586001
+
+-- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VIDEO_MAINTENANCE_2_FEATURES_KHR"
+pattern STRUCTURE_TYPE_PHYSICAL_DEVICE_VIDEO_MAINTENANCE_2_FEATURES_KHR = StructureType 1000586000
+
 -- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_QUEUE_FAMILY_OWNERSHIP_TRANSFER_PROPERTIES_KHR"
 pattern STRUCTURE_TYPE_QUEUE_FAMILY_OWNERSHIP_TRANSFER_PROPERTIES_KHR = StructureType 1000584002
 
@@ -2446,6 +2582,51 @@ pattern STRUCTURE_TYPE_PHYSICAL_DEVICE_MAINTENANCE_7_FEATURES_KHR = StructureTyp
 -- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_RELAXED_EXTENDED_INSTRUCTION_FEATURES_KHR"
 pattern STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_RELAXED_EXTENDED_INSTRUCTION_FEATURES_KHR = StructureType 1000558000
 
+-- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_VIDEO_FORMAT_AV1_QUANTIZATION_MAP_PROPERTIES_KHR"
+pattern STRUCTURE_TYPE_VIDEO_FORMAT_AV1_QUANTIZATION_MAP_PROPERTIES_KHR = StructureType 1000553008
+
+-- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_VIDEO_ENCODE_AV1_QUANTIZATION_MAP_CAPABILITIES_KHR"
+pattern STRUCTURE_TYPE_VIDEO_ENCODE_AV1_QUANTIZATION_MAP_CAPABILITIES_KHR = StructureType 1000553007
+
+-- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_VIDEO_FORMAT_H265_QUANTIZATION_MAP_PROPERTIES_KHR"
+pattern STRUCTURE_TYPE_VIDEO_FORMAT_H265_QUANTIZATION_MAP_PROPERTIES_KHR = StructureType 1000553006
+
+-- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_VIDEO_ENCODE_H265_QUANTIZATION_MAP_CAPABILITIES_KHR"
+pattern STRUCTURE_TYPE_VIDEO_ENCODE_H265_QUANTIZATION_MAP_CAPABILITIES_KHR = StructureType 1000553004
+
+-- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_VIDEO_ENCODE_H264_QUANTIZATION_MAP_CAPABILITIES_KHR"
+pattern STRUCTURE_TYPE_VIDEO_ENCODE_H264_QUANTIZATION_MAP_CAPABILITIES_KHR = StructureType 1000553003
+
+-- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VIDEO_ENCODE_QUANTIZATION_MAP_FEATURES_KHR"
+pattern STRUCTURE_TYPE_PHYSICAL_DEVICE_VIDEO_ENCODE_QUANTIZATION_MAP_FEATURES_KHR = StructureType 1000553009
+
+-- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_VIDEO_ENCODE_QUANTIZATION_MAP_SESSION_PARAMETERS_CREATE_INFO_KHR"
+pattern STRUCTURE_TYPE_VIDEO_ENCODE_QUANTIZATION_MAP_SESSION_PARAMETERS_CREATE_INFO_KHR = StructureType 1000553005
+
+-- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_VIDEO_ENCODE_QUANTIZATION_MAP_INFO_KHR"
+pattern STRUCTURE_TYPE_VIDEO_ENCODE_QUANTIZATION_MAP_INFO_KHR = StructureType 1000553002
+
+-- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_VIDEO_FORMAT_QUANTIZATION_MAP_PROPERTIES_KHR"
+pattern STRUCTURE_TYPE_VIDEO_FORMAT_QUANTIZATION_MAP_PROPERTIES_KHR = StructureType 1000553001
+
+-- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_VIDEO_ENCODE_QUANTIZATION_MAP_CAPABILITIES_KHR"
+pattern STRUCTURE_TYPE_VIDEO_ENCODE_QUANTIZATION_MAP_CAPABILITIES_KHR = StructureType 1000553000
+
+-- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VIDEO_ENCODE_INTRA_REFRESH_FEATURES_KHR"
+pattern STRUCTURE_TYPE_PHYSICAL_DEVICE_VIDEO_ENCODE_INTRA_REFRESH_FEATURES_KHR = StructureType 1000552004
+
+-- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_VIDEO_REFERENCE_INTRA_REFRESH_INFO_KHR"
+pattern STRUCTURE_TYPE_VIDEO_REFERENCE_INTRA_REFRESH_INFO_KHR = StructureType 1000552003
+
+-- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_VIDEO_ENCODE_INTRA_REFRESH_INFO_KHR"
+pattern STRUCTURE_TYPE_VIDEO_ENCODE_INTRA_REFRESH_INFO_KHR = StructureType 1000552002
+
+-- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_VIDEO_ENCODE_SESSION_INTRA_REFRESH_CREATE_INFO_KHR"
+pattern STRUCTURE_TYPE_VIDEO_ENCODE_SESSION_INTRA_REFRESH_CREATE_INFO_KHR = StructureType 1000552001
+
+-- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_VIDEO_ENCODE_INTRA_REFRESH_CAPABILITIES_KHR"
+pattern STRUCTURE_TYPE_VIDEO_ENCODE_INTRA_REFRESH_CAPABILITIES_KHR = StructureType 1000552000
+
 -- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_DECOMPRESS_MEMORY_INFO_EXT"
 pattern STRUCTURE_TYPE_DECOMPRESS_MEMORY_INFO_EXT = StructureType 1000550002
 
@@ -2484,6 +2665,72 @@ pattern STRUCTURE_TYPE_PHYSICAL_DEVICE_UNIFIED_IMAGE_LAYOUTS_FEATURES_KHR = Stru
 
 -- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_ATTACHMENT_FEEDBACK_LOOP_DYNAMIC_STATE_FEATURES_EXT"
 pattern STRUCTURE_TYPE_PHYSICAL_DEVICE_ATTACHMENT_FEEDBACK_LOOP_DYNAMIC_STATE_FEATURES_EXT = StructureType 1000524000
+
+-- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_VIDEO_INLINE_QUERY_INFO_KHR"
+pattern STRUCTURE_TYPE_VIDEO_INLINE_QUERY_INFO_KHR = StructureType 1000515001
+
+-- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VIDEO_MAINTENANCE_1_FEATURES_KHR"
+pattern STRUCTURE_TYPE_PHYSICAL_DEVICE_VIDEO_MAINTENANCE_1_FEATURES_KHR = StructureType 1000515000
+
+-- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_VIDEO_DECODE_VP9_PROFILE_INFO_KHR"
+pattern STRUCTURE_TYPE_VIDEO_DECODE_VP9_PROFILE_INFO_KHR = StructureType 1000514003
+
+-- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_VIDEO_DECODE_VP9_PICTURE_INFO_KHR"
+pattern STRUCTURE_TYPE_VIDEO_DECODE_VP9_PICTURE_INFO_KHR = StructureType 1000514002
+
+-- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_VIDEO_DECODE_VP9_CAPABILITIES_KHR"
+pattern STRUCTURE_TYPE_VIDEO_DECODE_VP9_CAPABILITIES_KHR = StructureType 1000514001
+
+-- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VIDEO_DECODE_VP9_FEATURES_KHR"
+pattern STRUCTURE_TYPE_PHYSICAL_DEVICE_VIDEO_DECODE_VP9_FEATURES_KHR = StructureType 1000514000
+
+-- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_VIDEO_ENCODE_AV1_GOP_REMAINING_FRAME_INFO_KHR"
+pattern STRUCTURE_TYPE_VIDEO_ENCODE_AV1_GOP_REMAINING_FRAME_INFO_KHR = StructureType 1000513010
+
+-- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_VIDEO_ENCODE_AV1_SESSION_CREATE_INFO_KHR"
+pattern STRUCTURE_TYPE_VIDEO_ENCODE_AV1_SESSION_CREATE_INFO_KHR = StructureType 1000513009
+
+-- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_VIDEO_ENCODE_AV1_QUALITY_LEVEL_PROPERTIES_KHR"
+pattern STRUCTURE_TYPE_VIDEO_ENCODE_AV1_QUALITY_LEVEL_PROPERTIES_KHR = StructureType 1000513008
+
+-- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_VIDEO_ENCODE_AV1_RATE_CONTROL_LAYER_INFO_KHR"
+pattern STRUCTURE_TYPE_VIDEO_ENCODE_AV1_RATE_CONTROL_LAYER_INFO_KHR = StructureType 1000513007
+
+-- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_VIDEO_ENCODE_AV1_RATE_CONTROL_INFO_KHR"
+pattern STRUCTURE_TYPE_VIDEO_ENCODE_AV1_RATE_CONTROL_INFO_KHR = StructureType 1000513006
+
+-- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_VIDEO_ENCODE_AV1_PROFILE_INFO_KHR"
+pattern STRUCTURE_TYPE_VIDEO_ENCODE_AV1_PROFILE_INFO_KHR = StructureType 1000513005
+
+-- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VIDEO_ENCODE_AV1_FEATURES_KHR"
+pattern STRUCTURE_TYPE_PHYSICAL_DEVICE_VIDEO_ENCODE_AV1_FEATURES_KHR = StructureType 1000513004
+
+-- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_VIDEO_ENCODE_AV1_DPB_SLOT_INFO_KHR"
+pattern STRUCTURE_TYPE_VIDEO_ENCODE_AV1_DPB_SLOT_INFO_KHR = StructureType 1000513003
+
+-- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_VIDEO_ENCODE_AV1_PICTURE_INFO_KHR"
+pattern STRUCTURE_TYPE_VIDEO_ENCODE_AV1_PICTURE_INFO_KHR = StructureType 1000513002
+
+-- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_VIDEO_ENCODE_AV1_SESSION_PARAMETERS_CREATE_INFO_KHR"
+pattern STRUCTURE_TYPE_VIDEO_ENCODE_AV1_SESSION_PARAMETERS_CREATE_INFO_KHR = StructureType 1000513001
+
+-- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_VIDEO_ENCODE_AV1_CAPABILITIES_KHR"
+pattern STRUCTURE_TYPE_VIDEO_ENCODE_AV1_CAPABILITIES_KHR = StructureType 1000513000
+
+-- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_VIDEO_DECODE_AV1_DPB_SLOT_INFO_KHR"
+pattern STRUCTURE_TYPE_VIDEO_DECODE_AV1_DPB_SLOT_INFO_KHR = StructureType 1000512005
+
+-- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_VIDEO_DECODE_AV1_SESSION_PARAMETERS_CREATE_INFO_KHR"
+pattern STRUCTURE_TYPE_VIDEO_DECODE_AV1_SESSION_PARAMETERS_CREATE_INFO_KHR = StructureType 1000512004
+
+-- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_VIDEO_DECODE_AV1_PROFILE_INFO_KHR"
+pattern STRUCTURE_TYPE_VIDEO_DECODE_AV1_PROFILE_INFO_KHR = StructureType 1000512003
+
+-- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_VIDEO_DECODE_AV1_PICTURE_INFO_KHR"
+pattern STRUCTURE_TYPE_VIDEO_DECODE_AV1_PICTURE_INFO_KHR = StructureType 1000512001
+
+-- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_VIDEO_DECODE_AV1_CAPABILITIES_KHR"
+pattern STRUCTURE_TYPE_VIDEO_DECODE_AV1_CAPABILITIES_KHR = StructureType 1000512000
 
 -- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_COMPUTE_SHADER_DERIVATIVES_PROPERTIES_KHR"
 pattern STRUCTURE_TYPE_PHYSICAL_DEVICE_COMPUTE_SHADER_DERIVATIVES_PROPERTIES_KHR = StructureType 1000511000
@@ -2986,6 +3233,39 @@ pattern STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_SPLIT_BARRIER_PROPERTIES_EXT = Str
 -- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_SPLIT_BARRIER_FEATURES_EXT"
 pattern STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_SPLIT_BARRIER_FEATURES_EXT = StructureType 1000305000
 
+-- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_VIDEO_ENCODE_SESSION_PARAMETERS_FEEDBACK_INFO_KHR"
+pattern STRUCTURE_TYPE_VIDEO_ENCODE_SESSION_PARAMETERS_FEEDBACK_INFO_KHR = StructureType 1000299010
+
+-- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_VIDEO_ENCODE_SESSION_PARAMETERS_GET_INFO_KHR"
+pattern STRUCTURE_TYPE_VIDEO_ENCODE_SESSION_PARAMETERS_GET_INFO_KHR = StructureType 1000299009
+
+-- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_VIDEO_ENCODE_QUALITY_LEVEL_INFO_KHR"
+pattern STRUCTURE_TYPE_VIDEO_ENCODE_QUALITY_LEVEL_INFO_KHR = StructureType 1000299008
+
+-- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_VIDEO_ENCODE_QUALITY_LEVEL_PROPERTIES_KHR"
+pattern STRUCTURE_TYPE_VIDEO_ENCODE_QUALITY_LEVEL_PROPERTIES_KHR = StructureType 1000299007
+
+-- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VIDEO_ENCODE_QUALITY_LEVEL_INFO_KHR"
+pattern STRUCTURE_TYPE_PHYSICAL_DEVICE_VIDEO_ENCODE_QUALITY_LEVEL_INFO_KHR = StructureType 1000299006
+
+-- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_QUERY_POOL_VIDEO_ENCODE_FEEDBACK_CREATE_INFO_KHR"
+pattern STRUCTURE_TYPE_QUERY_POOL_VIDEO_ENCODE_FEEDBACK_CREATE_INFO_KHR = StructureType 1000299005
+
+-- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_VIDEO_ENCODE_USAGE_INFO_KHR"
+pattern STRUCTURE_TYPE_VIDEO_ENCODE_USAGE_INFO_KHR = StructureType 1000299004
+
+-- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_VIDEO_ENCODE_CAPABILITIES_KHR"
+pattern STRUCTURE_TYPE_VIDEO_ENCODE_CAPABILITIES_KHR = StructureType 1000299003
+
+-- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_VIDEO_ENCODE_RATE_CONTROL_LAYER_INFO_KHR"
+pattern STRUCTURE_TYPE_VIDEO_ENCODE_RATE_CONTROL_LAYER_INFO_KHR = StructureType 1000299002
+
+-- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_VIDEO_ENCODE_RATE_CONTROL_INFO_KHR"
+pattern STRUCTURE_TYPE_VIDEO_ENCODE_RATE_CONTROL_INFO_KHR = StructureType 1000299001
+
+-- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_VIDEO_ENCODE_INFO_KHR"
+pattern STRUCTURE_TYPE_VIDEO_ENCODE_INFO_KHR = StructureType 1000299000
+
 -- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PRESENT_ID_FEATURES_KHR"
 pattern STRUCTURE_TYPE_PHYSICAL_DEVICE_PRESENT_ID_FEATURES_KHR = StructureType 1000294001
 
@@ -3201,6 +3481,24 @@ pattern STRUCTURE_TYPE_PHYSICAL_DEVICE_PRESENT_TIMING_FEATURES_EXT = StructureTy
 
 -- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VERTEX_ATTRIBUTE_DIVISOR_PROPERTIES_EXT"
 pattern STRUCTURE_TYPE_PHYSICAL_DEVICE_VERTEX_ATTRIBUTE_DIVISOR_PROPERTIES_EXT = StructureType 1000190000
+
+-- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_VIDEO_DECODE_H265_DPB_SLOT_INFO_KHR"
+pattern STRUCTURE_TYPE_VIDEO_DECODE_H265_DPB_SLOT_INFO_KHR = StructureType 1000187005
+
+-- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_VIDEO_DECODE_H265_PICTURE_INFO_KHR"
+pattern STRUCTURE_TYPE_VIDEO_DECODE_H265_PICTURE_INFO_KHR = StructureType 1000187004
+
+-- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_VIDEO_DECODE_H265_PROFILE_INFO_KHR"
+pattern STRUCTURE_TYPE_VIDEO_DECODE_H265_PROFILE_INFO_KHR = StructureType 1000187003
+
+-- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_VIDEO_DECODE_H265_SESSION_PARAMETERS_ADD_INFO_KHR"
+pattern STRUCTURE_TYPE_VIDEO_DECODE_H265_SESSION_PARAMETERS_ADD_INFO_KHR = StructureType 1000187002
+
+-- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_VIDEO_DECODE_H265_SESSION_PARAMETERS_CREATE_INFO_KHR"
+pattern STRUCTURE_TYPE_VIDEO_DECODE_H265_SESSION_PARAMETERS_CREATE_INFO_KHR = StructureType 1000187001
+
+-- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_VIDEO_DECODE_H265_CAPABILITIES_KHR"
+pattern STRUCTURE_TYPE_VIDEO_DECODE_H265_CAPABILITIES_KHR = StructureType 1000187000
 
 -- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_CLOCK_FEATURES_KHR"
 pattern STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_CLOCK_FEATURES_KHR = StructureType 1000181000
@@ -3556,6 +3854,108 @@ pattern STRUCTURE_TYPE_IMAGE_VIEW_ASTC_DECODE_MODE_EXT = StructureType 100006700
 -- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_VALIDATION_FLAGS_EXT"
 pattern STRUCTURE_TYPE_VALIDATION_FLAGS_EXT = StructureType 1000061000
 
+-- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_VIDEO_DECODE_H264_DPB_SLOT_INFO_KHR"
+pattern STRUCTURE_TYPE_VIDEO_DECODE_H264_DPB_SLOT_INFO_KHR = StructureType 1000040006
+
+-- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_VIDEO_DECODE_H264_SESSION_PARAMETERS_ADD_INFO_KHR"
+pattern STRUCTURE_TYPE_VIDEO_DECODE_H264_SESSION_PARAMETERS_ADD_INFO_KHR = StructureType 1000040005
+
+-- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_VIDEO_DECODE_H264_SESSION_PARAMETERS_CREATE_INFO_KHR"
+pattern STRUCTURE_TYPE_VIDEO_DECODE_H264_SESSION_PARAMETERS_CREATE_INFO_KHR = StructureType 1000040004
+
+-- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_VIDEO_DECODE_H264_PROFILE_INFO_KHR"
+pattern STRUCTURE_TYPE_VIDEO_DECODE_H264_PROFILE_INFO_KHR = StructureType 1000040003
+
+-- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_VIDEO_DECODE_H264_PICTURE_INFO_KHR"
+pattern STRUCTURE_TYPE_VIDEO_DECODE_H264_PICTURE_INFO_KHR = StructureType 1000040001
+
+-- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_VIDEO_DECODE_H264_CAPABILITIES_KHR"
+pattern STRUCTURE_TYPE_VIDEO_DECODE_H264_CAPABILITIES_KHR = StructureType 1000040000
+
+-- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_VIDEO_ENCODE_H265_SESSION_PARAMETERS_FEEDBACK_INFO_KHR"
+pattern STRUCTURE_TYPE_VIDEO_ENCODE_H265_SESSION_PARAMETERS_FEEDBACK_INFO_KHR = StructureType 1000039014
+
+-- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_VIDEO_ENCODE_H265_SESSION_PARAMETERS_GET_INFO_KHR"
+pattern STRUCTURE_TYPE_VIDEO_ENCODE_H265_SESSION_PARAMETERS_GET_INFO_KHR = StructureType 1000039013
+
+-- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_VIDEO_ENCODE_H265_QUALITY_LEVEL_PROPERTIES_KHR"
+pattern STRUCTURE_TYPE_VIDEO_ENCODE_H265_QUALITY_LEVEL_PROPERTIES_KHR = StructureType 1000039012
+
+-- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_VIDEO_ENCODE_H265_SESSION_CREATE_INFO_KHR"
+pattern STRUCTURE_TYPE_VIDEO_ENCODE_H265_SESSION_CREATE_INFO_KHR = StructureType 1000039011
+
+-- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_VIDEO_ENCODE_H265_RATE_CONTROL_LAYER_INFO_KHR"
+pattern STRUCTURE_TYPE_VIDEO_ENCODE_H265_RATE_CONTROL_LAYER_INFO_KHR = StructureType 1000039010
+
+-- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_VIDEO_ENCODE_H265_RATE_CONTROL_INFO_KHR"
+pattern STRUCTURE_TYPE_VIDEO_ENCODE_H265_RATE_CONTROL_INFO_KHR = StructureType 1000039009
+
+-- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_VIDEO_ENCODE_H265_PROFILE_INFO_KHR"
+pattern STRUCTURE_TYPE_VIDEO_ENCODE_H265_PROFILE_INFO_KHR = StructureType 1000039007
+
+-- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_VIDEO_ENCODE_H265_GOP_REMAINING_FRAME_INFO_KHR"
+pattern STRUCTURE_TYPE_VIDEO_ENCODE_H265_GOP_REMAINING_FRAME_INFO_KHR = StructureType 1000039006
+
+-- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_VIDEO_ENCODE_H265_NALU_SLICE_SEGMENT_INFO_KHR"
+pattern STRUCTURE_TYPE_VIDEO_ENCODE_H265_NALU_SLICE_SEGMENT_INFO_KHR = StructureType 1000039005
+
+-- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_VIDEO_ENCODE_H265_DPB_SLOT_INFO_KHR"
+pattern STRUCTURE_TYPE_VIDEO_ENCODE_H265_DPB_SLOT_INFO_KHR = StructureType 1000039004
+
+-- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_VIDEO_ENCODE_H265_PICTURE_INFO_KHR"
+pattern STRUCTURE_TYPE_VIDEO_ENCODE_H265_PICTURE_INFO_KHR = StructureType 1000039003
+
+-- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_VIDEO_ENCODE_H265_SESSION_PARAMETERS_ADD_INFO_KHR"
+pattern STRUCTURE_TYPE_VIDEO_ENCODE_H265_SESSION_PARAMETERS_ADD_INFO_KHR = StructureType 1000039002
+
+-- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_VIDEO_ENCODE_H265_SESSION_PARAMETERS_CREATE_INFO_KHR"
+pattern STRUCTURE_TYPE_VIDEO_ENCODE_H265_SESSION_PARAMETERS_CREATE_INFO_KHR = StructureType 1000039001
+
+-- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_VIDEO_ENCODE_H265_CAPABILITIES_KHR"
+pattern STRUCTURE_TYPE_VIDEO_ENCODE_H265_CAPABILITIES_KHR = StructureType 1000039000
+
+-- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_VIDEO_ENCODE_H264_SESSION_PARAMETERS_FEEDBACK_INFO_KHR"
+pattern STRUCTURE_TYPE_VIDEO_ENCODE_H264_SESSION_PARAMETERS_FEEDBACK_INFO_KHR = StructureType 1000038013
+
+-- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_VIDEO_ENCODE_H264_SESSION_PARAMETERS_GET_INFO_KHR"
+pattern STRUCTURE_TYPE_VIDEO_ENCODE_H264_SESSION_PARAMETERS_GET_INFO_KHR = StructureType 1000038012
+
+-- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_VIDEO_ENCODE_H264_QUALITY_LEVEL_PROPERTIES_KHR"
+pattern STRUCTURE_TYPE_VIDEO_ENCODE_H264_QUALITY_LEVEL_PROPERTIES_KHR = StructureType 1000038011
+
+-- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_VIDEO_ENCODE_H264_SESSION_CREATE_INFO_KHR"
+pattern STRUCTURE_TYPE_VIDEO_ENCODE_H264_SESSION_CREATE_INFO_KHR = StructureType 1000038010
+
+-- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_VIDEO_ENCODE_H264_RATE_CONTROL_LAYER_INFO_KHR"
+pattern STRUCTURE_TYPE_VIDEO_ENCODE_H264_RATE_CONTROL_LAYER_INFO_KHR = StructureType 1000038009
+
+-- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_VIDEO_ENCODE_H264_RATE_CONTROL_INFO_KHR"
+pattern STRUCTURE_TYPE_VIDEO_ENCODE_H264_RATE_CONTROL_INFO_KHR = StructureType 1000038008
+
+-- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_VIDEO_ENCODE_H264_PROFILE_INFO_KHR"
+pattern STRUCTURE_TYPE_VIDEO_ENCODE_H264_PROFILE_INFO_KHR = StructureType 1000038007
+
+-- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_VIDEO_ENCODE_H264_GOP_REMAINING_FRAME_INFO_KHR"
+pattern STRUCTURE_TYPE_VIDEO_ENCODE_H264_GOP_REMAINING_FRAME_INFO_KHR = StructureType 1000038006
+
+-- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_VIDEO_ENCODE_H264_NALU_SLICE_INFO_KHR"
+pattern STRUCTURE_TYPE_VIDEO_ENCODE_H264_NALU_SLICE_INFO_KHR = StructureType 1000038005
+
+-- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_VIDEO_ENCODE_H264_DPB_SLOT_INFO_KHR"
+pattern STRUCTURE_TYPE_VIDEO_ENCODE_H264_DPB_SLOT_INFO_KHR = StructureType 1000038004
+
+-- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_VIDEO_ENCODE_H264_PICTURE_INFO_KHR"
+pattern STRUCTURE_TYPE_VIDEO_ENCODE_H264_PICTURE_INFO_KHR = StructureType 1000038003
+
+-- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_VIDEO_ENCODE_H264_SESSION_PARAMETERS_ADD_INFO_KHR"
+pattern STRUCTURE_TYPE_VIDEO_ENCODE_H264_SESSION_PARAMETERS_ADD_INFO_KHR = StructureType 1000038002
+
+-- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_VIDEO_ENCODE_H264_SESSION_PARAMETERS_CREATE_INFO_KHR"
+pattern STRUCTURE_TYPE_VIDEO_ENCODE_H264_SESSION_PARAMETERS_CREATE_INFO_KHR = StructureType 1000038001
+
+-- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_VIDEO_ENCODE_H264_CAPABILITIES_KHR"
+pattern STRUCTURE_TYPE_VIDEO_ENCODE_H264_CAPABILITIES_KHR = StructureType 1000038000
+
 -- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_PIPELINE_RASTERIZATION_STATE_STREAM_CREATE_INFO_EXT"
 pattern STRUCTURE_TYPE_PIPELINE_RASTERIZATION_STATE_STREAM_CREATE_INFO_EXT = StructureType 1000028002
 
@@ -3564,6 +3964,66 @@ pattern STRUCTURE_TYPE_PHYSICAL_DEVICE_TRANSFORM_FEEDBACK_PROPERTIES_EXT = Struc
 
 -- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_TRANSFORM_FEEDBACK_FEATURES_EXT"
 pattern STRUCTURE_TYPE_PHYSICAL_DEVICE_TRANSFORM_FEEDBACK_FEATURES_EXT = StructureType 1000028000
+
+-- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_VIDEO_DECODE_USAGE_INFO_KHR"
+pattern STRUCTURE_TYPE_VIDEO_DECODE_USAGE_INFO_KHR = StructureType 1000024002
+
+-- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_VIDEO_DECODE_CAPABILITIES_KHR"
+pattern STRUCTURE_TYPE_VIDEO_DECODE_CAPABILITIES_KHR = StructureType 1000024001
+
+-- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_VIDEO_DECODE_INFO_KHR"
+pattern STRUCTURE_TYPE_VIDEO_DECODE_INFO_KHR = StructureType 1000024000
+
+-- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_QUEUE_FAMILY_QUERY_RESULT_STATUS_PROPERTIES_KHR"
+pattern STRUCTURE_TYPE_QUEUE_FAMILY_QUERY_RESULT_STATUS_PROPERTIES_KHR = StructureType 1000023016
+
+-- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_VIDEO_FORMAT_PROPERTIES_KHR"
+pattern STRUCTURE_TYPE_VIDEO_FORMAT_PROPERTIES_KHR = StructureType 1000023015
+
+-- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VIDEO_FORMAT_INFO_KHR"
+pattern STRUCTURE_TYPE_PHYSICAL_DEVICE_VIDEO_FORMAT_INFO_KHR = StructureType 1000023014
+
+-- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_VIDEO_PROFILE_LIST_INFO_KHR"
+pattern STRUCTURE_TYPE_VIDEO_PROFILE_LIST_INFO_KHR = StructureType 1000023013
+
+-- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_QUEUE_FAMILY_VIDEO_PROPERTIES_KHR"
+pattern STRUCTURE_TYPE_QUEUE_FAMILY_VIDEO_PROPERTIES_KHR = StructureType 1000023012
+
+-- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_VIDEO_REFERENCE_SLOT_INFO_KHR"
+pattern STRUCTURE_TYPE_VIDEO_REFERENCE_SLOT_INFO_KHR = StructureType 1000023011
+
+-- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_VIDEO_CODING_CONTROL_INFO_KHR"
+pattern STRUCTURE_TYPE_VIDEO_CODING_CONTROL_INFO_KHR = StructureType 1000023010
+
+-- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_VIDEO_END_CODING_INFO_KHR"
+pattern STRUCTURE_TYPE_VIDEO_END_CODING_INFO_KHR = StructureType 1000023009
+
+-- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_VIDEO_BEGIN_CODING_INFO_KHR"
+pattern STRUCTURE_TYPE_VIDEO_BEGIN_CODING_INFO_KHR = StructureType 1000023008
+
+-- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_VIDEO_SESSION_PARAMETERS_UPDATE_INFO_KHR"
+pattern STRUCTURE_TYPE_VIDEO_SESSION_PARAMETERS_UPDATE_INFO_KHR = StructureType 1000023007
+
+-- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_VIDEO_SESSION_PARAMETERS_CREATE_INFO_KHR"
+pattern STRUCTURE_TYPE_VIDEO_SESSION_PARAMETERS_CREATE_INFO_KHR = StructureType 1000023006
+
+-- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_VIDEO_SESSION_CREATE_INFO_KHR"
+pattern STRUCTURE_TYPE_VIDEO_SESSION_CREATE_INFO_KHR = StructureType 1000023005
+
+-- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_BIND_VIDEO_SESSION_MEMORY_INFO_KHR"
+pattern STRUCTURE_TYPE_BIND_VIDEO_SESSION_MEMORY_INFO_KHR = StructureType 1000023004
+
+-- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_VIDEO_SESSION_MEMORY_REQUIREMENTS_KHR"
+pattern STRUCTURE_TYPE_VIDEO_SESSION_MEMORY_REQUIREMENTS_KHR = StructureType 1000023003
+
+-- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_VIDEO_PICTURE_RESOURCE_INFO_KHR"
+pattern STRUCTURE_TYPE_VIDEO_PICTURE_RESOURCE_INFO_KHR = StructureType 1000023002
+
+-- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_VIDEO_CAPABILITIES_KHR"
+pattern STRUCTURE_TYPE_VIDEO_CAPABILITIES_KHR = StructureType 1000023001
+
+-- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_VIDEO_PROFILE_INFO_KHR"
+pattern STRUCTURE_TYPE_VIDEO_PROFILE_INFO_KHR = StructureType 1000023000
 
 -- No documentation found for Nested "VkStructureType" "VK_STRUCTURE_TYPE_DEBUG_MARKER_MARKER_INFO_EXT"
 pattern STRUCTURE_TYPE_DEBUG_MARKER_MARKER_INFO_EXT = StructureType 1000022002
@@ -4402,6 +4862,13 @@ pattern STRUCTURE_TYPE_BIND_BUFFER_MEMORY_INFO = StructureType 1000157000
   , STRUCTURE_TYPE_MEMORY_GET_METAL_HANDLE_INFO_EXT
   , STRUCTURE_TYPE_MEMORY_METAL_HANDLE_PROPERTIES_EXT
   , STRUCTURE_TYPE_IMPORT_MEMORY_METAL_HANDLE_INFO_EXT
+  , STRUCTURE_TYPE_QUERY_POOL_VIDEO_ENCODE_PER_PARTITION_FEEDBACK_CREATE_INFO_KHR
+  , STRUCTURE_TYPE_VIDEO_ENCODE_FEEDBACK_2_CAPABILITIES_KHR
+  , STRUCTURE_TYPE_PHYSICAL_DEVICE_VIDEO_ENCODE_FEEDBACK_2_FEATURES_KHR
+  , STRUCTURE_TYPE_VIDEO_DECODE_AV1_INLINE_SESSION_PARAMETERS_INFO_KHR
+  , STRUCTURE_TYPE_VIDEO_DECODE_H265_INLINE_SESSION_PARAMETERS_INFO_KHR
+  , STRUCTURE_TYPE_VIDEO_DECODE_H264_INLINE_SESSION_PARAMETERS_INFO_KHR
+  , STRUCTURE_TYPE_PHYSICAL_DEVICE_VIDEO_MAINTENANCE_2_FEATURES_KHR
   , STRUCTURE_TYPE_QUEUE_FAMILY_OWNERSHIP_TRANSFER_PROPERTIES_KHR
   , STRUCTURE_TYPE_PHYSICAL_DEVICE_MAINTENANCE_9_PROPERTIES_KHR
   , STRUCTURE_TYPE_PHYSICAL_DEVICE_MAINTENANCE_9_FEATURES_KHR
@@ -4438,6 +4905,21 @@ pattern STRUCTURE_TYPE_BIND_BUFFER_MEMORY_INFO = StructureType 1000157000
   , STRUCTURE_TYPE_PHYSICAL_DEVICE_MAINTENANCE_7_PROPERTIES_KHR
   , STRUCTURE_TYPE_PHYSICAL_DEVICE_MAINTENANCE_7_FEATURES_KHR
   , STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_RELAXED_EXTENDED_INSTRUCTION_FEATURES_KHR
+  , STRUCTURE_TYPE_VIDEO_FORMAT_AV1_QUANTIZATION_MAP_PROPERTIES_KHR
+  , STRUCTURE_TYPE_VIDEO_ENCODE_AV1_QUANTIZATION_MAP_CAPABILITIES_KHR
+  , STRUCTURE_TYPE_VIDEO_FORMAT_H265_QUANTIZATION_MAP_PROPERTIES_KHR
+  , STRUCTURE_TYPE_VIDEO_ENCODE_H265_QUANTIZATION_MAP_CAPABILITIES_KHR
+  , STRUCTURE_TYPE_VIDEO_ENCODE_H264_QUANTIZATION_MAP_CAPABILITIES_KHR
+  , STRUCTURE_TYPE_PHYSICAL_DEVICE_VIDEO_ENCODE_QUANTIZATION_MAP_FEATURES_KHR
+  , STRUCTURE_TYPE_VIDEO_ENCODE_QUANTIZATION_MAP_SESSION_PARAMETERS_CREATE_INFO_KHR
+  , STRUCTURE_TYPE_VIDEO_ENCODE_QUANTIZATION_MAP_INFO_KHR
+  , STRUCTURE_TYPE_VIDEO_FORMAT_QUANTIZATION_MAP_PROPERTIES_KHR
+  , STRUCTURE_TYPE_VIDEO_ENCODE_QUANTIZATION_MAP_CAPABILITIES_KHR
+  , STRUCTURE_TYPE_PHYSICAL_DEVICE_VIDEO_ENCODE_INTRA_REFRESH_FEATURES_KHR
+  , STRUCTURE_TYPE_VIDEO_REFERENCE_INTRA_REFRESH_INFO_KHR
+  , STRUCTURE_TYPE_VIDEO_ENCODE_INTRA_REFRESH_INFO_KHR
+  , STRUCTURE_TYPE_VIDEO_ENCODE_SESSION_INTRA_REFRESH_CREATE_INFO_KHR
+  , STRUCTURE_TYPE_VIDEO_ENCODE_INTRA_REFRESH_CAPABILITIES_KHR
   , STRUCTURE_TYPE_DECOMPRESS_MEMORY_INFO_EXT
   , STRUCTURE_TYPE_PHYSICAL_DEVICE_MEMORY_DECOMPRESSION_PROPERTIES_EXT
   , STRUCTURE_TYPE_PHYSICAL_DEVICE_MEMORY_DECOMPRESSION_FEATURES_EXT
@@ -4451,6 +4933,28 @@ pattern STRUCTURE_TYPE_BIND_BUFFER_MEMORY_INFO = StructureType 1000157000
   , STRUCTURE_TYPE_ATTACHMENT_FEEDBACK_LOOP_INFO_EXT
   , STRUCTURE_TYPE_PHYSICAL_DEVICE_UNIFIED_IMAGE_LAYOUTS_FEATURES_KHR
   , STRUCTURE_TYPE_PHYSICAL_DEVICE_ATTACHMENT_FEEDBACK_LOOP_DYNAMIC_STATE_FEATURES_EXT
+  , STRUCTURE_TYPE_VIDEO_INLINE_QUERY_INFO_KHR
+  , STRUCTURE_TYPE_PHYSICAL_DEVICE_VIDEO_MAINTENANCE_1_FEATURES_KHR
+  , STRUCTURE_TYPE_VIDEO_DECODE_VP9_PROFILE_INFO_KHR
+  , STRUCTURE_TYPE_VIDEO_DECODE_VP9_PICTURE_INFO_KHR
+  , STRUCTURE_TYPE_VIDEO_DECODE_VP9_CAPABILITIES_KHR
+  , STRUCTURE_TYPE_PHYSICAL_DEVICE_VIDEO_DECODE_VP9_FEATURES_KHR
+  , STRUCTURE_TYPE_VIDEO_ENCODE_AV1_GOP_REMAINING_FRAME_INFO_KHR
+  , STRUCTURE_TYPE_VIDEO_ENCODE_AV1_SESSION_CREATE_INFO_KHR
+  , STRUCTURE_TYPE_VIDEO_ENCODE_AV1_QUALITY_LEVEL_PROPERTIES_KHR
+  , STRUCTURE_TYPE_VIDEO_ENCODE_AV1_RATE_CONTROL_LAYER_INFO_KHR
+  , STRUCTURE_TYPE_VIDEO_ENCODE_AV1_RATE_CONTROL_INFO_KHR
+  , STRUCTURE_TYPE_VIDEO_ENCODE_AV1_PROFILE_INFO_KHR
+  , STRUCTURE_TYPE_PHYSICAL_DEVICE_VIDEO_ENCODE_AV1_FEATURES_KHR
+  , STRUCTURE_TYPE_VIDEO_ENCODE_AV1_DPB_SLOT_INFO_KHR
+  , STRUCTURE_TYPE_VIDEO_ENCODE_AV1_PICTURE_INFO_KHR
+  , STRUCTURE_TYPE_VIDEO_ENCODE_AV1_SESSION_PARAMETERS_CREATE_INFO_KHR
+  , STRUCTURE_TYPE_VIDEO_ENCODE_AV1_CAPABILITIES_KHR
+  , STRUCTURE_TYPE_VIDEO_DECODE_AV1_DPB_SLOT_INFO_KHR
+  , STRUCTURE_TYPE_VIDEO_DECODE_AV1_SESSION_PARAMETERS_CREATE_INFO_KHR
+  , STRUCTURE_TYPE_VIDEO_DECODE_AV1_PROFILE_INFO_KHR
+  , STRUCTURE_TYPE_VIDEO_DECODE_AV1_PICTURE_INFO_KHR
+  , STRUCTURE_TYPE_VIDEO_DECODE_AV1_CAPABILITIES_KHR
   , STRUCTURE_TYPE_PHYSICAL_DEVICE_COMPUTE_SHADER_DERIVATIVES_PROPERTIES_KHR
   , STRUCTURE_TYPE_PHYSICAL_DEVICE_COMPUTE_SHADER_DERIVATIVES_FEATURES_KHR
   , STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_MATRIX_PROPERTIES_KHR
@@ -4618,6 +5122,17 @@ pattern STRUCTURE_TYPE_BIND_BUFFER_MEMORY_INFO = StructureType 1000157000
   , STRUCTURE_TYPE_EXPORT_METAL_OBJECT_CREATE_INFO_EXT
   , STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_SPLIT_BARRIER_PROPERTIES_EXT
   , STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_SPLIT_BARRIER_FEATURES_EXT
+  , STRUCTURE_TYPE_VIDEO_ENCODE_SESSION_PARAMETERS_FEEDBACK_INFO_KHR
+  , STRUCTURE_TYPE_VIDEO_ENCODE_SESSION_PARAMETERS_GET_INFO_KHR
+  , STRUCTURE_TYPE_VIDEO_ENCODE_QUALITY_LEVEL_INFO_KHR
+  , STRUCTURE_TYPE_VIDEO_ENCODE_QUALITY_LEVEL_PROPERTIES_KHR
+  , STRUCTURE_TYPE_PHYSICAL_DEVICE_VIDEO_ENCODE_QUALITY_LEVEL_INFO_KHR
+  , STRUCTURE_TYPE_QUERY_POOL_VIDEO_ENCODE_FEEDBACK_CREATE_INFO_KHR
+  , STRUCTURE_TYPE_VIDEO_ENCODE_USAGE_INFO_KHR
+  , STRUCTURE_TYPE_VIDEO_ENCODE_CAPABILITIES_KHR
+  , STRUCTURE_TYPE_VIDEO_ENCODE_RATE_CONTROL_LAYER_INFO_KHR
+  , STRUCTURE_TYPE_VIDEO_ENCODE_RATE_CONTROL_INFO_KHR
+  , STRUCTURE_TYPE_VIDEO_ENCODE_INFO_KHR
   , STRUCTURE_TYPE_PHYSICAL_DEVICE_PRESENT_ID_FEATURES_KHR
   , STRUCTURE_TYPE_PRESENT_ID_KHR
   , STRUCTURE_TYPE_PIPELINE_LIBRARY_CREATE_INFO_KHR
@@ -4690,6 +5205,12 @@ pattern STRUCTURE_TYPE_BIND_BUFFER_MEMORY_INFO = StructureType 1000157000
   , STRUCTURE_TYPE_SWAPCHAIN_TIMING_PROPERTIES_EXT
   , STRUCTURE_TYPE_PHYSICAL_DEVICE_PRESENT_TIMING_FEATURES_EXT
   , STRUCTURE_TYPE_PHYSICAL_DEVICE_VERTEX_ATTRIBUTE_DIVISOR_PROPERTIES_EXT
+  , STRUCTURE_TYPE_VIDEO_DECODE_H265_DPB_SLOT_INFO_KHR
+  , STRUCTURE_TYPE_VIDEO_DECODE_H265_PICTURE_INFO_KHR
+  , STRUCTURE_TYPE_VIDEO_DECODE_H265_PROFILE_INFO_KHR
+  , STRUCTURE_TYPE_VIDEO_DECODE_H265_SESSION_PARAMETERS_ADD_INFO_KHR
+  , STRUCTURE_TYPE_VIDEO_DECODE_H265_SESSION_PARAMETERS_CREATE_INFO_KHR
+  , STRUCTURE_TYPE_VIDEO_DECODE_H265_CAPABILITIES_KHR
   , STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_CLOCK_FEATURES_KHR
   , STRUCTURE_TYPE_PHYSICAL_DEVICE_EXTERNAL_MEMORY_HOST_PROPERTIES_EXT
   , STRUCTURE_TYPE_MEMORY_HOST_POINTER_PROPERTIES_EXT
@@ -4808,9 +5329,63 @@ pattern STRUCTURE_TYPE_BIND_BUFFER_MEMORY_INFO = StructureType 1000157000
   , STRUCTURE_TYPE_PHYSICAL_DEVICE_ASTC_DECODE_FEATURES_EXT
   , STRUCTURE_TYPE_IMAGE_VIEW_ASTC_DECODE_MODE_EXT
   , STRUCTURE_TYPE_VALIDATION_FLAGS_EXT
+  , STRUCTURE_TYPE_VIDEO_DECODE_H264_DPB_SLOT_INFO_KHR
+  , STRUCTURE_TYPE_VIDEO_DECODE_H264_SESSION_PARAMETERS_ADD_INFO_KHR
+  , STRUCTURE_TYPE_VIDEO_DECODE_H264_SESSION_PARAMETERS_CREATE_INFO_KHR
+  , STRUCTURE_TYPE_VIDEO_DECODE_H264_PROFILE_INFO_KHR
+  , STRUCTURE_TYPE_VIDEO_DECODE_H264_PICTURE_INFO_KHR
+  , STRUCTURE_TYPE_VIDEO_DECODE_H264_CAPABILITIES_KHR
+  , STRUCTURE_TYPE_VIDEO_ENCODE_H265_SESSION_PARAMETERS_FEEDBACK_INFO_KHR
+  , STRUCTURE_TYPE_VIDEO_ENCODE_H265_SESSION_PARAMETERS_GET_INFO_KHR
+  , STRUCTURE_TYPE_VIDEO_ENCODE_H265_QUALITY_LEVEL_PROPERTIES_KHR
+  , STRUCTURE_TYPE_VIDEO_ENCODE_H265_SESSION_CREATE_INFO_KHR
+  , STRUCTURE_TYPE_VIDEO_ENCODE_H265_RATE_CONTROL_LAYER_INFO_KHR
+  , STRUCTURE_TYPE_VIDEO_ENCODE_H265_RATE_CONTROL_INFO_KHR
+  , STRUCTURE_TYPE_VIDEO_ENCODE_H265_PROFILE_INFO_KHR
+  , STRUCTURE_TYPE_VIDEO_ENCODE_H265_GOP_REMAINING_FRAME_INFO_KHR
+  , STRUCTURE_TYPE_VIDEO_ENCODE_H265_NALU_SLICE_SEGMENT_INFO_KHR
+  , STRUCTURE_TYPE_VIDEO_ENCODE_H265_DPB_SLOT_INFO_KHR
+  , STRUCTURE_TYPE_VIDEO_ENCODE_H265_PICTURE_INFO_KHR
+  , STRUCTURE_TYPE_VIDEO_ENCODE_H265_SESSION_PARAMETERS_ADD_INFO_KHR
+  , STRUCTURE_TYPE_VIDEO_ENCODE_H265_SESSION_PARAMETERS_CREATE_INFO_KHR
+  , STRUCTURE_TYPE_VIDEO_ENCODE_H265_CAPABILITIES_KHR
+  , STRUCTURE_TYPE_VIDEO_ENCODE_H264_SESSION_PARAMETERS_FEEDBACK_INFO_KHR
+  , STRUCTURE_TYPE_VIDEO_ENCODE_H264_SESSION_PARAMETERS_GET_INFO_KHR
+  , STRUCTURE_TYPE_VIDEO_ENCODE_H264_QUALITY_LEVEL_PROPERTIES_KHR
+  , STRUCTURE_TYPE_VIDEO_ENCODE_H264_SESSION_CREATE_INFO_KHR
+  , STRUCTURE_TYPE_VIDEO_ENCODE_H264_RATE_CONTROL_LAYER_INFO_KHR
+  , STRUCTURE_TYPE_VIDEO_ENCODE_H264_RATE_CONTROL_INFO_KHR
+  , STRUCTURE_TYPE_VIDEO_ENCODE_H264_PROFILE_INFO_KHR
+  , STRUCTURE_TYPE_VIDEO_ENCODE_H264_GOP_REMAINING_FRAME_INFO_KHR
+  , STRUCTURE_TYPE_VIDEO_ENCODE_H264_NALU_SLICE_INFO_KHR
+  , STRUCTURE_TYPE_VIDEO_ENCODE_H264_DPB_SLOT_INFO_KHR
+  , STRUCTURE_TYPE_VIDEO_ENCODE_H264_PICTURE_INFO_KHR
+  , STRUCTURE_TYPE_VIDEO_ENCODE_H264_SESSION_PARAMETERS_ADD_INFO_KHR
+  , STRUCTURE_TYPE_VIDEO_ENCODE_H264_SESSION_PARAMETERS_CREATE_INFO_KHR
+  , STRUCTURE_TYPE_VIDEO_ENCODE_H264_CAPABILITIES_KHR
   , STRUCTURE_TYPE_PIPELINE_RASTERIZATION_STATE_STREAM_CREATE_INFO_EXT
   , STRUCTURE_TYPE_PHYSICAL_DEVICE_TRANSFORM_FEEDBACK_PROPERTIES_EXT
   , STRUCTURE_TYPE_PHYSICAL_DEVICE_TRANSFORM_FEEDBACK_FEATURES_EXT
+  , STRUCTURE_TYPE_VIDEO_DECODE_USAGE_INFO_KHR
+  , STRUCTURE_TYPE_VIDEO_DECODE_CAPABILITIES_KHR
+  , STRUCTURE_TYPE_VIDEO_DECODE_INFO_KHR
+  , STRUCTURE_TYPE_QUEUE_FAMILY_QUERY_RESULT_STATUS_PROPERTIES_KHR
+  , STRUCTURE_TYPE_VIDEO_FORMAT_PROPERTIES_KHR
+  , STRUCTURE_TYPE_PHYSICAL_DEVICE_VIDEO_FORMAT_INFO_KHR
+  , STRUCTURE_TYPE_VIDEO_PROFILE_LIST_INFO_KHR
+  , STRUCTURE_TYPE_QUEUE_FAMILY_VIDEO_PROPERTIES_KHR
+  , STRUCTURE_TYPE_VIDEO_REFERENCE_SLOT_INFO_KHR
+  , STRUCTURE_TYPE_VIDEO_CODING_CONTROL_INFO_KHR
+  , STRUCTURE_TYPE_VIDEO_END_CODING_INFO_KHR
+  , STRUCTURE_TYPE_VIDEO_BEGIN_CODING_INFO_KHR
+  , STRUCTURE_TYPE_VIDEO_SESSION_PARAMETERS_UPDATE_INFO_KHR
+  , STRUCTURE_TYPE_VIDEO_SESSION_PARAMETERS_CREATE_INFO_KHR
+  , STRUCTURE_TYPE_VIDEO_SESSION_CREATE_INFO_KHR
+  , STRUCTURE_TYPE_BIND_VIDEO_SESSION_MEMORY_INFO_KHR
+  , STRUCTURE_TYPE_VIDEO_SESSION_MEMORY_REQUIREMENTS_KHR
+  , STRUCTURE_TYPE_VIDEO_PICTURE_RESOURCE_INFO_KHR
+  , STRUCTURE_TYPE_VIDEO_CAPABILITIES_KHR
+  , STRUCTURE_TYPE_VIDEO_PROFILE_INFO_KHR
   , STRUCTURE_TYPE_DEBUG_MARKER_MARKER_INFO_EXT
   , STRUCTURE_TYPE_DEBUG_MARKER_OBJECT_TAG_INFO_EXT
   , STRUCTURE_TYPE_DEBUG_MARKER_OBJECT_NAME_INFO_EXT
@@ -5449,6 +6024,34 @@ showTableStructureType =
     , "IMPORT_MEMORY_METAL_HANDLE_INFO_EXT"
     )
   ,
+    ( STRUCTURE_TYPE_QUERY_POOL_VIDEO_ENCODE_PER_PARTITION_FEEDBACK_CREATE_INFO_KHR
+    , "QUERY_POOL_VIDEO_ENCODE_PER_PARTITION_FEEDBACK_CREATE_INFO_KHR"
+    )
+  ,
+    ( STRUCTURE_TYPE_VIDEO_ENCODE_FEEDBACK_2_CAPABILITIES_KHR
+    , "VIDEO_ENCODE_FEEDBACK_2_CAPABILITIES_KHR"
+    )
+  ,
+    ( STRUCTURE_TYPE_PHYSICAL_DEVICE_VIDEO_ENCODE_FEEDBACK_2_FEATURES_KHR
+    , "PHYSICAL_DEVICE_VIDEO_ENCODE_FEEDBACK_2_FEATURES_KHR"
+    )
+  ,
+    ( STRUCTURE_TYPE_VIDEO_DECODE_AV1_INLINE_SESSION_PARAMETERS_INFO_KHR
+    , "VIDEO_DECODE_AV1_INLINE_SESSION_PARAMETERS_INFO_KHR"
+    )
+  ,
+    ( STRUCTURE_TYPE_VIDEO_DECODE_H265_INLINE_SESSION_PARAMETERS_INFO_KHR
+    , "VIDEO_DECODE_H265_INLINE_SESSION_PARAMETERS_INFO_KHR"
+    )
+  ,
+    ( STRUCTURE_TYPE_VIDEO_DECODE_H264_INLINE_SESSION_PARAMETERS_INFO_KHR
+    , "VIDEO_DECODE_H264_INLINE_SESSION_PARAMETERS_INFO_KHR"
+    )
+  ,
+    ( STRUCTURE_TYPE_PHYSICAL_DEVICE_VIDEO_MAINTENANCE_2_FEATURES_KHR
+    , "PHYSICAL_DEVICE_VIDEO_MAINTENANCE_2_FEATURES_KHR"
+    )
+  ,
     ( STRUCTURE_TYPE_QUEUE_FAMILY_OWNERSHIP_TRANSFER_PROPERTIES_KHR
     , "QUEUE_FAMILY_OWNERSHIP_TRANSFER_PROPERTIES_KHR"
     )
@@ -5593,6 +6196,66 @@ showTableStructureType =
     , "PHYSICAL_DEVICE_SHADER_RELAXED_EXTENDED_INSTRUCTION_FEATURES_KHR"
     )
   ,
+    ( STRUCTURE_TYPE_VIDEO_FORMAT_AV1_QUANTIZATION_MAP_PROPERTIES_KHR
+    , "VIDEO_FORMAT_AV1_QUANTIZATION_MAP_PROPERTIES_KHR"
+    )
+  ,
+    ( STRUCTURE_TYPE_VIDEO_ENCODE_AV1_QUANTIZATION_MAP_CAPABILITIES_KHR
+    , "VIDEO_ENCODE_AV1_QUANTIZATION_MAP_CAPABILITIES_KHR"
+    )
+  ,
+    ( STRUCTURE_TYPE_VIDEO_FORMAT_H265_QUANTIZATION_MAP_PROPERTIES_KHR
+    , "VIDEO_FORMAT_H265_QUANTIZATION_MAP_PROPERTIES_KHR"
+    )
+  ,
+    ( STRUCTURE_TYPE_VIDEO_ENCODE_H265_QUANTIZATION_MAP_CAPABILITIES_KHR
+    , "VIDEO_ENCODE_H265_QUANTIZATION_MAP_CAPABILITIES_KHR"
+    )
+  ,
+    ( STRUCTURE_TYPE_VIDEO_ENCODE_H264_QUANTIZATION_MAP_CAPABILITIES_KHR
+    , "VIDEO_ENCODE_H264_QUANTIZATION_MAP_CAPABILITIES_KHR"
+    )
+  ,
+    ( STRUCTURE_TYPE_PHYSICAL_DEVICE_VIDEO_ENCODE_QUANTIZATION_MAP_FEATURES_KHR
+    , "PHYSICAL_DEVICE_VIDEO_ENCODE_QUANTIZATION_MAP_FEATURES_KHR"
+    )
+  ,
+    ( STRUCTURE_TYPE_VIDEO_ENCODE_QUANTIZATION_MAP_SESSION_PARAMETERS_CREATE_INFO_KHR
+    , "VIDEO_ENCODE_QUANTIZATION_MAP_SESSION_PARAMETERS_CREATE_INFO_KHR"
+    )
+  ,
+    ( STRUCTURE_TYPE_VIDEO_ENCODE_QUANTIZATION_MAP_INFO_KHR
+    , "VIDEO_ENCODE_QUANTIZATION_MAP_INFO_KHR"
+    )
+  ,
+    ( STRUCTURE_TYPE_VIDEO_FORMAT_QUANTIZATION_MAP_PROPERTIES_KHR
+    , "VIDEO_FORMAT_QUANTIZATION_MAP_PROPERTIES_KHR"
+    )
+  ,
+    ( STRUCTURE_TYPE_VIDEO_ENCODE_QUANTIZATION_MAP_CAPABILITIES_KHR
+    , "VIDEO_ENCODE_QUANTIZATION_MAP_CAPABILITIES_KHR"
+    )
+  ,
+    ( STRUCTURE_TYPE_PHYSICAL_DEVICE_VIDEO_ENCODE_INTRA_REFRESH_FEATURES_KHR
+    , "PHYSICAL_DEVICE_VIDEO_ENCODE_INTRA_REFRESH_FEATURES_KHR"
+    )
+  ,
+    ( STRUCTURE_TYPE_VIDEO_REFERENCE_INTRA_REFRESH_INFO_KHR
+    , "VIDEO_REFERENCE_INTRA_REFRESH_INFO_KHR"
+    )
+  ,
+    ( STRUCTURE_TYPE_VIDEO_ENCODE_INTRA_REFRESH_INFO_KHR
+    , "VIDEO_ENCODE_INTRA_REFRESH_INFO_KHR"
+    )
+  ,
+    ( STRUCTURE_TYPE_VIDEO_ENCODE_SESSION_INTRA_REFRESH_CREATE_INFO_KHR
+    , "VIDEO_ENCODE_SESSION_INTRA_REFRESH_CREATE_INFO_KHR"
+    )
+  ,
+    ( STRUCTURE_TYPE_VIDEO_ENCODE_INTRA_REFRESH_CAPABILITIES_KHR
+    , "VIDEO_ENCODE_INTRA_REFRESH_CAPABILITIES_KHR"
+    )
+  ,
     ( STRUCTURE_TYPE_DECOMPRESS_MEMORY_INFO_EXT
     , "DECOMPRESS_MEMORY_INFO_EXT"
     )
@@ -5643,6 +6306,94 @@ showTableStructureType =
   ,
     ( STRUCTURE_TYPE_PHYSICAL_DEVICE_ATTACHMENT_FEEDBACK_LOOP_DYNAMIC_STATE_FEATURES_EXT
     , "PHYSICAL_DEVICE_ATTACHMENT_FEEDBACK_LOOP_DYNAMIC_STATE_FEATURES_EXT"
+    )
+  ,
+    ( STRUCTURE_TYPE_VIDEO_INLINE_QUERY_INFO_KHR
+    , "VIDEO_INLINE_QUERY_INFO_KHR"
+    )
+  ,
+    ( STRUCTURE_TYPE_PHYSICAL_DEVICE_VIDEO_MAINTENANCE_1_FEATURES_KHR
+    , "PHYSICAL_DEVICE_VIDEO_MAINTENANCE_1_FEATURES_KHR"
+    )
+  ,
+    ( STRUCTURE_TYPE_VIDEO_DECODE_VP9_PROFILE_INFO_KHR
+    , "VIDEO_DECODE_VP9_PROFILE_INFO_KHR"
+    )
+  ,
+    ( STRUCTURE_TYPE_VIDEO_DECODE_VP9_PICTURE_INFO_KHR
+    , "VIDEO_DECODE_VP9_PICTURE_INFO_KHR"
+    )
+  ,
+    ( STRUCTURE_TYPE_VIDEO_DECODE_VP9_CAPABILITIES_KHR
+    , "VIDEO_DECODE_VP9_CAPABILITIES_KHR"
+    )
+  ,
+    ( STRUCTURE_TYPE_PHYSICAL_DEVICE_VIDEO_DECODE_VP9_FEATURES_KHR
+    , "PHYSICAL_DEVICE_VIDEO_DECODE_VP9_FEATURES_KHR"
+    )
+  ,
+    ( STRUCTURE_TYPE_VIDEO_ENCODE_AV1_GOP_REMAINING_FRAME_INFO_KHR
+    , "VIDEO_ENCODE_AV1_GOP_REMAINING_FRAME_INFO_KHR"
+    )
+  ,
+    ( STRUCTURE_TYPE_VIDEO_ENCODE_AV1_SESSION_CREATE_INFO_KHR
+    , "VIDEO_ENCODE_AV1_SESSION_CREATE_INFO_KHR"
+    )
+  ,
+    ( STRUCTURE_TYPE_VIDEO_ENCODE_AV1_QUALITY_LEVEL_PROPERTIES_KHR
+    , "VIDEO_ENCODE_AV1_QUALITY_LEVEL_PROPERTIES_KHR"
+    )
+  ,
+    ( STRUCTURE_TYPE_VIDEO_ENCODE_AV1_RATE_CONTROL_LAYER_INFO_KHR
+    , "VIDEO_ENCODE_AV1_RATE_CONTROL_LAYER_INFO_KHR"
+    )
+  ,
+    ( STRUCTURE_TYPE_VIDEO_ENCODE_AV1_RATE_CONTROL_INFO_KHR
+    , "VIDEO_ENCODE_AV1_RATE_CONTROL_INFO_KHR"
+    )
+  ,
+    ( STRUCTURE_TYPE_VIDEO_ENCODE_AV1_PROFILE_INFO_KHR
+    , "VIDEO_ENCODE_AV1_PROFILE_INFO_KHR"
+    )
+  ,
+    ( STRUCTURE_TYPE_PHYSICAL_DEVICE_VIDEO_ENCODE_AV1_FEATURES_KHR
+    , "PHYSICAL_DEVICE_VIDEO_ENCODE_AV1_FEATURES_KHR"
+    )
+  ,
+    ( STRUCTURE_TYPE_VIDEO_ENCODE_AV1_DPB_SLOT_INFO_KHR
+    , "VIDEO_ENCODE_AV1_DPB_SLOT_INFO_KHR"
+    )
+  ,
+    ( STRUCTURE_TYPE_VIDEO_ENCODE_AV1_PICTURE_INFO_KHR
+    , "VIDEO_ENCODE_AV1_PICTURE_INFO_KHR"
+    )
+  ,
+    ( STRUCTURE_TYPE_VIDEO_ENCODE_AV1_SESSION_PARAMETERS_CREATE_INFO_KHR
+    , "VIDEO_ENCODE_AV1_SESSION_PARAMETERS_CREATE_INFO_KHR"
+    )
+  ,
+    ( STRUCTURE_TYPE_VIDEO_ENCODE_AV1_CAPABILITIES_KHR
+    , "VIDEO_ENCODE_AV1_CAPABILITIES_KHR"
+    )
+  ,
+    ( STRUCTURE_TYPE_VIDEO_DECODE_AV1_DPB_SLOT_INFO_KHR
+    , "VIDEO_DECODE_AV1_DPB_SLOT_INFO_KHR"
+    )
+  ,
+    ( STRUCTURE_TYPE_VIDEO_DECODE_AV1_SESSION_PARAMETERS_CREATE_INFO_KHR
+    , "VIDEO_DECODE_AV1_SESSION_PARAMETERS_CREATE_INFO_KHR"
+    )
+  ,
+    ( STRUCTURE_TYPE_VIDEO_DECODE_AV1_PROFILE_INFO_KHR
+    , "VIDEO_DECODE_AV1_PROFILE_INFO_KHR"
+    )
+  ,
+    ( STRUCTURE_TYPE_VIDEO_DECODE_AV1_PICTURE_INFO_KHR
+    , "VIDEO_DECODE_AV1_PICTURE_INFO_KHR"
+    )
+  ,
+    ( STRUCTURE_TYPE_VIDEO_DECODE_AV1_CAPABILITIES_KHR
+    , "VIDEO_DECODE_AV1_CAPABILITIES_KHR"
     )
   ,
     ( STRUCTURE_TYPE_PHYSICAL_DEVICE_COMPUTE_SHADER_DERIVATIVES_PROPERTIES_KHR
@@ -6310,6 +7061,50 @@ showTableStructureType =
     , "PHYSICAL_DEVICE_SHADER_SPLIT_BARRIER_FEATURES_EXT"
     )
   ,
+    ( STRUCTURE_TYPE_VIDEO_ENCODE_SESSION_PARAMETERS_FEEDBACK_INFO_KHR
+    , "VIDEO_ENCODE_SESSION_PARAMETERS_FEEDBACK_INFO_KHR"
+    )
+  ,
+    ( STRUCTURE_TYPE_VIDEO_ENCODE_SESSION_PARAMETERS_GET_INFO_KHR
+    , "VIDEO_ENCODE_SESSION_PARAMETERS_GET_INFO_KHR"
+    )
+  ,
+    ( STRUCTURE_TYPE_VIDEO_ENCODE_QUALITY_LEVEL_INFO_KHR
+    , "VIDEO_ENCODE_QUALITY_LEVEL_INFO_KHR"
+    )
+  ,
+    ( STRUCTURE_TYPE_VIDEO_ENCODE_QUALITY_LEVEL_PROPERTIES_KHR
+    , "VIDEO_ENCODE_QUALITY_LEVEL_PROPERTIES_KHR"
+    )
+  ,
+    ( STRUCTURE_TYPE_PHYSICAL_DEVICE_VIDEO_ENCODE_QUALITY_LEVEL_INFO_KHR
+    , "PHYSICAL_DEVICE_VIDEO_ENCODE_QUALITY_LEVEL_INFO_KHR"
+    )
+  ,
+    ( STRUCTURE_TYPE_QUERY_POOL_VIDEO_ENCODE_FEEDBACK_CREATE_INFO_KHR
+    , "QUERY_POOL_VIDEO_ENCODE_FEEDBACK_CREATE_INFO_KHR"
+    )
+  ,
+    ( STRUCTURE_TYPE_VIDEO_ENCODE_USAGE_INFO_KHR
+    , "VIDEO_ENCODE_USAGE_INFO_KHR"
+    )
+  ,
+    ( STRUCTURE_TYPE_VIDEO_ENCODE_CAPABILITIES_KHR
+    , "VIDEO_ENCODE_CAPABILITIES_KHR"
+    )
+  ,
+    ( STRUCTURE_TYPE_VIDEO_ENCODE_RATE_CONTROL_LAYER_INFO_KHR
+    , "VIDEO_ENCODE_RATE_CONTROL_LAYER_INFO_KHR"
+    )
+  ,
+    ( STRUCTURE_TYPE_VIDEO_ENCODE_RATE_CONTROL_INFO_KHR
+    , "VIDEO_ENCODE_RATE_CONTROL_INFO_KHR"
+    )
+  ,
+    ( STRUCTURE_TYPE_VIDEO_ENCODE_INFO_KHR
+    , "VIDEO_ENCODE_INFO_KHR"
+    )
+  ,
     ( STRUCTURE_TYPE_PHYSICAL_DEVICE_PRESENT_ID_FEATURES_KHR
     , "PHYSICAL_DEVICE_PRESENT_ID_FEATURES_KHR"
     )
@@ -6593,6 +7388,30 @@ showTableStructureType =
   ,
     ( STRUCTURE_TYPE_PHYSICAL_DEVICE_VERTEX_ATTRIBUTE_DIVISOR_PROPERTIES_EXT
     , "PHYSICAL_DEVICE_VERTEX_ATTRIBUTE_DIVISOR_PROPERTIES_EXT"
+    )
+  ,
+    ( STRUCTURE_TYPE_VIDEO_DECODE_H265_DPB_SLOT_INFO_KHR
+    , "VIDEO_DECODE_H265_DPB_SLOT_INFO_KHR"
+    )
+  ,
+    ( STRUCTURE_TYPE_VIDEO_DECODE_H265_PICTURE_INFO_KHR
+    , "VIDEO_DECODE_H265_PICTURE_INFO_KHR"
+    )
+  ,
+    ( STRUCTURE_TYPE_VIDEO_DECODE_H265_PROFILE_INFO_KHR
+    , "VIDEO_DECODE_H265_PROFILE_INFO_KHR"
+    )
+  ,
+    ( STRUCTURE_TYPE_VIDEO_DECODE_H265_SESSION_PARAMETERS_ADD_INFO_KHR
+    , "VIDEO_DECODE_H265_SESSION_PARAMETERS_ADD_INFO_KHR"
+    )
+  ,
+    ( STRUCTURE_TYPE_VIDEO_DECODE_H265_SESSION_PARAMETERS_CREATE_INFO_KHR
+    , "VIDEO_DECODE_H265_SESSION_PARAMETERS_CREATE_INFO_KHR"
+    )
+  ,
+    ( STRUCTURE_TYPE_VIDEO_DECODE_H265_CAPABILITIES_KHR
+    , "VIDEO_DECODE_H265_CAPABILITIES_KHR"
     )
   ,
     ( STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_CLOCK_FEATURES_KHR
@@ -7064,6 +7883,142 @@ showTableStructureType =
     , "VALIDATION_FLAGS_EXT"
     )
   ,
+    ( STRUCTURE_TYPE_VIDEO_DECODE_H264_DPB_SLOT_INFO_KHR
+    , "VIDEO_DECODE_H264_DPB_SLOT_INFO_KHR"
+    )
+  ,
+    ( STRUCTURE_TYPE_VIDEO_DECODE_H264_SESSION_PARAMETERS_ADD_INFO_KHR
+    , "VIDEO_DECODE_H264_SESSION_PARAMETERS_ADD_INFO_KHR"
+    )
+  ,
+    ( STRUCTURE_TYPE_VIDEO_DECODE_H264_SESSION_PARAMETERS_CREATE_INFO_KHR
+    , "VIDEO_DECODE_H264_SESSION_PARAMETERS_CREATE_INFO_KHR"
+    )
+  ,
+    ( STRUCTURE_TYPE_VIDEO_DECODE_H264_PROFILE_INFO_KHR
+    , "VIDEO_DECODE_H264_PROFILE_INFO_KHR"
+    )
+  ,
+    ( STRUCTURE_TYPE_VIDEO_DECODE_H264_PICTURE_INFO_KHR
+    , "VIDEO_DECODE_H264_PICTURE_INFO_KHR"
+    )
+  ,
+    ( STRUCTURE_TYPE_VIDEO_DECODE_H264_CAPABILITIES_KHR
+    , "VIDEO_DECODE_H264_CAPABILITIES_KHR"
+    )
+  ,
+    ( STRUCTURE_TYPE_VIDEO_ENCODE_H265_SESSION_PARAMETERS_FEEDBACK_INFO_KHR
+    , "VIDEO_ENCODE_H265_SESSION_PARAMETERS_FEEDBACK_INFO_KHR"
+    )
+  ,
+    ( STRUCTURE_TYPE_VIDEO_ENCODE_H265_SESSION_PARAMETERS_GET_INFO_KHR
+    , "VIDEO_ENCODE_H265_SESSION_PARAMETERS_GET_INFO_KHR"
+    )
+  ,
+    ( STRUCTURE_TYPE_VIDEO_ENCODE_H265_QUALITY_LEVEL_PROPERTIES_KHR
+    , "VIDEO_ENCODE_H265_QUALITY_LEVEL_PROPERTIES_KHR"
+    )
+  ,
+    ( STRUCTURE_TYPE_VIDEO_ENCODE_H265_SESSION_CREATE_INFO_KHR
+    , "VIDEO_ENCODE_H265_SESSION_CREATE_INFO_KHR"
+    )
+  ,
+    ( STRUCTURE_TYPE_VIDEO_ENCODE_H265_RATE_CONTROL_LAYER_INFO_KHR
+    , "VIDEO_ENCODE_H265_RATE_CONTROL_LAYER_INFO_KHR"
+    )
+  ,
+    ( STRUCTURE_TYPE_VIDEO_ENCODE_H265_RATE_CONTROL_INFO_KHR
+    , "VIDEO_ENCODE_H265_RATE_CONTROL_INFO_KHR"
+    )
+  ,
+    ( STRUCTURE_TYPE_VIDEO_ENCODE_H265_PROFILE_INFO_KHR
+    , "VIDEO_ENCODE_H265_PROFILE_INFO_KHR"
+    )
+  ,
+    ( STRUCTURE_TYPE_VIDEO_ENCODE_H265_GOP_REMAINING_FRAME_INFO_KHR
+    , "VIDEO_ENCODE_H265_GOP_REMAINING_FRAME_INFO_KHR"
+    )
+  ,
+    ( STRUCTURE_TYPE_VIDEO_ENCODE_H265_NALU_SLICE_SEGMENT_INFO_KHR
+    , "VIDEO_ENCODE_H265_NALU_SLICE_SEGMENT_INFO_KHR"
+    )
+  ,
+    ( STRUCTURE_TYPE_VIDEO_ENCODE_H265_DPB_SLOT_INFO_KHR
+    , "VIDEO_ENCODE_H265_DPB_SLOT_INFO_KHR"
+    )
+  ,
+    ( STRUCTURE_TYPE_VIDEO_ENCODE_H265_PICTURE_INFO_KHR
+    , "VIDEO_ENCODE_H265_PICTURE_INFO_KHR"
+    )
+  ,
+    ( STRUCTURE_TYPE_VIDEO_ENCODE_H265_SESSION_PARAMETERS_ADD_INFO_KHR
+    , "VIDEO_ENCODE_H265_SESSION_PARAMETERS_ADD_INFO_KHR"
+    )
+  ,
+    ( STRUCTURE_TYPE_VIDEO_ENCODE_H265_SESSION_PARAMETERS_CREATE_INFO_KHR
+    , "VIDEO_ENCODE_H265_SESSION_PARAMETERS_CREATE_INFO_KHR"
+    )
+  ,
+    ( STRUCTURE_TYPE_VIDEO_ENCODE_H265_CAPABILITIES_KHR
+    , "VIDEO_ENCODE_H265_CAPABILITIES_KHR"
+    )
+  ,
+    ( STRUCTURE_TYPE_VIDEO_ENCODE_H264_SESSION_PARAMETERS_FEEDBACK_INFO_KHR
+    , "VIDEO_ENCODE_H264_SESSION_PARAMETERS_FEEDBACK_INFO_KHR"
+    )
+  ,
+    ( STRUCTURE_TYPE_VIDEO_ENCODE_H264_SESSION_PARAMETERS_GET_INFO_KHR
+    , "VIDEO_ENCODE_H264_SESSION_PARAMETERS_GET_INFO_KHR"
+    )
+  ,
+    ( STRUCTURE_TYPE_VIDEO_ENCODE_H264_QUALITY_LEVEL_PROPERTIES_KHR
+    , "VIDEO_ENCODE_H264_QUALITY_LEVEL_PROPERTIES_KHR"
+    )
+  ,
+    ( STRUCTURE_TYPE_VIDEO_ENCODE_H264_SESSION_CREATE_INFO_KHR
+    , "VIDEO_ENCODE_H264_SESSION_CREATE_INFO_KHR"
+    )
+  ,
+    ( STRUCTURE_TYPE_VIDEO_ENCODE_H264_RATE_CONTROL_LAYER_INFO_KHR
+    , "VIDEO_ENCODE_H264_RATE_CONTROL_LAYER_INFO_KHR"
+    )
+  ,
+    ( STRUCTURE_TYPE_VIDEO_ENCODE_H264_RATE_CONTROL_INFO_KHR
+    , "VIDEO_ENCODE_H264_RATE_CONTROL_INFO_KHR"
+    )
+  ,
+    ( STRUCTURE_TYPE_VIDEO_ENCODE_H264_PROFILE_INFO_KHR
+    , "VIDEO_ENCODE_H264_PROFILE_INFO_KHR"
+    )
+  ,
+    ( STRUCTURE_TYPE_VIDEO_ENCODE_H264_GOP_REMAINING_FRAME_INFO_KHR
+    , "VIDEO_ENCODE_H264_GOP_REMAINING_FRAME_INFO_KHR"
+    )
+  ,
+    ( STRUCTURE_TYPE_VIDEO_ENCODE_H264_NALU_SLICE_INFO_KHR
+    , "VIDEO_ENCODE_H264_NALU_SLICE_INFO_KHR"
+    )
+  ,
+    ( STRUCTURE_TYPE_VIDEO_ENCODE_H264_DPB_SLOT_INFO_KHR
+    , "VIDEO_ENCODE_H264_DPB_SLOT_INFO_KHR"
+    )
+  ,
+    ( STRUCTURE_TYPE_VIDEO_ENCODE_H264_PICTURE_INFO_KHR
+    , "VIDEO_ENCODE_H264_PICTURE_INFO_KHR"
+    )
+  ,
+    ( STRUCTURE_TYPE_VIDEO_ENCODE_H264_SESSION_PARAMETERS_ADD_INFO_KHR
+    , "VIDEO_ENCODE_H264_SESSION_PARAMETERS_ADD_INFO_KHR"
+    )
+  ,
+    ( STRUCTURE_TYPE_VIDEO_ENCODE_H264_SESSION_PARAMETERS_CREATE_INFO_KHR
+    , "VIDEO_ENCODE_H264_SESSION_PARAMETERS_CREATE_INFO_KHR"
+    )
+  ,
+    ( STRUCTURE_TYPE_VIDEO_ENCODE_H264_CAPABILITIES_KHR
+    , "VIDEO_ENCODE_H264_CAPABILITIES_KHR"
+    )
+  ,
     ( STRUCTURE_TYPE_PIPELINE_RASTERIZATION_STATE_STREAM_CREATE_INFO_EXT
     , "PIPELINE_RASTERIZATION_STATE_STREAM_CREATE_INFO_EXT"
     )
@@ -7074,6 +8029,86 @@ showTableStructureType =
   ,
     ( STRUCTURE_TYPE_PHYSICAL_DEVICE_TRANSFORM_FEEDBACK_FEATURES_EXT
     , "PHYSICAL_DEVICE_TRANSFORM_FEEDBACK_FEATURES_EXT"
+    )
+  ,
+    ( STRUCTURE_TYPE_VIDEO_DECODE_USAGE_INFO_KHR
+    , "VIDEO_DECODE_USAGE_INFO_KHR"
+    )
+  ,
+    ( STRUCTURE_TYPE_VIDEO_DECODE_CAPABILITIES_KHR
+    , "VIDEO_DECODE_CAPABILITIES_KHR"
+    )
+  ,
+    ( STRUCTURE_TYPE_VIDEO_DECODE_INFO_KHR
+    , "VIDEO_DECODE_INFO_KHR"
+    )
+  ,
+    ( STRUCTURE_TYPE_QUEUE_FAMILY_QUERY_RESULT_STATUS_PROPERTIES_KHR
+    , "QUEUE_FAMILY_QUERY_RESULT_STATUS_PROPERTIES_KHR"
+    )
+  ,
+    ( STRUCTURE_TYPE_VIDEO_FORMAT_PROPERTIES_KHR
+    , "VIDEO_FORMAT_PROPERTIES_KHR"
+    )
+  ,
+    ( STRUCTURE_TYPE_PHYSICAL_DEVICE_VIDEO_FORMAT_INFO_KHR
+    , "PHYSICAL_DEVICE_VIDEO_FORMAT_INFO_KHR"
+    )
+  ,
+    ( STRUCTURE_TYPE_VIDEO_PROFILE_LIST_INFO_KHR
+    , "VIDEO_PROFILE_LIST_INFO_KHR"
+    )
+  ,
+    ( STRUCTURE_TYPE_QUEUE_FAMILY_VIDEO_PROPERTIES_KHR
+    , "QUEUE_FAMILY_VIDEO_PROPERTIES_KHR"
+    )
+  ,
+    ( STRUCTURE_TYPE_VIDEO_REFERENCE_SLOT_INFO_KHR
+    , "VIDEO_REFERENCE_SLOT_INFO_KHR"
+    )
+  ,
+    ( STRUCTURE_TYPE_VIDEO_CODING_CONTROL_INFO_KHR
+    , "VIDEO_CODING_CONTROL_INFO_KHR"
+    )
+  ,
+    ( STRUCTURE_TYPE_VIDEO_END_CODING_INFO_KHR
+    , "VIDEO_END_CODING_INFO_KHR"
+    )
+  ,
+    ( STRUCTURE_TYPE_VIDEO_BEGIN_CODING_INFO_KHR
+    , "VIDEO_BEGIN_CODING_INFO_KHR"
+    )
+  ,
+    ( STRUCTURE_TYPE_VIDEO_SESSION_PARAMETERS_UPDATE_INFO_KHR
+    , "VIDEO_SESSION_PARAMETERS_UPDATE_INFO_KHR"
+    )
+  ,
+    ( STRUCTURE_TYPE_VIDEO_SESSION_PARAMETERS_CREATE_INFO_KHR
+    , "VIDEO_SESSION_PARAMETERS_CREATE_INFO_KHR"
+    )
+  ,
+    ( STRUCTURE_TYPE_VIDEO_SESSION_CREATE_INFO_KHR
+    , "VIDEO_SESSION_CREATE_INFO_KHR"
+    )
+  ,
+    ( STRUCTURE_TYPE_BIND_VIDEO_SESSION_MEMORY_INFO_KHR
+    , "BIND_VIDEO_SESSION_MEMORY_INFO_KHR"
+    )
+  ,
+    ( STRUCTURE_TYPE_VIDEO_SESSION_MEMORY_REQUIREMENTS_KHR
+    , "VIDEO_SESSION_MEMORY_REQUIREMENTS_KHR"
+    )
+  ,
+    ( STRUCTURE_TYPE_VIDEO_PICTURE_RESOURCE_INFO_KHR
+    , "VIDEO_PICTURE_RESOURCE_INFO_KHR"
+    )
+  ,
+    ( STRUCTURE_TYPE_VIDEO_CAPABILITIES_KHR
+    , "VIDEO_CAPABILITIES_KHR"
+    )
+  ,
+    ( STRUCTURE_TYPE_VIDEO_PROFILE_INFO_KHR
+    , "VIDEO_PROFILE_INFO_KHR"
     )
   ,
     ( STRUCTURE_TYPE_DEBUG_MARKER_MARKER_INFO_EXT

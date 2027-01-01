@@ -1,5 +1,6 @@
 packages:
   ./
+  ./video
   ./openxr
   ./VulkanMemoryAllocator
   ./utils

@@ -1,12 +1,9 @@
 {-# language CPP #-}
 -- No documentation found for Chapter "Space"
-module OpenXR.Core10.Space  ( ActionSpaceCreateInfo
-                            , Posef
-                            , Quaternionf
-                            , ReferenceSpaceCreateInfo
-                            , SpaceLocation
+module OpenXR.Core10.Space  ( SpaceLocation
                             , SpaceVelocity
-                            , Vector3f
+                            , ActionSpaceCreateInfo
+                            , ReferenceSpaceCreateInfo
                             ) where
 
 import OpenXR.CStruct (FromCStruct)
@@ -16,38 +13,6 @@ import {-# SOURCE #-} OpenXR.CStruct.Extends (Chain)
 import {-# SOURCE #-} OpenXR.CStruct.Extends (Extendss)
 import {-# SOURCE #-} OpenXR.CStruct.Extends (PeekChain)
 import {-# SOURCE #-} OpenXR.CStruct.Extends (PokeChain)
-data ActionSpaceCreateInfo
-
-instance ToCStruct ActionSpaceCreateInfo
-instance Show ActionSpaceCreateInfo
-
-instance FromCStruct ActionSpaceCreateInfo
-
-
-data Posef
-
-instance ToCStruct Posef
-instance Show Posef
-
-instance FromCStruct Posef
-
-
-data Quaternionf
-
-instance ToCStruct Quaternionf
-instance Show Quaternionf
-
-instance FromCStruct Quaternionf
-
-
-data ReferenceSpaceCreateInfo
-
-instance ToCStruct ReferenceSpaceCreateInfo
-instance Show ReferenceSpaceCreateInfo
-
-instance FromCStruct ReferenceSpaceCreateInfo
-
-
 type role SpaceLocation nominal
 data SpaceLocation (es :: [Type])
 
@@ -67,10 +32,18 @@ instance Show SpaceVelocity
 instance FromCStruct SpaceVelocity
 
 
-data Vector3f
+data ActionSpaceCreateInfo
 
-instance ToCStruct Vector3f
-instance Show Vector3f
+instance ToCStruct ActionSpaceCreateInfo
+instance Show ActionSpaceCreateInfo
 
-instance FromCStruct Vector3f
+instance FromCStruct ActionSpaceCreateInfo
+
+
+data ReferenceSpaceCreateInfo
+
+instance ToCStruct ReferenceSpaceCreateInfo
+instance Show ReferenceSpaceCreateInfo
+
+instance FromCStruct ReferenceSpaceCreateInfo
 

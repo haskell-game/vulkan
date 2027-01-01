@@ -482,16 +482,15 @@
 -- This page is a generated document. Fixes and changes should be made to
 -- the generator scripts, not directly.
 module Vulkan.Extensions.VK_EXT_opacity_micromap  ( AccelerationStructureTrianglesOpacityMicromapEXT
+                                                  , PhysicalDeviceOpacityMicromapFeaturesEXT
+                                                  , PhysicalDeviceOpacityMicromapPropertiesEXT
                                                   , CopyMemoryToMicromapInfoEXT
                                                   , CopyMicromapInfoEXT
                                                   , CopyMicromapToMemoryInfoEXT
                                                   , MicromapBuildInfoEXT
                                                   , MicromapBuildSizesInfoEXT
                                                   , MicromapCreateInfoEXT
-                                                  , MicromapUsageEXT
                                                   , MicromapVersionInfoEXT
-                                                  , PhysicalDeviceOpacityMicromapFeaturesEXT
-                                                  , PhysicalDeviceOpacityMicromapPropertiesEXT
                                                   ) where
 
 import Vulkan.CStruct (FromCStruct)
@@ -502,6 +501,22 @@ data AccelerationStructureTrianglesOpacityMicromapEXT
 
 instance ToCStruct AccelerationStructureTrianglesOpacityMicromapEXT
 instance Show AccelerationStructureTrianglesOpacityMicromapEXT
+
+
+data PhysicalDeviceOpacityMicromapFeaturesEXT
+
+instance ToCStruct PhysicalDeviceOpacityMicromapFeaturesEXT
+instance Show PhysicalDeviceOpacityMicromapFeaturesEXT
+
+instance FromCStruct PhysicalDeviceOpacityMicromapFeaturesEXT
+
+
+data PhysicalDeviceOpacityMicromapPropertiesEXT
+
+instance ToCStruct PhysicalDeviceOpacityMicromapPropertiesEXT
+instance Show PhysicalDeviceOpacityMicromapPropertiesEXT
+
+instance FromCStruct PhysicalDeviceOpacityMicromapPropertiesEXT
 
 
 data CopyMemoryToMicromapInfoEXT
@@ -546,34 +561,10 @@ instance Show MicromapCreateInfoEXT
 instance FromCStruct MicromapCreateInfoEXT
 
 
-data MicromapUsageEXT
-
-instance ToCStruct MicromapUsageEXT
-instance Show MicromapUsageEXT
-
-instance FromCStruct MicromapUsageEXT
-
-
 data MicromapVersionInfoEXT
 
 instance ToCStruct MicromapVersionInfoEXT
 instance Show MicromapVersionInfoEXT
 
 instance FromCStruct MicromapVersionInfoEXT
-
-
-data PhysicalDeviceOpacityMicromapFeaturesEXT
-
-instance ToCStruct PhysicalDeviceOpacityMicromapFeaturesEXT
-instance Show PhysicalDeviceOpacityMicromapFeaturesEXT
-
-instance FromCStruct PhysicalDeviceOpacityMicromapFeaturesEXT
-
-
-data PhysicalDeviceOpacityMicromapPropertiesEXT
-
-instance ToCStruct PhysicalDeviceOpacityMicromapPropertiesEXT
-instance Show PhysicalDeviceOpacityMicromapPropertiesEXT
-
-instance FromCStruct PhysicalDeviceOpacityMicromapPropertiesEXT
 

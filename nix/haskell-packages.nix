@@ -50,6 +50,14 @@ let
           (optional safeVulkanFFI "--flag=safe-foreign-calls"
             ++ optional buildInstrumented "--flag=trace-calls");
       };
+      vulkan-video = self.developPackage {
+        name = "vulkan-video";
+        root = gitignore ../video;
+        modifier = mod;
+        returnShellEnv = false;
+        cabal2nixOptions =
+          pkgs.lib.optionalString safeVulkanFFI "--flag=safe-foreign-calls";
+      };
       vulkan-utils = self.developPackage {
         name = "vulkan-utils";
         root = gitignore ../utils;

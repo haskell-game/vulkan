@@ -39,8 +39,12 @@ module Vulkan.Core13.Enums.AccessFlags2  ( AccessFlags2
                                                           , ACCESS_2_TRANSFORM_FEEDBACK_COUNTER_WRITE_BIT_EXT
                                                           , ACCESS_2_TRANSFORM_FEEDBACK_COUNTER_READ_BIT_EXT
                                                           , ACCESS_2_TRANSFORM_FEEDBACK_WRITE_BIT_EXT
+                                                          , ACCESS_2_VIDEO_ENCODE_WRITE_BIT_KHR
+                                                          , ACCESS_2_VIDEO_ENCODE_READ_BIT_KHR
                                                           , ACCESS_2_RESOURCE_HEAP_READ_BIT_EXT
                                                           , ACCESS_2_SAMPLER_HEAP_READ_BIT_EXT
+                                                          , ACCESS_2_VIDEO_DECODE_WRITE_BIT_KHR
+                                                          , ACCESS_2_VIDEO_DECODE_READ_BIT_KHR
                                                           , ..
                                                           )
                                          ) where
@@ -372,32 +376,32 @@ type AccessFlags2 = AccessFlagBits2
 --     pipeline stage. It is equivalent to
 --     'ACCESS_2_FRAGMENT_SHADING_RATE_ATTACHMENT_READ_BIT_KHR'.
 --
--- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccessFlagBits2KHR VK_ACCESS_2_VIDEO_DECODE_READ_BIT_KHR>
---     specifies read access to an image or buffer resource in a
+-- -   'ACCESS_2_VIDEO_DECODE_READ_BIT_KHR' specifies read access to an
+--     image or buffer resource in a
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#video-decode-operations video decode operation>.
 --     Such access occurs in the
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPipelineStageFlagBits2KHR VK_PIPELINE_STAGE_2_VIDEO_DECODE_BIT_KHR>
+--     'Vulkan.Core13.Enums.PipelineStageFlags2.PIPELINE_STAGE_2_VIDEO_DECODE_BIT_KHR'
 --     pipeline stage.
 --
--- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccessFlagBits2KHR VK_ACCESS_2_VIDEO_DECODE_WRITE_BIT_KHR>
---     specifies write access to an image or buffer resource in a
+-- -   'ACCESS_2_VIDEO_DECODE_WRITE_BIT_KHR' specifies write access to an
+--     image or buffer resource in a
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#video-decode-operations video decode operation>.
 --     Such access occurs in the
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPipelineStageFlagBits2KHR VK_PIPELINE_STAGE_2_VIDEO_DECODE_BIT_KHR>
+--     'Vulkan.Core13.Enums.PipelineStageFlags2.PIPELINE_STAGE_2_VIDEO_DECODE_BIT_KHR'
 --     pipeline stage.
 --
--- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccessFlagBits2KHR VK_ACCESS_2_VIDEO_ENCODE_READ_BIT_KHR>
---     specifies read access to an image or buffer resource in a
+-- -   'ACCESS_2_VIDEO_ENCODE_READ_BIT_KHR' specifies read access to an
+--     image or buffer resource in a
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#video-encode-operations video encode operation>.
 --     Such access occurs in the
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPipelineStageFlagBits2KHR VK_PIPELINE_STAGE_2_VIDEO_ENCODE_BIT_KHR>
+--     'Vulkan.Core13.Enums.PipelineStageFlags2.PIPELINE_STAGE_2_VIDEO_ENCODE_BIT_KHR'
 --     pipeline stage.
 --
--- -   <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccessFlagBits2KHR VK_ACCESS_2_VIDEO_ENCODE_WRITE_BIT_KHR>
---     specifies write access to an image or buffer resource in a
+-- -   'ACCESS_2_VIDEO_ENCODE_WRITE_BIT_KHR' specifies write access to an
+--     image or buffer resource in a
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#video-encode-operations video encode operation>.
 --     Such access occurs in the
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPipelineStageFlagBits2KHR VK_PIPELINE_STAGE_2_VIDEO_ENCODE_BIT_KHR>
+--     'Vulkan.Core13.Enums.PipelineStageFlags2.PIPELINE_STAGE_2_VIDEO_ENCODE_BIT_KHR'
 --     pipeline stage.
 --
 -- -   'ACCESS_2_DESCRIPTOR_BUFFER_READ_BIT_EXT' specifies read access to a
@@ -603,11 +607,23 @@ pattern ACCESS_2_TRANSFORM_FEEDBACK_COUNTER_READ_BIT_EXT = AccessFlagBits2 0x000
 -- No documentation found for Nested "VkAccessFlagBits2" "VK_ACCESS_2_TRANSFORM_FEEDBACK_WRITE_BIT_EXT"
 pattern ACCESS_2_TRANSFORM_FEEDBACK_WRITE_BIT_EXT = AccessFlagBits2 0x0000000002000000
 
+-- No documentation found for Nested "VkAccessFlagBits2" "VK_ACCESS_2_VIDEO_ENCODE_WRITE_BIT_KHR"
+pattern ACCESS_2_VIDEO_ENCODE_WRITE_BIT_KHR = AccessFlagBits2 0x0000004000000000
+
+-- No documentation found for Nested "VkAccessFlagBits2" "VK_ACCESS_2_VIDEO_ENCODE_READ_BIT_KHR"
+pattern ACCESS_2_VIDEO_ENCODE_READ_BIT_KHR = AccessFlagBits2 0x0000002000000000
+
 -- No documentation found for Nested "VkAccessFlagBits2" "VK_ACCESS_2_RESOURCE_HEAP_READ_BIT_EXT"
 pattern ACCESS_2_RESOURCE_HEAP_READ_BIT_EXT = AccessFlagBits2 0x0400000000000000
 
 -- No documentation found for Nested "VkAccessFlagBits2" "VK_ACCESS_2_SAMPLER_HEAP_READ_BIT_EXT"
 pattern ACCESS_2_SAMPLER_HEAP_READ_BIT_EXT = AccessFlagBits2 0x0200000000000000
+
+-- No documentation found for Nested "VkAccessFlagBits2" "VK_ACCESS_2_VIDEO_DECODE_WRITE_BIT_KHR"
+pattern ACCESS_2_VIDEO_DECODE_WRITE_BIT_KHR = AccessFlagBits2 0x0000001000000000
+
+-- No documentation found for Nested "VkAccessFlagBits2" "VK_ACCESS_2_VIDEO_DECODE_READ_BIT_KHR"
+pattern ACCESS_2_VIDEO_DECODE_READ_BIT_KHR = AccessFlagBits2 0x0000000800000000
 
 conNameAccessFlagBits2 :: String
 conNameAccessFlagBits2 = "AccessFlagBits2"
@@ -737,12 +753,28 @@ showTableAccessFlagBits2 =
     , "TRANSFORM_FEEDBACK_WRITE_BIT_EXT"
     )
   ,
+    ( ACCESS_2_VIDEO_ENCODE_WRITE_BIT_KHR
+    , "VIDEO_ENCODE_WRITE_BIT_KHR"
+    )
+  ,
+    ( ACCESS_2_VIDEO_ENCODE_READ_BIT_KHR
+    , "VIDEO_ENCODE_READ_BIT_KHR"
+    )
+  ,
     ( ACCESS_2_RESOURCE_HEAP_READ_BIT_EXT
     , "RESOURCE_HEAP_READ_BIT_EXT"
     )
   ,
     ( ACCESS_2_SAMPLER_HEAP_READ_BIT_EXT
     , "SAMPLER_HEAP_READ_BIT_EXT"
+    )
+  ,
+    ( ACCESS_2_VIDEO_DECODE_WRITE_BIT_KHR
+    , "VIDEO_DECODE_WRITE_BIT_KHR"
+    )
+  ,
+    ( ACCESS_2_VIDEO_DECODE_READ_BIT_KHR
+    , "VIDEO_DECODE_READ_BIT_KHR"
     )
   ]
 

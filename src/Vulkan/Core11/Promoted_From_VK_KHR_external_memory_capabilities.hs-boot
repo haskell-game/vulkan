@@ -1,11 +1,11 @@
 {-# language CPP #-}
 -- No documentation found for Chapter "Promoted_From_VK_KHR_external_memory_capabilities"
-module Vulkan.Core11.Promoted_From_VK_KHR_external_memory_capabilities  ( ExternalBufferProperties
-                                                                        , ExternalImageFormatProperties
-                                                                        , ExternalMemoryProperties
+module Vulkan.Core11.Promoted_From_VK_KHR_external_memory_capabilities  ( ExternalImageFormatProperties
                                                                         , PhysicalDeviceExternalBufferInfo
                                                                         , PhysicalDeviceExternalImageFormatInfo
                                                                         , PhysicalDeviceIDProperties
+                                                                        , ExternalBufferProperties
+                                                                        , ExternalMemoryProperties
                                                                         ) where
 
 import Vulkan.CStruct (FromCStruct)
@@ -15,28 +15,12 @@ import {-# SOURCE #-} Vulkan.CStruct.Extends (Chain)
 import {-# SOURCE #-} Vulkan.CStruct.Extends (Extendss)
 import {-# SOURCE #-} Vulkan.CStruct.Extends (PeekChain)
 import {-# SOURCE #-} Vulkan.CStruct.Extends (PokeChain)
-data ExternalBufferProperties
-
-instance ToCStruct ExternalBufferProperties
-instance Show ExternalBufferProperties
-
-instance FromCStruct ExternalBufferProperties
-
-
 data ExternalImageFormatProperties
 
 instance ToCStruct ExternalImageFormatProperties
 instance Show ExternalImageFormatProperties
 
 instance FromCStruct ExternalImageFormatProperties
-
-
-data ExternalMemoryProperties
-
-instance ToCStruct ExternalMemoryProperties
-instance Show ExternalMemoryProperties
-
-instance FromCStruct ExternalMemoryProperties
 
 
 type role PhysicalDeviceExternalBufferInfo nominal
@@ -64,4 +48,20 @@ instance ToCStruct PhysicalDeviceIDProperties
 instance Show PhysicalDeviceIDProperties
 
 instance FromCStruct PhysicalDeviceIDProperties
+
+
+data ExternalBufferProperties
+
+instance ToCStruct ExternalBufferProperties
+instance Show ExternalBufferProperties
+
+instance FromCStruct ExternalBufferProperties
+
+
+data ExternalMemoryProperties
+
+instance ToCStruct ExternalMemoryProperties
+instance Show ExternalMemoryProperties
+
+instance FromCStruct ExternalMemoryProperties
 

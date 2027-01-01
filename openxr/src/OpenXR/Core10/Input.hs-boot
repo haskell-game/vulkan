@@ -1,21 +1,18 @@
 {-# language CPP #-}
 -- No documentation found for Chapter "Input"
-module OpenXR.Core10.Input  ( ActionCreateInfo
+module OpenXR.Core10.Input  ( InteractionProfileSuggestedBinding
+                            , ActionCreateInfo
                             , ActionSetCreateInfo
                             , ActionStateBoolean
                             , ActionStateFloat
                             , ActionStateGetInfo
                             , ActionStatePose
                             , ActionStateVector2f
-                            , ActionSuggestedBinding
                             , ActionsSyncInfo
-                            , ActiveActionSet
                             , BoundSourcesForActionEnumerateInfo
                             , InputSourceLocalizedNameGetInfo
                             , InteractionProfileState
-                            , InteractionProfileSuggestedBinding
                             , SessionActionSetsAttachInfo
-                            , Vector2f
                             ) where
 
 import OpenXR.CStruct (FromCStruct)
@@ -25,6 +22,17 @@ import {-# SOURCE #-} OpenXR.CStruct.Extends (Chain)
 import {-# SOURCE #-} OpenXR.CStruct.Extends (Extendss)
 import {-# SOURCE #-} OpenXR.CStruct.Extends (PeekChain)
 import {-# SOURCE #-} OpenXR.CStruct.Extends (PokeChain)
+type role InteractionProfileSuggestedBinding nominal
+data InteractionProfileSuggestedBinding (es :: [Type])
+
+instance ( Extendss InteractionProfileSuggestedBinding es
+         , PokeChain es ) => ToCStruct (InteractionProfileSuggestedBinding es)
+instance Show (Chain es) => Show (InteractionProfileSuggestedBinding es)
+
+instance ( Extendss InteractionProfileSuggestedBinding es
+         , PeekChain es ) => FromCStruct (InteractionProfileSuggestedBinding es)
+
+
 data ActionCreateInfo
 
 instance ToCStruct ActionCreateInfo
@@ -81,28 +89,12 @@ instance Show ActionStateVector2f
 instance FromCStruct ActionStateVector2f
 
 
-data ActionSuggestedBinding
-
-instance ToCStruct ActionSuggestedBinding
-instance Show ActionSuggestedBinding
-
-instance FromCStruct ActionSuggestedBinding
-
-
 data ActionsSyncInfo
 
 instance ToCStruct ActionsSyncInfo
 instance Show ActionsSyncInfo
 
 instance FromCStruct ActionsSyncInfo
-
-
-data ActiveActionSet
-
-instance ToCStruct ActiveActionSet
-instance Show ActiveActionSet
-
-instance FromCStruct ActiveActionSet
 
 
 data BoundSourcesForActionEnumerateInfo
@@ -129,29 +121,10 @@ instance Show InteractionProfileState
 instance FromCStruct InteractionProfileState
 
 
-type role InteractionProfileSuggestedBinding nominal
-data InteractionProfileSuggestedBinding (es :: [Type])
-
-instance ( Extendss InteractionProfileSuggestedBinding es
-         , PokeChain es ) => ToCStruct (InteractionProfileSuggestedBinding es)
-instance Show (Chain es) => Show (InteractionProfileSuggestedBinding es)
-
-instance ( Extendss InteractionProfileSuggestedBinding es
-         , PeekChain es ) => FromCStruct (InteractionProfileSuggestedBinding es)
-
-
 data SessionActionSetsAttachInfo
 
 instance ToCStruct SessionActionSetsAttachInfo
 instance Show SessionActionSetsAttachInfo
 
 instance FromCStruct SessionActionSetsAttachInfo
-
-
-data Vector2f
-
-instance ToCStruct Vector2f
-instance Show Vector2f
-
-instance FromCStruct Vector2f
 

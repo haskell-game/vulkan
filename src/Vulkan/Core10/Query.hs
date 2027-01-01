@@ -88,12 +88,7 @@ import Vulkan.Exception (VulkanException(..))
 import Vulkan.Core10.Enums.StructureType (StructureType(STRUCTURE_TYPE_QUERY_POOL_CREATE_INFO))
 import Vulkan.Core10.Enums.Result (Result(SUCCESS))
 import Vulkan.Core10.Enums.QueryPipelineStatisticFlagBits (QueryPipelineStatisticFlagBits(..))
-import Vulkan.Core10.Enums.QueryPipelineStatisticFlagBits (QueryPipelineStatisticFlags)
-import Vulkan.Core10.Handles (QueryPool(..))
 import Vulkan.Core10.Enums.QueryPoolCreateFlagBits (QueryPoolCreateFlagBits(..))
-import Vulkan.Core10.Enums.QueryPoolCreateFlagBits (QueryPoolCreateFlags)
-import Vulkan.Core10.Enums.QueryResultFlagBits (QueryResultFlagBits(..))
-import Vulkan.Core10.Enums.QueryResultFlagBits (QueryResultFlags)
 import Vulkan.Core10.Enums.QueryType (QueryType(..))
 foreign import ccall
 #if !defined(SAFE_FOREIGN_CALLS)
@@ -108,8 +103,8 @@ foreign import ccall
 --
 -- -   #VUID-vkCreateQueryPool-device-09663# @device@ /must/ support at
 --     least one queue family with one of the
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkQueueFlagBits VK_QUEUE_VIDEO_ENCODE_BIT_KHR>,
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkQueueFlagBits VK_QUEUE_VIDEO_DECODE_BIT_KHR>,
+--     'Vulkan.Core10.Enums.QueueFlagBits.QUEUE_VIDEO_ENCODE_BIT_KHR',
+--     'Vulkan.Core10.Enums.QueueFlagBits.QUEUE_VIDEO_DECODE_BIT_KHR',
 --     'Vulkan.Core10.Enums.QueueFlagBits.QUEUE_COMPUTE_BIT', or
 --     'Vulkan.Core10.Enums.QueueFlagBits.QUEUE_GRAPHICS_BIT' capabilities
 --
@@ -312,7 +307,7 @@ foreign import ccall
 -- @flags@. Otherwise, it is 32 bits.
 --
 -- If
--- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkQueryResultFlagBits VK_QUERY_RESULT_WITH_STATUS_BIT_KHR>
+-- 'Vulkan.Core10.Enums.QueryResultFlagBits.QUERY_RESULT_WITH_STATUS_BIT_KHR'
 -- is set, results for all queries in @queryPool@ identified by
 -- @firstQuery@ and @queryCount@ are copied to @pData@, along with an extra
 -- status value written directly after the results of each query and
@@ -334,7 +329,7 @@ foreign import ccall
 -- If
 -- 'Vulkan.Core10.Enums.QueryResultFlagBits.QUERY_RESULT_WITH_AVAILABILITY_BIT'
 -- or
--- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkQueryResultFlagBits VK_QUERY_RESULT_WITH_STATUS_BIT_KHR>
+-- 'Vulkan.Core10.Enums.QueryResultFlagBits.QUERY_RESULT_WITH_STATUS_BIT_KHR'
 -- is set, the layout of data in the buffer is a /(result,availability)/ or
 -- /(result,status)/ pair for each query returned, and @stride@ is the
 -- stride between each pair.
@@ -413,7 +408,7 @@ foreign import ccall
 -- command has been executed since the last use of the query.
 --
 -- A similar situation can arise with the
--- <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkQueryResultFlagBits VK_QUERY_RESULT_WITH_STATUS_BIT_KHR>
+-- 'Vulkan.Core10.Enums.QueryResultFlagBits.QUERY_RESULT_WITH_STATUS_BIT_KHR'
 -- flag.
 --
 -- Applications /can/ double-buffer query pool usage, with a pool per
@@ -443,14 +438,14 @@ foreign import ccall
 --     @flags@ /must/ not contain
 --     'Vulkan.Core10.Enums.QueryResultFlagBits.QUERY_RESULT_PARTIAL_BIT'
 --     or
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkQueryResultFlagBits VK_QUERY_RESULT_WITH_STATUS_BIT_KHR>
+--     'Vulkan.Core10.Enums.QueryResultFlagBits.QUERY_RESULT_WITH_STATUS_BIT_KHR'
 --
 -- -   #VUID-vkGetQueryPoolResults-queryType-09440# If the @queryType@ used
 --     to create @queryPool@ was
 --     'Vulkan.Core10.Enums.QueryType.QUERY_TYPE_PERFORMANCE_QUERY_KHR',
 --     @flags@ /must/ not contain
 --     'Vulkan.Core10.Enums.QueryResultFlagBits.QUERY_RESULT_WITH_AVAILABILITY_BIT',
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkQueryResultFlagBits VK_QUERY_RESULT_WITH_STATUS_BIT_KHR>,
+--     'Vulkan.Core10.Enums.QueryResultFlagBits.QUERY_RESULT_WITH_STATUS_BIT_KHR',
 --     'Vulkan.Core10.Enums.QueryResultFlagBits.QUERY_RESULT_PARTIAL_BIT',
 --     or 'Vulkan.Core10.Enums.QueryResultFlagBits.QUERY_RESULT_64_BIT'
 --
@@ -463,20 +458,19 @@ foreign import ccall
 --
 -- -   #VUID-vkGetQueryPoolResults-queryType-11874# If the @queryType@ used
 --     to create @queryPool@ was not
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkQueryType VK_QUERY_TYPE_RESULT_STATUS_ONLY_KHR>
---     or
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkQueryType VK_QUERY_TYPE_VIDEO_ENCODE_FEEDBACK_KHR>,
+--     'Vulkan.Core10.Enums.QueryType.QUERY_TYPE_RESULT_STATUS_ONLY_KHR' or
+--     'Vulkan.Core10.Enums.QueryType.QUERY_TYPE_VIDEO_ENCODE_FEEDBACK_KHR',
 --     then @flags@ /must/ not include
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkQueryResultFlagBits VK_QUERY_RESULT_WITH_STATUS_BIT_KHR>
+--     'Vulkan.Core10.Enums.QueryResultFlagBits.QUERY_RESULT_WITH_STATUS_BIT_KHR'
 --
 -- -   #VUID-vkGetQueryPoolResults-queryType-09442# If the @queryType@ used
 --     to create @queryPool@ was
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkQueryType VK_QUERY_TYPE_RESULT_STATUS_ONLY_KHR>,
+--     'Vulkan.Core10.Enums.QueryType.QUERY_TYPE_RESULT_STATUS_ONLY_KHR',
 --     then @flags@ /must/ include
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkQueryResultFlagBits VK_QUERY_RESULT_WITH_STATUS_BIT_KHR>
+--     'Vulkan.Core10.Enums.QueryResultFlagBits.QUERY_RESULT_WITH_STATUS_BIT_KHR'
 --
 -- -   #VUID-vkGetQueryPoolResults-flags-09443# If @flags@ includes
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkQueryResultFlagBits VK_QUERY_RESULT_WITH_STATUS_BIT_KHR>,
+--     'Vulkan.Core10.Enums.QueryResultFlagBits.QUERY_RESULT_WITH_STATUS_BIT_KHR',
 --     then it /must/ not include
 --     'Vulkan.Core10.Enums.QueryResultFlagBits.QUERY_RESULT_WITH_AVAILABILITY_BIT'
 --
@@ -684,7 +678,7 @@ getQueryPoolResults device
 --     greater than 0
 --
 -- -   #VUID-VkQueryPoolCreateInfo-queryType-11839# If @queryType@ is
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkQueryType VK_QUERY_TYPE_RESULT_STATUS_ONLY_KHR>,
+--     'Vulkan.Core10.Enums.QueryType.QUERY_TYPE_RESULT_STATUS_ONLY_KHR',
 --     then at least one of the queue families of the device /must/ support
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#queries-result-status-only result status queries>,
 --     as indicated by
@@ -700,19 +694,19 @@ getQueryPoolResults device
 --     feature /must/ be enabled
 --
 -- -   #VUID-VkQueryPoolCreateInfo-queryType-07133# If @queryType@ is
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkQueryType VK_QUERY_TYPE_VIDEO_ENCODE_FEEDBACK_KHR>,
+--     'Vulkan.Core10.Enums.QueryType.QUERY_TYPE_VIDEO_ENCODE_FEEDBACK_KHR',
 --     then the @pNext@ chain /must/ include a
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkVideoProfileInfoKHR VkVideoProfileInfoKHR>
 --     structure with @videoCodecOperation@ specifying an encode operation
 --
 -- -   #VUID-VkQueryPoolCreateInfo-queryType-07906# If @queryType@ is
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkQueryType VK_QUERY_TYPE_VIDEO_ENCODE_FEEDBACK_KHR>,
+--     'Vulkan.Core10.Enums.QueryType.QUERY_TYPE_VIDEO_ENCODE_FEEDBACK_KHR',
 --     then the @pNext@ chain /must/ include a
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkQueryPoolVideoEncodeFeedbackCreateInfoKHR VkQueryPoolVideoEncodeFeedbackCreateInfoKHR>
 --     structure
 --
 -- -   #VUID-VkQueryPoolCreateInfo-queryType-07907# If @queryType@ is
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkQueryType VK_QUERY_TYPE_VIDEO_ENCODE_FEEDBACK_KHR>,
+--     'Vulkan.Core10.Enums.QueryType.QUERY_TYPE_VIDEO_ENCODE_FEEDBACK_KHR',
 --     and the @pNext@ chain includes a
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkVideoProfileInfoKHR VkVideoProfileInfoKHR>
 --     structure and a
@@ -730,7 +724,7 @@ getQueryPoolResults device
 --     and its @pNext@ chain
 --
 -- -   #VUID-VkQueryPoolCreateInfo-queryType-12437# If @queryType@ is
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkQueryType VK_QUERY_TYPE_VIDEO_ENCODE_FEEDBACK_KHR>
+--     'Vulkan.Core10.Enums.QueryType.QUERY_TYPE_VIDEO_ENCODE_FEEDBACK_KHR'
 --     and the @pNext@ chain includes a
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkQueryPoolVideoEncodeFeedbackCreateInfoKHR VkQueryPoolVideoEncodeFeedbackCreateInfoKHR>
 --     structure with its @encodeFeedbackFlags@ member containing
@@ -747,7 +741,7 @@ getQueryPoolResults device
 --     /must/ be enabled
 --
 -- -   #VUID-VkQueryPoolCreateInfo-queryType-12438# If @queryType@ is
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkQueryType VK_QUERY_TYPE_VIDEO_ENCODE_FEEDBACK_KHR>
+--     'Vulkan.Core10.Enums.QueryType.QUERY_TYPE_VIDEO_ENCODE_FEEDBACK_KHR'
 --     and the @pNext@ chain includes a
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkQueryPoolVideoEncodePerPartitionFeedbackCreateInfoKHR VkQueryPoolVideoEncodePerPartitionFeedbackCreateInfoKHR>
 --     structure with a non-zero @maxPerPartitionFeedbackEntries@ member,
@@ -756,7 +750,7 @@ getQueryPoolResults device
 --     /must/ be enabled
 --
 -- -   #VUID-VkQueryPoolCreateInfo-queryType-12439# If @queryType@ is
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkQueryType VK_QUERY_TYPE_VIDEO_ENCODE_FEEDBACK_KHR>
+--     'Vulkan.Core10.Enums.QueryType.QUERY_TYPE_VIDEO_ENCODE_FEEDBACK_KHR'
 --     and the @pNext@ chain includes a
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkQueryPoolVideoEncodePerPartitionFeedbackCreateInfoKHR VkQueryPoolVideoEncodePerPartitionFeedbackCreateInfoKHR>
 --     structure with a non-zero @maxPerPartitionFeedbackEntries@ member,
@@ -765,7 +759,7 @@ getQueryPoolResults device
 --     /must/ not be zero
 --
 -- -   #VUID-VkQueryPoolCreateInfo-queryType-12440# If @queryType@ is
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkQueryType VK_QUERY_TYPE_VIDEO_ENCODE_FEEDBACK_KHR>
+--     'Vulkan.Core10.Enums.QueryType.QUERY_TYPE_VIDEO_ENCODE_FEEDBACK_KHR'
 --     and the @pNext@ chain includes a
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkQueryPoolVideoEncodePerPartitionFeedbackCreateInfoKHR VkQueryPoolVideoEncodePerPartitionFeedbackCreateInfoKHR>
 --     structure, then its @maxPerPartitionFeedbackEntries@ /must/ be less
@@ -780,7 +774,7 @@ getQueryPoolResults device
 --     and its @pNext@ chain
 --
 -- -   #VUID-VkQueryPoolCreateInfo-queryType-12441# If @queryType@ is
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkQueryType VK_QUERY_TYPE_VIDEO_ENCODE_FEEDBACK_KHR>
+--     'Vulkan.Core10.Enums.QueryType.QUERY_TYPE_VIDEO_ENCODE_FEEDBACK_KHR'
 --     and the @pNext@ chain includes a
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkQueryPoolVideoEncodePerPartitionFeedbackCreateInfoKHR VkQueryPoolVideoEncodePerPartitionFeedbackCreateInfoKHR>
 --     structure, then its @perPartitionEncodeFeedbackFlags@ /must/ not

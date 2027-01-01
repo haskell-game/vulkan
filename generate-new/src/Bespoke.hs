@@ -79,30 +79,7 @@ neverExtendedStructs :: [CName]
 neverExtendedStructs = ["VkBaseOutStructure", "VkBaseInStructure"]
 
 forceDisabledExtensions :: [ByteString]
-forceDisabledExtensions =
-  [ "XR_EXT_conformance_automation"
-    -- Video extensions will make it into the xml registry it seems, disable
-    -- them until then.
-  , "VK_KHR_video_decode_av1"
-  , "VK_KHR_video_encode_av1"
-  , "VK_KHR_video_encode_quantization_map"
-  , "VK_EXT_video_decode_h264"
-  , "VK_EXT_video_encode_h264"
-  , "VK_EXT_video_decode_h265"
-  , "VK_EXT_video_encode_h265"
-  , "VK_KHR_video_decode_h264"
-  , "VK_KHR_video_encode_h264"
-  , "VK_KHR_video_decode_h265"
-  , "VK_KHR_video_encode_h265"
-  , "VK_KHR_video_decode_queue"
-  , "VK_KHR_video_encode_queue"
-  , "VK_KHR_video_queue"
-  , "VK_KHR_video_maintenance1"
-  , "VK_KHR_video_maintenance2"
-  , "VK_KHR_video_decode_vp9"
-  , "VK_KHR_video_encode_intra_refresh"
-  , "VK_KHR_video_encode_feedback2"
-  ]
+forceDisabledExtensions = ["XR_EXT_conformance_automation"]
 
 enabledVulkanVendors :: [ByteString]
 enabledVulkanVendors = ["KHR", "EXT"]
@@ -179,11 +156,12 @@ bespokeSchemes spec =
   pure $
     [baseInOut, wsiScheme, dualPurposeBytestrings, nextPointers spec]
       <> difficultLengths
-      <> [ bitfields
+      <> [ bitfields spec
          , accelerationStructureGeometry
          , buildingAccelerationStructures
          , micromapUsageCounts
          , inOutCountWithoutOptionalAttr
+         , videoUncountedPointers
          ]
       <> openXRSchemes
 
@@ -200,6 +178,16 @@ inOutCountWithoutOptionalAttr = BespokeScheme $ \case
       -> Just $ InOutCount (Normal t)
     _ -> Nothing
   _ -> const Nothing
+
+videoUncountedPointers :: BespokeScheme
+videoUncountedPointers = BespokeScheme $ \parent p ->
+  if (parent, name p) `elem` uncounted then Just (Normal (type' p)) else Nothing
+ where
+  uncounted =
+    [ ("StdVideoH265HrdParameters"   , "pSubLayerHrdParametersNal")
+    , ("StdVideoH265HrdParameters"   , "pSubLayerHrdParametersVcl")
+    , ("StdVideoEncodeAV1PictureInfo", "pBufferRemovalTimes")
+    ]
 
 baseInOut :: BespokeScheme
 baseInOut = BespokeScheme $ \case
@@ -293,7 +281,7 @@ wsiScheme = BespokeScheme $ const $ \case
 dualPurposeBytestrings :: BespokeScheme
 dualPurposeBytestrings = BespokeScheme $ \case
   c
-    | c `elem` ["vkGetPipelineCacheData", "vkGetValidationCacheDataEXT"] -> \case
+    | c `elem` ["vkGetPipelineCacheData", "vkGetValidationCacheDataEXT", "vkGetEncodedVideoSessionParametersKHR"] -> \case
       a | (Ptr NonConst Void) <- type' a, "pData" <- name a ->
         Just (Returned ByteString)
       _ -> Nothing
@@ -590,93 +578,124 @@ difficultLengths =
     _ -> const Nothing
   ]
 
--- | Bitfields at the moment are handled by writing both fields when the first
--- (lower bits) one is written and not doing anything for the second one.
-bitfields :: BespokeScheme
-bitfields = BespokeScheme $ \case
-  "VkAccelerationStructureInstanceKHR" -> rtFields
-  _ -> const Nothing
+data PackedField = PackedField
+  { bfName  :: CName
+  , bfType  :: CType
+  , bfBits  :: Int
+  , bfShift :: Int
+  }
+
+bitfields :: Spec t -> BespokeScheme
+bitfields Spec {..} = BespokeScheme $ \parent p -> do
+  (unit, field) <- Map.lookup (parent, name p) unitMap
+  pure $ Custom CustomScheme
+    { csName       = "bitfield " <> unCName (name p)
+    , csZero       = Just (if isFlag field then "False" else "zero")
+    , csZeroIsZero = True
+    , csType       = fieldType field
+    , csDirectPoke = if bfName field == bfName (head unit)
+                       then APoke (const (pokeUnit unit))
+                       else NoPoke
+    , csPeek       = peekField unit field
+    }
  where
-  rtFields :: Marshalable a => a -> Maybe (MarshalScheme a)
-  rtFields = \case
-    p
-      | "instanceCustomIndex" <- name p -> Just $ bitfieldMaster p ("mask", 8)
-      | "mask" <- name p -> Just $ bitfieldSlave 24 p
-      | "instanceShaderBindingTableRecordOffset" <- name p -> Just
-      $ bitfieldMaster p ("flags", 8)
-      | "flags" <- name p -> Just $ bitfieldSlave 24 p
-    _ -> Nothing
-  peekBitfield
+  unitMap :: Map (CName, CName) (NonEmpty PackedField, PackedField)
+  unitMap = Map.fromList
+    [ ((sName, bfName field), (unit, field))
+    | Struct {..} <- toList specStructs
+    , unit        <- packedUnits sMembers
+    , field       <- toList unit
+    ]
+
+  isFlag PackedField {..} = bfBits == 1 && bfType == TypeName "uint32_t"
+
+  fieldType
+    :: (HasErr r, HasRenderParams r, HasSpecInfo r)
+    => PackedField
+    -> Sem r H.Type
+  fieldType field
+    | isFlag field = pure (ConT ''Bool)
+    | otherwise    = cToHsType DoNotPreserve (bfType field)
+
+  pokeUnit
+    :: (HasRenderElem r, HasRenderParams r, HasErr r, HasSpecInfo r)
+    => NonEmpty PackedField
+    -> Stmt s r (Ref s ValueDoc)
+  pokeUnit unit =
+    stmt (Just (ConT ''Word32)) Nothing $ do
+      tellImport (mkNameG_v "base" "Data.Bits" ".|.")
+      fields <- forV (toList unit) $ \field@PackedField {..} -> do
+        ValueDoc value <- useViaName (unCName bfName)
+        if isFlag field
+          then do
+            tellImport (TermName "flagBit")
+            pure $ "flagBit" <+> viaShow bfShift <+> value
+          else do
+            tellImport 'coerce
+            tellImport ''Word32
+            let bits = "coerce @_ @Word32" <+> value
+            if bfShift == 0
+              then pure $ parens bits
+              else do
+                tellImport 'shiftL
+                pure $ parens bits <+> "`shiftL`" <+> viaShow bfShift
+      pure . Pure InlineOnce . ValueDoc . parens . align . vsep $ punctuate
+        " .|."
+        (parens <$> fields)
+
+  peekField
     :: (HasRenderElem r, HasErr r, HasSpecInfo r, HasRenderParams r)
-    => CName
-    -> CType
-    -> Int
-    -> Int
+    => NonEmpty PackedField
+    -> PackedField
     -> Ref s AddrDoc
     -> Stmt s r (Ref s ValueDoc)
-  peekBitfield cName ty szBits bitShift addr = do
-    tyH     <- cToHsType DoNotPreserve ty
-    base    <- storablePeek cName addr (Ptr Const ty)
-    shifted <- if bitShift == 0
-      then pure base
-      else stmt Nothing Nothing $ do
-        ValueDoc base' <- use base
-        tellImport (mkName "Data.Bits.shiftR")
-        pure . Pure InlineOnce . ValueDoc $ parens
-          (base' <+> "`shiftR`" <+> viaShow bitShift)
-    masked <- if szBits == 32
-      then pure shifted
-      else stmt Nothing Nothing $ do
-        ValueDoc shifted' <- use shifted
-        tellImport (mkNameG_v "base" "Data.Bits" ".&.")
-        tellImport 'coerce
-        let mask = "coerce @Word32 0x"
-              <> pretty (showHex ((1 `shiftL` szBits :: Int) - 1) "")
-        pure . Pure InlineOnce . ValueDoc $ parens (shifted' <+> ".&." <+> mask)
-    stmt (Just tyH) (Just (unCName cName)) $
-      Pure NeverInline <$> use masked
+  peekField unit field@PackedField {..} addr = do
+    let PackedField { bfName = firstName, bfType = firstType } = head unit
+        isFirst    = bfName == firstName
+        sharedName = unCName firstName <> " unit"
+        peekUnit   = storablePeek "bits" addr (Ptr Const bfType)
+    fieldT <- fieldType field
+    useUnit <- if
+      | isFirst -> do
+        word <- peekUnit
+        nameRef sharedName word
+        pure (use word)
+      | bfType == firstType -> pure (useViaName sharedName)
+      | otherwise -> use <$> peekUnit
+    stmt (Just fieldT) (Just (unCName bfName)) $ do
+      ValueDoc unit' <- useUnit
+      if isFlag field
+        then do
+          tellImport 'testBit
+          pure . Pure NeverInline . ValueDoc $
+            "testBit" <+> unit' <+> viaShow bfShift
+        else do
+          tellImport (mkNameG_v "base" "Data.Bits" ".&.")
+          tellImport 'coerce
+          tellImport ''Word32
+          shifted <- if bfShift == 0
+            then pure unit'
+            else do
+              tellImport 'shiftR
+              pure $ parens (unit' <+> "`shiftR`" <+> viaShow bfShift)
+          let mask = "coerce @Word32 0x"
+                <> pretty (showHex ((1 `shiftL` bfBits :: Int) - 1) "")
+          pure . Pure NeverInline . ValueDoc $ shifted <+> ".&." <+> mask
 
-  bitfieldSlave :: Marshalable a => Int -> a -> MarshalScheme a
-  bitfieldSlave bitShift = \case
-    p
-      | Bitfield ty szBits <- type' p -> Custom CustomScheme
-        { csName       = "bitfield slave " <> unCName (name p)
-        , csZero       = Just "zero"
-        , csZeroIsZero = True
-        , csType       = cToHsType DoNotPreserve ty
-        , csDirectPoke = NoPoke
-        , csPeek       = peekBitfield (name p) ty szBits bitShift
-        }
-      | otherwise -> error "bitfield slave type isn't a bitfield "
-
-  bitfieldMaster :: Marshalable a => a -> (CName, Int) -> MarshalScheme a
-  bitfieldMaster master (slaveName, _slaveBitSize) = case type' master of
-    Bitfield ty masterBitSize -> Custom CustomScheme
-      { csName       = "bitfield master " <> unCName (name master)
-      , csZero       = Just "zero"
-      , csZeroIsZero = True
-      , csType       = cToHsType DoNotPreserve ty
-      , csDirectPoke = APoke $ \masterRef -> do
-                         tyH <- cToHsType DoPreserve ty
-                         stmt (Just tyH) Nothing $ do
-                           ValueDoc slaveDoc  <- useViaName (unCName slaveName)
-                           ValueDoc masterDoc <- use masterRef
-                           tellImport (mkName "Data.Bits.shiftL")
-                           tellImport (mkNameG_v "base" "Data.Bits" ".|.")
-                           tellImport 'coerce
-                           pure
-                             .   Pure InlineOnce
-                             .   ValueDoc
-                             $   parens
-                                   (   parens ("coerce @_ @Word32" <+> slaveDoc)
-                                   <+> "`shiftL`"
-                                   <+> viaShow masterBitSize
-                                   )
-                             <+> ".|."
-                             <+> masterDoc
-      , csPeek       = peekBitfield (name master) ty masterBitSize 0
-      }
-    _ -> error "bitfield master isn't a bitfield"
+packedUnits :: Vector StructMember -> [NonEmpty PackedField]
+packedUnits members =
+  [ unit
+  | run <- List.groupOn
+    fst
+    [ (smOffset, (smName, t, bits))
+    | StructMember { smType = Bitfield t bits, ..} <- toList members
+    ]
+  , let shifts = List.scanl (+) 0 [ bits | (_, (_, _, bits)) <- run ]
+  , Just unit <- pure $ nonEmpty
+    [ PackedField n t bits shift
+    | ((_, (n, t, bits)), shift) <- zip run shifts
+    ]
+  ]
 
 accelerationStructureGeometry :: BespokeScheme
 accelerationStructureGeometry = BespokeScheme $ \case

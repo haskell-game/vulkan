@@ -86,11 +86,8 @@ import Vulkan.Core10.Enums.StructureType (StructureType)
 import Vulkan.Exception (VulkanException(..))
 import Vulkan.Core10.Enums.StructureType (StructureType(STRUCTURE_TYPE_BUFFER_CREATE_INFO))
 import Vulkan.Core10.Enums.Result (Result(SUCCESS))
-import Vulkan.Core10.Handles (Buffer(..))
 import Vulkan.Core10.Enums.BufferCreateFlagBits (BufferCreateFlagBits(..))
-import Vulkan.Core10.Enums.BufferCreateFlagBits (BufferCreateFlags)
 import Vulkan.Core10.Enums.BufferUsageFlagBits (BufferUsageFlagBits(..))
-import Vulkan.Core10.Enums.BufferUsageFlagBits (BufferUsageFlags)
 import Vulkan.Core10.Enums.SharingMode (SharingMode(..))
 foreign import ccall
 #if !defined(SAFE_FOREIGN_CALLS)
@@ -126,8 +123,8 @@ foreign import ccall
 --
 -- -   #VUID-vkCreateBuffer-device-09664# @device@ /must/ support at least
 --     one queue family with one of the
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkQueueFlagBits VK_QUEUE_VIDEO_ENCODE_BIT_KHR>,
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkQueueFlagBits VK_QUEUE_VIDEO_DECODE_BIT_KHR>,
+--     'Vulkan.Core10.Enums.QueueFlagBits.QUEUE_VIDEO_ENCODE_BIT_KHR',
+--     'Vulkan.Core10.Enums.QueueFlagBits.QUEUE_VIDEO_DECODE_BIT_KHR',
 --     'Vulkan.Core10.Enums.QueueFlagBits.QUEUE_SPARSE_BINDING_BIT',
 --     'Vulkan.Core10.Enums.QueueFlagBits.QUEUE_TRANSFER_BIT',
 --     'Vulkan.Core10.Enums.QueueFlagBits.QUEUE_COMPUTE_BIT', or
@@ -489,11 +486,11 @@ destroyBuffer device buffer allocator = liftIO . evalContT $ do
 --     feature /must/ be enabled
 --
 -- -   #VUID-VkBufferCreateInfo-usage-04813# If @usage@ includes
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkBufferUsageFlagBits VK_BUFFER_USAGE_VIDEO_DECODE_SRC_BIT_KHR>
+--     'Vulkan.Core10.Enums.BufferUsageFlagBits.BUFFER_USAGE_VIDEO_DECODE_SRC_BIT_KHR'
 --     or
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkBufferUsageFlagBits VK_BUFFER_USAGE_VIDEO_DECODE_DST_BIT_KHR>,
+--     'Vulkan.Core10.Enums.BufferUsageFlagBits.BUFFER_USAGE_VIDEO_DECODE_DST_BIT_KHR',
 --     and @flags@ does not include
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkBufferCreateFlagBits VK_BUFFER_CREATE_VIDEO_PROFILE_INDEPENDENT_BIT_KHR>,
+--     'Vulkan.Core10.Enums.BufferCreateFlagBits.BUFFER_CREATE_VIDEO_PROFILE_INDEPENDENT_BIT_KHR',
 --     then the @pNext@ chain /must/ include a
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkVideoProfileListInfoKHR VkVideoProfileListInfoKHR>
 --     structure with @profileCount@ greater than @0@ and @pProfiles@
@@ -503,11 +500,11 @@ destroyBuffer device buffer allocator = liftIO . evalContT $ do
 --     operation
 --
 -- -   #VUID-VkBufferCreateInfo-usage-04814# If @usage@ includes
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkBufferUsageFlagBits VK_BUFFER_USAGE_VIDEO_ENCODE_SRC_BIT_KHR>
+--     'Vulkan.Core10.Enums.BufferUsageFlagBits.BUFFER_USAGE_VIDEO_ENCODE_SRC_BIT_KHR'
 --     or
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkBufferUsageFlagBits VK_BUFFER_USAGE_VIDEO_ENCODE_DST_BIT_KHR>,
+--     'Vulkan.Core10.Enums.BufferUsageFlagBits.BUFFER_USAGE_VIDEO_ENCODE_DST_BIT_KHR',
 --     and @flags@ does not include
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkBufferCreateFlagBits VK_BUFFER_CREATE_VIDEO_PROFILE_INDEPENDENT_BIT_KHR>,
+--     'Vulkan.Core10.Enums.BufferCreateFlagBits.BUFFER_CREATE_VIDEO_PROFILE_INDEPENDENT_BIT_KHR',
 --     then the @pNext@ chain /must/ include a
 --     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkVideoProfileListInfoKHR VkVideoProfileListInfoKHR>
 --     structure with @profileCount@ greater than @0@ and @pProfiles@
@@ -517,7 +514,7 @@ destroyBuffer device buffer allocator = liftIO . evalContT $ do
 --     operation
 --
 -- -   #VUID-VkBufferCreateInfo-flags-08325# If @flags@ includes
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkBufferCreateFlagBits VK_BUFFER_CREATE_VIDEO_PROFILE_INDEPENDENT_BIT_KHR>,
+--     'Vulkan.Core10.Enums.BufferCreateFlagBits.BUFFER_CREATE_VIDEO_PROFILE_INDEPENDENT_BIT_KHR',
 --     then
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#features-videoMaintenance1 videoMaintenance1>
 --     /must/ be enabled
@@ -611,7 +608,7 @@ destroyBuffer device buffer allocator = liftIO . evalContT $ do
 --     then @flags@ /must/ not contain any of the
 --     'Vulkan.Core10.Enums.BufferCreateFlagBits.BUFFER_CREATE_DEVICE_ADDRESS_CAPTURE_REPLAY_BIT',
 --     'Vulkan.Core10.Enums.BufferCreateFlagBits.BUFFER_CREATE_DESCRIPTOR_BUFFER_CAPTURE_REPLAY_BIT_EXT',
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkBufferCreateFlagBits VK_BUFFER_CREATE_VIDEO_PROFILE_INDEPENDENT_BIT_KHR>,
+--     'Vulkan.Core10.Enums.BufferCreateFlagBits.BUFFER_CREATE_VIDEO_PROFILE_INDEPENDENT_BIT_KHR',
 --     'Vulkan.Core10.Enums.BufferCreateFlagBits.BUFFER_CREATE_SPARSE_BINDING_BIT',
 --     'Vulkan.Core10.Enums.BufferCreateFlagBits.BUFFER_CREATE_SPARSE_RESIDENCY_BIT',
 --     'Vulkan.Core10.Enums.BufferCreateFlagBits.BUFFER_CREATE_SPARSE_ALIASED_BIT',

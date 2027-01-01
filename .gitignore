@@ -37,6 +37,7 @@ result-*
 .hdevtools.sock
 
 generate-new/out
+generate-new/out-video
 generate-new/out-vma
 generate-new/out-xr
 

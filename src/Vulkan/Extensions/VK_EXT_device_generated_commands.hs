@@ -608,8 +608,6 @@ import Vulkan.Core10.Enums.StructureType (StructureType(STRUCTURE_TYPE_PHYSICAL_
 import Vulkan.Core10.Enums.StructureType (StructureType(STRUCTURE_TYPE_WRITE_INDIRECT_EXECUTION_SET_PIPELINE_EXT))
 import Vulkan.Core10.Enums.StructureType (StructureType(STRUCTURE_TYPE_WRITE_INDIRECT_EXECUTION_SET_SHADER_EXT))
 import Vulkan.Core10.Enums.Result (Result(SUCCESS))
-import Vulkan.Extensions.Handles (IndirectCommandsLayoutEXT(..))
-import Vulkan.Extensions.Handles (IndirectExecutionSetEXT(..))
 import Vulkan.Extensions.VK_EXT_shader_object (ShaderCreateFlagBitsEXT(..))
 import Vulkan.Extensions.VK_EXT_shader_object (ShaderCreateFlagsEXT)
 import Vulkan.Extensions.Handles (ShaderEXT(..))

@@ -150,22 +150,14 @@
 --
 -- This page is a generated document. Fixes and changes should be made to
 -- the generator scripts, not directly.
-module Vulkan.Extensions.VK_KHR_cooperative_matrix  ( CooperativeMatrixPropertiesKHR
-                                                    , PhysicalDeviceCooperativeMatrixFeaturesKHR
+module Vulkan.Extensions.VK_KHR_cooperative_matrix  ( PhysicalDeviceCooperativeMatrixFeaturesKHR
                                                     , PhysicalDeviceCooperativeMatrixPropertiesKHR
+                                                    , CooperativeMatrixPropertiesKHR
                                                     ) where
 
 import Vulkan.CStruct (FromCStruct)
 import Vulkan.CStruct (ToCStruct)
 import Data.Kind (Type)
-
-data CooperativeMatrixPropertiesKHR
-
-instance ToCStruct CooperativeMatrixPropertiesKHR
-instance Show CooperativeMatrixPropertiesKHR
-
-instance FromCStruct CooperativeMatrixPropertiesKHR
-
 
 data PhysicalDeviceCooperativeMatrixFeaturesKHR
 
@@ -181,4 +173,12 @@ instance ToCStruct PhysicalDeviceCooperativeMatrixPropertiesKHR
 instance Show PhysicalDeviceCooperativeMatrixPropertiesKHR
 
 instance FromCStruct PhysicalDeviceCooperativeMatrixPropertiesKHR
+
+
+data CooperativeMatrixPropertiesKHR
+
+instance ToCStruct CooperativeMatrixPropertiesKHR
+instance Show CooperativeMatrixPropertiesKHR
+
+instance FromCStruct CooperativeMatrixPropertiesKHR
 

@@ -57,13 +57,14 @@ import           VMA.RenderParams
 import System.Directory (doesFileExist)
 import System.FilePath ((</>))
 
-vmaDir, vmaDocbookDir, vmaHeader, vulkanDocsDir, vulkanDocsXml, vulkanDocsInclude
+vmaDir, vmaDocbookDir, vmaHeader, vulkanDocsDir, vulkanDocsXml, vulkanDocsVideoXml, vulkanDocsInclude
   :: FilePath
 vmaDir = "../VulkanMemoryAllocator/VulkanMemoryAllocator"
 vmaHeader = vmaDir </> "include/vk_mem_alloc.h"
 vmaDocbookDir = vmaDir </> "docs/docbook"
 vulkanDocsDir = "./Vulkan-Docs"
 vulkanDocsXml = vulkanDocsDir </> "xml/vk.xml"
+vulkanDocsVideoXml = vulkanDocsDir </> "xml/video.xml"
 vulkanDocsInclude = vulkanDocsDir </> "gen/include"
 
 main :: IO ()
@@ -79,8 +80,9 @@ main =
   go = do
     -- We need information on the Vulkan spec
     specText <- timeItNamed "Reading spec" $ readFileBS vulkanDocsXml
+    videoText <- timeItNamed "Reading video spec" $ readFileBS vulkanDocsVideoXml
     (spec, specTypeSize) <- timeItNamed "Parsing spec"
-      $ parseSpec @SpecVk specText
+      $ parseSpec @SpecVk specText (Just videoText)
 
     getDocumentation <- loadAllDocumentation vmaDocbookDir
 
@@ -146,7 +148,7 @@ main =
                   [ Segment (ModName "VulkanMemoryAllocator")
                             (sortedRenderElems <> renderedVulkanFuncPointers)
                   ]
-            renderSegments getDocumentation "out-vma" segments
+            renderSegments getDocumentation (const Nothing) "out-vma" segments
 
 inSourceOrder :: Vector (NodeInfo, a) -> Vector (NodeInfo, a)
 inSourceOrder = V.modify (V.sortBy (comparing fst))
@@ -219,6 +221,7 @@ vmaSpecInfo enums structs handles commands = do
       siGetAliases                = const []
       siExtensionType             = const Nothing
       siExtensionDeps             = const []
+      siPackage                   = const Nothing
   pure SpecInfo { .. }
 
 ----------------------------------------------------------------

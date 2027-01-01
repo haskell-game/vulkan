@@ -67,9 +67,6 @@ import OpenXR.Extensions.XR_KHR_opengl_es_enable (EGLContext)
 import OpenXR.Extensions.XR_KHR_opengl_es_enable (EGLDisplay)
 import OpenXR.Core10.Enums.StructureType (StructureType)
 import OpenXR.Core10.Enums.StructureType (StructureType(TYPE_GRAPHICS_BINDING_EGL_MNDX))
-import OpenXR.Extensions.XR_KHR_opengl_es_enable (EGLConfig)
-import OpenXR.Extensions.XR_KHR_opengl_es_enable (EGLContext)
-import OpenXR.Extensions.XR_KHR_opengl_es_enable (EGLDisplay)
 -- | XrGraphicsBindingEGLMNDX - The graphics binding structure to be passed
 -- at session creation to EGL
 --

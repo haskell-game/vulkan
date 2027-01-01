@@ -84,7 +84,6 @@ import Vulkan.Core10.Enums.StructureType (StructureType(STRUCTURE_TYPE_TIMELINE_
 import Vulkan.Core10.Enums.Result (Result(SUCCESS))
 import Vulkan.Core12.Enums.SemaphoreType (SemaphoreType(..))
 import Vulkan.Core12.Enums.SemaphoreWaitFlagBits (SemaphoreWaitFlagBits(..))
-import Vulkan.Core12.Enums.SemaphoreWaitFlagBits (SemaphoreWaitFlags)
 import Vulkan.Core10.Enums.StructureType (StructureType(..))
 foreign import ccall
 #if !defined(SAFE_FOREIGN_CALLS)

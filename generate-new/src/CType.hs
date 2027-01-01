@@ -70,7 +70,7 @@ parseCType bs = do
         (typeStringWorkarounds bs)
         (do
           t    <- C.parseParameterDeclaration
-          bits <- ReaderT (const (optional (Parsec.char ':' *> Parser.natural)))
+          bits <- ReaderT (const (optional (Parsec.char ':' *> Parsec.spaces *> Parser.natural)))
           ReaderT (const (optional (Parsec.char ';') >> Parsec.eof))
           pure (t, bits)
         )

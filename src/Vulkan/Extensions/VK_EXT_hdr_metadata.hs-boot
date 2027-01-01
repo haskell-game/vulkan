@@ -130,9 +130,7 @@
 --
 -- This page is a generated document. Fixes and changes should be made to
 -- the generator scripts, not directly.
-module Vulkan.Extensions.VK_EXT_hdr_metadata  ( HdrMetadataEXT
-                                              , XYColorEXT
-                                              ) where
+module Vulkan.Extensions.VK_EXT_hdr_metadata  (HdrMetadataEXT) where
 
 import Vulkan.CStruct (FromCStruct)
 import Vulkan.CStruct (ToCStruct)
@@ -150,12 +148,4 @@ instance Show (Chain es) => Show (HdrMetadataEXT es)
 
 instance ( Extendss HdrMetadataEXT es
          , PeekChain es ) => FromCStruct (HdrMetadataEXT es)
-
-
-data XYColorEXT
-
-instance ToCStruct XYColorEXT
-instance Show XYColorEXT
-
-instance FromCStruct XYColorEXT
 

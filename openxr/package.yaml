@@ -86,6 +86,7 @@ default-extensions:
 - LambdaCase
 - MagicHash
 - NamedFieldPuns
+- MultiParamTypeClasses
 - MultiWayIf
 - NoMonomorphismRestriction
 - OverloadedStrings

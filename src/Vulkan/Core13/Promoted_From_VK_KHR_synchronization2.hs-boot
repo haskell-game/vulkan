@@ -1,13 +1,13 @@
 {-# language CPP #-}
 -- No documentation found for Chapter "Promoted_From_VK_KHR_synchronization2"
 module Vulkan.Core13.Promoted_From_VK_KHR_synchronization2  ( BufferMemoryBarrier2
-                                                            , CommandBufferSubmitInfo
                                                             , DependencyInfo
                                                             , ImageMemoryBarrier2
                                                             , MemoryBarrier2
                                                             , PhysicalDeviceSynchronization2Features
-                                                            , SemaphoreSubmitInfo
                                                             , SubmitInfo2
+                                                            , SemaphoreSubmitInfo
+                                                            , CommandBufferSubmitInfo
                                                             ) where
 
 import Vulkan.CStruct (FromCStruct)
@@ -26,17 +26,6 @@ instance Show (Chain es) => Show (BufferMemoryBarrier2 es)
 
 instance ( Extendss BufferMemoryBarrier2 es
          , PeekChain es ) => FromCStruct (BufferMemoryBarrier2 es)
-
-
-type role CommandBufferSubmitInfo nominal
-data CommandBufferSubmitInfo (es :: [Type])
-
-instance ( Extendss CommandBufferSubmitInfo es
-         , PokeChain es ) => ToCStruct (CommandBufferSubmitInfo es)
-instance Show (Chain es) => Show (CommandBufferSubmitInfo es)
-
-instance ( Extendss CommandBufferSubmitInfo es
-         , PeekChain es ) => FromCStruct (CommandBufferSubmitInfo es)
 
 
 type role DependencyInfo nominal
@@ -77,6 +66,15 @@ instance Show PhysicalDeviceSynchronization2Features
 instance FromCStruct PhysicalDeviceSynchronization2Features
 
 
+type role SubmitInfo2 nominal
+data SubmitInfo2 (es :: [Type])
+
+instance (Extendss SubmitInfo2 es, PokeChain es) => ToCStruct (SubmitInfo2 es)
+instance Show (Chain es) => Show (SubmitInfo2 es)
+
+instance (Extendss SubmitInfo2 es, PeekChain es) => FromCStruct (SubmitInfo2 es)
+
+
 data SemaphoreSubmitInfo
 
 instance ToCStruct SemaphoreSubmitInfo
@@ -85,11 +83,13 @@ instance Show SemaphoreSubmitInfo
 instance FromCStruct SemaphoreSubmitInfo
 
 
-type role SubmitInfo2 nominal
-data SubmitInfo2 (es :: [Type])
+type role CommandBufferSubmitInfo nominal
+data CommandBufferSubmitInfo (es :: [Type])
 
-instance (Extendss SubmitInfo2 es, PokeChain es) => ToCStruct (SubmitInfo2 es)
-instance Show (Chain es) => Show (SubmitInfo2 es)
+instance ( Extendss CommandBufferSubmitInfo es
+         , PokeChain es ) => ToCStruct (CommandBufferSubmitInfo es)
+instance Show (Chain es) => Show (CommandBufferSubmitInfo es)
 
-instance (Extendss SubmitInfo2 es, PeekChain es) => FromCStruct (SubmitInfo2 es)
+instance ( Extendss CommandBufferSubmitInfo es
+         , PeekChain es ) => FromCStruct (CommandBufferSubmitInfo es)
 

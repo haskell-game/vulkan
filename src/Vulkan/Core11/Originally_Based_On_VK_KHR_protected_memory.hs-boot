@@ -1,22 +1,14 @@
 {-# language CPP #-}
 -- No documentation found for Chapter "Originally_Based_On_VK_KHR_protected_memory"
-module Vulkan.Core11.Originally_Based_On_VK_KHR_protected_memory  ( DeviceQueueInfo2
-                                                                  , PhysicalDeviceProtectedMemoryFeatures
+module Vulkan.Core11.Originally_Based_On_VK_KHR_protected_memory  ( PhysicalDeviceProtectedMemoryFeatures
                                                                   , PhysicalDeviceProtectedMemoryProperties
                                                                   , ProtectedSubmitInfo
+                                                                  , DeviceQueueInfo2
                                                                   ) where
 
 import Vulkan.CStruct (FromCStruct)
 import Vulkan.CStruct (ToCStruct)
 import Data.Kind (Type)
-
-data DeviceQueueInfo2
-
-instance ToCStruct DeviceQueueInfo2
-instance Show DeviceQueueInfo2
-
-instance FromCStruct DeviceQueueInfo2
-
 
 data PhysicalDeviceProtectedMemoryFeatures
 
@@ -40,4 +32,12 @@ instance ToCStruct ProtectedSubmitInfo
 instance Show ProtectedSubmitInfo
 
 instance FromCStruct ProtectedSubmitInfo
+
+
+data DeviceQueueInfo2
+
+instance ToCStruct DeviceQueueInfo2
+instance Show DeviceQueueInfo2
+
+instance FromCStruct DeviceQueueInfo2
 

@@ -39,26 +39,31 @@
 --
 -- This page is a generated document. Fixes and changes should be made to
 -- the generator scripts, not directly.
-module OpenXR.Extensions.XR_MSFT_hand_tracking_mesh  ( HandMeshIndexBufferMSFT
+module OpenXR.Extensions.XR_MSFT_hand_tracking_mesh  ( HandPoseTypeInfoMSFT
+                                                     , SystemHandTrackingMeshPropertiesMSFT
                                                      , HandMeshMSFT
                                                      , HandMeshSpaceCreateInfoMSFT
                                                      , HandMeshUpdateInfoMSFT
-                                                     , HandMeshVertexBufferMSFT
-                                                     , HandMeshVertexMSFT
-                                                     , HandPoseTypeInfoMSFT
-                                                     , SystemHandTrackingMeshPropertiesMSFT
                                                      ) where
 
 import OpenXR.CStruct (FromCStruct)
 import OpenXR.CStruct (ToCStruct)
 import Data.Kind (Type)
 
-data HandMeshIndexBufferMSFT
+data HandPoseTypeInfoMSFT
 
-instance ToCStruct HandMeshIndexBufferMSFT
-instance Show HandMeshIndexBufferMSFT
+instance ToCStruct HandPoseTypeInfoMSFT
+instance Show HandPoseTypeInfoMSFT
 
-instance FromCStruct HandMeshIndexBufferMSFT
+instance FromCStruct HandPoseTypeInfoMSFT
+
+
+data SystemHandTrackingMeshPropertiesMSFT
+
+instance ToCStruct SystemHandTrackingMeshPropertiesMSFT
+instance Show SystemHandTrackingMeshPropertiesMSFT
+
+instance FromCStruct SystemHandTrackingMeshPropertiesMSFT
 
 
 data HandMeshMSFT
@@ -83,36 +88,4 @@ instance ToCStruct HandMeshUpdateInfoMSFT
 instance Show HandMeshUpdateInfoMSFT
 
 instance FromCStruct HandMeshUpdateInfoMSFT
-
-
-data HandMeshVertexBufferMSFT
-
-instance ToCStruct HandMeshVertexBufferMSFT
-instance Show HandMeshVertexBufferMSFT
-
-instance FromCStruct HandMeshVertexBufferMSFT
-
-
-data HandMeshVertexMSFT
-
-instance ToCStruct HandMeshVertexMSFT
-instance Show HandMeshVertexMSFT
-
-instance FromCStruct HandMeshVertexMSFT
-
-
-data HandPoseTypeInfoMSFT
-
-instance ToCStruct HandPoseTypeInfoMSFT
-instance Show HandPoseTypeInfoMSFT
-
-instance FromCStruct HandPoseTypeInfoMSFT
-
-
-data SystemHandTrackingMeshPropertiesMSFT
-
-instance ToCStruct SystemHandTrackingMeshPropertiesMSFT
-instance Show SystemHandTrackingMeshPropertiesMSFT
-
-instance FromCStruct SystemHandTrackingMeshPropertiesMSFT
 

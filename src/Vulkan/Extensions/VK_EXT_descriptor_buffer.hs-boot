@@ -321,18 +321,17 @@
 --
 -- This page is a generated document. Fixes and changes should be made to
 -- the generator scripts, not directly.
-module Vulkan.Extensions.VK_EXT_descriptor_buffer  ( AccelerationStructureCaptureDescriptorDataInfoEXT
-                                                   , BufferCaptureDescriptorDataInfoEXT
-                                                   , DescriptorAddressInfoEXT
-                                                   , DescriptorBufferBindingInfoEXT
+module Vulkan.Extensions.VK_EXT_descriptor_buffer  ( DescriptorBufferBindingInfoEXT
                                                    , DescriptorBufferBindingPushDescriptorBufferHandleEXT
-                                                   , DescriptorGetInfoEXT
-                                                   , ImageCaptureDescriptorDataInfoEXT
-                                                   , ImageViewCaptureDescriptorDataInfoEXT
                                                    , OpaqueCaptureDescriptorDataCreateInfoEXT
                                                    , PhysicalDeviceDescriptorBufferDensityMapPropertiesEXT
                                                    , PhysicalDeviceDescriptorBufferFeaturesEXT
                                                    , PhysicalDeviceDescriptorBufferPropertiesEXT
+                                                   , AccelerationStructureCaptureDescriptorDataInfoEXT
+                                                   , BufferCaptureDescriptorDataInfoEXT
+                                                   , DescriptorGetInfoEXT
+                                                   , ImageCaptureDescriptorDataInfoEXT
+                                                   , ImageViewCaptureDescriptorDataInfoEXT
                                                    , SamplerCaptureDescriptorDataInfoEXT
                                                    ) where
 
@@ -343,30 +342,6 @@ import {-# SOURCE #-} Vulkan.CStruct.Extends (Chain)
 import {-# SOURCE #-} Vulkan.CStruct.Extends (Extendss)
 import {-# SOURCE #-} Vulkan.CStruct.Extends (PeekChain)
 import {-# SOURCE #-} Vulkan.CStruct.Extends (PokeChain)
-data AccelerationStructureCaptureDescriptorDataInfoEXT
-
-instance ToCStruct AccelerationStructureCaptureDescriptorDataInfoEXT
-instance Show AccelerationStructureCaptureDescriptorDataInfoEXT
-
-instance FromCStruct AccelerationStructureCaptureDescriptorDataInfoEXT
-
-
-data BufferCaptureDescriptorDataInfoEXT
-
-instance ToCStruct BufferCaptureDescriptorDataInfoEXT
-instance Show BufferCaptureDescriptorDataInfoEXT
-
-instance FromCStruct BufferCaptureDescriptorDataInfoEXT
-
-
-data DescriptorAddressInfoEXT
-
-instance ToCStruct DescriptorAddressInfoEXT
-instance Show DescriptorAddressInfoEXT
-
-instance FromCStruct DescriptorAddressInfoEXT
-
-
 type role DescriptorBufferBindingInfoEXT nominal
 data DescriptorBufferBindingInfoEXT (es :: [Type])
 
@@ -384,33 +359,6 @@ instance ToCStruct DescriptorBufferBindingPushDescriptorBufferHandleEXT
 instance Show DescriptorBufferBindingPushDescriptorBufferHandleEXT
 
 instance FromCStruct DescriptorBufferBindingPushDescriptorBufferHandleEXT
-
-
-type role DescriptorGetInfoEXT nominal
-data DescriptorGetInfoEXT (es :: [Type])
-
-instance ( Extendss DescriptorGetInfoEXT es
-         , PokeChain es ) => ToCStruct (DescriptorGetInfoEXT es)
-instance Show (Chain es) => Show (DescriptorGetInfoEXT es)
-
-instance ( Extendss DescriptorGetInfoEXT es
-         , PeekChain es ) => FromCStruct (DescriptorGetInfoEXT es)
-
-
-data ImageCaptureDescriptorDataInfoEXT
-
-instance ToCStruct ImageCaptureDescriptorDataInfoEXT
-instance Show ImageCaptureDescriptorDataInfoEXT
-
-instance FromCStruct ImageCaptureDescriptorDataInfoEXT
-
-
-data ImageViewCaptureDescriptorDataInfoEXT
-
-instance ToCStruct ImageViewCaptureDescriptorDataInfoEXT
-instance Show ImageViewCaptureDescriptorDataInfoEXT
-
-instance FromCStruct ImageViewCaptureDescriptorDataInfoEXT
 
 
 data OpaqueCaptureDescriptorDataCreateInfoEXT
@@ -443,6 +391,49 @@ instance ToCStruct PhysicalDeviceDescriptorBufferPropertiesEXT
 instance Show PhysicalDeviceDescriptorBufferPropertiesEXT
 
 instance FromCStruct PhysicalDeviceDescriptorBufferPropertiesEXT
+
+
+data AccelerationStructureCaptureDescriptorDataInfoEXT
+
+instance ToCStruct AccelerationStructureCaptureDescriptorDataInfoEXT
+instance Show AccelerationStructureCaptureDescriptorDataInfoEXT
+
+instance FromCStruct AccelerationStructureCaptureDescriptorDataInfoEXT
+
+
+data BufferCaptureDescriptorDataInfoEXT
+
+instance ToCStruct BufferCaptureDescriptorDataInfoEXT
+instance Show BufferCaptureDescriptorDataInfoEXT
+
+instance FromCStruct BufferCaptureDescriptorDataInfoEXT
+
+
+type role DescriptorGetInfoEXT nominal
+data DescriptorGetInfoEXT (es :: [Type])
+
+instance ( Extendss DescriptorGetInfoEXT es
+         , PokeChain es ) => ToCStruct (DescriptorGetInfoEXT es)
+instance Show (Chain es) => Show (DescriptorGetInfoEXT es)
+
+instance ( Extendss DescriptorGetInfoEXT es
+         , PeekChain es ) => FromCStruct (DescriptorGetInfoEXT es)
+
+
+data ImageCaptureDescriptorDataInfoEXT
+
+instance ToCStruct ImageCaptureDescriptorDataInfoEXT
+instance Show ImageCaptureDescriptorDataInfoEXT
+
+instance FromCStruct ImageCaptureDescriptorDataInfoEXT
+
+
+data ImageViewCaptureDescriptorDataInfoEXT
+
+instance ToCStruct ImageViewCaptureDescriptorDataInfoEXT
+instance Show ImageViewCaptureDescriptorDataInfoEXT
+
+instance FromCStruct ImageViewCaptureDescriptorDataInfoEXT
 
 
 data SamplerCaptureDescriptorDataInfoEXT

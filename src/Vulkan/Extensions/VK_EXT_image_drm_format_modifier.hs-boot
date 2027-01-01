@@ -566,35 +566,17 @@
 --
 -- This page is a generated document. Fixes and changes should be made to
 -- the generator scripts, not directly.
-module Vulkan.Extensions.VK_EXT_image_drm_format_modifier  ( DrmFormatModifierProperties2EXT
-                                                           , DrmFormatModifierPropertiesEXT
-                                                           , DrmFormatModifierPropertiesList2EXT
+module Vulkan.Extensions.VK_EXT_image_drm_format_modifier  ( DrmFormatModifierPropertiesList2EXT
                                                            , DrmFormatModifierPropertiesListEXT
                                                            , ImageDrmFormatModifierExplicitCreateInfoEXT
                                                            , ImageDrmFormatModifierListCreateInfoEXT
-                                                           , ImageDrmFormatModifierPropertiesEXT
                                                            , PhysicalDeviceImageDrmFormatModifierInfoEXT
+                                                           , ImageDrmFormatModifierPropertiesEXT
                                                            ) where
 
 import Vulkan.CStruct (FromCStruct)
 import Vulkan.CStruct (ToCStruct)
 import Data.Kind (Type)
-
-data DrmFormatModifierProperties2EXT
-
-instance ToCStruct DrmFormatModifierProperties2EXT
-instance Show DrmFormatModifierProperties2EXT
-
-instance FromCStruct DrmFormatModifierProperties2EXT
-
-
-data DrmFormatModifierPropertiesEXT
-
-instance ToCStruct DrmFormatModifierPropertiesEXT
-instance Show DrmFormatModifierPropertiesEXT
-
-instance FromCStruct DrmFormatModifierPropertiesEXT
-
 
 data DrmFormatModifierPropertiesList2EXT
 
@@ -628,18 +610,18 @@ instance Show ImageDrmFormatModifierListCreateInfoEXT
 instance FromCStruct ImageDrmFormatModifierListCreateInfoEXT
 
 
-data ImageDrmFormatModifierPropertiesEXT
-
-instance ToCStruct ImageDrmFormatModifierPropertiesEXT
-instance Show ImageDrmFormatModifierPropertiesEXT
-
-instance FromCStruct ImageDrmFormatModifierPropertiesEXT
-
-
 data PhysicalDeviceImageDrmFormatModifierInfoEXT
 
 instance ToCStruct PhysicalDeviceImageDrmFormatModifierInfoEXT
 instance Show PhysicalDeviceImageDrmFormatModifierInfoEXT
 
 instance FromCStruct PhysicalDeviceImageDrmFormatModifierInfoEXT
+
+
+data ImageDrmFormatModifierPropertiesEXT
+
+instance ToCStruct ImageDrmFormatModifierPropertiesEXT
+instance Show ImageDrmFormatModifierPropertiesEXT
+
+instance FromCStruct ImageDrmFormatModifierPropertiesEXT
 

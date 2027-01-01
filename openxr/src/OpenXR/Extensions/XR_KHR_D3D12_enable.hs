@@ -97,8 +97,6 @@ import OpenXR.Core10.Enums.Result (Result(SUCCESS))
 import OpenXR.Core10.Enums.StructureType (StructureType(TYPE_GRAPHICS_BINDING_D3D12_KHR))
 import OpenXR.Core10.Enums.StructureType (StructureType(TYPE_GRAPHICS_REQUIREMENTS_D3D12_KHR))
 import OpenXR.Core10.Enums.StructureType (StructureType(TYPE_SWAPCHAIN_IMAGE_D3D12_KHR))
-import OpenXR.Extensions.XR_KHR_D3D11_enable (D3D_FEATURE_LEVEL)
-import OpenXR.Extensions.XR_KHR_D3D11_enable (LUID)
 foreign import ccall
 #if !defined(SAFE_FOREIGN_CALLS)
   unsafe

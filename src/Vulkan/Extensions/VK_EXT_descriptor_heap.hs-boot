@@ -515,29 +515,18 @@
 --
 -- This page is a generated document. Fixes and changes should be made to
 -- the generator scripts, not directly.
-module Vulkan.Extensions.VK_EXT_descriptor_heap  ( BindHeapInfoEXT
-                                                 , CommandBufferInheritanceDescriptorHeapInfoEXT
-                                                 , DescriptorMappingSourceConstantOffsetEXT
-                                                 , DescriptorMappingSourceHeapDataEXT
-                                                 , DescriptorMappingSourceIndirectAddressEXT
-                                                 , DescriptorMappingSourceIndirectIndexArrayEXT
-                                                 , DescriptorMappingSourceIndirectIndexEXT
-                                                 , DescriptorMappingSourcePushIndexEXT
-                                                 , DescriptorMappingSourceShaderRecordIndexEXT
-                                                 , DescriptorSetAndBindingMappingEXT
-                                                 , HostAddressRangeConstEXT
-                                                 , HostAddressRangeEXT
-                                                 , ImageDescriptorInfoEXT
+module Vulkan.Extensions.VK_EXT_descriptor_heap  ( CommandBufferInheritanceDescriptorHeapInfoEXT
                                                  , OpaqueCaptureDataCreateInfoEXT
                                                  , PhysicalDeviceDescriptorHeapFeaturesEXT
                                                  , PhysicalDeviceDescriptorHeapPropertiesEXT
-                                                 , PushDataInfoEXT
                                                  , ResourceDescriptorInfoEXT
                                                  , SamplerCustomBorderColorIndexCreateInfoEXT
                                                  , ShaderDescriptorSetAndBindingMappingInfoEXT
                                                  , SubsampledImageFormatPropertiesEXT
                                                  , TensorViewCreateInfoARM
-                                                 , TexelBufferDescriptorInfoEXT
+                                                 , BindHeapInfoEXT
+                                                 , HostAddressRangeEXT
+                                                 , PushDataInfoEXT
                                                  ) where
 
 import Vulkan.CStruct (FromCStruct)
@@ -547,108 +536,12 @@ import {-# SOURCE #-} Vulkan.CStruct.Extends (Chain)
 import {-# SOURCE #-} Vulkan.CStruct.Extends (Extendss)
 import {-# SOURCE #-} Vulkan.CStruct.Extends (PeekChain)
 import {-# SOURCE #-} Vulkan.CStruct.Extends (PokeChain)
-data BindHeapInfoEXT
-
-instance ToCStruct BindHeapInfoEXT
-instance Show BindHeapInfoEXT
-
-instance FromCStruct BindHeapInfoEXT
-
-
 data CommandBufferInheritanceDescriptorHeapInfoEXT
 
 instance ToCStruct CommandBufferInheritanceDescriptorHeapInfoEXT
 instance Show CommandBufferInheritanceDescriptorHeapInfoEXT
 
 instance FromCStruct CommandBufferInheritanceDescriptorHeapInfoEXT
-
-
-data DescriptorMappingSourceConstantOffsetEXT
-
-instance ToCStruct DescriptorMappingSourceConstantOffsetEXT
-instance Show DescriptorMappingSourceConstantOffsetEXT
-
-instance FromCStruct DescriptorMappingSourceConstantOffsetEXT
-
-
-data DescriptorMappingSourceHeapDataEXT
-
-instance ToCStruct DescriptorMappingSourceHeapDataEXT
-instance Show DescriptorMappingSourceHeapDataEXT
-
-instance FromCStruct DescriptorMappingSourceHeapDataEXT
-
-
-data DescriptorMappingSourceIndirectAddressEXT
-
-instance ToCStruct DescriptorMappingSourceIndirectAddressEXT
-instance Show DescriptorMappingSourceIndirectAddressEXT
-
-instance FromCStruct DescriptorMappingSourceIndirectAddressEXT
-
-
-data DescriptorMappingSourceIndirectIndexArrayEXT
-
-instance ToCStruct DescriptorMappingSourceIndirectIndexArrayEXT
-instance Show DescriptorMappingSourceIndirectIndexArrayEXT
-
-instance FromCStruct DescriptorMappingSourceIndirectIndexArrayEXT
-
-
-data DescriptorMappingSourceIndirectIndexEXT
-
-instance ToCStruct DescriptorMappingSourceIndirectIndexEXT
-instance Show DescriptorMappingSourceIndirectIndexEXT
-
-instance FromCStruct DescriptorMappingSourceIndirectIndexEXT
-
-
-data DescriptorMappingSourcePushIndexEXT
-
-instance ToCStruct DescriptorMappingSourcePushIndexEXT
-instance Show DescriptorMappingSourcePushIndexEXT
-
-instance FromCStruct DescriptorMappingSourcePushIndexEXT
-
-
-data DescriptorMappingSourceShaderRecordIndexEXT
-
-instance ToCStruct DescriptorMappingSourceShaderRecordIndexEXT
-instance Show DescriptorMappingSourceShaderRecordIndexEXT
-
-instance FromCStruct DescriptorMappingSourceShaderRecordIndexEXT
-
-
-type role DescriptorSetAndBindingMappingEXT nominal
-data DescriptorSetAndBindingMappingEXT (es :: [Type])
-
-instance ( Extendss DescriptorSetAndBindingMappingEXT es
-         , PokeChain es ) => ToCStruct (DescriptorSetAndBindingMappingEXT es)
-instance Show (Chain es) => Show (DescriptorSetAndBindingMappingEXT es)
-
-
-data HostAddressRangeConstEXT
-
-instance ToCStruct HostAddressRangeConstEXT
-instance Show HostAddressRangeConstEXT
-
-instance FromCStruct HostAddressRangeConstEXT
-
-
-data HostAddressRangeEXT
-
-instance ToCStruct HostAddressRangeEXT
-instance Show HostAddressRangeEXT
-
-instance FromCStruct HostAddressRangeEXT
-
-
-data ImageDescriptorInfoEXT
-
-instance ToCStruct ImageDescriptorInfoEXT
-instance Show ImageDescriptorInfoEXT
-
-instance FromCStruct ImageDescriptorInfoEXT
 
 
 data OpaqueCaptureDataCreateInfoEXT
@@ -673,17 +566,6 @@ instance ToCStruct PhysicalDeviceDescriptorHeapPropertiesEXT
 instance Show PhysicalDeviceDescriptorHeapPropertiesEXT
 
 instance FromCStruct PhysicalDeviceDescriptorHeapPropertiesEXT
-
-
-type role PushDataInfoEXT nominal
-data PushDataInfoEXT (es :: [Type])
-
-instance ( Extendss PushDataInfoEXT es
-         , PokeChain es ) => ToCStruct (PushDataInfoEXT es)
-instance Show (Chain es) => Show (PushDataInfoEXT es)
-
-instance ( Extendss PushDataInfoEXT es
-         , PeekChain es ) => FromCStruct (PushDataInfoEXT es)
 
 
 type role ResourceDescriptorInfoEXT nominal
@@ -727,10 +609,29 @@ instance ( Extendss TensorViewCreateInfoARM es
          , PeekChain es ) => FromCStruct (TensorViewCreateInfoARM es)
 
 
-data TexelBufferDescriptorInfoEXT
+data BindHeapInfoEXT
 
-instance ToCStruct TexelBufferDescriptorInfoEXT
-instance Show TexelBufferDescriptorInfoEXT
+instance ToCStruct BindHeapInfoEXT
+instance Show BindHeapInfoEXT
 
-instance FromCStruct TexelBufferDescriptorInfoEXT
+instance FromCStruct BindHeapInfoEXT
+
+
+data HostAddressRangeEXT
+
+instance ToCStruct HostAddressRangeEXT
+instance Show HostAddressRangeEXT
+
+instance FromCStruct HostAddressRangeEXT
+
+
+type role PushDataInfoEXT nominal
+data PushDataInfoEXT (es :: [Type])
+
+instance ( Extendss PushDataInfoEXT es
+         , PokeChain es ) => ToCStruct (PushDataInfoEXT es)
+instance Show (Chain es) => Show (PushDataInfoEXT es)
+
+instance ( Extendss PushDataInfoEXT es
+         , PeekChain es ) => FromCStruct (PushDataInfoEXT es)
 

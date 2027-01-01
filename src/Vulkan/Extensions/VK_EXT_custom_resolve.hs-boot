@@ -190,22 +190,14 @@
 --
 -- This page is a generated document. Fixes and changes should be made to
 -- the generator scripts, not directly.
-module Vulkan.Extensions.VK_EXT_custom_resolve  ( BeginCustomResolveInfoEXT
-                                                , CustomResolveCreateInfoEXT
+module Vulkan.Extensions.VK_EXT_custom_resolve  ( CustomResolveCreateInfoEXT
                                                 , PhysicalDeviceCustomResolveFeaturesEXT
+                                                , BeginCustomResolveInfoEXT
                                                 ) where
 
 import Vulkan.CStruct (FromCStruct)
 import Vulkan.CStruct (ToCStruct)
 import Data.Kind (Type)
-
-data BeginCustomResolveInfoEXT
-
-instance ToCStruct BeginCustomResolveInfoEXT
-instance Show BeginCustomResolveInfoEXT
-
-instance FromCStruct BeginCustomResolveInfoEXT
-
 
 data CustomResolveCreateInfoEXT
 
@@ -221,4 +213,12 @@ instance ToCStruct PhysicalDeviceCustomResolveFeaturesEXT
 instance Show PhysicalDeviceCustomResolveFeaturesEXT
 
 instance FromCStruct PhysicalDeviceCustomResolveFeaturesEXT
+
+
+data BeginCustomResolveInfoEXT
+
+instance ToCStruct BeginCustomResolveInfoEXT
+instance Show BeginCustomResolveInfoEXT
+
+instance FromCStruct BeginCustomResolveInfoEXT
 

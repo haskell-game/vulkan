@@ -179,21 +179,11 @@
 --
 -- This page is a generated document. Fixes and changes should be made to
 -- the generator scripts, not directly.
-module Vulkan.Extensions.VK_EXT_layer_settings  ( LayerSettingEXT
-                                                , LayerSettingsCreateInfoEXT
-                                                ) where
+module Vulkan.Extensions.VK_EXT_layer_settings  (LayerSettingsCreateInfoEXT) where
 
 import Vulkan.CStruct (FromCStruct)
 import Vulkan.CStruct (ToCStruct)
 import Data.Kind (Type)
-
-data LayerSettingEXT
-
-instance ToCStruct LayerSettingEXT
-instance Show LayerSettingEXT
-
-instance FromCStruct LayerSettingEXT
-
 
 data LayerSettingsCreateInfoEXT
 

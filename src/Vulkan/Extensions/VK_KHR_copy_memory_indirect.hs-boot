@@ -154,49 +154,15 @@
 --
 -- This page is a generated document. Fixes and changes should be made to
 -- the generator scripts, not directly.
-module Vulkan.Extensions.VK_KHR_copy_memory_indirect  ( CopyMemoryIndirectCommandKHR
-                                                      , CopyMemoryIndirectInfoKHR
-                                                      , CopyMemoryToImageIndirectCommandKHR
-                                                      , CopyMemoryToImageIndirectInfoKHR
-                                                      , PhysicalDeviceCopyMemoryIndirectFeaturesKHR
+module Vulkan.Extensions.VK_KHR_copy_memory_indirect  ( PhysicalDeviceCopyMemoryIndirectFeaturesKHR
                                                       , PhysicalDeviceCopyMemoryIndirectPropertiesKHR
+                                                      , CopyMemoryIndirectInfoKHR
+                                                      , CopyMemoryToImageIndirectInfoKHR
                                                       ) where
 
 import Vulkan.CStruct (FromCStruct)
 import Vulkan.CStruct (ToCStruct)
 import Data.Kind (Type)
-
-data CopyMemoryIndirectCommandKHR
-
-instance ToCStruct CopyMemoryIndirectCommandKHR
-instance Show CopyMemoryIndirectCommandKHR
-
-instance FromCStruct CopyMemoryIndirectCommandKHR
-
-
-data CopyMemoryIndirectInfoKHR
-
-instance ToCStruct CopyMemoryIndirectInfoKHR
-instance Show CopyMemoryIndirectInfoKHR
-
-instance FromCStruct CopyMemoryIndirectInfoKHR
-
-
-data CopyMemoryToImageIndirectCommandKHR
-
-instance ToCStruct CopyMemoryToImageIndirectCommandKHR
-instance Show CopyMemoryToImageIndirectCommandKHR
-
-instance FromCStruct CopyMemoryToImageIndirectCommandKHR
-
-
-data CopyMemoryToImageIndirectInfoKHR
-
-instance ToCStruct CopyMemoryToImageIndirectInfoKHR
-instance Show CopyMemoryToImageIndirectInfoKHR
-
-instance FromCStruct CopyMemoryToImageIndirectInfoKHR
-
 
 data PhysicalDeviceCopyMemoryIndirectFeaturesKHR
 
@@ -212,4 +178,20 @@ instance ToCStruct PhysicalDeviceCopyMemoryIndirectPropertiesKHR
 instance Show PhysicalDeviceCopyMemoryIndirectPropertiesKHR
 
 instance FromCStruct PhysicalDeviceCopyMemoryIndirectPropertiesKHR
+
+
+data CopyMemoryIndirectInfoKHR
+
+instance ToCStruct CopyMemoryIndirectInfoKHR
+instance Show CopyMemoryIndirectInfoKHR
+
+instance FromCStruct CopyMemoryIndirectInfoKHR
+
+
+data CopyMemoryToImageIndirectInfoKHR
+
+instance ToCStruct CopyMemoryToImageIndirectInfoKHR
+instance Show CopyMemoryToImageIndirectInfoKHR
+
+instance FromCStruct CopyMemoryToImageIndirectInfoKHR
 

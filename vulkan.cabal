@@ -608,6 +608,7 @@ library
       Vulkan.SPIRVRequirements
       Vulkan.Version
       Vulkan.CStruct
+      Vulkan.Dynamic.Extension
       Vulkan.Internal.Utils
       Vulkan.Requirement
       Vulkan.Zero

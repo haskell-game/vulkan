@@ -488,31 +488,15 @@
 --
 -- This page is a generated document. Fixes and changes should be made to
 -- the generator scripts, not directly.
-module Vulkan.Extensions.VK_EXT_extended_dynamic_state3  ( ColorBlendAdvancedEXT
-                                                         , ColorBlendEquationEXT
-                                                         , PhysicalDeviceExtendedDynamicState3FeaturesEXT
+module Vulkan.Extensions.VK_EXT_extended_dynamic_state3  ( PhysicalDeviceExtendedDynamicState3FeaturesEXT
                                                          , PhysicalDeviceExtendedDynamicState3PropertiesEXT
+                                                         , ColorBlendAdvancedEXT
+                                                         , ColorBlendEquationEXT
                                                          ) where
 
 import Vulkan.CStruct (FromCStruct)
 import Vulkan.CStruct (ToCStruct)
 import Data.Kind (Type)
-
-data ColorBlendAdvancedEXT
-
-instance ToCStruct ColorBlendAdvancedEXT
-instance Show ColorBlendAdvancedEXT
-
-instance FromCStruct ColorBlendAdvancedEXT
-
-
-data ColorBlendEquationEXT
-
-instance ToCStruct ColorBlendEquationEXT
-instance Show ColorBlendEquationEXT
-
-instance FromCStruct ColorBlendEquationEXT
-
 
 data PhysicalDeviceExtendedDynamicState3FeaturesEXT
 
@@ -528,4 +512,20 @@ instance ToCStruct PhysicalDeviceExtendedDynamicState3PropertiesEXT
 instance Show PhysicalDeviceExtendedDynamicState3PropertiesEXT
 
 instance FromCStruct PhysicalDeviceExtendedDynamicState3PropertiesEXT
+
+
+data ColorBlendAdvancedEXT
+
+instance ToCStruct ColorBlendAdvancedEXT
+instance Show ColorBlendAdvancedEXT
+
+instance FromCStruct ColorBlendAdvancedEXT
+
+
+data ColorBlendEquationEXT
+
+instance ToCStruct ColorBlendEquationEXT
+instance Show ColorBlendEquationEXT
+
+instance FromCStruct ColorBlendEquationEXT
 

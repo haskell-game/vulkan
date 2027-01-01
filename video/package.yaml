@@ -1,0 +1,76 @@
+name: vulkan-video
+version: "0.1"
+synopsis: Bindings to the Vulkan video extensions.
+description: Please see [the readme](https://github.com/haskell-game/vulkan/tree/main/video#readme)
+category: Graphics
+maintainer: IC Rainbow <aenor.realm@gmail.com>, Ellie Hermaszewska <live.long.and.prosper@monoid.al>
+github: haskell-game/vulkan
+extra-source-files:
+- readme.md
+- changelog.md
+- package.yaml
+license: BSD-3-Clause
+license-file: LICENSE
+
+library:
+  source-dirs: src
+  verbatim:
+    other-modules:
+  dependencies:
+  - base >= 4.16 && <5
+  - bytestring
+  - transformers
+  - vector
+  - vulkan >= 3.27 && < 3.29
+  when:
+  - condition: flag(safe-foreign-calls)
+    cpp-options: -DSAFE_FOREIGN_CALLS
+  - condition: flag(generic-instances)
+    cpp-options: -DGENERIC_INSTANCES
+  - condition: false
+    other-modules: Paths_vulkan_video
+  ghc-options:
+  - -Wall
+  - -Wno-unticked-promoted-constructors
+  - -Wno-missing-pattern-synonym-signatures
+  - -Wno-unused-imports
+  - -Wno-missing-signatures
+  - -Wno-partial-type-signatures
+
+flags:
+  safe-foreign-calls:
+    description: Do not mark foreign imports as 'unsafe'. This means that callbacks
+      from Vulkan to Haskell will work. If you are using these then make sure this
+      flag is enabled.
+    default: no
+    manual: yes
+
+  generic-instances:
+    description: Derive Generic instances for all structs. Disabled by default because
+      of code size and compile time impact.
+    default: no
+    manual: yes
+
+language: GHC2021
+default-extensions:
+- AllowAmbiguousTypes
+- CPP
+- DataKinds
+- DefaultSignatures
+- DeriveAnyClass
+- DerivingStrategies
+- DuplicateRecordFields
+- GADTs
+- LambdaCase
+- MagicHash
+- NoMonomorphismRestriction
+- OverloadedStrings
+- PartialTypeSignatures
+- PatternSynonyms
+- QuantifiedConstraints
+- RecordWildCards
+- RoleAnnotations
+- Strict
+- TypeFamilyDependencies
+- UndecidableInstances
+- ViewPatterns

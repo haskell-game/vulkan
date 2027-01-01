@@ -30,5 +30,7 @@ in runCommand "vulkan-gen" {
   LANG=C.UTF-8 ${haskellPackages.generate-new}/bin/vk ${
     optionalString (!withDocs) "nodocs"
   }
-  mv out "$out"
+  mkdir "$out"
+  mv out "$out/src"
+  mv out-video "$out/video-src"
 ''

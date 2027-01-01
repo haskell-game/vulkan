@@ -1,7 +1,6 @@
 {-# language CPP #-}
 -- No documentation found for Chapter "OtherTypes"
-module OpenXR.Core10.OtherTypes  ( Color4f
-                                 , CompositionLayerBaseHeader
+module OpenXR.Core10.OtherTypes  ( CompositionLayerBaseHeader
                                  , CompositionLayerProjection
                                  , CompositionLayerProjectionView
                                  , CompositionLayerQuad
@@ -11,10 +10,7 @@ module OpenXR.Core10.OtherTypes  ( Color4f
                                  , EventDataInteractionProfileChanged
                                  , EventDataReferenceSpaceChangePending
                                  , EventDataSessionStateChanged
-                                 , Fovf
                                  , HapticVibration
-                                 , SwapchainSubImage
-                                 , Vector4f
                                  ) where
 
 import OpenXR.CStruct (FromCStruct)
@@ -24,14 +20,6 @@ import {-# SOURCE #-} OpenXR.CStruct.Extends (Chain)
 import {-# SOURCE #-} OpenXR.CStruct.Extends (Extendss)
 import {-# SOURCE #-} OpenXR.CStruct.Extends (PeekChain)
 import {-# SOURCE #-} OpenXR.CStruct.Extends (PokeChain)
-data Color4f
-
-instance ToCStruct Color4f
-instance Show Color4f
-
-instance FromCStruct Color4f
-
-
 type role CompositionLayerBaseHeader nominal
 data CompositionLayerBaseHeader (es :: [Type])
 
@@ -118,34 +106,10 @@ instance Show EventDataSessionStateChanged
 instance FromCStruct EventDataSessionStateChanged
 
 
-data Fovf
-
-instance ToCStruct Fovf
-instance Show Fovf
-
-instance FromCStruct Fovf
-
-
 data HapticVibration
 
 instance ToCStruct HapticVibration
 instance Show HapticVibration
 
 instance FromCStruct HapticVibration
-
-
-data SwapchainSubImage
-
-instance ToCStruct SwapchainSubImage
-instance Show SwapchainSubImage
-
-instance FromCStruct SwapchainSubImage
-
-
-data Vector4f
-
-instance ToCStruct Vector4f
-instance Show Vector4f
-
-instance FromCStruct Vector4f
 

@@ -214,8 +214,8 @@
 -- This page is a generated document. Fixes and changes should be made to
 -- the generator scripts, not directly.
 module Vulkan.Extensions.VK_KHR_present_wait2  ( PhysicalDevicePresentWait2FeaturesKHR
-                                               , PresentWait2InfoKHR
                                                , SurfaceCapabilitiesPresentWait2KHR
+                                               , PresentWait2InfoKHR
                                                ) where
 
 import Vulkan.CStruct (FromCStruct)
@@ -230,18 +230,18 @@ instance Show PhysicalDevicePresentWait2FeaturesKHR
 instance FromCStruct PhysicalDevicePresentWait2FeaturesKHR
 
 
-data PresentWait2InfoKHR
-
-instance ToCStruct PresentWait2InfoKHR
-instance Show PresentWait2InfoKHR
-
-instance FromCStruct PresentWait2InfoKHR
-
-
 data SurfaceCapabilitiesPresentWait2KHR
 
 instance ToCStruct SurfaceCapabilitiesPresentWait2KHR
 instance Show SurfaceCapabilitiesPresentWait2KHR
 
 instance FromCStruct SurfaceCapabilitiesPresentWait2KHR
+
+
+data PresentWait2InfoKHR
+
+instance ToCStruct PresentWait2InfoKHR
+instance Show PresentWait2InfoKHR
+
+instance FromCStruct PresentWait2InfoKHR
 

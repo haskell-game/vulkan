@@ -1,13 +1,13 @@
 {-# language CPP #-}
 -- No documentation found for Chapter "Promoted_From_VK_KHR_maintenance5"
 module Vulkan.Core14.Promoted_From_VK_KHR_maintenance5  ( BufferUsageFlags2CreateInfo
-                                                        , DeviceImageSubresourceInfo
-                                                        , ImageSubresource2
                                                         , PhysicalDeviceMaintenance5Features
                                                         , PhysicalDeviceMaintenance5Properties
                                                         , PipelineCreateFlags2CreateInfo
-                                                        , RenderingAreaInfo
                                                         , SubresourceLayout2
+                                                        , DeviceImageSubresourceInfo
+                                                        , ImageSubresource2
+                                                        , RenderingAreaInfo
                                                         ) where
 
 import Vulkan.CStruct (FromCStruct)
@@ -23,22 +23,6 @@ instance ToCStruct BufferUsageFlags2CreateInfo
 instance Show BufferUsageFlags2CreateInfo
 
 instance FromCStruct BufferUsageFlags2CreateInfo
-
-
-data DeviceImageSubresourceInfo
-
-instance ToCStruct DeviceImageSubresourceInfo
-instance Show DeviceImageSubresourceInfo
-
-instance FromCStruct DeviceImageSubresourceInfo
-
-
-data ImageSubresource2
-
-instance ToCStruct ImageSubresource2
-instance Show ImageSubresource2
-
-instance FromCStruct ImageSubresource2
 
 
 data PhysicalDeviceMaintenance5Features
@@ -65,14 +49,6 @@ instance Show PipelineCreateFlags2CreateInfo
 instance FromCStruct PipelineCreateFlags2CreateInfo
 
 
-data RenderingAreaInfo
-
-instance ToCStruct RenderingAreaInfo
-instance Show RenderingAreaInfo
-
-instance FromCStruct RenderingAreaInfo
-
-
 type role SubresourceLayout2 nominal
 data SubresourceLayout2 (es :: [Type])
 
@@ -82,4 +58,28 @@ instance Show (Chain es) => Show (SubresourceLayout2 es)
 
 instance ( Extendss SubresourceLayout2 es
          , PeekChain es ) => FromCStruct (SubresourceLayout2 es)
+
+
+data DeviceImageSubresourceInfo
+
+instance ToCStruct DeviceImageSubresourceInfo
+instance Show DeviceImageSubresourceInfo
+
+instance FromCStruct DeviceImageSubresourceInfo
+
+
+data ImageSubresource2
+
+instance ToCStruct ImageSubresource2
+instance Show ImageSubresource2
+
+instance FromCStruct ImageSubresource2
+
+
+data RenderingAreaInfo
+
+instance ToCStruct RenderingAreaInfo
+instance Show RenderingAreaInfo
+
+instance FromCStruct RenderingAreaInfo
 

@@ -112,10 +112,8 @@ import Vulkan.Core10.Enums.StructureType (StructureType(STRUCTURE_TYPE_PIPELINE_
 import Vulkan.Core10.Enums.StructureType (StructureType(STRUCTURE_TYPE_RENDERING_AREA_INFO))
 import Vulkan.Core10.Enums.StructureType (StructureType(STRUCTURE_TYPE_SUBRESOURCE_LAYOUT_2))
 import Vulkan.Core14.Enums.BufferUsageFlags2 (BufferUsageFlagBits2(..))
-import Vulkan.Core14.Enums.BufferUsageFlags2 (BufferUsageFlags2)
 import Vulkan.Core10.Enums.Format (Format(..))
 import Vulkan.Core14.Enums.PipelineCreateFlags2 (PipelineCreateFlagBits2(..))
-import Vulkan.Core14.Enums.PipelineCreateFlags2 (PipelineCreateFlags2)
 import Vulkan.Core10.Enums.StructureType (StructureType(..))
 foreign import ccall
 #if !defined(SAFE_FOREIGN_CALLS)

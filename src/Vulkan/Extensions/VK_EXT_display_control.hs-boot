@@ -146,15 +146,23 @@
 --
 -- This page is a generated document. Fixes and changes should be made to
 -- the generator scripts, not directly.
-module Vulkan.Extensions.VK_EXT_display_control  ( DeviceEventInfoEXT
+module Vulkan.Extensions.VK_EXT_display_control  ( SwapchainCounterCreateInfoEXT
+                                                 , DeviceEventInfoEXT
                                                  , DisplayEventInfoEXT
                                                  , DisplayPowerInfoEXT
-                                                 , SwapchainCounterCreateInfoEXT
                                                  ) where
 
 import Vulkan.CStruct (FromCStruct)
 import Vulkan.CStruct (ToCStruct)
 import Data.Kind (Type)
+
+data SwapchainCounterCreateInfoEXT
+
+instance ToCStruct SwapchainCounterCreateInfoEXT
+instance Show SwapchainCounterCreateInfoEXT
+
+instance FromCStruct SwapchainCounterCreateInfoEXT
+
 
 data DeviceEventInfoEXT
 
@@ -178,12 +186,4 @@ instance ToCStruct DisplayPowerInfoEXT
 instance Show DisplayPowerInfoEXT
 
 instance FromCStruct DisplayPowerInfoEXT
-
-
-data SwapchainCounterCreateInfoEXT
-
-instance ToCStruct SwapchainCounterCreateInfoEXT
-instance Show SwapchainCounterCreateInfoEXT
-
-instance FromCStruct SwapchainCounterCreateInfoEXT
 

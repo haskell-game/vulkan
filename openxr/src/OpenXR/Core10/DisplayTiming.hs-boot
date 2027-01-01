@@ -1,8 +1,8 @@
 {-# language CPP #-}
 -- No documentation found for Chapter "DisplayTiming"
-module OpenXR.Core10.DisplayTiming  ( FrameBeginInfo
-                                    , FrameEndInfo
+module OpenXR.Core10.DisplayTiming  ( FrameEndInfo
                                     , FrameState
+                                    , FrameBeginInfo
                                     , FrameWaitInfo
                                     , View
                                     , ViewLocateInfo
@@ -16,14 +16,6 @@ import {-# SOURCE #-} OpenXR.CStruct.Extends (Chain)
 import {-# SOURCE #-} OpenXR.CStruct.Extends (Extendss)
 import {-# SOURCE #-} OpenXR.CStruct.Extends (PeekChain)
 import {-# SOURCE #-} OpenXR.CStruct.Extends (PokeChain)
-data FrameBeginInfo
-
-instance ToCStruct FrameBeginInfo
-instance Show FrameBeginInfo
-
-instance FromCStruct FrameBeginInfo
-
-
 type role FrameEndInfo nominal
 data FrameEndInfo (es :: [Type])
 
@@ -41,6 +33,14 @@ instance (Extendss FrameState es, PokeChain es) => ToCStruct (FrameState es)
 instance Show (Chain es) => Show (FrameState es)
 
 instance (Extendss FrameState es, PeekChain es) => FromCStruct (FrameState es)
+
+
+data FrameBeginInfo
+
+instance ToCStruct FrameBeginInfo
+instance Show FrameBeginInfo
+
+instance FromCStruct FrameBeginInfo
 
 
 data FrameWaitInfo

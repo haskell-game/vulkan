@@ -140,17 +140,13 @@ import Vulkan.Core10.Enums.Result (Result(SUCCESS))
 import Vulkan.Core10.Enums.AccessFlagBits (AccessFlagBits(..))
 import Vulkan.Core13.Enums.AccessFlags2 (AccessFlagBits2(..))
 import Vulkan.Core10.Enums.AccessFlagBits (AccessFlags)
-import Vulkan.Core13.Enums.AccessFlags2 (AccessFlags2)
 import Vulkan.Core10.Enums.EventCreateFlagBits (EventCreateFlagBits(..))
 import Vulkan.Core10.Enums.EventCreateFlagBits (EventCreateFlags)
 import Vulkan.Core10.Enums.ImageLayout (ImageLayout(..))
 import Vulkan.Core10.Enums.PipelineStageFlagBits (PipelineStageFlagBits(..))
-import Vulkan.Core13.Enums.PipelineStageFlags2 (PipelineStageFlagBits2(..))
 import Vulkan.Core10.Enums.PipelineStageFlagBits (PipelineStageFlags)
-import Vulkan.Core13.Enums.PipelineStageFlags2 (PipelineStageFlags2)
 import Vulkan.Core10.Enums.StructureType (StructureType(..))
 import Vulkan.Core13.Enums.SubmitFlagBits (SubmitFlagBits(..))
-import Vulkan.Core13.Enums.SubmitFlagBits (SubmitFlags)
 foreign import ccall
 #if !defined(SAFE_FOREIGN_CALLS)
   unsafe
@@ -298,9 +294,8 @@ foreign import ccall
 --     allocated from /must/ support
 --     'Vulkan.Core10.Enums.QueueFlagBits.QUEUE_COMPUTE_BIT',
 --     'Vulkan.Core10.Enums.QueueFlagBits.QUEUE_GRAPHICS_BIT',
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkQueueFlagBits VK_QUEUE_VIDEO_DECODE_BIT_KHR>,
---     or
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkQueueFlagBits VK_QUEUE_VIDEO_ENCODE_BIT_KHR>
+--     'Vulkan.Core10.Enums.QueueFlagBits.QUEUE_VIDEO_DECODE_BIT_KHR', or
+--     'Vulkan.Core10.Enums.QueueFlagBits.QUEUE_VIDEO_ENCODE_BIT_KHR'
 --     operations
 --
 -- -   #VUID-vkCmdSetEvent2-renderpass# This command /must/ only be called
@@ -523,9 +518,8 @@ foreign import ccall
 --     allocated from /must/ support
 --     'Vulkan.Core10.Enums.QueueFlagBits.QUEUE_COMPUTE_BIT',
 --     'Vulkan.Core10.Enums.QueueFlagBits.QUEUE_GRAPHICS_BIT',
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkQueueFlagBits VK_QUEUE_VIDEO_DECODE_BIT_KHR>,
---     or
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkQueueFlagBits VK_QUEUE_VIDEO_ENCODE_BIT_KHR>
+--     'Vulkan.Core10.Enums.QueueFlagBits.QUEUE_VIDEO_DECODE_BIT_KHR', or
+--     'Vulkan.Core10.Enums.QueueFlagBits.QUEUE_VIDEO_ENCODE_BIT_KHR'
 --     operations
 --
 -- -   #VUID-vkCmdResetEvent2-renderpass# This command /must/ only be
@@ -843,9 +837,8 @@ cmdWaitEvents2SafeOrUnsafe mkVkCmdWaitEvents2 commandBuffer
 --     allocated from /must/ support
 --     'Vulkan.Core10.Enums.QueueFlagBits.QUEUE_COMPUTE_BIT',
 --     'Vulkan.Core10.Enums.QueueFlagBits.QUEUE_GRAPHICS_BIT',
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkQueueFlagBits VK_QUEUE_VIDEO_DECODE_BIT_KHR>,
---     or
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkQueueFlagBits VK_QUEUE_VIDEO_ENCODE_BIT_KHR>
+--     'Vulkan.Core10.Enums.QueueFlagBits.QUEUE_VIDEO_DECODE_BIT_KHR', or
+--     'Vulkan.Core10.Enums.QueueFlagBits.QUEUE_VIDEO_ENCODE_BIT_KHR'
 --     operations
 --
 -- -   #VUID-vkCmdWaitEvents2-suspended# This command /must/ not be called
@@ -1151,9 +1144,8 @@ foreign import ccall
 --     'Vulkan.Core10.Enums.QueueFlagBits.QUEUE_COMPUTE_BIT',
 --     'Vulkan.Core10.Enums.QueueFlagBits.QUEUE_GRAPHICS_BIT',
 --     'Vulkan.Core10.Enums.QueueFlagBits.QUEUE_TRANSFER_BIT',
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkQueueFlagBits VK_QUEUE_VIDEO_DECODE_BIT_KHR>,
---     or
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkQueueFlagBits VK_QUEUE_VIDEO_ENCODE_BIT_KHR>
+--     'Vulkan.Core10.Enums.QueueFlagBits.QUEUE_VIDEO_DECODE_BIT_KHR', or
+--     'Vulkan.Core10.Enums.QueueFlagBits.QUEUE_VIDEO_ENCODE_BIT_KHR'
 --     operations
 --
 -- -   #VUID-vkCmdPipelineBarrier2-suspended# This command /must/ not be
@@ -1691,9 +1683,8 @@ foreign import ccall
 --     'Vulkan.Core10.Enums.QueueFlagBits.QUEUE_COMPUTE_BIT',
 --     'Vulkan.Core10.Enums.QueueFlagBits.QUEUE_GRAPHICS_BIT',
 --     'Vulkan.Core10.Enums.QueueFlagBits.QUEUE_TRANSFER_BIT',
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkQueueFlagBits VK_QUEUE_VIDEO_DECODE_BIT_KHR>,
---     or
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkQueueFlagBits VK_QUEUE_VIDEO_ENCODE_BIT_KHR>
+--     'Vulkan.Core10.Enums.QueueFlagBits.QUEUE_VIDEO_DECODE_BIT_KHR', or
+--     'Vulkan.Core10.Enums.QueueFlagBits.QUEUE_VIDEO_ENCODE_BIT_KHR'
 --     operations
 --
 -- -   #VUID-vkCmdWriteTimestamp2-suspended# This command /must/ not be
@@ -2159,27 +2150,27 @@ cmdWriteTimestamp2 commandBuffer stage queryPool query = liftIO $ do
 --
 -- -   #VUID-VkMemoryBarrier2-srcAccessMask-04858# If @srcAccessMask@
 --     includes
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccessFlagBits2KHR VK_ACCESS_2_VIDEO_DECODE_READ_BIT_KHR>,
+--     'Vulkan.Core13.Enums.AccessFlags2.ACCESS_2_VIDEO_DECODE_READ_BIT_KHR',
 --     @srcStageMask@ /must/ include
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPipelineStageFlagBits2KHR VK_PIPELINE_STAGE_2_VIDEO_DECODE_BIT_KHR>
+--     'Vulkan.Core13.Enums.PipelineStageFlags2.PIPELINE_STAGE_2_VIDEO_DECODE_BIT_KHR'
 --
 -- -   #VUID-VkMemoryBarrier2-srcAccessMask-04859# If @srcAccessMask@
 --     includes
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccessFlagBits2KHR VK_ACCESS_2_VIDEO_DECODE_WRITE_BIT_KHR>,
+--     'Vulkan.Core13.Enums.AccessFlags2.ACCESS_2_VIDEO_DECODE_WRITE_BIT_KHR',
 --     @srcStageMask@ /must/ include
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPipelineStageFlagBits2KHR VK_PIPELINE_STAGE_2_VIDEO_DECODE_BIT_KHR>
+--     'Vulkan.Core13.Enums.PipelineStageFlags2.PIPELINE_STAGE_2_VIDEO_DECODE_BIT_KHR'
 --
 -- -   #VUID-VkMemoryBarrier2-srcAccessMask-04860# If @srcAccessMask@
 --     includes
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccessFlagBits2KHR VK_ACCESS_2_VIDEO_ENCODE_READ_BIT_KHR>,
+--     'Vulkan.Core13.Enums.AccessFlags2.ACCESS_2_VIDEO_ENCODE_READ_BIT_KHR',
 --     @srcStageMask@ /must/ include
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPipelineStageFlagBits2KHR VK_PIPELINE_STAGE_2_VIDEO_ENCODE_BIT_KHR>
+--     'Vulkan.Core13.Enums.PipelineStageFlags2.PIPELINE_STAGE_2_VIDEO_ENCODE_BIT_KHR'
 --
 -- -   #VUID-VkMemoryBarrier2-srcAccessMask-04861# If @srcAccessMask@
 --     includes
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccessFlagBits2KHR VK_ACCESS_2_VIDEO_ENCODE_WRITE_BIT_KHR>,
+--     'Vulkan.Core13.Enums.AccessFlags2.ACCESS_2_VIDEO_ENCODE_WRITE_BIT_KHR',
 --     @srcStageMask@ /must/ include
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPipelineStageFlagBits2KHR VK_PIPELINE_STAGE_2_VIDEO_ENCODE_BIT_KHR>
+--     'Vulkan.Core13.Enums.PipelineStageFlags2.PIPELINE_STAGE_2_VIDEO_ENCODE_BIT_KHR'
 --
 -- -   #VUID-VkMemoryBarrier2-srcAccessMask-07455# If @srcAccessMask@
 --     includes
@@ -2626,27 +2617,27 @@ cmdWriteTimestamp2 commandBuffer stage queryPool query = liftIO $ do
 --
 -- -   #VUID-VkMemoryBarrier2-dstAccessMask-04858# If @dstAccessMask@
 --     includes
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccessFlagBits2KHR VK_ACCESS_2_VIDEO_DECODE_READ_BIT_KHR>,
+--     'Vulkan.Core13.Enums.AccessFlags2.ACCESS_2_VIDEO_DECODE_READ_BIT_KHR',
 --     @dstStageMask@ /must/ include
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPipelineStageFlagBits2KHR VK_PIPELINE_STAGE_2_VIDEO_DECODE_BIT_KHR>
+--     'Vulkan.Core13.Enums.PipelineStageFlags2.PIPELINE_STAGE_2_VIDEO_DECODE_BIT_KHR'
 --
 -- -   #VUID-VkMemoryBarrier2-dstAccessMask-04859# If @dstAccessMask@
 --     includes
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccessFlagBits2KHR VK_ACCESS_2_VIDEO_DECODE_WRITE_BIT_KHR>,
+--     'Vulkan.Core13.Enums.AccessFlags2.ACCESS_2_VIDEO_DECODE_WRITE_BIT_KHR',
 --     @dstStageMask@ /must/ include
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPipelineStageFlagBits2KHR VK_PIPELINE_STAGE_2_VIDEO_DECODE_BIT_KHR>
+--     'Vulkan.Core13.Enums.PipelineStageFlags2.PIPELINE_STAGE_2_VIDEO_DECODE_BIT_KHR'
 --
 -- -   #VUID-VkMemoryBarrier2-dstAccessMask-04860# If @dstAccessMask@
 --     includes
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccessFlagBits2KHR VK_ACCESS_2_VIDEO_ENCODE_READ_BIT_KHR>,
+--     'Vulkan.Core13.Enums.AccessFlags2.ACCESS_2_VIDEO_ENCODE_READ_BIT_KHR',
 --     @dstStageMask@ /must/ include
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPipelineStageFlagBits2KHR VK_PIPELINE_STAGE_2_VIDEO_ENCODE_BIT_KHR>
+--     'Vulkan.Core13.Enums.PipelineStageFlags2.PIPELINE_STAGE_2_VIDEO_ENCODE_BIT_KHR'
 --
 -- -   #VUID-VkMemoryBarrier2-dstAccessMask-04861# If @dstAccessMask@
 --     includes
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccessFlagBits2KHR VK_ACCESS_2_VIDEO_ENCODE_WRITE_BIT_KHR>,
+--     'Vulkan.Core13.Enums.AccessFlags2.ACCESS_2_VIDEO_ENCODE_WRITE_BIT_KHR',
 --     @dstStageMask@ /must/ include
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPipelineStageFlagBits2KHR VK_PIPELINE_STAGE_2_VIDEO_ENCODE_BIT_KHR>
+--     'Vulkan.Core13.Enums.PipelineStageFlags2.PIPELINE_STAGE_2_VIDEO_ENCODE_BIT_KHR'
 --
 -- -   #VUID-VkMemoryBarrier2-dstAccessMask-07455# If @dstAccessMask@
 --     includes
@@ -3314,27 +3305,27 @@ instance Zero MemoryBarrier2 where
 --
 -- -   #VUID-VkImageMemoryBarrier2-srcAccessMask-04858# If @srcAccessMask@
 --     includes
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccessFlagBits2KHR VK_ACCESS_2_VIDEO_DECODE_READ_BIT_KHR>,
+--     'Vulkan.Core13.Enums.AccessFlags2.ACCESS_2_VIDEO_DECODE_READ_BIT_KHR',
 --     @srcStageMask@ /must/ include
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPipelineStageFlagBits2KHR VK_PIPELINE_STAGE_2_VIDEO_DECODE_BIT_KHR>
+--     'Vulkan.Core13.Enums.PipelineStageFlags2.PIPELINE_STAGE_2_VIDEO_DECODE_BIT_KHR'
 --
 -- -   #VUID-VkImageMemoryBarrier2-srcAccessMask-04859# If @srcAccessMask@
 --     includes
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccessFlagBits2KHR VK_ACCESS_2_VIDEO_DECODE_WRITE_BIT_KHR>,
+--     'Vulkan.Core13.Enums.AccessFlags2.ACCESS_2_VIDEO_DECODE_WRITE_BIT_KHR',
 --     @srcStageMask@ /must/ include
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPipelineStageFlagBits2KHR VK_PIPELINE_STAGE_2_VIDEO_DECODE_BIT_KHR>
+--     'Vulkan.Core13.Enums.PipelineStageFlags2.PIPELINE_STAGE_2_VIDEO_DECODE_BIT_KHR'
 --
 -- -   #VUID-VkImageMemoryBarrier2-srcAccessMask-04860# If @srcAccessMask@
 --     includes
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccessFlagBits2KHR VK_ACCESS_2_VIDEO_ENCODE_READ_BIT_KHR>,
+--     'Vulkan.Core13.Enums.AccessFlags2.ACCESS_2_VIDEO_ENCODE_READ_BIT_KHR',
 --     @srcStageMask@ /must/ include
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPipelineStageFlagBits2KHR VK_PIPELINE_STAGE_2_VIDEO_ENCODE_BIT_KHR>
+--     'Vulkan.Core13.Enums.PipelineStageFlags2.PIPELINE_STAGE_2_VIDEO_ENCODE_BIT_KHR'
 --
 -- -   #VUID-VkImageMemoryBarrier2-srcAccessMask-04861# If @srcAccessMask@
 --     includes
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccessFlagBits2KHR VK_ACCESS_2_VIDEO_ENCODE_WRITE_BIT_KHR>,
+--     'Vulkan.Core13.Enums.AccessFlags2.ACCESS_2_VIDEO_ENCODE_WRITE_BIT_KHR',
 --     @srcStageMask@ /must/ include
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPipelineStageFlagBits2KHR VK_PIPELINE_STAGE_2_VIDEO_ENCODE_BIT_KHR>
+--     'Vulkan.Core13.Enums.PipelineStageFlags2.PIPELINE_STAGE_2_VIDEO_ENCODE_BIT_KHR'
 --
 -- -   #VUID-VkImageMemoryBarrier2-srcAccessMask-07455# If @srcAccessMask@
 --     includes
@@ -3781,27 +3772,27 @@ instance Zero MemoryBarrier2 where
 --
 -- -   #VUID-VkImageMemoryBarrier2-dstAccessMask-04858# If @dstAccessMask@
 --     includes
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccessFlagBits2KHR VK_ACCESS_2_VIDEO_DECODE_READ_BIT_KHR>,
+--     'Vulkan.Core13.Enums.AccessFlags2.ACCESS_2_VIDEO_DECODE_READ_BIT_KHR',
 --     @dstStageMask@ /must/ include
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPipelineStageFlagBits2KHR VK_PIPELINE_STAGE_2_VIDEO_DECODE_BIT_KHR>
+--     'Vulkan.Core13.Enums.PipelineStageFlags2.PIPELINE_STAGE_2_VIDEO_DECODE_BIT_KHR'
 --
 -- -   #VUID-VkImageMemoryBarrier2-dstAccessMask-04859# If @dstAccessMask@
 --     includes
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccessFlagBits2KHR VK_ACCESS_2_VIDEO_DECODE_WRITE_BIT_KHR>,
+--     'Vulkan.Core13.Enums.AccessFlags2.ACCESS_2_VIDEO_DECODE_WRITE_BIT_KHR',
 --     @dstStageMask@ /must/ include
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPipelineStageFlagBits2KHR VK_PIPELINE_STAGE_2_VIDEO_DECODE_BIT_KHR>
+--     'Vulkan.Core13.Enums.PipelineStageFlags2.PIPELINE_STAGE_2_VIDEO_DECODE_BIT_KHR'
 --
 -- -   #VUID-VkImageMemoryBarrier2-dstAccessMask-04860# If @dstAccessMask@
 --     includes
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccessFlagBits2KHR VK_ACCESS_2_VIDEO_ENCODE_READ_BIT_KHR>,
+--     'Vulkan.Core13.Enums.AccessFlags2.ACCESS_2_VIDEO_ENCODE_READ_BIT_KHR',
 --     @dstStageMask@ /must/ include
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPipelineStageFlagBits2KHR VK_PIPELINE_STAGE_2_VIDEO_ENCODE_BIT_KHR>
+--     'Vulkan.Core13.Enums.PipelineStageFlags2.PIPELINE_STAGE_2_VIDEO_ENCODE_BIT_KHR'
 --
 -- -   #VUID-VkImageMemoryBarrier2-dstAccessMask-04861# If @dstAccessMask@
 --     includes
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccessFlagBits2KHR VK_ACCESS_2_VIDEO_ENCODE_WRITE_BIT_KHR>,
+--     'Vulkan.Core13.Enums.AccessFlags2.ACCESS_2_VIDEO_ENCODE_WRITE_BIT_KHR',
 --     @dstStageMask@ /must/ include
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPipelineStageFlagBits2KHR VK_PIPELINE_STAGE_2_VIDEO_ENCODE_BIT_KHR>
+--     'Vulkan.Core13.Enums.PipelineStageFlags2.PIPELINE_STAGE_2_VIDEO_ENCODE_BIT_KHR'
 --
 -- -   #VUID-VkImageMemoryBarrier2-dstAccessMask-07455# If @dstAccessMask@
 --     includes
@@ -4219,59 +4210,59 @@ instance Zero MemoryBarrier2 where
 -- -   #VUID-VkImageMemoryBarrier2-srcQueueFamilyIndex-07120# If
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#synchronization-image-barrier2-ignored-layout layouts are not ignored>,
 --     @oldLayout@ or @newLayout@ is
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImageLayout VK_IMAGE_LAYOUT_VIDEO_DECODE_SRC_KHR>
+--     'Vulkan.Core10.Enums.ImageLayout.IMAGE_LAYOUT_VIDEO_DECODE_SRC_KHR'
 --     then @image@ /must/ have been created with the
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImageUsageFlagBits VK_IMAGE_USAGE_VIDEO_DECODE_SRC_BIT_KHR>
+--     'Vulkan.Core10.Enums.ImageUsageFlagBits.IMAGE_USAGE_VIDEO_DECODE_SRC_BIT_KHR'
 --     usage flag set
 --
 -- -   #VUID-VkImageMemoryBarrier2-srcQueueFamilyIndex-07121# If
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#synchronization-image-barrier2-ignored-layout layouts are not ignored>,
 --     @oldLayout@ or @newLayout@ is
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImageLayout VK_IMAGE_LAYOUT_VIDEO_DECODE_DST_KHR>
+--     'Vulkan.Core10.Enums.ImageLayout.IMAGE_LAYOUT_VIDEO_DECODE_DST_KHR'
 --     then @image@ /must/ have been created with the
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImageUsageFlagBits VK_IMAGE_USAGE_VIDEO_DECODE_DST_BIT_KHR>
+--     'Vulkan.Core10.Enums.ImageUsageFlagBits.IMAGE_USAGE_VIDEO_DECODE_DST_BIT_KHR'
 --     usage flag set
 --
 -- -   #VUID-VkImageMemoryBarrier2-srcQueueFamilyIndex-07122# If
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#synchronization-image-barrier2-ignored-layout layouts are not ignored>,
 --     @oldLayout@ or @newLayout@ is
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImageLayout VK_IMAGE_LAYOUT_VIDEO_DECODE_DPB_KHR>
+--     'Vulkan.Core10.Enums.ImageLayout.IMAGE_LAYOUT_VIDEO_DECODE_DPB_KHR'
 --     then @image@ /must/ have been created with the
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImageUsageFlagBits VK_IMAGE_USAGE_VIDEO_DECODE_DPB_BIT_KHR>
+--     'Vulkan.Core10.Enums.ImageUsageFlagBits.IMAGE_USAGE_VIDEO_DECODE_DPB_BIT_KHR'
 --     usage flag set
 --
 -- -   #VUID-VkImageMemoryBarrier2-srcQueueFamilyIndex-07123# If
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#synchronization-image-barrier2-ignored-layout layouts are not ignored>,
 --     @oldLayout@ or @newLayout@ is
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImageLayout VK_IMAGE_LAYOUT_VIDEO_ENCODE_SRC_KHR>
+--     'Vulkan.Core10.Enums.ImageLayout.IMAGE_LAYOUT_VIDEO_ENCODE_SRC_KHR'
 --     then @image@ /must/ have been created with the
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImageUsageFlagBits VK_IMAGE_USAGE_VIDEO_ENCODE_SRC_BIT_KHR>
+--     'Vulkan.Core10.Enums.ImageUsageFlagBits.IMAGE_USAGE_VIDEO_ENCODE_SRC_BIT_KHR'
 --     usage flag set
 --
 -- -   #VUID-VkImageMemoryBarrier2-srcQueueFamilyIndex-07124# If
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#synchronization-image-barrier2-ignored-layout layouts are not ignored>,
 --     @oldLayout@ or @newLayout@ is
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImageLayout VK_IMAGE_LAYOUT_VIDEO_ENCODE_DST_KHR>
+--     'Vulkan.Core10.Enums.ImageLayout.IMAGE_LAYOUT_VIDEO_ENCODE_DST_KHR'
 --     then @image@ /must/ have been created with the
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImageUsageFlagBits VK_IMAGE_USAGE_VIDEO_ENCODE_DST_BIT_KHR>
+--     'Vulkan.Core10.Enums.ImageUsageFlagBits.IMAGE_USAGE_VIDEO_ENCODE_DST_BIT_KHR'
 --     usage flag set
 --
 -- -   #VUID-VkImageMemoryBarrier2-srcQueueFamilyIndex-07125# If
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#synchronization-image-barrier2-ignored-layout layouts are not ignored>,
 --     @oldLayout@ or @newLayout@ is
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImageLayout VK_IMAGE_LAYOUT_VIDEO_ENCODE_DPB_KHR>
+--     'Vulkan.Core10.Enums.ImageLayout.IMAGE_LAYOUT_VIDEO_ENCODE_DPB_KHR'
 --     then @image@ /must/ have been created with the
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImageUsageFlagBits VK_IMAGE_USAGE_VIDEO_ENCODE_DPB_BIT_KHR>
+--     'Vulkan.Core10.Enums.ImageUsageFlagBits.IMAGE_USAGE_VIDEO_ENCODE_DPB_BIT_KHR'
 --     usage flag set
 --
 -- -   #VUID-VkImageMemoryBarrier2-srcQueueFamilyIndex-10287# If
 --     <https://registry.khronos.org/vulkan/specs/latest/html/vkspec.html#synchronization-image-barrier2-ignored-layout layouts are not ignored>,
 --     @oldLayout@ or @newLayout@ is
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImageLayout VK_IMAGE_LAYOUT_VIDEO_ENCODE_QUANTIZATION_MAP_KHR>
+--     'Vulkan.Core10.Enums.ImageLayout.IMAGE_LAYOUT_VIDEO_ENCODE_QUANTIZATION_MAP_KHR'
 --     then @image@ /must/ have been created with the
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImageUsageFlagBits VK_IMAGE_USAGE_VIDEO_ENCODE_QUANTIZATION_DELTA_MAP_BIT_KHR>
+--     'Vulkan.Core10.Enums.ImageUsageFlagBits.IMAGE_USAGE_VIDEO_ENCODE_QUANTIZATION_DELTA_MAP_BIT_KHR'
 --     or
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkImageUsageFlagBits VK_IMAGE_USAGE_VIDEO_ENCODE_EMPHASIS_MAP_BIT_KHR>
+--     'Vulkan.Core10.Enums.ImageUsageFlagBits.IMAGE_USAGE_VIDEO_ENCODE_EMPHASIS_MAP_BIT_KHR'
 --     usage flags set
 --
 -- -   #VUID-VkImageMemoryBarrier2-srcQueueFamilyIndex-07006# If
@@ -4968,27 +4959,27 @@ instance es ~ '[] => Zero (ImageMemoryBarrier2 es) where
 --
 -- -   #VUID-VkBufferMemoryBarrier2-srcAccessMask-04858# If @srcAccessMask@
 --     includes
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccessFlagBits2KHR VK_ACCESS_2_VIDEO_DECODE_READ_BIT_KHR>,
+--     'Vulkan.Core13.Enums.AccessFlags2.ACCESS_2_VIDEO_DECODE_READ_BIT_KHR',
 --     @srcStageMask@ /must/ include
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPipelineStageFlagBits2KHR VK_PIPELINE_STAGE_2_VIDEO_DECODE_BIT_KHR>
+--     'Vulkan.Core13.Enums.PipelineStageFlags2.PIPELINE_STAGE_2_VIDEO_DECODE_BIT_KHR'
 --
 -- -   #VUID-VkBufferMemoryBarrier2-srcAccessMask-04859# If @srcAccessMask@
 --     includes
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccessFlagBits2KHR VK_ACCESS_2_VIDEO_DECODE_WRITE_BIT_KHR>,
+--     'Vulkan.Core13.Enums.AccessFlags2.ACCESS_2_VIDEO_DECODE_WRITE_BIT_KHR',
 --     @srcStageMask@ /must/ include
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPipelineStageFlagBits2KHR VK_PIPELINE_STAGE_2_VIDEO_DECODE_BIT_KHR>
+--     'Vulkan.Core13.Enums.PipelineStageFlags2.PIPELINE_STAGE_2_VIDEO_DECODE_BIT_KHR'
 --
 -- -   #VUID-VkBufferMemoryBarrier2-srcAccessMask-04860# If @srcAccessMask@
 --     includes
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccessFlagBits2KHR VK_ACCESS_2_VIDEO_ENCODE_READ_BIT_KHR>,
+--     'Vulkan.Core13.Enums.AccessFlags2.ACCESS_2_VIDEO_ENCODE_READ_BIT_KHR',
 --     @srcStageMask@ /must/ include
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPipelineStageFlagBits2KHR VK_PIPELINE_STAGE_2_VIDEO_ENCODE_BIT_KHR>
+--     'Vulkan.Core13.Enums.PipelineStageFlags2.PIPELINE_STAGE_2_VIDEO_ENCODE_BIT_KHR'
 --
 -- -   #VUID-VkBufferMemoryBarrier2-srcAccessMask-04861# If @srcAccessMask@
 --     includes
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccessFlagBits2KHR VK_ACCESS_2_VIDEO_ENCODE_WRITE_BIT_KHR>,
+--     'Vulkan.Core13.Enums.AccessFlags2.ACCESS_2_VIDEO_ENCODE_WRITE_BIT_KHR',
 --     @srcStageMask@ /must/ include
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPipelineStageFlagBits2KHR VK_PIPELINE_STAGE_2_VIDEO_ENCODE_BIT_KHR>
+--     'Vulkan.Core13.Enums.PipelineStageFlags2.PIPELINE_STAGE_2_VIDEO_ENCODE_BIT_KHR'
 --
 -- -   #VUID-VkBufferMemoryBarrier2-srcAccessMask-07455# If @srcAccessMask@
 --     includes
@@ -5435,27 +5426,27 @@ instance es ~ '[] => Zero (ImageMemoryBarrier2 es) where
 --
 -- -   #VUID-VkBufferMemoryBarrier2-dstAccessMask-04858# If @dstAccessMask@
 --     includes
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccessFlagBits2KHR VK_ACCESS_2_VIDEO_DECODE_READ_BIT_KHR>,
+--     'Vulkan.Core13.Enums.AccessFlags2.ACCESS_2_VIDEO_DECODE_READ_BIT_KHR',
 --     @dstStageMask@ /must/ include
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPipelineStageFlagBits2KHR VK_PIPELINE_STAGE_2_VIDEO_DECODE_BIT_KHR>
+--     'Vulkan.Core13.Enums.PipelineStageFlags2.PIPELINE_STAGE_2_VIDEO_DECODE_BIT_KHR'
 --
 -- -   #VUID-VkBufferMemoryBarrier2-dstAccessMask-04859# If @dstAccessMask@
 --     includes
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccessFlagBits2KHR VK_ACCESS_2_VIDEO_DECODE_WRITE_BIT_KHR>,
+--     'Vulkan.Core13.Enums.AccessFlags2.ACCESS_2_VIDEO_DECODE_WRITE_BIT_KHR',
 --     @dstStageMask@ /must/ include
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPipelineStageFlagBits2KHR VK_PIPELINE_STAGE_2_VIDEO_DECODE_BIT_KHR>
+--     'Vulkan.Core13.Enums.PipelineStageFlags2.PIPELINE_STAGE_2_VIDEO_DECODE_BIT_KHR'
 --
 -- -   #VUID-VkBufferMemoryBarrier2-dstAccessMask-04860# If @dstAccessMask@
 --     includes
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccessFlagBits2KHR VK_ACCESS_2_VIDEO_ENCODE_READ_BIT_KHR>,
+--     'Vulkan.Core13.Enums.AccessFlags2.ACCESS_2_VIDEO_ENCODE_READ_BIT_KHR',
 --     @dstStageMask@ /must/ include
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPipelineStageFlagBits2KHR VK_PIPELINE_STAGE_2_VIDEO_ENCODE_BIT_KHR>
+--     'Vulkan.Core13.Enums.PipelineStageFlags2.PIPELINE_STAGE_2_VIDEO_ENCODE_BIT_KHR'
 --
 -- -   #VUID-VkBufferMemoryBarrier2-dstAccessMask-04861# If @dstAccessMask@
 --     includes
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkAccessFlagBits2KHR VK_ACCESS_2_VIDEO_ENCODE_WRITE_BIT_KHR>,
+--     'Vulkan.Core13.Enums.AccessFlags2.ACCESS_2_VIDEO_ENCODE_WRITE_BIT_KHR',
 --     @dstStageMask@ /must/ include
---     <https://www.khronos.org/registry/vulkan/specs/1.2-extensions/html/vkspec.html#VkPipelineStageFlagBits2KHR VK_PIPELINE_STAGE_2_VIDEO_ENCODE_BIT_KHR>
+--     'Vulkan.Core13.Enums.PipelineStageFlags2.PIPELINE_STAGE_2_VIDEO_ENCODE_BIT_KHR'
 --
 -- -   #VUID-VkBufferMemoryBarrier2-dstAccessMask-07455# If @dstAccessMask@
 --     includes

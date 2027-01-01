@@ -1,30 +1,14 @@
 {-# language CPP #-}
 -- No documentation found for Chapter "Promoted_From_VK_KHR_maintenance4"
-module Vulkan.Core13.Promoted_From_VK_KHR_maintenance4  ( DeviceBufferMemoryRequirements
-                                                        , DeviceImageMemoryRequirements
-                                                        , PhysicalDeviceMaintenance4Features
+module Vulkan.Core13.Promoted_From_VK_KHR_maintenance4  ( PhysicalDeviceMaintenance4Features
                                                         , PhysicalDeviceMaintenance4Properties
+                                                        , DeviceBufferMemoryRequirements
+                                                        , DeviceImageMemoryRequirements
                                                         ) where
 
 import Vulkan.CStruct (FromCStruct)
 import Vulkan.CStruct (ToCStruct)
 import Data.Kind (Type)
-
-data DeviceBufferMemoryRequirements
-
-instance ToCStruct DeviceBufferMemoryRequirements
-instance Show DeviceBufferMemoryRequirements
-
-instance FromCStruct DeviceBufferMemoryRequirements
-
-
-data DeviceImageMemoryRequirements
-
-instance ToCStruct DeviceImageMemoryRequirements
-instance Show DeviceImageMemoryRequirements
-
-instance FromCStruct DeviceImageMemoryRequirements
-
 
 data PhysicalDeviceMaintenance4Features
 
@@ -40,4 +24,20 @@ instance ToCStruct PhysicalDeviceMaintenance4Properties
 instance Show PhysicalDeviceMaintenance4Properties
 
 instance FromCStruct PhysicalDeviceMaintenance4Properties
+
+
+data DeviceBufferMemoryRequirements
+
+instance ToCStruct DeviceBufferMemoryRequirements
+instance Show DeviceBufferMemoryRequirements
+
+instance FromCStruct DeviceBufferMemoryRequirements
+
+
+data DeviceImageMemoryRequirements
+
+instance ToCStruct DeviceImageMemoryRequirements
+instance Show DeviceImageMemoryRequirements
+
+instance FromCStruct DeviceImageMemoryRequirements
 
