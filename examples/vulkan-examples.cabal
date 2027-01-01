@@ -51,6 +51,8 @@ library
       RenderTarget
       Triangle
       Utils
+      Video
+      VideoBoot
       WindowedBoot
   other-modules:
       Paths_vulkan_examples
@@ -114,6 +116,7 @@ library
     , vector
     , vulkan
     , vulkan-utils
+    , vulkan-video ==0.1.*
   default-language: Haskell2010
   if os(windows)
     ghc-options: -optl-mconsole
@@ -255,6 +258,8 @@ executable glitch-post
   main-is: Main.hs
   other-modules:
       Camera
+      Commands
+      Demo
       Glitch
       Glitch.Grid
       Glitch.Shader
@@ -262,11 +267,19 @@ executable glitch-post
       Mapped
       Music.Player
       Music.Tune
+      Offline
       Particles
       Particles.Banner
       Particles.Grid
       Particles.Shader
       PingPong
+      Recording
+      Recording.Encoder
+      Recording.H264
+      Recording.Mp4
+      Recording.Nv12
+      Recording.Nv12.Shader
+      SongClock
       Targets
       Tune
       Tunnel
@@ -316,6 +329,7 @@ executable glitch-post
   ghc-options: -Wall -threaded -rtsopts -with-rtsopts=-N
   build-depends:
       VulkanMemoryAllocator
+    , async
     , base <5
     , bytestring
     , geomancy
@@ -331,6 +345,7 @@ executable glitch-post
     , vulkan-init-glfw
     , vulkan-utils
     , vulkan-utils-spirv
+    , vulkan-video ==0.1.*
   default-language: Haskell2010
   if os(windows)
     ghc-options: -optl-mconsole
@@ -815,7 +830,6 @@ executable texture-reflect
 executable tiny-tv
   main-is: Main.hs
   other-modules:
-      Boot
       Decoder
       H264
       Mp4

@@ -22,7 +22,6 @@ import Data.Foldable (for_, toList)
 import RenderTarget (allocateTarget, createDepthTarget)
 import qualified Vulkan.Core10 as Vk
 import Vulkan.Utils.Pipeline (Pipeline)
-import Vulkan.Utils.Swapchain (Swapchain (..))
 import qualified VulkanMemoryAllocator as VMA
 
 import qualified Glitch
@@ -52,29 +51,29 @@ sceneFormat = Vk.FORMAT_R8G8B8A8_UNORM
 depthFormat :: Vk.Format
 depthFormat = Vk.FORMAT_D32_SFLOAT
 
--- | Sized to the swapchain's extent; the 'ReleaseKey' frees the lot on a swap.
-allocateTargets :: VMA.Allocator -> Vk.Device -> Pipeline -> Swapchain -> ResourceT IO (PingPong Targets, ReleaseKey)
-allocateTargets vma dev glitch sc = do
+-- | The 'ReleaseKey' frees the lot on a swap.
+allocateTargets :: VMA.Allocator -> Vk.Device -> Pipeline -> Vk.Extent2D -> ResourceT IO (PingPong Targets, ReleaseKey)
+allocateTargets vma dev glitch extent = do
   scene <-
     PingPong.twice $
       allocateTarget
         vma
         dev
         sceneFormat
-        sc.sExtent
+        extent
         (Vk.IMAGE_USAGE_COLOR_ATTACHMENT_BIT .|. Vk.IMAGE_USAGE_STORAGE_BIT)
         Vk.IMAGE_ASPECT_COLOR_BIT
         Nothing
         "glitch scene target"
-  depth <- PingPong.twice $ createDepthTarget vma dev depthFormat sc.sExtent
+  depth <- PingPong.twice $ createDepthTarget vma dev depthFormat extent
   post <-
     PingPong.twice $
       allocateTarget
         vma
         dev
         sceneFormat
-        sc.sExtent
-        (Vk.IMAGE_USAGE_STORAGE_BIT .|. Vk.IMAGE_USAGE_TRANSFER_SRC_BIT)
+        extent
+        (Vk.IMAGE_USAGE_STORAGE_BIT .|. Vk.IMAGE_USAGE_SAMPLED_BIT .|. Vk.IMAGE_USAGE_TRANSFER_SRC_BIT)
         Vk.IMAGE_ASPECT_COLOR_BIT
         Nothing
         "glitch post target"

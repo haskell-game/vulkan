@@ -28,6 +28,7 @@ import qualified Data.Vector as V
 import Data.Word (Word32)
 import qualified Geomancy
 import Graphics.Gl.Block (Std430 (..))
+import qualified Video
 import Vulkan.CStruct.Extends (SomeStruct (..), pattern (:&), pattern (::&))
 import qualified Vulkan.Core10 as SamplerCreateInfo (SamplerCreateInfo (..))
 import qualified Vulkan.Core10 as Vk
@@ -44,7 +45,7 @@ import Vulkan.Utils.SpirV.Reflect (reflectBytes)
 import Vulkan.Utils.SpirV.TH (reflectShaderTypesBytes)
 import Vulkan.Zero (zero)
 
-import Decoder (Target (..), pictureFormat)
+import Decoder (Target (..))
 import H264 (Color (..))
 import Reel (Reel (..), codedExtent, visibleExtent)
 import qualified Tv.Shader as Shader
@@ -91,7 +92,7 @@ conversionInfo :: Reel -> Vk.SamplerYcbcrConversionCreateInfo '[]
 conversionInfo reel =
   Vk.SamplerYcbcrConversionCreateInfo
     { next = ()
-    , format = pictureFormat
+    , format = Video.pictureFormat
     , ycbcrModel = case reel.color.matrix of
         1 -> Vk.SAMPLER_YCBCR_MODEL_CONVERSION_YCBCR_709
         2 | height >= highDefinition -> Vk.SAMPLER_YCBCR_MODEL_CONVERSION_YCBCR_709
@@ -123,7 +124,7 @@ viewInfo image layer =
   zero
     { Vk.image = image
     , Vk.viewType = Vk.IMAGE_VIEW_TYPE_2D
-    , Vk.format = pictureFormat
+    , Vk.format = Video.pictureFormat
     , Vk.subresourceRange = Vk.ImageSubresourceRange Vk.IMAGE_ASPECT_COLOR_BIT 0 1 layer 1
     }
 

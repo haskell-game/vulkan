@@ -10,14 +10,13 @@ module Decoder
   ( Decoder (..)
   , Target (..)
   , allocateDecoder
-  , pictureFormat
   , record
   ) where
 
 import Control.Monad (forM_, unless, when)
 import Control.Monad.IO.Class (MonadIO, liftIO)
 import Control.Monad.Trans.Resource (ResourceT, allocate)
-import Data.Bits (complement, (.&.), (.|.))
+import Data.Bits ((.|.))
 import qualified Data.ByteString as B
 import qualified Data.ByteString.Unsafe as B
 import Data.Foldable (toList)
@@ -28,15 +27,14 @@ import qualified Data.Vector as V
 import Data.Word (Word32)
 import Foreign.Marshal.Utils (copyBytes)
 import Foreign.Ptr (Ptr, castPtr, plusPtr)
+import qualified Video
 import Vulkan.CStruct.Extends (SomeStruct (..), pattern (:&), pattern (::&))
 import qualified Vulkan.Core10 as Vk
-import qualified Vulkan.Core11 as Vk
 import qualified Vulkan.Core13 as Vk
 import Vulkan.Utils.Misc ((.&&.))
 import qualified Vulkan.Video as Vk
 import qualified Vulkan.Video.H264Decode as Std
 import Vulkan.Zero (zero)
-import qualified VulkanMemoryAllocator as AllocationCreateInfo (AllocationCreateInfo (..))
 import qualified VulkanMemoryAllocator as VMA
 
 import Reel (Picture (..), Reel (..), Reference (..), codedExtent)
@@ -66,9 +64,6 @@ data Chunk = Chunk
   , sliceOffsets :: Vector Word32
   }
 
-pictureFormat :: Vk.Format
-pictureFormat = Vk.FORMAT_G8_B8R8_2PLANE_420_UNORM
-
 type Profile = Vk.VideoProfileInfoKHR '[Vk.VideoDecodeH264ProfileInfoKHR]
 
 allocateDecoder
@@ -93,7 +88,9 @@ allocateDecoder physical device allocator decodeFamily drawFamily reel = do
 
   (bitstream, chunks) <- allocateBitstream allocator profile alignment reel.pictures
   let
-    target = allocateTarget device allocator profile extent slots
+    target families usage layout = do
+      (image, views) <- Video.allocatePictures device allocator (SomeStruct profile) extent slots families usage
+      pure Target{image, views, layout}
     shared = [decodeFamily, drawFamily]
     outputUsage = Vk.IMAGE_USAGE_VIDEO_DECODE_DST_BIT_KHR .|. Vk.IMAGE_USAGE_SAMPLED_BIT
     referenceUsage = Vk.IMAGE_USAGE_VIDEO_DECODE_DPB_BIT_KHR
@@ -107,7 +104,7 @@ allocateDecoder physical device allocator decodeFamily drawFamily reel = do
           <*> (Just <$> target [] referenceUsage Vk.IMAGE_LAYOUT_VIDEO_DECODE_DPB_KHR)
 
   session <-
-    allocateSession
+    Video.allocateSession
       device
       allocator
       Vk.VideoSessionCreateInfoKHR
@@ -115,9 +112,9 @@ allocateDecoder physical device allocator decodeFamily drawFamily reel = do
         , queueFamilyIndex = decodeFamily
         , flags = zero
         , videoProfile = SomeStruct profile
-        , pictureFormat
+        , pictureFormat = Video.pictureFormat
         , maxCodedExtent = extent
-        , referencePictureFormat = pictureFormat
+        , referencePictureFormat = Video.pictureFormat
         , maxDpbSlots = slots
         , maxActiveReferencePictures = fromIntegral (maximum [length picture.references | picture <- reel.pictures])
         , stdHeaderVersion = capabilities.stdHeaderVersion
@@ -198,68 +195,6 @@ allocateBitstream allocator profile alignment pictures = do
 
 writeBytes :: Ptr () -> B.ByteString -> IO ()
 writeBytes to bytes = B.unsafeUseAsCStringLen bytes \(from, size) -> copyBytes to (castPtr from) size
-
-allocateTarget
-  :: Vk.Device
-  -> VMA.Allocator
-  -> Profile
-  -> Vk.Extent2D
-  -> Word32
-  -> Vector Word32
-  -- ^ Queue families to share the image between.
-  -> Vk.ImageUsageFlags
-  -> Vk.ImageLayout
-  -> ResourceT IO Target
-allocateTarget device allocator profile (Vk.Extent2D width height) slots families usage layout = do
-  (_, (image, _, _)) <-
-    VMA.withImage
-      allocator
-      ( zero
-          { Vk.imageType = Vk.IMAGE_TYPE_2D
-          , Vk.format = pictureFormat
-          , Vk.extent = Vk.Extent3D width height 1
-          , Vk.mipLevels = 1
-          , Vk.arrayLayers = slots
-          , Vk.samples = Vk.SAMPLE_COUNT_1_BIT
-          , Vk.tiling = Vk.IMAGE_TILING_OPTIMAL
-          , Vk.usage = usage
-          , Vk.sharingMode = if V.null families then Vk.SHARING_MODE_EXCLUSIVE else Vk.SHARING_MODE_CONCURRENT
-          , Vk.queueFamilyIndices = families
-          , Vk.initialLayout = Vk.IMAGE_LAYOUT_UNDEFINED
-          }
-          ::& Vk.VideoProfileListInfoKHR{profiles = [SomeStruct profile]}
-            :& ()
-      )
-      zero{AllocationCreateInfo.usage = VMA.MEMORY_USAGE_GPU_ONLY}
-      allocate
-  views <- V.generateM (fromIntegral slots) \slot ->
-    snd <$> Vk.withImageView device (layerView image (fromIntegral slot) ::& Vk.ImageViewUsageCreateInfo{usage = decodeUsage} :& ()) Nothing allocate
-  pure Target{image, views, layout}
-  where
-    decodeUsage = usage .&. complement Vk.IMAGE_USAGE_SAMPLED_BIT
-    layerView image layer =
-      zero
-        { Vk.image = image
-        , Vk.viewType = Vk.IMAGE_VIEW_TYPE_2D
-        , Vk.format = pictureFormat
-        , Vk.subresourceRange = Vk.ImageSubresourceRange Vk.IMAGE_ASPECT_COLOR_BIT 0 1 layer 1
-        }
-
-allocateSession :: Vk.Device -> VMA.Allocator -> Vk.VideoSessionCreateInfoKHR '[] -> ResourceT IO Vk.VideoSessionKHR
-allocateSession device allocator info = do
-  (_, session) <- Vk.withVideoSessionKHR device info Nothing allocate
-  (_, requirements) <- Vk.getVideoSessionMemoryRequirementsKHR device session
-  binds <- V.forM requirements \requirement -> do
-    (_, (_, allocation)) <- VMA.withMemory allocator requirement.memoryRequirements zero allocate
-    pure
-      Vk.BindVideoSessionMemoryInfoKHR
-        { memoryBindIndex = requirement.memoryBindIndex
-        , memory = allocation.deviceMemory
-        , memoryOffset = allocation.offset
-        , memorySize = requirement.memoryRequirements.size
-        }
-  Vk.bindVideoSessionMemoryKHR device session binds
-  pure session
 
 {- | Record the decoding of a picture.
 

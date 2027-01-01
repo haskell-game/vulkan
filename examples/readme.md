@@ -58,6 +58,22 @@ An example of using the `VK_KHR_ray_tracing_pipeline` extension.
 
 Dynamic rendering test case. A compute-draw-compute sandwich synched to a music player.
 
+It can also record itself to an MP4 file. The GPU encodes the video, using the
+`vulkan-video` package.
+
+```bash
+stack run glitch-post -- video.mp4
+stack run glitch-post -- --live video.mp4
+```
+
+The first command renders one loop of the tune without a window, as fast as it
+can. Add a number to record only that many seconds. The second one records while
+the window is open. If the encoder can't keep up, the recording skips frames and
+the window doesn't.
+
+There is no sound in the file. The video stays in sync with the tune, which can
+be added later.
+
 ### `tiny-tv`
 
 Plays a video on a tiny TV set. The GPU decodes it, using the `vulkan-video` package.

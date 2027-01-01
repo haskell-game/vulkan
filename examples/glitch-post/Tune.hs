@@ -19,6 +19,7 @@ module Tune
   , bpm
   , beatsPerStep
   , beforeStart
+  , loopLength
   , eventsBetween
   ) where
 
