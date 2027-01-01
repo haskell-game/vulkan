@@ -660,7 +660,7 @@ executable rays
     , transformers
     , unliftio
     , vector
-    , vulkan >=3.7
+    , vulkan ==3.28.*
     , vulkan-examples
     , vulkan-init-sdl2
     , vulkan-utils >=0.3
@@ -1246,7 +1246,7 @@ executable vrcube
     , unagi-chan
     , unliftio
     , vector
-    , vulkan >=3.7
+    , vulkan ==3.28.*
     , vulkan-examples
     , vulkan-utils >=0.3
   default-language: Haskell2010

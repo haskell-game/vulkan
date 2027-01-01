@@ -2,6 +2,17 @@
 
 ## WIP
 
+## [3.28] - 2027-01-01
+
+Bump API version to v1.4.363, and keep only the `KHR` and `EXT` extensions.
+
+- New extensions
+  - `VK_EXT_cooperative_matrix_maintenance1`
+  - `VK_EXT_image_tiling_control`
+  - `VK_EXT_multisampled_render_to_swapchain`
+  - `VK_EXT_shader_ocp_microscaling_types`
+  - `VK_KHR_extended_flags`
+  - `VK_KHR_pipeline_library_group_handles`
 - The `VK_KHR_video_*` extensions are available for the first time, in the new
   `vulkan-video` package.
 - Matching on `::&` doesn't cause incomplete pattern warnings anymore.
@@ -10,11 +21,10 @@
 
 ### Breaking Changes
 
-- Only `KHR` and `EXT` extensions are generated. The 168 extension modules from
-  other vendors are gone, along with their enum values, structs and commands in
-  the remaining modules. Extensions that were promoted, such as
-  `VK_NV_compute_shader_derivatives`, are available under their `KHR` or `EXT`
-  names. Please open an issue if you need a vendor back.
+- The 162 extension modules from other vendors are gone, along with their enum
+  values, structs and commands in the remaining modules. Extensions that were
+  promoted, such as `VK_NV_compute_shader_derivatives`, are available under
+  their `KHR` or `EXT` names. Please open an issue if you need a vendor back.
 - `Extends` is a class instead of a closed type family, which makes it possible
   to extend the structs from other packages. Constraints such as
   `Extends DeviceCreateInfo a` stay the same.
@@ -22,6 +32,12 @@
   extensions from other packages. This only matters if you build them by hand.
 - Fixed arrays are padded with 0 when the value is shorter. The remaining bytes
   used to be left uninitialized.
+- `FramebufferAttachmentImageInfo` and `PhysicalDeviceSparseImageFormatInfo2`
+  are extensible. `attachmentImageInfos` holds `SomeStruct` values.
+- `Vulkan.Core13.Enums.PrivateDataSlotCreateFlags` is renamed to
+  `Vulkan.Core13.Enums.PrivateDataSlotCreateFlagBits`.
+- `STRUCTURE_TYPE_PERFORMANCE_QUERY_RESERVATION_INFO_KHR` is gone. It is only for
+  Vulkan SC, and its struct was never here.
 - A few vendor types remain where `KHR` and `EXT` extensions refer to them.
   These are `AccelerationStructureNV`, `TensorARM` and `TensorViewCreateInfoARM`
   with its flags.

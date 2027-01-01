@@ -1,6 +1,7 @@
 # Change Log
 
 ## WIP
+- Require `vulkan-3.28`
 - Bump VMA to 3.5.0 and regenerate the bindings
   - `AllocationCreateInfo` has a new field, `minAlignment`.
   - `VulkanFunctions` matches the C struct again. It was 8 bytes short in 0.11.1.0.

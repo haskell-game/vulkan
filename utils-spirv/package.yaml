@@ -28,7 +28,7 @@ library:
   - text
   - unliftio-core
   - vector
-  - vulkan >= 3.27 && < 3.29
+  - vulkan >= 3.28 && < 3.29
   - vulkan-utils
 
 tests:
