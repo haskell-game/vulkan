@@ -14,6 +14,7 @@ let
         "package.yaml"
         "changelog.md"
         "readme.md"
+        "LICENSE"
       ]) || pkgs.lib.any
       (dir: relative == dir || pkgs.lib.hasPrefix "${dir}/" relative) [
         "/src"
