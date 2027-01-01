@@ -11,9 +11,10 @@ them on the way. "Offline" makes a recording without the window.
 -}
 module Main where
 
-import Blit (blitImage)
+import Blit (blitToPresent)
+import qualified Commands
 import Control.Monad (filterM, forM, forM_, when)
-import Control.Monad.IO.Class (MonadIO, liftIO)
+import Control.Monad.IO.Class (liftIO)
 import Control.Monad.Trans.Resource (ReleaseKey, ResourceT, allocate, register, release, runResourceT)
 import Data.IORef (IORef, modifyIORef', newIORef, readIORef, writeIORef)
 import Data.List (isPrefixOf)
@@ -29,10 +30,10 @@ import System.Exit (die)
 import Text.Read (readMaybe)
 import VideoBoot (Booted (..), bootWindowed)
 import qualified Vulkan.Core10 as Vk
-import Vulkan.Utils.Barrier (imageBarrier)
 import qualified Vulkan.Utils.DynamicRendering as Dynamic
-import Vulkan.Utils.Frame (Frame (..), acquireFrameImage, frameSubmitExtras, presentFrameImage, queueSubmitFrame, recordCommands)
+import Vulkan.Utils.Frame (Frame (..), SubmitExtras (..), acquireFrameImage, frameSubmitExtras, presentFrameImage, queueSubmitFrame, recordCommands)
 import qualified Vulkan.Utils.Init.GLFW.Window as Window
+import Vulkan.Utils.Queues (Queues (..))
 import Vulkan.Utils.Swapchain (Swapchain (..), SwapchainConfig (..), defaultSwapchainConfig, unormEncoding)
 import Vulkan.Utils.VulkanContext (VulkanContext (..))
 import Vulkan.Utils.WindowLoop (WindowLoop (..), noOnExit, noOnFrame, noRecycledResources, runWindowLoop)
@@ -40,7 +41,7 @@ import Vulkan.Zero (zero)
 import qualified VulkanMemoryAllocator as VMA
 import WindowedBoot (WindowedConfig (..), withWindowedVk)
 
-import Demo (Cue (..), Demo (..))
+import Demo (Cue (..), Demo (..), Encoding (..))
 import qualified Demo
 import qualified Offline
 import PingPong (PingPong)
@@ -75,8 +76,8 @@ play path = runResourceT do
       (vc, vma, swapchain) <- withWindowedVk windowedConfig (Window.glfwAdapter window)
       pure (vc, vma, swapchain, Nothing)
     Just file -> do
-      (booted, swapchain) <- bootWindowed Recording.videoConfig blittedSwapchain (Window.glfwAdapter window)
-      recording <- Recording.allocateRecording booted file Demo.frameSize
+      (booted, swapchain) <- bootWindowed Demo.recordingConfig blittedSwapchain (Window.glfwAdapter window)
+      recording <- Recording.allocateRecording booted.context booted.allocator booted.video.encode file Demo.frameSize
       pure (booted.context, booted.allocator, swapchain, Just recording)
   let dev = vc.vcDevice
 
@@ -117,7 +118,7 @@ data Stage = Stage
 allocateStage :: VMA.Allocator -> Vk.Device -> Demo -> Maybe Recording -> Swapchain -> ResourceT IO (Stage, ReleaseKey)
 allocateStage vma dev demo recording swapchain = do
   (targets, targetsKey) <- Targets.allocateTargets vma dev demo.glitch swapchain.sExtent
-  feeding <- forM recording \to -> Recording.allocateFeed to ((.post) <$> targets)
+  feeding <- forM recording \to -> Recording.allocateFeed to ((.post.view) <$> targets)
   key <- register $ mapM_ (release . fst) feeding >> release targetsKey
   pure (Stage{targets, feed = snd <$> feeding}, key)
 
@@ -198,57 +199,13 @@ drawFrame vc live stage f = do
   commands <- recordCommands vc f \cb -> do
     Demo.render live.demo cue target extent cb
     forM_ recorded \feed -> Recording.convert feed cue.slot cb
-    handGlitchToBlit target swapImage cb
-    blitImage extent target.post.image swapImage cb
-    handSwapchainToPresent swapImage cb
+    blitToPresent extent target.post.image swapImage cb
   case recorded of
     [] -> queueSubmitFrame vc f imageIndex [commands]
     feed : _ -> liftIO do
-      Recording.submit feed.recording cue.slot position (frameSubmitExtras f imageIndex) commands
+      let extras = frameSubmitExtras f imageIndex
+      Recording.submit feed.recording cue.slot position \rendered ->
+        Commands.submit (snd vc.vcQueues.qGraphics) extras{signals = rendered : extras.signals} commands
       modifyIORef' f.fGPUWork ((f.fHostTimeline, f.fIndex) :)
   liftIO $ modifyIORef' live.demo.submitted (+ 1)
   presentFrameImage vc f acquireResult imageIndex
-
--- | The glitched image ready to be blitted from, onto a swapchain image ready to take it.
-handGlitchToBlit :: (MonadIO m) => Targets -> Vk.Image -> Vk.CommandBuffer -> m ()
-handGlitchToBlit targets swapImage cb =
-  Vk.cmdPipelineBarrier
-    cb
-    Vk.PIPELINE_STAGE_COMPUTE_SHADER_BIT
-    Vk.PIPELINE_STAGE_TRANSFER_BIT
-    zero
-    []
-    []
-    [ imageBarrier
-        Vk.IMAGE_ASPECT_COLOR_BIT
-        Vk.ACCESS_SHADER_WRITE_BIT
-        Vk.ACCESS_TRANSFER_READ_BIT
-        Vk.IMAGE_LAYOUT_GENERAL
-        Vk.IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL
-        targets.post.image
-    , imageBarrier
-        Vk.IMAGE_ASPECT_COLOR_BIT
-        zero
-        Vk.ACCESS_TRANSFER_WRITE_BIT
-        Vk.IMAGE_LAYOUT_UNDEFINED
-        Vk.IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL
-        swapImage
-    ]
-
-handSwapchainToPresent :: (MonadIO m) => Vk.Image -> Vk.CommandBuffer -> m ()
-handSwapchainToPresent swapImage cb =
-  Vk.cmdPipelineBarrier
-    cb
-    Vk.PIPELINE_STAGE_TRANSFER_BIT
-    Vk.PIPELINE_STAGE_BOTTOM_OF_PIPE_BIT
-    zero
-    []
-    []
-    [ imageBarrier
-        Vk.IMAGE_ASPECT_COLOR_BIT
-        Vk.ACCESS_TRANSFER_WRITE_BIT
-        zero
-        Vk.IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL
-        Vk.IMAGE_LAYOUT_PRESENT_SRC_KHR
-        swapImage
-    ]

@@ -10,6 +10,8 @@ them. Where the time comes from and where the image goes is up to the caller.
 module Demo
   ( appName
   , frameSize
+  , Encoding (..)
+  , recordingConfig
   , Demo (..)
   , allocateDemo
   , Cue (..)
@@ -24,6 +26,7 @@ import Data.Bits ((.|.))
 import Data.IORef (IORef, newIORef, readIORef, writeIORef)
 import Data.Text (Text)
 import Debug.Trace (traceM)
+import VideoBoot (Operation (..), VideoConfig (..))
 import Vulkan.CStruct.Extends (SomeStruct (..))
 import qualified Vulkan.Core10 as Vk
 import qualified Vulkan.Core13 as Vk
@@ -41,6 +44,7 @@ import Particles (Particles)
 import qualified Particles
 import PingPong (PingPong, Slot)
 import qualified PingPong
+import qualified Recording
 import Targets (Target (..), Targets (..))
 import qualified Targets
 import Tune (Knobs (..), knobsAt)
@@ -54,6 +58,17 @@ appName = "Haskell 😍 Vulkan"
 -- | The size of the recording, and of the window at first.
 frameSize :: Vk.Extent2D
 frameSize = Vk.Extent2D 1280 720
+
+newtype Encoding a = Encoding {encode :: a}
+  deriving (Functor, Foldable, Traversable)
+
+recordingConfig :: VideoConfig Encoding
+recordingConfig =
+  VideoConfig
+    { appName
+    , operations = Encoding EncodeH264
+    , deviceReqs = Dynamic.dynamicRenderingRequirements <> Recording.deviceRequirements
+    }
 
 -- | Everything built once at startup that a frame needs.
 data Demo = Demo

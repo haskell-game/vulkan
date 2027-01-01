@@ -19,7 +19,7 @@ code =
 
     layout(local_size_x = 8, local_size_y = 8, local_size_z = 1) in;
 
-    layout(set = 0, binding = 0) uniform sampler2D glitched;
+    layout(set = 0, binding = 0) uniform sampler2D rendered;
     layout(set = 0, binding = 1, r8) uniform writeonly image2D luma;
     layout(set = 0, binding = 2, rg8) uniform writeonly image2D chroma;
 
@@ -30,12 +30,12 @@ code =
 
     vec3 fetch(ivec2 position) {
       ivec2 visible = ivec2(push.width, push.height);
-      vec2 original = vec2(textureSize(glitched, 0));
+      vec2 original = vec2(textureSize(rendered, 0));
       float zoom = max(original.x / visible.x, original.y / visible.y);
       vec2 fromCenter = vec2(clamp(position, ivec2(0), visible - 1)) + 0.5 - 0.5 * visible;
       vec2 uv = 0.5 + fromCenter * zoom / original;
       bool letterbox = any(lessThan(uv, vec2(0.0))) || any(greaterThan(uv, vec2(1.0)));
-      return letterbox ? vec3(0.0) : textureLod(glitched, uv, 0.0).rgb;
+      return letterbox ? vec3(0.0) : textureLod(rendered, uv, 0.0).rgb;
     }
 
     float brightness(vec3 rgb) {

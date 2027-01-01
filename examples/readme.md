@@ -85,6 +85,14 @@ stack run tiny-tv -- video.mp4
 It takes MP4 files with progressive 8-bit 4:2:0 H.264 video, which is what
 `ffmpeg -i input -pix_fmt yuv420p video.mp4` makes. There is no sound.
 
+The set can be recorded too, either one pass of the video without a window or
+for as long as the window is open. The recording can go back on the TV.
+
+```bash
+stack run tiny-tv -- video.mp4 recording.mp4
+stack run tiny-tv -- video.mp4 --live recording.mp4
+```
+
 ### `visibility-buffer`
 
 Framegraph megademo, cramming **lots** of stuff for the sake of it.

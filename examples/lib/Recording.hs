@@ -13,7 +13,7 @@ caller back until the slot is free, 'hasRoom' lets it skip the picture instead.
 -}
 module Recording
   ( Recording (..)
-  , videoConfig
+  , deviceRequirements
   , allocateRecording
   , Feed (..)
   , allocateFeed
@@ -30,25 +30,22 @@ import Control.Monad.IO.Class (MonadIO, liftIO)
 import Control.Monad.Trans.Resource (ReleaseKey, ResourceT, allocate)
 import Data.IORef (IORef, newIORef, readIORef, writeIORef)
 import Data.Maybe (isJust)
-import qualified Data.Vector as V
 import Data.Word (Word64)
-import VideoBoot (Booted (..), VideoConfig (..))
-import Vulkan.CStruct.Extends (SomeStruct (..))
+import VideoBoot (VideoQueue (..))
 import Vulkan.Core10 (PhysicalDeviceFeatures)
 import qualified Vulkan.Core10 as Vk
 import qualified Vulkan.Core12 as Vk
 import qualified Vulkan.Core13 as Vk
-import Vulkan.Utils.DynamicRendering (dynamicRenderingRequirements)
-import Vulkan.Utils.Frame (SubmitExtras (..), allocateTimelineSemaphore)
+import Vulkan.Requirement (DeviceRequirement)
+import Vulkan.Utils.Frame (SubmitExtras (..), allocateTimelineSemaphore, noExtras)
 import Vulkan.Utils.QueueAssignment (QueueFamilyIndex (..))
 import Vulkan.Utils.Queues (Queues (..))
 import Vulkan.Utils.Requirements.TH (reqs)
 import Vulkan.Utils.VulkanContext (VulkanContext (..))
-import qualified Vulkan.Video as Vk
 import Vulkan.Zero (zero)
+import qualified VulkanMemoryAllocator as VMA
 
 import qualified Commands
-import qualified Demo
 import PingPong (PingPong, Slot)
 import qualified PingPong
 import Recording.Encoder (Encoder (..))
@@ -59,11 +56,9 @@ import Recording.Mp4 (Movie, Track (..))
 import qualified Recording.Mp4 as Mp4
 import Recording.Nv12 (Nv12)
 import qualified Recording.Nv12 as Nv12
-import Targets (Target)
 
 data Recording = Recording
   { device :: Vk.Device
-  , drawQueue :: Vk.Queue
   , videoQueue :: Vk.Queue
   , encoder :: Encoder
   , nv12 :: Nv12
@@ -85,32 +80,27 @@ data Job = Job
   , time :: Double
   }
 
-videoConfig :: VideoConfig
-videoConfig =
-  VideoConfig
-    { appName = Demo.appName
-    , operation = Vk.VIDEO_CODEC_OPERATION_ENCODE_H264_BIT_KHR
-    , extensions = [Vk.KHR_VIDEO_ENCODE_QUEUE_EXTENSION_NAME, Vk.KHR_VIDEO_ENCODE_H264_EXTENSION_NAME]
-    , deviceReqs = dynamicRenderingRequirements <> [reqs|PhysicalDeviceFeatures.shaderStorageImageExtendedFormats|]
-    }
+-- | What the conversion needs, besides the device for 'EncodeH264'.
+deviceRequirements :: [DeviceRequirement]
+deviceRequirements = [reqs|PhysicalDeviceFeatures.shaderStorageImageExtendedFormats|]
 
 -- | The file is complete when the resources are released.
-allocateRecording :: Booted rr -> FilePath -> Vk.Extent2D -> ResourceT IO Recording
-allocateRecording booted path visible = do
-  encoder <- Encoder.allocateEncoder booted.context.vcPhysicalDevice device booted.allocator videoFamily drawFamily visible
+allocateRecording :: VulkanContext rr -> VMA.Allocator -> VideoQueue -> FilePath -> Vk.Extent2D -> ResourceT IO Recording
+allocateRecording context allocator video path visible = do
+  encoder <- Encoder.allocateEncoder context.vcPhysicalDevice device allocator video.family drawFamily visible
   nv12 <- Nv12.allocateNv12 device
-  commands <- Commands.allocateCommands device booted.videoFamily
+  commands <- Commands.allocateCommands device video.family
   let first = PingPong.current (PingPong.slot 0) commands
   Commands.oneTime first $ Encoder.prepare encoder first
-  liftIO $ submitCommands videoQueue (SubmitExtras [] []) first
-  Vk.queueWaitIdle videoQueue
+  liftIO $ Commands.submit video.queue noExtras first
+  Vk.queueWaitIdle video.queue
 
   (_, rendered) <- allocateTimelineSemaphore device 0
   (_, encoded) <- allocateTimelineSemaphore device 0
   room <- liftIO . PingPong.twice $ newMVar ()
   jobs <- liftIO newChan
   count <- liftIO $ newIORef 0
-  let recording = Recording{..}
+  let recording = Recording{videoQueue = video.queue, ..}
 
   [sequenceSet, pictureSet] <- pure encoder.headers
   (_, movie) <- allocate (Mp4.create path Track{width = visible.width, height = visible.height, sequenceSet, pictureSet}) Mp4.close
@@ -118,10 +108,8 @@ allocateRecording booted path visible = do
   liftIO $ link writer
   pure recording
   where
-    device = booted.context.vcDevice
-    videoQueue = booted.videoQueue
-    QueueFamilyIndex videoFamily = booted.videoFamily
-    (QueueFamilyIndex drawFamily, drawQueue) = booted.context.vcQueues.qGraphics
+    device = context.vcDevice
+    QueueFamilyIndex drawFamily = fst context.vcQueues.qGraphics
 
 writeJobs :: Recording -> Movie -> IO ()
 writeJobs recording movie =
@@ -141,15 +129,14 @@ turn number = fromIntegral number + 1
 -- | A recording of the images that frames are rendered to.
 data Feed = Feed
   { recording :: Recording
-  , targets :: PingPong Target
   , sets :: PingPong Vk.DescriptorSet
   }
 
 -- | The 'ReleaseKey' is for when the images are replaced.
-allocateFeed :: Recording -> PingPong Target -> ResourceT IO (ReleaseKey, Feed)
-allocateFeed recording targets = do
-  (key, sets) <- Nv12.allocateSets recording.device recording.nv12 targets recording.encoder.sources
-  pure (key, Feed{recording, targets, sets})
+allocateFeed :: Recording -> PingPong Vk.ImageView -> ResourceT IO (ReleaseKey, Feed)
+allocateFeed recording views = do
+  (key, sets) <- Nv12.allocateSets recording.device recording.nv12 views recording.encoder.sources
+  pure (key, Feed{recording, sets})
 
 -- | Take the slot, no matter how long it takes.
 waitForRoom :: Recording -> Slot -> IO ()
@@ -159,24 +146,30 @@ waitForRoom recording slot = takeMVar (PingPong.current slot recording.room)
 hasRoom :: Recording -> Slot -> IO Bool
 hasRoom recording slot = isJust <$> tryTakeMVar (PingPong.current slot recording.room)
 
--- | Record the conversion of the slot's image, after the commands that render it.
+{- | Record the conversion of the slot's image, after the commands that render it.
+
+The image has to be in @GENERAL@, and its colors ready to be shown. Only the
+writes of compute shaders are waited for.
+-}
 convert :: (MonadIO m) => Feed -> Slot -> Vk.CommandBuffer -> m ()
 convert feed slot =
   Nv12.convert
     feed.recording.nv12
     (PingPong.current slot feed.sets)
-    (PingPong.current slot feed.targets)
     (PingPong.current slot feed.recording.encoder.sources)
     feed.recording.visible
     feed.recording.encoder.coded
 
--- | Submit a frame with its conversion, then encode it to be shown at the given time.
-submit :: Recording -> Slot -> Double -> SubmitExtras -> Vk.CommandBuffer -> IO ()
-submit recording slot time extras frame = do
+{- | Submit a frame with its conversion, then encode it to be shown at the given time.
+
+The submission has to signal the semaphore it's given.
+-}
+submit :: Recording -> Slot -> Double -> ((Vk.Semaphore, Word64) -> IO ()) -> IO ()
+submit recording slot time submitFrame = do
   number <- readIORef recording.count
-  submitCommands recording.drawQueue extras{signals = (recording.rendered, turn number) : extras.signals} frame
+  submitFrame (recording.rendered, turn number)
   Commands.oneTime commands $ Encoder.record recording.encoder slot number commands
-  submitCommands
+  Commands.submit
     recording.videoQueue
     SubmitExtras
       { waits = [(recording.rendered, Vk.PIPELINE_STAGE_2_VIDEO_ENCODE_BIT_KHR, turn number)]
@@ -187,14 +180,3 @@ submit recording slot time extras frame = do
   writeChan recording.jobs (Just Job{number, slot, time})
   where
     commands = PingPong.current slot recording.commands
-
-submitCommands :: Vk.Queue -> SubmitExtras -> Vk.CommandBuffer -> IO ()
-submitCommands queue extras commands = Vk.queueSubmit2 queue [SomeStruct info] Vk.NULL_HANDLE
-  where
-    info =
-      zero
-        { Vk.waitSemaphoreInfos = V.fromList [semaphoreInfo semaphore stage value | (semaphore, stage, value) <- extras.waits]
-        , Vk.commandBufferInfos = [SomeStruct Vk.CommandBufferSubmitInfo{next = (), commandBuffer = Vk.commandBufferHandle commands, deviceMask = 0}]
-        , Vk.signalSemaphoreInfos = V.fromList [semaphoreInfo semaphore Vk.PIPELINE_STAGE_2_ALL_COMMANDS_BIT value | (semaphore, value) <- extras.signals]
-        }
-    semaphoreInfo semaphore stageMask value = Vk.SemaphoreSubmitInfo{semaphore, value, stageMask, deviceIndex = 0}

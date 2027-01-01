@@ -4,13 +4,15 @@
 {-# LANGUAGE QuasiQuotes #-}
 {-# LANGUAGE NoFieldSelectors #-}
 
-{-| Like "WindowedBoot" and "HeadlessBoot", plus a queue for video commands.
+{-| Like "WindowedBoot" and "HeadlessBoot", plus queues for video commands.
 
 Discrete GPUs are preferred.
 -}
 module VideoBoot
   ( VideoConfig (..)
+  , Operation (..)
   , Booted (..)
+  , VideoQueue (..)
   , bootWindowed
   , bootHeadless
   ) where
@@ -18,10 +20,12 @@ module VideoBoot
 import Control.Monad.IO.Class (MonadIO, liftIO)
 import Control.Monad.Trans.Resource (ResourceT, allocate)
 import Data.ByteString (ByteString)
+import Data.Foldable (toList)
 import Data.Text (Text)
 import Data.Text.Encoding (decodeUtf8, encodeUtf8)
 import Data.Vector (Vector)
 import qualified Data.Vector as V
+import Data.Word (Word32)
 import Say (sayErr)
 import Vulkan.CStruct.Extends (SomeStruct (..), pattern (:&), pattern (::&))
 import qualified Vulkan.Core10 as Vk
@@ -44,22 +48,28 @@ import qualified VulkanMemoryAllocator as VMA
 import VulkanMemoryAllocator.Utils (allocatorCreateInfo)
 import WindowedBoot (debugMessengerCreateInfo)
 
-data VideoConfig = VideoConfig
+data VideoConfig f = VideoConfig
   { appName :: Text
-  , operation :: Vk.VideoCodecOperationFlagBitsKHR
-  , extensions :: [ByteString]
-  -- ^ The ones for the operation, besides @VK_KHR_video_queue@.
+  , operations :: f Operation
+  -- ^ Each one gets its own queue.
   , deviceReqs :: [DeviceRequirement]
   }
 
-data Booted rr = Booted
+data Operation = DecodeH264 | EncodeH264
+  deriving (Show)
+
+data Booted f rr = Booted
   { context :: VulkanContext rr
   , allocator :: VMA.Allocator
-  , videoFamily :: QueueFamilyIndex
-  , videoQueue :: Vk.Queue
+  , video :: f VideoQueue
   }
 
-bootWindowed :: VideoConfig -> SwapchainConfig -> WindowAdapter (ResourceT IO) -> ResourceT IO (Booted rr, Swapchain)
+data VideoQueue = VideoQueue
+  { family :: Word32
+  , queue :: Vk.Queue
+  }
+
+bootWindowed :: (Traversable f) => VideoConfig f -> SwapchainConfig -> WindowAdapter (ResourceT IO) -> ResourceT IO (Booted f rr, Swapchain)
 bootWindowed config swapchainConfig adapter = do
   inst <- adapter.waAllocateInstance (applicationInfo config) (debugUtils : frameInstanceRequirements) validation
   surface <- adapter.waAllocateSurface inst
@@ -68,13 +78,13 @@ bootWindowed config swapchainConfig adapter = do
   swapchain <- allocateSwapchain physical device swapchainConfig Vk.NULL_HANDLE size surface
   pure (booted, swapchain)
 
-bootHeadless :: VideoConfig -> ResourceT IO (Booted rr)
+bootHeadless :: (Traversable f) => VideoConfig f -> ResourceT IO (Booted f rr)
 bootHeadless config = do
   inst <- Headless.allocateInstance (applicationInfo config) [debugUtils] validation
   (_, _, booted) <- bootDevice config syncDeviceRequirements Nothing inst
   pure booted
 
-applicationInfo :: VideoConfig -> Maybe Vk.ApplicationInfo
+applicationInfo :: VideoConfig f -> Maybe Vk.ApplicationInfo
 applicationInfo config = Just zero{Vk.applicationName = Just (encodeUtf8 config.appName), Vk.apiVersion = API_VERSION_1_3}
 
 debugUtils :: InstanceRequirement
@@ -83,16 +93,16 @@ debugUtils = RequireInstanceExtension Nothing EXT_DEBUG_UTILS_EXTENSION_NAME min
 validation :: [InstanceRequirement]
 validation = [RequireInstanceLayer "VK_LAYER_KHRONOS_validation" minBound]
 
-data Roles a = Roles
+data Roles f a = Roles
   { draw :: a
-  , video :: a
+  , video :: f a
   }
   deriving (Functor, Foldable, Traversable)
 
-bootDevice :: VideoConfig -> [DeviceRequirement] -> Maybe SurfaceKHR -> Vk.Instance -> ResourceT IO (Vk.PhysicalDevice, Vk.Device, Booted rr)
+bootDevice :: (Traversable f) => VideoConfig f -> [DeviceRequirement] -> Maybe SurfaceKHR -> Vk.Instance -> ResourceT IO (Vk.PhysicalDevice, Vk.Device, Booted f rr)
 bootDevice config baseReqs surface inst = do
   _ <- withDebugUtilsMessengerEXT inst debugMessengerCreateInfo Nothing allocate
-  candidate <- pickPhysicalDevice inst (suitable config.operation surface) fst
+  candidate <- pickPhysicalDevice inst (suitable config.operations surface) fst
   ((_, (queueInfos, getQueues)), physical) <- maybe (fail noDevice) pure candidate
   properties <- Vk.getPhysicalDeviceProperties physical
   sayErr $ "Using device: " <> decodeUtf8 properties.deviceName
@@ -101,35 +111,45 @@ bootDevice config baseReqs surface inst = do
   queues <- liftIO (getQueues device)
   (_, allocator) <- VMA.withAllocator (allocatorCreateInfo zero API_VERSION_1_3 inst physical device) allocate
   context <- liftIO $ mkVulkanContext inst physical device (pure queues.draw)
-  let (videoFamily, videoQueue) = queues.video
-  pure (physical, device, Booted{..})
+  let video = (\(QueueFamilyIndex family, queue) -> VideoQueue{family, queue}) <$> queues.video
+  pure (physical, device, Booted{context, allocator, video})
   where
-    noDevice = "no device can draw and do " <> show config.operation
+    noDevice = "no device can draw and do " <> show (toList config.operations)
     requirements =
       baseReqs
         <> config.deviceReqs
         <> map
           (\extension -> RequireDeviceExtension Nothing extension minBound)
-          (Vk.KHR_VIDEO_QUEUE_EXTENSION_NAME : config.extensions)
+          (Vk.KHR_VIDEO_QUEUE_EXTENSION_NAME : foldMap extensions config.operations)
 
-type Assignment = (Vector (Vk.DeviceQueueCreateInfo '[]), Vk.Device -> IO (Roles (QueueFamilyIndex, Vk.Queue)))
+extensions :: Operation -> [ByteString]
+extensions = \case
+  DecodeH264 -> [Vk.KHR_VIDEO_DECODE_QUEUE_EXTENSION_NAME, Vk.KHR_VIDEO_DECODE_H264_EXTENSION_NAME]
+  EncodeH264 -> [Vk.KHR_VIDEO_ENCODE_QUEUE_EXTENSION_NAME, Vk.KHR_VIDEO_ENCODE_H264_EXTENSION_NAME]
 
-suitable :: (MonadIO m) => Vk.VideoCodecOperationFlagBitsKHR -> Maybe SurfaceKHR -> Vk.PhysicalDevice -> m (Maybe (Bool, Assignment))
-suitable operation surface physical = do
+operationFlag :: Operation -> Vk.VideoCodecOperationFlagBitsKHR
+operationFlag = \case
+  DecodeH264 -> Vk.VIDEO_CODEC_OPERATION_DECODE_H264_BIT_KHR
+  EncodeH264 -> Vk.VIDEO_CODEC_OPERATION_ENCODE_H264_BIT_KHR
+
+type Assignment f = (Vector (Vk.DeviceQueueCreateInfo '[]), Vk.Device -> IO (Roles f (QueueFamilyIndex, Vk.Queue)))
+
+suitable :: (Traversable f, MonadIO m) => f Operation -> Maybe SurfaceKHR -> Vk.PhysicalDevice -> m (Maybe (Bool, Assignment f))
+suitable wanted surface physical = do
   properties <- Vk.getPhysicalDeviceProperties physical
   families <- Vk.getPhysicalDeviceQueueFamilyProperties2 physical
   let
     isDiscrete = properties.deviceType == Vk.PHYSICAL_DEVICE_TYPE_DISCRETE_GPU
-    supports (QueueFamilyIndex index) = operations (families V.! fromIntegral index) .&&. operation
+    supports operation (QueueFamilyIndex index) = supported (families V.! fromIntegral index) .&&. operationFlag operation
   assignment <-
     assignQueues
       physical
       Roles
         { draw = QueueSpec 1 \index family ->
             (isGraphicsQueueFamily family &&) <$> maybe (pure True) (\target -> isPresentQueueFamily physical target index) surface
-        , video = QueueSpec 1 \index _ -> pure (supports index)
+        , video = (\operation -> QueueSpec 1 \index _ -> pure (supports operation index)) <$> wanted
         }
   pure $ (isDiscrete,) <$> assignment
 
-operations :: Vk.QueueFamilyProperties2 '[Vk.QueueFamilyVideoPropertiesKHR] -> Vk.VideoCodecOperationFlagsKHR
-operations (_ ::& video :& ()) = video.videoCodecOperations
+supported :: Vk.QueueFamilyProperties2 '[Vk.QueueFamilyVideoPropertiesKHR] -> Vk.VideoCodecOperationFlagsKHR
+supported (_ ::& video :& ()) = video.videoCodecOperations

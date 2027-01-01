@@ -17,10 +17,12 @@ library:
   dependencies:
   - JuicyPixels
   - VulkanMemoryAllocator
+  - async
   - base <5
   - bytestring
   # - derive-storable >= 0.3
   # - derive-storable-plugin >= 0.2.3.3
+  - gl-block
   - lens
   - linear
   - mtl
@@ -36,6 +38,7 @@ library:
   - vector
   - vulkan
   - vulkan-utils
+  - vulkan-utils-spirv
   - vulkan-video >= 0.1 && < 0.2
 
 executables:
@@ -95,7 +98,6 @@ executables:
     source-dirs: glitch-post
     dependencies:
     - VulkanMemoryAllocator
-    - async
     - base <5
     - bytestring
     - geomancy
@@ -109,7 +111,6 @@ executables:
     - vulkan-init-glfw
     - vulkan-utils
     - vulkan-utils-spirv
-    - vulkan-video >= 0.1 && < 0.2
     - pl-synth
     - openal-ffi
 
