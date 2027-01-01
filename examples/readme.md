@@ -58,6 +58,17 @@ An example of using the `VK_KHR_ray_tracing_pipeline` extension.
 
 Dynamic rendering test case. A compute-draw-compute sandwich synched to a music player.
 
+### `tiny-tv`
+
+Plays a video on a tiny TV set. The GPU decodes it, using the `vulkan-video` package.
+
+```bash
+stack run tiny-tv -- video.mp4
+```
+
+It takes MP4 files with progressive 8-bit 4:2:0 H.264 video, which is what
+`ffmpeg -i input -pix_fmt yuv420p video.mp4` makes. There is no sound.
+
 ### `visibility-buffer`
 
 Framegraph megademo, cramming **lots** of stuff for the sake of it.

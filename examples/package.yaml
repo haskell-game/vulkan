@@ -110,6 +110,27 @@ executables:
     - pl-synth
     - openal-ffi
 
+  tiny-tv:
+    main: Main.hs
+    source-dirs: tiny-tv
+    dependencies:
+    - VulkanMemoryAllocator
+    - base <5
+    - bytestring
+    - geomancy
+    - gl-block
+    - resourcet
+    - say
+    - text
+    - transformers
+    - vector
+    - vulkan
+    - vulkan-examples
+    - vulkan-init-glfw
+    - vulkan-utils
+    - vulkan-utils-spirv
+    - vulkan-video >= 0.1 && < 0.2
+
   triangle-headless:
     main: Main.hs
     source-dirs: triangle-headless
