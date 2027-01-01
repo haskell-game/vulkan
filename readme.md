@@ -291,8 +291,7 @@ hasTimelineSemaphores phys = do
 
 ## Building
 
-This package requires GHC 8.6 or higher due to the use of the
-`QuantifiedConstraints` language extension.
+This package requires GHC 9.2 or higher.
 
 Make sure you have initialized the `VulkanMemoryAllocator` submodule if you
 intend to build the `VulkanMemoryAllocator` package.
@@ -331,8 +330,8 @@ attribute for each of the following packages:
 - `vulkan-utils`, a small selection of utility functions for using `vulkan`
 - `vulkan-examples`, some examples, this package is dependency-heavy
 - `generate-new`, the program to generate the source of `vulkan` and
-  `VulkanMemoryAllocator`, also quite dependency-heavy (this only build with
-  ghc 8.10).
+  `VulkanMemoryAllocator`, also quite dependency-heavy (this only builds
+  with GHC 9.12).
 
 You may want to pass your `<nixpkgs>` as `pkgs` to `default.nix` to avoid
 rebuilding a parallel set of haskell packages based on the pegged nixpkgs
