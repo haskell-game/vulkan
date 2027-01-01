@@ -96,7 +96,7 @@ library
     , bytestring
     , transformers
     , vector
-    , vulkan >=3.6 && <3.29
+    , vulkan ==3.28.*
   default-language: Haskell2010
   if flag(safe-foreign-calls)
     cpp-options: -DSAFE_FOREIGN_CALLS

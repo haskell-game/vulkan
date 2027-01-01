@@ -40,7 +40,7 @@ library:
   - unliftio-core
   - unordered-containers
   - vector
-  - vulkan >= 3.27 && < 3.29
+  - vulkan >= 3.28 && < 3.29
 
 tests:
   doctests:

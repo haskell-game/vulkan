@@ -332,7 +332,7 @@ executables:
     - transformers
     - unliftio
     - vector
-    - vulkan >= 3.7
+    - vulkan >= 3.28 && < 3.29
     - vulkan-init-sdl2
     - vulkan-utils >= 0.3
     when:
@@ -366,7 +366,7 @@ executables:
     - unagi-chan
     - unliftio
     - vector
-    - vulkan >= 3.7
+    - vulkan >= 3.28 && < 3.29
     - vulkan-examples
     - vulkan-utils >= 0.3
     when:

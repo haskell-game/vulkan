@@ -22,7 +22,7 @@ library:
     src/lib.cpp
   dependencies:
     - base <5
-    - vulkan >= 3.6 && < 3.29
+    - vulkan >= 3.28 && < 3.29
     - bytestring
     - transformers
     - vector

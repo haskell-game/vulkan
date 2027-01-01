@@ -20,7 +20,7 @@ library:
   - resourcet >= 1.2.4
   - text
   - vector
-  - vulkan >= 3.6.14 && < 3.29
+  - vulkan >= 3.28 && < 3.29
   - vulkan-utils
 
 ghc-options:
