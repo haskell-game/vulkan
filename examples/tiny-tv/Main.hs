@@ -1,4 +1,5 @@
 {-# LANGUAGE OverloadedRecordDot #-}
+{-# LANGUAGE QuasiQuotes #-}
 
 {-| Plays the H.264 video of an MP4 file on a tiny TV set.
 
@@ -17,19 +18,23 @@ import qualified Data.Vector as V
 import GHC.Clock (getMonotonicTime)
 import System.Environment (getArgs)
 import System.Exit (die)
+import VideoBoot (Booted (..), VideoConfig (..), bootWindowed)
 import qualified Vulkan.Core10 as Vk
+import Vulkan.Core11.Promoted_From_VK_KHR_sampler_ycbcr_conversion (PhysicalDeviceSamplerYcbcrConversionFeatures)
 import qualified Vulkan.Core13 as Vk
 import Vulkan.Extensions.VK_KHR_surface (SurfaceFormatKHR (..))
 import Vulkan.Utils.Barrier (transitionColorAttachment, transitionPresent)
+import Vulkan.Utils.DynamicRendering (dynamicRenderingRequirements)
 import Vulkan.Utils.Frame (Frame (..), acquireFrameImage, allocateCommandPool, allocatePrimary, frameSubmitExtras, noExtras, presentFrameImage, recordCommands)
 import qualified Vulkan.Utils.Init.GLFW.Window as Window
 import Vulkan.Utils.QueueAssignment (QueueFamilyIndex (..))
 import Vulkan.Utils.Queues (Queues (..))
-import Vulkan.Utils.Swapchain (Swapchain (..))
+import Vulkan.Utils.Requirements.TH (reqs)
+import Vulkan.Utils.Swapchain (Swapchain (..), SwapchainConfig (..), defaultSwapchainConfig, srgbEncoding)
 import Vulkan.Utils.VulkanContext (RecycledResources (..), VulkanContext (..))
 import Vulkan.Utils.WindowLoop (WindowLoop (..), noOnExit, noOnFrame, noWindowState, runWindowLoop)
+import qualified Vulkan.Video as Vk
 
-import Boot (Booted (..), boot)
 import Decoder (Decoder (..))
 import qualified Decoder
 import qualified Mp4
@@ -56,15 +61,15 @@ play reel = runResourceT do
   Window.withGLFW
   window <- Window.createWindow appName 1280 720
   Window.showWindow window
-  booted <- boot appName (Window.glfwAdapter window)
+  (booted, swapchain) <- bootWindowed videoConfig swapchainConfig (Window.glfwAdapter window)
   let
     device = booted.context.vcDevice
     physical = booted.context.vcPhysicalDevice
-    QueueFamilyIndex decodeFamily = booted.decodeFamily
+    QueueFamilyIndex decodeFamily = booted.videoFamily
     QueueFamilyIndex drawFamily = fst booted.context.vcQueues.qGraphics
 
   decoder <- Decoder.allocateDecoder physical device booted.allocator decodeFamily drawFamily reel
-  tv <- Tv.allocateTv device booted.swapchain.sFormat.format reel decoder.output
+  tv <- Tv.allocateTv device swapchain.sFormat.format reel decoder.output
   relay <- Relay.allocateRelay device
   now <- liftIO getMonotonicTime
   clock <- liftIO $ newIORef Clock{position = 0, readAt = now}
@@ -72,7 +77,7 @@ play reel = runResourceT do
 
   runWindowLoop
     booted.context
-    booted.swapchain
+    swapchain
     (Window.drawableSize window)
     (Window.shouldQuit window)
     WindowLoop
@@ -82,6 +87,18 @@ play reel = runResourceT do
       , wlOnFrame = noOnFrame
       , wlOnExit = noOnExit
       }
+
+videoConfig :: VideoConfig
+videoConfig =
+  VideoConfig
+    { appName = appName
+    , operation = Vk.VIDEO_CODEC_OPERATION_DECODE_H264_BIT_KHR
+    , extensions = [Vk.KHR_VIDEO_DECODE_QUEUE_EXTENSION_NAME, Vk.KHR_VIDEO_DECODE_H264_EXTENSION_NAME]
+    , deviceReqs = dynamicRenderingRequirements <> [reqs|PhysicalDeviceSamplerYcbcrConversionFeatures.samplerYcbcrConversion|]
+    }
+
+swapchainConfig :: SwapchainConfig
+swapchainConfig = defaultSwapchainConfig{scSurfaceFormatPreferences = [srgbEncoding]}
 
 data Player = Player
   { decoder :: Decoder
@@ -116,7 +133,7 @@ drawFrame booted player frame = do
     commands <- allocatePrimary context.vcDevice frame.fRecycled.rrData
     Decoder.record player.decoder picture commands
     Vk.endCommandBuffer commands
-    liftIO $ Relay.submit player.relay booted.decodeQueue Vk.PIPELINE_STAGE_2_VIDEO_DECODE_BIT_KHR noExtras commands
+    liftIO $ Relay.submit player.relay booted.videoQueue Vk.PIPELINE_STAGE_2_VIDEO_DECODE_BIT_KHR noExtras commands
   liftIO $ writeIORef player.playhead playhead
 
   let
