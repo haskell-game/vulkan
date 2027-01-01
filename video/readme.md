@@ -31,6 +31,9 @@ h264Decode =
     :& ()
 ```
 
+The [`tiny-tv`](https://github.com/haskell-game/vulkan/tree/main/examples/tiny-tv)
+example is a complete H.264 player.
+
 ## Differences from C
 
 - Single-bit flags are `Bool`.
