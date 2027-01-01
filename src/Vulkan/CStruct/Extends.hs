@@ -2015,7 +2015,7 @@ peekChainHead ty p c = case ty of
   STRUCTURE_TYPE_PHYSICAL_DEVICE_SHADER_OCP_MICROSCALING_TYPES_FEATURES_EXT -> go @PhysicalDeviceShaderOCPMicroscalingTypesFeaturesEXT
   STRUCTURE_TYPE_PHYSICAL_DEVICE_COOPERATIVE_MATRIX_MAINTENANCE_1_FEATURES_EXT -> go @PhysicalDeviceCooperativeMatrixMaintenance1FeaturesEXT
   t -> case extensionType @a t of
-    Just (SomeExtension @e) -> go @e
+    Just (SomeExtension (_ :: Proxy e)) -> go @e
     Nothing -> throwIO $ IOError Nothing InvalidArgument "peekChainHead" ("Unrecognized struct type: " <> show t) Nothing Nothing
  where
   go :: forall e . (Typeable e, FromCStruct e, ToCStruct e, Show e) => IO b
@@ -2051,7 +2051,7 @@ class Extensible (a :: [Type] -> Type) where
 
 data SomeExtension where
   SomeExtension
-    :: forall e . (Typeable e, FromCStruct e, ToCStruct e, Show e) => SomeExtension
+    :: forall e . (Typeable e, FromCStruct e, ToCStruct e, Show e) => Proxy e -> SomeExtension
 
 type family Chain (xs :: [Type]) = (r :: Type) | r -> xs where
   Chain '[]    = ()

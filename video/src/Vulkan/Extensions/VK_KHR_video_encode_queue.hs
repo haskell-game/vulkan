@@ -567,6 +567,7 @@ import Vulkan.CStruct (ToCStruct(..))
 import Vulkan.Zero (Zero)
 import Vulkan.Zero (Zero(..))
 import Control.Monad.IO.Class (MonadIO)
+import Data.Proxy (Proxy(Proxy))
 import Data.String (IsString)
 import Data.Type.Equality ((:~:)(Refl))
 import Data.Typeable (Typeable)
@@ -3003,8 +3004,8 @@ instance Extensible VideoEncodeSessionParametersGetInfoKHR where
     | Just Refl <- eqT @e @VideoEncodeH264SessionParametersGetInfoKHR = Just f
     | otherwise = Nothing
   extensionType = \case
-    STRUCTURE_TYPE_VIDEO_ENCODE_H265_SESSION_PARAMETERS_GET_INFO_KHR -> Just (SomeExtension @VideoEncodeH265SessionParametersGetInfoKHR)
-    STRUCTURE_TYPE_VIDEO_ENCODE_H264_SESSION_PARAMETERS_GET_INFO_KHR -> Just (SomeExtension @VideoEncodeH264SessionParametersGetInfoKHR)
+    STRUCTURE_TYPE_VIDEO_ENCODE_H265_SESSION_PARAMETERS_GET_INFO_KHR -> Just (SomeExtension (Proxy @VideoEncodeH265SessionParametersGetInfoKHR))
+    STRUCTURE_TYPE_VIDEO_ENCODE_H264_SESSION_PARAMETERS_GET_INFO_KHR -> Just (SomeExtension (Proxy @VideoEncodeH264SessionParametersGetInfoKHR))
     _ -> Nothing
 
 instance ( Extendss VideoEncodeSessionParametersGetInfoKHR es
@@ -3102,8 +3103,8 @@ instance Extensible VideoEncodeSessionParametersFeedbackInfoKHR where
     | Just Refl <- eqT @e @VideoEncodeH264SessionParametersFeedbackInfoKHR = Just f
     | otherwise = Nothing
   extensionType = \case
-    STRUCTURE_TYPE_VIDEO_ENCODE_H265_SESSION_PARAMETERS_FEEDBACK_INFO_KHR -> Just (SomeExtension @VideoEncodeH265SessionParametersFeedbackInfoKHR)
-    STRUCTURE_TYPE_VIDEO_ENCODE_H264_SESSION_PARAMETERS_FEEDBACK_INFO_KHR -> Just (SomeExtension @VideoEncodeH264SessionParametersFeedbackInfoKHR)
+    STRUCTURE_TYPE_VIDEO_ENCODE_H265_SESSION_PARAMETERS_FEEDBACK_INFO_KHR -> Just (SomeExtension (Proxy @VideoEncodeH265SessionParametersFeedbackInfoKHR))
+    STRUCTURE_TYPE_VIDEO_ENCODE_H264_SESSION_PARAMETERS_FEEDBACK_INFO_KHR -> Just (SomeExtension (Proxy @VideoEncodeH264SessionParametersFeedbackInfoKHR))
     _ -> Nothing
 
 instance ( Extendss VideoEncodeSessionParametersFeedbackInfoKHR es
@@ -3379,12 +3380,12 @@ instance Extensible VideoEncodeInfoKHR where
     | Just Refl <- eqT @e @VideoInlineQueryInfoKHR = Just f
     | otherwise = Nothing
   extensionType = \case
-    STRUCTURE_TYPE_VIDEO_ENCODE_INTRA_REFRESH_INFO_KHR -> Just (SomeExtension @VideoEncodeIntraRefreshInfoKHR)
-    STRUCTURE_TYPE_VIDEO_ENCODE_AV1_PICTURE_INFO_KHR -> Just (SomeExtension @VideoEncodeAV1PictureInfoKHR)
-    STRUCTURE_TYPE_VIDEO_ENCODE_H265_PICTURE_INFO_KHR -> Just (SomeExtension @VideoEncodeH265PictureInfoKHR)
-    STRUCTURE_TYPE_VIDEO_ENCODE_H264_PICTURE_INFO_KHR -> Just (SomeExtension @VideoEncodeH264PictureInfoKHR)
-    STRUCTURE_TYPE_VIDEO_ENCODE_QUANTIZATION_MAP_INFO_KHR -> Just (SomeExtension @VideoEncodeQuantizationMapInfoKHR)
-    STRUCTURE_TYPE_VIDEO_INLINE_QUERY_INFO_KHR -> Just (SomeExtension @VideoInlineQueryInfoKHR)
+    STRUCTURE_TYPE_VIDEO_ENCODE_INTRA_REFRESH_INFO_KHR -> Just (SomeExtension (Proxy @VideoEncodeIntraRefreshInfoKHR))
+    STRUCTURE_TYPE_VIDEO_ENCODE_AV1_PICTURE_INFO_KHR -> Just (SomeExtension (Proxy @VideoEncodeAV1PictureInfoKHR))
+    STRUCTURE_TYPE_VIDEO_ENCODE_H265_PICTURE_INFO_KHR -> Just (SomeExtension (Proxy @VideoEncodeH265PictureInfoKHR))
+    STRUCTURE_TYPE_VIDEO_ENCODE_H264_PICTURE_INFO_KHR -> Just (SomeExtension (Proxy @VideoEncodeH264PictureInfoKHR))
+    STRUCTURE_TYPE_VIDEO_ENCODE_QUANTIZATION_MAP_INFO_KHR -> Just (SomeExtension (Proxy @VideoEncodeQuantizationMapInfoKHR))
+    STRUCTURE_TYPE_VIDEO_INLINE_QUERY_INFO_KHR -> Just (SomeExtension (Proxy @VideoInlineQueryInfoKHR))
     _ -> Nothing
 
 instance ( Extendss VideoEncodeInfoKHR es
@@ -3747,9 +3748,9 @@ instance Extensible VideoEncodeQualityLevelPropertiesKHR where
     | Just Refl <- eqT @e @VideoEncodeH264QualityLevelPropertiesKHR = Just f
     | otherwise = Nothing
   extensionType = \case
-    STRUCTURE_TYPE_VIDEO_ENCODE_AV1_QUALITY_LEVEL_PROPERTIES_KHR -> Just (SomeExtension @VideoEncodeAV1QualityLevelPropertiesKHR)
-    STRUCTURE_TYPE_VIDEO_ENCODE_H265_QUALITY_LEVEL_PROPERTIES_KHR -> Just (SomeExtension @VideoEncodeH265QualityLevelPropertiesKHR)
-    STRUCTURE_TYPE_VIDEO_ENCODE_H264_QUALITY_LEVEL_PROPERTIES_KHR -> Just (SomeExtension @VideoEncodeH264QualityLevelPropertiesKHR)
+    STRUCTURE_TYPE_VIDEO_ENCODE_AV1_QUALITY_LEVEL_PROPERTIES_KHR -> Just (SomeExtension (Proxy @VideoEncodeAV1QualityLevelPropertiesKHR))
+    STRUCTURE_TYPE_VIDEO_ENCODE_H265_QUALITY_LEVEL_PROPERTIES_KHR -> Just (SomeExtension (Proxy @VideoEncodeH265QualityLevelPropertiesKHR))
+    STRUCTURE_TYPE_VIDEO_ENCODE_H264_QUALITY_LEVEL_PROPERTIES_KHR -> Just (SomeExtension (Proxy @VideoEncodeH264QualityLevelPropertiesKHR))
     _ -> Nothing
 
 instance ( Extendss VideoEncodeQualityLevelPropertiesKHR es
@@ -4153,9 +4154,9 @@ instance Extensible VideoEncodeRateControlLayerInfoKHR where
     | Just Refl <- eqT @e @VideoEncodeH264RateControlLayerInfoKHR = Just f
     | otherwise = Nothing
   extensionType = \case
-    STRUCTURE_TYPE_VIDEO_ENCODE_AV1_RATE_CONTROL_LAYER_INFO_KHR -> Just (SomeExtension @VideoEncodeAV1RateControlLayerInfoKHR)
-    STRUCTURE_TYPE_VIDEO_ENCODE_H265_RATE_CONTROL_LAYER_INFO_KHR -> Just (SomeExtension @VideoEncodeH265RateControlLayerInfoKHR)
-    STRUCTURE_TYPE_VIDEO_ENCODE_H264_RATE_CONTROL_LAYER_INFO_KHR -> Just (SomeExtension @VideoEncodeH264RateControlLayerInfoKHR)
+    STRUCTURE_TYPE_VIDEO_ENCODE_AV1_RATE_CONTROL_LAYER_INFO_KHR -> Just (SomeExtension (Proxy @VideoEncodeAV1RateControlLayerInfoKHR))
+    STRUCTURE_TYPE_VIDEO_ENCODE_H265_RATE_CONTROL_LAYER_INFO_KHR -> Just (SomeExtension (Proxy @VideoEncodeH265RateControlLayerInfoKHR))
+    STRUCTURE_TYPE_VIDEO_ENCODE_H264_RATE_CONTROL_LAYER_INFO_KHR -> Just (SomeExtension (Proxy @VideoEncodeH264RateControlLayerInfoKHR))
     _ -> Nothing
 
 instance ( Extendss VideoEncodeRateControlLayerInfoKHR es

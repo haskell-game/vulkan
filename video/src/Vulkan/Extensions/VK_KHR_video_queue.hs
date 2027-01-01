@@ -514,6 +514,7 @@ import Vulkan.CStruct (ToCStruct(..))
 import Vulkan.Zero (Zero)
 import Vulkan.Zero (Zero(..))
 import Control.Monad.IO.Class (MonadIO)
+import Data.Proxy (Proxy(Proxy))
 import Data.String (IsString)
 import Data.Type.Equality ((:~:)(Refl))
 import Data.Typeable (Typeable)
@@ -3623,8 +3624,8 @@ instance Extensible PhysicalDeviceVideoFormatInfoKHR where
     | Just Refl <- eqT @e @ImageUsageFlags2CreateInfoKHR = Just f
     | otherwise = Nothing
   extensionType = \case
-    STRUCTURE_TYPE_VIDEO_PROFILE_LIST_INFO_KHR -> Just (SomeExtension @VideoProfileListInfoKHR)
-    STRUCTURE_TYPE_IMAGE_USAGE_FLAGS_2_CREATE_INFO_KHR -> Just (SomeExtension @ImageUsageFlags2CreateInfoKHR)
+    STRUCTURE_TYPE_VIDEO_PROFILE_LIST_INFO_KHR -> Just (SomeExtension (Proxy @VideoProfileListInfoKHR))
+    STRUCTURE_TYPE_IMAGE_USAGE_FLAGS_2_CREATE_INFO_KHR -> Just (SomeExtension (Proxy @ImageUsageFlags2CreateInfoKHR))
     _ -> Nothing
 
 instance ( Extendss PhysicalDeviceVideoFormatInfoKHR es
@@ -3763,11 +3764,11 @@ instance Extensible VideoFormatPropertiesKHR where
     | Just Refl <- eqT @e @ImageCreateFlags2CreateInfoKHR = Just f
     | otherwise = Nothing
   extensionType = \case
-    STRUCTURE_TYPE_VIDEO_FORMAT_AV1_QUANTIZATION_MAP_PROPERTIES_KHR -> Just (SomeExtension @VideoFormatAV1QuantizationMapPropertiesKHR)
-    STRUCTURE_TYPE_VIDEO_FORMAT_H265_QUANTIZATION_MAP_PROPERTIES_KHR -> Just (SomeExtension @VideoFormatH265QuantizationMapPropertiesKHR)
-    STRUCTURE_TYPE_VIDEO_FORMAT_QUANTIZATION_MAP_PROPERTIES_KHR -> Just (SomeExtension @VideoFormatQuantizationMapPropertiesKHR)
-    STRUCTURE_TYPE_IMAGE_USAGE_FLAGS_2_CREATE_INFO_KHR -> Just (SomeExtension @ImageUsageFlags2CreateInfoKHR)
-    STRUCTURE_TYPE_IMAGE_CREATE_FLAGS_2_CREATE_INFO_KHR -> Just (SomeExtension @ImageCreateFlags2CreateInfoKHR)
+    STRUCTURE_TYPE_VIDEO_FORMAT_AV1_QUANTIZATION_MAP_PROPERTIES_KHR -> Just (SomeExtension (Proxy @VideoFormatAV1QuantizationMapPropertiesKHR))
+    STRUCTURE_TYPE_VIDEO_FORMAT_H265_QUANTIZATION_MAP_PROPERTIES_KHR -> Just (SomeExtension (Proxy @VideoFormatH265QuantizationMapPropertiesKHR))
+    STRUCTURE_TYPE_VIDEO_FORMAT_QUANTIZATION_MAP_PROPERTIES_KHR -> Just (SomeExtension (Proxy @VideoFormatQuantizationMapPropertiesKHR))
+    STRUCTURE_TYPE_IMAGE_USAGE_FLAGS_2_CREATE_INFO_KHR -> Just (SomeExtension (Proxy @ImageUsageFlags2CreateInfoKHR))
+    STRUCTURE_TYPE_IMAGE_CREATE_FLAGS_2_CREATE_INFO_KHR -> Just (SomeExtension (Proxy @ImageCreateFlags2CreateInfoKHR))
     _ -> Nothing
 
 instance ( Extendss VideoFormatPropertiesKHR es
@@ -4016,15 +4017,15 @@ instance Extensible VideoProfileInfoKHR where
     | Just Refl <- eqT @e @VideoDecodeUsageInfoKHR = Just f
     | otherwise = Nothing
   extensionType = \case
-    STRUCTURE_TYPE_VIDEO_ENCODE_AV1_PROFILE_INFO_KHR -> Just (SomeExtension @VideoEncodeAV1ProfileInfoKHR)
-    STRUCTURE_TYPE_VIDEO_ENCODE_H265_PROFILE_INFO_KHR -> Just (SomeExtension @VideoEncodeH265ProfileInfoKHR)
-    STRUCTURE_TYPE_VIDEO_ENCODE_H264_PROFILE_INFO_KHR -> Just (SomeExtension @VideoEncodeH264ProfileInfoKHR)
-    STRUCTURE_TYPE_VIDEO_ENCODE_USAGE_INFO_KHR -> Just (SomeExtension @VideoEncodeUsageInfoKHR)
-    STRUCTURE_TYPE_VIDEO_DECODE_AV1_PROFILE_INFO_KHR -> Just (SomeExtension @VideoDecodeAV1ProfileInfoKHR)
-    STRUCTURE_TYPE_VIDEO_DECODE_VP9_PROFILE_INFO_KHR -> Just (SomeExtension @VideoDecodeVP9ProfileInfoKHR)
-    STRUCTURE_TYPE_VIDEO_DECODE_H265_PROFILE_INFO_KHR -> Just (SomeExtension @VideoDecodeH265ProfileInfoKHR)
-    STRUCTURE_TYPE_VIDEO_DECODE_H264_PROFILE_INFO_KHR -> Just (SomeExtension @VideoDecodeH264ProfileInfoKHR)
-    STRUCTURE_TYPE_VIDEO_DECODE_USAGE_INFO_KHR -> Just (SomeExtension @VideoDecodeUsageInfoKHR)
+    STRUCTURE_TYPE_VIDEO_ENCODE_AV1_PROFILE_INFO_KHR -> Just (SomeExtension (Proxy @VideoEncodeAV1ProfileInfoKHR))
+    STRUCTURE_TYPE_VIDEO_ENCODE_H265_PROFILE_INFO_KHR -> Just (SomeExtension (Proxy @VideoEncodeH265ProfileInfoKHR))
+    STRUCTURE_TYPE_VIDEO_ENCODE_H264_PROFILE_INFO_KHR -> Just (SomeExtension (Proxy @VideoEncodeH264ProfileInfoKHR))
+    STRUCTURE_TYPE_VIDEO_ENCODE_USAGE_INFO_KHR -> Just (SomeExtension (Proxy @VideoEncodeUsageInfoKHR))
+    STRUCTURE_TYPE_VIDEO_DECODE_AV1_PROFILE_INFO_KHR -> Just (SomeExtension (Proxy @VideoDecodeAV1ProfileInfoKHR))
+    STRUCTURE_TYPE_VIDEO_DECODE_VP9_PROFILE_INFO_KHR -> Just (SomeExtension (Proxy @VideoDecodeVP9ProfileInfoKHR))
+    STRUCTURE_TYPE_VIDEO_DECODE_H265_PROFILE_INFO_KHR -> Just (SomeExtension (Proxy @VideoDecodeH265ProfileInfoKHR))
+    STRUCTURE_TYPE_VIDEO_DECODE_H264_PROFILE_INFO_KHR -> Just (SomeExtension (Proxy @VideoDecodeH264ProfileInfoKHR))
+    STRUCTURE_TYPE_VIDEO_DECODE_USAGE_INFO_KHR -> Just (SomeExtension (Proxy @VideoDecodeUsageInfoKHR))
     _ -> Nothing
 
 instance ( Extendss VideoProfileInfoKHR es
@@ -4203,21 +4204,21 @@ instance Extensible VideoCapabilitiesKHR where
     | Just Refl <- eqT @e @VideoEncodeQuantizationMapCapabilitiesKHR = Just f
     | otherwise = Nothing
   extensionType = \case
-    STRUCTURE_TYPE_VIDEO_ENCODE_INTRA_REFRESH_CAPABILITIES_KHR -> Just (SomeExtension @VideoEncodeIntraRefreshCapabilitiesKHR)
-    STRUCTURE_TYPE_VIDEO_ENCODE_AV1_CAPABILITIES_KHR -> Just (SomeExtension @VideoEncodeAV1CapabilitiesKHR)
-    STRUCTURE_TYPE_VIDEO_ENCODE_H265_CAPABILITIES_KHR -> Just (SomeExtension @VideoEncodeH265CapabilitiesKHR)
-    STRUCTURE_TYPE_VIDEO_ENCODE_H264_CAPABILITIES_KHR -> Just (SomeExtension @VideoEncodeH264CapabilitiesKHR)
-    STRUCTURE_TYPE_VIDEO_ENCODE_FEEDBACK_2_CAPABILITIES_KHR -> Just (SomeExtension @VideoEncodeFeedback2CapabilitiesKHR)
-    STRUCTURE_TYPE_VIDEO_ENCODE_CAPABILITIES_KHR -> Just (SomeExtension @VideoEncodeCapabilitiesKHR)
-    STRUCTURE_TYPE_VIDEO_DECODE_AV1_CAPABILITIES_KHR -> Just (SomeExtension @VideoDecodeAV1CapabilitiesKHR)
-    STRUCTURE_TYPE_VIDEO_DECODE_VP9_CAPABILITIES_KHR -> Just (SomeExtension @VideoDecodeVP9CapabilitiesKHR)
-    STRUCTURE_TYPE_VIDEO_DECODE_H265_CAPABILITIES_KHR -> Just (SomeExtension @VideoDecodeH265CapabilitiesKHR)
-    STRUCTURE_TYPE_VIDEO_DECODE_H264_CAPABILITIES_KHR -> Just (SomeExtension @VideoDecodeH264CapabilitiesKHR)
-    STRUCTURE_TYPE_VIDEO_DECODE_CAPABILITIES_KHR -> Just (SomeExtension @VideoDecodeCapabilitiesKHR)
-    STRUCTURE_TYPE_VIDEO_ENCODE_AV1_QUANTIZATION_MAP_CAPABILITIES_KHR -> Just (SomeExtension @VideoEncodeAV1QuantizationMapCapabilitiesKHR)
-    STRUCTURE_TYPE_VIDEO_ENCODE_H265_QUANTIZATION_MAP_CAPABILITIES_KHR -> Just (SomeExtension @VideoEncodeH265QuantizationMapCapabilitiesKHR)
-    STRUCTURE_TYPE_VIDEO_ENCODE_H264_QUANTIZATION_MAP_CAPABILITIES_KHR -> Just (SomeExtension @VideoEncodeH264QuantizationMapCapabilitiesKHR)
-    STRUCTURE_TYPE_VIDEO_ENCODE_QUANTIZATION_MAP_CAPABILITIES_KHR -> Just (SomeExtension @VideoEncodeQuantizationMapCapabilitiesKHR)
+    STRUCTURE_TYPE_VIDEO_ENCODE_INTRA_REFRESH_CAPABILITIES_KHR -> Just (SomeExtension (Proxy @VideoEncodeIntraRefreshCapabilitiesKHR))
+    STRUCTURE_TYPE_VIDEO_ENCODE_AV1_CAPABILITIES_KHR -> Just (SomeExtension (Proxy @VideoEncodeAV1CapabilitiesKHR))
+    STRUCTURE_TYPE_VIDEO_ENCODE_H265_CAPABILITIES_KHR -> Just (SomeExtension (Proxy @VideoEncodeH265CapabilitiesKHR))
+    STRUCTURE_TYPE_VIDEO_ENCODE_H264_CAPABILITIES_KHR -> Just (SomeExtension (Proxy @VideoEncodeH264CapabilitiesKHR))
+    STRUCTURE_TYPE_VIDEO_ENCODE_FEEDBACK_2_CAPABILITIES_KHR -> Just (SomeExtension (Proxy @VideoEncodeFeedback2CapabilitiesKHR))
+    STRUCTURE_TYPE_VIDEO_ENCODE_CAPABILITIES_KHR -> Just (SomeExtension (Proxy @VideoEncodeCapabilitiesKHR))
+    STRUCTURE_TYPE_VIDEO_DECODE_AV1_CAPABILITIES_KHR -> Just (SomeExtension (Proxy @VideoDecodeAV1CapabilitiesKHR))
+    STRUCTURE_TYPE_VIDEO_DECODE_VP9_CAPABILITIES_KHR -> Just (SomeExtension (Proxy @VideoDecodeVP9CapabilitiesKHR))
+    STRUCTURE_TYPE_VIDEO_DECODE_H265_CAPABILITIES_KHR -> Just (SomeExtension (Proxy @VideoDecodeH265CapabilitiesKHR))
+    STRUCTURE_TYPE_VIDEO_DECODE_H264_CAPABILITIES_KHR -> Just (SomeExtension (Proxy @VideoDecodeH264CapabilitiesKHR))
+    STRUCTURE_TYPE_VIDEO_DECODE_CAPABILITIES_KHR -> Just (SomeExtension (Proxy @VideoDecodeCapabilitiesKHR))
+    STRUCTURE_TYPE_VIDEO_ENCODE_AV1_QUANTIZATION_MAP_CAPABILITIES_KHR -> Just (SomeExtension (Proxy @VideoEncodeAV1QuantizationMapCapabilitiesKHR))
+    STRUCTURE_TYPE_VIDEO_ENCODE_H265_QUANTIZATION_MAP_CAPABILITIES_KHR -> Just (SomeExtension (Proxy @VideoEncodeH265QuantizationMapCapabilitiesKHR))
+    STRUCTURE_TYPE_VIDEO_ENCODE_H264_QUANTIZATION_MAP_CAPABILITIES_KHR -> Just (SomeExtension (Proxy @VideoEncodeH264QuantizationMapCapabilitiesKHR))
+    STRUCTURE_TYPE_VIDEO_ENCODE_QUANTIZATION_MAP_CAPABILITIES_KHR -> Just (SomeExtension (Proxy @VideoEncodeQuantizationMapCapabilitiesKHR))
     _ -> Nothing
 
 instance ( Extendss VideoCapabilitiesKHR es
@@ -4639,13 +4640,13 @@ instance Extensible VideoReferenceSlotInfoKHR where
     | Just Refl <- eqT @e @VideoDecodeH264DpbSlotInfoKHR = Just f
     | otherwise = Nothing
   extensionType = \case
-    STRUCTURE_TYPE_VIDEO_REFERENCE_INTRA_REFRESH_INFO_KHR -> Just (SomeExtension @VideoReferenceIntraRefreshInfoKHR)
-    STRUCTURE_TYPE_VIDEO_ENCODE_AV1_DPB_SLOT_INFO_KHR -> Just (SomeExtension @VideoEncodeAV1DpbSlotInfoKHR)
-    STRUCTURE_TYPE_VIDEO_ENCODE_H265_DPB_SLOT_INFO_KHR -> Just (SomeExtension @VideoEncodeH265DpbSlotInfoKHR)
-    STRUCTURE_TYPE_VIDEO_ENCODE_H264_DPB_SLOT_INFO_KHR -> Just (SomeExtension @VideoEncodeH264DpbSlotInfoKHR)
-    STRUCTURE_TYPE_VIDEO_DECODE_AV1_DPB_SLOT_INFO_KHR -> Just (SomeExtension @VideoDecodeAV1DpbSlotInfoKHR)
-    STRUCTURE_TYPE_VIDEO_DECODE_H265_DPB_SLOT_INFO_KHR -> Just (SomeExtension @VideoDecodeH265DpbSlotInfoKHR)
-    STRUCTURE_TYPE_VIDEO_DECODE_H264_DPB_SLOT_INFO_KHR -> Just (SomeExtension @VideoDecodeH264DpbSlotInfoKHR)
+    STRUCTURE_TYPE_VIDEO_REFERENCE_INTRA_REFRESH_INFO_KHR -> Just (SomeExtension (Proxy @VideoReferenceIntraRefreshInfoKHR))
+    STRUCTURE_TYPE_VIDEO_ENCODE_AV1_DPB_SLOT_INFO_KHR -> Just (SomeExtension (Proxy @VideoEncodeAV1DpbSlotInfoKHR))
+    STRUCTURE_TYPE_VIDEO_ENCODE_H265_DPB_SLOT_INFO_KHR -> Just (SomeExtension (Proxy @VideoEncodeH265DpbSlotInfoKHR))
+    STRUCTURE_TYPE_VIDEO_ENCODE_H264_DPB_SLOT_INFO_KHR -> Just (SomeExtension (Proxy @VideoEncodeH264DpbSlotInfoKHR))
+    STRUCTURE_TYPE_VIDEO_DECODE_AV1_DPB_SLOT_INFO_KHR -> Just (SomeExtension (Proxy @VideoDecodeAV1DpbSlotInfoKHR))
+    STRUCTURE_TYPE_VIDEO_DECODE_H265_DPB_SLOT_INFO_KHR -> Just (SomeExtension (Proxy @VideoDecodeH265DpbSlotInfoKHR))
+    STRUCTURE_TYPE_VIDEO_DECODE_H264_DPB_SLOT_INFO_KHR -> Just (SomeExtension (Proxy @VideoDecodeH264DpbSlotInfoKHR))
     _ -> Nothing
 
 instance ( Extendss VideoReferenceSlotInfoKHR es
@@ -5042,10 +5043,10 @@ instance Extensible VideoSessionCreateInfoKHR where
     | Just Refl <- eqT @e @VideoEncodeH264SessionCreateInfoKHR = Just f
     | otherwise = Nothing
   extensionType = \case
-    STRUCTURE_TYPE_VIDEO_ENCODE_SESSION_INTRA_REFRESH_CREATE_INFO_KHR -> Just (SomeExtension @VideoEncodeSessionIntraRefreshCreateInfoKHR)
-    STRUCTURE_TYPE_VIDEO_ENCODE_AV1_SESSION_CREATE_INFO_KHR -> Just (SomeExtension @VideoEncodeAV1SessionCreateInfoKHR)
-    STRUCTURE_TYPE_VIDEO_ENCODE_H265_SESSION_CREATE_INFO_KHR -> Just (SomeExtension @VideoEncodeH265SessionCreateInfoKHR)
-    STRUCTURE_TYPE_VIDEO_ENCODE_H264_SESSION_CREATE_INFO_KHR -> Just (SomeExtension @VideoEncodeH264SessionCreateInfoKHR)
+    STRUCTURE_TYPE_VIDEO_ENCODE_SESSION_INTRA_REFRESH_CREATE_INFO_KHR -> Just (SomeExtension (Proxy @VideoEncodeSessionIntraRefreshCreateInfoKHR))
+    STRUCTURE_TYPE_VIDEO_ENCODE_AV1_SESSION_CREATE_INFO_KHR -> Just (SomeExtension (Proxy @VideoEncodeAV1SessionCreateInfoKHR))
+    STRUCTURE_TYPE_VIDEO_ENCODE_H265_SESSION_CREATE_INFO_KHR -> Just (SomeExtension (Proxy @VideoEncodeH265SessionCreateInfoKHR))
+    STRUCTURE_TYPE_VIDEO_ENCODE_H264_SESSION_CREATE_INFO_KHR -> Just (SomeExtension (Proxy @VideoEncodeH264SessionCreateInfoKHR))
     _ -> Nothing
 
 instance ( Extendss VideoSessionCreateInfoKHR es
@@ -5701,14 +5702,14 @@ instance Extensible VideoSessionParametersCreateInfoKHR where
     | Just Refl <- eqT @e @VideoDecodeH264SessionParametersCreateInfoKHR = Just f
     | otherwise = Nothing
   extensionType = \case
-    STRUCTURE_TYPE_VIDEO_ENCODE_AV1_SESSION_PARAMETERS_CREATE_INFO_KHR -> Just (SomeExtension @VideoEncodeAV1SessionParametersCreateInfoKHR)
-    STRUCTURE_TYPE_VIDEO_ENCODE_H265_SESSION_PARAMETERS_CREATE_INFO_KHR -> Just (SomeExtension @VideoEncodeH265SessionParametersCreateInfoKHR)
-    STRUCTURE_TYPE_VIDEO_ENCODE_H264_SESSION_PARAMETERS_CREATE_INFO_KHR -> Just (SomeExtension @VideoEncodeH264SessionParametersCreateInfoKHR)
-    STRUCTURE_TYPE_VIDEO_ENCODE_QUALITY_LEVEL_INFO_KHR -> Just (SomeExtension @VideoEncodeQualityLevelInfoKHR)
-    STRUCTURE_TYPE_VIDEO_ENCODE_QUANTIZATION_MAP_SESSION_PARAMETERS_CREATE_INFO_KHR -> Just (SomeExtension @VideoEncodeQuantizationMapSessionParametersCreateInfoKHR)
-    STRUCTURE_TYPE_VIDEO_DECODE_AV1_SESSION_PARAMETERS_CREATE_INFO_KHR -> Just (SomeExtension @VideoDecodeAV1SessionParametersCreateInfoKHR)
-    STRUCTURE_TYPE_VIDEO_DECODE_H265_SESSION_PARAMETERS_CREATE_INFO_KHR -> Just (SomeExtension @VideoDecodeH265SessionParametersCreateInfoKHR)
-    STRUCTURE_TYPE_VIDEO_DECODE_H264_SESSION_PARAMETERS_CREATE_INFO_KHR -> Just (SomeExtension @VideoDecodeH264SessionParametersCreateInfoKHR)
+    STRUCTURE_TYPE_VIDEO_ENCODE_AV1_SESSION_PARAMETERS_CREATE_INFO_KHR -> Just (SomeExtension (Proxy @VideoEncodeAV1SessionParametersCreateInfoKHR))
+    STRUCTURE_TYPE_VIDEO_ENCODE_H265_SESSION_PARAMETERS_CREATE_INFO_KHR -> Just (SomeExtension (Proxy @VideoEncodeH265SessionParametersCreateInfoKHR))
+    STRUCTURE_TYPE_VIDEO_ENCODE_H264_SESSION_PARAMETERS_CREATE_INFO_KHR -> Just (SomeExtension (Proxy @VideoEncodeH264SessionParametersCreateInfoKHR))
+    STRUCTURE_TYPE_VIDEO_ENCODE_QUALITY_LEVEL_INFO_KHR -> Just (SomeExtension (Proxy @VideoEncodeQualityLevelInfoKHR))
+    STRUCTURE_TYPE_VIDEO_ENCODE_QUANTIZATION_MAP_SESSION_PARAMETERS_CREATE_INFO_KHR -> Just (SomeExtension (Proxy @VideoEncodeQuantizationMapSessionParametersCreateInfoKHR))
+    STRUCTURE_TYPE_VIDEO_DECODE_AV1_SESSION_PARAMETERS_CREATE_INFO_KHR -> Just (SomeExtension (Proxy @VideoDecodeAV1SessionParametersCreateInfoKHR))
+    STRUCTURE_TYPE_VIDEO_DECODE_H265_SESSION_PARAMETERS_CREATE_INFO_KHR -> Just (SomeExtension (Proxy @VideoDecodeH265SessionParametersCreateInfoKHR))
+    STRUCTURE_TYPE_VIDEO_DECODE_H264_SESSION_PARAMETERS_CREATE_INFO_KHR -> Just (SomeExtension (Proxy @VideoDecodeH264SessionParametersCreateInfoKHR))
     _ -> Nothing
 
 instance ( Extendss VideoSessionParametersCreateInfoKHR es
@@ -5808,10 +5809,10 @@ instance Extensible VideoSessionParametersUpdateInfoKHR where
     | Just Refl <- eqT @e @VideoDecodeH264SessionParametersAddInfoKHR = Just f
     | otherwise = Nothing
   extensionType = \case
-    STRUCTURE_TYPE_VIDEO_ENCODE_H265_SESSION_PARAMETERS_ADD_INFO_KHR -> Just (SomeExtension @VideoEncodeH265SessionParametersAddInfoKHR)
-    STRUCTURE_TYPE_VIDEO_ENCODE_H264_SESSION_PARAMETERS_ADD_INFO_KHR -> Just (SomeExtension @VideoEncodeH264SessionParametersAddInfoKHR)
-    STRUCTURE_TYPE_VIDEO_DECODE_H265_SESSION_PARAMETERS_ADD_INFO_KHR -> Just (SomeExtension @VideoDecodeH265SessionParametersAddInfoKHR)
-    STRUCTURE_TYPE_VIDEO_DECODE_H264_SESSION_PARAMETERS_ADD_INFO_KHR -> Just (SomeExtension @VideoDecodeH264SessionParametersAddInfoKHR)
+    STRUCTURE_TYPE_VIDEO_ENCODE_H265_SESSION_PARAMETERS_ADD_INFO_KHR -> Just (SomeExtension (Proxy @VideoEncodeH265SessionParametersAddInfoKHR))
+    STRUCTURE_TYPE_VIDEO_ENCODE_H264_SESSION_PARAMETERS_ADD_INFO_KHR -> Just (SomeExtension (Proxy @VideoEncodeH264SessionParametersAddInfoKHR))
+    STRUCTURE_TYPE_VIDEO_DECODE_H265_SESSION_PARAMETERS_ADD_INFO_KHR -> Just (SomeExtension (Proxy @VideoDecodeH265SessionParametersAddInfoKHR))
+    STRUCTURE_TYPE_VIDEO_DECODE_H264_SESSION_PARAMETERS_ADD_INFO_KHR -> Just (SomeExtension (Proxy @VideoDecodeH264SessionParametersAddInfoKHR))
     _ -> Nothing
 
 instance ( Extendss VideoSessionParametersUpdateInfoKHR es
@@ -6090,13 +6091,13 @@ instance Extensible VideoBeginCodingInfoKHR where
     | Just Refl <- eqT @e @VideoEncodeRateControlInfoKHR = Just f
     | otherwise = Nothing
   extensionType = \case
-    STRUCTURE_TYPE_VIDEO_ENCODE_AV1_GOP_REMAINING_FRAME_INFO_KHR -> Just (SomeExtension @VideoEncodeAV1GopRemainingFrameInfoKHR)
-    STRUCTURE_TYPE_VIDEO_ENCODE_AV1_RATE_CONTROL_INFO_KHR -> Just (SomeExtension @VideoEncodeAV1RateControlInfoKHR)
-    STRUCTURE_TYPE_VIDEO_ENCODE_H265_GOP_REMAINING_FRAME_INFO_KHR -> Just (SomeExtension @VideoEncodeH265GopRemainingFrameInfoKHR)
-    STRUCTURE_TYPE_VIDEO_ENCODE_H265_RATE_CONTROL_INFO_KHR -> Just (SomeExtension @VideoEncodeH265RateControlInfoKHR)
-    STRUCTURE_TYPE_VIDEO_ENCODE_H264_GOP_REMAINING_FRAME_INFO_KHR -> Just (SomeExtension @VideoEncodeH264GopRemainingFrameInfoKHR)
-    STRUCTURE_TYPE_VIDEO_ENCODE_H264_RATE_CONTROL_INFO_KHR -> Just (SomeExtension @VideoEncodeH264RateControlInfoKHR)
-    STRUCTURE_TYPE_VIDEO_ENCODE_RATE_CONTROL_INFO_KHR -> Just (SomeExtension @VideoEncodeRateControlInfoKHR)
+    STRUCTURE_TYPE_VIDEO_ENCODE_AV1_GOP_REMAINING_FRAME_INFO_KHR -> Just (SomeExtension (Proxy @VideoEncodeAV1GopRemainingFrameInfoKHR))
+    STRUCTURE_TYPE_VIDEO_ENCODE_AV1_RATE_CONTROL_INFO_KHR -> Just (SomeExtension (Proxy @VideoEncodeAV1RateControlInfoKHR))
+    STRUCTURE_TYPE_VIDEO_ENCODE_H265_GOP_REMAINING_FRAME_INFO_KHR -> Just (SomeExtension (Proxy @VideoEncodeH265GopRemainingFrameInfoKHR))
+    STRUCTURE_TYPE_VIDEO_ENCODE_H265_RATE_CONTROL_INFO_KHR -> Just (SomeExtension (Proxy @VideoEncodeH265RateControlInfoKHR))
+    STRUCTURE_TYPE_VIDEO_ENCODE_H264_GOP_REMAINING_FRAME_INFO_KHR -> Just (SomeExtension (Proxy @VideoEncodeH264GopRemainingFrameInfoKHR))
+    STRUCTURE_TYPE_VIDEO_ENCODE_H264_RATE_CONTROL_INFO_KHR -> Just (SomeExtension (Proxy @VideoEncodeH264RateControlInfoKHR))
+    STRUCTURE_TYPE_VIDEO_ENCODE_RATE_CONTROL_INFO_KHR -> Just (SomeExtension (Proxy @VideoEncodeRateControlInfoKHR))
     _ -> Nothing
 
 instance ( Extendss VideoBeginCodingInfoKHR es
@@ -6273,11 +6274,11 @@ instance Extensible VideoCodingControlInfoKHR where
     | Just Refl <- eqT @e @VideoEncodeQualityLevelInfoKHR = Just f
     | otherwise = Nothing
   extensionType = \case
-    STRUCTURE_TYPE_VIDEO_ENCODE_AV1_RATE_CONTROL_INFO_KHR -> Just (SomeExtension @VideoEncodeAV1RateControlInfoKHR)
-    STRUCTURE_TYPE_VIDEO_ENCODE_H265_RATE_CONTROL_INFO_KHR -> Just (SomeExtension @VideoEncodeH265RateControlInfoKHR)
-    STRUCTURE_TYPE_VIDEO_ENCODE_H264_RATE_CONTROL_INFO_KHR -> Just (SomeExtension @VideoEncodeH264RateControlInfoKHR)
-    STRUCTURE_TYPE_VIDEO_ENCODE_RATE_CONTROL_INFO_KHR -> Just (SomeExtension @VideoEncodeRateControlInfoKHR)
-    STRUCTURE_TYPE_VIDEO_ENCODE_QUALITY_LEVEL_INFO_KHR -> Just (SomeExtension @VideoEncodeQualityLevelInfoKHR)
+    STRUCTURE_TYPE_VIDEO_ENCODE_AV1_RATE_CONTROL_INFO_KHR -> Just (SomeExtension (Proxy @VideoEncodeAV1RateControlInfoKHR))
+    STRUCTURE_TYPE_VIDEO_ENCODE_H265_RATE_CONTROL_INFO_KHR -> Just (SomeExtension (Proxy @VideoEncodeH265RateControlInfoKHR))
+    STRUCTURE_TYPE_VIDEO_ENCODE_H264_RATE_CONTROL_INFO_KHR -> Just (SomeExtension (Proxy @VideoEncodeH264RateControlInfoKHR))
+    STRUCTURE_TYPE_VIDEO_ENCODE_RATE_CONTROL_INFO_KHR -> Just (SomeExtension (Proxy @VideoEncodeRateControlInfoKHR))
+    STRUCTURE_TYPE_VIDEO_ENCODE_QUALITY_LEVEL_INFO_KHR -> Just (SomeExtension (Proxy @VideoEncodeQualityLevelInfoKHR))
     _ -> Nothing
 
 instance ( Extendss VideoCodingControlInfoKHR es
