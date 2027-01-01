@@ -213,8 +213,9 @@ renderExtensionType children = do
     tag   <- mkPatternName <$> getStructTypeTag child
     tyDoc <- renderTypeHighPrecSource =<< extensionHsType child
     tellImport tag
-    pure $ pretty tag <+> "-> Just (SomeExtension @" <> tyDoc <> ")"
+    pure $ pretty tag <+> "-> Just (SomeExtension (Proxy @" <> tyDoc <> "))"
   tellImportWithAll (TyConName "SomeExtension")
+  tellImportWith ''Proxy 'Proxy
   pure
     [ "extensionType = \\case"
       <> line

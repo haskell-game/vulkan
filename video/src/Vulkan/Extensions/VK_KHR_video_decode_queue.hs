@@ -308,6 +308,7 @@ import Vulkan.CStruct (ToCStruct(..))
 import Vulkan.Zero (Zero)
 import Vulkan.Zero (Zero(..))
 import Control.Monad.IO.Class (MonadIO)
+import Data.Proxy (Proxy(Proxy))
 import Data.String (IsString)
 import Data.Type.Equality ((:~:)(Refl))
 import Data.Typeable (Typeable)
@@ -1802,14 +1803,14 @@ instance Extensible VideoDecodeInfoKHR where
     | Just Refl <- eqT @e @VideoInlineQueryInfoKHR = Just f
     | otherwise = Nothing
   extensionType = \case
-    STRUCTURE_TYPE_VIDEO_DECODE_AV1_PICTURE_INFO_KHR -> Just (SomeExtension @VideoDecodeAV1PictureInfoKHR)
-    STRUCTURE_TYPE_VIDEO_DECODE_AV1_INLINE_SESSION_PARAMETERS_INFO_KHR -> Just (SomeExtension @VideoDecodeAV1InlineSessionParametersInfoKHR)
-    STRUCTURE_TYPE_VIDEO_DECODE_VP9_PICTURE_INFO_KHR -> Just (SomeExtension @VideoDecodeVP9PictureInfoKHR)
-    STRUCTURE_TYPE_VIDEO_DECODE_H265_PICTURE_INFO_KHR -> Just (SomeExtension @VideoDecodeH265PictureInfoKHR)
-    STRUCTURE_TYPE_VIDEO_DECODE_H265_INLINE_SESSION_PARAMETERS_INFO_KHR -> Just (SomeExtension @VideoDecodeH265InlineSessionParametersInfoKHR)
-    STRUCTURE_TYPE_VIDEO_DECODE_H264_PICTURE_INFO_KHR -> Just (SomeExtension @VideoDecodeH264PictureInfoKHR)
-    STRUCTURE_TYPE_VIDEO_DECODE_H264_INLINE_SESSION_PARAMETERS_INFO_KHR -> Just (SomeExtension @VideoDecodeH264InlineSessionParametersInfoKHR)
-    STRUCTURE_TYPE_VIDEO_INLINE_QUERY_INFO_KHR -> Just (SomeExtension @VideoInlineQueryInfoKHR)
+    STRUCTURE_TYPE_VIDEO_DECODE_AV1_PICTURE_INFO_KHR -> Just (SomeExtension (Proxy @VideoDecodeAV1PictureInfoKHR))
+    STRUCTURE_TYPE_VIDEO_DECODE_AV1_INLINE_SESSION_PARAMETERS_INFO_KHR -> Just (SomeExtension (Proxy @VideoDecodeAV1InlineSessionParametersInfoKHR))
+    STRUCTURE_TYPE_VIDEO_DECODE_VP9_PICTURE_INFO_KHR -> Just (SomeExtension (Proxy @VideoDecodeVP9PictureInfoKHR))
+    STRUCTURE_TYPE_VIDEO_DECODE_H265_PICTURE_INFO_KHR -> Just (SomeExtension (Proxy @VideoDecodeH265PictureInfoKHR))
+    STRUCTURE_TYPE_VIDEO_DECODE_H265_INLINE_SESSION_PARAMETERS_INFO_KHR -> Just (SomeExtension (Proxy @VideoDecodeH265InlineSessionParametersInfoKHR))
+    STRUCTURE_TYPE_VIDEO_DECODE_H264_PICTURE_INFO_KHR -> Just (SomeExtension (Proxy @VideoDecodeH264PictureInfoKHR))
+    STRUCTURE_TYPE_VIDEO_DECODE_H264_INLINE_SESSION_PARAMETERS_INFO_KHR -> Just (SomeExtension (Proxy @VideoDecodeH264InlineSessionParametersInfoKHR))
+    STRUCTURE_TYPE_VIDEO_INLINE_QUERY_INFO_KHR -> Just (SomeExtension (Proxy @VideoInlineQueryInfoKHR))
     _ -> Nothing
 
 instance ( Extendss VideoDecodeInfoKHR es
