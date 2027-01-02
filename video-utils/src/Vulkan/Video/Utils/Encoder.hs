@@ -109,19 +109,7 @@ allocateEncoder
   -> Config
   -> m Encoder
 allocateEncoder physical device allocator encodeFamily drawFamilies config = do
-  capabilities ::& encode :& h264 :& () <-
-    Vk.getPhysicalDeviceVideoCapabilitiesKHR @_ @'[Vk.VideoEncodeCapabilitiesKHR, Vk.VideoEncodeH264CapabilitiesKHR] physical profile
-  let
-    Vk.Extent2D minWidth minHeight = capabilities.minCodedExtent
-    Vk.Extent2D maxWidth maxHeight = capabilities.maxCodedExtent
-    quantizer = max h264.minQp (min h264.maxQp config.quality)
-  requireThat (coded.width >= minWidth && coded.height >= minHeight) "the picture is too small for this encoder"
-  requireThat (coded.width <= maxWidth && coded.height <= maxHeight) "the picture is too large for this encoder"
-  requireThat (capabilities.maxDpbSlots >= H264.referenceSlots && h264.maxPPictureL0ReferenceCount >= 1) "the encoder can't refer to other pictures"
-  requireThat (encode.rateControlModes .&&. Vk.VIDEO_ENCODE_RATE_CONTROL_MODE_DISABLED_BIT_KHR) "the encoder can't hold the quality constant"
-  level <- case H264.levelFor coded of
-    Just level | level <= h264.maxLevelIdc -> pure level
-    _ -> liftIO $ fail "the encoder doesn't have a level for pictures of this size"
+  Support{level, quantizer, transform8x8, alignment, stdHeaderVersion} <- requireSupport physical coded config.quality
   requireFormat physical
 
   session <-
@@ -138,9 +126,9 @@ allocateEncoder physical device allocator encodeFamily drawFamilies config = do
         , referencePictureFormat = Session.pictureFormat
         , maxDpbSlots = H264.referenceSlots
         , maxActiveReferencePictures = 1
-        , stdHeaderVersion = capabilities.stdHeaderVersion
+        , stdHeaderVersion
         }
-  (_, parameters) <- Vk.withVideoSessionParametersKHR device (parametersInfo session level (canTransform8x8 h264)) Nothing allocate
+  (_, parameters) <- Vk.withVideoSessionParametersKHR device (parametersInfo session level transform8x8) Nothing allocate
   (sequenceSet, pictureSet) <-
     H264.splitUnits <$> encodedParameters device parameters >>= \case
       [sequenceSet, pictureSet] -> pure (sequenceSet, pictureSet)
@@ -148,7 +136,6 @@ allocateEncoder physical device allocator encodeFamily drawFamilies config = do
 
   (references, referenceViews) <-
     Session.allocatePictures device allocator (SomeStruct profile) coded H264.referenceSlots [encodeFamily] Vk.IMAGE_USAGE_VIDEO_ENCODE_DPB_BIT_KHR
-  let alignment = capabilities.minBitstreamBufferSizeAlignment
   slots <- V.generateM slotCount \index ->
     Slot
       <$> allocateSource device allocator (encodeFamily : drawFamilies) coded
@@ -160,7 +147,6 @@ allocateEncoder physical device allocator encodeFamily drawFamilies config = do
     toEven size = 2 * (size `div` 2)
     coded = H264.codedExtent visible
     longestInterval = 32768
-    canTransform8x8 h264 = h264.stdSyntaxFlags .&&. Vk.VIDEO_ENCODE_H264_STD_TRANSFORM_8X8_MODE_FLAG_SET_BIT_KHR
     parametersInfo session level transform8x8 =
       Vk.VideoSessionParametersCreateInfoKHR{next = (), flags = zero, videoSessionParametersTemplate = Vk.NULL_HANDLE, videoSession = session}
         ::& Vk.VideoEncodeH264SessionParametersCreateInfoKHR
@@ -176,6 +162,38 @@ allocateEncoder physical device allocator encodeFamily drawFamilies config = do
                   }
           }
           :& ()
+
+-- | What the encoder offers for pictures of one size.
+data Support = Support
+  { level :: Std.StdVideoH264LevelIdc
+  , quantizer :: Int32
+  , transform8x8 :: Bool
+  , alignment :: Vk.DeviceSize
+  , stdHeaderVersion :: Vk.ExtensionProperties
+  }
+
+requireSupport :: (MonadIO m) => Vk.PhysicalDevice -> Vk.Extent2D -> Int32 -> m Support
+requireSupport physical coded quality =
+  Vk.getPhysicalDeviceVideoCapabilitiesKHR @_ @'[Vk.VideoEncodeCapabilitiesKHR, Vk.VideoEncodeH264CapabilitiesKHR] physical profile >>= \case
+    capabilities ::& encode :& h264 :& () -> do
+      let
+        Vk.Extent2D minWidth minHeight = capabilities.minCodedExtent
+        Vk.Extent2D maxWidth maxHeight = capabilities.maxCodedExtent
+      requireThat (coded.width >= minWidth && coded.height >= minHeight) "the picture is too small for this encoder"
+      requireThat (coded.width <= maxWidth && coded.height <= maxHeight) "the picture is too large for this encoder"
+      requireThat (capabilities.maxDpbSlots >= H264.referenceSlots && h264.maxPPictureL0ReferenceCount >= 1) "the encoder can't refer to other pictures"
+      requireThat (encode.rateControlModes .&&. Vk.VIDEO_ENCODE_RATE_CONTROL_MODE_DISABLED_BIT_KHR) "the encoder can't hold the quality constant"
+      level <- case H264.levelFor coded of
+        Just level | level <= h264.maxLevelIdc -> pure level
+        _ -> liftIO $ fail "the encoder doesn't have a level for pictures of this size"
+      pure
+        Support
+          { level
+          , quantizer = max h264.minQp (min h264.maxQp quality)
+          , transform8x8 = h264.stdSyntaxFlags .&&. Vk.VIDEO_ENCODE_H264_STD_TRANSFORM_8X8_MODE_FLAG_SET_BIT_KHR
+          , alignment = capabilities.minBitstreamBufferSizeAlignment
+          , stdHeaderVersion = capabilities.stdHeaderVersion
+          }
 
 requireThat :: (MonadIO m) => Bool -> String -> m ()
 requireThat condition message = unless condition . liftIO $ fail message
