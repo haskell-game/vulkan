@@ -20,7 +20,7 @@ library:
   - Vulkan.Video.Utils.Encoder.H264
   - Vulkan.Video.Utils.Nv12
   dependencies:
-  - VulkanMemoryAllocator
+  - VulkanMemoryAllocator >= 0.12 && < 0.13
   - async
   - base >= 4.16 && <5
   - bytestring
@@ -31,8 +31,8 @@ library:
   - unliftio-core
   - vector
   - vulkan >= 3.28 && < 3.29
-  - vulkan-utils
-  - vulkan-utils-framegraph
+  - vulkan-utils >= 0.5.12 && < 0.6
+  - vulkan-utils-framegraph >= 0.2 && < 0.3
   - vulkan-video >= 0.1 && < 0.2
 
 tests:

@@ -1,5 +1,5 @@
 name: vulkan-utils-framegraph
-version: "0.1.0.0"
+version: "0.2.0.0"
 synopsis: Vulkan barrier-placement and resource adapter for the fragr frame graph
 category: Graphics
 maintainer: IC Rainbow <aenor.realm@gmail.com>
@@ -22,7 +22,7 @@ library:
   - transformers
   - vector
   - vulkan >= 3.28 && < 3.29
-  - vulkan-utils
+  - vulkan-utils >= 0.5.12 && < 0.6
 
 ghc-options:
 - -Wall

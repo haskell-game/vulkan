@@ -1,6 +1,8 @@
 # Change Log
 
 ## WIP
+
+## [0.12.0.0] - 2027-01-02
 - Require `vulkan-3.28`
 - Bump VMA to 3.5.0 and regenerate the bindings
   - `AllocationCreateInfo` has a new field, `minAlignment`.
