@@ -98,6 +98,9 @@ stack run tiny-tv -- video.mp4 --live recording.mp4
 Framegraph megademo, cramming **lots** of stuff for the sake of it.
 It is so sprawling it has its own "[anatomy of a frame](./visibility-buffer/docs/index.md)" page.
 
+Press `R` to start recording the window to `visibility-buffer-live.mp4`, and again
+to stop.
+
 ## Building and Running
 
 You'll need to have `glslangValidator` in `$PATH` when compiling as shaders are

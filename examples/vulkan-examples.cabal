@@ -1146,6 +1146,7 @@ executable triangle-sdl2
 executable visibility-buffer
   main-is: Main.hs
   other-modules:
+      Camcorder
       Driver
       Exposure
       Headless
