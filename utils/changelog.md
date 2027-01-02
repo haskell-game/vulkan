@@ -5,6 +5,10 @@
 - Require `vulkan-3.28`, which only has `KHR` and `EXT` extensions.
   `Vulkan.Utils.FromGL.internalFormat` returns `Nothing` for PVRTC formats,
   because they need `VK_IMG_format_pvrtc`.
+- `Vulkan.Utils.Queues.allocateDeviceWith` creates a device with more queues than
+  `allocateDevice`. An `ExtraQueue` can be optional, and it brings its own device
+  requirements.
+- Devices are created without repeated extension names.
 
 ## [0.5.11.0] - 2026-07-01
 

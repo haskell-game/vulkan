@@ -23,14 +23,21 @@ custom priorities, …) reach for the lower-level
 module Vulkan.Utils.Queues
   ( Queues (..)
   , allocateDevice
+  , ExtraQueue (..)
+  , allocateDeviceWith
   ) where
 
+import Control.Monad (filterM)
 import Control.Monad.IO.Class
 import Control.Monad.Trans.Resource
 import Data.Foldable (foldl', toList)
+import Data.Functor.Compose (Compose (..))
+import Data.Functor.Product (Product (..))
 import Data.List (sortOn)
 import Data.Map.Strict (Map)
 import qualified Data.Map.Strict as Map
+import Data.Maybe (listToMaybe)
+import Data.Proxy (Proxy (..))
 import Data.Traversable (mapAccumL)
 import qualified Data.Vector as V
 import Data.Word (Word32, Word64)
@@ -41,6 +48,7 @@ import Vulkan.Extensions.VK_KHR_surface (SurfaceKHR)
 import Vulkan.Requirement (DeviceRequirement)
 import Vulkan.Utils.Initialization (allocateDeviceFromRequirements, pickPhysicalDevice)
 import Vulkan.Utils.QueueAssignment (QueueFamilyIndex (..), QueueSpec (..), assignQueues, isComputeQueueFamily, isGraphicsQueueFamily, isPresentQueueFamily, isTransferOnlyQueueFamily)
+import Vulkan.Utils.Requirements (checkDeviceRequirements)
 import Vulkan.Zero (zero)
 
 {- | The G/C/T queue kit. Parametric in the slot contents so the same
@@ -63,6 +71,18 @@ instance Applicative Queues where
   pure x = Queues x x x
   Queues f g h <*> Queues x y z = Queues (f x) (g y) (h z)
 
+{- | A queue for work that none of the 'Queues' can do, like video coding.
+
+Unlike compute and transfer, there is no other queue to fall back to.
+-}
+data ExtraQueue = ExtraQueue
+  { isRequired :: Bool
+  -- ^ Only pick devices that have it. Otherwise the queue can be missing.
+  , isSuitable :: Vk.PhysicalDevice -> QueueFamilyIndex -> IO Bool
+  , requirements :: [DeviceRequirement]
+  -- ^ What the device has to support to make use of the queue.
+  }
+
 {- | Pick a physical device that has the queue families needed for the
 caller, then create a logical device exposing one queue per G/C/T slot.
 Devices are scored by total memory.
@@ -83,39 +103,72 @@ allocateDevice
   -> Maybe SurfaceKHR
   -> [DeviceRequirement]
   -> m (Vk.PhysicalDevice, Vk.Device, Queues (QueueFamilyIndex, Vk.Queue))
-allocateDevice inst mSurface extraReqs = do
-  mPd <-
-    pickPhysicalDevice
-      inst
-      (discoverFamilies mSurface)
-      (snd :: (Queues QueueFamilyIndex, Word64) -> Word64)
-  ((qFams, _score), phys) <- case mPd of
+allocateDevice inst mSurface reqs = do
+  (phys, dev, queues, Proxy) <- allocateDeviceWith Proxy inst mSurface reqs
+  pure (phys, dev, queues)
+
+{- | 'allocateDevice' with more queues than the usual three.
+
+An 'ExtraQueue' comes back as 'Nothing' when the device has no family for it or
+doesn't meet its requirements. The device is then created without them.
+-}
+allocateDeviceWith
+  :: (MonadResource m, MonadFail m, Traversable f)
+  => f ExtraQueue
+  -> Vk.Instance
+  -> Maybe SurfaceKHR
+  -> [DeviceRequirement]
+  -> m
+       ( Vk.PhysicalDevice
+       , Vk.Device
+       , Queues (QueueFamilyIndex, Vk.Queue)
+       , f (Maybe (QueueFamilyIndex, Vk.Queue))
+       )
+allocateDeviceWith extras inst mSurface reqs = do
+  mPd <- pickPhysicalDevice inst candidate (\(_, _, score) -> score)
+  ((qFams, found, _score), phys) <- case mPd of
     Just x -> pure x
-    Nothing -> fail "No physical device with the required G/C/T queue families"
+    Nothing -> fail "No physical device with the required queue families"
 
   let
     prios = Queues 1.0 0.5 0.2
-    mkSpec target prio = QueueSpec prio (\i _ -> pure (i == target))
-    specs = mkSpec <$> qFams <*> prios
+    wanted = Pair ((,) <$> qFams <*> prios) (Compose (fmap (\(_, family) -> (family, 1.0)) <$> found))
+    mkSpec (target, prio) = QueueSpec prio (\i _ -> pure (i == target))
 
   -- Prefer 'assignQueues', which hands each slot its own queue for maximum
   -- parallelism. When the hardware can't supply that many distinct queues
   -- (e.g. a lone graphics+compute family exposing a single queue, as some
   -- mobile and translation-layer drivers do) fall back to sharing rather than
-  -- failing: the triple still works, just with serialized submission.
+  -- failing: every slot still works, just with serialized submission.
   (qInfos, getQs) <-
-    assignQueues phys specs >>= \case
+    assignQueues phys (mkSpec <$> wanted) >>= \case
       Just qs -> pure qs
-      Nothing -> shareQueues phys ((,) <$> qFams <*> prios)
+      Nothing -> shareQueues phys wanted
 
   dev <-
     allocateDeviceFromRequirements
-      extraReqs
+      (reqs <> concat [extra.requirements | Just (extra, _) <- toList found])
       []
       phys
       zero{Vk.queueCreateInfos = SomeStruct <$> qInfos}
-  qs <- liftIO (getQs dev)
-  pure (phys, dev, qs)
+  Pair queues (Compose extraQueues) <- liftIO (getQs dev)
+  pure (phys, dev, queues, extraQueues)
+  where
+    candidate phys =
+      discoverFamilies mSurface phys >>= \case
+        Nothing -> pure Nothing
+        Just (qFams, score) -> do
+          found <- traverse (\extra -> fmap (extra,) <$> findExtra phys extra) extras
+          let missing = or [extra.isRequired | (extra, Nothing) <- zip (toList extras) (toList found)]
+          pure $ if missing then Nothing else Just (qFams, found, score)
+
+-- | The first family for the queue, if the device supports everything else.
+findExtra :: (MonadIO m) => Vk.PhysicalDevice -> ExtraQueue -> m (Maybe QueueFamilyIndex)
+findExtra phys extra = do
+  (supported, _, _) <- checkDeviceRequirements extra.requirements [] phys zero
+  families <- Vk.getPhysicalDeviceQueueFamilyProperties phys
+  suitable <- liftIO $ filterM (extra.isSuitable phys) [QueueFamilyIndex (fromIntegral i) | i <- [0 .. V.length families - 1]]
+  pure $ supported *> listToMaybe suitable
 
 discoverFamilies
   :: (MonadIO m)
@@ -170,7 +223,7 @@ discoverFamilies mSurf phys = do
       pure (Just (Queues gp cp tf, score))
     _ -> pure Nothing
 
-{- | Robust fallback for 'allocateDevice' when 'assignQueues' can't give every
+{- | Robust fallback for 'allocateDeviceWith' when 'assignQueues' can't give every
 slot its own queue. Allocates as many distinct queues per family as the
 hardware exposes, then aliases the surplus slots onto them round-robin, so it
 always succeeds.
@@ -183,13 +236,13 @@ externally synchronize a shared queue themselves; see
 'Vulkan.Utils.QueueAssignment'.
 -}
 shareQueues
-  :: (MonadIO m)
+  :: (MonadIO m, Traversable f)
   => Vk.PhysicalDevice
-  -> Queues (QueueFamilyIndex, Float)
+  -> f (QueueFamilyIndex, Float)
   -- ^ The resolved family and queue priority for each slot.
   -> m
        ( V.Vector (Vk.DeviceQueueCreateInfo '[])
-       , Vk.Device -> IO (Queues (QueueFamilyIndex, Vk.Queue))
+       , Vk.Device -> IO (f (QueueFamilyIndex, Vk.Queue))
        )
 shareQueues phys famPrios = do
   capacities <- familyCapacities phys
@@ -205,7 +258,6 @@ shareQueues phys famPrios = do
       in
         (Map.insert fam (used + 1) counts, (fam, prio, idx))
 
-    slots :: Queues (QueueFamilyIndex, Float, Word32)
     slots = snd (mapAccumL step Map.empty famPrios)
 
     -- The highest requested priority wins for a queue shared by several slots.

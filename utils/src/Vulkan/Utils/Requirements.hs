@@ -311,9 +311,10 @@ makeDeviceCreateInfo allReqs baseCreateInfo =
 
     extensionNames :: [ByteString]
     extensionNames =
-      [ deviceExtensionName
-      | RequireDeviceExtension{deviceExtensionName} <- allReqs
-      ]
+      nubOrd
+        [ deviceExtensionName
+        | RequireDeviceExtension{deviceExtensionName} <- allReqs
+        ]
 
     newFeatures :: SomeStruct DeviceCreateInfo
     newFeatures =
