@@ -5,9 +5,7 @@ the barrier hooks it fires — record into, plus the batch of barriers those hoo
 have queued for the pass ('queueBarrier', emitted as one command by
 'flushBarriers' from the graph's 'FG.addPreExec point). 'recordingBackend' is
 the topology-agnostic 'FG.QueueBackend' that points the recorder at each pass's
-queue buffer; 'recordGraph' wraps the whole record step (fresh recorder, flush
-installed, run, close every buffer), leaving each driver to supply only its own
-submit policy.
+queue buffer. "Vulkan.Utils.FrameGraph.Driver" has the whole record step.
 
 Nothing here is resource-specific beyond the barrier payload types (one lane
 per kind): it is the execution seam any 'FG.Resource' adapter records through.
@@ -20,6 +18,8 @@ module Vulkan.Utils.FrameGraph.Recorder
   , clearChained
   , chainedNode
   , markChained
+  , usedImage
+  , usedBuffer
   , recorderHost
   , setRecorderFamilies
   , recorderFamily
@@ -36,19 +36,14 @@ module Vulkan.Utils.FrameGraph.Recorder
   , takeBarriers
   , recordingCommandBuffer
   , recordingBackend
-  , recordGraph
-  , recordGraphSyncs
   ) where
 
-import Control.Monad (unless, void, when)
+import Control.Monad (unless, when)
 import Control.Monad.IO.Class (MonadIO (..))
 import Data.Bits ((.&.), (.|.))
-import Data.Foldable (traverse_)
 import Data.IORef (IORef, atomicModifyIORef', modifyIORef', newIORef, readIORef, writeIORef)
 import Data.IntSet (IntSet)
 import Data.IntSet qualified as IntSet
-import Data.List.NonEmpty (NonEmpty)
-import Data.List.NonEmpty qualified as NE
 import Data.Vector qualified as V
 import Data.Word (Word32)
 
@@ -73,12 +68,22 @@ data Recorder = Recorder
   {- ^ Nodes whose dependency this pass already synchronized: a split-barrier
   event it waited on, or an ownership acquire it performed.
   -}
+  , used :: IORef Used
   , familyOf :: IORef (Maybe (FG.QueueId -> Word32))
   {- ^ The queue family behind each 'FG.QueueId' ('setRecorderFamilies');
   'Nothing' until a driver provides one, when distinct queues are
   conservatively treated as distinct families.
   -}
   }
+
+-- | The resources the current pass has already declared an access to.
+data Used = Used
+  { images :: [(Vk.Image, Vk.ImageSubresourceRange)]
+  , buffers :: [Vk.Buffer]
+  }
+
+nothingUsed :: Used
+nothingUsed = Used [] []
 
 -- | The barriers queued for the current pass, OR-ing the stage scopes.
 data Barriers = Barriers
@@ -100,6 +105,7 @@ newRecorder cb =
       <*> newIORef noBarriers
       <*> newIORef False
       <*> newIORef IntSet.empty
+      <*> newIORef nothingUsed
       <*> newIORef Nothing
 
 -- | Point the recorder at the queue's command buffer the next passes record into.
@@ -141,6 +147,20 @@ the full dependency, so the pass's own declared access must not re-place one.
 -}
 markChained :: (MonadIO m) => Recorder -> Int -> m ()
 markChained rec node = liftIO (modifyIORef' rec.chained (IntSet.insert node))
+
+{- | Note that the current pass uses an image, and tell whether it already did.
+
+The pass waits for its accesses one by one, and later passes have to wait for
+all of them. 'flushBarriers' starts over.
+-}
+usedImage :: (MonadIO m) => Recorder -> Vk.Image -> Vk.ImageSubresourceRange -> m Bool
+usedImage rec image range = liftIO $ atomicModifyIORef' rec.used \Used{images, buffers} ->
+  (Used{images = (image, range) : images, buffers}, (image, range) `elem` images)
+
+-- | 'usedImage' for a buffer.
+usedBuffer :: (MonadIO m) => Recorder -> Vk.Buffer -> m Bool
+usedBuffer rec buffer = liftIO $ atomicModifyIORef' rec.used \Used{images, buffers} ->
+  (Used{images, buffers = buffer : buffers}, buffer `elem` buffers)
 
 -- | The queue-family table an ownership transfer names its two sides from.
 setRecorderFamilies :: (MonadIO m) => Recorder -> (FG.QueueId -> Word32) -> m ()
@@ -201,7 +221,7 @@ that needs the command split to stay ordered.
 
 The batch is emitted by 'flushBarriers', which the graph must fire between
 the hooks and the exec callback (installed via 'FG.addPreExec by the image
-adapter's import and by 'recordGraph') — a driver whose resources queue
+adapter's import and by the drivers) — a driver whose resources queue
 through another path must install it itself, or the queued barriers are
 never recorded.
 -}
@@ -216,7 +236,7 @@ queueBarrier rec src dst barrier = do
   hosted <- liftIO (readIORef rec.host)
   unless hosted do
     Barriers{images} <- liftIO (readIORef rec.pending)
-    when (any (overlapping barrier) images) (flushBarriers rec)
+    when (any (overlapping barrier) images) (recordBarriers rec)
     liftIO $ modifyIORef' rec.pending \b ->
       b{srcStage = b.srcStage .|. src, dstStage = b.dstStage .|. dst, images = barrier : b.images}
 
@@ -232,7 +252,7 @@ queueBufferBarrier rec src dst barrier@(SomeStruct new) = do
   hosted <- liftIO (readIORef rec.host)
   unless hosted do
     Barriers{buffers} <- liftIO (readIORef rec.pending)
-    when (any (\(SomeStruct b) -> b.buffer == new.buffer) buffers) (flushBarriers rec)
+    when (any (\(SomeStruct b) -> b.buffer == new.buffer) buffers) (recordBarriers rec)
     liftIO $ modifyIORef' rec.pending \b ->
       b{srcStage = b.srcStage .|. src, dstStage = b.dstStage .|. dst, buffers = barrier : b.buffers}
 
@@ -261,14 +281,23 @@ suite's ownership-transfer group).
 takeBarriers :: (MonadIO m) => Recorder -> m Barriers
 takeBarriers rec = liftIO (atomicModifyIORef' rec.pending \b -> (noBarriers, b))
 
+{- | Record the pending batch and end the declarations it belongs to.
+
+Runs between a pass's hooks and its body, and again after the release hooks.
+-}
+flushBarriers :: (MonadIO m) => Recorder -> m ()
+flushBarriers rec = do
+  recordBarriers rec
+  liftIO (writeIORef rec.used nothingUsed)
+
 {- | Record the pending batch as one @vkCmdPipelineBarrier@ into the current
 buffer and clear it; a no-op when nothing is queued.
 
 The stage masks are the OR of every queued barrier's — a slightly wider (never
 weaker) dependency than per-barrier commands, the price of batching.
 -}
-flushBarriers :: (MonadIO m) => Recorder -> m ()
-flushBarriers rec = liftIO do
+recordBarriers :: (MonadIO m) => Recorder -> m ()
+recordBarriers rec = liftIO do
   -- Peek before draining: this runs once per import per pass, nearly always
   -- on an empty batch, so the empty case must stay a plain read.
   peeked <- readIORef rec.pending
@@ -292,7 +321,8 @@ points the 'Recorder' at the right buffer before each pass. The rest of a
 schedule — timeline waits/signals, split-barrier events, queue-family ownership
 — is the caller's to realise from 'FG.PassSync' / 'FG.snapshot' around it. On a
 single-queue schedule @cbFor = const theOnlyBuffer@ and it degenerates to
-recording everything into one buffer.
+recording everything into one buffer. With several queues, order the schedule
+first ("Vulkan.Utils.FrameGraph.Fanout").
 -}
 recordingBackend :: Recorder -> (FG.QueueId -> Vk.CommandBuffer) -> FG.QueueBackend
 recordingBackend recorder cbFor =
@@ -305,50 +335,3 @@ recordingBackend recorder cbFor =
     , FG.invoke = \_ body -> body
     , FG.completed = pure []
     }
-
-{- | Record a compiled graph into the given per-queue command buffers: point a
-fresh recorder at the first buffer, install the 'flushBarriers' flush, drive
-'FG.executeQueued' (routing each pass to @cbFor@), then end every buffer. The
-caller supplies only the submit that follows.
-
-Runs without a 'FG.RecycleQueue': import-only adapters never retire a
-resource, so there is nothing to reclaim (allocate transients in the frame's own
-resource scope instead). The first buffer is the primary the recorder starts on;
-all buffers are ended.
--}
-recordGraph
-  :: (MonadIO m)
-  => (FG.QueueId -> Vk.CommandBuffer)
-  -> NonEmpty Vk.CommandBuffer
-  -> FG.FrameGraph Recorder ()
-  -> m ()
-recordGraph cbFor buffers graph = void (recordGraphSyncs cbFor buffers graph)
-
-{- | 'recordGraph', handing back each executed pass's 'FG.PassSync'.
-
-In execution order, for a caller deriving its submits from the schedule
-(see "Vulkan.Utils.FrameGraph.Driver" for the packaged one).
--}
-recordGraphSyncs
-  :: (MonadIO m)
-  => (FG.QueueId -> Vk.CommandBuffer)
-  -> NonEmpty Vk.CommandBuffer
-  -> FG.FrameGraph Recorder ()
-  -> m [FG.PassSync]
-recordGraphSyncs cbFor buffers graph = do
-  recorder <- newRecorder (NE.head buffers)
-  syncs <- liftIO (newIORef [])
-  FG.addPreExec graph flushBarriers
-  -- The release hooks queue producer-side barriers after the pass body.
-  FG.addPostExec graph flushBarriers
-  let
-    routing = recordingBackend recorder cbFor
-    collecting =
-      routing
-        { FG.beforePass = \psync -> do
-            modifyIORef' syncs (psync :)
-            routing.beforePass psync
-        }
-  FG.executeQueued graph collecting Nothing recorder ()
-  traverse_ Vk.endCommandBuffer buffers
-  liftIO (reverse <$> readIORef syncs)

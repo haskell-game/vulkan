@@ -8,6 +8,7 @@ github: haskell-game/vulkan
 license-file: LICENSE
 extra-source-files:
 - README.md
+- changelog.md
 - package.yaml
 
 library:
@@ -50,6 +51,7 @@ tests:
     dependencies:
     - base
     - containers
+    - text
     - vector
     - vulkan
     - vulkan-utils-framegraph

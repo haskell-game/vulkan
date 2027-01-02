@@ -33,7 +33,8 @@ Cross-queue hand-offs of an @EXCLUSIVE@ resource are realised as queue-family
 ownership transfers: the adapters' release and acquire hooks emit the matching
 barrier pair, naming the families from this driver's 'QueueSlot's. A
 @CONCURRENT@ resource ('sharedAcrossQueues') owns nothing and rides the
-semaphore alone.
+semaphore alone. Consumers of one version that need it in different layouts or
+families take turns ("Vulkan.Utils.FrameGraph.Fanout").
 
 Each queue's pass stream is cut into segments at wait boundaries
 ('planSegments'), one submit per segment, so mid-stream cross-queue
@@ -42,6 +43,8 @@ instead of deadlocking.
 -}
 module Vulkan.Utils.FrameGraph.Driver
   ( submitGraphQueued
+  , recordGraph
+  , recordGraphSyncs
   , SubmitConfig (..)
   , QueueSlot (..)
   , submitConfig
@@ -60,10 +63,11 @@ import Data.Coerce (coerce)
 import Data.Foldable (foldl', for_, toList, traverse_)
 import Data.IORef (atomicModifyIORef', modifyIORef', newIORef, readIORef)
 import Data.List (partition)
+import Data.List.NonEmpty (NonEmpty)
 import Data.List.NonEmpty qualified as NE
 import Data.Map.Strict (Map)
 import Data.Map.Strict qualified as Map
-import Data.Maybe (mapMaybe)
+import Data.Maybe (fromMaybe, mapMaybe)
 import Data.Sequence qualified as Seq
 import Data.Set qualified as Set
 import Data.Traversable (for)
@@ -84,8 +88,9 @@ import Vulkan.Core13.Promoted_From_VK_KHR_synchronization2 qualified as CommandB
 import Vulkan.Core13.Promoted_From_VK_KHR_synchronization2 qualified as SemaphoreSubmitInfo (SemaphoreSubmitInfo (..))
 import Vulkan.Utils.Frame (Frame (..), SubmitExtras (..), allocatePrimary, allocateTimelineSemaphore, frameSubmitExtras, noExtras)
 import Vulkan.Utils.FrameGraph.Buffer qualified as Buffer
+import Vulkan.Utils.FrameGraph.Fanout qualified as Fanout
 import Vulkan.Utils.FrameGraph.Image qualified as Image
-import Vulkan.Utils.FrameGraph.Recorder (Recorder, clearChained, flushBarriers, newRecorder, setRecorder, setRecorderFamilies, setRecorderHost)
+import Vulkan.Utils.FrameGraph.Recorder (Recorder, clearChained, flushBarriers, newRecorder, recordingBackend, setRecorder, setRecorderFamilies, setRecorderHost)
 import Vulkan.Zero (zero)
 
 {- | One queue's completion handle.
@@ -208,6 +213,12 @@ submitGraphQueued graph config = do
     queueTable = config.queues
     hostQueue = config.hostQueue
     extras = config.extras
+    -- The host queue is not a family and owns nothing.
+    familyOf q
+      | Just q == hostQueue = Nothing
+      -- GHC 9.2 can't parse ".family" (special identifier)
+      | otherwise = let QueueSlot{family} = queueTable q in Just family
+  Fanout.order familyOf graph
   snap <- FG.snapshot graph
   let
     syncs = mapMaybe (.sync) snap.passes
@@ -251,12 +262,8 @@ submitGraphQueued graph config = do
         done = deviceDone <> hostDone
 
       recorder <- newRecorder (NE.head buffers)
-      -- The families an ownership transfer names its two sides from; the host
-      -- queue is not a family and owns nothing.
-      setRecorderFamilies recorder \q ->
-        if Just q == hostQueue then Vk.QUEUE_FAMILY_IGNORED else
-          -- GHC 9.2 can't parse ".family" (special identifier)
-          let QueueSlot{family} = queueTable q in family
+      -- The families an ownership transfer names its two sides from.
+      setRecorderFamilies recorder (fromMaybe Vk.QUEUE_FAMILY_IGNORED . familyOf)
       deferredRef <- liftIO (newIORef [])
       FG.addPreExec graph flushBarriers
       -- The release hooks queue producer-side barriers after the pass body.
@@ -316,21 +323,69 @@ submitGraphQueued graph config = do
       liftIO do
         deferred <- reverse <$> readIORef deferredRef
         let hostTail = for_ deferred \(psync, body) -> do
-              unless (null psync.waits) $
-                void $
-                  waitSemaphoresSafe
-                    dev
-                    zero
-                      { SemaphoreWaitInfo.semaphores = V.fromList [timelineOf w.queue | w <- psync.waits]
-                      , SemaphoreWaitInfo.values = V.fromList [w.value | w <- psync.waits]
-                      }
-                    maxBound
+              unless (null psync.waits)
+                $ void
+                $ waitSemaphoresSafe
+                  dev
+                  zero
+                    { SemaphoreWaitInfo.semaphores = V.fromList [timelineOf w.queue | w <- psync.waits]
+                    , SemaphoreWaitInfo.values = V.fromList [w.value | w <- psync.waits]
+                    }
+                  maxBound
               body
               signalSemaphore dev zero{SemaphoreSignalInfo.semaphore = timelineOf psync.queue, SemaphoreSignalInfo.value = psync.signal}
         case config.deferHost of
           Nothing -> hostTail
           Just runner -> unless (null deferred) (runner hostTail)
       pure done
+
+{- | Record a compiled graph into the given per-queue command buffers: point a
+fresh recorder at the first buffer, install the 'flushBarriers' flush, drive
+'FG.executeQueued' (routing each pass to @cbFor@), then end every buffer. The
+caller supplies only the submit that follows.
+
+Runs without a 'FG.RecycleQueue': import-only adapters never retire a
+resource, so there is nothing to reclaim (allocate transients in the frame's own
+resource scope instead). The first buffer is the primary the recorder starts on;
+all buffers are ended.
+-}
+recordGraph
+  :: (MonadIO m)
+  => (FG.QueueId -> Vk.CommandBuffer)
+  -> NonEmpty Vk.CommandBuffer
+  -> FG.FrameGraph Recorder ()
+  -> m ()
+recordGraph cbFor buffers graph = void (recordGraphSyncs cbFor buffers graph)
+
+{- | 'recordGraph', handing back each executed pass's 'FG.PassSync'.
+
+In execution order, for a caller deriving its submits from the schedule
+('submitGraphQueued' is the packaged one).
+-}
+recordGraphSyncs
+  :: (MonadIO m)
+  => (FG.QueueId -> Vk.CommandBuffer)
+  -> NonEmpty Vk.CommandBuffer
+  -> FG.FrameGraph Recorder ()
+  -> m [FG.PassSync]
+recordGraphSyncs cbFor buffers graph = do
+  Fanout.order (const Nothing) graph
+  recorder <- newRecorder (NE.head buffers)
+  syncs <- liftIO (newIORef [])
+  FG.addPreExec graph flushBarriers
+  -- The release hooks queue producer-side barriers after the pass body.
+  FG.addPostExec graph flushBarriers
+  let
+    routing = recordingBackend recorder cbFor
+    collecting =
+      routing
+        { FG.beforePass = \psync -> do
+            modifyIORef' syncs (psync :)
+            routing.beforePass psync
+        }
+  FG.executeQueued graph collecting Nothing recorder ()
+  traverse_ Vk.endCommandBuffer buffers
+  liftIO (reverse <$> readIORef syncs)
 
 {- | One planned submit: a contiguous run of one queue's passes whose
 cross-queue waits all hoist to its front.

@@ -36,6 +36,7 @@ module Vulkan.Utils.FrameGraph.Image
   , undefinedState
   , Usage (..)
   , usageState
+  , usageWrites
   , transitionImageTo
   , transitionImagesTo
   , queueTransition
@@ -48,7 +49,7 @@ import Control.Monad (filterM, foldM, unless, when)
 import Control.Monad.IO.Class (MonadIO (..))
 import Data.Bits ((.&.), (.|.))
 import Data.Foldable (traverse_)
-import Data.IORef (IORef, atomicModifyIORef', mkWeakIORef, newIORef, readIORef, writeIORef)
+import Data.IORef (IORef, atomicModifyIORef', mkWeakIORef, modifyIORef', newIORef, readIORef, writeIORef)
 import Data.Map.Strict (Map)
 import Data.Map.Strict qualified as Map
 import Data.Maybe (fromMaybe, isJust, isNothing)
@@ -63,7 +64,7 @@ import System.Mem.Weak (Weak, deRefWeak)
 import Fragr qualified as FG
 import Vulkan.CStruct.Extends (SomeStruct (..))
 import Vulkan.Core10 qualified as Vk
-import Vulkan.Utils.FrameGraph.Recorder (Accessor (..), Recorder, TransferSide (..), chainedNode, flushBarriers, markChained, overlappingRanges, queueBarrier, recorderFamily, recorderHost, recorderQueue, recorderSameFamily)
+import Vulkan.Utils.FrameGraph.Recorder (Accessor (..), Recorder, TransferSide (..), chainedNode, flushBarriers, markChained, overlappingRanges, queueBarrier, recorderFamily, recorderHost, recorderQueue, recorderSameFamily, usedImage)
 import Vulkan.Zero (zero)
 
 {- | An image, or an arbitrary @(mip × array-layer)@ slice of it, whose
@@ -85,15 +86,19 @@ data ManagedImage = ManagedImage
   , stateRef :: IORef ImageState
   , queueRef :: IORef (Maybe FG.QueueId)
   -- ^ The device queue that last accessed it; 'Nothing' until one has.
+  , othersRef :: IORef (Map FG.QueueId ImageState)
+  {- ^ The last access on every other queue since the last write or layout
+  change. An access synchronizes with the one on its own queue, and the
+  schedule's semaphores cover the rest.
+  -}
   , releasedRef :: IORef (Maybe ImageState)
   {- ^ The state a pending ownership release saw, so the acquiring half can
   build the barrier that matches it exactly.
   -}
   , shared :: Bool
   {- ^ The allocation is @SHARING_MODE_CONCURRENT@ across the families the
-  graph uses it on ('sharedAcrossQueues'). An unmarked resource accessed
-  across queues is fatal: no ownership transfer is emitted, so its contents
-  would be undefined on the new family.
+  graph uses it on ('sharedAcrossQueues'). Otherwise the graph transfers its
+  ownership between families, and a read it can't do that for is fatal.
   -}
   , info :: Text
   {- ^ Human-readable summary (format/extent, see 'imageInfo') shown by
@@ -128,8 +133,9 @@ newManaged reg image range = liftIO do
   stateRef <- newIORef undefinedState
   registerSlice reg image range stateRef
   queueRef <- newIORef Nothing
+  othersRef <- newIORef Map.empty
   releasedRef <- newIORef Nothing
-  pure ManagedImage{releasedRef, image, range, stateRef, queueRef, shared = False, info = ""}
+  pure ManagedImage{othersRef, releasedRef, image, range, stateRef, queueRef, shared = False, info = ""}
 
 {- | A registry of live wrappers per image, enforcing the non-overlap
 contract at wrap time ('registerSlice').
@@ -421,10 +427,24 @@ queueTransition rec node mi usage = do
   chained0 <- chainedNode rec node
   hosted <- recorderHost rec
   sameFamily <- recorderSameFamily rec
-  nextTransition (if hosted then HostAccess else DeviceQueue queue) sameFamily chained0 mi usage >>= traverse_ \(srcStage, dstStage, barrier) ->
-    queueBarrier rec srcStage dstStage barrier
+  -- The release already moved the image for a host read. Host hooks run after
+  -- the whole recording, so the tracked state is not theirs to change.
+  unless (hosted && not (usageWrites usage)) do
+    earlier <- liftIO (readIORef mi.stateRef)
+    again <- usedImage rec mi.image mi.range
+    nextTransition (if hosted then HostAccess else DeviceQueue queue) sameFamily chained0 mi usage >>= traverse_ \(srcStage, dstStage, barrier) ->
+      queueBarrier rec srcStage dstStage barrier
+    when again $
+      liftIO (modifyIORef' mi.stateRef (alongside earlier))
+
+-- | The state after a pass used the image in two ways at once.
+alongside :: ImageState -> ImageState -> ImageState
+alongside earlier later = later{stage = earlier.stage .|. later.stage, access = earlier.access .|. later.access}
 
 {- | The producer- and consumer-side halves of a cross-queue hand-off.
+
+A release to the releasing queue itself is that queue's own next access,
+synchronized early ("Vulkan.Utils.FrameGraph.Fanout").
 
 On a @CONCURRENT@ image ('sharedAcrossQueues') the release half carries the
 layout transition producer-side — its source scope stays on a queue that
@@ -439,7 +459,7 @@ state, and it marks the node chained so the consumer's own declared access
 does not place a second barrier on top of it.
 
 Same-family queues own nothing to transfer: the release still moves the
-layout, the acquire still just advances the tracking.
+layout, and the acquire records nothing.
 
 A hand-off to the host is neither: the release carries the full dependency
 (a semaphore signal makes device writes available to the device domain
@@ -454,6 +474,7 @@ transferOwnership side rec node peer mi usage = do
   peerFamily <- recorderFamily rec peer
   cur <- liftIO (readIORef mi.stateRef)
   released <- liftIO (readIORef mi.releasedRef)
+  others <- liftIO (readIORef mi.othersRef)
   let
     next = usageState usage
     -- The producer is the release's queue and the acquire's peer.
@@ -470,7 +491,11 @@ transferOwnership side rec node peer mi usage = do
         && dstFamily /= Vk.QUEUE_FAMILY_IGNORED
     -- The consumer is the host: only the release's barrier can make the
     -- device's writes visible to it (the schedule's timeline wait cannot).
-    toHost = next.stage .&. Vk.PIPELINE_STAGE_HOST_BIT /= zero
+    toHost = onHost next
+    stillReading
+      | cur.layout /= next.layout = Map.empty
+      | owned = Map.filter onHost others
+      | otherwise = others
     -- Both halves describe the same barrier, so the acquire builds its own
     -- from the state the release saw.
     from = case side of
@@ -498,13 +523,19 @@ transferOwnership side rec node peer mi usage = do
       Release -> (from.stage, if toHost then next.stage else Vk.PIPELINE_STAGE_BOTTOM_OF_PIPE_BIT)
       Acquire -> (Vk.PIPELINE_STAGE_TOP_OF_PIPE_BIT, next.stage)
   case side of
-    Release -> do
-      -- The release performs the layout transition (its barrier executes on
-      -- the producer's queue), so the tracked state advances with it.
-      when (owned || toHost || cur /= next) do
-        queueBarrier rec srcStage dstStage barrier
-        liftIO (writeIORef mi.stateRef next)
-      liftIO (writeIORef mi.releasedRef (Just cur))
+    Release
+      | peer == queue -> queueTransition rec node mi usage
+      | otherwise -> do
+          -- The release performs the layout transition (its barrier executes on
+          -- the producer's queue), so the tracked state advances with it. Nothing
+          -- on this queue is ordered after it, which makes it the peer's access.
+          when (owned || toHost || cur.layout /= next.layout) do
+            queueBarrier rec srcStage dstStage barrier
+            liftIO do
+              writeIORef mi.stateRef next
+              writeIORef mi.othersRef (if toHost then Map.insert peer next stillReading else stillReading)
+              unless toHost $ writeIORef mi.queueRef (Just peer)
+          liftIO (writeIORef mi.releasedRef (Just cur))
     Acquire -> do
       -- An owned acquire without its armed release half would record an
       -- unmatched barrier from a guessed state: a schedule bug, not a
@@ -515,20 +546,19 @@ transferOwnership side rec node peer mi usage = do
               <> show mi.info
               <> " without a pending release; the schedule must pair the halves"
           )
-      when owned $ queueBarrier rec srcStage dstStage barrier
-      liftIO do
-        -- The host is not a device queue: recording it as the last one would
-        -- make the next device access look cross-queue (cf. 'nextTransition'),
-        -- and its release already advanced the state (the @toHost@ arm) — the
-        -- driver defers host passes, so a late write here would rewind the
-        -- device-side tracking.
-        unless hosted do
+      -- A melted acquire (host, shared, same family) leaves the tracking to the
+      -- access itself, and the slot to a pending owned one.
+      when owned do
+        queueBarrier rec srcStage dstStage barrier
+        liftIO do
           writeIORef mi.stateRef next
+          writeIORef mi.othersRef stillReading
           writeIORef mi.queueRef (Just queue)
-        -- Only the owned half consumed the hand-off; a melted acquire (host,
-        -- shared, same family) must leave the slot for a pending owned one.
-        when owned $ writeIORef mi.releasedRef Nothing
+          writeIORef mi.releasedRef Nothing
       markChained rec node
+
+onHost :: ImageState -> Bool
+onHost s = s.stage .&. Vk.PIPELINE_STAGE_HOST_BIT /= zero
 
 {- | Diff the tracked state against the 'Usage''s target and advance it.
 
@@ -549,6 +579,7 @@ nextTransition
 nextTransition accessor sameFamily marked mi usage = liftIO do
   cur <- readIORef mi.stateRef
   lastQueue <- readIORef mi.queueRef
+  others <- readIORef mi.othersRef
   let
     next = usageState usage
     -- A first access owns nothing yet, and the host is not a queue family (its
@@ -558,20 +589,30 @@ nextTransition accessor sameFamily marked mi usage = liftIO do
       (DeviceQueue q, Just prev) -> q /= prev
       _ -> False
     crossFamily =
-      crossQueue && case (accessor, lastQueue) of
+      crossQueue && not marked && case (accessor, lastQueue) of
         (DeviceQueue q, Just prev) -> not (sameFamily q prev)
         _ -> False
-    -- A cross-queue hop rides the driver's semaphore even within one family.
-    chained = crossQueue || marked
+    -- What this queue itself has to wait for. Other queues' accesses are
+    -- ordered by the semaphore, whose wait names this access's stage.
+    local = case accessor of
+      DeviceQueue q | crossQueue -> Map.lookup q others
+      _ -> Just cur
     -- Crossing to a new family without a transfer: the contents are undefined
     -- there, so the access acquires by discarding them (it writes — the guard
     -- below rejects a read).
     discards = crossFamily && not mi.shared
-    srcStage = if chained then next.stage else cur.stage
-    srcAccess = if chained then zero else cur.access
-    -- Semaphore/event-ordered same-state accesses need no barrier of their
-    -- own; unchained writes need one even with the state unchanged.
-    needed = cur /= next || (usageWrites usage && not chained)
+    relaid = discards || cur.layout /= next.layout
+    exclusive = relaid || usageWrites usage
+    -- Chain to whatever a semaphore or an acquire orders this access after:
+    -- accesses on other queues, and a host read the timeline waited out.
+    chained = marked || (exclusive && (crossQueue || not (Map.null others))) || maybe False onHost local
+    srcStage = case local of
+      Nothing -> next.stage
+      Just l -> if chained then l.stage .|. next.stage else l.stage
+    srcAccess = maybe zero (.access) local
+    -- A first access on this queue is the semaphore's to synchronize, and a
+    -- repeated one needs a barrier only if it writes.
+    needed = relaid || maybe False (\l -> l /= next || (usageWrites usage && not marked)) local
   -- An unshared (EXCLUSIVE) resource reaching another family without an
   -- ownership transfer ('transferOwnership') has undefined contents there. A
   -- write that does not read them is still fine — it acquires by discarding
@@ -584,12 +625,15 @@ nextTransition accessor sameFamily marked mi usage = liftIO do
           <> "marked 'sharedAcrossQueues' (CONCURRENT), or written by a pass the graph "
           <> "can transfer ownership from"
       )
+  writeIORef mi.stateRef next
   case accessor of
-    DeviceQueue q -> writeIORef mi.queueRef (Just q)
+    DeviceQueue q -> do
+      writeIORef mi.othersRef $
+        if exclusive then Map.empty else Map.delete q (maybe id (`Map.insert` cur) lastQueue others)
+      writeIORef mi.queueRef (Just q)
     HostAccess -> pure ()
   if needed
-    then do
-      writeIORef mi.stateRef next
+    then
       pure $
         Just
           ( srcStage
