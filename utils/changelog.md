@@ -2,6 +2,8 @@
 
 ## WIP
 
+## [0.5.12.0] - 2027-01-02
+
 - Require `vulkan-3.28`, which only has `KHR` and `EXT` extensions.
   `Vulkan.Utils.FromGL.internalFormat` returns `Nothing` for PVRTC formats,
   because they need `VK_IMG_format_pvrtc`.

@@ -5,7 +5,7 @@ cabal-version: 2.2
 -- see: https://github.com/sol/hpack
 
 name:           vulkan-utils
-version:        0.5.11.0
+version:        0.5.12.0
 synopsis:       Utils for the vulkan package
 homepage:       https://github.com/haskell-game/vulkan#readme
 bug-reports:    https://github.com/haskell-game/vulkan/issues

@@ -2,6 +2,8 @@
 
 ## WIP
 
+## [0.2.0.0] - 2027-01-02
+
 - Fix missing synchronization when several queues use one version of a resource.
   All of these could race before.
   - Readers that need an image in different layouts take turns. Readers that share

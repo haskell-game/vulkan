@@ -1,5 +1,5 @@
 name: VulkanMemoryAllocator
-version: "0.11.1.0"
+version: "0.12.0.0"
 synopsis: Bindings to the VulkanMemoryAllocator library
 category: Graphics
 maintainer: Ellie Hermaszewska <live.long.and.prosper@monoid.al>

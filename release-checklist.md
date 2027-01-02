@@ -20,8 +20,8 @@
   - Bump version bounds of `vulkan` dependency in `vulkan-video`
   - Bump version bounds of `vulkan` dependency in `VulkanMemoryAllocator`
   - Bump version bounds of `vulkan` dependency in `utils`
-  - Bump version bounds of `vulkan` dependency in `utils-framegraph`
-  - Bump version bounds of `vulkan` and `vulkan-video` dependencies in `video-utils`
+  - Bump version bounds of `vulkan` and `vulkan-utils` dependencies in `utils-framegraph`
+  - Bump version bounds of all dependencies from this repository in `video-utils`
   - Bump version bounds of `vulkan` dependency in `openxr`
 - Run hpack in
   - `.`
