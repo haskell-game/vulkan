@@ -45,10 +45,10 @@ import Vulkan.Utils.SpirV.TH (reflectShaderTypesBytes)
 import qualified Vulkan.Video.Utils.Session as Session
 import Vulkan.Zero (zero)
 
-import Decoder (Target (..))
-import H264 (Color (..))
-import Reel (Reel (..), codedExtent, visibleExtent)
 import qualified Tv.Shader as Shader
+import Video.Decoder (Target (..))
+import Video.H264 (Color (..))
+import Video.Reel (Reel (..), codedExtent, visibleExtent)
 
 reflectShaderTypesBytes Shader.fragCode
 

@@ -6,7 +6,7 @@
 Some devices decode right into the reference image. Others need the output to be
 a separate image.
 -}
-module Decoder
+module Video.Decoder
   ( Decoder (..)
   , Target (..)
   , allocateDecoder
@@ -37,7 +37,7 @@ import qualified Vulkan.Video.Utils.Session as Session
 import Vulkan.Zero (zero)
 import qualified VulkanMemoryAllocator as VMA
 
-import Reel (Picture (..), Reel (..), Reference (..), codedExtent)
+import Video.Reel (Picture (..), Reel (..), Reference (..), codedExtent)
 
 data Decoder = Decoder
   { session :: Vk.VideoSessionKHR

@@ -1,29 +1,20 @@
 {-# LANGUAGE OverloadedLists #-}
 {-# LANGUAGE OverloadedRecordDot #-}
 
-{-| Plays the H.264 video of an MP4 file on a tiny TV set.
-
-"Mp4" and "H264" read the file, "Reel" plans what to decode and when, "Decoder"
-decodes it with @vulkan-video@, and "Tv" draws it.
-
-What the window shows can be recorded. "Offline" makes a recording without the
-window.
--}
-module Main where
+-- | Plays the reel in a window, in real time.
+module Windowed
+  ( play
+  ) where
 
 import Blit (blitToPresent)
 import Control.Monad (forM, forM_)
 import Control.Monad.IO.Class (liftIO)
 import Control.Monad.Trans.Resource (ReleaseKey, ResourceT, register, runResourceT)
-import qualified Data.ByteString as B
 import Data.IORef (IORef, modifyIORef', newIORef, readIORef)
-import Data.List (isPrefixOf)
 import qualified Data.Vector as V
 import GHC.Clock (getMonotonicTime)
 import PingPong (PingPong)
 import qualified PingPong
-import System.Environment (getArgs)
-import System.Exit (die)
 import qualified Vulkan.Core10 as Vk
 import Vulkan.Extensions.VK_KHR_surface (SurfaceFormatKHR (..))
 import Vulkan.Utils.Barrier (transitionColorAttachment, transitionPresent)
@@ -40,28 +31,12 @@ import Vulkan.Zero (zero)
 import qualified VulkanMemoryAllocator as VMA
 import WindowedBoot (WindowedConfig (..), withWindowedVkExtra)
 
-import Canvas (Canvas (..))
-import qualified Canvas
-import qualified Mp4
-import qualified Offline
 import Player (Coding (..), Player (..))
 import qualified Player
-import Reel (Picture (..), Reel, Reference (..))
-import qualified Reel
 import qualified Tv
-
-main :: IO ()
-main =
-  getArgs >>= \case
-    [path] -> play Nothing =<< load path
-    [path, "--live", copy] | copy /= path -> play (Just copy) =<< load path
-    [path, copy] | copy /= path, not ("-" `isPrefixOf` copy) -> Offline.render copy =<< load path
-    _ -> die "usage: tiny-tv FILE.mp4 [[--live] RECORDING.mp4]"
-
-load :: FilePath -> IO Reel
-load path = do
-  file <- B.readFile path
-  either die pure (Mp4.parse file >>= Reel.fromMovie)
+import Tv.Canvas (Canvas (..))
+import qualified Tv.Canvas as Canvas
+import Video.Reel (Picture (..), Reel, Reference (..))
 
 -- | Show the TV in a window, and record it to the file if there is one.
 play :: Maybe FilePath -> Reel -> IO ()

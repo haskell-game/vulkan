@@ -111,9 +111,9 @@ executables:
     - pl-synth
     - openal-ffi
 
-  tiny-tv:
+  vk-tv:
     main: Main.hs
-    source-dirs: tiny-tv
+    source-dirs: vk-tv
     dependencies:
     - VulkanMemoryAllocator
     - base <5

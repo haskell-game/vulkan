@@ -3,7 +3,7 @@
 
 {-| The TV with a reel in it.
 
-"Decoder" decodes the pictures of the "Reel" as their time comes, and "Tv" draws
+"Video.Decoder" decodes the pictures of the "Video.Reel" as their time comes, and "Tv" draws
 the one to show. Where the time comes from and where the room is drawn is up to
 the caller.
 -}
@@ -39,19 +39,19 @@ import Vulkan.Utils.VulkanContext (VulkanContext (..))
 import Vulkan.Video.Utils.Queues (decodeH264, encodeH264)
 import qualified VulkanMemoryAllocator as VMA
 
-import Canvas (Canvas (..))
-import qualified Canvas
-import Decoder (Decoder (..))
-import qualified Decoder
-import Reel (Picture (..), Playhead, Reel, Reference (..))
-import qualified Reel
-import Relay (Relay)
-import qualified Relay
 import Tv (Tv)
 import qualified Tv
+import Tv.Canvas (Canvas (..))
+import qualified Tv.Canvas as Canvas
+import Video.Decoder (Decoder (..))
+import qualified Video.Decoder as Decoder
+import Video.Reel (Picture (..), Playhead, Reel, Reference (..))
+import qualified Video.Reel as Reel
+import Video.Relay (Relay)
+import qualified Video.Relay as Relay
 
 appName :: Text
-appName = "Tiny TV"
+appName = "Vulkan TV"
 
 -- | The size of the recording, and of the window at first.
 frameSize :: Vk.Extent2D

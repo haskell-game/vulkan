@@ -74,12 +74,12 @@ the window doesn't.
 There is no sound in the file. The video stays in sync with the tune, which can
 be added later.
 
-### `tiny-tv`
+### `vk-tv`
 
 Plays a video on a tiny TV set. The GPU decodes it, using the `vulkan-video` package.
 
 ```bash
-stack run tiny-tv -- video.mp4
+stack run vk-tv -- video.mp4
 ```
 
 It takes MP4 files with progressive 8-bit 4:2:0 H.264 video, which is what
@@ -89,8 +89,8 @@ The set can be recorded too, either one pass of the video without a window or
 for as long as the window is open. The recording can go back on the TV.
 
 ```bash
-stack run tiny-tv -- video.mp4 recording.mp4
-stack run tiny-tv -- video.mp4 --live recording.mp4
+stack run vk-tv -- video.mp4 recording.mp4
+stack run vk-tv -- video.mp4 --live recording.mp4
 ```
 
 ### `visibility-buffer`

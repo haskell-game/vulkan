@@ -7,7 +7,7 @@ A picture can be on the screen and a reference for the next one at the same
 time, but these uses need different image layouts. Each submission waits for the
 one before it, on whichever queue that was.
 -}
-module Relay
+module Video.Relay
   ( Relay
   , allocateRelay
   , submit

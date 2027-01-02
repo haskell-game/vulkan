@@ -6,7 +6,7 @@
 The TV is drawn in linear light, but a recording takes the colors as they are
 shown. Two views of the same image convert between them.
 -}
-module Canvas
+module Tv.Canvas
   ( Canvas (..)
   , format
   , allocateCanvases
