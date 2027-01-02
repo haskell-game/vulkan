@@ -1,47 +1,55 @@
 # vulkan-utils-framegraph
 
-Vulkan adapter for the [`fragr`](https://gitlab.com/dpwiz/fragr) frame graph:
-resource types whose `preRead` / `preWrite` hooks place `cmdPipelineBarrier`
-image transitions automatically, so passes declare *what* they access and the
-graph records the barriers.
-
-`Vulkan.Utils.FrameGraph.Image` provides `ManagedImage` — an image plus a
-tracked `ImageState` (layout, stage, access). Declare an access with a `Usage`
-(encoded into `Fragr.Flags` via `usageFlags`); the hook diffs the tracked
-state against the usage's target and emits the transition, then updates the
-tracked state.
+Vulkan adapter for the [`fragr`](https://gitlab.com/dpwiz/fragr) frame graph.
+Passes declare how they use images and buffers. The graph records the barriers,
+splits the work between queues and submits it.
 
 ```haskell
 import Fragr qualified as FG
-import Vulkan.Utils.FrameGraph.Image (ImageDesc (..), Usage (..), newManagedImage, usageFlags)
+import Vulkan.Utils.FrameGraph.Driver (frameSubmitConfig, submitGraphQueued)
+import Vulkan.Utils.FrameGraph.Image (Usage (..), importManagedImage, newManagedImage, newSliceRegistry)
+import Vulkan.Utils.FrameGraph.Recorder (recordingCommandBuffer)
 
-offscreen <- newManagedImage image Vk.IMAGE_ASPECT_COLOR_BIT
-h <- FG.importResource g "offscreen" (ImageDesc "offscreen") offscreen
-h' <- -- in a pass setup: FG.writeWith h (usageFlags ColorAttachment)
-      -- a later pass: FG.readWith h' (usageFlags SampledFragment)
+-- once
+registry <- newSliceRegistry
+scene <- newManagedImage registry image Vk.IMAGE_ASPECT_COLOR_BIT
+
+-- every frame
+graph <- FG.newFrameGraph
+sceneH <- importManagedImage graph "scene" scene
+drawn <- FG.addPass graph "draw" (FG.writeWith sceneH ColorAttachment) \_ -> do
+  cb <- recordingCommandBuffer
+  drawScene cb
+FG.addPass graph "measure" (FG.setQueue async *> FG.readWith drawn (Sampled Vk.PIPELINE_STAGE_COMPUTE_SHADER_BIT) *> FG.setSideEffect) \_ -> do
+  cb <- recordingCommandBuffer
+  dispatchMeasure cb
+FG.compileWith [(FG.defaultQueue, FG.FamilyId 0), (async, FG.FamilyId 1)] graph
+submitGraphQueued graph (frameSubmitConfig device frame imageIndex queues)
 ```
 
-`Ctx ManagedImage` is the `CommandBuffer` the barriers record into; run the
-graph with `FG.execute g cmdBuffer ()`.
+## Modules
+
+- `Image` and `Buffer` wrap a resource together with its tracked state.
+- `Driver` records a compiled graph and submits it to one or more queues.
+- `Swapchain` brings in the presentable image.
+- `Aliasing` finds resources that can share memory.
+- `Fanout` and `Recorder` are the parts for writing your own driver.
+
+## Queues
+
+Resources shared between queue families can be allocated in two ways:
+
+- `CONCURRENT`, marked with `sharedAcrossQueues`. Every queue can use it at any time.
+- `EXCLUSIVE`, the default. The graph transfers the ownership between passes. Use
+  `importOwnedImage` or `importOwnedBuffer` if the first pass of a frame is in
+  another family than the last one of the previous frame.
+
+Passes that only read a resource run in parallel, unless they need an image in
+different layouts or are in different families of an `EXCLUSIVE` resource. Those take
+turns in the order they were added.
 
 ## Scope
 
-`ManagedImage` participates as an *imported* resource: the graph tracks its
-layout and places barriers but does not own its allocation. Graph-owned
-transient images with deferred (frames-in-flight-safe) reclamation are future
-work — that needs `FG.executeQueued` + a `RecycleQueue`, since single-queue
-`execute` would free a transient during recording, before the GPU has run.
-
-The layout-diff model inserts a barrier whenever the target `ImageState`
-differs from the tracked one, and also for every write access with the state
-unchanged (same-state WAW); only read-after-read skips the barrier.
-
-When consecutive accesses land on different queues the barrier's source scope
-is replaced by the destination stage with no access mask: execution ordering
-and memory availability must come from the driver's inter-queue semaphore, and
-the barrier chains to its wait. Two caveats follow: the submit wait's
-`dstStageMask` must cover the consuming usage's stage, and cross-queue-family
-access is only supported for CONCURRENT-shared images — no ownership
-release/acquire pair is emitted (`PassSync` acquires/releases are dropped by
-`recordingBackend`), so an EXCLUSIVE image's contents are undefined on the new
-family.
+The graph tracks imported resources and doesn't allocate its own. Synchronization
+between frames is up to the application, and goes into the `extras` of
+`SubmitConfig`.

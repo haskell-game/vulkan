@@ -16,6 +16,7 @@ license-file:   LICENSE
 build-type:     Simple
 extra-source-files:
     README.md
+    changelog.md
     package.yaml
 
 source-repository head
@@ -27,6 +28,7 @@ library
       Vulkan.Utils.FrameGraph.Aliasing
       Vulkan.Utils.FrameGraph.Buffer
       Vulkan.Utils.FrameGraph.Driver
+      Vulkan.Utils.FrameGraph.Fanout
       Vulkan.Utils.FrameGraph.Image
       Vulkan.Utils.FrameGraph.Recorder
       Vulkan.Utils.FrameGraph.Swapchain
@@ -69,6 +71,7 @@ test-suite vulkan-utils-framegraph-test
   type: exitcode-stdio-1.0
   main-is: Spec.hs
   other-modules:
+      Hazards
       Paths_vulkan_utils_framegraph
   autogen-modules:
       Paths_vulkan_utils_framegraph
@@ -97,6 +100,7 @@ test-suite vulkan-utils-framegraph-test
     , fragr
     , tasty
     , tasty-hunit
+    , text
     , vector
     , vulkan
     , vulkan-utils-framegraph

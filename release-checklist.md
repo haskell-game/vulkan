@@ -13,12 +13,14 @@
   - Bump version on `vulkan-video`
   - Bump version on `VulkanMemoryAllocator`
   - Bump version on `utils`
+  - Bump version on `utils-framegraph`
   - Bump version on `video-utils`
   - Bump version on `openxr`
 - Bump dependency versions
   - Bump version bounds of `vulkan` dependency in `vulkan-video`
   - Bump version bounds of `vulkan` dependency in `VulkanMemoryAllocator`
   - Bump version bounds of `vulkan` dependency in `utils`
+  - Bump version bounds of `vulkan` dependency in `utils-framegraph`
   - Bump version bounds of `vulkan` and `vulkan-video` dependencies in `video-utils`
   - Bump version bounds of `vulkan` dependency in `openxr`
 - Run hpack in
@@ -26,6 +28,7 @@
   - `./video`
   - `./VulkanMemoryAllocator`
   - `./utils`
+  - `./utils-framegraph`
   - `./video-utils`
   - `./openxr`
 
@@ -34,6 +37,7 @@
   - `./video/changelog.md`
   - `./VulkanMemoryAllocator/changelog.md`
   - `./utils/changelog.md`
+  - `./utils-framegraph/changelog.md`
   - `./video-utils/changelog.md`
   - `./openxr/changelog.md`
 
