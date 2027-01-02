@@ -14,12 +14,14 @@ which library is in use.
 module WindowedBoot
   ( WindowedConfig (..)
   , withWindowedVk
+  , withWindowedVkExtra
   , debugMessengerCreateInfo
   ) where
 
 import Control.Monad.IO.Class (liftIO)
 import Control.Monad.Trans.Resource (MonadResource, allocate)
 import Data.Bits ((.|.))
+import Data.Proxy (Proxy (..))
 import Data.Text (Text)
 import Data.Text.Encoding (decodeUtf8)
 import qualified Data.Text.Encoding as Text
@@ -30,7 +32,8 @@ import Vulkan.Extensions.VK_EXT_debug_utils
 import Vulkan.Requirement (DeviceRequirement, InstanceRequirement (..))
 import Vulkan.Utils.Debug (debugCallbackPtr)
 import Vulkan.Utils.Frame (frameDeviceRequirements, frameInstanceRequirements)
-import Vulkan.Utils.Queues (allocateDevice)
+import Vulkan.Utils.QueueAssignment (QueueFamilyIndex)
+import Vulkan.Utils.Queues (ExtraQueue, allocateDeviceWith)
 import Vulkan.Utils.Swapchain (Swapchain, SwapchainConfig, allocateSwapchain)
 import Vulkan.Utils.VulkanContext (VulkanContext, mkVulkanContext)
 import Vulkan.Utils.WindowAdapter (WindowAdapter (..))
@@ -63,7 +66,18 @@ withWindowedVk
   => WindowedConfig
   -> WindowAdapter m
   -> m (VulkanContext rr, VMA.Allocator, Swapchain)
-withWindowedVk WindowedConfig{..} WindowAdapter{..} = do
+withWindowedVk config adapter = do
+  (vc, vma, swapchain, Proxy) <- withWindowedVkExtra Proxy config adapter
+  pure (vc, vma, swapchain)
+
+-- | 'withWindowedVk' with more queues, which can be missing unless required.
+withWindowedVkExtra
+  :: (MonadResource m, MonadFail m, Traversable f)
+  => f ExtraQueue
+  -> WindowedConfig
+  -> WindowAdapter m
+  -> m (VulkanContext rr, VMA.Allocator, Swapchain, f (Maybe (QueueFamilyIndex, Vk.Queue)))
+withWindowedVkExtra extras WindowedConfig{..} WindowAdapter{..} = do
   inst <-
     waAllocateInstance
       ( Just
@@ -79,8 +93,8 @@ withWindowedVk WindowedConfig{..} WindowAdapter{..} = do
       [RequireInstanceLayer "VK_LAYER_KHRONOS_validation" minBound]
   _ <- withDebugUtilsMessengerEXT inst debugMessengerCreateInfo Nothing allocate
   surf <- waAllocateSurface inst
-  (phys, dev, qs) <-
-    allocateDevice inst (Just surf) (frameDeviceRequirements ++ deviceReqs)
+  (phys, dev, qs, extraQueues) <-
+    allocateDeviceWith extras inst (Just surf) (frameDeviceRequirements ++ deviceReqs)
   (_, vma) <-
     VMA.withAllocator
       (allocatorCreateInfo vmaFlags API_VERSION_1_3 inst phys dev)
@@ -91,7 +105,7 @@ withWindowedVk WindowedConfig{..} WindowAdapter{..} = do
 
   initialSize <- waDrawableSize
   initialSC <- allocateSwapchain phys dev swapchainConfig Vk.NULL_HANDLE initialSize surf
-  pure (vc, vma, initialSC)
+  pure (vc, vma, initialSC, extraQueues)
 
 {- | Standard validation/perf debug messenger create info, shared with
 'HeadlessBoot.withHeadlessVk'.

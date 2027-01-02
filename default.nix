@@ -21,7 +21,7 @@ let
       (pkgs.haskell.lib.dontCheck vulkan)
       (pkgs.haskell.lib.dontCheck VulkanMemoryAllocator)
     ] else
-      [ vulkan vulkan-video vulkan-utils vulkan-utils-spirv vulkan-utils-framegraph vulkan-init-sdl2 vulkan-init-glfw VulkanMemoryAllocator vulkan-examples openxr ]
+      [ vulkan vulkan-video vulkan-utils vulkan-utils-spirv vulkan-utils-framegraph vulkan-video-utils vulkan-init-sdl2 vulkan-init-glfw VulkanMemoryAllocator vulkan-examples openxr ]
       ++ pkgs.lib.optional (pkgs.lib.versions.majorMinor p.ghc.version == generator-ghc-version) generate-new;
 
 in if forShell then

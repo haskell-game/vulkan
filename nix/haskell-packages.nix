@@ -78,6 +78,12 @@ let
         modifier = mod;
         returnShellEnv = false;
       };
+      vulkan-video-utils = self.developPackage {
+        name = "vulkan-video-utils";
+        root = gitignore ../video-utils;
+        modifier = mod;
+        returnShellEnv = false;
+      };
       vulkan-init-sdl2 = self.developPackage {
         name = "vulkan-init-sdl2";
         root = gitignore ../utils-init/vulkan-init-sdl2;

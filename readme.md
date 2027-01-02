@@ -328,6 +328,7 @@ attribute for each of the following packages:
 - `vulkan-video`, bindings to the video extensions
 - `VulkanMemoryAllocator`, bindings to VMA
 - `vulkan-utils`, a small selection of utility functions for using `vulkan`
+- `vulkan-video-utils`, a recorder that saves rendered frames as H.264 video
 - `vulkan-examples`, some examples, this package is dependency-heavy
 - `generate-new`, the program to generate the source of `vulkan` and
   `VulkanMemoryAllocator`, also quite dependency-heavy (this only builds
@@ -470,7 +471,8 @@ the `KHR` and `EXT` extensions. Extensions from other vendors are not generated.
 Please open an issue if you need one of them.
 
 The `VK_KHR_video_*` extensions are in a package of their own,
-[`vulkan-video`](./video).
+[`vulkan-video`](./video). To record what you render, see
+[`vulkan-video-utils`](./video-utils).
 
 The vendors are listed in `enabledVulkanVendors` in
 [`generate-new/src/Bespoke.hs`](./generate-new/src/Bespoke.hs).

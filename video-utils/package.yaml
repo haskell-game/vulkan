@@ -1,0 +1,65 @@
+name: vulkan-video-utils
+version: "0.1"
+synopsis: Record Vulkan frames to video files.
+description: Please see [the readme](https://github.com/haskell-game/vulkan/tree/main/video-utils#readme)
+category: Graphics
+maintainer: IC Rainbow <aenor.realm@gmail.com>
+github: haskell-game/vulkan
+extra-source-files:
+- readme.md
+- changelog.md
+- package.yaml
+- shaders/nv12.comp
+- shaders/nv12.spirv
+license: BSD-3-Clause
+license-file: LICENSE
+
+library:
+  source-dirs: src
+  other-modules:
+  - Vulkan.Video.Utils.Encoder.H264
+  - Vulkan.Video.Utils.Nv12
+  dependencies:
+  - VulkanMemoryAllocator
+  - async
+  - base >= 4.16 && <5
+  - bytestring
+  - containers
+  - file-embed
+  - fragr
+  - resourcet
+  - unliftio-core
+  - vector
+  - vulkan >= 3.28 && < 3.29
+  - vulkan-utils
+  - vulkan-utils-framegraph
+  - vulkan-video >= 0.1 && < 0.2
+
+tests:
+  vulkan-video-utils-test:
+    main: Spec.hs
+    source-dirs: test
+    dependencies:
+    - base
+    - bytestring
+    - tasty
+    - tasty-hunit
+    - temporary
+    - vulkan-video-utils
+
+ghc-options:
+- -Wall
+
+language: GHC2021
+default-extensions:
+- BlockArguments
+- DataKinds
+- DerivingStrategies
+- DuplicateRecordFields
+- LambdaCase
+- NoFieldSelectors
+- OverloadedRecordDot
+- OverloadedStrings
+- PatternSynonyms
+- RecordWildCards
+- StrictData

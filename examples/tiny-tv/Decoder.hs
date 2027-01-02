@@ -27,13 +27,13 @@ import qualified Data.Vector as V
 import Data.Word (Word32)
 import Foreign.Marshal.Utils (copyBytes)
 import Foreign.Ptr (Ptr, castPtr, plusPtr)
-import qualified Video
 import Vulkan.CStruct.Extends (SomeStruct (..), pattern (:&), pattern (::&))
 import qualified Vulkan.Core10 as Vk
 import qualified Vulkan.Core13 as Vk
 import Vulkan.Utils.Misc ((.&&.))
 import qualified Vulkan.Video as Vk
 import qualified Vulkan.Video.H264Decode as Std
+import qualified Vulkan.Video.Utils.Session as Session
 import Vulkan.Zero (zero)
 import qualified VulkanMemoryAllocator as VMA
 
@@ -89,7 +89,7 @@ allocateDecoder physical device allocator decodeFamily drawFamily reel = do
   (bitstream, chunks) <- allocateBitstream allocator profile alignment reel.pictures
   let
     target families usage layout = do
-      (image, views) <- Video.allocatePictures device allocator (SomeStruct profile) extent slots families usage
+      (image, views) <- Session.allocatePictures device allocator (SomeStruct profile) extent slots families usage
       pure Target{image, views, layout}
     shared = [decodeFamily, drawFamily]
     outputUsage = Vk.IMAGE_USAGE_VIDEO_DECODE_DST_BIT_KHR .|. Vk.IMAGE_USAGE_SAMPLED_BIT
@@ -101,10 +101,10 @@ allocateDecoder physical device allocator decodeFamily drawFamily reel = do
       else
         (,)
           <$> target shared outputUsage Vk.IMAGE_LAYOUT_VIDEO_DECODE_DST_KHR
-          <*> (Just <$> target [] referenceUsage Vk.IMAGE_LAYOUT_VIDEO_DECODE_DPB_KHR)
+          <*> (Just <$> target [decodeFamily] referenceUsage Vk.IMAGE_LAYOUT_VIDEO_DECODE_DPB_KHR)
 
   session <-
-    Video.allocateSession
+    Session.allocateSession
       device
       allocator
       Vk.VideoSessionCreateInfoKHR
@@ -112,9 +112,9 @@ allocateDecoder physical device allocator decodeFamily drawFamily reel = do
         , queueFamilyIndex = decodeFamily
         , flags = zero
         , videoProfile = SomeStruct profile
-        , pictureFormat = Video.pictureFormat
+        , pictureFormat = Session.pictureFormat
         , maxCodedExtent = extent
-        , referencePictureFormat = Video.pictureFormat
+        , referencePictureFormat = Session.pictureFormat
         , maxDpbSlots = slots
         , maxActiveReferencePictures = fromIntegral (maximum [length picture.references | picture <- reel.pictures])
         , stdHeaderVersion = capabilities.stdHeaderVersion
