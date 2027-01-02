@@ -27,6 +27,6 @@
 - Export `usageWrites` for images and buffers.
 - Require `vulkan-3.28`
 
-## [0.1.0.0]
+## [0.1.0.0] - 2026-08-22
 
 - Initial release
