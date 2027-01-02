@@ -75,6 +75,7 @@ allocateSets nv12 sources = do
   Vk.updateDescriptorSets nv12.device (V.concatMap planes (V.zip sets sources)) []
   pure sets
   where
+    planes :: (Vk.DescriptorSet, Source) -> Vector (SomeStruct Vk.WriteDescriptorSet)
     planes (set, source) = [storageImage set 1 source.luma, storageImage set 2 source.chroma]
     storageImage set binding = imageWrite set binding Vk.DESCRIPTOR_TYPE_STORAGE_IMAGE Vk.IMAGE_LAYOUT_GENERAL
 
