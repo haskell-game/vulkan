@@ -199,7 +199,7 @@ allocateTargets allocator dev registry pls static extent hiz sharedFamilies want
   (_, (depthImage, depthView)) <-
     allocateTarget allocator dev depthFormat extent (Vk.IMAGE_USAGE_DEPTH_STENCIL_ATTACHMENT_BIT .|. Vk.IMAGE_USAGE_TRANSFER_SRC_BIT .|. Vk.IMAGE_USAGE_SAMPLED_BIT) Vk.IMAGE_ASPECT_DEPTH_BIT Nothing "depth"
   -- The post chain: shade → colorHDR → tone → display. tone (windowed blit),
-  -- display (headless readback) and colorHDR (windowed debug-view blit) are
+  -- display (headless readback, recording) and colorHDR (windowed debug-view blit) are
   -- presentation sources, so they need TRANSFER_SRC.
   -- colorHDR is sampled by the first bloom downsample, so it needs SAMPLED too.
   (_, (colorHDRImage, colorHDRView)) <-
@@ -210,7 +210,7 @@ allocateTargets allocator dev registry pls static extent hiz sharedFamilies want
     -- EXCLUSIVE on purpose: the gamma pass writes it on the compute queue and
     -- the headless readback copy reads it on graphics, so the graph hands it
     -- over with a real queue-family ownership transfer.
-    allocateTarget allocator dev colorFormat extent (Vk.IMAGE_USAGE_STORAGE_BIT .|. Vk.IMAGE_USAGE_TRANSFER_SRC_BIT) Vk.IMAGE_ASPECT_COLOR_BIT Nothing "display"
+    allocateTarget allocator dev colorFormat extent (Vk.IMAGE_USAGE_STORAGE_BIT .|. Vk.IMAGE_USAGE_SAMPLED_BIT .|. Vk.IMAGE_USAGE_TRANSFER_SRC_BIT) Vk.IMAGE_ASPECT_COLOR_BIT Nothing "display"
   vis <- sharedAcrossQueues <$> describedImage registry visFormat extent visImage Vk.IMAGE_ASPECT_COLOR_BIT
   depth <- describedImage registry depthFormat extent depthImage Vk.IMAGE_ASPECT_DEPTH_BIT
   colorHDR <- describedImage registry hdrFormat extent colorHDRImage Vk.IMAGE_ASPECT_COLOR_BIT

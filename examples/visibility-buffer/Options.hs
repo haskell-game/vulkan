@@ -38,6 +38,8 @@ data Options = Options
   , height :: Int
   , exerciseResize :: Int
   -- ^ Windowed soak: this many programmatic resizes, then quit (0 = interactive).
+  , record :: Bool
+  -- ^ Start recording the window right away.
   , debugMode :: Word32
   , meter :: Exposure.Meter
   , tweaks :: Passes.Tweaks
@@ -80,11 +82,12 @@ optionsP =
     <*> option auto (long "width" <> metavar "PX" <> value 1024 <> showDefault <> help "Initial window width")
     <*> option auto (long "height" <> metavar "PX" <> value 1024 <> showDefault <> help "Initial window height")
     <*> option auto (long "exercise-resize" <> metavar "N" <> value 0 <> help "Windowed soak: step through N programmatic resizes, then quit")
+    <*> switch (long "record" <> help "Record the window from the start, as if the R key was pressed")
     <*> option auto (long "debug-mode" <> metavar "N" <> value 0 <> showDefault <> help ("Debug view (windowed and the headless PNG): " <> intercalate ", " [show i <> " " <> n | (i, n) <- debugViews]))
     <*> meterP
     <*> tweaksP
   where
-    resolve headless outside azimuth elevation distance output size width height exerciseResize debugMode meter tweaks =
+    resolve headless outside azimuth elevation distance output size width height exerciseResize record debugMode meter tweaks =
       Options
         { headless
         , orbit =
@@ -98,6 +101,7 @@ optionsP =
         , width
         , height
         , exerciseResize
+        , record
         , debugMode
         , meter
         , tweaks

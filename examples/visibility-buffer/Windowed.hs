@@ -9,7 +9,8 @@ Presents the shaded scene, re-rendering every frame at the native window resolut
 Arrow keys orbit the camera and @-@/@+@ dolly ('Camera.update'); @.@ dumps the view;
 the top-row digits retarget the presentation (@0@ beauty, @1@–@6@ the debug
 channels, as @--debug-mode@); @g@ dumps the live frame's graph — as culled by the
-current view — to @visibility-buffer-live.dot@.
+current view — to @visibility-buffer-live.dot@; @r@ starts and stops recording the
+window ("Camcorder").
 
 Runs the /same/ 'Rendering.Passes.addScenePasses' graph as the headless driver, across the
 same queue topology: the shade/post passes go to 'Rendering.Passes.computeQueue' on hardware with
@@ -32,7 +33,7 @@ module Windowed
   ) where
 
 import Control.Exception (handle, onException)
-import Control.Monad (forM_, unless, when)
+import Control.Monad (forM_, join, unless, when)
 import Control.Monad.IO.Class (liftIO)
 import Control.Monad.Trans.Resource (ReleaseKey, ResourceT, runResourceT)
 import qualified Control.Monad.Trans.Resource as ResourceT
@@ -62,11 +63,16 @@ import Vulkan.Utils.Queues (Queues (..))
 import Vulkan.Utils.Swapchain (Swapchain (..), SwapchainConfig (..), defaultSwapchainConfig, srgbEncoding)
 import Vulkan.Utils.VulkanContext (RecycledResources (..), VulkanContext (..))
 import Vulkan.Utils.WindowLoop (WindowLoop (..), noOnExit, noOnFrame, runWindowLoop)
+import qualified Vulkan.Video.Utils.FrameGraph as VideoGraph
+import Vulkan.Video.Utils.Queues (encodeH264)
+import qualified Vulkan.Video.Utils.Recording as Recording
 import Vulkan.Zero (zero)
 import qualified VulkanMemoryAllocator as VMA
-import WindowedBoot (WindowedConfig (..), withWindowedVk)
+import WindowedBoot (WindowedConfig (..), withWindowedVkExtra)
 
 import Blit (blitImage)
+import Camcorder (Camcorder)
+import qualified Camcorder
 import qualified Exposure
 import Options (Options)
 import qualified Options
@@ -84,7 +90,7 @@ main opts = prettyError . runResourceT $ do
   window <- Window.createWindow "Haskell Vulkan 👀 Visibility Buffer 🖼 Frame Graph" opts.width opts.height
   Window.showWindow window
 
-  (vc, vma, initialSC) <- withWindowedVk windowConfig (Window.glfwAdapter window)
+  (vc, vma, initialSC, encoding) <- withWindowedVkExtra (Just encodeH264) windowConfig (Window.glfwAdapter window)
   let
     dev = vcDevice vc
     QueueFamilyIndex graphicsFamily = fst (qGraphics (vcQueues vc))
@@ -109,6 +115,8 @@ main opts = prettyError . runResourceT $ do
   startTime <- liftIO getMonotonicTime
   -- Swapchain generation, bumped per (re)build so the per-frame slots rebuild their targets.
   genRef <- liftIO (newIORef (0 :: Word64))
+  camcorder <- Camcorder.allocateCamcorder vc vma (join encoding)
+  when opts.record $ liftIO (Camcorder.toggle camcorder)
   -- Interactive state, program-lifetime so resize keeps it.
   controls <- liftIO do
     camera <- newIORef opts.orbit
@@ -117,13 +125,14 @@ main opts = prettyError . runResourceT $ do
     prevTime <- newIORef startTime
     pure Controls{camera, mode, dump, prevTime}
   -- Discrete keys (a callback rather than the poll loop): '.' dumps the current
-  -- view; 'g' requests a graph dump off the next frame; the top-row digits
+  -- view; 'g' requests a graph dump off the next frame; 'r' records; the top-row digits
   -- retarget the presentation ('Options.debugViews'). Keypad digits are
   -- Key'Pad*, deliberately unbound.
   liftIO $ GLFW.setKeyCallback window $ Just \_ key _ state _ ->
     when (state == GLFW.KeyState'Pressed) do
       when (key == GLFW.Key'Period) (Camera.dump =<< readIORef controls.camera)
       when (key == GLFW.Key'G) (writeIORef controls.dump True)
+      when (key == GLFW.Key'R) (Camcorder.toggle camcorder)
       forM_ (lookup key (zip [GLFW.Key'0 ..] (map fst Options.debugViews))) \mode -> do
         prev <- readIORef controls.mode
         writeIORef controls.mode mode
@@ -138,7 +147,7 @@ main opts = prettyError . runResourceT $ do
     WindowLoop
       { wlMkState = allocateBindings vma dev registry genRef
       , wlMkRecycled = allocateSceneSlot
-      , wlRender = renderScene opts vc vma registry pls sceneStatic sharedFamilies window controls startTime
+      , wlRender = renderScene opts vc vma registry pls sceneStatic sharedFamilies window controls camcorder startTime
       , wlOnFrame = onFrame
       , wlOnExit = noOnExit
       }
@@ -343,11 +352,12 @@ renderScene
   -> Maybe (Word32, Word32)
   -> GLFW.Window
   -> Controls
+  -> Camcorder
   -> Double
   -> Bindings
   -> Frame SceneSlot
   -> ResourceT IO ()
-renderScene opts vc vma registry pls sceneStatic sharedFamilies window controls startTime bindings f = do
+renderScene opts vc vma registry pls sceneStatic sharedFamilies window controls camcorder startTime bindings f = do
   (acquireResult, imageIndex) <- acquireFrameImage vc f
   now <- liftIO getMonotonicTime
   let t = realToFrac (now - startTime) :: Float
@@ -382,6 +392,8 @@ renderScene opts vc vma registry pls sceneStatic sharedFamilies window controls 
       writeIORef bindings.exposure e'
       Targets.setExposure scene e'
 
+  shot <- liftIO $ Camcorder.shoot camcorder extent now
+
   graph <- FG.newFrameGraph
   -- The shade/post passes run on 'Rendering.Passes.computeQueue' under an async
   -- topology, else on the default (graphics) queue; the blit and present stay
@@ -404,6 +416,7 @@ renderScene opts vc vma registry pls sceneStatic sharedFamilies window controls 
       cb <- recordingCommandBuffer
       blitImage extent blitSrcImage swapManaged.image cb
   presentSwapchain graph blitted
+  forM_ shot \(to, _) -> VideoGraph.addRecording graph to outs.displayOut scene.targets.displayView
 
   -- The family partition mirrors 'queueTable' below, so the schedule already
   -- dedups ownership hand-offs per family (and rejects two-family releases).
@@ -433,7 +446,8 @@ renderScene opts vc vma registry pls sceneStatic sharedFamilies window controls 
               , pool = qCompute (rrCommandPools f.fRecycled)
               }
       _ -> graphicsSlot
-  _ <- submitGraphQueued graph $ frameSubmitConfig dev f imageIndex queueTable
+  _ <- submitGraphQueued graph . maybe id (VideoGraph.signalling . fst) shot $ frameSubmitConfig dev f imageIndex queueTable
+  forM_ shot $ uncurry Recording.encode
   presentFrameImage vc f acquireResult imageIndex
   where
     blitSetup srcH swapchainH = do
