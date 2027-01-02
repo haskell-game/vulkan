@@ -15,6 +15,7 @@ module HeadlessBoot
   ( HeadlessConfig (..)
   , HeadlessVk (..)
   , withHeadlessVk
+  , withHeadlessVkExtra
   , submitAndWait
   , submitAndWaitFor
   ) where
@@ -22,6 +23,7 @@ module HeadlessBoot
 import Control.Exception.Safe (MonadThrow, throwString)
 import Control.Monad.IO.Class (liftIO)
 import Control.Monad.Trans.Resource (MonadResource, allocate, release)
+import Data.Proxy (Proxy (..))
 import Data.Text (Text)
 import qualified Data.Text.Encoding as Text
 import Data.Word (Word64)
@@ -41,7 +43,7 @@ import Vulkan.Utils.Frame (allocateTimelineSemaphore, syncDeviceRequirements)
 import qualified Vulkan.Utils.Init.Headless as Init
 import Vulkan.Utils.Initialization (physicalDeviceName)
 import Vulkan.Utils.QueueAssignment (QueueFamilyIndex)
-import Vulkan.Utils.Queues (Queues, allocateDevice)
+import Vulkan.Utils.Queues (ExtraQueue, Queues, allocateDeviceWith)
 import Vulkan.Zero (zero)
 import qualified VulkanMemoryAllocator as VMA
 import VulkanMemoryAllocator.Utils (allocatorCreateInfo)
@@ -74,7 +76,17 @@ withHeadlessVk
   :: (MonadResource m, MonadFail m, MonadThrow m)
   => HeadlessConfig
   -> m HeadlessVk
-withHeadlessVk HeadlessConfig{..} = do
+withHeadlessVk config = do
+  (vk, Proxy) <- withHeadlessVkExtra Proxy config
+  pure vk
+
+-- | 'withHeadlessVk' with more queues, which can be missing unless required.
+withHeadlessVkExtra
+  :: (MonadResource m, MonadFail m, Traversable f)
+  => f ExtraQueue
+  -> HeadlessConfig
+  -> m (HeadlessVk, f (Maybe (QueueFamilyIndex, Vk.Queue)))
+withHeadlessVkExtra extras HeadlessConfig{..} = do
   inst <-
     Init.allocateInstance
       ( Just
@@ -88,18 +100,20 @@ withHeadlessVk HeadlessConfig{..} = do
       )
       [RequireInstanceLayer "VK_LAYER_KHRONOS_validation" minBound]
   _ <- withDebugUtilsMessengerEXT inst debugMessengerCreateInfo Nothing allocate
-  (phys, dev, qs) <- allocateDevice inst Nothing (syncDeviceRequirements ++ deviceReqs)
+  (phys, dev, qs, extraQueues) <- allocateDeviceWith extras inst Nothing (syncDeviceRequirements ++ deviceReqs)
   (_, vma) <-
     VMA.withAllocator (allocatorCreateInfo vmaFlags API_VERSION_1_3 inst phys dev) allocate
   sayErr . ("Using device: " <>) =<< physicalDeviceName phys
   pure
-    HeadlessVk
-      { inst
-      , physicalDevice = phys
-      , device = dev
-      , allocator = vma
-      , queues = qs
-      }
+    ( HeadlessVk
+        { inst
+        , physicalDevice = phys
+        , device = dev
+        , allocator = vma
+        , queues = qs
+        }
+    , extraQueues
+    )
 
 {- | Submit a single command buffer to the queue, wait up to a second on a
 fresh timeline for it to complete, throw on timeout. For longer-running work

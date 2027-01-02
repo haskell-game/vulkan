@@ -1,7 +1,5 @@
-{-# LANGUAGE OverloadedRecordDot #-}
-
 -- | Writes an MP4 file with a single H.264 track, one picture at a time.
-module Recording.Mp4
+module Vulkan.Video.Utils.Mp4
   ( Track (..)
   , Movie
   , create
@@ -10,12 +8,12 @@ module Recording.Mp4
   ) where
 
 import Data.Bits (shiftL)
-import qualified Data.ByteString as B
+import Data.ByteString qualified as B
 import Data.ByteString.Builder (Builder)
-import qualified Data.ByteString.Builder as Builder
-import qualified Data.ByteString.Lazy as L
+import Data.ByteString.Builder qualified as Builder
+import Data.ByteString.Lazy qualified as L
 import Data.IORef (IORef, modifyIORef', newIORef, readIORef)
-import qualified Data.List.NonEmpty as NonEmpty
+import Data.List.NonEmpty qualified as NonEmpty
 import Data.Word (Word16, Word32, Word64)
 import System.IO (Handle, IOMode (..), SeekMode (..), hClose, hSeek, openBinaryFile)
 

@@ -13,17 +13,20 @@
   - Bump version on `vulkan-video`
   - Bump version on `VulkanMemoryAllocator`
   - Bump version on `utils`
+  - Bump version on `video-utils`
   - Bump version on `openxr`
 - Bump dependency versions
   - Bump version bounds of `vulkan` dependency in `vulkan-video`
   - Bump version bounds of `vulkan` dependency in `VulkanMemoryAllocator`
   - Bump version bounds of `vulkan` dependency in `utils`
+  - Bump version bounds of `vulkan` and `vulkan-video` dependencies in `video-utils`
   - Bump version bounds of `vulkan` dependency in `openxr`
 - Run hpack in
   - `.`
   - `./video`
   - `./VulkanMemoryAllocator`
   - `./utils`
+  - `./video-utils`
   - `./openxr`
 
 - Make sure changelogs are up to date
@@ -31,6 +34,7 @@
   - `./video/changelog.md`
   - `./VulkanMemoryAllocator/changelog.md`
   - `./utils/changelog.md`
+  - `./video-utils/changelog.md`
   - `./openxr/changelog.md`
 
 ## vulkan
@@ -67,7 +71,9 @@ git push
 
 ## Upload to Hackage
 
-Upload `vulkan` first, and then the packages that depend on it.
+Upload `vulkan` first, and then the packages that depend on it. `vulkan-video-utils`
+goes last, after `vulkan-video`, `VulkanMemoryAllocator`, `vulkan-utils` and
+`vulkan-utils-framegraph`.
 
 ```bash
 package=vulkan

@@ -17,12 +17,10 @@ library:
   dependencies:
   - JuicyPixels
   - VulkanMemoryAllocator
-  - async
   - base <5
   - bytestring
   # - derive-storable >= 0.3
   # - derive-storable-plugin >= 0.2.3.3
-  - gl-block
   - lens
   - linear
   - mtl
@@ -38,8 +36,6 @@ library:
   - vector
   - vulkan
   - vulkan-utils
-  - vulkan-utils-spirv
-  - vulkan-video >= 0.1 && < 0.2
 
 executables:
   info:
@@ -111,6 +107,7 @@ executables:
     - vulkan-init-glfw
     - vulkan-utils
     - vulkan-utils-spirv
+    - vulkan-video-utils
     - pl-synth
     - openal-ffi
 
@@ -134,6 +131,7 @@ executables:
     - vulkan-utils
     - vulkan-utils-spirv
     - vulkan-video >= 0.1 && < 0.2
+    - vulkan-video-utils
 
   triangle-headless:
     main: Main.hs
@@ -264,6 +262,7 @@ executables:
     - vulkan-utils
     - vulkan-utils-framegraph
     - vulkan-utils-spirv
+    - vulkan-video-utils
 
   texture-reflect:
     main: Main.hs

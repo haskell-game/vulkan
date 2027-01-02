@@ -10,13 +10,12 @@ them. Where the time comes from and where the image goes is up to the caller.
 module Demo
   ( appName
   , frameSize
-  , Encoding (..)
-  , recordingConfig
   , Demo (..)
   , allocateDemo
   , Cue (..)
   , cueAt
   , render
+  , record
   ) where
 
 import Control.Monad (forM_, when)
@@ -26,7 +25,6 @@ import Data.Bits ((.|.))
 import Data.IORef (IORef, newIORef, readIORef, writeIORef)
 import Data.Text (Text)
 import Debug.Trace (traceM)
-import VideoBoot (Operation (..), VideoConfig (..))
 import Vulkan.CStruct.Extends (SomeStruct (..))
 import qualified Vulkan.Core10 as Vk
 import qualified Vulkan.Core13 as Vk
@@ -34,6 +32,8 @@ import Vulkan.Utils.Barrier (bufferBarrier, imageBarrier, transitionColorAttachm
 import qualified Vulkan.Utils.DynamicRendering as Dynamic
 import Vulkan.Utils.DynamicState (DynamicState (..), allDynamicStates, applyDynamicStates, dynamicStateFor, fullScissor)
 import Vulkan.Utils.Pipeline (Pipeline)
+import Vulkan.Video.Utils.Recording (Shot)
+import qualified Vulkan.Video.Utils.Recording as Recording
 import Vulkan.Zero (zero)
 import qualified VulkanMemoryAllocator as VMA
 
@@ -44,7 +44,6 @@ import Particles (Particles)
 import qualified Particles
 import PingPong (PingPong, Slot)
 import qualified PingPong
-import qualified Recording
 import Targets (Target (..), Targets (..))
 import qualified Targets
 import Tune (Knobs (..), knobsAt)
@@ -58,17 +57,6 @@ appName = "Haskell 😍 Vulkan"
 -- | The size of the recording, and of the window at first.
 frameSize :: Vk.Extent2D
 frameSize = Vk.Extent2D 1280 720
-
-newtype Encoding a = Encoding {encode :: a}
-  deriving (Functor, Foldable, Traversable)
-
-recordingConfig :: VideoConfig Encoding
-recordingConfig =
-  VideoConfig
-    { appName
-    , operations = Encoding EncodeH264
-    , deviceReqs = Dynamic.dynamicRenderingRequirements <> Recording.deviceRequirements
-    }
 
 -- | Everything built once at startup that a frame needs.
 data Demo = Demo
@@ -260,3 +248,16 @@ handSceneToGlitch targets cb =
         Vk.IMAGE_LAYOUT_GENERAL
         targets.post.image
     ]
+
+-- | Record the finished image, after 'render'.
+record :: (MonadIO m) => Shot -> Targets -> Vk.CommandBuffer -> m ()
+record shot target cb = do
+  Vk.cmdPipelineBarrier
+    cb
+    Vk.PIPELINE_STAGE_COMPUTE_SHADER_BIT
+    Vk.PIPELINE_STAGE_COMPUTE_SHADER_BIT
+    zero
+    [Vk.MemoryBarrier Vk.ACCESS_SHADER_WRITE_BIT Vk.ACCESS_SHADER_READ_BIT]
+    []
+    []
+  Recording.convert shot target.post.view Vk.IMAGE_LAYOUT_GENERAL cb

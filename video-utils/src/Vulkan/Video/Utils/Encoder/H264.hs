@@ -1,17 +1,16 @@
 {-# LANGUAGE OverloadedLists #-}
-{-# LANGUAGE OverloadedRecordDot #-}
-{-# LANGUAGE OverloadedStrings #-}
 
 {-| The H.264 side of the recording.
 
 A key picture starts each group. The others only refer to the one before them,
 so the pictures are stored in the order they are shown.
 -}
-module Recording.H264
+module Vulkan.Video.Utils.Encoder.H264
   ( Picture (..)
   , pictureAt
   , referenceSlots
   , codedExtent
+  , levelFor
   , sequenceSet
   , pictureSet
   , pictureInfo
@@ -21,12 +20,13 @@ module Recording.H264
   ) where
 
 import Data.Bits (complement, (.&.))
-import qualified Data.ByteString as B
+import Data.ByteString qualified as B
 import Data.Int (Int32)
+import Data.Maybe (listToMaybe)
 import Data.Word (Word16, Word32)
-import qualified Vulkan.Core10 as Vk
-import qualified Vulkan.Video.H264 as Std
-import qualified Vulkan.Video.H264Encode as Std
+import Vulkan.Core10 qualified as Vk
+import Vulkan.Video.H264 qualified as Std
+import Vulkan.Video.H264Encode qualified as Std
 import Vulkan.Zero (zero)
 
 data Picture = Picture
@@ -38,19 +38,17 @@ data Picture = Picture
   -- ^ Where it is kept as a reference.
   }
 
-pictureAt :: Int -> Picture
-pictureAt number =
+-- | The pictures are numbered from zero, and every @interval@th is a key picture.
+pictureAt :: Int -> Int -> Picture
+pictureAt interval number =
   Picture
     { isKey = position == 0
-    , group = fromIntegral (number `div` groupLength)
+    , group = fromIntegral (number `div` interval)
     , frameNum = fromIntegral position
     , slot = fromIntegral (number `mod` referenceSlots)
     }
   where
-    position = number `mod` groupLength
-
-groupLength :: Int
-groupLength = 120
+    position = number `mod` interval
 
 -- | One for the picture itself, and one for the picture before it.
 referenceSlots :: (Num a) => a
@@ -62,8 +60,26 @@ codedExtent (Vk.Extent2D width height) = Vk.Extent2D (roundUp width) (roundUp he
   where
     roundUp size = (size + 15) .&. complement 15
 
-sequenceSet :: Vk.Extent2D -> Std.StdVideoH264SequenceParameterSet
-sequenceSet extent =
+{- | The lowest level for 60 pictures of this size per second, but at least 4.2.
+
+Players use it to tell if they can keep up.
+-}
+levelFor :: Vk.Extent2D -> Maybe Std.StdVideoH264LevelIdc
+levelFor coded = listToMaybe [level | (level, largest, fastest) <- levels, macroblocks <= largest, 60 * macroblocks <= fastest]
+  where
+    macroblocks = (coded.width `div` 16) * (coded.height `div` 16)
+    levels =
+      [ (Std.STD_VIDEO_H264_LEVEL_IDC_4_2, 8704, 522240)
+      , (Std.STD_VIDEO_H264_LEVEL_IDC_5_0, 22080, 589824)
+      , (Std.STD_VIDEO_H264_LEVEL_IDC_5_1, 36864, 983040)
+      , (Std.STD_VIDEO_H264_LEVEL_IDC_5_2, 36864, 2073600)
+      , (Std.STD_VIDEO_H264_LEVEL_IDC_6_0, 139264, 4177920)
+      , (Std.STD_VIDEO_H264_LEVEL_IDC_6_1, 139264, 8355840)
+      , (Std.STD_VIDEO_H264_LEVEL_IDC_6_2, 139264, 16711680)
+      ]
+
+sequenceSet :: Std.StdVideoH264LevelIdc -> Vk.Extent2D -> Std.StdVideoH264SequenceParameterSet
+sequenceSet level extent =
   Std.StdVideoH264SequenceParameterSet
     { flags =
         zero
@@ -73,16 +89,16 @@ sequenceSet extent =
           , Std.vui_parameters_present_flag = True
           }
     , profile_idc = Std.STD_VIDEO_H264_PROFILE_IDC_HIGH
-    , level_idc = Std.STD_VIDEO_H264_LEVEL_IDC_4_2
+    , level_idc = level
     , chroma_format_idc = Std.STD_VIDEO_H264_CHROMA_FORMAT_IDC_420
     , seq_parameter_set_id = 0
     , bit_depth_luma_minus8 = 0
     , bit_depth_chroma_minus8 = 0
-    , log2_max_frame_num_minus4 = 4
+    , log2_max_frame_num_minus4 = 12
     , pic_order_cnt_type = Std.STD_VIDEO_H264_POC_TYPE_0
     , offset_for_non_ref_pic = 0
     , offset_for_top_to_bottom_field = 0
-    , log2_max_pic_order_cnt_lsb_minus4 = 4
+    , log2_max_pic_order_cnt_lsb_minus4 = 12
     , max_num_ref_frames = 1
     , pic_width_in_mbs_minus1 = coded.width `div` 16 - 1
     , pic_height_in_map_units_minus1 = coded.height `div` 16 - 1

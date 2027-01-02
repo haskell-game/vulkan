@@ -10,10 +10,9 @@ the caller.
 module Player
   ( appName
   , frameSize
-  , Playing (..)
-  , playingConfig
-  , Recorded (..)
-  , recordedConfig
+  , Coding (..)
+  , codingQueues
+  , deviceRequirements
   , Player (..)
   , allocatePlayer
   , watch
@@ -26,8 +25,6 @@ import Control.Monad.IO.Class (MonadIO, liftIO)
 import Control.Monad.Trans.Resource (MonadResource, ResourceT)
 import Data.IORef (IORef, newIORef, readIORef, writeIORef)
 import Data.Text (Text)
-import qualified Recording
-import VideoBoot (Operation (..), VideoConfig (..), VideoQueue (..))
 import qualified Vulkan.Core10 as Vk
 import Vulkan.Core11.Promoted_From_VK_KHR_sampler_ycbcr_conversion (PhysicalDeviceSamplerYcbcrConversionFeatures)
 import qualified Vulkan.Core13 as Vk
@@ -36,9 +33,10 @@ import Vulkan.Utils.Barrier (transitionColorAttachment)
 import Vulkan.Utils.DynamicRendering (dynamicRenderingRequirements)
 import Vulkan.Utils.Frame (SubmitExtras, allocatePrimary, noExtras)
 import Vulkan.Utils.QueueAssignment (QueueFamilyIndex (..))
-import Vulkan.Utils.Queues (Queues (..))
+import Vulkan.Utils.Queues (ExtraQueue (..), Queues (..))
 import Vulkan.Utils.Requirements.TH (reqs)
 import Vulkan.Utils.VulkanContext (VulkanContext (..))
+import Vulkan.Video.Utils.Queues (decodeH264, encodeH264)
 import qualified VulkanMemoryAllocator as VMA
 
 import Canvas (Canvas (..))
@@ -59,32 +57,22 @@ appName = "Tiny TV"
 frameSize :: Vk.Extent2D
 frameSize = Vk.Extent2D 1280 720
 
-newtype Playing a = Playing {decode :: a}
-  deriving (Functor, Foldable, Traversable)
-
-playingConfig :: VideoConfig Playing
-playingConfig = VideoConfig{appName, operations = Playing DecodeH264, deviceReqs = deviceRequirements}
-
-data Recorded a = Recorded
+data Coding a = Coding
   { decode :: a
-  , encode :: a
+  , encode :: Maybe a
   }
   deriving (Functor, Foldable, Traversable)
 
-recordedConfig :: VideoConfig Recorded
-recordedConfig =
-  VideoConfig
-    { appName
-    , operations = Recorded{decode = DecodeH264, encode = EncodeH264}
-    , deviceReqs = deviceRequirements <> Recording.deviceRequirements
-    }
+-- | The queues to play a video, and to record it if there is a file for that.
+codingQueues :: Maybe FilePath -> Coding ExtraQueue
+codingQueues recording = Coding{decode = decodeH264{isRequired = True}, encode = encodeH264{isRequired = True} <$ recording}
 
 deviceRequirements :: [DeviceRequirement]
 deviceRequirements = dynamicRenderingRequirements <> [reqs|PhysicalDeviceSamplerYcbcrConversionFeatures.samplerYcbcrConversion|]
 
 data Player = Player
   { device :: Vk.Device
-  , decodeQueue :: VideoQueue
+  , decodeQueue :: Vk.Queue
   , drawQueue :: Vk.Queue
   , decoder :: Decoder
   , tv :: Tv
@@ -92,9 +80,9 @@ data Player = Player
   , playhead :: IORef Playhead
   }
 
-allocatePlayer :: VulkanContext rr -> VMA.Allocator -> VideoQueue -> Vk.Format -> Reel -> ResourceT IO Player
-allocatePlayer context allocator decodeQueue colorFormat reel = do
-  decoder <- Decoder.allocateDecoder context.vcPhysicalDevice device allocator decodeQueue.family drawFamily reel
+allocatePlayer :: VulkanContext rr -> VMA.Allocator -> (QueueFamilyIndex, Vk.Queue) -> Vk.Format -> Reel -> ResourceT IO Player
+allocatePlayer context allocator (QueueFamilyIndex decodeFamily, decodeQueue) colorFormat reel = do
+  decoder <- Decoder.allocateDecoder context.vcPhysicalDevice device allocator decodeFamily drawFamily reel
   tv <- Tv.allocateTv device colorFormat reel decoder.output
   relay <- Relay.allocateRelay device
   playhead <- liftIO $ newIORef (Reel.start reel)
@@ -111,7 +99,7 @@ watch player pool time = do
     commands <- allocatePrimary player.device pool
     Decoder.record player.decoder picture commands
     Vk.endCommandBuffer commands
-    liftIO $ Relay.submit player.relay player.decodeQueue.queue Vk.PIPELINE_STAGE_2_VIDEO_DECODE_BIT_KHR noExtras commands
+    liftIO $ Relay.submit player.relay player.decodeQueue Vk.PIPELINE_STAGE_2_VIDEO_DECODE_BIT_KHR noExtras commands
   liftIO $ writeIORef player.playhead playhead
   pure shown
 

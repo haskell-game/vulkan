@@ -149,6 +149,9 @@ jobs:
     - name: Build vulkan-utils
       run: cabal build --enable-tests --enable-benchmarks vulkan-utils
 
+    - name: Build vulkan-video-utils
+      run: cabal build --enable-tests --enable-benchmarks vulkan-video-utils
+
     - name: Build vulkan-examples
       run: cabal build --enable-tests --enable-benchmarks vulkan-examples
 
@@ -160,6 +163,7 @@ jobs:
         cabal haddock vulkan-video
         cabal haddock VulkanMemoryAllocator
         cabal haddock vulkan-utils
+        cabal haddock vulkan-video-utils
 
   stack:
 
@@ -273,6 +277,7 @@ jobs:
     - run: nix-build --arg compiler '${{ matrix.ghc }}' -A vulkan-utils
     - run: nix-build --arg compiler '${{ matrix.ghc }}' -A vulkan-utils-spirv
     - run: nix-build --arg compiler '${{ matrix.ghc }}' -A vulkan-utils-framegraph
+    - run: nix-build --arg compiler '${{ matrix.ghc }}' -A vulkan-video-utils
     - run: nix-build --arg compiler '${{ matrix.ghc }}' -A openxr
     - run: nix-build --arg compiler '${{ matrix.ghc }}' ./nix/haskell-packages.nix --arg openxrNoVulkan true -A openxr
     - run: nix-build --arg compiler '${{ matrix.ghc }}' -A vulkan-examples

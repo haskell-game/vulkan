@@ -1,56 +1,81 @@
 {-# LANGUAGE OverloadedLists #-}
-{-# LANGUAGE OverloadedRecordDot #-}
 
 -- | Encodes H.264 on the GPU, with the quality held constant.
-module Recording.Encoder
-  ( Encoder (..)
+module Vulkan.Video.Utils.Encoder
+  ( Config (..)
+  , defaultConfig
+  , Encoder (..)
+  , Slot (..)
   , Source (..)
   , allocateEncoder
   , prepare
   , record
+  , Packet (..)
   , fetch
   ) where
 
 import Control.Monad (unless)
-import Control.Monad.IO.Class (MonadIO)
-import Control.Monad.Trans.Resource (ResourceT, allocate)
-import Data.Bits ((.|.))
-import qualified Data.ByteString as B
+import Control.Monad.IO.Class (MonadIO, liftIO)
+import Control.Monad.Trans.Resource (MonadResource, allocate)
+import Data.Bits ((.&.), (.|.))
+import Data.ByteString qualified as B
 import Data.Foldable (toList)
 import Data.Int (Int32)
 import Data.Vector (Vector)
-import qualified Data.Vector as V
+import Data.Vector qualified as V
 import Data.Word (Word32)
 import Foreign.Marshal.Array (allocaArray, peekArray)
 import Foreign.Ptr (Ptr, castPtr, plusPtr)
-import qualified Video
 import Vulkan.CStruct.Extends (SomeStruct (..), pattern (:&), pattern (::&))
-import qualified Vulkan.Core10 as Vk
-import qualified Vulkan.Core11 as Vk
-import qualified Vulkan.Core13 as Vk
+import Vulkan.Core10 qualified as Vk
+import Vulkan.Core11 qualified as Vk
+import Vulkan.Core13 qualified as Vk
 import Vulkan.Utils.Misc ((.&&.))
-import qualified Vulkan.Video as Vk
-import qualified Vulkan.Video.H264 as Std
+import Vulkan.Video qualified as Vk
+import Vulkan.Video.H264 qualified as Std
+import Vulkan.Video.Utils.Encoder.H264 (Picture (..))
+import Vulkan.Video.Utils.Encoder.H264 qualified as H264
+import Vulkan.Video.Utils.Session qualified as Session
 import Vulkan.Zero (zero)
-import qualified VulkanMemoryAllocator as AllocationCreateInfo (AllocationCreateInfo (..))
-import qualified VulkanMemoryAllocator as VMA
+import VulkanMemoryAllocator qualified as AllocationCreateInfo (AllocationCreateInfo (..))
+import VulkanMemoryAllocator qualified as VMA
 
-import PingPong (PingPong, Slot)
-import qualified PingPong
-import Recording.H264 (Picture (..))
-import qualified Recording.H264 as H264
+data Config = Config
+  { extent :: Vk.Extent2D
+  -- ^ Odd sizes are rounded down, since two pixels share their color.
+  , quality :: Int32
+  -- ^ The quantizer, from 0 for the best quality to 51 for the smallest file.
+  , keyInterval :: Int
+  {- ^ Every so many pictures, one doesn't refer to others. Players can only jump
+  to these.
+  -}
+  }
+
+-- | Two seconds between the key pictures at 60 frames per second.
+defaultConfig :: Vk.Extent2D -> Config
+defaultConfig extent = Config{extent, quality = 28, keyInterval = 120}
 
 data Encoder = Encoder
-  { session :: Vk.VideoSessionKHR
+  { device :: Vk.Device
+  , session :: Vk.VideoSessionKHR
   , parameters :: Vk.VideoSessionParametersKHR
-  , headers :: [B.ByteString]
-  -- ^ The sequence and picture parameter sets as NAL units.
+  , sequenceSet :: B.ByteString
+  , pictureSet :: B.ByteString
+  , visible :: Vk.Extent2D
   , coded :: Vk.Extent2D
+  -- ^ The visible part and its padding.
+  , quantizer :: Int32
+  , keyInterval :: Int
   , references :: Vk.Image
   , referenceViews :: Vector Vk.ImageView
-  , sources :: PingPong Source
-  , outputs :: PingPong Output
+  , slots :: Vector Slot
   , queries :: Vk.QueryPool
+  }
+
+-- | Lets one picture be encoded while the next one is prepared.
+data Slot = Slot
+  { source :: Source
+  , output :: Output
   }
 
 -- | The picture to encode, and the views to write its planes through.
@@ -68,45 +93,75 @@ data Output = Output
   , query :: Word32
   }
 
-allocateEncoder :: Vk.PhysicalDevice -> Vk.Device -> VMA.Allocator -> Word32 -> Word32 -> Vk.Extent2D -> ResourceT IO Encoder
-allocateEncoder physical device allocator videoFamily drawFamily extent = do
-  capabilities ::& _ :& h264 :& () <-
+{- | An encoder for pictures written by shaders.
+
+It fails if the device can't encode the pictures as configured.
+-}
+allocateEncoder
+  :: (MonadResource m)
+  => Vk.PhysicalDevice
+  -> Vk.Device
+  -> VMA.Allocator
+  -> Word32
+  -- ^ The family of the encode queue.
+  -> [Word32]
+  -- ^ The queue families that write the pictures.
+  -> Config
+  -> m Encoder
+allocateEncoder physical device allocator encodeFamily drawFamilies config = do
+  capabilities ::& encode :& h264 :& () <-
     Vk.getPhysicalDeviceVideoCapabilitiesKHR @_ @'[Vk.VideoEncodeCapabilitiesKHR, Vk.VideoEncodeH264CapabilitiesKHR] physical profile
-  let Vk.Extent2D maxWidth maxHeight = capabilities.maxCodedExtent
-  unless (coded.width <= maxWidth && coded.height <= maxHeight) $
-    fail "the picture is too large for this encoder"
+  let
+    Vk.Extent2D minWidth minHeight = capabilities.minCodedExtent
+    Vk.Extent2D maxWidth maxHeight = capabilities.maxCodedExtent
+    quantizer = max h264.minQp (min h264.maxQp config.quality)
+  requireThat (coded.width >= minWidth && coded.height >= minHeight) "the picture is too small for this encoder"
+  requireThat (coded.width <= maxWidth && coded.height <= maxHeight) "the picture is too large for this encoder"
+  requireThat (capabilities.maxDpbSlots >= H264.referenceSlots && h264.maxPPictureL0ReferenceCount >= 1) "the encoder can't refer to other pictures"
+  requireThat (encode.rateControlModes .&&. Vk.VIDEO_ENCODE_RATE_CONTROL_MODE_DISABLED_BIT_KHR) "the encoder can't hold the quality constant"
+  level <- case H264.levelFor coded of
+    Just level | level <= h264.maxLevelIdc -> pure level
+    _ -> liftIO $ fail "the encoder doesn't have a level for pictures of this size"
+  requireFormat physical
 
   session <-
-    Video.allocateSession
+    Session.allocateSession
       device
       allocator
       Vk.VideoSessionCreateInfoKHR
         { next = ()
-        , queueFamilyIndex = videoFamily
+        , queueFamilyIndex = encodeFamily
         , flags = zero
         , videoProfile = SomeStruct profile
-        , pictureFormat = Video.pictureFormat
+        , pictureFormat = Session.pictureFormat
         , maxCodedExtent = coded
-        , referencePictureFormat = Video.pictureFormat
+        , referencePictureFormat = Session.pictureFormat
         , maxDpbSlots = H264.referenceSlots
         , maxActiveReferencePictures = 1
         , stdHeaderVersion = capabilities.stdHeaderVersion
         }
-  (_, parameters) <- Vk.withVideoSessionParametersKHR device (parametersInfo session (canTransform8x8 h264)) Nothing allocate
-  headers <- H264.splitUnits <$> encodedParameters device parameters
+  (_, parameters) <- Vk.withVideoSessionParametersKHR device (parametersInfo session level (canTransform8x8 h264)) Nothing allocate
+  (sequenceSet, pictureSet) <-
+    H264.splitUnits <$> encodedParameters device parameters >>= \case
+      [sequenceSet, pictureSet] -> pure (sequenceSet, pictureSet)
+      units -> liftIO . fail $ "expected two parameter sets from the encoder, got " <> show (length units)
 
   (references, referenceViews) <-
-    Video.allocatePictures device allocator (SomeStruct profile) coded H264.referenceSlots [] Vk.IMAGE_USAGE_VIDEO_ENCODE_DPB_BIT_KHR
-  sources <- PingPong.twice $ allocateSource device allocator [videoFamily, drawFamily] coded
+    Session.allocatePictures device allocator (SomeStruct profile) coded H264.referenceSlots [encodeFamily] Vk.IMAGE_USAGE_VIDEO_ENCODE_DPB_BIT_KHR
   let alignment = capabilities.minBitstreamBufferSizeAlignment
-  outputs <- traverse (allocateOutput allocator alignment coded) queryIndices
+  slots <- V.generateM slotCount \index ->
+    Slot
+      <$> allocateSource device allocator (encodeFamily : drawFamilies) coded
+      <*> allocateOutput allocator alignment coded (fromIntegral index)
   (_, queries) <- Vk.withQueryPool device queryPoolInfo Nothing allocate
-  pure Encoder{..}
+  pure Encoder{keyInterval = max 1 (min longestInterval config.keyInterval), ..}
   where
-    coded = H264.codedExtent extent
-    queryIndices = PingPong.PingPong 0 1
+    visible = Vk.Extent2D (toEven config.extent.width) (toEven config.extent.height)
+    toEven size = 2 * (size `div` 2)
+    coded = H264.codedExtent visible
+    longestInterval = 32768
     canTransform8x8 h264 = h264.stdSyntaxFlags .&&. Vk.VIDEO_ENCODE_H264_STD_TRANSFORM_8X8_MODE_FLAG_SET_BIT_KHR
-    parametersInfo session transform8x8 =
+    parametersInfo session level transform8x8 =
       Vk.VideoSessionParametersCreateInfoKHR{next = (), flags = zero, videoSessionParametersTemplate = Vk.NULL_HANDLE, videoSession = session}
         ::& Vk.VideoEncodeH264SessionParametersCreateInfoKHR
           { maxStdSPSCount = 1
@@ -116,11 +171,39 @@ allocateEncoder physical device allocator videoFamily drawFamily extent = do
                 Vk.VideoEncodeH264SessionParametersAddInfoKHR
                   { stdSPSCount = 1
                   , stdPPSCount = 1
-                  , stdSPSs = [H264.sequenceSet extent]
+                  , stdSPSs = [H264.sequenceSet level visible]
                   , stdPPSs = [H264.pictureSet transform8x8]
                   }
           }
           :& ()
+
+requireThat :: (MonadIO m) => Bool -> String -> m ()
+requireThat condition message = unless condition . liftIO $ fail message
+
+-- | Not every encoder takes pictures that were written by a shader.
+requireFormat :: (MonadIO m) => Vk.PhysicalDevice -> m ()
+requireFormat physical = do
+  (_, formats) <-
+    Vk.getPhysicalDeviceVideoFormatPropertiesKHR @_ @'[] physical $
+      Vk.PhysicalDeviceVideoFormatInfoKHR{next = (), imageUsage = sourceUsage}
+        ::& Vk.VideoProfileListInfoKHR{profiles = [SomeStruct profile]}
+          :& ()
+  requireThat (V.any fits formats) "the encoder doesn't take pictures written by shaders"
+  where
+    fits properties =
+      properties.format == Session.pictureFormat
+        && properties.imageTiling == Vk.IMAGE_TILING_OPTIMAL
+        && sourceFlags .&. properties.imageCreateFlags == sourceFlags
+
+slotCount :: (Num a) => a
+slotCount = 2
+
+sourceUsage :: Vk.ImageUsageFlags
+sourceUsage = Vk.IMAGE_USAGE_VIDEO_ENCODE_SRC_BIT_KHR .|. Vk.IMAGE_USAGE_STORAGE_BIT
+
+-- | For the views of the separate planes.
+sourceFlags :: Vk.ImageCreateFlags
+sourceFlags = Vk.IMAGE_CREATE_MUTABLE_FORMAT_BIT .|. Vk.IMAGE_CREATE_EXTENDED_USAGE_BIT
 
 baseProfile :: Vk.VideoProfileInfoKHR '[]
 baseProfile =
@@ -140,7 +223,7 @@ profile = baseProfile ::& h264Profile :& ()
 
 queryPoolInfo :: Vk.QueryPoolCreateInfo '[Vk.QueryPoolVideoEncodeFeedbackCreateInfoKHR, Vk.VideoProfileInfoKHR '[], Vk.VideoEncodeH264ProfileInfoKHR]
 queryPoolInfo =
-  zero{Vk.queryType = Vk.QUERY_TYPE_VIDEO_ENCODE_FEEDBACK_KHR, Vk.queryCount = 2}
+  zero{Vk.queryType = Vk.QUERY_TYPE_VIDEO_ENCODE_FEEDBACK_KHR, Vk.queryCount = slotCount}
     ::& Vk.QueryPoolVideoEncodeFeedbackCreateInfoKHR
       { encodeFeedbackFlags =
           Vk.VIDEO_ENCODE_FEEDBACK_BITSTREAM_BUFFER_OFFSET_BIT_KHR .|. Vk.VIDEO_ENCODE_FEEDBACK_BITSTREAM_BYTES_WRITTEN_BIT_KHR
@@ -159,25 +242,25 @@ encodedParameters device parameters = do
           :& ()
   pure bytes
 
-allocateSource :: Vk.Device -> VMA.Allocator -> Vector Word32 -> Vk.Extent2D -> ResourceT IO Source
+allocateSource :: (MonadResource m) => Vk.Device -> VMA.Allocator -> [Word32] -> Vk.Extent2D -> m Source
 allocateSource device allocator families (Vk.Extent2D width height) = do
   (_, (image, _, _)) <-
     VMA.withImage
       allocator
-      ( zero
-          { Vk.flags = Vk.IMAGE_CREATE_MUTABLE_FORMAT_BIT .|. Vk.IMAGE_CREATE_EXTENDED_USAGE_BIT
-          , Vk.imageType = Vk.IMAGE_TYPE_2D
-          , Vk.format = Video.pictureFormat
-          , Vk.extent = Vk.Extent3D width height 1
-          , Vk.mipLevels = 1
-          , Vk.arrayLayers = 1
-          , Vk.samples = Vk.SAMPLE_COUNT_1_BIT
-          , Vk.tiling = Vk.IMAGE_TILING_OPTIMAL
-          , Vk.usage = Vk.IMAGE_USAGE_VIDEO_ENCODE_SRC_BIT_KHR .|. Vk.IMAGE_USAGE_STORAGE_BIT
-          , Vk.sharingMode = Vk.SHARING_MODE_CONCURRENT
-          , Vk.queueFamilyIndices = families
-          , Vk.initialLayout = Vk.IMAGE_LAYOUT_UNDEFINED
-          }
+      ( Session.sharedBetween
+          families
+          zero
+            { Vk.flags = sourceFlags
+            , Vk.imageType = Vk.IMAGE_TYPE_2D
+            , Vk.format = Session.pictureFormat
+            , Vk.extent = Vk.Extent3D width height 1
+            , Vk.mipLevels = 1
+            , Vk.arrayLayers = 1
+            , Vk.samples = Vk.SAMPLE_COUNT_1_BIT
+            , Vk.tiling = Vk.IMAGE_TILING_OPTIMAL
+            , Vk.usage = sourceUsage
+            , Vk.initialLayout = Vk.IMAGE_LAYOUT_UNDEFINED
+            }
           ::& Vk.VideoProfileListInfoKHR{profiles = [SomeStruct profile]}
             :& ()
       )
@@ -185,7 +268,7 @@ allocateSource device allocator families (Vk.Extent2D width height) = do
       allocate
   let view format aspect usage =
         snd <$> Vk.withImageView device (viewInfo image format aspect ::& Vk.ImageViewUsageCreateInfo{usage} :& ()) Nothing allocate
-  picture <- view Video.pictureFormat Vk.IMAGE_ASPECT_COLOR_BIT Vk.IMAGE_USAGE_VIDEO_ENCODE_SRC_BIT_KHR
+  picture <- view Session.pictureFormat Vk.IMAGE_ASPECT_COLOR_BIT Vk.IMAGE_USAGE_VIDEO_ENCODE_SRC_BIT_KHR
   luma <- view Vk.FORMAT_R8_UNORM Vk.IMAGE_ASPECT_PLANE_0_BIT Vk.IMAGE_USAGE_STORAGE_BIT
   chroma <- view Vk.FORMAT_R8G8_UNORM Vk.IMAGE_ASPECT_PLANE_1_BIT Vk.IMAGE_USAGE_STORAGE_BIT
   pure Source{..}
@@ -198,7 +281,7 @@ allocateSource device allocator families (Vk.Extent2D width height) = do
         , Vk.subresourceRange = Vk.ImageSubresourceRange aspect 0 1 0 1
         }
 
-allocateOutput :: VMA.Allocator -> Vk.DeviceSize -> Vk.Extent2D -> Word32 -> ResourceT IO Output
+allocateOutput :: (MonadResource m) => VMA.Allocator -> Vk.DeviceSize -> Vk.Extent2D -> Word32 -> m Output
 allocateOutput allocator alignment (Vk.Extent2D width height) query = do
   (_, (buffer, _, allocation)) <-
     VMA.withBuffer
@@ -249,7 +332,7 @@ constantQuality =
 
 -- | Record the encoding of a picture from the slot's source, which is in @GENERAL@.
 record :: (MonadIO m) => Encoder -> Slot -> Int -> Vk.CommandBuffer -> m ()
-record encoder slot number commands = do
+record encoder Slot{source, output} number commands = do
   Vk.cmdResetQueryPool commands encoder.queries output.query 1
   Vk.cmdPipelineBarrier2
     commands
@@ -272,17 +355,15 @@ record encoder slot number commands = do
       , precedingExternallyEncodedBytes = 0
       }
       ::& Vk.VideoEncodeH264PictureInfoKHR
-        { naluSliceEntries = [Vk.VideoEncodeH264NaluSliceInfoKHR{constantQp = quality, stdSliceHeader = H264.sliceHeader picture}]
+        { naluSliceEntries = [Vk.VideoEncodeH264NaluSliceInfoKHR{constantQp = encoder.quantizer, stdSliceHeader = H264.sliceHeader picture}]
         , stdPictureInfo = H264.pictureInfo picture reference
         , generatePrefixNalu = False
         }
         :& ()
   Vk.cmdPipelineBarrier2 commands zero{Vk.memoryBarriers = [afterEncode Vk.PIPELINE_STAGE_2_HOST_BIT Vk.ACCESS_2_HOST_READ_BIT]}
   where
-    source = PingPong.current slot encoder.sources
-    output = PingPong.current slot encoder.outputs
-    picture = H264.pictureAt number
-    reference = if picture.isKey then Nothing else Just (H264.pictureAt (number - 1))
+    picture = H264.pictureAt encoder.keyInterval number
+    reference = if picture.isKey then Nothing else Just (H264.pictureAt encoder.keyInterval (number - 1))
     begin =
       Vk.VideoBeginCodingInfoKHR
         { next = ()
@@ -294,10 +375,6 @@ record encoder slot number commands = do
         ::& constantQuality
           :& ()
     inactive = -1
-
--- | The quantizer, from 0 for the best quality to 51 for the smallest file.
-quality :: Int32
-quality = 28
 
 active :: Encoder -> Picture -> SomeStruct Vk.VideoReferenceSlotInfoKHR
 active encoder picture = slotInfo encoder picture.slot picture
@@ -347,16 +424,22 @@ layoutChange image layers oldLayout newLayout =
     , subresourceRange = Vk.ImageSubresourceRange Vk.IMAGE_ASPECT_COLOR_BIT 0 1 0 layers
     }
 
--- | The encoded picture of the slot, once its commands are done.
-fetch :: Vk.Device -> Encoder -> Slot -> IO B.ByteString
-fetch device encoder slot = do
-  [offset, size, status] <- allocaArray 3 \results -> do
-    _ <- Vk.getQueryPoolResults device encoder.queries output.query 1 resultSize (castPtr results) resultSize Vk.QUERY_RESULT_WITH_STATUS_BIT_KHR
-    peekArray @Int32 3 results
-  unless (status == complete) . fail $ "a picture was not encoded, status " <> show status
-  B.packCStringLen (output.mapped `plusPtr` fromIntegral offset, fromIntegral size)
+data Packet = Packet
+  { isKey :: Bool
+  , units :: [B.ByteString]
+  -- ^ NAL units without start codes.
+  }
+
+-- | The picture encoded in the slot, once its commands are done.
+fetch :: Encoder -> Slot -> Int -> IO Packet
+fetch encoder Slot{output} number = do
+  (offset, size) <- allocaArray 3 \results -> do
+    _ <- Vk.getQueryPoolResults encoder.device encoder.queries output.query 1 resultSize (castPtr results) resultSize Vk.QUERY_RESULT_WITH_STATUS_BIT_KHR
+    peekArray @Int32 3 results >>= \case
+      [offset, size, status] | Vk.QueryResultStatusKHR status == Vk.QUERY_RESULT_STATUS_COMPLETE_KHR -> pure (offset, size)
+      failed -> fail $ "a picture was not encoded, offset, size and status are " <> show failed
+  bytes <- B.packCStringLen (output.mapped `plusPtr` fromIntegral offset, fromIntegral size)
+  pure Packet{isKey = (H264.pictureAt encoder.keyInterval number).isKey, units = H264.splitUnits bytes}
   where
-    output = PingPong.current slot encoder.outputs
     resultSize :: (Num a) => a
     resultSize = 12
-    Vk.QueryResultStatusKHR complete = Vk.QUERY_RESULT_STATUS_COMPLETE_KHR

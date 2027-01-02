@@ -50,17 +50,9 @@ library
       HeadlessBoot
       ImageReadback
       PingPong
-      Recording
-      Recording.Encoder
-      Recording.H264
-      Recording.Mp4
-      Recording.Nv12
-      Recording.Nv12.Shader
       RenderTarget
       Triangle
       Utils
-      Video
-      VideoBoot
       WindowedBoot
   other-modules:
       Paths_vulkan_examples
@@ -107,10 +99,8 @@ library
   build-depends:
       JuicyPixels
     , VulkanMemoryAllocator
-    , async
     , base <5
     , bytestring
-    , gl-block
     , lens
     , linear
     , mtl
@@ -126,8 +116,6 @@ library
     , vector
     , vulkan
     , vulkan-utils
-    , vulkan-utils-spirv
-    , vulkan-video ==0.1.*
   default-language: Haskell2010
   if os(windows)
     ghc-options: -optl-mconsole
@@ -347,6 +335,7 @@ executable glitch-post
     , vulkan-init-glfw
     , vulkan-utils
     , vulkan-utils-spirv
+    , vulkan-video-utils
   default-language: Haskell2010
   if os(windows)
     ghc-options: -optl-mconsole
@@ -900,6 +889,7 @@ executable tiny-tv
     , vulkan-utils
     , vulkan-utils-spirv
     , vulkan-video ==0.1.*
+    , vulkan-video-utils
   default-language: Haskell2010
   if os(windows)
     ghc-options: -optl-mconsole
@@ -1268,6 +1258,7 @@ executable visibility-buffer
     , vulkan-utils
     , vulkan-utils-framegraph
     , vulkan-utils-spirv
+    , vulkan-video-utils
   default-language: Haskell2010
   if os(windows)
     ghc-options: -optl-mconsole

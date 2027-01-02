@@ -2,6 +2,7 @@ resolver: lts-25.3
 packages:
 - .
 - video
+- video-utils
 - utils
 - utils-spirv
 - utils-framegraph
