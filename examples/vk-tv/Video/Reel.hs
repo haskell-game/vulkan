@@ -7,7 +7,7 @@ later ones. The plan assigns each picture to a slot of the decoded picture
 buffer, where it stays for as long as it is needed, either as a reference or to
 be shown.
 -}
-module Reel
+module Video.Reel
   ( Reel (..)
   , Picture (..)
   , Reference (..)
@@ -32,10 +32,10 @@ import qualified Vulkan.Core10 as Vk
 import qualified Vulkan.Video.H264 as Std
 import qualified Vulkan.Video.H264Decode as Std
 
-import H264 (Color, Marking (..), Slice (..))
-import qualified H264
-import Mp4 (Movie)
-import qualified Mp4
+import Video.H264 (Color, Marking (..), Slice (..))
+import qualified Video.H264 as H264
+import Video.Mp4 (Movie)
+import qualified Video.Mp4 as Mp4
 
 data Reel = Reel
   { sequenceSet :: Std.StdVideoH264SequenceParameterSet

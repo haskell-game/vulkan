@@ -4,7 +4,7 @@
 
 Sound, edit lists and fragmented files are ignored.
 -}
-module Mp4
+module Video.Mp4
   ( Movie (..)
   , Sample (..)
   , parse

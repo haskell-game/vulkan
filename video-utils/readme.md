@@ -61,6 +61,6 @@ Recording.encode shot time
 
 ## Examples
 
-`glitch-post`, `tiny-tv` and `visibility-buffer` in
+`glitch-post`, `vk-tv` and `visibility-buffer` in
 [vulkan-examples](https://github.com/haskell-game/vulkan/tree/main/examples) can
 all record themselves.

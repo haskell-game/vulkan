@@ -817,83 +817,6 @@ executable texture-reflect
   if os(windows)
     ghc-options: -optl-mconsole
 
-executable tiny-tv
-  main-is: Main.hs
-  other-modules:
-      Canvas
-      Decoder
-      H264
-      Mp4
-      Offline
-      Player
-      Reel
-      Relay
-      Tv
-      Tv.Shader
-      Paths_vulkan_examples
-  autogen-modules:
-      Paths_vulkan_examples
-  hs-source-dirs:
-      tiny-tv
-  default-extensions:
-      BlockArguments
-      DataKinds
-      DefaultSignatures
-      DeriveFoldable
-      DeriveFunctor
-      DeriveTraversable
-      DerivingStrategies
-      DuplicateRecordFields
-      FlexibleContexts
-      FlexibleInstances
-      GADTs
-      GeneralizedNewtypeDeriving
-      InstanceSigs
-      LambdaCase
-      MagicHash
-      NamedFieldPuns
-      NegativeLiterals
-      NoMonomorphismRestriction
-      NumDecimals
-      OverloadedStrings
-      PatternSynonyms
-      PolyKinds
-      QuantifiedConstraints
-      RankNTypes
-      RecordWildCards
-      RoleAnnotations
-      ScopedTypeVariables
-      StandaloneDeriving
-      Strict
-      TupleSections
-      TypeApplications
-      TypeFamilyDependencies
-      TypeOperators
-      TypeSynonymInstances
-      ViewPatterns
-  ghc-options: -Wall -threaded -rtsopts -with-rtsopts=-N
-  build-depends:
-      VulkanMemoryAllocator
-    , base <5
-    , bytestring
-    , geomancy
-    , gl-block
-    , resourcet
-    , say
-    , text
-    , transformers
-    , vector
-    , vulkan
-    , vulkan-examples
-    , vulkan-init-glfw
-    , vulkan-utils
-    , vulkan-utils-spirv
-    , vulkan-video ==0.1.*
-    , vulkan-video-utils
-  default-language: Haskell2010
-  if os(windows)
-    ghc-options: -optl-mconsole
-
 executable triangle-dynamic
   main-is: Main.hs
   other-modules:
@@ -1259,6 +1182,84 @@ executable visibility-buffer
     , vulkan-utils
     , vulkan-utils-framegraph
     , vulkan-utils-spirv
+    , vulkan-video-utils
+  default-language: Haskell2010
+  if os(windows)
+    ghc-options: -optl-mconsole
+
+executable vk-tv
+  main-is: Main.hs
+  other-modules:
+      Offline
+      Player
+      Tv
+      Tv.Canvas
+      Tv.Shader
+      Video.Decoder
+      Video.H264
+      Video.Mp4
+      Video.Reel
+      Video.Relay
+      Windowed
+      Paths_vulkan_examples
+  autogen-modules:
+      Paths_vulkan_examples
+  hs-source-dirs:
+      vk-tv
+  default-extensions:
+      BlockArguments
+      DataKinds
+      DefaultSignatures
+      DeriveFoldable
+      DeriveFunctor
+      DeriveTraversable
+      DerivingStrategies
+      DuplicateRecordFields
+      FlexibleContexts
+      FlexibleInstances
+      GADTs
+      GeneralizedNewtypeDeriving
+      InstanceSigs
+      LambdaCase
+      MagicHash
+      NamedFieldPuns
+      NegativeLiterals
+      NoMonomorphismRestriction
+      NumDecimals
+      OverloadedStrings
+      PatternSynonyms
+      PolyKinds
+      QuantifiedConstraints
+      RankNTypes
+      RecordWildCards
+      RoleAnnotations
+      ScopedTypeVariables
+      StandaloneDeriving
+      Strict
+      TupleSections
+      TypeApplications
+      TypeFamilyDependencies
+      TypeOperators
+      TypeSynonymInstances
+      ViewPatterns
+  ghc-options: -Wall -threaded -rtsopts -with-rtsopts=-N
+  build-depends:
+      VulkanMemoryAllocator
+    , base <5
+    , bytestring
+    , geomancy
+    , gl-block
+    , resourcet
+    , say
+    , text
+    , transformers
+    , vector
+    , vulkan
+    , vulkan-examples
+    , vulkan-init-glfw
+    , vulkan-utils
+    , vulkan-utils-spirv
+    , vulkan-video ==0.1.*
     , vulkan-video-utils
   default-language: Haskell2010
   if os(windows)

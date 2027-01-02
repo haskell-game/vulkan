@@ -31,7 +31,7 @@ h264Decode =
     :& ()
 ```
 
-The [`tiny-tv`](https://github.com/haskell-game/vulkan/tree/main/examples/tiny-tv)
+The [`vk-tv`](https://github.com/haskell-game/vulkan/tree/main/examples/vk-tv)
 example is a complete H.264 player.
 
 ## Differences from C

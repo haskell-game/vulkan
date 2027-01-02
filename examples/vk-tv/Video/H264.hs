@@ -8,7 +8,7 @@ sets, and which pictures the slices refer to.
 Only progressive 8-bit 4:2:0 video without long-term references is supported.
 This is what most encoders produce by default.
 -}
-module H264
+module Video.H264
   ( Sequence (..)
   , Color (..)
   , parseSequence

@@ -23,11 +23,11 @@ import qualified Vulkan.Video.Utils.Encoder as Encoder
 import qualified Vulkan.Video.Utils.Recording as Recording
 import Vulkan.Zero (zero)
 
-import Canvas (Canvas (..))
-import qualified Canvas
 import Player (Coding (..))
 import qualified Player
-import Reel (Reel (..))
+import Tv.Canvas (Canvas (..))
+import qualified Tv.Canvas as Canvas
+import Video.Reel (Reel (..))
 
 framesPerSecond :: (Num a) => a
 framesPerSecond = 60
